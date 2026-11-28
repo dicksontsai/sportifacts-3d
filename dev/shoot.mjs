@@ -18,6 +18,6 @@ for (const cam of cams.split(',')) for (const t of ts.split(',')) {
   await pg.waitForTimeout(150);
   await pg.screenshot({ path: `${out}/${cam}-${t}.png` });
 }
-const info = await pg.evaluate(() => ({ dz: gs.sw.dz, th: gs.sw.B.th * 57.3, A0: gs.sw.A0.a, phiA0: gs.sw.A0.phiA, phiC0: gs.sw.A0.phiC, I: gs.sw.I && { a: gs.sw.I.a, phiA: gs.sw.I.phiA, phiC: gs.sw.I.phiC }, speed: gs.animSpeed, dur: gs.duration, impact: gs.impactT }));
+const info = await pg.evaluate(() => ({ off: gs.shot.offline, aim: gs.sw.P.aim, open: gs.sw.P.stanceOpen, yaw: gs.rig.rotation.y, dz: gs.sw.dz, th: gs.sw.B.th * 57.3, A0: gs.sw.A0.a, phiA0: gs.sw.A0.phiA, phiC0: gs.sw.A0.phiC, I: gs.sw.I && { a: gs.sw.I.a, phiA: gs.sw.I.phiA, phiC: gs.sw.I.phiC }, speed: gs.animSpeed, dur: gs.duration, impact: gs.impactT }));
 console.log(JSON.stringify(info));
 await b.close(); srv.close();

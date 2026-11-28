@@ -8,6 +8,6 @@ const gs = new GolfScene(st);
 const setup = { club: q.get('club') || '7i', terrain: q.get('ter') || 'fairway', slope: q.get('slope') || 'flat', sev: +(q.get('sev') || 2), player: 'tour', puttFt: +(q.get('ft') || 10) };
 try { gs.load(setup, 3); } catch (e) { document.title = 'ERR ' + e.message; console.error(e); }
 window.gs = gs; window.st = st;
-window.show = (t, cam) => { gs.camMode = 'fixed'; gs.update(t); st.goTo(cam, { instant: true }); st.controls.update(); };
+window.show = (t, cam) => { if (cam === 'auto') { gs.camMode = 'auto'; gs.snapCam = true; gs.update(t); st.controls.update(); return; } gs.camMode = 'fixed'; gs.update(t); st.goTo(cam, { instant: true }); st.controls.update(); };
 document.title = 'ready';
 </script></body></html>

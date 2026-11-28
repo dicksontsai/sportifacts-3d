@@ -162,9 +162,15 @@ export class GolfScene {
     const k = this.snapCam ? 1 : 1 - Math.exp(-dt * 9); this.snapCam = false;
     if (s <= 0) { this.stage.place(fp, ft, k); return; }
     const putt = this.sw.P.putt;
-    const fol = putt ? V(ball.x - 2.8, 1.3, ball.z - 1.2) : V(-6 + ball.x * 0.72, 2.2 + ball.y * 0.35, -1.4 + ball.z * 0.8);
+    // Follow from behind, sitting on the line from the tee through the ball, so a straight
+    // shot draws a straight tracer. A camera off that line sees the near part of the tracer
+    // sweep across the screen, which reads as the ball curving.
+    const cx = -6 + ball.x * 0.72, onLine = Math.abs(ball.x) > 0.5 ? ball.z * cx / ball.x : 0;
+    const fol = putt ? V(ball.x - 2.8, 1.3, ball.z - 1.2) : V(cx, 2.2 + ball.y * 0.35, onLine);
     const ftar = putt ? ball.clone() : V(ball.x, ball.y * 0.8, ball.z);
-    this.stage.place(fp.lerp(fol, s), ft.lerp(ftar, s), k);
+    const p = fp.clone().lerp(fol, s);
+    if (!putt) p.z = fp.z + (fol.z - fp.z) * smooth(this.impactT + 0.2, this.impactT + 0.75, t); // get behind the line first, then pull back
+    this.stage.place(p, ft.lerp(ftar, s), k);
   }
   marks() {
     const sw = this.sw, ms = sw.marks.map(m => ({ t: m.t, label: m.label || m.name, short: m.id === 'top' ? 'Top' : (['P1', 'P4', 'P7', 'P10'].includes(m.id) && m.short) || m.id, kind: ['P1', 'P4', 'P7', 'P10', 'top'].includes(m.id) ? 'major' : 'minor', id: m.id, note: m.note }));
