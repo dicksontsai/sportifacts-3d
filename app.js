@@ -28,7 +28,7 @@ const bar = new PlaybackBar($('#barSlot'), clock, {
   format: (t, m) => (m ? (m.short || m.id || m.label) + ' · ' : '') + `${t.toFixed(2)}s` // fixed width: a changing label must never resize the scrubber mid-drag
 });
 let active = null; // 'golf' | 'spec'
-window.__sf = { seek: t => { clock.pause(); clock.seek(t); }, spec, THREE }; // test hook (dev screenshots)
+window.__sf = { seek: t => { clock.pause(); clock.seek(t); }, spec, stage, THREE }; // test hook (dev screenshots)
 let lastT = -1;
 stage.onFrame(dt => {
   clock.tick(dt);
@@ -134,6 +134,7 @@ function renderCarousel() {
   items.forEach((p, i) => {
     const b = el('button', 'pcard'); b.type = 'button'; b.dataset.art = p.art || '';
     const art = el('div', 'part'); art.innerHTML = `<svg viewBox="0 0 400 170" preserveAspectRatio="xMidYMax slice" aria-hidden="true">${ART[p.art] || ''}</svg>`;
+    if (p.img) { const im = el('img'); im.alt = ''; im.loading = i ? 'lazy' : 'eager'; im.decoding = 'async'; im.onerror = () => im.remove(); im.src = p.img; art.append(im); }
     const body = el('div', 'pbody');
     const facts = el('div', 'pfacts'); (p.facts || []).forEach(f => facts.append(el('span', null, f)));
     const cta = el('span', 'pgo'); cta.innerHTML = `${p.cta || 'Open'} ${icon('M9 6l6 6-6 6')}`;

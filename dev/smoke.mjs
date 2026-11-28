@@ -3,7 +3,7 @@ import { createRequire } from 'module'; const { chromium } = createRequire(impor
 import http from 'http'; import fs from 'fs'; import path from 'path';
 const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
 const [,, out, w = 1280, h = 860, dark] = process.argv;
-const types = { js: 'text/javascript', html: 'text/html', css: 'text/css' };
+const types = { js: 'text/javascript', html: 'text/html', css: 'text/css', jpg: 'image/jpeg' };
 const srv = http.createServer((req, res) => { const p = path.join(root, decodeURIComponent(req.url.split('?')[0].split('#')[0])); fs.readFile(p, (e, d) => { if (e) { res.writeHead(404); res.end(); return; } res.writeHead(200, { 'content-type': types[p.split('.').pop()] || 'application/octet-stream' }); res.end(d); }); }).listen(0);
 const port = srv.address().port;
 const b = await chromium.launch({ args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'] });

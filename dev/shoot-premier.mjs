@@ -12,6 +12,7 @@ pg.on('pageerror', e => console.log('pageerror:', e.message));
 await pg.goto(`http://localhost:${srv.address().port}/local.html#premier-${id}`); await pg.waitForTimeout(1500);
 await pg.keyboard.press('p');
 fs.mkdirSync(out, { recursive: true });
+const all = [];
 for (const v of views.split(',')) {
   await pg.click(`#simCams button:text-is("${{ side: 'Left side', right: 'Right side' }[v] || v[0].toUpperCase() + v.slice(1)}")`); await pg.waitForTimeout(900);
   const shots = [];
@@ -21,9 +22,15 @@ for (const v of views.split(',')) {
     shots.push({ t, src: 'data:image/png;base64,' + (await pg.locator('.stageslot[data-slot=sim]').screenshot()).toString('base64') });
   }
   // one contact sheet per view, so a whole motion can be judged at a glance
-  const sheet = await b.newPage({ viewport: { width: 1600, height: 900 } });
+  all.push(...shots.map(x => ({ ...x, t: v + ' ' + x.t })));
+  const sheet = await b.newPage({ viewport: { width: 1600, height: 100 } });
   await sheet.setContent(`<body style="margin:0;display:grid;grid-template-columns:repeat(4,1fr);gap:2px;background:#111;font:14px system-ui;color:#fff">${shots.map(s => `<div style="position:relative"><img src="${s.src}" style="width:100%;display:block"><b style="position:absolute;left:6px;bottom:6px;background:#000a;padding:2px 6px">${s.t}s</b></div>`).join('')}</body>`);
   await sheet.screenshot({ path: `${out}/${v}.png`, fullPage: true }); await sheet.close();
+}
+{ // every view in one sheet: one row per camera, one column per time
+  const n = ts.split(',').length, sheet = await b.newPage({ viewport: { width: Math.min(2000, n * 420), height: 100 } });
+  await sheet.setContent(`<body style="margin:0;display:grid;grid-template-columns:repeat(${n},1fr);gap:2px;background:#111;font:14px system-ui;color:#fff">${all.map(s => `<div style="position:relative"><img src="${s.src}" style="width:100%;display:block"><b style="position:absolute;left:6px;bottom:6px;background:#000a;padding:2px 6px">${s.t}s</b></div>`).join('')}</body>`);
+  await sheet.screenshot({ path: `${out}/all.png`, fullPage: true }); await sheet.close();
 }
 // measurements for authoring: hand and racket sweet-spot positions, and how far each planted leg is stretched
 if (process.argv[6]) {
