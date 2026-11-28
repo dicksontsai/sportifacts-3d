@@ -10,6 +10,7 @@ import { GolfScene } from './sims/golf/scene.js';
 import { CLUBS, TERRAINS, SLOPES, SEVERITY, PLAYERS, PUTT_FT, POSITIONS, CLUB_SETUP, SLOPE_SETUP, SHAPES, trajFor, shapingAllowed, clubById, terrainById, YD, IN } from './sims/golf/data.js';
 import { odds, baseLaunch, expected } from './sims/golf/physics.js';
 import { TENNIS_SERVE } from './sims/custom/examples.js';
+import { initVideo } from './video-screen.js';
 
 const $ = s => document.querySelector(s);
 const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
@@ -33,13 +34,14 @@ stage.onFrame(dt => {
   if (clock.t !== lastT || active === 'golf' && golf.camMode === 'auto') {
     if (active === 'golf' && golf.setup) golf.update(clock.t);
     if (active === 'spec' && spec.spec) spec.update(clock.t);
+    if (active === 'video') vctx.updateVideo(clock.t);
     lastT = clock.t; onTime(clock.t);
   }
 });
 function useScene(which) {
   if (which === 'golf' && active !== 'golf' && golf.setup) golf.setPresets();
   if (which === 'spec' && active !== 'spec' && spec.spec) spec.load(spec.spec);
-  active = which; golf.root.visible = which === 'golf'; spec.root.visible = which === 'spec';
+  active = which; golf.root.visible = which === 'golf' || which === 'video'; spec.root.visible = which === 'spec';
 }
 function mountStage(slotName) {
   const slot = document.querySelector(`[data-slot="${slotName}"]`); if (slot && stageHost.parentElement !== slot) slot.prepend(stageHost);
@@ -71,6 +73,7 @@ const ROUTES = {
 };
 function routeInfo(r) {
   if (ROUTES[r]) return ROUTES[r];
+  const vr = vid.routes(r); if (vr) return vr;
   const pm = /^golf-pos-(P\d+|top)$/.exec(r);
   if (pm) { const p = POSITIONS.find(x => x.id === pm[1]); return { title: p ? `${p.id} ${p.name}` : pm[1], parent: 'golf-swing', screen: 'swing', pos: pm[1] }; }
   const sm = /^sim-(\d+)$/.exec(r);
@@ -101,7 +104,9 @@ function render() {
   const parent = info.parent && routeInfo(info.parent);
   $('#backBtn').hidden = !parent;
   if (parent) { const t = parent.title; $('#backLabel').textContent = typeof t === 'function' ? t() : t; }
-  if (info.screen === 'golf') showSetup();
+  if (!info.screen.startsWith('vid')) vctx.leaveVideo();
+  if (info.screen === 'vidup' || info.screen === 'vidplay') vid.show(info);
+  else if (info.screen === 'golf') showSetup();
   else if (info.screen === 'swing') showSwing(info.pos);
   else if (info.screen === 'build') showBuild();
   else if (info.screen === 'sim') showSim(info.sim);
@@ -112,6 +117,8 @@ function render() {
 // ---------- hub ----------
 $('#goGolf').onclick = () => go('golf');
 $('#goBuild').onclick = () => go('build');
+$('#goVideo').onclick = () => go('golf-video');
+$('#setupVideo').onclick = () => go('golf-video');
 
 // ---------- golf setup ----------
 function chip(label, sub, pressed, onClick, opts = {}) {
@@ -180,7 +187,7 @@ function buildSetupUI() {
 function changed() { store.set('sf.setup', S.setup); buildSetupUI(); loadGolf(false); golf.update(0); updateSetupHud(); render(); }
 function loadGolf(force) {
   const k = setupKey(); if (!force && S.loadedKey === k) return;
-  golf.load(S.setup, S.seed); S.loadedKey = k; S.odds = null;
+  golf.load(S.setup, S.seed); S.loadedKey = k; S.odds = null; vctx.onGolfLoad && vctx.onGolfLoad();
   clock.setRange(0, golf.duration);
   updateSetupHud();
 }
@@ -193,13 +200,13 @@ function updateSetupHud() {
 
 // ---------- camera + overlay buttons ----------
 const CAM_LABEL = { auto: 'Auto', face: 'Face-on', dtl: 'Down the line', target: 'From target', overhead: 'Overhead', impact: 'Impact cam', side: 'Side', front: 'Front', behind: 'Behind' };
-function camRow(host, names, withAuto) {
+function camRow(host, names, withAuto, onChange) {
   host.textContent = '';
   const btns = [];
   const sync = () => btns.forEach(([n, b]) => b.setAttribute('aria-pressed', String(n === 'auto' ? golf.camMode === 'auto' && active === 'golf' : curCam === n && !(active === 'golf' && golf.camMode === 'auto'))));
   (withAuto ? ['auto', ...names] : names).forEach(n => {
     const b = el('button', null, CAM_LABEL[n]); b.type = 'button';
-    b.onclick = () => { if (n === 'auto') { golf.camMode = 'auto'; } else { if (active === 'golf') golf.camMode = 'fixed'; curCam = n; stage.goTo(n); } sync(); };
+    b.onclick = () => { if (n === 'auto') { golf.camMode = 'auto'; } else { if (active === 'golf') golf.camMode = 'fixed'; curCam = n; stage.goTo(n); } sync(); onChange && onChange(n); };
     btns.push([n, b]); host.append(b);
   });
   host._sync = sync; sync();
@@ -427,6 +434,7 @@ function onTime(t) {
     h.append(el('div', null, speeds + (t > golf.impactT && golf.lay.kind !== 'putt' ? ` · ball ${Math.round(golf.shot.shot.ball)} mph` : '')));
     if (S.tab === 'shot' && route === 'golf-swing') { const done = t >= golf.impactT + golf.shot.restT - 0.05; if (done !== S.shotShown) { S.shotShown = done; renderSwingPanel(); } }
   }
+  if (active === 'video') vid.onTime(t);
   if (active === 'spec' && route.startsWith('sim-')) {
     const h = $('#simHud'); const m = bar.currentMark(); h.textContent = ''; h.append(el('b', null, m ? m.label : spec.spec.title)); h.append(el('div', null, speedName()));
   }
@@ -536,5 +544,14 @@ function simChat() {
     } });
   return _simChat;
 }
+
+// ---------- fix my swing (video -> 3D) ----------
+const vctx = {
+  $, el, chip, go, stage, golf, clock, bar, camRow, mountStage, store, sampler, useScene,
+  invalidate: () => { S.loadedKey = null; },
+  curCam: () => curCam, setCam: n => { curCam = n; document.querySelectorAll('.camrow').forEach(h => h._sync && h._sync()); },
+  route: () => route, leaveVideo: () => {},
+};
+const vid = initVideo(vctx);
 
 render();

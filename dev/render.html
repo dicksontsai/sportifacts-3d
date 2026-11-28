@@ -1,0 +1,36 @@
+<!doctype html><html><head><meta charset="utf-8"><style>html,body{margin:0;height:100%;background:#222}#v{width:100vw;height:100vh}</style></head><body><div id="v"></div>
+<script type="module">
+// Renders the ideal swing, optionally with an injected fault, for making test / sample videos.
+// ?view=face|dtl&fault=sway|ee|none&club=7i
+import { Stage, THREE } from '../lib/stage.js';
+import { GolfScene } from '../sims/golf/scene.js';
+const q = new URLSearchParams(location.search);
+const st = new Stage(document.getElementById('v'), { preserve: true });
+const gs = new GolfScene(st);
+gs.load({ club: q.get('club') || '7i', terrain: 'fairway', slope: 'flat', sev: 2, player: 'tour', puttFt: 10, shape: 'straight', traj: 'normal' }, 3);
+Object.keys(gs.overlays).forEach(k => gs.overlays[k] = false);
+gs.camMode = 'fixed';
+const fault = q.get('fault') || 'none';
+const sm = (a, b, t) => { const x = Math.min(1, Math.max(0, (t - a) / (b - a))); return x * x * (3 - 2 * x); };
+const V = (x, y, z) => new THREE.Vector3(x, y, z);
+window.show = (t) => {
+  gs.update(t);
+  const fig = gs.fig, j = fig.j;
+  let dx = 0, dz = 0, stand = 0;
+  if (fault === 'sway') dx = -0.11 * sm(1.0, 1.8, t) + 0.07 * sm(1.8, 2.07, t) + 0.05 * sm(2.07, 2.6, t);
+  if (fault === 'ee') { dz = 0.10 * sm(1.85, 2.07, t) * (1 - 0.3 * sm(2.2, 2.8, t)); stand = 12 * sm(1.85, 2.07, t); }
+  if (dx || dz || stand) {
+    const aL = fig.worldPos('ankleL'), aR = fig.worldPos('ankleR'), w0 = fig.worldPos('wristL');
+    const toW = new THREE.Matrix4().extractRotation(gs.rig.matrixWorld);
+    j.torso.position.x += dx; j.torso.position.z += dz; j.torso.rotation.x -= stand * Math.PI / 180;
+    fig.root.updateMatrixWorld(true);
+    const fwd = V(0, 0, 1).applyMatrix4(toW);
+    fig.ik('leg', 'L', aL, fwd.clone().add(V(0.25, 0, 0).applyMatrix4(toW))); fig.ik('leg', 'R', aR, fwd.clone().add(V(0.35, 0, 0).applyMatrix4(toW)));
+    const d = fig.worldPos('wristL').sub(w0);
+    const inv = new THREE.Matrix4().copy(gs.rig.matrixWorld).invert(); const rot = new THREE.Matrix4().extractRotation(inv);
+    gs.club.position.add(d.applyMatrix4(rot));
+  }
+};
+window.cam = (name) => { st.goTo(name, { instant: true }); st.controls.update(); };
+document.title = 'ready';
+</script></body></html>
