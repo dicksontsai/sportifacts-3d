@@ -26,6 +26,7 @@ const V0 = 94.5 * MPH;
 const K = 0.5 * 1.2 * Math.PI * 0.0369 ** 2 / 0.145, CD = 0.34, CL = 0.194, TILT = 25 * Math.PI / 180;
 const PLATE_FRONT = 18.44 - 0.432, TARGET = [0.05, 0.86]; // crosses the front of the plate upper-middle
 const R_BALL = 0.037;
+const ZONE = [0.48, 0.56]; // strike zone drawn at the plate: bottom edge and height (hollow of the knee to mid-chest for a 6 ft hitter)
 
 // One flight from release until `tEnd` seconds later. With no catcher the ball carries on past the plate and skips on the grass.
 function fly(dir, spin = 1, tEnd = 0.6) {
@@ -56,7 +57,11 @@ export const FASTBALL_FACTS = {
   time: FLIGHT.plate.t, plateMph: FLIGHT.plate.mph,
   rideIn: (FLIGHT.plate.pos[1] - NOSPIN.plate.pos[1]) / 0.0254, runIn: (NOSPIN.plate.pos[0] - FLIGHT.plate.pos[0]) / 0.0254,
   dropIn: (RELEASE[1] + DIR[1] / DIR[2] * (PLATE_FRONT - RELEASE[2]) - FLIGHT.plate.pos[1]) / 0.0254,
-  releaseHeightFt: RELEASE[1] / 0.3048, extensionFt: RELEASE[2] / 0.3048
+  releaseHeightFt: RELEASE[1] / 0.3048, extensionFt: RELEASE[2] / 0.3048,
+  // where it crosses the front of the plate, [x, height] in metres: the real pitch, the same throw with no spin, and the straight line it was thrown on
+  plate: FLIGHT.plate.pos.slice(0, 2), noSpin: NOSPIN.plate.pos.slice(0, 2),
+  aimed: [0, 1].map(i => RELEASE[i] + DIR[i] / DIR[2] * (PLATE_FRONT - RELEASE[2])),
+  zone: { half: 0.216, bottom: ZONE[0], top: ZONE[0] + ZONE[1] }
 };
 function ballKeys() {
   const r = n => +n.toFixed(3), keys = [{ t: 0, held: 'handR' }, { t: RELEASE_T, pos: RELEASE }];
@@ -146,7 +151,7 @@ export const PREMIER_BASEBALL_FASTBALL = {
     fixtures: [
       { type: 'mound', pos: [0, 0, 0], height: 0.254 },
       { type: 'plate', pos: [0, 0, 18.44] },
-      { type: 'zone', pos: [0, 0.48, PLATE_FRONT], height: 0.56, color: '#ffffff' }
+      { type: 'zone', pos: [0, ZONE[0], PLATE_FRONT], height: ZONE[1], color: '#ffffff' }
     ]
   },
   figure: { shirt: '#f1f1ec', pants: '#e4e4de', cap: true },
@@ -168,12 +173,12 @@ export const PREMIER_BASEBALL_FASTBALL = {
     { t: 2.55, label: 'Fielding position', note: 'He lands balanced and square to the plate with the glove up. He is the closest fielder to the hitter, and a line drive back through the middle gets to him in under half a second.' }
   ],
   camera: { target: [-0.1, 1.0, 1.0], distance: 4.8, view: 'right' },
-  sources: [
-    'Fleisig et al. 1999, J Biomech: pitching kinematics across levels of play (foot strike to release 0.145 s)',
-    'Diffendaffer et al. 2023, Sports Health: The Clinician\'s Guide to Baseball Pitching Biomechanics (ASMI)',
-    'MLB Statcast 2025 four-seam averages (94.5 mph, 2,322 rpm), reported by the Associated Press',
-    'MLB.com Statcast glossary: four-seamers average +16 in of induced vertical break; Driveline: 7.5 in of arm-side run',
-    'Nathan & Young 2020: drag coefficient of pitched balls 0.34; a fastball loses 9 to 10% of its speed by the plate',
-    'Official Baseball Rules 2.01: mound, rubber and home plate dimensions'
+  sources: [ // short forms (the player keeps 6 lines of 140 characters); the full citations are in baseball-fastball-panel.js
+    'Fleisig GS et al. (1999). Kinematic and kinetic comparison of baseball pitching among various levels of development. J Biomech 32(12).',
+    'Diffendaffer AZ et al. (2023). The Clinician\'s Guide to Baseball Pitching Biomechanics. Sports Health 15(2):274-281.',
+    'Blum R (2025). Flamethrowers rule mound as right-hander average 4-seam fastball reaches 95 mph. Associated Press, 30 Sep.',
+    'MLB.com Glossary (2024). Induced Vertical Break (IVB). Gielen A (2022). Basics of Baseball Pitch Movement. Driveline Baseball.',
+    'Nathan A, Young C (2020). Exploring the Variation in the Drag Coefficient of the Baseball. FanGraphs, 31 Jul.',
+    'Office of the Commissioner of Baseball (2024). Official Baseball Rules: Rules 2.01 and 5.07(a)(2).'
   ]
 };
