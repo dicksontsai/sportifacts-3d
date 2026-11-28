@@ -10,6 +10,17 @@ import { VIEWS, VIDEO_SPEEDS, COMPARE_CLUBS, KEY_POSITIONS, detectPhases, measur
 
 const V = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z);
 const STORE_KEY = 'sf.video.v1';
+const VIDEO_MAX_MB = 150; // bigger clips are not kept on the device
+
+// The last video, kept on this device only (IndexedDB), so it is still there on a revisit.
+// Samples are stored as their path, uploads as the file itself.
+const vidDB = {
+  open() { return new Promise((res, rej) => { const r = indexedDB.open('sf-video', 1); r.onupgradeneeded = () => r.result.createObjectStore('clips'); r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error); }); },
+  async run(mode, fn) { const db = await this.open(); return new Promise((res, rej) => { const tx = db.transaction('clips', mode); const r = fn(tx.objectStore('clips')); tx.oncomplete = () => { db.close(); res(r && r.result); }; tx.onerror = tx.onabort = () => { db.close(); rej(tx.error); }; }); },
+  put(v) { return this.run('readwrite', st => st.put(v, 'last')); },
+  get() { return this.run('readonly', st => st.get('last')); },
+  del() { return this.run('readwrite', st => st.delete('last')); },
+};
 
 // Short, rule-based explanations so the page is useful before (or without) Claude.
 const WHY = {
@@ -44,7 +55,7 @@ export function initVideo(ctx) {
   function savePrefs() { store.set('sf.video.prefs', { view: S.view, lefty: S.lefty, club: S.club, speed: S.speed, layout: S.layout, paths: S.paths, pip: S.pip }); }
   function setFile(file, url, sampleName) {
     if (S.url && S.url.startsWith('blob:') && S.url !== url) URL.revokeObjectURL(S.url);
-    S.file = file; S.url = url; S.sampleName = sampleName || null;
+    S.file = file; S.url = url; S.sampleName = sampleName || null; if (!sampleName) S.samplePath = null;
     preview.src = url; preview.hidden = false; $('#vidDropHint').hidden = true;
     $('#vidFileName').textContent = sampleName ? `Sample: ${sampleName}` : file ? `${file.name} · ${(file.size / 1e6).toFixed(1)} MB` : '';
     buildUploadUI();
@@ -60,7 +71,7 @@ export function initVideo(ctx) {
       // fetch as a blob: a blob URL can always seek frame by frame
       const blob = await (await fetch(new URL(path, location.href))).blob();
       S.view = view; S.lefty = false; S.speed = 1; S.club = '7i';
-      setFile(null, URL.createObjectURL(blob), name); st.textContent = '';
+      setFile(null, URL.createObjectURL(blob), name); S.samplePath = path; st.textContent = '';
     } catch (e) { st.className = 'status err'; st.textContent = 'The sample did not load.'; }
   }
   $('#vidSampleFace').onclick = () => loadSample('face-on, sways off the ball', 'samples/face-sway.webm', 'face');
@@ -108,7 +119,7 @@ export function initVideo(ctx) {
       if (S.speed !== 1) { track.frames.forEach(f => { f.t /= S.speed; }); track.fps *= S.speed; track.duration /= S.speed; }
       const a = analyse({ track, view: S.view, lefty: S.lefty, club: S.club, speed: S.speed, videoT0: t0 });
       a.videoUrl = S.url; a.title = S.sampleName ? `Sample: ${S.sampleName}` : (S.file ? S.file.name : 'Your swing');
-      S.a = a; S.review = null; persist(a);
+      S.a = a; S.review = null; persist(a); saveVideo(a);
       say(''); prog.hidden = true;
       go('golf-video-play');
     } catch (e) {
@@ -160,7 +171,34 @@ export function initVideo(ctx) {
     return { frames, ph: { i, t } };
   }
 
-  // ---------- persistence (last analysis, without the video) ----------
+  // ---------- persistence: numbers in localStorage, the video in IndexedDB ----------
+  async function saveVideo(a) {
+    a.videoKept = false; a.videoNote = '';
+    try {
+      if (S.samplePath) await vidDB.put({ path: S.samplePath, title: a.title });
+      else if (S.file && S.file.size <= VIDEO_MAX_MB * 1e6) await vidDB.put({ blob: S.file, type: S.file.type, title: a.title });
+      else { await vidDB.del(); if (S.file) a.videoNote = `This video is over ${VIDEO_MAX_MB} MB, so it is not kept for your next visit.`; return; }
+      a.videoKept = true;
+    } catch (e) { console.warn('video not saved', e); a.videoNote = 'This browser would not keep the video for your next visit.'; }
+    if (S.a === a && ctx.route().startsWith('golf-video-')) renderSide();
+  }
+  async function loadSavedVideo(a) {
+    try {
+      const v = await vidDB.get(); if (!v || S.a !== a) return;
+      const blob = v.blob || (v.path ? await (await fetch(new URL(v.path, location.href))).blob() : null);
+      if (!blob || S.a !== a) return;
+      a.videoUrl = URL.createObjectURL(blob); a.videoKept = true;
+      if (ctx.route().startsWith('golf-video-')) { optionRow(); renderSide(); update(clock.t); }
+    } catch (e) { console.warn('saved video unavailable', e); }
+  }
+  async function removeVideo() {
+    const a = S.a; try { await vidDB.del(); } catch (e) { /* nothing stored */ }
+    if (a && a.videoUrl) { if (a.videoUrl !== S.url) URL.revokeObjectURL(a.videoUrl); a.videoUrl = null; }
+    if (a) { a.videoKept = false; a.videoNote = 'Video removed from this device. The 3D swing and numbers stay.'; }
+    pip.removeAttribute('src'); pip.load(); optionRow(); renderSide(); update(clock.t);
+  }
+  /** re-render whichever panel is showing (full swing or a key position) */
+  function renderSide() { const m = /^golf-video-pos-(\w+)$/.exec(ctx.route()); if (m) renderPos(m[1]); else renderPanel(); }
   function persist(a) {
     try { localStorage.setItem(STORE_KEY, JSON.stringify({ track: a.track, view: a.view, lefty: a.lefty, club: a.club, speed: a.speed, videoT0: a.videoT0, title: a.title, review: S.review })); } catch (e) { /* storage full or blocked: fine */ }
   }
@@ -168,7 +206,7 @@ export function initVideo(ctx) {
     let saved = null; try { saved = JSON.parse(localStorage.getItem(STORE_KEY) || 'null'); } catch { saved = null; }
     if (!saved || !saved.track) return false;
     if (check) return true;
-    try { S.a = analyse(saved); S.a.title = saved.title; S.a.videoUrl = null; S.review = saved.review || null; return true; } catch (e) { console.warn(e); return false; }
+    try { S.a = analyse(saved); S.a.title = saved.title; S.a.videoUrl = null; S.review = saved.review || null; loadSavedVideo(S.a); return true; } catch (e) { console.warn(e); return false; }
   }
 
   // ---------- 3D comparison ----------
@@ -249,6 +287,8 @@ export function initVideo(ctx) {
 
   // picture-in-picture source video, kept in step with the clock
   const pip = $('#vidPip');
+  pip.title = 'Your video. Tap to make it bigger or smaller.';
+  pip.addEventListener('click', () => pip.classList.toggle('big'));
   function syncPip(t) {
     const a = S.a; const show = !!(a.videoUrl && S.pip);
     pip.hidden = !show; if (!show) return;
@@ -348,7 +388,15 @@ export function initVideo(ctx) {
     const row = el('div', 'btnrow');
     const nv = el('button', 'btn'); nv.type = 'button'; nv.textContent = 'Try another video'; nv.onclick = () => go('golf-video');
     row.append(nv); p.append(row);
-    if (!a.videoUrl) p.append(el('p', 'note', 'Restored from your last visit. The 3D swing and numbers are kept on this device, the video itself is not.'));
+    videoNote(p);
+  }
+  function videoNote(p) {
+    const a = S.a, d = el('p', 'note');
+    if (a.videoUrl) {
+      d.textContent = (a.videoKept ? 'Your video is kept on this device only (never uploaded), so it is here next time. ' : '') + (a.videoNote ? a.videoNote + ' ' : '') + 'It plays in step with the 3D swing; tap it to make it bigger. ';
+      if (a.videoKept) { const rm = el('button', 'linkbtn', 'Remove video from this device'); rm.type = 'button'; rm.onclick = removeVideo; d.append(rm); }
+    } else d.textContent = a.videoNote || 'The 3D swing and numbers are kept on this device. Upload the clip again to see it alongside.';
+    p.append(d);
   }
   function momentBtn(id) {
     const k = KEY_POSITIONS.find(x => x.id === id) || KEY_POSITIONS[4];
@@ -447,6 +495,7 @@ export function initVideo(ctx) {
     const next = el('button', 'btn'); next.type = 'button'; next.textContent = 'Next'; next.disabled = i >= KEY_POSITIONS.length - 1; next.onclick = () => go('golf-video-pos-' + KEY_POSITIONS[i + 1].id);
     const play = el('button', 'btn cta'); play.type = 'button'; play.textContent = 'Play from here'; play.onclick = () => { clock.setSpeed(0.25); clock.play(); };
     row.append(prev, next, play); p.append(row);
+    videoNote(p);
     p.append(el('p', 'kbd', 'Back returns to the full swing. Drag the 3D view to see this position from any side.'));
   }
 

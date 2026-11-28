@@ -197,6 +197,8 @@ progress{width:100%;height:10px;accent-color:var(--click)}
 .tips{margin:0;padding-left:18px;color:var(--muted);font-size:14px;display:grid;gap:4px}
 .pip{position:absolute;right:8px;top:48px;width:min(24%,190px);border-radius:10px;border:2px solid rgba(255,255,255,.85);background:#000;z-index:2;box-shadow:0 4px 14px rgba(0,0,0,.3)}
 .pip[hidden]{display:none}
+.pip{cursor:zoom-in;transition:width .2s}.pip.big{width:min(52%,440px);cursor:zoom-out}
+.linkbtn{border:0;background:none;padding:0;color:var(--click);font:inherit;font-weight:600;text-decoration:underline;cursor:pointer}
 .legend{display:flex;gap:12px;font-size:13px;color:var(--muted);align-items:center;flex-wrap:wrap}
 .legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:4px;vertical-align:-1px}
 .lead{font-size:17px;font-weight:600}
@@ -312,7 +314,7 @@ table.nums tr.rough td{color:var(--muted)}
       <div class="leftcol">
         <div class="drop" id="vidDrop">
           <video id="vidPreview" controls muted playsinline hidden></video>
-          <div class="hint" id="vidDropHint">Drop a swing video here, or choose one below. It stays on your device: the pose model runs in this page.</div>
+          <div class="hint" id="vidDropHint">Drop a swing video here, or choose one below. It stays on your device: the pose model runs in this page, and the clip is kept only in this browser so you can watch it beside the 3D swing later.</div>
           <div class="btnrow" style="justify-content:center">
             <label class="btn cta filebtn"><svg class="i" viewBox="0 0 24 24"><path d="M12 16V4m-5 5 5-5 5 5M5 20h14"/></svg>Choose a video<input type="file" id="vidFile" accept="video/*"></label>
             <button class="btn" id="vidSampleFace" type="button">Sample: face-on</button>
