@@ -340,6 +340,7 @@ table.nums tr.rough td{color:var(--muted)}
         <progress id="vidProg" max="1" value="0" hidden></progress>
         <div class="status" id="vidStatus" aria-live="polite"></div>
         <p class="note">Tracking takes about 10 to 60 seconds depending on your device. Only measurements (never the video) go to Claude, and only when you ask.</p>
+        <p class="kbd">Pose tracking by <a href="https://github.com/google-ai-edge/mediapipe" target="_blank" rel="noopener">MediaPipe Pose Landmarker</a> © Google LLC, used under the <a href="lib/vendor/MEDIAPIPE-LICENSE.txt" target="_blank" rel="noopener">Apache License 2.0</a> (<a href="lib/vendor/MEDIAPIPE-NOTICE.txt" target="_blank" rel="noopener">notice</a>).</p>
       </div>
     </div>
   </section>
@@ -350,7 +351,7 @@ table.nums tr.rough td{color:var(--muted)}
       <div class="leftcol">
         <div class="stageslot" data-slot="vidplay"><div class="camrow" id="vidCams"></div><video class="pip" id="vidPip" muted playsinline hidden></video><div class="ovrow" id="vidOv"></div><div class="hud" id="vidHud"></div></div>
         <div id="barSlot3"></div>
-        <div class="legend"><span><i style="background:#d8692e"></i>You (orange) and your hand path</span><span><i style="background:#5aa9ff"></i>Ideal swing and its hand path</span></div>
+        <div class="legend"><span><i style="background:#d8692e"></i>You (orange) and your hand path</span><span><i style="background:#5aa9ff"></i>Ideal swing and its hand path</span><span>Pose: <a href="lib/vendor/MEDIAPIPE-NOTICE.txt" target="_blank" rel="noopener">MediaPipe</a>, Apache 2.0</span></div>
       </div>
       <div class="panel" id="vidPanel"></div>
     </div>

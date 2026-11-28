@@ -1,0 +1,18 @@
+MediaPipe Tasks Vision (@mediapipe/tasks-vision 0.10.34) and the
+MediaPipe Pose Landmarker (full) model
+Copyright Google LLC
+
+Used by Fix my swing (lib/posevideo.js) to track body landmarks in the page.
+Files, redistributed unmodified (the model is base64-encoded only so the
+artifact host will serve it):
+  lib/vendor/mediapipe/vision_bundle.mjs
+  lib/vendor/mediapipe/wasm/vision_wasm_internal.js
+  lib/vendor/mediapipe/wasm/vision_wasm_internal.wasm
+  lib/vendor/mediapipe/models/pose_landmarker_full.b64.txt
+
+Licensed under the Apache License, Version 2.0 (see MEDIAPIPE-LICENSE.txt in
+this folder, or https://www.apache.org/licenses/LICENSE-2.0).
+Source: https://github.com/google-ai-edge/mediapipe
+Unless required by applicable law or agreed to in writing, software
+distributed under the License is distributed on an "AS IS" BASIS, WITHOUT
+WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
