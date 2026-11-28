@@ -248,6 +248,7 @@ Rules:
 - Find the root cause: if one fault causes another (e.g. a sway leading to hanging back), lead with the cause.
 - At most 3 faults, most important first. If the swing is solid, say so and give fewer.
 - Plain words a weekend golfer understands. Say what it does to the ball (e.g. slice, fat, thin, pull).
+- Never name or compare the student to a specific real golfer. Describe the motion itself.
 - "moment" must be one of: address, p3, top, p6, impact, finish.
 
 Reply with ONLY this JSON:
