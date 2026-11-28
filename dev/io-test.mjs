@@ -1,0 +1,96 @@
+// Export / import of built sims, with a mocked Claude: node dev/io-test.mjs <out-dir>
+// Checks: a build records its request, prompt and model tier; the export holds the spec exactly as
+// Claude wrote it plus the current moment and camera; an export (or a bare spec) imports and opens
+// at the exported moment; a failed build keeps Claude's raw answer for copying; bad input is refused.
+import { createRequire } from 'module'; const { chromium } = createRequire(import.meta.url)('playwright');
+import http from 'http'; import fs from 'fs'; import path from 'path'; import url from 'url';
+const root = path.resolve(path.dirname(url.fileURLToPath(import.meta.url)), '..');
+const out = process.argv[2] || '/tmp/io-test'; fs.mkdirSync(out, { recursive: true });
+const spec = JSON.parse(fs.readFileSync(path.join(root, 'dev/specs/jumpshot-test.json'), 'utf8'));
+const types = { js: 'text/javascript', html: 'text/html' };
+const srv = http.createServer((req, res) => { const p = path.join(root, decodeURIComponent(req.url.split('?')[0].split('#')[0])); fs.readFile(p, (e, d) => { if (e) { res.writeHead(404); res.end(); return; } res.writeHead(200, { 'content-type': types[p.split('.').pop()] || 'application/octet-stream' }); res.end(d); }); }).listen(0);
+const b = await chromium.launch({ args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'] });
+const ctx = await b.newContext({ viewport: { width: 1280, height: 900 }, permissions: ['clipboard-read', 'clipboard-write'] });
+const pg = await ctx.newPage();
+const errs = []; pg.on('pageerror', e => { errs.push(e.message); console.log('pageerror:', e.message); });
+await pg.addInitScript(([s]) => {
+  window.__saved = [];
+  window.__prompts = [];
+  const sample = async input => { window.__prompts.push(JSON.stringify(input)); return { text: 'ok', truncated: false }; };
+  sample.json = async (prompt, opts) => {
+    if (/BREAK ME/.test(prompt)) { opts.onText({ text: 'Sure! Here is the sim: {"title": "half', delta: '' }); throw Object.assign(new Error('no JSON'), { code: 'invalid_json', text: 'Sure! Here is the sim: {"title": "half' }); }
+    if (/ONE KEY/.test(prompt)) return { title: 'Too short', keyframes: [{ t: 0 }] };
+    opts.onText({ text: JSON.stringify(s), delta: '' }); return JSON.parse(JSON.stringify(s));
+  };
+  const downloads = { save: async f => { window.__saved.push(f); return { status: 'saved' }; } };
+  window.claude = { use: async name => name === 'sample' ? sample : name === 'downloads' ? downloads : null };
+}, [spec]);
+let fail = 0; const check = (name, ok, extra = '') => { console.log(ok ? 'ok  ' : 'FAIL', name, extra); if (!ok) fail++; };
+const base = `http://localhost:${srv.address().port}/local.html`;
+await pg.goto(base + '#build'); await pg.waitForTimeout(1500);
+
+// build, then export
+await pg.fill('#ask', 'a jump shot'); await pg.click('#askBtn'); await pg.waitForTimeout(1500);
+check('build opens the sim', await pg.evaluate(() => location.hash) === '#sim-1');
+await pg.keyboard.press('p'); await pg.evaluate(() => window.__sf.seek(0.9)); await pg.waitForTimeout(300);
+await pg.click('#simCams button >> nth=2'); await pg.waitForTimeout(1100);
+await pg.click('#simPanel details.io summary'); await pg.waitForTimeout(200);
+const ex = JSON.parse(await pg.$eval('#simPanel details.io textarea', e => e.value));
+check('export kind', ex.kind === 'sportifacts-sim' && ex.version === 1);
+check('export has the request', ex.build.request === 'a jump shot');
+check('export has the full prompt', /USER REQUEST: a jump shot/.test(ex.build.prompt) && /JOINT ANGLES/.test(ex.build.prompt));
+check('export has the model tier and build time', ex.build.modelTier === 'default' && !!Date.parse(ex.build.builtAt));
+check('export spec is exactly what Claude wrote', JSON.stringify(ex.spec) === JSON.stringify(spec));
+check('export has the moment and camera', Math.abs(ex.view.time - 0.9) < 0.01 && ex.view.camera === 'front' && ex.view.cameraPos.length === 3, JSON.stringify(ex.view));
+await pg.click('#simPanel details.io button:has-text("Copy JSON")'); await pg.waitForTimeout(300);
+const clip = await pg.evaluate(() => navigator.clipboard.readText());
+check('copy puts the export on the clipboard', JSON.parse(clip).build.request === 'a jump shot', await pg.$eval('#simPanel details.io .status', e => e.textContent));
+await pg.click('#simPanel details.io button:has-text("Download")'); await pg.waitForTimeout(300);
+const saved = await pg.evaluate(() => window.__saved.map(f => ({ filename: f.filename, n: f.data.length })));
+check('download saves a .json file', saved.length === 1 && saved[0].filename === 'sportifacts-' + spec.title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '') + '.json', JSON.stringify(saved));
+await pg.locator('#simPanel').screenshot({ path: out + '/export.png' });
+await pg.fill('#simPanel .chat textarea', 'What should I notice?'); await pg.keyboard.press('Enter'); await pg.waitForTimeout(500);
+const chatPrompt = await pg.evaluate(() => window.__prompts.at(-1) || '');
+check('chat sees the sim but not the build details', /CURRENT SIM JSON/.test(chatPrompt) && !/_meta|USER REQUEST/.test(chatPrompt));
+
+// the example exports too, with its request
+await pg.evaluate(() => { location.hash = 'sim-0'; }); await pg.waitForTimeout(800);
+await pg.click('#simPanel details.io summary'); await pg.waitForTimeout(200);
+const ex0 = JSON.parse(await pg.$eval('#simPanel details.io textarea', e => e.value));
+check('example export names its request', /Tennis serve/.test(ex0.build.request) && Array.isArray(ex0.spec.keyframes));
+
+// import the export: opens at the same instant and camera
+await pg.evaluate(() => { location.hash = 'build'; }); await pg.waitForTimeout(500);
+await pg.click('details.io:has(#impText) summary');
+await pg.fill('#impText', clip); await pg.click('#impBtn'); await pg.waitForTimeout(1500);
+check('import opens a new sim', await pg.evaluate(() => location.hash) === '#sim-2');
+check('import opens at the exported moment', Math.abs(await pg.evaluate(() => window.__sf.spec.t) - 0.9) < 0.02);
+const cam = await pg.evaluate(() => window.__sf.stage.camera.position.toArray().map(n => +n.toFixed(3)));
+check('import restores the camera', JSON.stringify(cam) === JSON.stringify(ex.view.cameraPos), JSON.stringify(cam));
+const stored = await pg.evaluate(() => JSON.parse(localStorage.getItem('sf.sims')));
+check('import keeps the build details', stored.length === 2 && stored[1]._meta.request === 'a jump shot' && !!stored[1]._meta.importedAt);
+await pg.locator('.stageslot[data-slot=sim]').screenshot({ path: out + '/imported.png' });
+
+// bare spec inside a code fence, bad input
+await pg.evaluate(() => { location.hash = 'build'; }); await pg.waitForTimeout(500);
+await pg.fill('#impText', 'Here you go:\n```json\n' + JSON.stringify(spec) + '\n```'); await pg.click('#impBtn'); await pg.waitForTimeout(1200);
+check('a bare spec imports', await pg.evaluate(() => location.hash) === '#sim-3');
+await pg.evaluate(() => { location.hash = 'build'; }); await pg.waitForTimeout(500);
+for (const [name, text, re] of [['not JSON', 'hello', /not JSON/], ['no keyframes', '{"title":"x"}', /keyframes/], ['one keyframe', '{"keyframes":[{"t":0}]}', /two keyframes/], ['refusal', '{"refusal":true,"keyframes":[]}', /declined/]]) {
+  await pg.fill('#impText', text); await pg.click('#impBtn'); await pg.waitForTimeout(200);
+  const m = await pg.$eval('#impStatus', e => e.textContent);
+  check(`import refuses ${name}`, re.test(m) && await pg.evaluate(() => location.hash) === '#build', JSON.stringify(m));
+}
+await pg.locator('[data-screen=build] .panel >> nth=0').screenshot({ path: out + '/import.png' });
+
+// failed builds keep the raw answer
+for (const [q, want] of [['BREAK ME', r => r.reply.includes('"half') && r.spec === null], ['ONE KEY', r => r.spec && r.spec.title === 'Too short']]) {
+  await pg.fill('#ask', q); await pg.click('#askBtn'); await pg.waitForTimeout(500);
+  check(`"${q}" offers the raw answer`, await pg.$eval('#askDebug', e => !e.hidden));
+  await pg.click('#askRawBtn'); await pg.waitForTimeout(200);
+  const r = JSON.parse(await pg.evaluate(() => navigator.clipboard.readText()));
+  check(`"${q}" copy holds request, prompt and answer`, r.kind === 'sportifacts-failed-build' && r.build.request === q && /USER REQUEST/.test(r.build.prompt) && want(r), r.error);
+}
+check('failed builds add no sim', (await pg.evaluate(() => JSON.parse(localStorage.getItem('sf.sims')))).length === 3);
+check('no page errors', errs.length === 0);
+await b.close(); srv.close(); process.exit(fail ? 1 : 0);

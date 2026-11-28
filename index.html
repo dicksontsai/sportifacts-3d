@@ -178,6 +178,11 @@ svg.i{width:1.15em;height:1.15em;flex:none;stroke:currentColor;fill:none;stroke-
 textarea{width:100%;min-height:96px;border:1.5px solid var(--line);border-radius:12px;padding:12px;font:inherit;background:var(--panel);color:var(--ink);resize:vertical}
 .status{font-size:14px;color:var(--muted);white-space:pre-wrap;max-height:140px;overflow:auto;font-variant-numeric:tabular-nums}
 .err{color:var(--bad);font-weight:600}
+details.io{border-top:1px solid var(--line);padding-top:12px}
+details.io>summary{cursor:pointer;font-weight:700;color:var(--click);width:fit-content;padding:4px 0}
+.iobody{display:flex;flex-direction:column;gap:10px;padding-top:8px}
+details.io textarea{font:12px/1.4 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;min-height:0}
+details.io .btn{padding:9px 14px;font-size:15px}
 .kbd{font-size:12px;color:var(--muted)}
 @media (prefers-reduced-motion:reduce){.card{transition:none}}
 /* fix my swing */
@@ -361,7 +366,17 @@ table.nums tr.rough td{color:var(--muted)}
         <div class="chips" id="askEx"></div>
         <div class="btnrow"><button class="btn cta" id="askBtn" type="button">Build it</button><button class="btn ghost" id="stopBtn" type="button" hidden>Stop</button></div>
         <div class="status" id="askStatus" aria-live="polite"></div>
+        <div class="btnrow" id="askDebug" hidden><button class="btn ghost" id="askRawBtn" type="button">Copy what Claude wrote</button></div>
         <div class="group"><h3>Ready to play</h3><div class="pos" id="simList"></div></div>
+        <details class="io">
+          <summary>Import a sim</summary>
+          <div class="iobody">
+          <p class="note">Load a sim that was exported from a sim's page (or any sim JSON) to play it here and see exactly what someone else saw. It is kept with your other sims on this device.</p>
+          <textarea id="impText" rows="4" spellcheck="false" aria-label="Sim JSON to import" placeholder="Paste the exported JSON here"></textarea>
+          <div class="btnrow"><button class="btn" id="impBtn" type="button">Load it</button><label class="btn ghost filebtn">Choose a .json file<input type="file" id="impFile" accept=".json,application/json,text/plain"></label></div>
+          <div class="status" id="impStatus" aria-live="polite"></div>
+          </div>
+        </details>
       </div>
       <div class="panel" style="max-height:none">
         <h3>How it works</h3>

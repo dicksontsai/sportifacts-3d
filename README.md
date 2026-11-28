@@ -15,6 +15,7 @@
 | `lib/posevideo.js` | Video in: runs the MediaPipe Pose Landmarker on every frame of an uploaded clip (in the page, nothing uploaded) and cleans the track |
 | `lib/retarget.js` | Pose track to the 3D athlete: converts landmarks to scene space for a given camera angle (and says which axes that camera can actually see), then poses the Figure bone by bone |
 | `lib/specplayer.js` | Plays a JSON "sim spec" (keyframed joints, props, ball path, coaching moments) and holds the prompt Claude uses to write one |
+| `lib/simio.js` | Export and import of sim specs for debugging: an export is the spec exactly as Claude wrote it, plus the request, the full prompt, the model tier and the moment and camera the viewer was on. `node dev/io-test.mjs` checks it with a mocked Claude |
 | `sims/golf/` | Golf Swing Lab: researched data, ball physics and chance model, swing-plane swing model, props, scene |
 | `sims/premier/` | The premier lineup shown in the hub carousel: `index.js` is the registry, one file per hand-researched spec. Premier sims are read-only (chat answers questions, nothing is rebuilt or saved); `draft: true` keeps one out of the carousel while it is built |
 | `sims/custom/examples.js` | A hand-written tennis serve spec in the same format Claude produces |

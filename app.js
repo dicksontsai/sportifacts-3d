@@ -6,10 +6,11 @@ import { Clock } from './lib/timeline.js';
 import { PlaybackBar } from './lib/playback.js';
 import { SpecScene, sanitizeSpec, specPrompt, SPEC_FORMAT } from './lib/specplayer.js';
 import { SimChat } from './lib/chat.js';
+import { buildMeta, bareSpec, packSim, packFailure, unpackSim, exportName } from './lib/simio.js';
 import { GolfScene } from './sims/golf/scene.js';
 import { CLUBS, TERRAINS, SLOPES, SEVERITY, PLAYERS, PUTT_FT, POSITIONS, CLUB_SETUP, SLOPE_SETUP, SHAPES, trajFor, shapingAllowed, clubById, terrainById, YD, IN } from './sims/golf/data.js';
 import { odds, baseLaunch, expected } from './sims/golf/physics.js';
-import { TENNIS_SERVE } from './sims/custom/examples.js';
+import { TENNIS_SERVE, TENNIS_SERVE_REQUEST } from './sims/custom/examples.js';
 import { PREMIER } from './sims/premier/index.js';
 import { initVideo } from './video-screen.js';
 
@@ -495,25 +496,31 @@ function showBuild() {
 }
 function renderSimList() {
   const l = $('#simList'); l.textContent = '';
-  S.sims.forEach((s, i) => { const b = el('button'); b.type = 'button'; b.append(el('span', 'pid', s.sport || 'Sim'), el('span', 'pn', s.title), el('span', 'muted', i === 0 ? 'Example, built with Claude' : 'Built with Claude')); b.onclick = () => go('sim-' + i); const li = el('li'); li.append(b); l.append(li); });
+  S.sims.forEach((s, i) => { const b = el('button'); b.type = 'button'; b.append(el('span', 'pid', s.sport || 'Sim'), el('span', 'pn', s.title), el('span', 'muted', i === 0 ? 'Example, built with Claude' : simMeta(i) && simMeta(i).importedAt ? 'Imported' : 'Built with Claude')); b.onclick = () => go('sim-' + i); const li = el('li'); li.append(b); l.append(li); });
 }
+let lastFail = null; // the last build that gave no usable sim, kept so its raw answer can be copied for debugging
 $('#askBtn').onclick = async () => {
   const q = $('#ask').value.trim(); const st = $('#askStatus');
   if (!q) { st.textContent = 'Describe a motion first, or tap an example.'; return; }
   const sample = await sampler(); if (!sample) { st.textContent = 'Claude is not reachable from this view.'; return; }
-  abortCtl = new AbortController(); $('#askBtn').disabled = true; $('#stopBtn').hidden = false;
+  abortCtl = new AbortController(); $('#askBtn').disabled = true; $('#stopBtn').hidden = false; $('#askDebug').hidden = true; lastFail = null;
   st.className = 'status'; st.textContent = 'Thinking… Claude is working out the biomechanics.';
+  const prompt = specPrompt(q), modelTier = 'default'; let reply = '', raw;
   try {
-    const raw = await sample.json(specPrompt(q), { modelTier: 'default', signal: abortCtl.signal, onText: ({ text }) => { st.textContent = `Writing the keyframes… ${text.length.toLocaleString()} characters so far.`; } });
+    raw = await sample.json(prompt, { modelTier, signal: abortCtl.signal, onText: ({ text }) => { reply = text; st.textContent = `Writing the keyframes… ${text.length.toLocaleString()} characters so far.`; } });
     const clean = sanitizeSpec(raw);
+    raw._meta = buildMeta({ request: q, prompt, modelTier, replyChars: reply.length });
     S.rawSims.push(raw); store.set('sf.sims', S.rawSims.slice(-8));
     S.sims.push(clean); st.textContent = `Built "${clean.title}".`;
     renderSimList(); go('sim-' + (S.sims.length - 1));
   } catch (e) {
     st.className = e && e.code === 'refused' ? 'status' : 'status err';
     st.textContent = e && e.code === 'not_granted' ? 'Claude was not allowed for this page, so nothing was built.' : e && e.code === 'cancelled' ? 'Stopped.' : e && e.code === 'rate_limited' ? 'Claude is busy. Wait a minute and try again.' : e && e.code === 'invalid_json' ? 'Claude\'s answer was not a usable sim. Try again, or describe the motion more simply.' : (e && e.message) || 'Something went wrong building the sim.';
+    const text = (e && typeof e.text === 'string' && e.text) || reply;
+    if ((text || raw !== undefined) && !(e && ['refused', 'cancelled', 'not_granted', 'rate_limited'].includes(e.code))) { lastFail = packFailure({ request: q, prompt, modelTier, error: st.textContent, reply: text, raw }); $('#askDebug').hidden = false; $('#askRawBtn').textContent = 'Copy what Claude wrote'; }
   } finally { $('#askBtn').disabled = false; $('#stopBtn').hidden = true; }
 };
+$('#askRawBtn').onclick = async () => { if (!lastFail) return; $('#askRawBtn').textContent = (await copyText(JSON.stringify(lastFail, null, 1))) ? 'Copied' : 'Copying is blocked in this view'; };
 $('#stopBtn').onclick = () => abortCtl && abortCtl.abort();
 
 function showPremier(id) { showSim(null, PREMIER_SPECS[id], id); }
@@ -525,6 +532,7 @@ function showSim(i, s = S.sims[i], premier = null) {
   camRow($('#simCams'), [...best, 'side', 'right', 'front', 'behind', 'overhead'], false);
   curCam = best[0] || s.camera.view; stage.goTo(curCam, { instant: true }); $('#simCams')._sync();
   clock.seek(0); clock.setSpeed(1); clock.play();
+  if (S.openView && !premier) { applyView(S.openView); S.openView = null; }
   const p = $('#simPanel'); p.textContent = '';
   const head = el('div'); head.append(el('span', 'eyebrow', premier ? `${s.sport} · Premier` : s.sport || 'Sim'), el('h2', null, s.title)); p.append(head);
   if (s.summary) p.append(el('p', null, s.summary));
@@ -534,8 +542,60 @@ function showSim(i, s = S.sims[i], premier = null) {
   if (s.sources.length) p.append(el('p', 'note', 'Based on: ' + s.sources.join('; ')));
   if (premier) p.append(el('p', 'note', 'Premier example: hand-checked against the sources above. You can ask Claude anything about it; the sim itself stays as it is and nothing you ask is saved.'));
   else p.append(el('p', 'note', (i === 0 ? 'This example is one unedited Build with Claude answer, so it shows what you can expect. ' : '') + 'Built by Claude from its own knowledge. Treat the numbers as a well-informed sketch, not measured data.'));
+  if (!premier) p.append(exportBox(i));
   const c = premier ? premierChat() : simChat(); c.setKey(premier ? 'premier-' + premier : 'sim-' + i); p.insertBefore(c.el, p.children[s.summary ? 2 : 1] || null);
 }
+
+// ---------- export / import (debugging a sim that looks wrong) ----------
+async function copyText(text, ta) {
+  try { await navigator.clipboard.writeText(text); return true; } catch { }
+  try { // sandboxed frames often block the async clipboard; the old selection copy still works there
+    const t = ta || Object.assign(el('textarea'), { value: text }); if (!ta) { t.style.cssText = 'position:fixed;opacity:0;pointer-events:none'; document.body.append(t); }
+    t.focus(); t.select(); const ok = document.execCommand('copy'); if (!ta) t.remove(); return ok;
+  } catch { return false; }
+}
+// Saving a file from inside claude.ai goes through the page's "downloads" capability; a plain page uses a normal browser download.
+const hosted = !!(window.claude && window.claude.use); let downloads; // undefined = not asked yet, null = unavailable here
+const downloader = () => downloads !== undefined ? Promise.resolve(downloads) : (hosted ? window.claude.use('downloads').catch(() => null) : Promise.resolve(null)).then(d => (downloads = d || null));
+async function saveFile(filename, text) {
+  if (downloads) { await downloads.save({ filename, data: text }); return; }
+  if (hosted) throw Object.assign(new Error('unavailable'), { code: 'unavailable' });
+  const a = el('a'); a.href = URL.createObjectURL(new Blob([text], { type: 'application/json' })); a.download = filename; document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+}
+const r3 = v => v.toArray().map(n => +n.toFixed(3));
+/** Where the viewer is right now, so whoever opens the export sees the same instant from the same angle. */
+function viewNow() { const m = bar.currentMark(); return { time: +clock.t.toFixed(3), speed: clock.speed, moment: m ? m.label : null, camera: curCam, cameraPos: r3(stage.camera.position), cameraTarget: r3(stage.controls.target) }; }
+function applyView(v) {
+  const t = Number(v.time); if (Number.isFinite(t)) { clock.pause(); clock.seek(Math.min(Math.max(0, t), spec.duration)); }
+  const ok = a => Array.isArray(a) && a.length === 3 && a.every(n => Number.isFinite(n) && Math.abs(n) < 1e4);
+  if (ok(v.cameraPos) && ok(v.cameraTarget)) { stage.goTo({ pos: v.cameraPos, target: v.cameraTarget }, { instant: true }); curCam = typeof v.camera === 'string' && stage.presets[v.camera] && String(v.cameraPos) === String(stage.presets[v.camera].pos.map(n => +n.toFixed(3))) ? v.camera : null; $('#simCams')._sync(); }
+}
+function exportBox(i) {
+  const d = el('details', 'io'); d.append(el('summary', null, 'Export this sim'));
+  const note = el('p', 'note', 'For debugging a sim that looks wrong. The export is the JSON Claude wrote, unedited, with the request and the full prompt that produced it, plus the moment and camera angle you are on now. The exact model is not shown to this page, so the export records the model tier that was asked for.');
+  const ta = el('textarea'); ta.readOnly = true; ta.rows = 7; ta.spellcheck = false; ta.setAttribute('aria-label', 'Sim export, JSON');
+  const st = el('div', 'status'); st.setAttribute('aria-live', 'polite');
+  const fill = () => (ta.value = JSON.stringify(packSim(rawSim(i), { view: viewNow(), meta: simMeta(i) }), null, 1));
+  const copy = el('button', 'btn', 'Copy JSON'), save = el('button', 'btn', 'Download .json'); copy.type = save.type = 'button'; save.hidden = hosted;
+  downloader().then(dl => { save.hidden = hosted && !dl; });
+  copy.onclick = async () => { const t = fill(); if (await copyText(t, ta)) st.textContent = `Copied ${t.length.toLocaleString()} characters. Paste it wherever you report the problem.`; else { ta.focus(); ta.select(); st.textContent = 'Copying is blocked in this view. The text below is selected: press Ctrl+C (or ⌘C) to copy it.'; } };
+  save.onclick = async () => { const t = fill(); try { await saveFile(exportName(S.sims[i].title), t); st.textContent = 'Saved.'; } catch (e) { st.textContent = e && e.code === 'declined' ? 'Not saved.' : 'Saving a file is not available in this view. Use Copy JSON instead.'; } };
+  d.addEventListener('toggle', () => { if (d.open) fill(); });
+  const row = el('div', 'btnrow'); row.append(copy, save);
+  const body = el('div', 'iobody'); body.append(note, row, st, ta); d.append(body);
+  return d;
+}
+function importSim(text) {
+  const st = $('#impStatus');
+  try {
+    const { raw, view } = unpackSim(text); const clean = sanitizeSpec(raw);
+    S.rawSims.push(raw); store.set('sf.sims', S.rawSims.slice(-8)); S.sims.push(clean);
+    st.className = 'status'; st.textContent = `Loaded "${clean.title}".`; $('#impText').value = '';
+    renderSimList(); S.openView = view; go('sim-' + (S.sims.length - 1));
+  } catch (e) { st.className = 'status err'; st.textContent = e.code === 'refused' ? 'That file holds a declined request, not a sim.' : e.message; }
+}
+$('#impBtn').onclick = () => importSim($('#impText').value);
+$('#impFile').onchange = async e => { const f = e.target.files[0]; e.target.value = ''; if (!f) return; if (f.size > 1e6) { $('#impStatus').className = 'status err'; $('#impStatus').textContent = 'That file is too large to be a sim export.'; return; } importSim(await f.text()); };
 
 // ---------- Ask Claude chat (one per scene type; history resets when the scene changes) ----------
 let _golfChat = null, _simChat = null;
@@ -562,12 +622,14 @@ function golfChat() {
 }
 const curSim = () => { const i = +(route.match(/^sim-(\d+)$/) || [])[1]; return Number.isFinite(i) ? i : null; };
 const rawSim = i => i === 0 ? TENNIS_SERVE : S.rawSims[i - 1];
+const EXAMPLE_META = { request: TENNIS_SERVE_REQUEST, note: 'Built-in example: one unedited Build with Claude answer to this request.' };
+const simMeta = i => i === 0 ? EXAMPLE_META : (rawSim(i) && rawSim(i)._meta) || null;
 function simNow() { const m = bar.currentMark(); return `${clock.t.toFixed(2)} s${m ? `, at or after "${m.label}"` : ''}`; }
 function simContext() {
   const i = curSim(), s = S.sims[i];
   return `A sim built by Claude: "${s.title}" (${s.sport || 'sport'}). Duration ${s.duration} s. The viewer is at ${simNow()}.
 CURRENT SIM JSON:
-${JSON.stringify(rawSim(i))}`;
+${JSON.stringify(bareSpec(rawSim(i)))}`;
 }
 function setSim(i, raw) {
   const clean = sanitizeSpec(raw);
@@ -581,7 +643,8 @@ function simChat() {
     suggestions: () => ['What should I notice at this moment?', 'Which part of this is least realistic?', 'Show it in slower, more detailed steps'],
     onSim: raw => {
       const i = curSim(); if (i == null) return { ok: false, error: 'no sim open' };
-      const prev = rawSim(i);
+      const prev = rawSim(i), pm = simMeta(i);
+      if (raw && typeof raw === 'object') raw._meta = { ...(pm || {}), chatEdits: ((pm && pm.chatEdits) || 0) + 1, editedAt: new Date().toISOString() }; // keep how it was built, and say chat has changed it since
       let ni; try { ni = setSim(i, raw); } catch (e) { return { ok: false, error: e.message }; }
       _simChat.key = 'sim-' + ni; // keep the conversation going on the rebuilt sim
       if (ni !== i) go('sim-' + ni); else showSim(i);
