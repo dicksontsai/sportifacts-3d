@@ -4,9 +4,18 @@
 // Hands and club ride a tilted plane that contains the target line and the
 // golfer's hub (base of the neck). In that plane a lead-arm angle (phiA) and a
 // club angle (phiC) describe a double pendulum: phi = 0 points down the plane at
-// the ball, positive = backswing. At address and impact the hands are SOLVED so
-// the clubhead sits exactly at the ball, from the body pose at that moment, so a
-// change in posture, ball position or lie changes the whole swing consistently.
+// the ball, positive = backswing.
+//
+// Address and impact are SOLVED, not drawn. The club sits behind the ball at its
+// lie angle, which fixes where the grip is; the golfer then stands and bends from
+// the hips by whatever lets a straight lead arm hang to that grip. At impact the
+// body settles until the straight lead arm reaches the (higher, more forward)
+// grip again. So a change of club, ball position, lie or slope changes the whole
+// posture consistently. The positions in between (P2..P6, P8..P10) are written as
+// hand positions and shaft directions a coach would recognise and converted into
+// the plane channels once, when the swing is built. All of this runs once per
+// setup; each animation frame is only interpolation, two-bone IK and a few
+// vector projections.
 //
 // Rig frame: ball at the origin, target along +X, golfer on the -Z side facing +Z.
 import { THREE } from '../../lib/stage.js';
@@ -16,6 +25,16 @@ import { sidehillFace, idealAim, idealPutt } from './physics.js';
 import { DIMS } from '../../lib/figure.js';
 const LEG_Y = DIMS.thigh + DIMS.shin + DIMS.ankleH - DIMS.hipY; // hips over straight legs
 const ARM = DIMS.upper + DIMS.fore; // shoulder to wrist, straight
+// How the hands hold the club. The wrist joint is not on the shaft: the hand wraps the grip a few
+// cm below the wrist, so the arm reaches the grip point with that much to spare.
+export const BUTT = 0.055;   // butt of the grip to the middle of the lead hand
+export const GAP = 0.07;     // lead-hand grip point to trail-hand grip point (overlapping grip)
+const HAND = 0.075;          // wrist joint to the middle of the grip it holds
+const REACH = ARM * 0.995 + HAND; // shoulder to grip point with the arm straight but not locked
+const RMAX = ARM * 0.999 + HAND;
+const PRO = 0.045;            // how far the trail shoulder blade can slide toward the grip (protraction)
+const RMAX_T = RMAX + PRO;
+const LPRO = 0.03;           // the lead shoulder is drawn toward the club by its pull through impact
 
 const D2R = Math.PI / 180, V = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z);
 const PRE = 1.0; // seconds at address before the takeaway
@@ -73,33 +92,10 @@ function planeBasis(C, HT) {
 }
 const dirOf = (B, phi) => B.e2.clone().multiplyScalar(-Math.cos(phi * D2R)).add(B.e1.clone().multiplyScalar(-Math.sin(phi * D2R)));
 
-/** Solve the hands so the clubhead reaches HT: returns {phiA, a, phiC, beta}. */
-function solveHands(C, HT, B, Lg, delta, handsX) {
-  const sol = phi => {
-    const u = dirOf(B, phi);
-    const P = C.clone().sub(B.n.clone().multiplyScalar(delta)).sub(HT);
-    const pu = P.dot(u), disc = pu * pu - P.lengthSq() + Lg * Lg;
-    if (disc < 0) return null;
-    const a = -pu - Math.sqrt(disc);
-    const hands = C.clone().add(u.multiplyScalar(a)).sub(B.n.clone().multiplyScalar(delta));
-    return { a, hands };
-  };
-  let lo = -40, hi = 40, best = null;
-  for (let i = 0; i < 40; i++) {
-    const mid = (lo + hi) / 2, s = sol(mid); if (!s) { hi = mid; continue; }
-    best = { phi: mid, ...s };
-    if (s.hands.x > handsX) lo = mid; else hi = mid; // smaller phi -> hands further toward target
-  }
-  const v = HT.clone().sub(best.hands).normalize();
-  const beta = v.dot(B.n);
-  const phiC = Math.atan2(-v.dot(B.e1), -v.dot(B.e2)) / D2R;
-  return { phiA: best.phi, a: best.a, phiC, beta, hands: best.hands };
-}
-
 /** Build the swing. fig: Figure (used to measure the hub for a pose). */
 export function buildSwing(setup, fig) {
   const P = setupPlan(setup), club = P.club;
-  const Lfull = club.len, Lg = Lfull - 0.045 - P.gripDown; // lead-hand grip point to hosel
+  const Lfull = club.len, Lg = Lfull - BUTT - P.gripDown; // lead-hand grip point to hosel
   const lieY = ballLie(setup);
   const isD = club.type === 'driver', isW = club.type === 'wood' || club.type === 'hybrid', wedge = club.type === 'wedge';
   const bunker = setup.terrain === 'gsbunker';
@@ -112,56 +108,93 @@ export function buildSwing(setup, fig) {
     : setup.terrain === 'tee' ? V(-0.012, lieY - 0.022, -heel)
     : V(-0.012, Math.min(0.004, lieY - 0.017), -heel);
   // hands target x (toward target) at address and impact: shaft lean
-  const hxA = (isD ? -0.03 : isW ? 0.0 : wedge ? 0.05 : P.putt ? 0.02 : 0.035) + P.handsAhead * 0.01 - (bunker ? 0.04 : 0);
+  // at address the hands sit in front of the lead thigh whatever the club, so the shaft leans toward the
+  // target with the ball back (wedges) and slightly away from it with the ball forward (driver)
+  const hxA = Math.min(0.095, (P.putt ? 0.02 : Math.max(-0.11, Math.min(0.06, 0.085 - P.ballPos))) + P.handsAhead * 0.01) - (bunker ? 0.04 : 0);
   const hxI = (isD ? 0.03 : isW ? 0.07 : wedge ? 0.12 : P.putt ? 0.025 : 0.12) + P.handsAhead * 0.012 - (bunker ? 0.05 : 0);
 
-  const tauP = P.tau * 0.58, tauS = P.tau * 0.42;
-  const kneeDrop = (P.putt ? 0.04 : 0.05) + P.knee, hipBack = 0.11 + P.tau * 0.0015;
+  let tauP = P.tau * 0.85, tauS = P.tau * 0.25; // mostly a hip hinge with a fairly straight back
+  let kneeDrop = (P.putt ? 0.04 : 0.06) + P.knee + Math.max(0, P.stance - 0.4) * 0.12; // a wider stance sits lower
+  const hipBack = 0.11 + P.tau * 0.0015;
   const sway = isD ? 0.05 : P.putt ? 0 : 0.05;
 
   // Body pose -> hub (neck base) in rig frame for given stance distance dz
+  const inv = () => fig.root.parent ? new THREE.Matrix4().copy(fig.root.parent.matrixWorld).invert() : new THREE.Matrix4();
   const bodyAt = (pose, dz) => {
     applyBody(fig, P, pose, dz, { tauP, tauS, kneeDrop, hipBack });
-    fig.j.shoulderL.position.set(DIMS.shX, DIMS.shY, -0.01); fig.j.shoulderR.position.set(-DIMS.shX, DIMS.shY, -0.01); // undo any protraction
-    fig.root.updateMatrixWorld(true);
-    const C = fig.j.neck.getWorldPosition(V());
-    if (fig.root.parent) { fig.root.parent.updateMatrixWorld(true); C.applyMatrix4(new THREE.Matrix4().copy(fig.root.parent.matrixWorld).invert()); }
-    return C; // rig coordinates
+    fig.root.updateMatrixWorld(true); if (fig.root.parent) fig.root.parent.updateMatrixWorld(true);
+    return fig.j.neck.getWorldPosition(V()).applyMatrix4(inv()); // rig coordinates
   };
+  const shoulder = side => fig.j['shoulder' + side].getWorldPosition(V()).applyMatrix4(inv());
   const addressPose = { hip: 0, chest: 0, sway: 0, side: P.side, lift: 0, tauK: 1 };
   const impactPose = P.putt ? addressPose : { hip: 40 * P.hipQuiet, chest: (isD ? 20 : 26) * P.hipQuiet, sway: sway * P.hipQuiet, side: P.side + (isD ? 8 : 11), lift: 0.015, tauK: 1 };
   if (bunker) Object.assign(impactPose, { hip: 32, chest: 22, sway: 0.06 });
 
-  // solve stance distance so the lead arm hangs with a natural reach
-  const delta0 = P.putt ? 0.07 : 0.12, aTarget = P.putt ? 0.5 : 0.6;
-  let lo = 0.25, hi = 1.8, dz = 0.9, A0 = null;
-  for (let i = 0; i < 40; i++) {
-    dz = (lo + hi) / 2;
-    const C = bodyAt(addressPose, dz); const B = planeBasis(C, HTa);
-    const s = solveHands(C, HTa, B, Lg, delta0, hxA);
-    if (!s) { hi = dz; continue; }
-    A0 = { ...s, C, B };
-    // reach measured from the lead SHOULDER (not the neck), so the lead arm hangs straight but
-    // never past its length: an over-stretched arm is what lets the hands slide off the grip
-    const shL = fig.j.shoulderL.getWorldPosition(V()); if (fig.root.parent) shL.applyMatrix4(new THREE.Matrix4().copy(fig.root.parent.matrixWorld).invert());
-    const handsA = C.clone().add(dirOf(B, s.phiA).multiplyScalar(s.a)).sub(B.n.clone().multiplyScalar(delta0));
-    const reach = P.putt ? s.a / aTarget * ARM * 0.9 : handsA.distanceTo(shL);
-    if (reach > (P.putt ? ARM * 0.9 : ARM * 0.995)) hi = dz; else lo = dz; // farther away -> more reach needed
+  // ---- address: the club decides where the hands are, the body then stands where the arms reach ----
+  // A club soled behind the ball puts the grip on a known line: the shaft rises at about the
+  // club's lie angle (woods sit a little flatter than their stamped lie), leaning toward the
+  // target by the hands-ahead amount. On a sidehill the sole follows the ground, so the shaft is
+  // flatter with the ball above the feet and more upright with it below.
+  const lieDrop = isD ? 13 : club.type === 'wood' ? 11 : club.type === 'hybrid' ? 7 : P.putt ? 0 : 5;
+  const lamA = (club.lie - lieDrop + (P.ground === 'above' ? -P.deg : P.ground === 'below' ? P.deg : 0)) * D2R;
+  const gripOn = (HT, hx, lam) => { const dx = hx - HT.x, r = Math.sqrt(Lg * Lg - dx * dx); return V(hx, HT.y + r * Math.sin(lam), HT.z - r * Math.cos(lam)); };
+  const GA = gripOn(HTa, hxA, lamA), cdA = HTa.clone().sub(GA).normalize();
+  // Posture is solved, not assumed: the lead arm hangs straight to the grip with the hands a set
+  // distance outside the shoulders (more with longer clubs), and the spine bends from the hips by
+  // whatever that takes. Longer club, higher hands, taller posture; wedge, more bend.
+  const hang = P.putt ? 0.03 : isD ? 0.27 : club.type === 'wood' ? 0.23 : club.type === 'hybrid' ? 0.19 : wedge ? 0.15 : 0.17;
+  let reachA = P.putt ? ARM * 0.88 + HAND : bunker ? REACH - 0.03 : REACH, dz = 0.8; // in sand the club hovers, so the arms hold it up a little short of straight
+  const stand = tau => { // place the body for a spine bend; returns how far the lead shoulder is from a straight-arm reach
+    tauP = tau * 0.85; tauS = tau * 0.25; bodyAt(addressPose, 1); dz = shoulder('L').z + 1 - GA.z + hang;
+    bodyAt(addressPose, dz); return shoulder('L').distanceTo(GA) - reachA;
+  };
+  const solveTau = () => { let lo = 10, hi = 64; for (let i = 0; i < 26; i++) { const m = (lo + hi) / 2; if (stand(m) > 0) lo = m; else hi = m; } P.tau = (lo + hi) / 2; return stand(P.tau); };
+  const trailGap = () => shoulder('R').distanceTo(GA.clone().add(cdA.clone().multiplyScalar(GAP))) - (P.putt ? RMAX : RMAX_T); // putting arms are bent, so the trail arm only has to be able to reach
+  for (let k = 0; k < 60; k++) {
+    solveTau();
+    // knees are the second lever: if even standing tall leaves the arms cramped (ball well below the
+    // feet with the sole on the slope) come up out of the knees; if no amount of bend gets down to the grip, sit lower
+    if (!P.putt && P.tau < 22 && kneeDrop > 0.035) { kneeDrop -= 0.01; continue; }
+    if (!P.putt && P.tau > 50 && kneeDrop < 0.17) { kneeDrop += 0.01; continue; }
+    // the trail hand is lower on the grip: the trail shoulder drops (spine tilts away from the target) to reach it
+    const eT = trailGap(); if (eT <= 0.0005) break;
+    if (addressPose.side < Math.min(P.side + 7, isD ? 13 : 11) + Math.max(0, hxA - 0.05) * 80) addressPose.side += Math.min(2, Math.max(0.3, eT * 150));
+    else reachA -= Math.min(0.01, Math.max(0.002, eT * 0.6)); // still short: both arms soften a little
   }
-  const B = A0.B;
-  // impact: keep the hands where they put the clubhead on the ball, and lower the body (a little
-  // more knee flex, the tour "squat") until both arms actually reach the grip, so no hand floats
-  let Ci, I, deltaI = P.putt ? delta0 : 0.1;
-  for (let k = 0; k < 12; k++) {
-    Ci = bodyAt(impactPose, dz); I = solveHands(Ci, HTi, B, Lg, deltaI, hxI);
-    if (P.putt || !I) break;
-    const inv = fig.root.parent ? new THREE.Matrix4().copy(fig.root.parent.matrixWorld).invert() : new THREE.Matrix4();
-    const shL = fig.j.shoulderL.getWorldPosition(V()).applyMatrix4(inv), shR = fig.j.shoulderR.getWorldPosition(V()).applyMatrix4(inv);
-    const h = Ci.clone().add(dirOf(B, I.phiA).multiplyScalar(I.a)).sub(B.n.clone().multiplyScalar(deltaI));
-    const over = Math.max(h.distanceTo(shL) - ARM * 1.02, h.clone().add(HTi.clone().sub(h).normalize().multiplyScalar(0.088)).distanceTo(shR) - ARM * 1.02);
-    if (over <= 0) break;
-    impactPose.lift -= Math.min(0.012, over + 0.002);
+  const C0 = bodyAt(addressPose, dz), B = planeBasis(C0, HTa);
+  // express a solved grip point and shaft in the swing-plane channels the keyframes use
+  const decomp = (G, C, HT) => {
+    const v = G.clone().sub(C), x1 = v.dot(B.e1), x2 = v.dot(B.e2), c = HT.clone().sub(G).normalize(), bn = c.dot(B.n);
+    return { phiA: Math.atan2(-x1, -x2) / D2R, a: Math.hypot(x1, x2), delta: -v.dot(B.n), phiC: Math.atan2(-c.dot(B.e1), -c.dot(B.e2)) / D2R, beta: bn / Math.sqrt(1 - bn * bn), hands: G, rL: 0 };
+  };
+  const A0 = { ...decomp(GA, C0, HTa), C: C0, B }; A0.rL = shoulder('L').distanceTo(GA);
+  const addr = { shL: shoulder('L'), shR: shoulder('R'), GT: GA.clone().add(cdA.clone().multiplyScalar(GAP)), tau: P.tau, side: addressPose.side, reachA };
+  const delta0 = A0.delta;
+  // ---- impact: hands a touch higher than address (the shaft is steeper at impact), ahead of the
+  // ball by the shaft lean; the body's height settles so the lead arm is straight to the grip ----
+  let I, Ci, lamI = lamA + (P.putt ? 0 : 5 * D2R), GI = gripOn(HTi, hxI, lamI);
+  if (P.putt) { Ci = C0; I = decomp(GI, Ci, HTi); I.rL = shoulder('L').distanceTo(GI); }
+  else {
+    // The straight lead arm has to reach hands that are now higher and further forward. The chest
+    // stays down over the ball first (a touch more forward bend than address, which is what good
+    // players do while the lead leg posts up), and only then does the body sit lower.
+    const err = () => { bodyAt(impactPose, dz); return shoulder('L').distanceTo(GI) - REACH - LPRO; };
+    const bis = (key, lo, hi) => { // err grows with lift, shrinks with forward bend
+      const up = key === 'lift'; impactPose[key] = up ? lo : hi; if (err() > 0) return; impactPose[key] = up ? hi : lo; if (err() < 0) return;
+      for (let i = 0; i < 22; i++) { const m = (lo + hi) / 2; impactPose[key] = m; if ((err() > 0) === up) hi = m; else lo = m; }
+    };
+    for (let k = 0; k < 12; k++) {
+      impactPose.tauK = 1; impactPose.lift = 0;
+      if (err() < 0) { bis('lift', 0, 0.02); if (err() < -0.001) bis('tauK', 0.88, 1); } // arm would be cramped: the lead side posts up, then the chest comes up
+      else { bis('tauK', 1, 1.06); if (err() > 0.001) { bis('lift', -0.03, 0); if (err() > 0.001) { bis('tauK', 1.06, 1.14); if (err() > 0.001) bis('lift', -0.09, -0.03); } } }
+      const cdI = HTi.clone().sub(GI).normalize(), eT = shoulder('R').distanceTo(GI.clone().add(cdI.multiplyScalar(GAP))) - RMAX_T;
+      if (eT <= 0.0005) break;
+      impactPose.side += Math.min(2, Math.max(0.3, eT * 150)); // trail shoulder works down and under to stay on the grip
+    }
+    Ci = bodyAt(impactPose, dz); I = decomp(GI, Ci, HTi); I.rL = shoulder('L').distanceTo(GI);
   }
+  const imp = { shL: shoulder('L'), shR: shoulder('R'), G: GI.clone(), pose: { ...impactPose } };
+  const deltaI = I.delta;
   // ---- timing (Tour Tempo 3:1) ----
   const L = P.swingLen, F = P.finishLen;
   let keys, Tb, Td;
@@ -169,7 +202,7 @@ export function buildSwing(setup, fig) {
     const v0 = P.puttIdeal.v0; const back = Math.min(26, 2.5 + v0 * 5.2);
     Tb = 0.6; Td = 0.3;
     const t1 = PRE, t4 = t1 + Tb, t7 = t4 + Td;
-    const k = (t, phiA, ext = {}) => ({ t, phiA, phiC: phiA + (A0.phiC - A0.phiA), beta: A0.beta, delta: delta0, a: A0.a, hip: 0, chest: -phiA * 0.95, sway: 0, side: P.side, lift: 0, tauK: 1, look: 0, heel: 0, footYaw: 0, drag: 0, ...ext });
+    const k = (t, phiA, ext = {}) => ({ t, phiA, phiC: phiA + (A0.phiC - A0.phiA), beta: A0.beta, delta: delta0, a: A0.a, hip: 0, chest: -phiA * 0.95, sway: 0, side: addressPose.side, lift: 0, tauK: 1, look: 0, heel: 0, footYaw: 0, drag: 0, rL: A0.rL, wL: 0, wB: 0, ...ext });
     keys = [k(0, A0.phiA), k(t1, A0.phiA), k(t1 + Tb * 0.5, back * 0.55), k(t4, back), k(t4 + Td * 0.5, back * 0.45), { ...k(t7, I.phiA), phiC: I.phiC, beta: I.beta }, k(t7 + Td * 0.9, -back * 1.15), k(t7 + Td * 0.9 + 1.2, -back * 1.15, { look: 1 })];
     var marks = [{ t: t1, id: 'P1' }, { t: t4, id: 'top', label: 'Top of stroke' }, { t: t7, id: 'P7' }, { t: t7 + Td * 0.9, id: 'P10', label: 'Finish of stroke' }];
     var impactT = t7;
@@ -177,20 +210,35 @@ export function buildSwing(setup, fig) {
     Tb = 0.8; Td = Tb / 3;
     const t1 = PRE, t4 = t1 + Tb, t7 = t4 + Td;
     const hq = P.hipQuiet;
-    const topClub = 90 + (club.topClub - 90) * L, topArm = club.topArm * 0.88 * (0.75 + 0.25 * L);
+    // The in-between positions are written where a coach would describe them: where the hands are
+    // relative to the base of the neck (x toward the target, y up, z toward the ball) and where the
+    // shaft points. They are converted once, here, into the swing-plane channels that get interpolated.
+    const near = (a, ref) => a + 360 * Math.round((ref - a) / 360);
+    const hands = (v, ref) => { const x2 = v.dot(B.e2); return { phiA: near(Math.atan2(-v.x, -x2) / D2R, ref), a: Math.hypot(v.x, x2), delta: -v.dot(B.n) }; };
+    const shaft = (x, y, z, ref) => { const c = V(x, y, z).normalize(), bn = c.dot(B.n); return { phiC: near(Math.atan2(-c.x, -c.dot(B.e2)) / D2R, ref), beta: bn / Math.sqrt(1 - bn * bn) }; };
+    const hA = GA.clone().sub(C0), sA = addressPose.side, sI = impactPose.side;
+    const big = Math.max(0, Math.min(1, (club.topArm - 110) / 18)); // 0 lob wedge .. 1 driver: longer club, longer and higher top
+    const sig = Math.max(0, 270 - (90 + (club.topClub - 90) * L)) * D2R; // how far short of parallel the shaft stops
+    const p2 = V(-0.28, hA.y + 0.08, hA.z - 0.05), p3 = V(-0.46, -0.20, -0.13);
+    const p4 = p3.clone().lerp(V(-0.34 + 0.05 * big, 0.23 + 0.09 * big, -0.28 - 0.04 * big), Math.max(0, Math.min(1, (L - 0.55) / 0.45)));
+    const p5 = V(-0.42, -0.04, -0.20).lerp(p4, 0.15), p6 = V(-0.14, hA.y + 0.10, hA.z - 0.02);
+    const p8 = V(0.34, hA.y + 0.10, hA.z - 0.08), p9 = V(0.52, -0.02, -0.14);
+    const g = Math.max(0, Math.min(1, (F - 0.45) / 0.5)); // 0 = held-off punch finish, 1 = full finish
+    const p10 = V(0.42, -0.04, -0.22).lerp(V(-0.02, 0.12, -0.26), g), c10 = V(0, 0.95, -0.3).lerp(V(-0.5, -0.35, 0.8), g);
+    const fin = { ...hands(p10, -150 * g - 100), ...shaft(c10.x, c10.y, c10.z, -200 - 110 * g), hip: 95 * hq * (0.7 + 0.3 * F), chest: 125 * F, sway: 0.2 * hq * F, side: -4, lift: Math.max(-0.02, kneeDrop - 0.03) * g, tauK: 0.4 + 0.6 * (1 - F) * 0.5, look: 1, heel: 84 * F, footYaw: 72 * F, drag: 0.15 * F };
     keys = [
-      { t: 0, phiA: A0.phiA, phiC: A0.phiC, beta: A0.beta, delta: delta0, a: A0.a, hip: 0, chest: 0, sway: 0, side: P.side, lift: 0, tauK: 1, look: 0, heel: 0, footYaw: 0, drag: 0 },
-      { t: t1, phiA: A0.phiA, phiC: A0.phiC, beta: A0.beta, delta: delta0, a: A0.a, hip: 0, chest: 0, sway: 0, side: P.side, lift: 0, tauK: 1, look: 0, heel: 0, footYaw: 0 },
-      { t: t1 + Tb * 0.32, phiA: 30, phiC: 90 + P.steep, beta: A0.beta * 0.5, delta: delta0 * 0.75, a: A0.a, hip: -12 * hq, chest: -36 * L, sway: -0.012 * hq, side: P.side + 1 },
-      { t: t1 + Tb * 0.6, phiA: 82 * (0.85 + 0.15 * L), phiC: 82 + 92 + P.steep * 0.5, beta: 0, delta: 0.02, a: A0.a - 0.01, hip: -28 * hq * L, chest: -70 * L, sway: -0.022 * hq, side: P.side + 2 },
-      { t: t4, phiA: topArm, phiC: topClub, beta: 0, delta: 0.07, a: A0.a - 0.09, hip: -44 * hq * L, chest: -92 * L, sway: -0.025 * hq, side: P.side + 2, lift: 0.0 },
-      { t: t4 + Td * 0.45, phiA: 86, phiC: 86 + 118, beta: 0, delta: 0.06, a: A0.a - 0.07, hip: -12 * hq, chest: -50 * L, sway: sway * 0.45 * hq, side: P.side + 3, lift: -0.012 },
-      { t: t4 + Td * 0.8, phiA: 44, phiC: 98, beta: I.beta * 0.55, delta: 0.085, a: A0.a - 0.07, hip: 16 * hq, chest: -16, sway: sway * 0.8 * hq, side: impactPose.side - 1, lift: -0.008 },
-      { t: t7, phiA: I.phiA, phiC: I.phiC, beta: I.beta, delta: deltaI, a: I.a, hip: impactPose.hip, chest: impactPose.chest, sway: impactPose.sway, side: impactPose.side, lift: impactPose.lift, look: 0, heel: 4 },
-      { t: t7 + Td * 0.15, phiA: -44 * F, phiC: -92 * F, beta: I.beta * 0.4, delta: 0.06, a: I.a, hip: 54 * hq, chest: 52, sway: sway * 1.1 * hq, side: impactPose.side - 1, lift: 0.02, look: 0, heel: 24, drag: 0.03 * F },
-      { t: t7 + Td * 0.38, phiA: -96 * F, phiC: -178 * F, beta: 0, delta: 0.0, a: I.a - 0.02, hip: 66 * hq, chest: 84 * F, sway: sway * 1.3 * hq, side: P.side - 3, lift: 0.03, look: 0.3, heel: 62 * F, drag: 0.1 * F },
-      { t: t7 + Td + 0.75, phiA: -150 * F - 12, phiC: -255 * F - 20, beta: 0, delta: -0.04, a: A0.a - 0.2 * F, hip: 95 * hq * (0.7 + 0.3 * F), chest: 125 * F, sway: 0.2 * hq * F, side: -4, lift: -0.02, tauK: 0.4 + 0.6 * (1 - F) * 0.5, look: 1, heel: 84 * F, footYaw: 28 * F, drag: 0.15 * F },
-      { t: t7 + Td + 3.2, phiA: -150 * F - 12, phiC: -255 * F - 20, beta: 0, delta: -0.04, a: A0.a - 0.2 * F, hip: 95 * hq * (0.7 + 0.3 * F), chest: 125 * F, sway: 0.2 * hq * F, side: -4, lift: -0.02, tauK: 0.4 + 0.6 * (1 - F) * 0.5, look: 1, heel: 84 * F, footYaw: 28 * F, drag: 0.15 * F },
+      { t: 0, phiA: A0.phiA, phiC: A0.phiC, beta: A0.beta, delta: delta0, a: A0.a, hip: 0, chest: 0, sway: 0, side: sA, lift: 0, tauK: 1, look: 0, heel: 0, footYaw: 0, drag: 0, rL: A0.rL, wL: 1, wB: 0 },
+      { t: t1, phiA: A0.phiA, phiC: A0.phiC, beta: A0.beta, delta: delta0, a: A0.a, hip: 0, chest: 0, sway: 0, side: sA, lift: 0, tauK: 1, look: 0, heel: 0, footYaw: 0, rL: A0.rL },
+      { t: t1 + Tb * 0.32, rL: REACH, ...hands(p2, 30), ...shaft(-1, 0.02 + P.steep * 0.01, 0.04, 90), hip: -12 * hq, chest: -36 * L, sway: -0.012 * hq, side: sA * 0.8 },
+      { t: t1 + Tb * 0.6, ...hands(p3, 80), ...shaft(-0.10, 0.85, -0.52 + P.steep * 0.01, 175), hip: -28 * hq * L, chest: -70 * L, sway: -0.022 * hq, side: sA * 0.55 },
+      { t: t4, ...hands(p4, 140), ...shaft(Math.cos(sig), Math.sin(sig), 0.02, 250), hip: -44 * hq * L, chest: -92 * L, sway: -0.025 * hq, side: sA * 0.45, lift: 0.0 },
+      { t: t4 + Td * 0.45, ...hands(p5, 100), ...shaft(0.35, 0.80, -0.48, 200), hip: -12 * hq, chest: -50 * L, sway: sway * 0.45 * hq, side: sA * 0.6, lift: -0.012 },
+      { t: t4 + Td * 0.8, ...hands(p6, 40), ...shaft(-1, 0.0, -0.10, 95), hip: 16 * hq, chest: -16, sway: sway * 0.8 * hq, side: sI - 1, lift: -0.008, heel: 4 },
+      { t: t7, phiA: I.phiA, phiC: I.phiC, beta: I.beta, delta: deltaI, a: I.a, hip: impactPose.hip, chest: impactPose.chest, sway: impactPose.sway, side: sI, lift: impactPose.lift, tauK: impactPose.tauK, look: 0, heel: 14, rL: I.rL },
+      { t: t7 + Td * 0.15, rL: REACH, wB: 1, ...hands(p8, -40), ...shaft(1, 0.02, -0.10, -92), hip: 54 * hq, chest: 52, sway: sway * 1.1 * hq, side: sI - 1, lift: 0.01, tauK: 0.96, look: 0, heel: 30, footYaw: 8 * F, drag: 0.03 * F },
+      { t: t7 + Td * 0.38, wL: 0, wB: 0, ...hands(p9, -95), ...shaft(0.15, 0.85, -0.5, -178), hip: 66 * hq, chest: 84 * F, sway: sway * 1.3 * hq, side: sA * 0.3, lift: 0.015, tauK: 0.8, look: 0.3, heel: 62 * F, footYaw: 40 * F, drag: 0.1 * F },
+      { t: t7 + Td + 0.75, ...fin },
+      { t: t7 + Td + 3.2, ...fin },
     ];
     var impactT = t7;
     var marks = [
@@ -198,26 +246,31 @@ export function buildSwing(setup, fig) {
       { t: keys[6].t, id: 'P6' }, { t: t7, id: 'P7' }, { t: keys[8].t, id: 'P8' }, { t: keys[9].t, id: 'P9' }, { t: keys[10].t, id: 'P10' }];
   }
   // carry hold values forward for channels missing on a key
-  const names = ['phiA', 'phiC', 'beta', 'delta', 'a', 'hip', 'chest', 'sway', 'side', 'lift', 'tauK', 'look', 'heel', 'footYaw', 'drag'];
+  const names = ['phiA', 'phiC', 'beta', 'delta', 'a', 'hip', 'chest', 'sway', 'side', 'lift', 'tauK', 'look', 'heel', 'footYaw', 'drag', 'rL', 'wL', 'wB'];
   for (let i = 1; i < keys.length; i++) for (const n of names) if (keys[i][n] == null) keys[i][n] = keys[i - 1][n];
   const sample = channels(keys);
   marks = marks.map(m => ({ ...m, ...(POSITIONS.find(p => p.id === m.id) || {}), label: m.label || (POSITIONS.find(p => p.id === m.id) || {}).name }));
 
-  return { P, keys, sample, marks, impactT, Tb, Td, dz, B, Lg, Lfull, HTa, HTi, A0, I, lieY, tauP, tauS, kneeDrop, hipBack, swingEnd: keys[keys.length - 2].t };
+  return { P, keys, sample, marks, impactT, Tb, Td, dz, B, Lg, Lfull, HTa, HTi, A0, I, lieY, tauP, tauS, kneeDrop, hipBack, addr, imp, lamA, lamI, sideA: addressPose.side, liftI: impactPose.lift, tauKI: impactPose.tauK, sideI: impactPose.side, reachA, swingEnd: keys[keys.length - 2].t };
 }
 
 /** Pose the body (no arms) for channel values s. Root is the rig-frame stance. */
+const _q = [0, 1, 2, 3].map(() => new THREE.Quaternion()), AX = V(1, 0, 0), AY = V(0, 1, 0), AZ = V(0, 0, 1);
 export function applyBody(fig, P, s, dz, k) {
   const j = fig.j;
   fig.root.position.set(-P.ballPos, groundAt(P, -dz), -dz);
   fig.root.rotation.set(0, 0, 0);
-  j.torso.position.set(s.sway || 0, LEG_Y - k.kneeDrop + (s.lift || 0), -k.hipBack * (0.6 + 0.4 * (s.tauK ?? 1)));
-  const tk = s.tauK ?? 1;
-  j.torso.rotation.set(k.tauP * tk * D2R, 0, (s.side || 0) * 0.55 * D2R);
-  j.pelvis.rotation.set(0, (s.hip || 0) * D2R, 0);
-  const rel = ((s.chest || 0) - (s.hip || 0));
-  j.spine.rotation.set(k.tauS * tk * 0.5 * D2R, rel * 0.4 * D2R, (s.side || 0) * 0.2 * D2R);
-  j.chest.rotation.set(k.tauS * tk * 0.5 * D2R, rel * 0.6 * D2R, (s.side || 0) * 0.25 * D2R);
+  j.torso.position.set((s.sway || 0) + 0.35 * Math.sin((s.side || 0) * D2R), LEG_Y - k.kneeDrop + (s.lift || 0), -k.hipBack * Math.max(0, 1 + 1.25 * ((s.tauK ?? 1) - 1)) + 0.1 * Math.sin(Math.max(0, (s.hip || 0) - 40) * D2R)); // standing up brings the hips back over the feet; past impact they turn around the lead hip, not the middle
+  const tk = s.tauK ?? 1, hip = (s.hip || 0) * D2R, chest = (s.chest || 0) * D2R, side = (s.side || 0) * D2R;
+  j.torso.quaternion.setFromAxisAngle(AZ, side * 0.55).multiply(_q[0].setFromAxisAngle(AX, k.tauP * tk * D2R)); // lean away from the target, then hinge forward: the trail shoulder drops, it does not swing back
+  j.shoulderR.position.set(-DIMS.shX, DIMS.shY, -0.01); j.shoulderL.position.set(DIMS.shX, DIMS.shY, -0.01); // undo last frame's protraction
+  j.pelvis.rotation.set(0, hip, 0);
+  // The spine keeps its bend toward the ball while the body turns around it: each segment's
+  // forward and side bend is set in the stance frame, and only the twist rides on the turn. (Bending
+  // each segment in its own turned frame would swing the head a hand's width off the ball.)
+  const mid = hip + (chest - hip) * 0.4, bend = k.tauS * tk * 0.5 * D2R;
+  const seg = (g, before, sideK, after) => g.quaternion.copy(_q[0].setFromAxisAngle(AY, -before)).multiply(_q[2].setFromAxisAngle(AZ, side * sideK)).multiply(_q[1].setFromAxisAngle(AX, bend)).multiply(_q[3].setFromAxisAngle(AY, after));
+  seg(j.spine, hip, 0.2, mid); seg(j.chest, mid, 0.25, chest);
 }
 export function groundAt(P, z) {
   const sink = P.sink || 0; // feet wiggled into sand
@@ -240,34 +293,22 @@ export function poseAt(sw, fig, t, lookTarget) {
   const u = dirOf(B, s.phiA);
   const handsR = Cr.clone().add(u.multiplyScalar(s.a)).sub(B.n.clone().multiplyScalar(s.delta));
   const cd = dirOf(B, s.phiC).add(B.n.clone().multiplyScalar(s.beta)).normalize();
-  // Keep both hands on the grip: if either wrist target is beyond that arm's reach, bring the
-  // hands in toward that shoulder (the arm then bends, as in a real swing) instead of letting the
-  // IK fall short and the hand float off the club. Eased out around impact, where the solved
-  // hands put the clubhead on the ball.
-  {
-    // The shoulder girdle reaches first: a golfer's shoulder blades slide forward and down
-    // (protraction) by several cm, which is how the trail hand gets onto the grip at address with
-    // the clubhead still soled behind the ball. Only what is left over moves the hands.
-    const PROTRACT = 0.13;
-    const reachOut = (side, grip, R) => {
-      const sh = fig.j['shoulder' + side]; sh.position.set((side === 'L' ? 1 : -1) * DIMS.shX, DIMS.shY, -0.01);
-      fig.root.updateMatrixWorld(true);
-      const p = sh.getWorldPosition(V()).applyMatrix4(toRig), e = grip.distanceTo(p) - R;
-      if (e <= 0) return;
-      const target = p.clone().add(grip.clone().sub(p).normalize().multiplyScalar(Math.min(e, PROTRACT)));
-      sh.position.copy(sh.parent.worldToLocal(target.applyMatrix4(toWorld)));
-      fig.root.updateMatrixWorld(true);
-    };
-    reachOut('L', handsR.clone().sub(cd.clone().multiplyScalar(0.01)), ARM);
-    reachOut('R', handsR.clone().add(cd.clone().multiplyScalar(0.088)), ARM * 0.98);
-    const shL = fig.j.shoulderL.getWorldPosition(V()).applyMatrix4(toRig), shR = fig.j.shoulderR.getWorldPosition(V()).applyMatrix4(toRig);
-    const wImp = P.putt ? 1 : 1 - Math.max(0, 1 - Math.abs(t - sw.impactT) / 0.04);
-    const R = ARM * 1.0;
-    for (let k = 0; k < 3; k++) {
-      const lead = handsR.clone().sub(cd.clone().multiplyScalar(0.01)), trail = handsR.clone().add(cd.clone().multiplyScalar(0.088));
-      const eL = lead.distanceTo(shL) - R; if (eL > 0) handsR.add(shL.clone().sub(lead).normalize().multiplyScalar(eL * wImp));
-      const eR = trail.distanceTo(shR) - R * 0.98; if (eR > 0) handsR.add(shR.clone().sub(trail).normalize().multiplyScalar(eR * wImp));
-    }
+  // Arms. Through the backswing and down to impact the lead arm stays straight, so the grip rides
+  // a sphere around the lead shoulder (rL); just after impact both arms are straight (wB), which
+  // pins the grip to the circle both arms can reach. Past that the keyframes place the hands and
+  // the arms fold. A hand is never asked to reach past its arm: the hands come in instead.
+  const shL = fig.j.shoulderL.getWorldPosition(V()).applyMatrix4(toRig), shR = fig.j.shoulderR.getWorldPosition(V()).applyMatrix4(toRig);
+  const cT = shR.clone().sub(cd.clone().multiplyScalar(GAP)); // where the lead grip point sits when the trail arm is the limit
+  if (s.wL > 0) { const d = handsR.clone().sub(shL), L = d.length(); handsR.copy(shL).add(d.multiplyScalar((L + (s.rL - L) * s.wL) / L)); }
+  { const e = Math.min(LPRO, handsR.distanceTo(shL) - RMAX); if (e > 0) { shL.add(handsR.clone().sub(shL).normalize().multiplyScalar(e)); fig.j.shoulderL.position.copy(fig.j.shoulderL.parent.worldToLocal(shL.clone().applyMatrix4(toWorld))); } }
+  if (s.wB > 0) {
+    const ax = cT.clone().sub(shL), d = ax.length(); ax.multiplyScalar(1 / d);
+    const m = shL.clone().add(ax.clone().multiplyScalar(d / 2)), p = handsR.clone().sub(m); p.sub(ax.clone().multiplyScalar(p.dot(ax)));
+    handsR.lerp(m.add(p.normalize().multiplyScalar(Math.sqrt(Math.max(1e-6, REACH * REACH - d * d / 4)))), s.wB);
+  }
+  for (let k = 0; k < 3; k++) {
+    const eL = handsR.distanceTo(shL) - RMAX; if (eL > 0) handsR.add(shL.clone().sub(handsR).normalize().multiplyScalar(eL));
+    const eR = handsR.distanceTo(cT) - RMAX_T; if (eR > 0) handsR.add(cT.clone().sub(handsR).normalize().multiplyScalar(eR));
   }
   const headR = handsR.clone().add(cd.clone().multiplyScalar(sw.Lg));
   // face: square to the arc, then opened by the setup
@@ -299,18 +340,23 @@ export function poseAt(sw, fig, t, lookTarget) {
     fig.setWorldBasis(grp, V().crossVectors(up, z), up, z);
   };
   footBasis(fig.j.ankleL, V(Math.sin(flareL), 0, Math.cos(flareL)), 0);
-  footBasis(fig.j.ankleR, fwdR, -heel);
-  // arms: lead hand on the grip, trail hand just below it
-  const leadR = handsR, trailR = handsR.clone().add(cd.clone().multiplyScalar(0.088));
+  footBasis(fig.j.ankleR, fwdR, heel); // heel up: the top of the shoe tips toward the toes
+  // arms: lead hand on the grip, trail hand just below it; each wrist sits a hand's breadth up its own forearm line
+  const gripT = handsR.clone().add(cd.clone().multiplyScalar(GAP));
+  { // the trail shoulder blade slides toward the grip before the arm runs out of length
+    const e = Math.min(PRO, gripT.distanceTo(shR) - RMAX);
+    if (e > 0) { shR.add(gripT.clone().sub(shR).normalize().multiplyScalar(e)); fig.j.shoulderR.position.copy(fig.j.shoulderR.parent.worldToLocal(W(shR))); }
+  }
+  const wristL = handsR.clone().add(shL.clone().sub(handsR).normalize().multiplyScalar(HAND)), wristR = gripT.clone().add(shR.clone().sub(gripT).normalize().multiplyScalar(HAND));
   const down = V(0, -1, 0).applyMatrix4(rotW);
   const left = V(1, 0, 0).applyMatrix4(rotW);
   const back = V(0, 0, -1).applyMatrix4(rotW);
-  fig.ik('arm', 'L', W(leadR.clone().add(cd.clone().multiplyScalar(-0.01))), down.clone().add(left.clone().multiplyScalar(0.35)).add(back.clone().multiplyScalar(0.15)));
-  fig.ik('arm', 'R', W(trailR), down.clone().add(left.clone().multiplyScalar(-0.45)).add(back.clone().multiplyScalar(0.2)));
-  // hands: palms wrap the grip, pointing along the shaft
-  const cdW = cd.clone().applyMatrix4(rotW), fW = f.clone().applyMatrix4(rotW);
-  const handB = (grp, side) => { const y = cdW.clone().negate(); const z = fW.clone().multiplyScalar(side).sub(y.clone().multiplyScalar(0)).normalize(); const zz = z.sub(y.clone().multiplyScalar(z.dot(y))).normalize(); fig.setWorldBasis(grp, V().crossVectors(y, zz), y, zz); };
-  handB(fig.j.wristL, -1); handB(fig.j.wristR, 1);
+  fig.ik('arm', 'L', W(wristL), down.clone().add(left.clone().multiplyScalar(0.35)).add(back.clone().multiplyScalar(0.15)));
+  fig.ik('arm', 'R', W(wristR), down.clone().add(left.clone().multiplyScalar(-0.45)).add(back.clone().multiplyScalar(0.2)));
+  // hands: each points from its wrist to its grip point, palm turned with the clubface
+  const fW = f.clone().applyMatrix4(rotW);
+  const handB = (grp, side, wrist, grip) => { const y = wrist.clone().sub(grip).applyMatrix4(rotW).normalize(); const zz = fW.clone().multiplyScalar(side); zz.sub(y.clone().multiplyScalar(zz.dot(y))).normalize(); fig.setWorldBasis(grp, V().crossVectors(y, zz), y, zz); };
+  handB(fig.j.wristL, -1, wristL, handsR); handB(fig.j.wristR, 1, wristR, gripT);
   // head: eyes on the ball, then follow it
   const ballW = W(V(0, sw.lieY, 0));
   const tgt = lookTarget && s.look > 0 ? ballW.clone().lerp(lookTarget, Math.min(1, s.look)) : ballW;

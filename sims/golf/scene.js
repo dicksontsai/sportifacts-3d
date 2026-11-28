@@ -1,7 +1,7 @@
 // Golf scene: puts the ideal swing, the club, the ball and the hole on the shared stage.
 import { THREE, mat, mesh } from '../../lib/stage.js';
 import { Figure } from '../../lib/figure.js';
-import { buildSwing, poseAt, ballLie, groundAt } from './swing.js';
+import { buildSwing, poseAt, ballLie, groundAt, BUTT } from './swing.js';
 import { makeClub, poseClub, makeBall, buildCourse, makeSpray } from './props.js';
 import { playShot, rng, layout } from './physics.js';
 import { clubById } from './data.js';
@@ -139,7 +139,7 @@ export class GolfScene {
     // keep the ball visible from far away (a real ball is 4 cm across)
     const dCam = this.stage.camera.position.distanceTo(ball); this.ball.scale.setScalar(t > this.impactT ? Math.max(1, dCam / 9) : 1);
     const o = poseAt(sw, this.fig, t, t > this.impactT ? ball : null);
-    poseClub(this.club, o.handsR.clone().add(o.cd.clone().multiplyScalar(-0.01)), o.cd, o.f, 0.035 + sw.P.gripDown);
+    poseClub(this.club, o.handsR, o.cd, o.f, BUTT + sw.P.gripDown);
     // overlays
     const ti = this.trailTimes; let n = 0; while (n < ti.length && ti[n] <= t) n++;
     this.trail.geometry.setDrawRange(0, n); this.trail.visible = this.overlays.trail;

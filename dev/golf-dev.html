@@ -1,13 +1,48 @@
 <!doctype html><html><head><meta charset="utf-8"><style>html,body{margin:0;height:100%;background:#222}#v{width:100vw;height:100vh}</style></head><body><div id="v"></div>
 <script type="module">
-import { Stage } from '../lib/stage.js';
+import { Stage, THREE } from '../lib/stage.js';
 import { GolfScene } from '../sims/golf/scene.js';
+import { DIMS } from '../lib/figure.js';
+import * as physics from '../sims/golf/physics.js';
+import * as data from '../sims/golf/data.js';
 const q = new URLSearchParams(location.search);
 const st = new Stage(document.getElementById('v'), { preserve: true });
 const gs = new GolfScene(st);
-const setup = { club: q.get('club') || '7i', terrain: q.get('ter') || 'fairway', slope: q.get('slope') || 'flat', sev: +(q.get('sev') || 2), player: 'tour', shape: 'straight', traj: 'normal', puttFt: +(q.get('ft') || 10) };
+const mk = o => ({ club: '7i', terrain: 'fairway', slope: 'flat', sev: 2, player: 'tour', puttFt: 10, shape: 'straight', traj: 'normal', ...o });
+const setup = mk({ club: q.get('club') || '7i', terrain: q.get('ter') || 'fairway', slope: q.get('slope') || 'flat', sev: +(q.get('sev') || 2), puttFt: +(q.get('ft') || 10), shape: q.get('shape') || 'straight', traj: q.get('traj') || 'normal' });
 try { gs.load(setup, 3); } catch (e) { document.title = 'ERR ' + e.message; console.error(e); }
-window.gs = gs; window.st = st;
+Object.assign(window, { gs, st, THREE, DIMS, physics, data });
+window.load = (o, seed = 3) => { gs.load(mk(o), seed); { const z0 = -gs.sw.dz, W = (x, y, z) => new THREE.Vector3(x, y, z).applyMatrix4(gs.rig.matrixWorld).toArray(); Object.assign(st.presets, { face2: { pos: W(0.1, 1.15, z0 + 3.3), target: W(0.05, 1.0, z0) }, dtl2: { pos: W(-3.6, 1.2, z0 * 0.5), target: W(0, 1.0, z0 * 0.5) }, back2: { pos: W(0.1, 1.2, z0 - 3.4), target: W(0.05, 1.0, z0) }, tgt2: { pos: W(3.6, 1.2, z0 * 0.6), target: W(0, 1.0, z0 * 0.6) }, feet: { pos: W(0.3, 0.5, z0 + 1.6), target: W(0, 0.2, z0 * 0.5) }, addr: { pos: W(0.9, 0.45, 0.9), target: W(0, 0.1, -0.1) } }); } if (q.get('plain')) { gs.overlays.plane = false; gs.overlays.trail = false; } return gs.sw.marks.map(m => [m.id, m.t]); };
 window.show = (t, cam) => { if (cam === 'auto') { gs.camMode = 'auto'; gs.snapCam = true; gs.update(t); st.controls.update(); return; } gs.camMode = 'fixed'; gs.update(t); st.goTo(cam, { instant: true }); st.controls.update(); };
+// Numeric realism audit of the loaded swing: where the club is relative to the ball, whether the
+// hands are on the grip, joint angles, ground contact. All lengths in metres, rig frame.
+window.audit = () => {
+  const sw = gs.sw, fig = gs.fig, V = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z), out = { marks: {} };
+  const inv = () => new THREE.Matrix4().copy(gs.rig.matrixWorld).invert();
+  const R = n => fig.j[n].getWorldPosition(V()).applyMatrix4(inv());
+  const ang = (a, b, c) => { const u = a.clone().sub(b), w = c.clone().sub(b); return Math.round(180 - u.angleTo(w) * 57.2958); };
+  const at = t => {
+    gs.camMode = 'fixed'; gs.update(t); gs.rig.updateMatrixWorld(true);
+    const o = sw.__last = gs.lastPose || null;
+    const club = gs.club; club.updateMatrixWorld(true);
+    const headW = V(0, -club.userData.len, 0).applyMatrix4(club.matrixWorld), head = headW.applyMatrix4(inv());
+    const gripAt = d => V(0, -d, 0).applyMatrix4(club.matrixWorld).applyMatrix4(inv());
+    const wl = R('wristL'), wr = R('wristR'), sl = R('shoulderL'), sr = R('shoulderR');
+    const gd = 0.055 + sw.P.gripDown; const hc = n => new THREE.Vector3(0, -0.075, 0).applyMatrix4(fig.j[n].matrixWorld).applyMatrix4(inv());
+    return { head: head.toArray().map(x => +x.toFixed(3)), gapL: +hc('wristL').distanceTo(gripAt(gd)).toFixed(3), gapR: +hc('wristR').distanceTo(gripAt(gd + 0.07)).toFixed(3),
+      elbowL: ang(sl, R('elbowL'), wl), elbowR: ang(sr, R('elbowR'), wr), kneeL: ang(R('hipL'), R('kneeL'), R('ankleL')), kneeR: ang(R('hipR'), R('kneeR'), R('ankleR')),
+      legL: +(R('hipL').distanceTo(R('ankleL')) / (DIMS.thigh + DIMS.shin)).toFixed(3), legR: +(R('hipR').distanceTo(R('ankleR')) / (DIMS.thigh + DIMS.shin)).toFixed(3),
+      hands: wl.toArray().map(x => +x.toFixed(3)), headPos: R('head').toArray().map(x => +x.toFixed(3)), pelvis: R('pelvis').toArray().map(x => +x.toFixed(3)) };
+  };
+  for (const m of sw.marks) out.marks[m.id] = at(m.t);
+  // ground contact: lowest clubhead point outside the impact zone, and through it
+  let minY = 9, minT = 0, maxGap = 0, gapT = 0;
+  for (let t = sw.keys[1].t; t <= sw.swingEnd; t += 1 / 120) { const a = at(t); const gy = a.head[1]; if (Math.abs(t - sw.impactT) > 0.03 && gy < minY) { minY = gy; minT = t; } const g = Math.max(a.gapL, a.gapR); if (g > maxGap) { maxGap = g; gapT = t; } }
+  out.minHeadY = +minY.toFixed(3); out.minHeadT = +(minT - sw.impactT).toFixed(3); out.maxGap = +maxGap.toFixed(3); out.maxGapT = +(gapT - sw.impactT).toFixed(3);
+  out.HTa = sw.HTa.toArray(); out.HTi = sw.HTi.toArray(); out.lieY = sw.lieY; out.dz = +sw.dz.toFixed(3); out.planeDeg = +(sw.B.th * 57.2958).toFixed(1);
+  out.animSpeed = Math.round(gs.animSpeed); Object.assign(out, { lamA: +(sw.lamA * 57.2958).toFixed(1), lamI: +(sw.lamI * 57.2958).toFixed(1), sideA: +sw.sideA.toFixed(1), sideI: +sw.sideI.toFixed(1), liftI: +sw.liftI.toFixed(3), tauKI: +sw.tauKI.toFixed(2), tau: +sw.P.tau.toFixed(1), kneeDrop: +sw.kneeDrop.toFixed(3), reachA: +sw.reachA.toFixed(3) }); out.aim = +sw.P.aim.toFixed(2);
+  const sh = gs.shot; out.shot = { carry: Math.round(sh.carry / 0.9144), total: Math.round(sh.total / 0.9144), apex: sh.apex && +(sh.apex / 0.9144).toFixed(1), off: +(sh.offline / 0.9144).toFixed(1), land: sh.landAngle && Math.round(sh.landAngle), strike: sh.shot.strike };
+  return out;
+};
 if (!document.title.startsWith('ERR')) document.title = 'ready';
 </script></body></html>
