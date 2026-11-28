@@ -29,6 +29,10 @@ One thing is not in the repo because it is large: the MediaPipe runtime and pose
 
 Three.js r160 is vendored in `lib/vendor/` (MIT, see `THREE-LICENSE`) so the page has no runtime CDN dependency.
 
+## Startup
+
+The hub is plain HTML in `index.html`, so it paints before any script has arrived; an inline script shows a loading line for any other address until `app.js` takes over. `index.html` lists every module `app.js` imports at startup as `<link rel="modulepreload">`, so they download in parallel rather than one import level at a time. Fix my swing (`video-screen.js` and the pose code behind it) is imported the first time one of its screens is opened, and the pose model (about 15 MB over the network) only when a clip is analysed. `npm test` fails if the preload list and the import graph drift apart, or if the pose code becomes a startup import (`test/preloads.test.js`). When you add a module that `app.js` imports at startup, add its preload line.
+
 ## Credits
 
 Sportifacts is MIT licensed (`LICENSE`). It is built on three.js (MIT), MediaPipe Tasks Vision and its Pose Landmarker model (Apache 2.0), and the Newsreader, Barlow and Barlow Condensed typefaces (SIL Open Font License 1.1). Versions, authors, where each one is used and where its license text lives are in [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md). Update that file whenever third-party work is added or upgraded.
