@@ -1,0 +1,8 @@
+{
+  "name": "sportifacts",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node test/golf-physics.test.js"
+  }
+}

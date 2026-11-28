@@ -1,0 +1,26 @@
+// Visit every screen, report errors, save screenshots. usage: node dev/smoke.mjs outdir [width height] [dark]
+import { createRequire } from 'module'; const { chromium } = createRequire(import.meta.url)('playwright');
+import http from 'http'; import fs from 'fs'; import path from 'path';
+const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
+const [,, out, w = 1280, h = 860, dark] = process.argv;
+const types = { js: 'text/javascript', html: 'text/html', css: 'text/css' };
+const srv = http.createServer((req, res) => { const p = path.join(root, decodeURIComponent(req.url.split('?')[0].split('#')[0])); fs.readFile(p, (e, d) => { if (e) { res.writeHead(404); res.end(); return; } res.writeHead(200, { 'content-type': types[p.split('.').pop()] || 'application/octet-stream' }); res.end(d); }); }).listen(0);
+const port = srv.address().port;
+const b = await chromium.launch({ args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'] });
+const pg = await b.newPage({ viewport: { width: +w, height: +h }, colorScheme: dark ? 'dark' : 'light' });
+pg.on('console', m => { if (m.type() === 'error' || m.type() === 'warning') console.log('console:', m.type(), m.text()); });
+pg.on('pageerror', e => console.log('pageerror:', e.message));
+fs.mkdirSync(out, { recursive: true });
+const shot = async (name, wait = 600) => { await pg.waitForTimeout(wait); await pg.screenshot({ path: `${out}/${name}.png` }); };
+await pg.goto(`http://localhost:${port}/local.html#hub`); await shot('01-hub', 1500);
+await pg.click('#goGolf'); await shot('02-setup', 1500);
+await pg.click('#watchBtn'); await shot('03-swing-start', 900);
+await pg.waitForTimeout(2500); await shot('04-swing-mid', 10);
+await pg.evaluate(() => { location.hash = 'golf-pos-P4'; }); await shot('05-pos-P4', 1500);
+await pg.evaluate(() => { location.hash = 'golf-swing'; }); await pg.waitForTimeout(400);
+await pg.click('.tabs button:has-text("Shot")'); await pg.click('text=Skip to result').catch(() => {}); await shot('06-shot', 1500);
+await pg.evaluate(() => { location.hash = 'build'; }); await shot('07-build', 800);
+await pg.evaluate(() => { location.hash = 'sim-0'; }); await shot('08-sim', 1400);
+const sizes = await pg.evaluate(() => ({ sw: document.documentElement.scrollWidth, cw: document.documentElement.clientWidth }));
+console.log('overflow check', JSON.stringify(sizes));
+await b.close(); srv.close();

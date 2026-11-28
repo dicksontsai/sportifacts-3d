@@ -1,0 +1,182 @@
+// Golf scene: puts the ideal swing, the club, the ball and the hole on the shared stage.
+import { THREE, mat, mesh } from '../../lib/stage.js';
+import { Figure } from '../../lib/figure.js';
+import { buildSwing, poseAt, ballLie, groundAt } from './swing.js';
+import { makeClub, poseClub, makeBall, buildCourse, makeSpray } from './props.js';
+import { playShot, rng, layout } from './physics.js';
+import { clubById } from './data.js';
+
+const V = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z);
+const D2R = Math.PI / 180;
+
+export class GolfScene {
+  constructor(stage) {
+    this.stage = stage;
+    this.root = new THREE.Group(); stage.scene.add(this.root);
+    this.fig = new Figure({ glove: 'L', colors: { shirt: 0x2c6e8f, pants: 0x3a3f48, cap: 0xf2f2ee } });
+    this.overlays = { plane: true, trail: true, tracer: true, aim: true };
+    this.camMode = 'auto';
+    stage.onUserOrbit = () => { this.camMode = 'free'; this.onCamMode && this.onCamMode('free'); };
+  }
+  load(setup, seed = 1) {
+    this.setup = setup;
+    // tear down
+    this.root.clear();
+    const club = clubById(setup.club);
+    this.rig = new THREE.Group(); this.rig.rotation.order = 'YZX'; this.root.add(this.rig);
+    this.rig.add(this.fig.root);
+    // swing (built with the rig flat, then tilted)
+    this.rig.rotation.set(0, 0, 0); this.rig.updateMatrixWorld(true);
+    const sw = this.sw = buildSwing(setup, this.fig);
+    const P = sw.P;
+    // on a slope, lift the tilted patch (and everything standing on it) clear of the flat course planes
+    this.lift = P.deg ? 1.4 * Math.sin(P.deg * D2R) + 0.03 : 0;
+    this.rig.position.y = this.lift;
+    this.rig.rotation.set(0, (-P.aim + P.stanceOpen) * D2R, P.rigTilt * D2R); // aim right = negative yaw; open stance = positive
+    this.rig.updateMatrixWorld(true);
+    // course
+    this.lay = layout(setup);
+    const course = buildCourse(setup, this.lay, P);
+    this.root.add(course.group); this.flagPos = course.flagPos;
+    // tilt the local patch to the slope
+    course.local.rotation.order = 'YZX';
+    course.local.position.y = this.lift; course.local.rotation.y = this.rig.rotation.y;
+    if (P.ground === 'above') course.local.rotation.x = -P.deg * D2R;
+    else if (P.ground === 'below') course.local.rotation.x = P.deg * D2R;
+    else course.local.rotation.z = P.rigTilt * D2R;
+    // club + ball (+ tee)
+    this.club = makeClub(club); this.rig.add(this.club);
+    this.ball = makeBall(); this.root.add(this.ball);
+    this.ballStart = V(0, sw.lieY, 0).applyMatrix4(this.rig.matrixWorld);
+    if (setup.terrain === 'tee') {
+      const h = sw.lieY - 0.0213;
+      const tee = new THREE.Group(); const wood = mat(0xf2f2ee);
+      const peg = mesh(new THREE.CylinderGeometry(0.0035, 0.0012, 0.05, 8), wood); peg.position.y = h - 0.026; tee.add(peg);
+      const cupT = mesh(new THREE.CylinderGeometry(0.008, 0.0035, 0.01, 10), wood); cupT.position.y = h - 0.002; tee.add(cupT);
+      this.rig.add(tee);
+    }
+    // the shot itself (a chance roll)
+    const r = rng(seed);
+    this.shot = playShot({ ...setup, aim: P.putt ? 0 : P.aim - P.stanceOpen * 0 }, r);
+    if (P.putt) this.shot = playShot(setup, r);
+    this.impactT = sw.impactT;
+    const flightEnd = this.impactT + this.shot.restT;
+    this.duration = Math.max(sw.swingEnd + 0.4, flightEnd + 0.8);
+    // overlays
+    this.buildOverlays();
+    // impact effects
+    const kind = setup.terrain === 'gsbunker' || setup.terrain === 'fwbunker' ? 'sand' : (club.type === 'iron' || club.type === 'wedge' || club.type === 'hybrid') && !['tee', 'green', 'hardpan'].includes(setup.terrain) ? 'turf' : null;
+    this.spray = kind ? makeSpray(kind) : null;
+    if (this.spray) { this.spray.position.copy(this.ballStart).setY(this.ballStart.y - sw.lieY + 0.002); this.spray.rotation.y = this.rig.rotation.y; this.root.add(this.spray); }
+    if (kind === 'turf') {
+      this.divot = mesh(new THREE.PlaneGeometry(0.14, 0.05), mat(0x6b5236, { rough: 1 }), { cast: false, receive: true });
+      this.divot.rotation.x = -Math.PI / 2; this.divot.position.set(0.09, 0.004, 0); this.divot.visible = false; this.rig.add(this.divot);
+    } else this.divot = null;
+    this.stage.shadowFocus(V(0, 1, -0.8), 3.5);
+    this.setPresets();
+    this.update(0);
+  }
+  setPresets() {
+    const z0 = -this.sw.dz;
+    const toW = (x, y, z) => V(x, y, z).applyMatrix4(this.rig.matrixWorld).toArray();
+    const putt = this.sw.P.putt;
+    this.stage.setPresets({
+      face: { label: 'Face-on', pos: toW(0.15, 1.2, z0 + 3.9), target: toW(0, 0.85, z0 * 0.7) },
+      dtl: { label: 'Down the line', pos: toW(-4.6, 1.45, z0 * 0.55), target: toW(1.0, 0.85, z0 * 0.55) },
+      target: { label: 'From the target', pos: toW(4.4, 1.35, z0), target: toW(0, 0.9, z0) },
+      overhead: { label: 'Overhead', pos: toW(0.01, putt ? 4.2 : 5.4, z0 * 0.6), target: toW(0, 0, z0 * 0.6) },
+      impact: { label: 'Impact cam', pos: toW(0.55, 0.16, 0.9), target: toW(-0.05, 0.06, -0.1) },
+    });
+  }
+  buildOverlays() {
+    const sw = this.sw;
+    // club path trail: sample clubhead positions
+    const pts = [], times = [];
+    for (let t = sw.keys[1].t; t <= sw.swingEnd; t += 1 / 240) {
+      const o = poseAt(sw, this.fig, t, null); pts.push(o.headR.clone().applyMatrix4(this.rig.matrixWorld)); times.push(t);
+    }
+    // clubhead speed at impact from the animation (for the readout)
+    const k = Math.round((sw.impactT - sw.keys[1].t) * 240);
+    this.animSpeed = pts[k + 1] && pts[k - 1] ? pts[k + 1].distanceTo(pts[k - 1]) * 120 / 0.44704 : 0;
+    this.trailTimes = times;
+    const tg = new THREE.BufferGeometry().setFromPoints(pts);
+    const cols = new Float32Array(pts.length * 3);
+    times.forEach((t, i) => { const c = new THREE.Color(t < sw.impactT - sw.Td ? 0x40a9ff : t < sw.impactT ? 0xff8a3d : 0xf5f5f5); c.toArray(cols, i * 3); });
+    tg.setAttribute('color', new THREE.BufferAttribute(cols, 3));
+    this.trail = new THREE.Line(tg, new THREE.LineBasicMaterial({ vertexColors: true, transparent: true, opacity: 0.95 }));
+    this.root.add(this.trail);
+    // ball tracer
+    const sp = this.shot.pts.map(p => this.flightToWorld(p));
+    this.tracer = new THREE.Line(new THREE.BufferGeometry().setFromPoints(sp), new THREE.LineBasicMaterial({ color: 0xffd23f, transparent: true, opacity: 0.95 }));
+    this.root.add(this.tracer);
+    // swing plane
+    const B = sw.B, HT = sw.HTa;
+    const corners = [HT.clone().add(B.e1.clone().multiplyScalar(-1.7)), HT.clone().add(B.e1.clone().multiplyScalar(1.7)), HT.clone().add(B.e1.clone().multiplyScalar(1.7)).add(B.e2.clone().multiplyScalar(1.9)), HT.clone().add(B.e1.clone().multiplyScalar(-1.7)).add(B.e2.clone().multiplyScalar(1.9))];
+    const pg = new THREE.BufferGeometry().setFromPoints([corners[0], corners[1], corners[2], corners[0], corners[2], corners[3]]); pg.computeVertexNormals();
+    this.plane = new THREE.Mesh(pg, new THREE.MeshBasicMaterial({ color: 0x7fc4ff, transparent: true, opacity: 0.11, side: THREE.DoubleSide, depthWrite: false }));
+    this.plane.renderOrder = 2; this.rig.add(this.plane);
+    // alignment sticks: target line (yellow, true target) and the body line (white, where the feet aim)
+    this.aim = new THREE.Group(); this.root.add(this.aim);
+    { const P = this.sw.P; this.aim.rotation.order = 'YZX'; this.aim.position.y = this.lift || 0; if (P.ground === 'above') this.aim.rotation.x = -P.deg * D2R; else if (P.ground === 'below') this.aim.rotation.x = P.deg * D2R; else this.aim.rotation.z = P.rigTilt * D2R; }
+    const stick = (len, color) => { const m = mesh(new THREE.CylinderGeometry(0.006, 0.006, len, 8), mat(color, { rough: 0.6 }), { cast: false }); m.rotation.z = Math.PI / 2; return m; };
+    const tl = stick(2.2, 0xffd23f); tl.position.set(0.9, 0.01, 0.12); this.aim.add(tl);
+    const body = new THREE.Group(); const bl = stick(2.0, 0xf4f4f4); bl.position.set(-this.sw.P.ballPos, 0.012, -sw.dz + 0.17); body.add(bl);
+    const bp = mesh(new THREE.CylinderGeometry(0.005, 0.005, 0.5, 8), mat(0xf4f4f4, { rough: 0.6 }), { cast: false }); bp.rotation.x = Math.PI / 2; bp.position.set(0, 0.012, -sw.dz + 0.42); body.add(bp);
+    this.rig.add(body); this.bodyLine = body;
+  }
+  flightToWorld(p) { return V(this.ballStart.x + p.x, (this.sw.P.putt ? this.ballStart.y : 0.0213) + p.y + (this.sw.P.putt ? 0 : Math.max(0, (this.ballStart.y - 0.0213) * (1 - Math.min(1, p.t * 4)))), this.ballStart.z + p.z); }
+  ballAt(t) {
+    if (t < this.impactT) return this.ballStart.clone();
+    const tt = t - this.impactT, pts = this.shot.pts;
+    if (tt >= pts[pts.length - 1].t) return this.flightToWorld(pts[pts.length - 1]);
+    let lo = 0, hi = pts.length - 1; while (hi - lo > 1) { const m = (lo + hi) >> 1; if (pts[m].t <= tt) lo = m; else hi = m; }
+    const a = pts[lo], b = pts[hi], f = (tt - a.t) / ((b.t - a.t) || 1);
+    return this.flightToWorld({ t: tt, x: a.x + (b.x - a.x) * f, y: a.y + (b.y - a.y) * f, z: a.z + (b.z - a.z) * f });
+  }
+  update(t) {
+    const sw = this.sw, ball = this.ballAt(t);
+    this.ball.position.copy(ball);
+    // keep the ball visible from far away (a real ball is 4 cm across)
+    const dCam = this.stage.camera.position.distanceTo(ball); this.ball.scale.setScalar(t > this.impactT ? Math.max(1, dCam / 9) : 1);
+    const o = poseAt(sw, this.fig, t, t > this.impactT ? ball : null);
+    poseClub(this.club, o.handsR.clone().add(o.cd.clone().multiplyScalar(-0.01)), o.cd, o.f, 0.035 + sw.P.gripDown);
+    // overlays
+    const ti = this.trailTimes; let n = 0; while (n < ti.length && ti[n] <= t) n++;
+    this.trail.geometry.setDrawRange(0, n); this.trail.visible = this.overlays.trail;
+    const tt = t - this.impactT; let m = 0; const sp = this.shot.pts; while (m < sp.length && sp[m].t <= tt) m++;
+    this.tracer.geometry.setDrawRange(0, m); this.tracer.visible = this.overlays.tracer && tt > 0;
+    this.plane.visible = this.overlays.plane; this.aim.visible = this.overlays.aim; this.bodyLine.visible = this.overlays.aim;
+    if (this.spray) this.spray.update(t - this.impactT);
+    if (this.divot) this.divot.visible = t > this.impactT + 0.01;
+    this.cameraAuto(t, ball);
+    this.t = t;
+  }
+  cameraAuto(t, ball) {
+    if (this.camMode !== 'auto') return;
+    const face = this.stage.presets.face; if (!face) return;
+    const fp = V(...face.pos), ft = V(...face.target);
+    const s = smooth(this.impactT + 0.35, this.impactT + 1.4, t);
+    // Glide toward the shot camera instead of jumping: scrubbing the timeline moves
+    // the ball (and so the follow cam) by tens of metres per drag step.
+    const now = performance.now(), dt = Math.min(0.1, (now - (this._camT || now)) / 1000); this._camT = now;
+    const k = this.snapCam ? 1 : 1 - Math.exp(-dt * 9); this.snapCam = false;
+    if (s <= 0) { this.stage.place(fp, ft, k); return; }
+    const putt = this.sw.P.putt;
+    const fol = putt ? V(ball.x - 2.8, 1.3, ball.z - 1.2) : V(-6 + ball.x * 0.72, 2.2 + ball.y * 0.35, -1.4 + ball.z * 0.8);
+    const ftar = putt ? ball.clone() : V(ball.x, ball.y * 0.8, ball.z);
+    this.stage.place(fp.lerp(fol, s), ft.lerp(ftar, s), k);
+  }
+  marks() {
+    const sw = this.sw, ms = sw.marks.map(m => ({ t: m.t, label: m.label || m.name, short: m.id === 'top' ? 'Top' : (['P1', 'P4', 'P7', 'P10'].includes(m.id) && m.short) || m.id, kind: ['P1', 'P4', 'P7', 'P10', 'top'].includes(m.id) ? 'major' : 'minor', id: m.id, note: m.note }));
+    if (!sw.P.putt) ms.push({ t: this.impactT + this.shot.landT, label: 'Ball lands', short: 'Lands', kind: 'major', id: 'land' });
+    ms.push({ t: this.impactT + this.shot.restT, label: this.shot.holed ? 'In the hole' : 'Ball stops', short: this.shot.holed ? 'Holed' : 'Stops', kind: 'major', id: 'rest' });
+    return ms;
+  }
+  warp() {
+    const sw = this.sw, t1 = sw.keys[1].t, ti = this.impactT, fin = sw.swingEnd, end = this.duration;
+    if (sw.P.putt) return [[0, 0], [t1, 0.08], [ti, 0.45], [end, 1]];
+    const land = ti + this.shot.landT;
+    return [[0, 0], [t1, 0.06], [ti, 0.5], [fin, 0.68], [Math.max(fin + 0.1, land), 0.84], [Math.max(fin + 0.2, end), 1]];
+  }
+}
+function smooth(a, b, t) { const x = Math.min(1, Math.max(0, (t - a) / (b - a))); return x * x * (3 - 2 * x); }

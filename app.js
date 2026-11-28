@@ -1,0 +1,459 @@
+// Sportifacts 3D: hub, Golf Swing Lab and Build-with-Claude screens.
+// Navigation is hierarchical: every screen has a parent, the Back button and
+// Esc go up exactly one level, and the breadcrumb links every ancestor.
+import { Stage, THREE } from './lib/stage.js';
+import { Clock } from './lib/timeline.js';
+import { PlaybackBar } from './lib/playback.js';
+import { SpecScene, sanitizeSpec, specPrompt } from './lib/specplayer.js';
+import { GolfScene } from './sims/golf/scene.js';
+import { CLUBS, TERRAINS, SLOPES, SEVERITY, PLAYERS, PUTT_FT, POSITIONS, CLUB_SETUP, SLOPE_SETUP, clubById, terrainById, YD, IN } from './sims/golf/data.js';
+import { odds, baseLaunch, expected } from './sims/golf/physics.js';
+import { TENNIS_SERVE } from './sims/custom/examples.js';
+
+const $ = s => document.querySelector(s);
+const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
+const store = { get(k, d) { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch { return d; } }, set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch { } } };
+const icon = d => `<svg class="i" viewBox="0 0 24 24"><path d="${d}"/></svg>`;
+
+// ---------- shared stage, clock, playback bar ----------
+const stageHost = el('div'); stageHost.id = 'stageHost';
+const stage = new Stage(stageHost, { label: '3D view of the athlete. Drag to orbit, scroll or pinch to zoom.' });
+const golf = new GolfScene(stage);
+const spec = new SpecScene(stage);
+const clock = new Clock();
+const bar = new PlaybackBar($('#barSlot'), clock, {
+  format: (t, m) => (m ? (m.short || m.id || m.label) + ' · ' : '') + `${t.toFixed(2)}s` // fixed width: a changing label must never resize the scrubber mid-drag
+});
+let active = null; // 'golf' | 'spec'
+let lastT = -1;
+stage.onFrame(dt => {
+  clock.tick(dt);
+  if (clock.t !== lastT || active === 'golf' && golf.camMode === 'auto') {
+    if (active === 'golf' && golf.setup) golf.update(clock.t);
+    if (active === 'spec' && spec.spec) spec.update(clock.t);
+    lastT = clock.t; onTime(clock.t);
+  }
+});
+function useScene(which) {
+  if (which === 'golf' && active !== 'golf' && golf.setup) golf.setPresets();
+  if (which === 'spec' && active !== 'spec' && spec.spec) spec.load(spec.spec);
+  active = which; golf.root.visible = which === 'golf'; spec.root.visible = which === 'spec';
+}
+function mountStage(slotName) {
+  const slot = document.querySelector(`[data-slot="${slotName}"]`); if (slot && stageHost.parentElement !== slot) slot.prepend(stageHost);
+  stage.resize();
+}
+
+// ---------- state ----------
+const S = {
+  setup: Object.assign({ club: '7i', terrain: 'fairway', slope: 'flat', sev: 2, player: 'tour', puttFt: 10 }, store.get('sf.setup', {})),
+  seed: 1, loadedKey: null, tab: 'setup', sims: [TENNIS_SERVE, ...store.get('sf.sims', [])].map(s => { try { return sanitizeSpec(s); } catch { return null; } }).filter(Boolean),
+  rawSims: store.get('sf.sims', [])
+};
+const setupKey = () => JSON.stringify(S.setup) + '#' + S.seed;
+function setupLabel(s = S.setup) {
+  const c = clubById(s.club), t = terrainById(s.terrain);
+  const lie = s.slope === 'flat' ? '' : `, ${SLOPES.find(x => x.id === s.slope).name.toLowerCase()}`;
+  return c.type === 'putter' && s.terrain === 'green' ? `${s.puttFt} ft putt${lie}` : `${c.name}, ${t.name.toLowerCase()}${lie}`;
+}
+
+// ---------- routing ----------
+const ROUTES = {
+  hub: { title: 'Sportifacts 3D', parent: null, screen: 'hub' },
+  golf: { title: 'Golf Swing Lab', parent: 'hub', screen: 'golf' },
+  'golf-swing': { title: () => setupLabel(), parent: 'golf', screen: 'swing' },
+  build: { title: 'Build with Claude', parent: 'hub', screen: 'build' },
+};
+function routeInfo(r) {
+  if (ROUTES[r]) return ROUTES[r];
+  const pm = /^golf-pos-(P\d+|top)$/.exec(r);
+  if (pm) { const p = POSITIONS.find(x => x.id === pm[1]); return { title: p ? `${p.id} ${p.name}` : pm[1], parent: 'golf-swing', screen: 'swing', pos: pm[1] }; }
+  const sm = /^sim-(\d+)$/.exec(r);
+  if (sm && S.sims[+sm[1]]) return { title: S.sims[+sm[1]].title, parent: 'build', screen: 'sim', sim: +sm[1] };
+  return null;
+}
+let route = 'hub';
+function go(r) { if (location.hash.slice(1) !== r) location.hash = r; else render(); }
+window.addEventListener('hashchange', render);
+function up() { const info = routeInfo(route); if (info && info.parent) go(info.parent); }
+$('#backBtn').onclick = up;
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && !e.target.closest('textarea,input')) up(); });
+
+function render() {
+  let r = location.hash.slice(1) || 'hub';
+  if (!routeInfo(r)) { r = 'hub'; if (location.hash) history.replaceState(null, '', '#hub'); }
+  const moved = r !== route;
+  route = r; const info = routeInfo(r);
+  document.querySelectorAll('[data-screen]').forEach(s => s.hidden = s.dataset.screen !== info.screen);
+  // breadcrumb
+  const chain = []; let c = r; while (c) { chain.unshift(c); c = routeInfo(c).parent; }
+  const cr = $('#crumbs'); cr.textContent = '';
+  chain.forEach((id, i) => {
+    const t = routeInfo(id).title; const txt = typeof t === 'function' ? t() : t;
+    if (i) cr.append(el('span', 'sep', '›'));
+    if (i < chain.length - 1) { const a = el('a', null, txt); a.href = '#' + id; cr.append(a); } else cr.append(el('span', 'here', txt));
+  });
+  const parent = info.parent && routeInfo(info.parent);
+  $('#backBtn').hidden = !parent;
+  if (parent) { const t = parent.title; $('#backLabel').textContent = typeof t === 'function' ? t() : t; }
+  if (info.screen === 'golf') showSetup();
+  else if (info.screen === 'swing') showSwing(info.pos);
+  else if (info.screen === 'build') showBuild();
+  else if (info.screen === 'sim') showSim(info.sim);
+  else { clock.pause(); }
+  if (moved) window.scrollTo({ top: 0 }); // setup chips re-render in place; only a new screen starts at the top
+}
+
+// ---------- hub ----------
+$('#goGolf').onclick = () => go('golf');
+$('#goBuild').onclick = () => go('build');
+
+// ---------- golf setup ----------
+function chip(label, sub, pressed, onClick, opts = {}) {
+  const b = el('button', 'chip'); b.type = 'button'; b.textContent = label;
+  if (sub) b.append(el('small', null, sub));
+  b.setAttribute('aria-pressed', String(!!pressed)); b.onclick = onClick;
+  if (opts.disabled) { b.disabled = true; b.title = opts.title || ''; }
+  else if (opts.title) b.title = opts.title;
+  return b;
+}
+const CLUB_SHORT = { D: 'Driver', '3W': '3W', '5W': '5W', H: 'Hybrid', P: 'Putter' };
+function naturalTerrain(club) { return club.type === 'driver' ? 'tee' : club.type === 'putter' ? 'green' : 'fairway'; }
+function fixSetup(changed) {
+  const s = S.setup, ter = terrainById(s.terrain), club = clubById(s.club);
+  let note = '';
+  if (!ter.clubs.includes(s.club)) {
+    if (changed === 'club') { s.terrain = naturalTerrain(club); note = `${club.name}: moved to the ${terrainById(s.terrain).name.toLowerCase()}, since it is not played from ${ter.name.toLowerCase()}.`; }
+    else { const pick = s.terrain === 'green' ? 'P' : s.terrain === 'gsbunker' ? 'SW' : s.terrain === 'tee' ? 'D' : ter.clubs.includes('7i') ? '7i' : ter.clubs[0]; s.club = pick; note = `Switched to the ${clubById(pick).name.toLowerCase()}: ${club.name.toLowerCase()} is not a real option from ${ter.name.toLowerCase()}.`; }
+  }
+  if (terrainById(s.terrain).slopes === false) s.slope = 'flat';
+  return note;
+}
+let setupNote = '';
+function showSetup() {
+  useScene('golf'); mountStage('golf'); clock.pause();
+  buildSetupUI();
+  loadGolf(false);
+  golf.camMode = 'fixed'; clock.seek(0);
+  stage.goTo(stage.userMoved ? null : 'face', { instant: true });
+  if (!stage.userMoved) stage.goTo({ pos: threeQuarter(), target: stage.presets.face.target }, { instant: true });
+  golf.update(0);
+  camRow($('#setupCams'), ['face', 'dtl', 'target', 'overhead'], false);
+}
+function threeQuarter() { const f = stage.presets.face.pos, d = stage.presets.dtl.pos; return [f[0] * 0.45 + d[0] * 0.55, 1.5, f[2] * 0.55 + d[2] * 0.45]; }
+function buildSetupUI() {
+  const s = S.setup, club = clubById(s.club), ter = terrainById(s.terrain);
+  const cc = $('#clubChips'); cc.textContent = '';
+  CLUBS.forEach(c => cc.append(chip(CLUB_SHORT[c.id] || c.id, c.tour ? `${Math.round(c.tour[5] * PLAYERS.find(p => p.id === s.player).speed ** 1.6)} yd` : 'green', c.id === s.club, () => { s.club = c.id; setupNote = fixSetup('club'); changed(); }, { title: c.name + (ter.clubs.includes(c.id) ? '' : ` (moves you to the ${terrainById(naturalTerrain(c)).name.toLowerCase()})`) })));
+  const tc = $('#terChips'); tc.textContent = '';
+  TERRAINS.forEach(t => tc.append(chip(t.name, null, t.id === s.terrain, () => { s.terrain = t.id; setupNote = fixSetup('terrain'); changed(); })));
+  $('#terNote').textContent = (setupNote ? setupNote + ' ' : '') + ter.blurb;
+  const sc = $('#slopeChips'); sc.textContent = '';
+  const flatOnly = ter.slopes === false;
+  SLOPES.forEach(sl => sc.append(chip(sl.name, null, sl.id === s.slope, () => { s.slope = sl.id; changed(); }, { disabled: flatOnly && sl.id !== 'flat', title: flatOnly ? 'Tee boxes are flat' : '' })));
+  const sv = $('#sevChips'); sv.textContent = '';
+  if (s.slope !== 'flat') SEVERITY.forEach(v => sv.append(chip(v.name, s.terrain === 'green' ? `${v.pct}% grade` : `${v.deg}°`, v.id === s.sev, () => { s.sev = v.id; changed(); })));
+  $('#puttGroup').hidden = s.terrain !== 'green';
+  const pc = $('#puttChips'); pc.textContent = '';
+  PUTT_FT.forEach(f => pc.append(chip(`${f} ft`, null, f === s.puttFt, () => { s.puttFt = f; changed(); })));
+  const pl = $('#playerChips'); pl.textContent = '';
+  PLAYERS.forEach(p => pl.append(chip(p.name, null, p.id === s.player, () => { s.player = p.id; changed(); })));
+  $('#watchBtn').onclick = () => { S.seed = Math.floor(Math.random() * 1e9); go('golf-swing'); };
+}
+function changed() { store.set('sf.setup', S.setup); buildSetupUI(); loadGolf(false); golf.update(0); updateSetupHud(); render(); }
+function loadGolf(force) {
+  const k = setupKey(); if (!force && S.loadedKey === k) return;
+  golf.load(S.setup, S.seed); S.loadedKey = k; S.odds = null;
+  clock.setRange(0, golf.duration);
+  updateSetupHud();
+}
+function updateSetupHud() {
+  const lay = golf.lay, h = $('#setupHud'); if (!lay) return;
+  const P = golf.sw.P;
+  const dist = lay.kind === 'putt' ? `${S.setup.puttFt} ft to the hole` : lay.kind === 'bunker' ? 'Pin 15 yd' : lay.kind === 'fairway' ? `Fairway target ${Math.round(lay.pin / YD)} yd` : `Pin ${Math.round(lay.pin / YD)} yd`;
+  h.innerHTML = ''; h.append(el('b', null, setupLabel())); h.append(el('div', null, dist + (Math.abs(P.aim) > 0.4 && !P.putt ? ` · aim ${Math.abs(Math.round(Math.tan(P.aim * Math.PI / 180) * lay.pin / YD))} yd ${P.aim > 0 ? 'right' : 'left'}` : '')));
+}
+
+// ---------- camera + overlay buttons ----------
+const CAM_LABEL = { auto: 'Auto', face: 'Face-on', dtl: 'Down the line', target: 'From target', overhead: 'Overhead', impact: 'Impact cam', side: 'Side', front: 'Front', behind: 'Behind' };
+function camRow(host, names, withAuto) {
+  host.textContent = '';
+  const btns = [];
+  const sync = () => btns.forEach(([n, b]) => b.setAttribute('aria-pressed', String(n === 'auto' ? golf.camMode === 'auto' && active === 'golf' : curCam === n && !(active === 'golf' && golf.camMode === 'auto'))));
+  (withAuto ? ['auto', ...names] : names).forEach(n => {
+    const b = el('button', null, CAM_LABEL[n]); b.type = 'button';
+    b.onclick = () => { if (n === 'auto') { golf.camMode = 'auto'; } else { if (active === 'golf') golf.camMode = 'fixed'; curCam = n; stage.goTo(n); } sync(); };
+    btns.push([n, b]); host.append(b);
+  });
+  host._sync = sync; sync();
+}
+let curCam = null;
+golf.onCamMode = () => { curCam = null; document.querySelectorAll('.camrow').forEach(h => h._sync && h._sync()); };
+function overlayRow() {
+  const host = $('#ovRow'); host.textContent = '';
+  [['plane', 'Swing plane'], ['trail', 'Club path'], ['tracer', 'Ball tracer'], ['aim', 'Alignment']].forEach(([k, lab]) => {
+    const b = el('button', null, lab); b.type = 'button'; b.setAttribute('aria-pressed', String(golf.overlays[k]));
+    b.onclick = () => { golf.overlays[k] = !golf.overlays[k]; b.setAttribute('aria-pressed', String(golf.overlays[k])); golf.update(clock.t); };
+    host.append(b);
+  });
+}
+
+// ---------- golf swing screen ----------
+const POS_CAM = { P1: 'face', P2: 'dtl', P3: 'face', P4: 'dtl', P5: 'face', P6: 'dtl', P7: 'face', P8: 'dtl', P9: 'face', P10: 'target', top: 'dtl' };
+let swingEntered = null;
+function showSwing(pos) {
+  useScene('golf'); mountStage('swing'); $('#barSlot').append(bar.el);
+  const fresh = S.loadedKey !== setupKey();
+  loadGolf(false);
+  bar.clock.setRange(0, golf.duration);
+  bar.setWarp(golf.warp()); bar.setMarks(golf.marks());
+  camRow($('#swingCams'), golf.sw.P.putt ? ['face', 'dtl', 'overhead'] : ['face', 'dtl', 'target', 'overhead', 'impact'], true);
+  overlayRow();
+  if (pos) {
+    const m = golf.marks().find(x => x.id === pos);
+    clock.pause(); if (m) clock.seek(m.t);
+    golf.camMode = 'fixed'; curCam = POS_CAM[pos] || 'face'; stage.goTo(curCam);
+    $('#swingCams')._sync();
+    renderPosition(pos);
+  } else {
+    if (fresh || swingEntered !== S.loadedKey) { golf.camMode = 'auto'; golf.snapCam = true; clock.seek(0); clock.setSpeed(1); clock.play(); swingEntered = S.loadedKey; $('#swingCams')._sync(); }
+    renderSwingPanel();
+  }
+  const hint = $('#dragHint'); hint.style.opacity = 1; setTimeout(() => hint.style.opacity = 0, 2600);
+}
+function renderSwingPanel() {
+  const p = $('#swingPanel'); p.textContent = '';
+  const head = el('div'); head.append(el('span', 'eyebrow', 'The ideal swing for'), el('h2', null, setupLabel())); p.append(head);
+  const tabs = el('div', 'tabs'); tabs.setAttribute('role', 'tablist');
+  const body = el('div'); body.id = 'tabBody';
+  [['setup', 'Setup'], ['positions', 'Positions'], ['shot', 'Shot']].forEach(([id, lab]) => {
+    const b = el('button', null, lab); b.type = 'button'; b.setAttribute('role', 'tab'); b.setAttribute('aria-selected', String(S.tab === id));
+    b.onclick = () => { S.tab = id; renderSwingPanel(); }; tabs.append(b);
+  });
+  p.append(tabs, body);
+  if (S.tab === 'setup') renderSetupTab(body);
+  if (S.tab === 'positions') renderPositionsTab(body);
+  if (S.tab === 'shot') renderShotTab(body);
+  const row = el('div', 'btnrow');
+  const again = el('button', 'btn cta'); again.type = 'button'; again.innerHTML = icon('M12 5a7 7 0 1 1-6.6 4.7') + 'Hit another';
+  again.title = 'Same setup, a new chance roll for the outcome';
+  again.onclick = () => { S.seed = Math.floor(Math.random() * 1e9); swingEntered = null; showSwing(null); };
+  const change = el('button', 'btn'); change.type = 'button'; change.textContent = 'Change setup'; change.onclick = () => go('golf');
+  row.append(again, change); p.append(row);
+}
+function setupItems() {
+  const s = S.setup, P = golf.sw.P, club = P.club, fam = CLUB_SETUP[club.type], ter = P.ter, ts = ter.setup || {};
+  const items = [];
+  const add = (k, v, why) => items.push({ k, v, why });
+  const bp = P.ballPos * 39.37;
+  const bpTxt = Math.abs(bp) < 0.4 ? 'Centre of the stance' : `${Math.abs(bp).toFixed(1)} in ${bp > 0 ? 'forward of' : 'behind'} centre`;
+  const bpWhy = [ts.ballPosAdd ? (ts.ballPosAdd > 0 ? 'Moved forward for this lie.' : 'Moved back for a cleaner, descending strike.') : '', s.slope === 'up' ? 'Slightly forward on an upslope.' : s.slope === 'down' ? 'Back on a downslope so you catch the ball first.' : ''].filter(Boolean).join(' ');
+  add('Ball', `${fam.ball}. Here: ${bpTxt}.`, bpWhy);
+  add('Stance', `${fam.stance} (${Math.round(P.stance * 39.37)} in between the heels)${P.stanceOpen ? `, open about ${P.stanceOpen}° to the target` : ''}.`, s.slope === 'below' ? 'Wider for balance with the ball below your feet.' : ts.dig ? 'Wiggle the feet into the sand for a stable base.' : '');
+  add('Weight', ts.weightLead ? `${Math.round(ts.weightLead * 100)}% on the lead foot, and keep it there.` : s.slope === 'up' ? 'More on the trail (downhill) foot, matching the slope.' : s.slope === 'down' ? 'More on the lead (downhill) foot.' : fam.weight, ts.weightLead || s.slope === 'up' || s.slope === 'down' ? 'Changed for this lie.' : '');
+  add('Posture', `${fam.posture}. Spine tilted about ${Math.round(P.tau)}° forward.`, s.slope === 'above' ? 'Stand taller: the ball is closer to your hands.' : s.slope === 'below' ? 'Bend more from the hips and knees to get down to the ball.' : s.slope === 'up' || s.slope === 'down' ? 'Shoulders tilted to match the slope.' : '');
+  const choke = P.gripDown > 0.004 && !P.putt;
+  add('Grip', choke ? `Choke down about ${(P.gripDown / IN).toFixed(1)} in.${ts.grip ? ' ' + ts.grip : ''}` : ts.grip || (club.type === 'putter' ? 'Light pressure, palms facing each other.' : 'Neutral grip, light-to-medium pressure.'), choke ? 'Shortens the club to match the lie.' : '');
+  if (P.putt) {
+    const br = P.aim; const D = s.puttFt;
+    add('Read', Math.abs(br) < 0.15 ? 'Straight putt: start it at the centre of the cup.' : `Start it about ${Math.abs(Math.tan(br * Math.PI / 180) * D * 12).toFixed(0)} in ${br > 0 ? 'right' : 'left'} of the hole and let the slope take it in.`, s.slope !== 'flat' ? `${SEVERITY.find(v => v.id === s.sev).pct}% ${s.slope === 'up' ? 'uphill: hit it firmer' : s.slope === 'down' ? 'downhill: barely touch it' : 'sidehill'}` : '');
+    add('Pace', 'Roll it to finish about 17 in past the hole: the speed that holes the most putts.', '');
+    add('Stroke', `Shoulders rock, wrists quiet. Back ${(0.6).toFixed(1)} s, through ${(0.3).toFixed(1)} s (2:1).`, '');
+  } else {
+    if (Math.abs(P.aim) > 0.4) { const yd = Math.abs(Math.tan(P.aim * Math.PI / 180) * golf.lay.pin / YD); add('Aim', `About ${yd.toFixed(0)} yd ${P.aim > 0 ? 'right' : 'left'} of the pin (the white stick shows your body line).`, `The ${s.slope === 'above' ? 'face points left with the ball above your feet' : s.slope === 'below' ? 'face points right with the ball below your feet' : 'slope pushes the ball off line'}.`); }
+    else add('Aim', P.stanceOpen ? 'Body open to the left, clubface open to the right. The face sends the ball at the pin.' : 'Feet, hips and shoulders parallel to the target line (yellow stick).', '');
+    add('Swing', ts.swing || fam.thought + '.', [ts.steep ? 'Steeper swing.' : '', P.swingLen < 0.97 ? `About ${Math.round(P.swingLen * 100)}% length for balance.` : ''].filter(Boolean).join(' '));
+    add('Tempo', `Tour Tempo 3:1. Backswing ${golf.sw.Tb.toFixed(2)} s, downswing ${golf.sw.Td.toFixed(2)} s.`, '');
+    if (s.terrain === 'gsbunker' || s.terrain === 'fwbunker') add('Rule', 'Hover the club above the sand at address: touching the sand in a bunker before the stroke is a penalty (Rule 12.2b).', '');
+    if (club.type === 'driver' && fam.tee) add('Tee', fam.tee + '.', '');
+  }
+  if (!P.putt && s.terrain !== 'gsbunker' && (s.slope === 'up' || s.slope === 'down' || ter.fx?.speedMul < 0.98 || ter.fx?.launchAdd)) {
+    try {
+      const here = expected(s).carry, ref = expected({ ...s, slope: 'flat', terrain: s.terrain === 'tee' ? 'tee' : 'fairway' }).carry, dy = (here - ref) / YD;
+      if (Math.abs(dy) >= 4) { const n = Math.abs(dy) / 11; add('Distance', `Plays about ${Math.round(Math.abs(dy))} yd ${dy < 0 ? 'shorter' : 'longer'} than from a flat fairway lie: ${n < 0.75 ? `half a club ${dy < 0 ? 'more' : 'less'}` : `take ${Math.round(n)} club${Math.round(n) > 1 ? 's' : ''} ${dy < 0 ? 'more' : 'less'}`}.`, 'From the launch model for this lie.'); }
+    } catch (e) { /* model unavailable */ }
+  }
+  const sl = SLOPE_SETUP[s.slope];
+  if (P.putt) { /* putting: the read covers the slope */ }
+  else if (sl) add('Expect', sl.flight, '');
+  else if (ter.fx && ter.fx.flyer) add('Expect', `Less spin than from the fairway, and about a ${Math.round(ter.fx.flyer.p * 100)}% chance of a flyer that comes out hot and runs.`, '');
+  else if (ter.id === 'divot') add('Expect', 'Lower flight with less spin and more run.', '');
+  return items;
+}
+function renderSetupTab(body) {
+  const ul = el('ul', 'check');
+  setupItems().forEach(it => { const li = el('li', it.why ? 'adj' : ''); li.append(el('b', null, it.k)); const d = el('div', null, it.v); if (it.why) d.append(el('span', 'why', it.why)); li.append(d); ul.append(li); });
+  body.append(ul);
+  body.append(el('p', 'note', 'Highlighted rows change because of this lie or terrain.'));
+}
+function renderPositionsTab(body) {
+  const ul = el('ul', 'pos');
+  golf.marks().filter(m => m.id && m.id !== 'land' && m.id !== 'rest').forEach(m => {
+    const li = el('li'); const b = el('button'); b.type = 'button';
+    b.append(el('span', 'pid', m.id === 'top' ? 'Top' : m.id), el('span', 'pn', m.label), el('span', 'muted', `${m.t.toFixed(2)}s`));
+    b.onclick = () => go('golf-pos-' + m.id); li.append(b); ul.append(li);
+  });
+  body.append(ul);
+  body.append(el('p', 'note', 'Open a position to freeze it and see the numbers. Shift + arrow keys also jump between positions.'));
+}
+function measures(t) {
+  const s = golf.sw.sample(t); const o = [];
+  if (!golf.sw.P.putt) { o.push(['Shoulder turn', `${Math.round(Math.abs(s.chest))}° ${s.chest < -1 ? 'away from' : s.chest > 1 ? 'toward' : 'square to'} target`]); o.push(['Hip turn', `${Math.round(Math.abs(s.hip))}° ${s.hip < -1 ? 'closed' : s.hip > 1 ? 'open' : 'square'}`]); o.push(['Weight shift', Math.abs(s.sway) < 0.005 ? 'Centred' : `${Math.round(Math.abs(s.sway) * 100)} cm ${s.sway > 0 ? 'toward' : 'away from'} the target`]); }
+  const ti = golf.trailTimes; const i = ti.findIndex(x => x >= t);
+  if (i > 1 && i < ti.length - 1) { const pts = golf.trail.geometry.attributes.position; const a = new THREE.Vector3().fromBufferAttribute(pts, i - 1), b = new THREE.Vector3().fromBufferAttribute(pts, i + 1); const mph = a.distanceTo(b) / (ti[i + 1] - ti[i - 1]) / 0.44704; o.push(['Clubhead speed', mph < 5 ? 'Nearly still (changing direction)' : `${Math.round(mph)} mph (animated)`]); }
+  return o;
+}
+function renderPosition(id) {
+  const p = $('#swingPanel'); p.textContent = '';
+  const ms = golf.marks().filter(m => m.id && m.id !== 'land' && m.id !== 'rest');
+  const i = ms.findIndex(m => m.id === id), m = ms[i];
+  const head = el('div'); head.append(el('span', 'eyebrow', setupLabel()), el('h2', null, `${id === 'top' ? '' : id + ' '}${m.label}`)); p.append(head);
+  p.append(el('p', null, m.note || ''));
+  const extra = positionExtra(id); if (extra) p.append(el('p', 'note', extra));
+  const ul = el('ul', 'check'); measures(m.t).forEach(([k, v]) => { const li = el('li'); li.append(el('b', null, k), el('div', null, v)); ul.append(li); }); p.append(ul);
+  const row = el('div', 'btnrow');
+  const prev = el('button', 'btn'); prev.type = 'button'; prev.innerHTML = icon('M15 18l-6-6 6-6') + 'Previous'; prev.disabled = i <= 0; prev.onclick = () => go('golf-pos-' + ms[i - 1].id);
+  const next = el('button', 'btn'); next.type = 'button'; next.innerHTML = 'Next' + icon('M9 6l6 6-6 6'); next.disabled = i >= ms.length - 1; next.onclick = () => go('golf-pos-' + ms[i + 1].id);
+  const play = el('button', 'btn cta'); play.type = 'button'; play.textContent = 'Play from here'; play.onclick = () => { clock.setSpeed(0.25); clock.play(); };
+  row.append(prev, next, play); p.append(row);
+  p.append(el('p', 'kbd', 'Back returns to the full swing. Drag the 3D view to see this position from any side.'));
+}
+function positionExtra(id) {
+  const P = golf.sw.P, c = P.club;
+  if (id === 'P1') return `With the ${c.name.toLowerCase()}, the golfer stands ${Math.round(golf.sw.dz * 100)} cm from the ball line with the spine tilted ${Math.round(P.tau)}°.`;
+  if (id === 'P4' && !P.putt) return c.type === 'driver' ? 'With the driver the shaft reaches about parallel to the ground and points at the target.' : c.type === 'wedge' ? 'Wedges stop short of parallel: control matters more than speed.' : 'Irons stop a little short of parallel.';
+  if (id === 'P7' && !P.putt) return c.type === 'driver' ? `The driver catches the ball slightly on the upswing from the tee; Tour players average about ${c.tour[4]}° attack angle.` : `Average Tour attack angle with this club is about ${c.tour[4]}° (hitting down), so the low point is in front of the ball.`;
+  return '';
+}
+function fmtYd(m) { return `${Math.round(m / YD)}`; }
+function renderShotTab(body) {
+  const sh = golf.shot, P = golf.sw.P, lay = golf.lay;
+  const done = clock.t >= golf.impactT + sh.restT - 0.05;
+  if (!done) {
+    const w = el('div', 'wait'); w.append(el('span', null, clock.t < golf.impactT ? 'Result appears when the ball stops. Watch the swing first.' : 'Ball in the air…'));
+    const skip = el('button', 'btn'); skip.type = 'button'; skip.textContent = 'Skip to result'; skip.onclick = () => { clock.pause(); clock.seek(golf.impactT + sh.restT); renderSwingPanel(); };
+    body.append(w, skip); return;
+  }
+  const res = el('div', 'odds');
+  const outcome = el('div', 'btnrow');
+  const good = lay.kind === 'putt' ? sh.holed : lay.kind === 'fairway' ? sh.surface === 'fairway' : sh.surface === 'green';
+  const strike = sh.shot.strike;
+  outcome.append(el('span', `pill ${good ? 'good' : strike === 'pure' ? 'warn' : 'bad'}`, lay.kind === 'putt' ? (sh.holed ? 'Holed' : 'Missed') : `${good ? (lay.kind === 'fairway' ? 'Fairway' : 'Green') : sh.surface === 'rough' ? 'In the rough' : sh.surface === 'sand' ? 'Still in the bunker' : 'Missed the green'}`));
+  outcome.append(el('span', 'pill ' + (strike === 'pure' || strike === 'holed' ? 'good' : strike === 'flyer' ? 'warn' : strike === 'miss' ? 'warn' : 'bad'), sh.shot.strikeName));
+  body.append(outcome);
+  const big = el('div', 'big');
+  const cell = (v, l) => { const d = el('div'); d.append(el('b', null, v), el('span', null, l)); return d; };
+  const off = sh.offline;
+  if (lay.kind === 'putt') {
+    big.append(cell(`${S.setup.puttFt}`, 'ft putt'), cell(sh.holed ? '0' : (sh.toPin / 0.3048).toFixed(1), 'ft left'), cell(`${Math.abs(off / 0.0254).toFixed(0)}`, `in ${off > 0 ? 'right' : 'left'}`), cell((sh.shot.v0 * 2.237).toFixed(1), 'mph start'));
+  } else {
+    big.append(cell(fmtYd(sh.carry), 'carry yd'), cell(fmtYd(sh.total), 'total yd'), cell(`${Math.abs(Math.round(off / YD))}${Math.abs(off) > YD / 2 ? (off > 0 ? 'R' : 'L') : ''}`, 'yd offline'), cell(lay.kind === 'fairway' ? `${Math.round(sh.apex / YD)}` : `${Math.round(sh.toPin / 0.3048)}`, lay.kind === 'fairway' ? 'apex yd' : 'ft to pin'));
+  }
+  body.append(big);
+  if (lay.kind !== 'putt') {
+    const L = el('div', 'launch'); const x = sh.shot;
+    [['Club speed', `${Math.round(x.cs)} mph`], ['Ball speed', `${Math.round(x.ball)} mph`], ['Launch', `${x.launch.toFixed(1)}°`], ['Spin', `${Math.round(x.spin).toLocaleString()} rpm`], ['Face to path', `${(x.face - x.path).toFixed(1)}°`], ['Land angle', `${Math.round(sh.landAngle)}°`]].forEach(([k, v]) => { const d = el('div'); d.append(el('span', null, k + ' '), document.createTextNode(v)); L.append(d); });
+    body.append(L);
+    if (golf.lay.carryRef) { const diff = (sh.carry - golf.lay.carryRef) / YD; body.append(el('p', 'note', `Carry vs. the same club from a flat fairway: ${diff >= 0 ? '+' : ''}${diff.toFixed(0)} yd.${Math.abs(diff) > 6 && S.setup.slope === 'up' ? ' That is why you take more club on an upslope.' : ''}`)); }
+  }
+  // odds
+  if (!S.odds) S.odds = odds({ ...S.setup, aim: P.putt ? 0 : P.aim }, lay.kind === 'putt' ? 250 : 400, 99);
+  const o = S.odds;
+  const oh = el('h3', null, `Odds for this setup (${o.n} simulated swings)`); body.append(oh);
+  const row = (label, v, pct) => { const r = el('div', 'oddrow'); r.append(el('span', null, label), el('b', null, v)); if (pct != null) { const b = el('div', 'bar'); const i = el('i'); i.style.width = pct + '%'; b.append(i); r.append(b); } res.append(r); };
+  if (lay.kind === 'putt') { row('Holed', `${o.made}%`, o.made); row('Left inside 3 ft (or holed)', `${o.inside3}%`, o.inside3); row('Average left', `${(o.avgLeft / 0.3048).toFixed(1)} ft`); }
+  else if (lay.kind === 'fairway') { row('Fairway hit', `${o.fairway}%`, o.fairway); row('Average total', `${Math.round(o.avgTotal / YD)} yd`); row('Typical miss (sd)', `${Math.round(o.sdOff / YD)} yd`); row('Pure strike', `${o.pure}%`, o.pure); }
+  else { row('On the green', `${o.green}%`, o.green); row('Average proximity', `${Math.round(o.avgProx / 0.3048)} ft`); row('Mishits (fat, thin, toe, heel)', `${o.mishit}%`, o.mishit); if (o.flyer) row('Flyers', `${o.flyer}%`, o.flyer); }
+  body.append(res);
+  body.append(dispersion(o, sh));
+  const verdict = good && strike !== 'pure' && strike !== 'holed' ? 'You got away with one: not a pure strike, but a good result.' : !good && (strike === 'pure' || strike === 'miss') ? 'Right swing, wrong result. Even ideal mechanics spread like the dots above.' : good ? 'Good swing, good result.' : 'A mishit and a miss. It happens to everyone a few percent of the time.';
+  body.append(el('p', 'note', verdict + ' Tour reference: about 27 ft average proximity from 150-175 yd, 60% of fairways, 50% of 8-footers holed.'));
+}
+function dispersion(o, sh) {
+  const lay = o.lay; const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); svg.setAttribute('class', 'disp');
+  const pin = lay.pin; const pts = o.dots;
+  const xs = pts.map(p => p.x), zs = pts.map(p => Math.abs(p.z));
+  const W = 320, H = 200;
+  const p95 = a => { const v = [...a].sort((x, y) => x - y); return v[Math.floor(v.length * 0.95)] || 0; }; // scale to the main cluster; outliers pin to the edge
+  const need = Math.max(Math.max(p95(xs.map(x => Math.abs(x - pin))), 8) * 1.15 / (H / 2 - 12), Math.max(p95(zs), lay.greenR || 10) * 1.15 / (W / 2 - 10));
+  const spanX = need * (H / 2 - 12), spanZ = need * (W / 2 - 10); svg.setAttribute('viewBox', `0 0 ${W} ${H}`); svg.setAttribute('role', 'img'); svg.setAttribute('aria-label', 'Where 400 simulated shots finished, seen from above');
+  const clampv = (v, a, b) => Math.max(a, Math.min(b, v));
+  const sx = z => clampv(W / 2 + z / spanZ * (W / 2 - 10), 4, W - 4), sy = x => clampv(H / 2 - (x - pin) / spanX * (H / 2 - 12), 4, H - 4);
+  const NS = 'http://www.w3.org/2000/svg';
+  const add = (tag, attrs) => { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); svg.append(e); return e; };
+  if (lay.kind === 'fairway') add('rect', { x: sx(-lay.fairwayHalf), y: 0, width: sx(lay.fairwayHalf) - sx(-lay.fairwayHalf), height: H, fill: 'var(--turf)', opacity: 0.18 });
+  else add('ellipse', { cx: sx(0), cy: sy(pin), rx: Math.abs(sx(lay.greenR || 6) - sx(0)), ry: Math.abs(sy(pin + (lay.greenR || 6) * 1.15) - sy(pin)), fill: 'var(--turf)', opacity: 0.22 });
+  pts.forEach(p => add('circle', { cx: sx(p.z), cy: sy(p.x), r: 2.2, fill: p.s === 'pure' || p.s === 'holed' || p.s === 'miss' ? 'var(--muted)' : 'var(--bad)', opacity: 0.55 }));
+  add('circle', { cx: sx(0), cy: sy(pin), r: 4, fill: 'var(--cta)', stroke: 'var(--ink)', 'stroke-width': 1 });
+  const end = sh.pts[sh.pts.length - 1];
+  add('circle', { cx: sx(end.z), cy: sy(end.x), r: 6, fill: 'none', stroke: 'var(--click)', 'stroke-width': 2.5 });
+  const lab = add('text', { x: 8, y: H - 8, fill: 'var(--muted)', 'font-size': 11 }); lab.textContent = 'Grey: clean strikes · red: mishits · ring: this shot · gold: pin';
+  return svg;
+}
+function speedName() { return clock.speed === 1 ? 'Real speed' : ({ 0.5: '½×', 0.25: '¼×', 0.1: '⅒×' }[clock.speed] || clock.speed + '×') + ' speed'; }
+clock.on(() => onTime(clock.t)); // speed changes while paused still update the HUD
+function onTime(t) {
+  if (active === 'golf' && golf.setup && route.startsWith('golf-')) {
+    const h = $('#swingHud'); const m = bar.currentMark();
+    h.textContent = ''; h.append(el('b', null, m ? m.label : 'Address'));
+    const speeds = speedName();
+    h.append(el('div', null, speeds + (t > golf.impactT && golf.lay.kind !== 'putt' ? ` · ball ${Math.round(golf.shot.shot.ball)} mph` : '')));
+    if (S.tab === 'shot' && route === 'golf-swing') { const done = t >= golf.impactT + golf.shot.restT - 0.05; if (done !== S.shotShown) { S.shotShown = done; renderSwingPanel(); } }
+  }
+  if (active === 'spec' && route.startsWith('sim-')) {
+    const h = $('#simHud'); const m = bar.currentMark(); h.textContent = ''; h.append(el('b', null, m ? m.label : spec.spec.title)); h.append(el('div', null, speedName()));
+  }
+}
+
+// ---------- build with Claude ----------
+let samplePromise = null, abortCtl = null;
+function sampler() { if (!samplePromise) samplePromise = (window.claude && window.claude.use) ? window.claude.use('sample').catch(() => null) : Promise.resolve(null); return samplePromise; }
+const EXAMPLES = ['Basketball jump shot from the free-throw line', 'Freestyle swimming stroke, one full cycle', 'Soccer penalty kick, right-footed, placed low left', 'Baseball pitch, four-seam fastball', 'Volleyball spike approach and hit', 'Sprint start out of the blocks'];
+function showBuild() {
+  clock.pause(); useScene('spec');
+  const ex = $('#askEx'); ex.textContent = '';
+  EXAMPLES.forEach(t => ex.append(chip(t, null, false, () => { $('#ask').value = t; $('#ask').focus(); })));
+  renderSimList();
+  sampler().then(s => { $('#askAvail').textContent = s ? 'Claude is available here. Building uses your own Claude usage.' : 'Claude is not reachable from this view (it needs the page open in claude.ai). You can still play the built-in sims.'; $('#askBtn').disabled = !s; if (!s) $('#askStatus').textContent = 'Building needs Claude, which isn\'t reachable from this view. Open the page in claude.ai to build new sims.'; });
+}
+function renderSimList() {
+  const l = $('#simList'); l.textContent = '';
+  S.sims.forEach((s, i) => { const b = el('button'); b.type = 'button'; b.append(el('span', 'pid', s.sport || 'Sim'), el('span', 'pn', s.title), el('span', 'muted', i === 0 ? 'Example' : 'Built with Claude')); b.onclick = () => go('sim-' + i); const li = el('li'); li.append(b); l.append(li); });
+}
+$('#askBtn').onclick = async () => {
+  const q = $('#ask').value.trim(); const st = $('#askStatus');
+  if (!q) { st.textContent = 'Describe a motion first, or tap an example.'; return; }
+  const sample = await sampler(); if (!sample) { st.textContent = 'Claude is not reachable from this view.'; return; }
+  abortCtl = new AbortController(); $('#askBtn').disabled = true; $('#stopBtn').hidden = false;
+  st.className = 'status'; st.textContent = 'Thinking… Claude is working out the biomechanics.';
+  try {
+    const raw = await sample.json(specPrompt(q), { modelTier: 'default', signal: abortCtl.signal, onText: ({ text }) => { st.textContent = `Writing the keyframes… ${text.length.toLocaleString()} characters so far.`; } });
+    const clean = sanitizeSpec(raw);
+    S.rawSims.push(raw); store.set('sf.sims', S.rawSims.slice(-8));
+    S.sims.push(clean); st.textContent = `Built "${clean.title}".`;
+    renderSimList(); go('sim-' + (S.sims.length - 1));
+  } catch (e) {
+    st.className = 'status err';
+    st.textContent = e && e.code === 'not_granted' ? 'Claude was not allowed for this page, so nothing was built.' : e && e.code === 'cancelled' ? 'Stopped.' : e && e.code === 'rate_limited' ? 'Claude is busy. Wait a minute and try again.' : e && e.code === 'invalid_json' ? 'Claude\'s answer was not a usable sim. Try again, or describe the motion more simply.' : (e && e.message) || 'Something went wrong building the sim.';
+  } finally { $('#askBtn').disabled = false; $('#stopBtn').hidden = true; }
+};
+$('#stopBtn').onclick = () => abortCtl && abortCtl.abort();
+
+function showSim(i) {
+  const s = S.sims[i]; useScene('spec'); mountStage('sim'); $('#barSlot2').append(bar.el);
+  if (spec.spec !== s) spec.load(s);
+  clock.setRange(0, s.duration); bar.setWarp(null); bar.setMarks(spec.marks());
+  camRow($('#simCams'), ['side', 'front', 'behind', 'overhead'], false);
+  curCam = s.camera.view; stage.goTo(curCam, { instant: true }); $('#simCams')._sync();
+  clock.seek(0); clock.setSpeed(1); clock.play();
+  const p = $('#simPanel'); p.textContent = '';
+  const head = el('div'); head.append(el('span', 'eyebrow', s.sport || 'Sim'), el('h2', null, s.title)); p.append(head);
+  if (s.summary) p.append(el('p', null, s.summary));
+  const ul = el('ul', 'pos');
+  s.moments.forEach(m => { const li = el('li'); const b = el('button'); b.type = 'button'; b.append(el('span', 'pid', `${m.t.toFixed(2)}s`), el('span', 'pn', m.label), el('span')); const note = el('p', 'note', m.note); b.onclick = () => { clock.pause(); clock.seek(m.t); }; li.append(b, note); ul.append(li); });
+  if (s.moments.length) { p.append(el('h3', null, 'Key moments')); p.append(ul); }
+  if (s.sources.length) p.append(el('p', 'note', 'Based on: ' + s.sources.join('; ')));
+  if (i > 0) p.append(el('p', 'note', 'Built by Claude from its own knowledge. Treat the numbers as a well-informed sketch, not measured data.'));
+}
+
+render();

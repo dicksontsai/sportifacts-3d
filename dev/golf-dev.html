@@ -1,0 +1,13 @@
+<!doctype html><html><head><meta charset="utf-8"><style>html,body{margin:0;height:100%;background:#222}#v{width:100vw;height:100vh}</style></head><body><div id="v"></div>
+<script type="module">
+import { Stage } from '../lib/stage.js';
+import { GolfScene } from '../sims/golf/scene.js';
+const q = new URLSearchParams(location.search);
+const st = new Stage(document.getElementById('v'), { preserve: true });
+const gs = new GolfScene(st);
+const setup = { club: q.get('club') || '7i', terrain: q.get('ter') || 'fairway', slope: q.get('slope') || 'flat', sev: +(q.get('sev') || 2), player: 'tour', puttFt: +(q.get('ft') || 10) };
+try { gs.load(setup, 3); } catch (e) { document.title = 'ERR ' + e.message; console.error(e); }
+window.gs = gs; window.st = st;
+window.show = (t, cam) => { gs.camMode = 'fixed'; gs.update(t); st.goTo(cam, { instant: true }); st.controls.update(); };
+document.title = 'ready';
+</script></body></html>
