@@ -105,7 +105,7 @@ export function buildSwing(setup, fig) {
   const bunker = setup.terrain === 'gsbunker';
   // clubhead (hosel) targets at address and impact
   const heel = isD ? 0.062 : isW ? 0.05 : P.putt ? 0.045 : 0.036;
-  const HTa = V(-0.032, bunker ? 0.025 : setup.terrain === 'fwbunker' ? 0.018 : 0.0, -heel); // hover in sand (Rule 12.2b)
+  const HTa = V(-0.032, bunker ? 0.025 : setup.terrain === 'fwbunker' ? 0.018 : isD ? Math.max(0, lieY - 0.035) : 0.0, -heel); // hover in sand (Rule 12.2b); a teed driver hovers level with the bottom of the ball
   const HTi = P.putt ? V(-0.03, 0.006, -heel)
     : bunker ? V(-0.04, -0.028, -heel)
     : isD ? V(-0.018, lieY - 0.028, -heel)
@@ -122,6 +122,7 @@ export function buildSwing(setup, fig) {
   // Body pose -> hub (neck base) in rig frame for given stance distance dz
   const bodyAt = (pose, dz) => {
     applyBody(fig, P, pose, dz, { tauP, tauS, kneeDrop, hipBack });
+    fig.j.shoulderL.position.set(DIMS.shX, DIMS.shY, -0.01); fig.j.shoulderR.position.set(-DIMS.shX, DIMS.shY, -0.01); // undo any protraction
     fig.root.updateMatrixWorld(true);
     const C = fig.j.neck.getWorldPosition(V());
     if (fig.root.parent) { fig.root.parent.updateMatrixWorld(true); C.applyMatrix4(new THREE.Matrix4().copy(fig.root.parent.matrixWorld).invert()); }
@@ -244,6 +245,21 @@ export function poseAt(sw, fig, t, lookTarget) {
   // IK fall short and the hand float off the club. Eased out around impact, where the solved
   // hands put the clubhead on the ball.
   {
+    // The shoulder girdle reaches first: a golfer's shoulder blades slide forward and down
+    // (protraction) by several cm, which is how the trail hand gets onto the grip at address with
+    // the clubhead still soled behind the ball. Only what is left over moves the hands.
+    const PROTRACT = 0.13;
+    const reachOut = (side, grip, R) => {
+      const sh = fig.j['shoulder' + side]; sh.position.set((side === 'L' ? 1 : -1) * DIMS.shX, DIMS.shY, -0.01);
+      fig.root.updateMatrixWorld(true);
+      const p = sh.getWorldPosition(V()).applyMatrix4(toRig), e = grip.distanceTo(p) - R;
+      if (e <= 0) return;
+      const target = p.clone().add(grip.clone().sub(p).normalize().multiplyScalar(Math.min(e, PROTRACT)));
+      sh.position.copy(sh.parent.worldToLocal(target.applyMatrix4(toWorld)));
+      fig.root.updateMatrixWorld(true);
+    };
+    reachOut('L', handsR.clone().sub(cd.clone().multiplyScalar(0.01)), ARM);
+    reachOut('R', handsR.clone().add(cd.clone().multiplyScalar(0.088)), ARM * 0.98);
     const shL = fig.j.shoulderL.getWorldPosition(V()).applyMatrix4(toRig), shR = fig.j.shoulderR.getWorldPosition(V()).applyMatrix4(toRig);
     const wImp = P.putt ? 1 : 1 - Math.max(0, 1 - Math.abs(t - sw.impactT) / 0.04);
     const R = ARM * 1.0;
