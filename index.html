@@ -33,7 +33,7 @@
 <link rel="modulepreload" href="sims/premier/basketball-jump-shot-panel.js">
 <script>
 // Until app.js takes over: the hub shows as it is, any other address shows a loading line.
-(function(){var d=document.documentElement;d.lang=d.lang||'en';var f=function(){if(window.__sfUp)return;var h=location.hash.slice(1);if(d.dataset.boot!=='fail')d.dataset.boot=!h||h==='hub'?'hub':'deep'};f();addEventListener('hashchange',f)})();
+(function(){var d=document.documentElement;d.lang=d.lang||'en';var f=function(){if(window.__sfUp)return;var h=location.hash.slice(1);if(d.dataset.boot!=='fail')d.dataset.boot=!h||h==='hub'?'hub':'deep'};f();addEventListener('hashchange',f);addEventListener('error',function(){if(!window.__sfUp)d.dataset.boot='fail'})})();
 </script>
 <style>
 /* Layout: a 3D stage is the hero on every immersive screen; the playback bar sits right under it; a side panel (stacked on phones) carries setup, positions and results. */

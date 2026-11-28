@@ -44,6 +44,11 @@ export function initVideo(ctx) {
     a: null, tab: 'faults', busy: null, review: null, reviewBusy: null, layout: 'side', paths: true, pip: true,
   };
   Object.assign(S, store.get('sf.video.prefs', {}), { file: null, url: null });
+  // saved choices may come from an older version of the page: fall back to the defaults for anything that no longer exists
+  if (!VIEWS[S.view]) S.view = 'face';
+  if (!COMPARE_CLUBS.some(c => c[0] === S.club)) S.club = '7i';
+  if (!VIDEO_SPEEDS.some(v => v[0] === S.speed)) S.speed = 1;
+  S.lefty = S.lefty === true; S.agreed = S.agreed === true;
   const vfig = new Figure({ glove: 'L', colors: { shirt: 0xd8692e, pants: 0x2b2f38, cap: 0x15211a } });
   const rt = new Retargeter(vfig);
   let mode = false, savedOverlays = null, ghostOn = false;
@@ -126,6 +131,7 @@ export function initVideo(ctx) {
     } catch (e) {
       st.className = 'status err';
       if (e && e.code === 'cancelled') st.textContent = 'Stopped.';
+      else if (e && e.code === 'model') st.textContent = e.message; // the download failed: the video stays chosen for another try
       else {
         // not a readable golf swing: build nothing, show nothing, keep nothing
         dropFile();
