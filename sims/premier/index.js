@@ -11,6 +11,7 @@
 // the flag only when the motion has been checked from every camera.
 import { PREMIER_TENNIS_SERVE } from './tennis-serve.js';
 import { PREMIER_BASEBALL_FASTBALL } from './baseball-fastball.js';
+import { FASTBALL_PANEL } from './baseball-fastball-panel.js';
 import { PREMIER_BASKETBALL_JUMP_SHOT } from './basketball-jump-shot.js';
 
 export const PREMIER = [
@@ -22,7 +23,8 @@ export const PREMIER = [
     facts: ['8 stages', 'Contact 2.72 m up', 'Real ball flight'], cta: 'Watch the serve', art: 'tennis' },
   { id: 'baseball-fastball', spec: PREMIER_BASEBALL_FASTBALL, sport: 'Baseball', title: 'The four-seam fastball', tag: 'Researched', img: 'sims/premier/art/baseball-fastball.jpg',
     blurb: 'A 94.5 mph fastball from a regulation mound: stride, front-leg brace, hips before shoulders and a whip of the arm, timed from motion-capture studies.',
-    facts: ['0.145 s foot strike to release', '~170° layback', 'Real ball flight'], cta: 'Watch the pitch', art: 'baseball' },
+    facts: ['0.145 s foot strike to release', '~170° layback', 'Real ball flight'], cta: 'Watch the pitch', art: 'baseball',
+    panel: FASTBALL_PANEL },
   { id: 'basketball-jump-shot', spec: PREMIER_BASKETBALL_JUMP_SHOT, sport: 'Basketball', title: 'The one-motion jump shot', tag: 'Researched', img: 'sims/premier/art/basketball-jump-shot.jpg',
     blurb: 'A 15-foot jumper in one continuous motion: the dip, the set point and a release on the way up, with the ball on real physics.',
     facts: ['Release 0.13 s after takeoff', '7.2 m/s at 50°', '45° swish'], cta: 'Watch the shot', art: 'basketball' }
