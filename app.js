@@ -13,7 +13,6 @@ import { CLUBS, TERRAINS, SLOPES, SEVERITY, PLAYERS, PUTT_FT, POSITIONS, CLUB_SE
 import { odds, baseLaunch, expected } from './sims/golf/physics.js';
 import { EXAMPLE, EXAMPLE_REQUEST } from './sims/custom/examples.js';
 import { PREMIER } from './sims/premier/index.js';
-import { initVideo } from './video-screen.js';
 
 const $ = s => document.querySelector(s);
 const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
@@ -81,9 +80,23 @@ const ROUTES = {
   'golf-swing': { title: () => setupLabel(), parent: 'golf', screen: 'swing' },
   build: { title: 'Build with Claude', parent: 'hub', screen: 'build' },
 };
+// Fix my swing loads on demand: its code is fetched the first time one of its screens is opened
+// (and the pose model later still, when a clip is analysed), so the hub and the labs start without it.
+const VID_ROUTE = /^golf-video(-play|-pos-\w+)?$/;
+let vid = null, vidLoad = null;
+function loadVideo() {
+  if (!vidLoad) vidLoad = import('./video-screen.js').then(m => { vid = m.initVideo(vctx); }, e => { vidLoad = null; throw e; });
+  return vidLoad;
+}
+function showVideoWait() {
+  const st = $('#vidWaitStatus'), retry = $('#vidWaitRetry');
+  clock.pause(); st.className = 'status'; st.textContent = 'Loading Fix my swing…'; retry.hidden = true; retry.onclick = showVideoWait;
+  loadVideo().then(() => { if (VID_ROUTE.test(route)) render(); },
+    e => { console.error(e); st.className = 'status err'; st.textContent = 'Fix my swing did not load. Check your connection and try again.'; retry.hidden = false; });
+}
 function routeInfo(r) {
   if (ROUTES[r]) return ROUTES[r];
-  const vr = vid.routes(r); if (vr) return vr;
+  if (VID_ROUTE.test(r)) return vid ? vid.routes(r) : { title: 'Fix my swing', parent: 'golf', screen: 'vidwait' };
   const pm = /^golf-pos-(P\d+|top)$/.exec(r);
   if (pm) { const p = POSITIONS.find(x => x.id === pm[1]); return { title: p ? `${p.id} ${p.name}` : pm[1], parent: 'golf-swing', screen: 'swing', pos: pm[1] }; }
   const pp = /^premier-([\w-]+)-pos-(\d+)$/.exec(r);
@@ -102,6 +115,7 @@ $('#backBtn').onclick = up;
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && !e.target.closest('textarea,input')) up(); });
 
 function render() {
+  if (!window.__sfUp) { window.__sfUp = true; delete document.documentElement.dataset.boot; } // the page is live: the loading states in index.html step aside
   let r = location.hash.slice(1) || 'hub';
   if (!routeInfo(r)) { r = 'hub'; if (location.hash) history.replaceState(null, '', '#hub'); }
   const moved = r !== route;
@@ -122,6 +136,7 @@ function render() {
   if (!info.screen.startsWith('vid')) vctx.leaveVideo();
   if (!info.premier) premierEntered = null; // coming back to a premier sim later plays it from the top again
   if (info.screen === 'vidup' || info.screen === 'vidplay') vid.show(info);
+  else if (info.screen === 'vidwait') showVideoWait();
   else if (info.screen === 'golf') showSetup();
   else if (info.screen === 'swing') showSwing(info.pos);
   else if (info.screen === 'build') showBuild();
@@ -228,8 +243,6 @@ function renderCarousel() {
   paint(); setAuto(auto);
 }
 $('#goGolf').onclick = () => go('golf');
-$('#goBuild').onclick = () => go('build');
-$('#goVideo').onclick = () => go('golf-video');
 $('#setupVideo').onclick = () => go('golf-video');
 
 // ---------- golf setup ----------
@@ -985,6 +998,5 @@ const vctx = {
   curCam: () => curCam, setCam: n => { curCam = n; document.querySelectorAll('.camrow').forEach(h => h._sync && h._sync()); },
   route: () => route, leaveVideo: () => {},
 };
-const vid = initVideo(vctx);
 
 render();
