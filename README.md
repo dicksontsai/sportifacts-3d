@@ -21,12 +21,17 @@
 | `sims/custom/examples.js` | The built-in Build with Claude example: one unedited answer from Claude to the build prompt (a volleyball spike, a motion that is not in the premier lineup), kept as written |
 | `sims/golf/video.js` | Fix my swing: key positions from the hands' path, fault metrics with typical ranges and which camera angle each needs, the ideal swing as the same landmarks, and the brief Claude explains |
 | `index.html`, `app.js`, `video-screen.js` | The page: hub, Golf Swing Lab (with Fix my swing), Build with Claude |
+| `art/hub/` | The landing page's pictures, rendered from the real sims by `node dev/hub-art.mjs` (hero stills from six cameras and the two card pictures) |
 | `test/` | `npm test` checks the golf model against its real-world anchors |
 | `dev/` | Local harness: `node dev/build-local.mjs` then `node dev/smoke.mjs <outdir>` screenshots every screen |
 
 Two things are not in the repo because they are large or artifact-only content: the MediaPipe runtime and pose model (`lib/vendor/mediapipe/`, copied at publish time from the Swing Pose Tracker artifact; Apache 2.0, see `lib/vendor/MEDIAPIPE-LICENSE.txt` and `MEDIAPIPE-NOTICE.txt`, which must be published alongside: `vision_bundle.mjs`, `wasm/vision_wasm_internal.{js,wasm}`, `models/pose_landmarker_full.b64.txt`), and the sample swing videos (`samples/`, made with `node dev/render-swing.mjs samples/face-sway.webm face sway` and `... samples/dtl-ee.webm dtl ee`). `node dev/shoot-premier.mjs <out> <id> <times> right,behind,front [measure-times]` makes a contact sheet per camera for a premier sim (and prints hand, racket and leg-reach measurements). `node dev/premier/jump-shot.mjs --write` regenerates the premier jump shot: the motion is written in task space (the jump, the ball's path, how each hand sits on the ball) and `dev/bake.mjs` solves it once into plain keyframes, so playback stays interpolation only. `node dev/shoot-close.mjs <out.png> <route> <times> <cam offset> <target> [cols] [follow]` makes a close-up contact sheet from any angle. `node dev/spec-sheet.mjs <out.png> sims/premier/<id>.js <times> "right;front" [probe|eval]` renders a spec file straight from disk without a build (cameras are presets or `x,y,z>tx,ty,tz`), prints joint, foot and ball positions with `probe`, and its page (`dev/spec-dev.html`) has `armFor`/`tryArm` helpers that turn a world direction for an arm into shoulder angles. `node dev/pose-test.mjs clip.webm face` runs the whole video pipeline headless; `node dev/video-smoke.mjs out cache.json` screenshots the Fix my swing screens.
 
 Three.js r160 is vendored in `lib/vendor/` (MIT, see `THREE-LICENSE`) so the page has no runtime CDN dependency.
+
+## Credits
+
+Sportifacts is MIT licensed (`LICENSE`). It is built on three.js (MIT), MediaPipe Tasks Vision and its Pose Landmarker model (Apache 2.0), and the Newsreader, Barlow and Barlow Condensed typefaces (SIL Open Font License 1.1). Versions, authors, where each one is used and where its license text lives are in [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md). Update that file whenever third-party work is added or upgraded.
 
 ## Golf model in one paragraph
 
