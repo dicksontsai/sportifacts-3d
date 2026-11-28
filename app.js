@@ -9,7 +9,7 @@ import { SimChat } from './lib/chat.js';
 import { renderRows, renderPositions, renderBlocks, renderSources, panelText } from './lib/panel.js';
 import { buildMeta, bareSpec, packSim, packFailure, unpackSim, exportName } from './lib/simio.js';
 import { GolfScene } from './sims/golf/scene.js';
-import { CLUBS, TERRAINS, SLOPES, SEVERITY, PLAYERS, PUTT_FT, POSITIONS, CLUB_SETUP, SLOPE_SETUP, SHAPES, SWINGS, PART_TERRAINS, SOURCES, swingFor, trajFor, shapingAllowed, clubById, terrainById, YD, IN } from './sims/golf/data.js';
+import { CLUBS, TERRAINS, SLOPES, SEVERITY, PLAYERS, PUTT_FT, POSITIONS, CLUB_SETUP, SLOPE_SETUP, SHAPES, SWINGS, PART_TERRAINS, SOURCES, swingFor, trajFor, shapingAllowed, carryFor, carryRange, clubById, terrainById, YD, IN } from './sims/golf/data.js';
 import { odds, baseLaunch, expected } from './sims/golf/physics.js';
 import { EXAMPLE, EXAMPLE_REQUEST } from './sims/custom/examples.js';
 import { PREMIER } from './sims/premier/index.js';
@@ -60,6 +60,10 @@ const S = {
 const PREMIER_SPECS = {}; // id -> sanitized spec (read-only: never stored)
 for (const p of PREMIER) if (p.spec) { try { PREMIER_SPECS[p.id] = sanitizeSpec(p.spec); } catch (e) { console.warn('premier spec', p.id, e.message); } }
 const setupKey = () => JSON.stringify(S.setup) + '#' + S.seed;
+// The viewer's own full-swing carry per club (yd), kept on this device. setup.carry is the number for the club in hand.
+S.own = store.get('sf.carry', {}); if (!S.own || typeof S.own !== 'object') S.own = {};
+function syncCarry() { const c = clubById(S.setup.club); if (c.tour) S.setup.carry = carryFor(c, S.own); else delete S.setup.carry; }
+syncCarry();
 function setupLabel(s = S.setup) {
   const c = clubById(s.club), t = terrainById(s.terrain);
   const lie = s.slope === 'flat' ? '' : `, ${SLOPES.find(x => x.id === s.slope).name.toLowerCase()}`;
@@ -278,7 +282,20 @@ function buildSetupUI() {
   buildSources();
   const s = S.setup, club = clubById(s.club), ter = terrainById(s.terrain);
   const cc = $('#clubChips'); cc.textContent = '';
-  CLUBS.forEach(c => cc.append(chip(CLUB_SHORT[c.id] || c.id, c.tour ? `${Math.round(c.tour[5])} yd` : 'green', c.id === s.club, () => { s.club = c.id; setupNote = fixSetup('club'); changed(); }, { title: c.name + (ter.clubs.includes(c.id) ? '' : ` (moves you to the ${terrainById(naturalTerrain(c)).name.toLowerCase()})`) })));
+  CLUBS.forEach(c => cc.append(chip(CLUB_SHORT[c.id] || c.id, c.tour ? `${carryFor(c, S.own)} yd` : 'green', c.id === s.club, () => { s.club = c.id; setupNote = fixSetup('club'); changed(); }, { title: c.name + (ter.clubs.includes(c.id) ? '' : ` (moves you to the ${terrainById(naturalTerrain(c)).name.toLowerCase()})`) })));
+  const cg = $('#carryGroup'); cg.hidden = !club.tour;
+  if (club.tour) { // the viewer's own distance for the club in hand
+    const [lo, hi] = carryRange(club), mine = S.own[club.id] > 0, any = Object.keys(S.own).length > 0, v = carryFor(club, S.own), inp = $('#carryIn');
+    const setOwn = y => { if (!(y > 0)) { inp.value = v; return; } S.own[club.id] = Math.min(hi, Math.max(lo, Math.round(y))); store.set('sf.carry', S.own); changed(); };
+    $('#carryTitle').textContent = `Your ${club.name.replace(/ \(.*/, '').toLowerCase()} carry`;
+    inp.min = lo; inp.max = hi; inp.value = v; inp.onchange = () => setOwn(+inp.value);
+    $('#carryDown').disabled = v <= lo; $('#carryDown').onclick = () => setOwn(v - 5);
+    $('#carryUp').disabled = v >= hi; $('#carryUp').onclick = () => setOwn(v + 5);
+    $('#carryReset').hidden = !any; $('#carryReset').onclick = () => { S.own = {}; store.set('sf.carry', S.own); changed(); };
+    $('#carryNote').textContent = mine ? 'Your number for a full swing from a flat lie. Every shot with this club is now played to it.'
+      : any ? 'Scaled from the clubs you have set. Change it if this club goes a different distance for you.'
+      : 'A typical club golfer, not a tour pro. Enter how far you carry this club; the others scale to match until you set them too.';
+  }
   const tc = $('#terChips'); tc.textContent = '';
   TERRAINS.forEach(t => tc.append(chip(t.name, null, t.id === s.terrain, () => { s.terrain = t.id; setupNote = fixSetup('terrain'); changed(); })));
   $('#terNote').textContent = (setupNote ? setupNote + ' ' : '') + ter.blurb;
@@ -320,7 +337,7 @@ function buildSetupUI() {
   }
   $('#watchBtn').onclick = () => { S.seed = Math.floor(Math.random() * 1e9); go('golf-swing'); };
 }
-function changed() { store.set('sf.setup', S.setup); buildSetupUI(); loadGolf(false); golf.update(0); updateSetupHud(); render(); }
+function changed() { syncCarry(); store.set('sf.setup', S.setup); buildSetupUI(); loadGolf(false); golf.update(0); updateSetupHud(); render(); }
 function loadGolf(force) {
   const k = setupKey(); if (!force && S.loadedKey === k) return;
   golf.load(S.setup, S.seed); S.loadedKey = k; S.odds = null; vctx.onGolfLoad && vctx.onGolfLoad();
@@ -494,7 +511,7 @@ function positionExtra(id) {
   if (id === 'P1') return `With the ${c.name.toLowerCase()}, the golfer stands ${Math.round(golf.sw.dz * 100)} cm from the ball line with the spine tilted ${Math.round(P.tau)}°.`;
   if (id === 'P4' && !P.putt) return c.type === 'driver' ? 'With the driver the shaft reaches about parallel to the ground and points at the target.' : c.type === 'wedge' ? 'Wedges stop short of parallel: control matters more than speed.' : 'Irons stop a little short of parallel.';
   if (id === 'P7' && P.part) return `The club is still travelling down at about ${Math.abs(P.part.attack)}° when it meets the ball, so the low point is just in front of it.`;
-  if (id === 'P7' && !P.putt) return c.type === 'driver' ? `The driver catches the ball slightly on the upswing from the tee; Tour players average about ${c.tour[4]}° attack angle.` : `Average Tour attack angle with this club is about ${c.tour[4]}° (hitting down), so the low point is in front of the ball.`;
+  if (id === 'P7' && !P.putt) return c.type === 'driver' ? `The driver sweeps the ball off the tee with a nearly level strike; tour players average about ${c.tour[4]}° (very slightly down).` : `Average Tour attack angle with this club is about ${c.tour[4]}° (hitting down), so the low point is in front of the ball.`;
   return '';
 }
 function fmtYd(m) { return `${Math.round(m / YD)}`; }
@@ -865,7 +882,7 @@ function golfContext() {
   const sh = golf.shot, done = clock.t >= golf.impactT + sh.restT - 0.05;
   const res = !done ? 'Shot result: not shown yet.' : golf.lay.kind === 'putt' ? `Shot result: ${sh.holed ? 'holed' : `missed, ${(sh.toPin / 0.3048).toFixed(1)} ft left`}.` : `Shot result (one chance roll, calibrated to real players): ${sh.shot.strikeName}, carry ${fmtYd(sh.carry)} yd, total ${fmtYd(sh.total)} yd, ${Math.abs(Math.round(sh.offline / YD))} yd ${sh.offline > 0 ? 'right' : 'left'}, finished on ${sh.surface}, ${Math.round(sh.toPin / 0.3048)} ft from the pin.`;
   return `Golf Swing Lab: the ideal swing for ${setupLabel()} (outcomes use tour-level consistency).
-Setup checklist shown to the viewer:
+${S.setup.carry ? `Distances are the viewer's, not tour distances: a full swing with this club carries ${S.setup.carry} yd (${S.own[S.setup.club] > 0 ? 'the number they entered' : 'the lab\'s default for a typical club golfer; they can enter their own on the setup screen'}).\n` : ''}Setup checklist shown to the viewer:
 ${setupItems().map(it => `- ${it.k}: ${it.v}${it.why ? ' (' + it.why + ')' : ''}`).join('\n')}
 Timeline: ${golf.sw.P.part ? 'part swing, short-game tempo' : '3:1 backswing to downswing tempo'}, backswing ${golf.sw.Tb.toFixed(2)} s, downswing ${golf.sw.Td.toFixed(2)} s; impact at ${golf.impactT.toFixed(2)} s. Positions ${golf.sw.P.part ? 'address, top, impact and finish' : 'P1-P10'} are marked.
 ${res}
