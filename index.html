@@ -40,7 +40,8 @@ button{font:inherit;color:inherit}
 svg.i{width:1.15em;height:1.15em;flex:none;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;vertical-align:-.2em}
 /* top bar */
 .top{display:flex;align-items:center;gap:10px;padding-block:6px 12px;flex-wrap:wrap}
-.back{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--panel);border-radius:999px;padding:7px 14px 7px 10px;font-weight:600;cursor:pointer}
+/* an arrow only: the breadcrumb beside it already names every level */
+.back{display:inline-grid;place-items:center;width:40px;height:40px;flex:none;border:1px solid var(--line);background:var(--panel);border-radius:50%;padding:0;cursor:pointer}
 .back[hidden]{display:none}
 .crumbs{display:flex;align-items:baseline;gap:6px;flex-wrap:wrap;font-size:14px;min-width:0}
 .crumbs a{color:var(--click);text-decoration:none;font-weight:600}
@@ -131,10 +132,6 @@ svg.i{width:1.15em;height:1.15em;flex:none;stroke:currentColor;fill:none;stroke-
 .pcard[data-art="basketball"] .part{background:linear-gradient(180deg,#2a1c12,#7a4a22)}
 .part svg{width:100%;height:100%;display:block}
 .part img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;max-width:none;pointer-events:none}
-/* the motion: a 4x4 sheet of frames stepped through twice, then the still shows again */
-.pclip{position:absolute;inset:0;background-size:400% 400%;opacity:0;transition:opacity .35s}
-.pclip.play{opacity:1;animation:pflip 2.1s step-end 2}
-@keyframes pflip{0%{background-position:0 0}4.76%{background-position:33.333% 0}9.53%{background-position:66.667% 0}14.29%{background-position:100% 0}19.05%{background-position:0 33.333%}23.81%{background-position:33.333% 33.333%}28.58%{background-position:66.667% 33.333%}33.34%{background-position:100% 33.333%}38.1%{background-position:0 66.667%}42.86%{background-position:33.333% 66.667%}47.62%{background-position:66.667% 66.667%}52.39%{background-position:100% 66.667%}57.15%{background-position:0 100%}61.91%{background-position:33.333% 100%}66.67%{background-position:66.667% 100%}71.44%{background-position:100% 100%}76.2%,100%{background-position:100% 100%}}
 .premarrow{position:absolute;top:50%;z-index:2;width:44px;height:44px;margin-top:-22px;border-radius:50%;border:1px solid var(--line);background:var(--panel);color:var(--ink);display:grid;place-items:center;cursor:pointer;box-shadow:0 2px 10px rgba(0,0,0,.18)}
 .premarrow.prev{left:calc(50% - var(--w)/2 - 22px)}
 .premarrow.next{right:calc(50% - var(--w)/2 - 22px)}
@@ -318,7 +315,7 @@ table.nums tr.rough td{color:var(--muted)}
 
 <div class="wrap">
   <header class="top">
-    <button class="back" id="backBtn" type="button" hidden><svg class="i" viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg><span id="backLabel">Back</span></button>
+    <button class="back" id="backBtn" type="button" hidden><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></button>
     <nav class="crumbs" id="crumbs" aria-label="Breadcrumb"></nav>
   </header>
 
@@ -393,7 +390,7 @@ table.nums tr.rough td{color:var(--muted)}
         <p class="kbd">Drag to orbit, scroll or pinch to zoom. The golfer updates as you change the setup.</p>
       </div>
       <div class="panel">
-        <div><span class="eyebrow">Golf Swing Lab</span><h2>Set up the shot</h2></div>
+        <div><h2>Set up the shot</h2></div>
         <div class="group"><h3>Club</h3><div class="chips" id="clubChips" role="group" aria-label="Club"></div></div>
         <div class="group"><h3>Terrain</h3><div class="chips" id="terChips" role="group" aria-label="Terrain"></div><p class="note" id="terNote"></p></div>
         <div class="group" id="slopeGroup"><h3>Lie</h3><div class="chips" id="slopeChips" role="group" aria-label="Lie"></div><div class="chips" id="sevChips" role="group" aria-label="Slope"></div></div>
@@ -441,7 +438,7 @@ table.nums tr.rough td{color:var(--muted)}
         </div>
       </div>
       <div class="panel">
-        <div><span class="eyebrow">Fix my swing</span><h2>Rebuild your swing in 3D</h2></div>
+        <div><h2>Rebuild your swing in 3D</h2></div>
         <div class="group"><h3>Camera angle</h3><div class="chips" id="vidViewChips" role="group" aria-label="Camera angle"></div><p class="note" id="vidViewNote"></p></div>
         <div class="group"><h3>Golfer</h3><div class="chips" id="vidHandChips" role="group" aria-label="Golfer"></div></div>
         <div class="group"><h3>Compare with the ideal</h3><div class="chips" id="vidClubChips" role="group" aria-label="Club"></div></div>
@@ -482,7 +479,7 @@ table.nums tr.rough td{color:var(--muted)}
   <section data-screen="build" hidden>
     <div class="imm">
       <div class="panel" style="max-height:none">
-        <div><span class="eyebrow">Build a sim with Claude</span><h2>What motion should we build?</h2></div>
+        <div><h2>What motion should we build?</h2></div>
         <p class="muted">Claude researches the motion from what it knows about coaching and biomechanics and writes it as keyframes for the 3D athlete. It takes about a minute.</p>
         <label for="ask" class="eyebrow">Describe the motion</label>
         <textarea id="ask" placeholder="e.g. A soccer penalty kick, right-footed, placed low left"></textarea>
