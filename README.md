@@ -16,13 +16,14 @@
 | `lib/retarget.js` | Pose track to the 3D athlete: converts landmarks to scene space for a given camera angle (and says which axes that camera can actually see), then poses the Figure bone by bone |
 | `lib/specplayer.js` | Plays a JSON "sim spec" (keyframed joints, props, ball path, coaching moments) and holds the prompt Claude uses to write one |
 | `sims/golf/` | Golf Swing Lab: researched data, ball physics and chance model, swing-plane swing model, props, scene |
+| `sims/premier/` | The premier lineup shown in the hub carousel: `index.js` is the registry, one file per hand-researched spec. Premier sims are read-only (chat answers questions, nothing is rebuilt or saved); `draft: true` keeps one out of the carousel while it is built |
 | `sims/custom/examples.js` | A hand-written tennis serve spec in the same format Claude produces |
 | `sims/golf/video.js` | Fix my swing: key positions from the hands' path, fault metrics with typical ranges and which camera angle each needs, the ideal swing as the same landmarks, and the brief Claude explains |
 | `index.html`, `app.js`, `video-screen.js` | The page: hub, Golf Swing Lab (with Fix my swing), Build with Claude |
 | `test/` | `npm test` checks the golf model against its real-world anchors |
 | `dev/` | Local harness: `node dev/build-local.mjs` then `node dev/smoke.mjs <outdir>` screenshots every screen |
 
-Two things are not in the repo because they are large or artifact-only content: the MediaPipe runtime and pose model (`lib/vendor/mediapipe/`, copied at publish time from the Swing Pose Tracker artifact: `vision_bundle.mjs`, `wasm/vision_wasm_internal.{js,wasm}`, `models/pose_landmarker_full.b64.txt`), and the sample swing videos (`samples/`, made with `node dev/render-swing.mjs samples/face-sway.webm face sway` and `... samples/dtl-ee.webm dtl ee`). `node dev/pose-test.mjs clip.webm face` runs the whole video pipeline headless; `node dev/video-smoke.mjs out cache.json` screenshots the Fix my swing screens.
+Two things are not in the repo because they are large or artifact-only content: the MediaPipe runtime and pose model (`lib/vendor/mediapipe/`, copied at publish time from the Swing Pose Tracker artifact: `vision_bundle.mjs`, `wasm/vision_wasm_internal.{js,wasm}`, `models/pose_landmarker_full.b64.txt`), and the sample swing videos (`samples/`, made with `node dev/render-swing.mjs samples/face-sway.webm face sway` and `... samples/dtl-ee.webm dtl ee`). `node dev/shoot-premier.mjs <out> <id> <times> right,behind,front [measure-times]` makes a contact sheet per camera for a premier sim (and prints hand, racket and leg-reach measurements). `node dev/pose-test.mjs clip.webm face` runs the whole video pipeline headless; `node dev/video-smoke.mjs out cache.json` screenshots the Fix my swing screens.
 
 Three.js r160 is vendored in `lib/vendor/` (MIT, see `THREE-LICENSE`) so the page has no runtime CDN dependency.
 

@@ -13,7 +13,7 @@ pg.on('pageerror', e => console.log('pageerror:', e.message));
 fs.mkdirSync(out, { recursive: true });
 const shot = async (name, wait = 600) => { await pg.waitForTimeout(wait); await pg.screenshot({ path: `${out}/${name}.png` }); };
 await pg.goto(`http://localhost:${port}/local.html#hub`); await shot('01-hub', 1500);
-await pg.click('#goGolf'); await shot('02-setup', 1500);
+await pg.click('.pcard'); await shot('02-setup', 1500);
 await pg.click('#watchBtn'); await shot('03-swing-start', 900);
 await pg.waitForTimeout(2500); await shot('04-swing-mid', 10);
 await pg.evaluate(() => { location.hash = 'golf-pos-P4'; }); await shot('05-pos-P4', 1500);
