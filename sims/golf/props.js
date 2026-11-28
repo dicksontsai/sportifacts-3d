@@ -73,10 +73,15 @@ export function buildCourse(setup, lay, plan) {
   const roughTex = grassTexture('#3f7a2c', '#3b7429', 2, 0.14); roughTex.repeat.set(40, 40);
   const far = 420;
   const roughM = new THREE.MeshStandardMaterial({ map: roughTex, roughness: 1 });
-  const base = mesh(new THREE.PlaneGeometry(1400, 1400), roughM, { cast: false, receive: true }); base.rotation.x = -Math.PI / 2; base.position.set(200, -0.03, 0); G.add(base);
+  // The flat ground is a stack of sheets a centimetre apart (rough, fairway, fringe, green, sand, cup).
+  // Seen from 100 m away that gap is smaller than the depth buffer can resolve, so the sheets used to
+  // flicker through each other while the follow camera moved. Draw them first, in stacking order, each
+  // painting over the last whatever the depth buffer says; everything else still depth-tests against them.
+  const layer = (m, order) => { m.material = m.material.clone(); m.material.depthFunc = THREE.AlwaysDepth; m.renderOrder = order; return m; };
+  const base = layer(mesh(new THREE.PlaneGeometry(1400, 1400), roughM, { cast: false, receive: true }), -60); base.rotation.x = -Math.PI / 2; base.position.set(200, -0.03, 0); G.add(base);
   const fwW = lay.kind === 'putt' ? 60 : (lay.fairwayHalf || 16 * YD) * 2;
   const fwTex = grassTexture('#69a845', '#5c9a3b', 14, 0.04); fwTex.wrapS = fwTex.wrapT = THREE.RepeatWrapping; fwTex.repeat.set(far / 12, 1);
-  const fw = mesh(new THREE.PlaneGeometry(far, fwW), new THREE.MeshStandardMaterial({ map: fwTex, roughness: 0.95 }), { cast: false, receive: true });
+  const fw = layer(mesh(new THREE.PlaneGeometry(far, fwW), new THREE.MeshStandardMaterial({ map: fwTex, roughness: 0.95 }), { cast: false, receive: true }), -50);
   fw.rotation.x = -Math.PI / 2; fw.position.set(far / 2 - 30, -0.02, 0); G.add(fw);
   // trees along both sides
   const trunkM = mat(0x5a4130), leafM = mat(0x2f5e2a, { rough: 1 }), leafM2 = mat(0x3c6d31, { rough: 1 });
@@ -95,18 +100,18 @@ export function buildCourse(setup, lay, plan) {
   let flagPos = null;
   const greenM = new THREE.MeshStandardMaterial({ map: grassTexture('#79b951', '#73b24b', 16, 0.02), roughness: 0.9 });
   const addGreen = (cx, rx, rz) => {
-    const g = mesh(new THREE.CircleGeometry(1, 64), greenM, { cast: false, receive: true }); g.scale.set(rx, rz, 1); g.rotation.x = -Math.PI / 2; g.position.set(cx, -0.01, 0); G.add(g);
-    const fringe = mesh(new THREE.CircleGeometry(1, 64), new THREE.MeshStandardMaterial({ color: 0x5f9f3e, roughness: 1 }), { cast: false, receive: true }); fringe.scale.set(rx + 1.2, rz + 1.2, 1); fringe.rotation.x = -Math.PI / 2; fringe.position.set(cx, -0.015, 0); G.add(fringe);
+    const g = layer(mesh(new THREE.CircleGeometry(1, 64), greenM, { cast: false, receive: true }), -30); g.scale.set(rx, rz, 1); g.rotation.x = -Math.PI / 2; g.position.set(cx, -0.01, 0); G.add(g);
+    const fringe = layer(mesh(new THREE.CircleGeometry(1, 64), new THREE.MeshStandardMaterial({ color: 0x5f9f3e, roughness: 1 }), { cast: false, receive: true }), -40); fringe.scale.set(rx + 1.2, rz + 1.2, 1); fringe.rotation.x = -Math.PI / 2; fringe.position.set(cx, -0.015, 0); G.add(fringe);
   };
   const addFlag = (x) => {
     const pole = mesh(new THREE.CylinderGeometry(0.012, 0.012, 2.3, 8), mat(0xf5f5f5)); pole.position.set(x, 1.15, 0); G.add(pole);
     const flag = mesh(new THREE.PlaneGeometry(0.5, 0.34), new THREE.MeshStandardMaterial({ color: 0xe8b21e, side: THREE.DoubleSide })); flag.position.set(x + 0.25, 2.1, 0); G.add(flag);
-    const cup = mesh(new THREE.CircleGeometry(0.054, 24), mat(0x111111), { cast: false }); cup.rotation.x = -Math.PI / 2; cup.position.set(x, -0.002, 0); G.add(cup);
+    const cup = layer(mesh(new THREE.CircleGeometry(0.054, 24), mat(0x111111), { cast: false }), -10); cup.rotation.x = -Math.PI / 2; cup.position.set(x, -0.002, 0); G.add(cup);
     flagPos = V(x, 0, 0);
   };
   if (lay.kind === 'green') { addGreen(lay.pin, lay.greenR * 1.15, lay.greenR); addFlag(lay.pin);
     // greenside bunkers
-    [[-1, 0.6], [1, -0.2]].forEach(([s, o]) => { const b = mesh(new THREE.CircleGeometry(1, 40), mat(0xe3d3a5, { rough: 1 }), { cast: false, receive: true }); b.scale.set(7, 4, 1); b.rotation.x = -Math.PI / 2; b.position.set(lay.pin + o * lay.greenR, -0.008, s * (lay.greenR + 4)); G.add(b); });
+    [[-1, 0.6], [1, -0.2]].forEach(([s, o]) => { const b = layer(mesh(new THREE.CircleGeometry(1, 40), mat(0xe3d3a5, { rough: 1 }), { cast: false, receive: true }), -20); b.scale.set(7, 4, 1); b.rotation.x = -Math.PI / 2; b.position.set(lay.pin + o * lay.greenR, -0.008, s * (lay.greenR + 4)); G.add(b); });
   }
   if (lay.kind === 'fairway') { const tgt = mesh(new THREE.CylinderGeometry(0.05, 0.05, 3, 8), mat(0xe8b21e)); tgt.position.set(lay.pin, 1.5, 0); G.add(tgt); flagPos = V(lay.pin, 0, 0); }
   if (lay.kind === 'bunker') { addGreen(lay.pin, lay.greenR * 1.2, lay.greenR); addFlag(lay.pin); }
