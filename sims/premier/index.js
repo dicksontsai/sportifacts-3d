@@ -16,6 +16,7 @@ import { PREMIER_TENNIS_SERVE } from './tennis-serve.js';
 import { PREMIER_TENNIS_PANEL } from './tennis-serve-panel.js';
 import { PREMIER_BASEBALL_FASTBALL } from './baseball-fastball.js';
 import { PREMIER_BASKETBALL_JUMP_SHOT } from './basketball-jump-shot.js';
+import { PREMIER_BASKETBALL_PANEL } from './basketball-jump-shot-panel.js';
 
 export const PREMIER = [
   { id: 'golf', route: 'golf', sport: 'Golf', title: 'Golf Swing Lab', tag: 'Fully researched', img: 'sims/premier/art/golf.jpg',
@@ -30,5 +31,6 @@ export const PREMIER = [
     facts: ['0.145 s foot strike to release', '~170° layback', 'Real ball flight'], cta: 'Watch the pitch', art: 'baseball' },
   { id: 'basketball-jump-shot', spec: PREMIER_BASKETBALL_JUMP_SHOT, sport: 'Basketball', title: 'The one-motion jump shot', tag: 'Researched', img: 'sims/premier/art/basketball-jump-shot.jpg',
     blurb: 'A 15-foot jumper in one continuous motion: the dip, the set point and a release on the way up, with the ball on real physics.',
-    facts: ['Release 0.13 s after takeoff', '7.2 m/s at 50°', '45° swish'], cta: 'Watch the shot', art: 'basketball' }
+    facts: ['Release 0.13 s after takeoff', '7.2 m/s at 50°', '45° swish'], cta: 'Watch the shot', art: 'basketball',
+    panel: PREMIER_BASKETBALL_PANEL }
 ];
