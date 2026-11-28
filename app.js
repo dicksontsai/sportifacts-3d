@@ -138,7 +138,8 @@ function render() {
     const t = routeInfo(id).title; const txt = typeof t === 'function' ? t() : t;
     if (i) cr.append(el('span', 'sep', '›'));
     const home = i ? '' : ' home'; // the first crumb is the product name, set like the headlines
-    if (i < chain.length - 1) { const a = el('a', home.trim() || null, txt); a.href = '#' + id; cr.append(a); } else cr.append(el('span', 'here' + home, txt));
+    if (i < chain.length - 1) { const a = el('a', home.trim() || null, txt); a.href = '#' + id; cr.append(a); }
+    else { const here = el('span', 'here' + home, txt); here.setAttribute('aria-current', 'page'); if (i) { here.setAttribute('role', 'heading'); here.setAttribute('aria-level', '1'); } cr.append(here); } // inner screens: the current crumb is the page's top heading (the hub has its own)
   });
   const parent = info.parent && routeInfo(info.parent);
   $('#backBtn').hidden = !parent;
@@ -253,6 +254,13 @@ function renderCarousel() {
   paint(); setAuto(auto);
 }
 $('#goGolf').onclick = () => go('golf');
+// Credits: the notices and license texts are published beside the page and shown in place, so they can be read wherever the page is embedded.
+$('#creditsMore').onclick = async () => {
+  const b = $('#creditsMore'), pre = $('#creditsText'), files = ['THIRD_PARTY_NOTICES.md', 'lib/vendor/THREE-LICENSE.txt', 'lib/vendor/MEDIAPIPE-NOTICE.txt', 'lib/vendor/MEDIAPIPE-LICENSE.txt'];
+  b.disabled = true;
+  const texts = await Promise.all(files.map(f => fetch(f).then(r => r.ok ? r.text() : Promise.reject(new Error(r.status))).catch(() => '(this file could not be loaded)')));
+  pre.textContent = texts.map((t, i) => `===== ${files[i]} =====\n\n${t.trim()}`).join('\n\n\n'); pre.hidden = false; b.hidden = true;
+};
 $('#setupVideo').onclick = () => go('golf-video');
 
 // ---------- golf setup ----------

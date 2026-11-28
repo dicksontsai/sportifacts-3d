@@ -33,7 +33,7 @@
 <link rel="modulepreload" href="sims/premier/basketball-jump-shot-panel.js">
 <script>
 // Until app.js takes over: the hub shows as it is, any other address shows a loading line.
-(function(){var d=document.documentElement,f=function(){if(window.__sfUp)return;var h=location.hash.slice(1);if(d.dataset.boot!=='fail')d.dataset.boot=!h||h==='hub'?'hub':'deep'};f();addEventListener('hashchange',f)})();
+(function(){var d=document.documentElement;d.lang=d.lang||'en';var f=function(){if(window.__sfUp)return;var h=location.hash.slice(1);if(d.dataset.boot!=='fail')d.dataset.boot=!h||h==='hub'?'hub':'deep'};f();addEventListener('hashchange',f)})();
 </script>
 <style>
 /* Layout: a 3D stage is the hero on every immersive screen; the playback bar sits right under it; a side panel (stacked on phones) carries setup, positions and results. */
@@ -42,6 +42,8 @@
   --click:#1F5FBF; --click-soft:#E5EDFA; --cta:#F2B517; --cta-ink:#1C1500;
   --turf:#2F7D3B; --good:#1E8A4C; --good-soft:#E3F3EA; --bad:#C2372F; --bad-soft:#FBE7E5; --warn:#A86B12; --warn-soft:#FBF0DC;
   --mark:#F2B517;
+  /* the green and amber as small text on their soft tints: dark enough to read (4.5:1) */
+  --good-ink:#17723E; --warn-ink:#8A560B; --turf-ink:#2A7335;
   /* Type: a serif for headlines (the explainer voice), a plain sans for reading and controls, a condensed capital for labels and readouts. */
   --f-display:"Newsreader",Georgia,"Times New Roman",serif;
   --f-body:"Barlow",system-ui,-apple-system,"Segoe UI",sans-serif;
@@ -50,11 +52,11 @@
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
   --bg:#0E1511; --panel:#16201A; --panel2:#1B2820; --ink:#E6EEE8; --muted:#97A89C; --line:#2A3A30;
   --click:#82B2FF; --click-soft:#1B2B44; --cta:#FFC23A; --cta-ink:#1C1500;
-  --turf:#5FB86C; --good:#4CC67F; --good-soft:#163323; --bad:#FF7468; --bad-soft:#3A1C1A; --warn:#F2B95A; --warn-soft:#3A2E17; --mark:#FFC23A; color-scheme:dark}}
+  --turf:#5FB86C; --good:#4CC67F; --good-soft:#163323; --bad:#FF7468; --bad-soft:#3A1C1A; --warn:#F2B95A; --warn-soft:#3A2E17; --mark:#FFC23A; --good-ink:#4CC67F; --warn-ink:#F2B95A; --turf-ink:#5FB86C; color-scheme:dark}}
 :root[data-theme="dark"]{
   --bg:#0E1511; --panel:#16201A; --panel2:#1B2820; --ink:#E6EEE8; --muted:#97A89C; --line:#2A3A30;
   --click:#82B2FF; --click-soft:#1B2B44; --cta:#FFC23A; --cta-ink:#1C1500;
-  --turf:#5FB86C; --good:#4CC67F; --good-soft:#163323; --bad:#FF7468; --bad-soft:#3A1C1A; --warn:#F2B95A; --warn-soft:#3A2E17; --mark:#FFC23A; color-scheme:dark}
+  --turf:#5FB86C; --good:#4CC67F; --good-soft:#163323; --bad:#FF7468; --bad-soft:#3A1C1A; --warn:#F2B95A; --warn-soft:#3A2E17; --mark:#FFC23A; --good-ink:#4CC67F; --warn-ink:#F2B95A; --turf-ink:#5FB86C; color-scheme:dark}
 *{box-sizing:border-box}
 html,body{height:100%}
 body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:16px;line-height:1.45}
@@ -72,12 +74,13 @@ button{font:inherit;color:inherit}
 .eyebrow{font-family:var(--f-label);font-weight:600;text-transform:uppercase;letter-spacing:.12em;font-size:13px;color:var(--muted)}
 svg.i{width:1.15em;height:1.15em;flex:none;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;vertical-align:-.2em}
 /* top bar */
-.top{display:flex;align-items:center;gap:10px;padding-block:6px 12px;flex-wrap:wrap}
+.top{display:flex;align-items:center;gap:10px;padding-block:6px 12px}
 /* an arrow only: the breadcrumb beside it already names every level */
 .back{display:inline-grid;place-items:center;width:40px;height:40px;flex:none;border:1px solid var(--line);background:var(--panel);border-radius:50%;padding:0;cursor:pointer}
 .back[hidden]{display:none}
-.crumbs{display:flex;align-items:baseline;gap:6px;flex-wrap:wrap;font-size:14px;min-width:0}
-.crumbs a{color:var(--click);text-decoration:none;font-weight:600}
+.crumbs{display:flex;align-items:baseline;gap:0 6px;flex-wrap:wrap;font-size:14px;min-width:0;flex:1}
+.crumbs a{color:var(--click);text-decoration:none;font-weight:600;padding-block:6px}
+.crumbs span.here{padding-block:6px}
 .crumbs a:hover{text-decoration:underline}
 .crumbs span.sep{color:var(--muted)}
 .crumbs span.here{font-weight:700}
@@ -135,14 +138,18 @@ html[data-boot] .premarrow,html[data-boot] .premctl{visibility:hidden}
 .card[hidden]{display:none}
 .card{display:flex;flex-direction:column;gap:10px;text-align:left;color:inherit;text-decoration:none;font:inherit;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px;cursor:pointer;transition:border-color .15s,transform .15s}
 .card:hover{border-color:var(--click);transform:translateY(-1px)}
-.card .tag{font-family:var(--f-label);text-transform:uppercase;letter-spacing:.1em;font-size:12px;font-weight:700;color:var(--turf)}
+.card .tag{font-family:var(--f-label);text-transform:uppercase;letter-spacing:.1em;font-size:12px;font-weight:700;color:var(--turf-ink)}
 .card p{color:var(--muted)}
 .card .go{margin-top:auto;font-weight:700;color:var(--click);display:flex;gap:6px;align-items:center}
 /* card pictures are renders of the real sims (node dev/hub-art.mjs) */
 .card .art{aspect-ratio:2/1;border-radius:10px;background:var(--panel2);overflow:hidden}
 .card .art img{display:block;width:100%;height:100%;object-fit:cover}
 .foot{margin-top:36px;padding-top:14px;border-top:1px solid var(--line);font-size:14px;color:var(--muted);display:flex;flex-wrap:wrap;gap:6px 18px;justify-content:space-between}
-.foot a{color:var(--click);font-weight:600;text-decoration:none}
+.foot a{color:var(--click);font-weight:600;text-decoration:none;padding-block:6px}
+.foot .credits{flex-basis:100%}
+.foot .credits summary{cursor:pointer;color:var(--click);font-weight:600;padding-block:6px}
+.foot .credits p{margin:6px 0 10px;max-width:60em}
+.foot .credits pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:12px;line-height:1.4;max-height:60vh;overflow:auto;margin:10px 0 0;padding:12px;background:var(--panel);border:1px solid var(--line);border-radius:10px;color:var(--ink)}
 .foot a:hover{text-decoration:underline}
 /* premier carousel: one slide in the centre, its neighbours peeking in from the sides */
 .prem{--w:min(84cqw,960px);display:grid;gap:14px;min-width:0;container-type:inline-size}
@@ -179,7 +186,7 @@ html[data-boot] .premarrow,html[data-boot] .premctl{visibility:hidden}
 .pctext{display:grid;gap:6px;min-width:0}
 .pctext p{color:var(--muted);max-width:34em}
 .ptitle{font-family:var(--f-display);font-weight:500;font-size:clamp(24px,2.6vw,30px);line-height:1.1;letter-spacing:-.012em;text-transform:none}
-.ptag{font-family:var(--f-label);text-transform:uppercase;letter-spacing:.1em;font-size:13px;font-weight:700;color:var(--turf)}
+.ptag{font-family:var(--f-label);text-transform:uppercase;letter-spacing:.1em;font-size:13px;font-weight:700;color:var(--turf-ink)}
 .pcside{display:grid;gap:12px;justify-items:end;max-width:22em}
 .pfacts{display:flex;flex-wrap:wrap;gap:6px;justify-content:flex-end}
 .pfacts span{background:var(--panel2);border-radius:999px;padding:4px 10px;font-size:13px;font-weight:600;font-variant-numeric:tabular-nums}
@@ -248,7 +255,7 @@ html[data-boot] .premarrow,html[data-boot] .premctl{visibility:hidden}
 .check li:first-child{border-top:0}
 .check li b{font-family:var(--f-label);text-transform:uppercase;letter-spacing:.05em;font-size:14px;color:var(--muted);padding-top:1px}
 .check li.adj{background:linear-gradient(90deg,var(--warn-soft),transparent 70%)}
-.check li .why{display:block;font-size:13px;color:var(--warn);margin-top:2px}
+.check li .why{display:block;font-size:13px;color:var(--warn-ink);margin-top:2px}
 .pos{display:grid;gap:4px;list-style:none;margin:0;padding:0}
 .pos button{width:100%;display:grid;grid-template-columns:52px 1fr auto;gap:8px;align-items:center;text-align:left;border:1px solid var(--line);background:var(--panel);border-radius:10px;padding:8px 10px;cursor:pointer}
 .pos button:hover{border-color:var(--click)}
@@ -257,7 +264,7 @@ html[data-boot] .premarrow,html[data-boot] .premctl{visibility:hidden}
 .pos .pn{font-weight:600;min-width:0}
 /* built sims: the sport name can be any length, so it sits above the title instead of in the fixed id column */
 #simList button{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"sport src" "title src";gap:1px 12px;padding:9px 12px}
-#simList .pid{grid-area:sport;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--turf)}
+#simList .pid{grid-area:sport;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--turf-ink)}
 #simList .pn{grid-area:title;overflow-wrap:anywhere}
 #simList .muted{grid-area:src;font-size:13px;text-align:right}
 @media (max-width:560px){#simList button{grid-template-columns:minmax(0,1fr);grid-template-areas:"sport" "title" "src"}#simList .muted{text-align:left}}
@@ -272,7 +279,7 @@ html[data-boot] .premarrow,html[data-boot] .premctl{visibility:hidden}
 .big div{background:var(--panel2);border-radius:10px;padding:11px 12px 10px;display:flex;flex-direction:column;gap:5px;min-width:0}
 .big b{font-family:var(--f-label);font-size:30px;font-weight:700;line-height:1;font-variant-numeric:tabular-nums}
 .pill{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:4px 10px;font-weight:700;font-size:13px}
-.pill.good{background:var(--good-soft);color:var(--good)} .pill.bad{background:var(--bad-soft);color:var(--bad)} .pill.warn{background:var(--warn-soft);color:var(--warn)}
+.pill.good{background:var(--good-soft);color:var(--good-ink)} .pill.bad{background:var(--bad-soft);color:var(--bad)} .pill.warn{background:var(--warn-soft);color:var(--warn-ink)}
 .shot .pill{padding:6px 13px;font-size:14px}
 /* where on the face: drawing on the left, what it did to the ball on the right */
 .strike{display:grid;grid-template-columns:minmax(0,min(170px,42%)) minmax(0,1fr);gap:14px;align-items:center;border:1px solid var(--line);border-radius:12px;padding:12px 14px 12px 12px}
@@ -366,6 +373,7 @@ table.nums tr.rough td{color:var(--muted)}
     <button class="back" id="backBtn" type="button" hidden><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></button>
     <nav class="crumbs" id="crumbs" aria-label="Breadcrumb"><span class="here home">Sportifacts 3D</span></nav>
   </header>
+  <main>
   <p class="bootnote" role="status">Loading the 3D lab…</p>
   <p class="bootfail" role="alert">The 3D lab did not load. Check your connection, then reload the page.</p>
 
@@ -385,7 +393,7 @@ table.nums tr.rough td{color:var(--muted)}
           <a class="hopen" href="#golf-pos-P9" aria-label="Open this moment of the 7-iron swing in the Golf Swing Lab"></a>
           <div class="camrow"><label for="hcam-auto">Auto</label><label for="hcam-face">Face-on</label><label for="hcam-dtl">Down the line</label><label for="hcam-target">From target</label><label for="hcam-overhead">Overhead</label><label for="hcam-impact">Impact cam</label></div>
           <div class="ovrow" aria-hidden="true"><span>Swing plane</span><span>Club path</span><span>Ball tracer</span><span>Alignment</span></div>
-          <div class="hud" aria-hidden="true"><b>Trail arm parallel</b><div>⅒× speed · ball 120 mph</div></div>
+          <div class="hud" aria-hidden="true"><b>Trail arm parallel</b><div>⅒× speed · ball 104 mph</div></div>
         </div>
         <a class="hpb" href="#golf-swing" aria-label="Play this swing in the Golf Swing Lab">
           <span class="pp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg></span>
@@ -429,7 +437,12 @@ table.nums tr.rough td{color:var(--muted)}
         <span class="go">Describe a motion <svg class="i" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></span>
       </a>
     </div>
-    <footer class="foot"><span>Built by Dickson Tsai with Claude Fable 5.2 High</span><a href="https://github.com/dicksontsai/sportifacts-3d" target="_blank" rel="noopener">Source on GitHub</a></footer>
+    <footer class="foot"><span>Built by Dickson Tsai with Claude Fable 5.2 High</span><a href="https://github.com/dicksontsai/sportifacts-3d" target="_blank" rel="noopener">Source on GitHub</a>
+      <details class="credits"><summary>Credits and licenses</summary>
+        <p>The 3D view is drawn with <a href="https://github.com/mrdoob/three.js" target="_blank" rel="noopener">three.js</a> (MIT License, © three.js authors). Fix my swing tracks the body with <a href="https://github.com/google-ai-edge/mediapipe" target="_blank" rel="noopener">MediaPipe Tasks Vision</a> and its Pose Landmarker model (Apache License 2.0, © Google LLC). The typefaces are Newsreader, Barlow and Barlow Condensed (SIL Open Font License 1.1).</p>
+        <button class="btn" id="creditsMore" type="button">Show the full notices and license texts</button>
+        <pre id="creditsText" tabindex="0" aria-label="Third-party notices and license texts" hidden></pre>
+      </details></footer>
   </section>
 
   <!-- GOLF SETUP -->
@@ -547,7 +560,7 @@ table.nums tr.rough td{color:var(--muted)}
         <div class="btnrow"><button class="btn cta" id="askBtn" type="button">Build it</button><button class="btn ghost" id="stopBtn" type="button" hidden>Stop</button></div>
         <div class="status" id="askStatus" aria-live="polite"></div>
         <div class="btnrow" id="askDebug" hidden><button class="btn ghost" id="askRawBtn" type="button">Copy what Claude wrote</button></div>
-        <div class="group"><h3>Ready to play</h3><div class="pos" id="simList"></div></div>
+        <div class="group"><h3>Ready to play</h3><ul class="pos" id="simList"></ul></div>
         <details class="io">
           <summary>Import a sim</summary>
           <div class="iobody">
@@ -576,6 +589,7 @@ table.nums tr.rough td{color:var(--muted)}
       <div class="panel" id="simPanel"></div>
     </div>
   </section>
+  </main>
 </div>
 
 <script type="module" src="app.js" onerror="document.documentElement.dataset.boot='fail'"></script>
