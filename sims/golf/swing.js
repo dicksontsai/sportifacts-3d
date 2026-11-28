@@ -208,11 +208,14 @@ export function buildSwing(setup, fig) {
   const L = P.swingLen, F = P.finishLen;
   let keys, Tb, Td;
   if (P.putt) {
-    const v0 = P.puttIdeal.v0; const back = Math.min(26, 2.5 + v0 * 5.2);
+    // Stroke length follows the pace: the head has to reach v0 / 1.7 (ball speed over putter speed) in the 0.3 s
+    // forward stroke, which on a 1.2 m pendulum is about 5.4 degrees of arc per m/s of ball speed. The arc is
+    // measured from address, with the follow-through a little longer than the backstroke.
+    const v0 = P.puttIdeal.v0; const back = Math.min(24, v0 * 5.4), top = A0.phiA + back, fin = I.phiA - back * 1.15;
     Tb = 0.6; Td = 0.3;
     const t1 = PRE, t4 = t1 + Tb, t7 = t4 + Td;
-    const k = (t, phiA, ext = {}) => ({ t, phiA, phiC: phiA + (A0.phiC - A0.phiA), beta: A0.beta, delta: delta0, a: A0.a, hip: 0, chest: -phiA * 0.95, sway: 0, side: addressPose.side, lift: 0, tauK: 1, look: 0, heel: 0, footYaw: 0, drag: 0, rL: A0.rL, wL: 0, wB: 0, ...ext });
-    keys = [k(0, A0.phiA), k(t1, A0.phiA), k(t1 + Tb * 0.5, back * 0.55), k(t4, back), k(t4 + Td * 0.5, back * 0.45), { ...k(t7, I.phiA), phiC: I.phiC, beta: I.beta }, k(t7 + Td * 0.9, -back * 1.15), k(t7 + Td * 0.9 + 1.2, -back * 1.15, { look: 1 })];
+    const k = (t, phiA, ext = {}) => ({ t, phiA, phiC: phiA + (A0.phiC - A0.phiA), beta: A0.beta, delta: delta0, a: A0.a, hip: 0, chest: -(phiA - A0.phiA) * 0.95, sway: 0, side: addressPose.side, lift: 0, tauK: 1, look: 0, heel: 0, footYaw: 0, drag: 0, rL: A0.rL, wL: 0, wB: 0, ...ext });
+    keys = [k(0, A0.phiA), k(t1, A0.phiA), k(t1 + Tb * 0.5, A0.phiA + back * 0.55), k(t4, top), k(t4 + Td * 0.5, A0.phiA + back * 0.45), { ...k(t7, I.phiA), phiC: I.phiC, beta: I.beta }, k(t7 + Td * 0.9, fin), k(t7 + Td * 0.9 + 1.2, fin, { look: 1 })];
     var marks = [{ t: t1, id: 'P1' }, { t: t4, id: 'top', label: 'Top of stroke' }, { t: t7, id: 'P7' }, { t: t7 + Td * 0.9, id: 'P10', label: 'Finish of stroke' }];
     var impactT = t7;
   } else {
