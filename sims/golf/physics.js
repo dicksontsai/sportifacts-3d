@@ -359,7 +359,8 @@ export function idealPutt(D, grad) {
   return puttMemo.get(key);
 }
 function idealPuttSolve(D, grad) {
-  const target = Math.sqrt(2 * STIMP_DECEL * 0.43);
+  // pace: the speed at the hole that would roll 17 in (0.43 m) past it on this slope, so a downhill putt arrives softer and an uphill one firmer
+  const target = Math.sqrt(2 * Math.max(0.12, STIMP_DECEL - grad[0]) * 0.43);
   let lo = 0.3, hi = 9, v0 = 2, aim = 0;
   for (let k = 0; k < 28; k++) {
     v0 = (lo + hi) / 2;
@@ -380,7 +381,12 @@ function playPutt(setup, lay, r) {
   const readErr = gauss(r) * (0.12 + 0.05 * pl.disp) * ideal.aim; // misjudged break
   // Start-line spread in degrees, fitted so flat tour-level putts drop about 77% from 5 ft, 40% from 10 ft,
   // 15% from 20 ft and 4% from 40 ft (SOURCES [7] in data.js).
-  const aim = ideal.aim + readErr + gauss(r) * pl.putt.ang * Math.max(0.9, 1.36 - 0.3 / (D * D));
+  // Slope along the line: a downhill putt arrives slower, so the hole plays bigger, but a slow, dying ball is also
+  // pushed off line more by the green and by any misread. On tour, downhill putts are holed a little less often
+  // than uphill ones; the two factors below are our own estimate, fitted to keep uphill near the flat rate and
+  // downhill a few points under it.
+  const along = grad[0], lineMul = along > 0 ? 1 + 2.5 * along : 1 + 0.6 * along;
+  const aim = ideal.aim + readErr + gauss(r) * pl.putt.ang * Math.max(0.9, 1.36 - 0.3 / (D * D)) * lineMul;
   const v0 = ideal.v0 * (1 + gauss(r) * pl.putt.spd * (0.8 + D / 25));
   const bumpSd = 0.01 + 0.006 * pl.disp; const phase = r() * 6.28, f2 = 1 + r();
   const bumps = t => bumpSd * Math.sin(phase + t * 3.1 * f2) * 0.6 + bumpSd * Math.sin(phase * 1.7 + t * 7.3) * 0.4;
