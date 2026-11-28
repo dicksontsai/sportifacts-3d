@@ -130,7 +130,7 @@ export function buildCourse(setup, lay, plan) {
     hardpan: new THREE.MeshStandardMaterial({ map: dirtTexture(), roughness: 1 }),
     green: greenM,
   }[t];
-  const patch = mesh(new THREE.CircleGeometry(t === 'green' ? 9 : 4.5, 64), patchM, { cast: false, receive: true });
+  const patch = mesh(new THREE.CircleGeometry(lay.patchR || (t === 'green' ? 9 : 4.5), 64), patchM, { cast: false, receive: true });
   patch.rotation.x = -Math.PI / 2; patch.position.y = 0.0; local.add(patch);
   if (t === 'fwbunker' || t === 'gsbunker') {
     const lip = mesh(new THREE.TorusGeometry(4.5, 0.25, 8, 60), mat(0x4f8a35, { rough: 1 }), { cast: false, receive: true }); lip.rotation.x = -Math.PI / 2; lip.position.y = 0.05; local.add(lip);

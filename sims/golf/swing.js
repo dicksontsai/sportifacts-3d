@@ -20,7 +20,7 @@
 // Rig frame: ball at the origin, target along +X, golfer on the -Z side facing +Z.
 import { THREE } from '../../lib/stage.js';
 import { channels } from '../../lib/timeline.js';
-import { clubById, terrainById, SEVERITY, IN, POSITIONS, trajFor, shapingAllowed } from './data.js';
+import { clubById, terrainById, SEVERITY, IN, POSITIONS, trajFor, shapingAllowed, swingFor } from './data.js';
 import { sidehillFace, idealAim, idealPutt } from './physics.js';
 import { DIMS } from '../../lib/figure.js';
 const LEG_Y = DIMS.thigh + DIMS.shin + DIMS.ankleH - DIMS.hipY; // hips over straight legs
@@ -62,6 +62,14 @@ export function setupPlan(setup) {
   { // intended trajectory changes the setup (ball position, swing and finish length, hands)
     const tf = club.tour && shapingAllowed(setup) && trajFor(club), tr = tf && tf.opts.find(o => o.id === setup.traj);
     if (tr && tr.id !== 'normal') { p.ballPos += tr.ballPos || 0; p.swingLen *= tr.swingLen || 1; p.finishLen *= tr.finishLen || 1; p.handsAhead += tr.handsAhead || 0; p.faceOpen += tr.faceOpen || 0; }
+  }
+  { // a half swing, pitch or chip has its own narrower, weight-forward setup
+    const part = swingFor(setup);
+    if (part.id !== 'full') {
+      p.part = part; p.stance = part.stance || p.stance * part.stanceMul;
+      p.ballPos = (part.ball != null ? part.ball : club.ballPos + part.ballAdd) + (ts.ballPosAdd || 0);
+      p.handsAhead += part.handsAhead; p.gripDown += part.gripDown * IN; p.hipQuiet *= part.turn; p.stanceOpen += part.open || 0; p.lead = part.lead;
+    }
   }
   if (setup.slope === 'up') { p.rigTilt = deg; p.ballPos += 0.02; p.swingLen *= 0.94; p.finishLen *= 0.85; }
   if (setup.slope === 'down') { p.rigTilt = -deg; p.ballPos -= 0.035; p.swingLen *= 0.92; p.finishLen *= 0.85; }
@@ -126,8 +134,9 @@ export function buildSwing(setup, fig) {
     return fig.j.neck.getWorldPosition(V()).applyMatrix4(inv()); // rig coordinates
   };
   const shoulder = side => fig.j['shoulder' + side].getWorldPosition(V()).applyMatrix4(inv());
-  const addressPose = { hip: 0, chest: 0, sway: 0, side: P.side, lift: 0, tauK: 1 };
-  const impactPose = P.putt ? addressPose : { hip: 40 * P.hipQuiet, chest: (isD ? 20 : 26) * P.hipQuiet, sway: sway * P.hipQuiet, side: P.side + (isD ? 8 : 11), lift: 0.015, tauK: 1 };
+  const lead = P.lead || 0; // weight set on the lead side (partial swings): the pelvis starts toward the target and stays there
+  const addressPose = { hip: 0, chest: 0, sway: lead, side: P.side, lift: 0, tauK: 1 };
+  const impactPose = P.putt ? addressPose : { hip: 40 * P.hipQuiet, chest: (isD ? 20 : 26) * P.hipQuiet, sway: lead + sway * P.hipQuiet * (P.part ? P.part.turn : 1), side: P.side + (isD ? 8 : 11) * (P.part ? P.part.turn : 1), lift: 0.015, tauK: 1 };
   if (bunker) Object.assign(impactPose, { hip: 32, chest: 22, sway: 0.06 });
 
   // ---- address: the club decides where the hands are, the body then stands where the arms reach ----
@@ -136,13 +145,13 @@ export function buildSwing(setup, fig) {
   // target by the hands-ahead amount. On a sidehill the sole follows the ground, so the shaft is
   // flatter with the ball above the feet and more upright with it below.
   const lieDrop = isD ? 13 : club.type === 'wood' ? 11 : club.type === 'hybrid' ? 7 : P.putt ? 0 : 5;
-  const lamA = (club.lie - lieDrop + (P.ground === 'above' ? -P.deg : P.ground === 'below' ? P.deg : 0)) * D2R;
+  const lamA = (club.lie - lieDrop + ((P.part && P.part.upright) || 0) + (P.ground === 'above' ? -P.deg : P.ground === 'below' ? P.deg : 0)) * D2R; // chipping, you stand closer with the shaft more upright
   const gripOn = (HT, hx, lam) => { const dx = hx - HT.x, r = Math.sqrt(Lg * Lg - dx * dx); return V(hx, HT.y + r * Math.sin(lam), HT.z - r * Math.cos(lam)); };
   const GA = gripOn(HTa, hxA, lamA), cdA = HTa.clone().sub(GA).normalize();
   // Posture is solved, not assumed: the lead arm hangs straight to the grip with the hands a set
   // distance outside the shoulders (more with longer clubs), and the spine bends from the hips by
   // whatever that takes. Longer club, higher hands, taller posture; wedge, more bend.
-  const hang = P.putt ? 0.03 : isD ? 0.27 : club.type === 'wood' ? 0.23 : club.type === 'hybrid' ? 0.19 : wedge ? 0.15 : 0.17;
+  const hang = (P.putt ? 0.03 : isD ? 0.27 : club.type === 'wood' ? 0.23 : club.type === 'hybrid' ? 0.19 : wedge ? 0.15 : 0.17) + ((P.part && P.part.hangAdd) || 0);
   let reachA = P.putt ? ARM * 0.88 + HAND : bunker ? REACH - 0.03 : REACH, dz = 0.8; // in sand the club hovers, so the arms hold it up a little short of straight
   const stand = tau => { // place the body for a spine bend; returns how far the lead shoulder is from a straight-arm reach
     tauP = tau * 0.85; tauS = tau * 0.25; bodyAt(addressPose, 1); dz = shoulder('L').z + 1 - GA.z + hang;
@@ -207,7 +216,7 @@ export function buildSwing(setup, fig) {
     var marks = [{ t: t1, id: 'P1' }, { t: t4, id: 'top', label: 'Top of stroke' }, { t: t7, id: 'P7' }, { t: t7 + Td * 0.9, id: 'P10', label: 'Finish of stroke' }];
     var impactT = t7;
   } else {
-    Tb = 0.8; Td = Tb / 3;
+    Tb = P.part ? P.part.Tb : 0.8; Td = P.part ? P.part.Td : Tb / 3; // short-game tempo is nearer 2:1
     const t1 = PRE, t4 = t1 + Tb, t7 = t4 + Td;
     const hq = P.hipQuiet;
     // The in-between positions are written where a coach would describe them: where the hands are
@@ -244,12 +253,43 @@ export function buildSwing(setup, fig) {
     var marks = [
       { t: t1, id: 'P1' }, { t: keys[2].t, id: 'P2' }, { t: keys[3].t, id: 'P3' }, { t: t4, id: 'P4' }, { t: keys[5].t, id: 'P5' },
       { t: keys[6].t, id: 'P6' }, { t: t7, id: 'P7' }, { t: keys[8].t, id: 'P8' }, { t: keys[9].t, id: 'P9' }, { t: keys[10].t, id: 'P10' }];
+    if (P.part) {
+      // Half swing, pitch, chip: the same path as the full swing, travelled only part of the way.
+      // Back: address (0) -> shaft parallel (1) -> lead arm parallel (2). Through: impact (0) -> shaft
+      // parallel (1) -> trail arm parallel (2). The hands and the wrist set can stop at different
+      // points (a chip moves the hands with almost no wrist set). Both arms stay long throughout.
+      const pt = P.part, CH = ['phiA', 'a', 'delta', 'phiC', 'beta'];
+      const A = { phiA: A0.phiA, a: A0.a, delta: delta0, phiC: A0.phiC, beta: A0.beta }, Im = { phiA: I.phiA, a: I.a, delta: deltaI, phiC: I.phiC, beta: I.beta };
+      const K2 = { ...hands(p2, 30), ...shaft(-1, 0.02, 0.04, 90) }, K3 = { ...hands(p3, 80), ...shaft(-0.10, 0.85, -0.52, 175) };
+      const K6 = { ...hands(p6, 40), ...shaft(-1, 0.0, -0.10, 95) };
+      const K8 = { ...hands(p8, -40), ...shaft(1, 0.02, -0.10, -92) }, K9 = { ...hands(p9, -95), ...shaft(0.15, 0.85, -0.5, -178) };
+      const mix = (a, b, f) => Object.fromEntries(CH.map(n => [n, a[n] + (b[n] - a[n]) * f]));
+      const at = (q0, q1, q2, x) => x <= 1 ? mix(q0, q1, x) : mix(q1, q2, x - 1);
+      const pos = (q0, q1, q2, xH, xC) => { const h = at(q0, q1, q2, xH), c = at(q0, q1, q2, xC); return { phiA: h.phiA, a: h.a, delta: h.delta, phiC: c.phiC, beta: c.beta }; };
+      const top = pos(A, K2, K3, pt.back, pt.hinge), end = pos(Im, K8, K9, pt.thru, pt.release);
+      const fb = Math.min(1, 1 / pt.back), ft = Math.min(1, 1 / pt.thru), long = pt.back > 1.2, tf = t7 + Td * (0.8 + 0.35 * pt.thru);
+      const still = { hip: 0, chest: 0, sway: lead, side: sA, lift: 0, tauK: 1, look: 0, heel: 0, footYaw: 0, drag: 0 };
+      const fin = { ...end, rL: REACH, wL: 1, wB: 1, hip: pt.hipFin, chest: pt.chestFin, sway: impactPose.sway + 0.01, side: sA * 0.4, lift: 0.008, tauK: 0.97, look: 0.6, heel: pt.heelFin, footYaw: pt.yawFin, drag: 0 };
+      keys = [
+        { t: 0, ...A, ...still, rL: A0.rL, wL: 1, wB: 0 },
+        { t: t1, ...A, ...still, rL: A0.rL },
+        ...(long ? [{ t: t1 + Tb * fb * 0.85, ...K2, rL: REACH, hip: -pt.hipTop * 0.35, chest: -pt.chestTop * 0.5, side: sA * 0.85 }] : []),
+        { t: t4, ...top, rL: REACH, hip: -pt.hipTop, chest: -pt.chestTop, side: sA * (1 - 0.2 * Math.min(1, pt.back / 2)) },
+        ...(long ? [{ t: t4 + Td * (1 - 0.75 * fb), ...K6, hip: impactPose.hip * 0.35, chest: -pt.chestTop * 0.15, side: sI - 1, heel: 2 }] : []),
+        { t: t7, ...Im, hip: impactPose.hip, chest: impactPose.chest, sway: impactPose.sway, side: sI, lift: impactPose.lift, tauK: impactPose.tauK, look: 0, heel: pt.heelFin * 0.25, rL: I.rL },
+        ...(pt.thru > 1.2 ? [{ t: t7 + Td * ft * 0.6, ...K8, rL: REACH, wB: 1, hip: (impactPose.hip + pt.hipFin) / 2, chest: (impactPose.chest + pt.chestFin) * 0.55, side: sI - 1, lift: 0.008, tauK: 0.98, heel: pt.heelFin * 0.6, footYaw: pt.yawFin * 0.4 }] : []),
+        { t: tf, ...fin },
+        { t: tf + 0.6, ...fin, look: 1 },
+        { t: tf + 3.0, ...fin, look: 1 },
+      ];
+      marks = [{ t: t1, id: 'P1', note: pt.setup.posture + '. ' + pt.setup.weight + '.' }, { t: t4, id: 'top', label: 'Top of the backswing', note: pt.notes.top }, { t: t7, id: 'P7', note: pt.notes.P7 }, { t: tf, id: 'P10', label: 'Finish', note: pt.notes.P10 }];
+    }
   }
   // carry hold values forward for channels missing on a key
   const names = ['phiA', 'phiC', 'beta', 'delta', 'a', 'hip', 'chest', 'sway', 'side', 'lift', 'tauK', 'look', 'heel', 'footYaw', 'drag', 'rL', 'wL', 'wB'];
   for (let i = 1; i < keys.length; i++) for (const n of names) if (keys[i][n] == null) keys[i][n] = keys[i - 1][n];
   const sample = channels(keys);
-  marks = marks.map(m => ({ ...m, ...(POSITIONS.find(p => p.id === m.id) || {}), label: m.label || (POSITIONS.find(p => p.id === m.id) || {}).name }));
+  marks = marks.map(m => ({ ...(POSITIONS.find(p => p.id === m.id) || {}), ...m, label: m.label || (POSITIONS.find(p => p.id === m.id) || {}).name }));
 
   return { P, keys, sample, marks, impactT, Tb, Td, dz, B, Lg, Lfull, HTa, HTi, A0, I, lieY, tauP, tauS, kneeDrop, hipBack, addr, imp, lamA, lamI, sideA: addressPose.side, liftI: impactPose.lift, tauKI: impactPose.tauK, sideI: impactPose.side, reachA, swingEnd: keys[keys.length - 2].t };
 }

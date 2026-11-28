@@ -13,4 +13,19 @@ check('Uphill 7i carry loss yd', (expected({ club: '7i', terrain: 'fairway', slo
 check('Deep rough flyer %', odds({ club: '7i', terrain: 'rough', slope: 'flat', sev: 1, player: 'tour' }, 300).flyer, 10, 40);
 for (const [ft, lo, hi] of [[5, 65, 88], [10, 30, 55], [20, 8, 25]]) check(`${ft} ft putts made %`, odds({ club: 'P', terrain: 'green', slope: 'flat', sev: 1, player: 'tour', puttFt: ft }, 250).made, lo, hi);
 check('Bunker proximity ft', odds({ club: 'SW', terrain: 'gsbunker', slope: 'flat', sev: 1, player: 'tour' }, 300).avgProx / 0.3048, 5, 16);
+// Half swing, pitch, chip. Anchors: a 9-to-3 wedge carries about 70% of full (Pelz clock system); a 30 yd pitch
+// finishes about 10 ft away and a 15 yd chip about 6-7 ft on Tour, with a few percent holed; an 8-iron chip
+// flies about a fifth of the way (rule of 12) and a sand wedge chip about half.
+{
+  const s = o => ({ club: 'SW', terrain: 'fairway', slope: 'flat', sev: 1, player: 'tour', ...o });
+  check('Half SW carry, % of full', 100 * expected(s({ swing: 'half' })).carry / expected(s({})).carry, 65, 75);
+  check('Half PW proximity ft', odds(s({ club: 'PW', swing: 'half' }), 600).avgProx / 0.3048, 12, 24);
+  const pe = expected(s({ swing: 'pitch' })); check('SW pitch carry yd', pe.carry / YD, 28, 32);
+  check('SW pitch proximity ft', odds(s({ swing: 'pitch' }), 1500).avgProx / 0.3048, 7, 13);
+  for (const [club, lo, hi] of [['8i', 15, 25], ['SW', 44, 56]]) { const e = expected(s({ club, swing: 'chip' })); check(`${club} chip total yd`, e.total / YD, 14, 16); check(`${club} chip carry, % of total`, 100 * e.carry / e.total, lo, hi); }
+  const co = odds(s({ club: 'PW', swing: 'chip' }), 1500); check('PW chip proximity ft', co.avgProx / 0.3048, 4.5, 8); check('PW chip holed %', co.holed, 1.5, 8);
+  check('Rough chip is harder (ft)', odds(s({ terrain: 'rough', swing: 'chip' }), 1500).avgProx / 0.3048 - odds(s({ swing: 'chip' }), 1500).avgProx / 0.3048, 0.5, 5);
+  const up = expected(s({ swing: 'chip', slope: 'up', sev: 3 })); check('Uphill chip still reaches the hole (yd)', up.total / YD, 14, 16);
+  check('Part swing ignored where it cannot be played (driver carry yd)', expected(s({ club: 'D', terrain: 'tee', swing: 'chip' })).carry / YD, 272, 278);
+}
 if (fails) { console.log(`${fails} check(s) failed`); process.exit(1); } else console.log('all checks passed');

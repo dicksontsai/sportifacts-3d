@@ -65,7 +65,8 @@ export class GolfScene {
     // overlays
     this.buildOverlays();
     // impact effects
-    const kind = setup.terrain === 'gsbunker' || setup.terrain === 'fwbunker' ? 'sand' : (club.type === 'iron' || club.type === 'wedge' || club.type === 'hybrid') && !['tee', 'green', 'hardpan'].includes(setup.terrain) ? 'turf' : null;
+    const brush = P.part && P.part.id !== 'half'; // a chip or pitch brushes the grass; it does not take a divot
+    const kind = brush ? null : setup.terrain === 'gsbunker' || setup.terrain === 'fwbunker' ? 'sand' : (club.type === 'iron' || club.type === 'wedge' || club.type === 'hybrid') && !['tee', 'green', 'hardpan'].includes(setup.terrain) ? 'turf' : null;
     this.spray = kind ? makeSpray(kind) : null;
     if (this.spray) { this.spray.position.copy(this.ballStart).setY(this.ballStart.y - sw.lieY + 0.002); this.spray.rotation.y = this.rig.rotation.y; this.root.add(this.spray); }
     if (kind === 'turf') {

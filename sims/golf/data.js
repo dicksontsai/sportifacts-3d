@@ -160,4 +160,48 @@ export const TRAJ = {
     { id: 'spin', name: 'Low checker (max spin)', launch: -4, spin: 1.12, ball: 0.95, ballPos: -0.02, swingLen: 0.8, finishLen: 0.6, handsAhead: 1.5, how: 'Ball slightly back, hands ahead, a crisp ball-first strike with a short, held finish. Comes in low, takes two hops and checks. Needs a clean lie and clean grooves.' }] },
 };
 export function trajFor(club) { return club.type === 'driver' ? TRAJ.driver : club.type === 'wedge' ? TRAJ.wedge : club.type === 'wood' || club.type === 'hybrid' || club.id === '4i' || club.id === '5i' ? TRAJ.long : club.type === 'iron' ? TRAJ.mid : null; }
-export function shapingAllowed(setup) { const c = clubById(setup.club); return c.type !== 'putter' && setup.terrain !== 'gsbunker' && setup.terrain !== 'green'; }
+export function shapingAllowed(setup) { const c = clubById(setup.club); return c.type !== 'putter' && setup.terrain !== 'gsbunker' && setup.terrain !== 'green' && swingFor(setup).id === 'full'; }
+
+// ---- partial swings: half swing, pitch, chip ----
+// Sources: Dave Pelz's clock system for wedge distance control (the lead arm stops at 7:30, 9:00 or
+// 10:30 on a clock face; 9:00 carries about three quarters of the 10:30 swing, so roughly 70% of a
+// full-power swing); the "rule of 12" for chipping (carry : roll is 1 : (12 - club number), so an
+// 8-iron flies one part and rolls four, a pitching wedge one and two, a sand wedge about even);
+// TrackMan numbers for partial wedges (a 30-40 yd pitch with a 56 degree wedge launches near 30 degrees
+// with 5,000-6,500 rpm). Short-game tempo is closer to 2:1 than the full swing's 3:1 (Tour Tempo).
+// Outcome spread is calibrated to PGA Tour proximity: about 6-7 ft from 10-20 yd off the green,
+// 9-10 ft from 20-30 yd, 15-17 ft from 50-100 yd in the fairway.
+//
+// back / hinge: how far the hands travel and the wrists set, on a path address (0) -> shaft parallel
+// to the ground (1) -> lead arm parallel (2). thru / release: the same after impact.
+// lead: pelvis shift toward the target at address (m), which is where "weight forward" comes from.
+const WEDGES = ['PW', 'GW', 'SW', 'LW'];
+export const SWINGS = [
+  { id: 'full', name: 'Full swing' },
+  { id: 'half', name: 'Half swing', sub: '9 to 3', clubs: ['7i', '8i', '9i', ...WEDGES],
+    blurb: 'Lead arm back to parallel (9 o\'clock), through to trail arm parallel (3 o\'clock). About 70% of your full carry, flatter and with less spin, so it is the stock shot for an in-between yardage or into wind.',
+    carryFrac: 0.7, launchAdd: -1, spinMul: 0.85, attack: -4, speedSd: 0.038, launchSd: 0.9, mis: 0.9,
+    back: 2, hinge: 2, thru: 2, release: 2, Tb: 0.66, Td: 0.25, chestTop: 68, hipTop: 28, chestFin: 88, hipFin: 62, heelFin: 50, yawFin: 30, turn: 0.9,
+    stanceMul: 0.9, ballAdd: -0.01, handsAhead: 1, gripDown: 0.5, lead: 0.015,
+    notes: { top: 'Lead arm parallel to the ground, wrists fully set so the shaft points straight up: the 9 o\'clock position. The chest has turned about 70 degrees; the weight has not drifted back.', P7: 'Same impact as the full swing, just slower: hands ahead, hips open, weight on the lead side. Ball first, then turf.', P10: 'Trail arm parallel to the ground with the shaft pointing up: 3 o\'clock. Chest faces the target and the finish is held, which is what takes the spin and height off.' },
+    setup: { ball: 'Centre of the stance, or a ball back for a lower flight', stance: 'A little narrower than the full swing', weight: '55% on the lead foot, and it stays there', posture: 'Same posture as the full swing, gripped down half an inch', thought: 'Arms and chest turn back and through together; the length of the backswing sets the distance, not the effort' } },
+  { id: 'pitch', name: 'Pitch', sub: '25-40 yd', clubs: [...WEDGES],
+    blurb: 'A high, soft shot that flies most of the way and stops quickly. Hands swing back to about hip height with the wrists set, and the chest turns through to face the target.',
+    carry: { PW: 40, GW: 35, SW: 30, LW: 25 }, launch: { PW: 28, GW: 30, SW: 31, LW: 34 }, spin: { PW: 5400, GW: 5600, SW: 5800, LW: 6200 }, attack: -5, speedSd: 0.046, launchSd: 1.3, mis: 0.7,
+    back: 1.55, hinge: 1.7, thru: 1.5, release: 1.35, Tb: 0.6, Td: 0.29, chestTop: 42, hipTop: 14, chestFin: 70, hipFin: 45, heelFin: 28, yawFin: 12, turn: 0.75,
+    stance: 0.26, ball: 0.0, handsAhead: 0.5, gripDown: 1, lead: 0.03, open: 10, upright: 1.5, hangAdd: -0.02,
+    notes: { top: 'Hands about hip high with the wrists set, so the shaft is above parallel while the lead arm is well short of it. The lower body has barely moved and the weight is still on the lead foot.', P7: 'The chest is turning through and the hands are only just ahead of the ball, so the club keeps its loft and its bounce can skim the turf.', P10: 'Chest facing the target, hands about hip high, clubface still looking at the sky. The length of the finish matches the length of the backswing.' },
+    setup: { ball: 'Centre of a narrow stance', stance: 'Narrow, heels under a foot apart, lead foot flared and pulled back a little', weight: '60% on the lead foot, and it stays there', posture: 'Stand a little closer, grip down an inch, hands just ahead of the ball', thought: 'Let the wrists set on the way back, then turn the chest through and let the loft do the work. Never help the ball up' } },
+  { id: 'chip', name: 'Chip', sub: 'just off the green', clubs: ['7i', '8i', '9i', ...WEDGES],
+    blurb: 'A low shot from just off the green that lands a few steps on and rolls like a putt. Less loft means less air and more roll: an 8-iron flies about a fifth of the way to the hole, a sand wedge about half.',
+    total: 15, carryFrac: { '7i': 1 / 6, '8i': 1 / 5, '9i': 1 / 4, PW: 1 / 3, GW: 0.4, SW: 0.5, LW: 0.6 }, spin: { '7i': 1500, '8i': 1800, '9i': 2100, PW: 2500, GW: 2900, SW: 3300, LW: 3700 }, attack: -4, speedSd: 0.06, launchSd: 1.4, mis: 0.5,
+    back: 0.8, hinge: 0.5, thru: 0.75, release: 0.45, Tb: 0.5, Td: 0.25, chestTop: 16, hipTop: 4, chestFin: 30, hipFin: 16, heelFin: 6, yawFin: 0, turn: 0.35,
+    stance: 0.17, ball: -0.05, handsAhead: 2, gripDown: 1.5, lead: 0.04, open: 12, upright: 4, hangAdd: -0.05,
+    notes: { top: 'A short backswing: hands just past the trail thigh, clubhead below the hands and barely any wrist set. Arms and shoulders move as one triangle.', P7: 'Hands ahead of the clubhead and the lead wrist flat, so the ball comes off low. Weight is still on the lead foot, where it started.', P10: 'The club finishes low and pointing at the target with the lead wrist still flat. No flick of the wrists, and the chest has turned a little toward the hole.' },
+    setup: { ball: 'Back of centre, off the inside of the trail foot', stance: 'Feet almost together, lead foot flared toward the target', weight: '65-70% on the lead foot, and it stays there', posture: 'Stand closer to the ball, grip down toward the steel, hands ahead so the shaft leans toward the target', thought: 'A putting-like rock of the shoulders with quiet wrists. Lead wrist stays flat and the hands stay ahead of the clubhead through the strike' } },
+];
+// Partial swings are fairway-and-around-the-green shots; tee shots, sand and putts have their own technique.
+export const PART_TERRAINS = ['fairway', 'firstcut', 'rough', 'divot', 'hardpan'];
+export function swingOptions(setup) { return SWINGS.filter(w => w.id === 'full' || (PART_TERRAINS.includes(setup.terrain) && w.clubs.includes(setup.club))); }
+/** The swing type actually in play for a setup (falls back to the full swing where a partial one does not apply). */
+export function swingFor(setup) { const w = SWINGS.find(x => x.id === setup.swing); return w && w.id !== 'full' && PART_TERRAINS.includes(setup.terrain) && w.clubs.includes(setup.club) ? w : SWINGS[0]; }
