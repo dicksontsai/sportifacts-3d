@@ -6,6 +6,7 @@ import { Clock } from './lib/timeline.js';
 import { PlaybackBar } from './lib/playback.js';
 import { SpecScene, sanitizeSpec, specPrompt, SPEC_FORMAT, openSide } from './lib/specplayer.js';
 import { SimChat } from './lib/chat.js';
+import { renderRows, renderPositions, renderBlocks, renderSources, panelText } from './lib/panel.js';
 import { buildMeta, bareSpec, packSim, packFailure, unpackSim, exportName } from './lib/simio.js';
 import { GolfScene } from './sims/golf/scene.js';
 import { CLUBS, TERRAINS, SLOPES, SEVERITY, PLAYERS, PUTT_FT, POSITIONS, CLUB_SETUP, SLOPE_SETUP, SHAPES, SWINGS, PART_TERRAINS, swingFor, trajFor, shapingAllowed, clubById, terrainById, YD, IN } from './sims/golf/data.js';
@@ -81,6 +82,8 @@ function routeInfo(r) {
   const vr = vid.routes(r); if (vr) return vr;
   const pm = /^golf-pos-(P\d+|top)$/.exec(r);
   if (pm) { const p = POSITIONS.find(x => x.id === pm[1]); return { title: p ? `${p.id} ${p.name}` : pm[1], parent: 'golf-swing', screen: 'swing', pos: pm[1] }; }
+  const pp = /^premier-([\w-]+)-pos-(\d+)$/.exec(r);
+  if (pp && PREMIER_SPECS[pp[1]] && premierPositions(pp[1])[+pp[2] - 1]) return { title: premierPositions(pp[1])[+pp[2] - 1].name, parent: 'premier-' + pp[1], screen: 'sim', premier: pp[1], pos: +pp[2] - 1 };
   const pr = /^premier-([\w-]+)$/.exec(r);
   if (pr && PREMIER_SPECS[pr[1]]) return { title: PREMIER_SPECS[pr[1]].title, parent: 'hub', screen: 'sim', premier: pr[1] };
   const sm = /^sim-(\d+)$/.exec(r);
@@ -112,11 +115,12 @@ function render() {
   $('#backBtn').hidden = !parent;
   if (parent) { const t = parent.title; $('#backLabel').textContent = typeof t === 'function' ? t() : t; }
   if (!info.screen.startsWith('vid')) vctx.leaveVideo();
+  if (!info.premier) premierEntered = null; // coming back to a premier sim later plays it from the top again
   if (info.screen === 'vidup' || info.screen === 'vidplay') vid.show(info);
   else if (info.screen === 'golf') showSetup();
   else if (info.screen === 'swing') showSwing(info.pos);
   else if (info.screen === 'build') showBuild();
-  else if (info.screen === 'sim') { if (info.premier) showPremier(info.premier); else showSim(info.sim); }
+  else if (info.screen === 'sim') { if (info.premier) showPremier(info.premier, info.pos); else showSim(info.sim); }
   else if (info.screen === 'hub') { clock.pause(); renderCarousel(); }
   else { clock.pause(); }
   if (moved) window.scrollTo({ top: 0 }); // setup chips re-render in place; only a new screen starts at the top
@@ -499,7 +503,7 @@ function onTime(t) {
     if (S.tab === 'shot' && route === 'golf-swing') { const done = t >= golf.impactT + golf.shot.restT - 0.05; if (done !== S.shotShown) { S.shotShown = done; renderSwingPanel(); } }
   }
   if (active === 'video') vid.onTime(t);
-  if (active === 'spec' && route.startsWith('sim-')) {
+  if (active === 'spec' && (route.startsWith('sim-') || route.startsWith('premier-'))) {
     const h = $('#simHud'); const m = bar.currentMark(); h.textContent = ''; h.append(el('b', null, m ? m.label : spec.spec.title)); h.append(el('div', null, speedName()));
   }
 }
@@ -545,27 +549,109 @@ $('#askBtn').onclick = async () => {
 $('#askRawBtn').onclick = async () => { if (!lastFail) return; $('#askRawBtn').textContent = (await copyText(JSON.stringify(lastFail, null, 1))) ? 'Copied' : 'Copying is blocked in this view'; };
 $('#stopBtn').onclick = () => abortCtl && abortCtl.abort();
 
-function showPremier(id) { showSim(null, PREMIER_SPECS[id], id); }
-function showSim(i, s = S.sims[i], premier = null) {
+// ---------- premier sims: the same tabbed panel as the Golf Swing Lab ----------
+// A premier entry's `panel` (see lib/panel.js) supplies the Setup checklist, the Positions and the
+// detail tab. Without one, the spec's own summary and moments fill Setup and Positions.
+const premierEntry = id => PREMIER.find(p => p.id === id);
+function premierPositions(id) {
+  const e = premierEntry(id), s = PREMIER_SPECS[id];
+  const own = e && e.panel && e.panel.positions;
+  return own && own.length ? own : s.moments.map(m => ({ t: m.t, name: m.label, note: m.note, measures: [] }));
+}
+function cutTo(cam) { // a preset name, or a close-up {pos, target}
+  if (!cam) return;
+  if (typeof cam === 'string') { if (stage.presets[cam]) { curCam = cam; stage.goTo(cam); } }
+  else if (Array.isArray(cam.pos) && Array.isArray(cam.target)) { stage.presets._cut = { label: 'Close-up', pos: cam.pos, target: cam.target }; curCam = null; stage.goTo('_cut'); }
+  $('#simCams')._sync && $('#simCams')._sync();
+}
+let premierEntered = null;
+const premierCam = s => stage.presets.best ? 'best' : s.camera.view; // a sim can name its own opening angle
+function showPremier(id, pos) {
+  const s = PREMIER_SPECS[id];
+  useScene('spec'); mountStage('sim'); $('#barSlot2').append(bar.el);
+  if (spec.spec !== s) spec.load(s);
+  clock.setRange(0, s.duration); bar.setWarp(spec.warp());
+  bar.setMarks(premierPositions(id).map(p => ({ t: p.t, label: p.name, short: p.name.length > 12 ? p.name.slice(0, 11) + '…' : p.name, kind: 'major', note: p.note })));
+  camRow($('#simCams'), [...(stage.presets.best ? ['best'] : []), 'side', 'right', 'front', 'behind', 'overhead'], false);
+  if (premierEntered !== id) { // first time in: play from the top at real speed. Tabs and positions keep the clock where it is.
+    premierEntered = id; S.ptab = 'setup';
+    curCam = premierCam(s); stage.goTo(curCam, { instant: true });
+    if (pos == null) { clock.seek(0); clock.setSpeed(1); clock.play(); }
+  }
+  $('#simCams')._sync();
+  if (pos != null) {
+    const p = premierPositions(id)[pos];
+    clock.pause(); clock.seek(p.t); cutTo(p.cam);
+    renderPremierPosition(id, pos);
+  } else renderPremierPanel(id);
+}
+function renderPremierPanel(id) {
+  const s = PREMIER_SPECS[id], e = premierEntry(id), panel = e.panel || {};
+  const p = $('#simPanel'); p.textContent = '';
+  const head = el('div'); head.append(el('span', 'eyebrow', `${s.sport} · Premier`), el('h2', null, s.title)); p.append(head);
+  const tabs = el('div', 'tabs'); tabs.setAttribute('role', 'tablist');
+  const body = el('div'); body.id = 'ptabBody';
+  const list = [['setup', 'Setup'], ['positions', 'Positions'], ...(panel.detail ? [['detail', panel.detail.label || 'Detail']] : []), ['ask', 'Ask Claude']];
+  if (!list.some(([k]) => k === S.ptab)) S.ptab = 'setup';
+  list.forEach(([k, lab]) => {
+    const b = el('button', null, lab); b.type = 'button'; b.setAttribute('role', 'tab'); b.setAttribute('aria-selected', String(S.ptab === k));
+    b.onclick = () => { S.ptab = k; renderPremierPanel(id); $('#simPanel').scrollTop = 0; }; tabs.append(b);
+  });
+  p.append(tabs, body);
+  if (S.ptab === 'setup') {
+    if (s.summary) body.append(el('p', null, s.summary));
+    if (panel.setup && panel.setup.length) body.append(renderRows(panel.setup));
+    if (panel.sources && panel.sources.length) body.append(renderSources(panel.sources));
+    else if (s.sources.length) body.append(el('p', 'note', 'Based on: ' + s.sources.join('; ')));
+    if (panel.assumptions) body.append(el('p', 'note', panel.assumptions));
+    body.append(el('p', 'note', 'Premier example: hand-checked against the sources above. You can ask Claude anything about it; the sim itself stays as it is and nothing you ask is saved.'));
+    body.style.cssText = 'display:flex;flex-direction:column;gap:12px';
+  } else if (S.ptab === 'positions') {
+    body.append(renderPositions(premierPositions(id), i => go(`premier-${id}-pos-${i + 1}`)));
+    body.append(el('p', 'note', 'Open a position to freeze it and see the numbers. Shift + arrow keys also jump between positions.'));
+  } else if (S.ptab === 'detail') {
+    renderBlocks(body, panel.detail.blocks, { seek: (t, cam) => { clock.pause(); clock.seek(t); cutTo(cam); } });
+  } else { const c = premierChat(); c.setKey('premier-' + id); body.append(c.el); }
+  const row = el('div', 'btnrow');
+  const again = el('button', 'btn cta'); again.type = 'button'; again.innerHTML = icon('M12 5a7 7 0 1 1-6.6 4.7') + 'Play from the start';
+  again.onclick = () => { curCam = premierCam(s); stage.goTo(curCam); $('#simCams')._sync(); clock.seek(0); clock.setSpeed(1); clock.play(); };
+  const slow = el('button', 'btn'); slow.type = 'button'; slow.textContent = 'Watch at ¼ speed'; slow.onclick = () => { clock.seek(0); clock.setSpeed(0.25); clock.play(); };
+  row.append(again, slow); p.append(row);
+}
+function renderPremierPosition(id, i) {
+  const s = PREMIER_SPECS[id], ps = premierPositions(id), m = ps[i];
+  const p = $('#simPanel'); p.textContent = ''; p.scrollTop = 0;
+  const head = el('div'); head.append(el('span', 'eyebrow', s.title), el('h2', null, `${i + 1}. ${m.name}`)); p.append(head);
+  if (m.note) p.append(el('p', null, m.note));
+  if (m.measures && m.measures.length) p.append(renderRows(m.measures.map(([k, v]) => ({ k, v }))));
+  const row = el('div', 'btnrow');
+  const prev = el('button', 'btn'); prev.type = 'button'; prev.innerHTML = icon('M15 18l-6-6 6-6') + 'Previous'; prev.disabled = i <= 0; prev.onclick = () => go(`premier-${id}-pos-${i}`);
+  const next = el('button', 'btn'); next.type = 'button'; next.innerHTML = 'Next' + icon('M9 6l6 6-6 6'); next.disabled = i >= ps.length - 1; next.onclick = () => go(`premier-${id}-pos-${i + 2}`);
+  const play = el('button', 'btn cta'); play.type = 'button'; play.textContent = 'Play from here'; play.onclick = () => { clock.setSpeed(0.25); clock.play(); };
+  row.append(prev, next, play); p.append(row);
+  p.append(el('p', 'kbd', 'Back returns to the full motion. Drag the 3D view to see this position from any side.'));
+  const c = premierChat(); c.setKey('premier-' + id); p.append(c.el);
+}
+function showSim(i) {
+  const s = S.sims[i];
   useScene('spec'); mountStage('sim'); $('#barSlot2').append(bar.el);
   if (spec.spec !== s) spec.load(s);
   clock.setRange(0, s.duration); bar.setWarp(spec.warp()); bar.setMarks(spec.marks());
   const best = stage.presets.best ? ['best'] : []; // a sim can name its own opening angle
   camRow($('#simCams'), [...best, 'side', 'right', 'front', 'behind', 'overhead'], false);
-  curCam = best[0] || (premier ? s.camera.view : openSide(s)); stage.goTo(curCam, { instant: true }); $('#simCams')._sync(); // premier views are chosen by hand; a Claude-built side view opens on the athlete's chest side
+  curCam = best[0] || openSide(s); stage.goTo(curCam, { instant: true }); $('#simCams')._sync(); // a Claude-built side view opens on the athlete's chest side
   clock.seek(0); clock.setSpeed(1); clock.play();
-  if (S.openView && !premier) { applyView(S.openView); S.openView = null; }
+  if (S.openView) { applyView(S.openView); S.openView = null; }
   const p = $('#simPanel'); p.textContent = '';
-  const head = el('div'); head.append(el('span', 'eyebrow', premier ? `${s.sport} · Premier` : s.sport || 'Sim'), el('h2', null, s.title)); p.append(head);
+  const head = el('div'); head.append(el('span', 'eyebrow', s.sport || 'Sim'), el('h2', null, s.title)); p.append(head);
   if (s.summary) p.append(el('p', null, s.summary));
   const ul = el('ul', 'pos');
   s.moments.forEach(m => { const li = el('li'); const b = el('button'); b.type = 'button'; b.append(el('span', 'pid', `${m.t.toFixed(2)}s`), el('span', 'pn', m.label), el('span')); const note = el('p', 'note', m.note); b.onclick = () => { clock.pause(); clock.seek(m.t); }; li.append(b, note); ul.append(li); });
   if (s.moments.length) { p.append(el('h3', null, 'Key moments')); p.append(ul); }
   if (s.sources.length) p.append(el('p', 'note', 'Based on: ' + s.sources.join('; ')));
-  if (premier) p.append(el('p', 'note', 'Premier example: hand-checked against the sources above. You can ask Claude anything about it; the sim itself stays as it is and nothing you ask is saved.'));
-  else p.append(el('p', 'note', (i === 0 ? 'This example is one unedited Build with Claude answer, so it shows what you can expect. ' : '') + 'Built by Claude from its own knowledge. Treat the numbers as a well-informed sketch, not measured data.'));
-  if (!premier) p.append(exportBox(i));
-  const c = premier ? premierChat() : simChat(); c.setKey(premier ? 'premier-' + premier : 'sim-' + i); p.insertBefore(c.el, p.children[s.summary ? 2 : 1] || null);
+  p.append(el('p', 'note', (i === 0 ? 'This example is one unedited Build with Claude answer, so it shows what you can expect. ' : '') + 'Built by Claude from its own knowledge. Treat the numbers as a well-informed sketch, not measured data.'));
+  p.append(exportBox(i));
+  const c = simChat(); c.setKey('sim-' + i); p.insertBefore(c.el, p.children[s.summary ? 2 : 1] || null);
 }
 
 // ---------- export / import (debugging a sim that looks wrong) ----------
@@ -677,12 +763,12 @@ function simChat() {
 
 // Premier specs: questions only. No onSim, canEdit is false, and nothing is written to storage.
 let _premChat = null;
-const curPremier = () => (route.match(/^premier-([\w-]+)$/) || [])[1] || null;
+const curPremier = () => (route.match(/^premier-([\w-]+?)(?:-pos-\d+)?$/) || [])[1] || null;
 function premierChat() {
   if (!_premChat) _premChat = new SimChat({ sampler, canEdit: () => false, now: simNow,
     readOnlyNote: 'This is a curated, researched example and cannot be changed from chat. If the viewer wants a different version of the motion, tell them to go back to the hub and use "Build a sim with Claude".',
     context: () => { const id = curPremier(), p = PREMIER.find(x => x.id === id), s = PREMIER_SPECS[id];
-      return `A premier (hand-researched, read-only) sim: "${s.title}" (${s.sport}). Duration ${s.duration} s. The viewer is at ${simNow()}.\nSources it was checked against: ${s.sources.join('; ')}\nSIM JSON (joint angles in degrees, positions in metres):\n${JSON.stringify(p.spec)}`; },
+      return `A premier (hand-researched, read-only) sim: "${s.title}" (${s.sport}). Duration ${s.duration} s. The viewer is at ${simNow()}.\nSources it was checked against: ${s.sources.join('; ')}\nWHAT THE SIDE PANEL TELLS THE VIEWER\n${panelText(p.panel) || '(summary and key moments only)'}\nSIM JSON (joint angles in degrees, positions in metres):\n${JSON.stringify(p.spec)}`; },
     suggestions: () => ['What should I notice at this moment?', 'Where does the power come from?', 'What do most amateurs get wrong here?'] });
   return _premChat;
 }

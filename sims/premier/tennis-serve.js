@@ -8,34 +8,44 @@
 // deuce court (x < 0) and serves down the T.
 
 const G = 9.81;
-const RELEASE_T = 0.80, CONTACT_T = 1.57;
+export const RELEASE_T = 0.80, CONTACT_T = 1.57;
 // Measured from the rig with `node dev/shoot-premier.mjs <out> tennis-serve 0.8 right 0.799,1.57`
 // (re-measure after changing the arm or trunk keyframes around these times).
-const RELEASE = [-0.729, 2.022, 0.034], CONTACT = [-0.808, 2.716, 0.502];
+export const RELEASE = [-0.729, 2.022, 0.034], CONTACT = [-0.808, 2.716, 0.502];
+export const COURT = { netZ: 11.885, netH: 0.914, serviceZ: 18.285, baseZ: 23.77, ballR: 0.033 };
+export const SPEED_KMH = 200, LAND = [0.45, 17.6];
 
 // Toss: a pure ballistic arc from the release point that arrives at the contact point at contact time.
+export const TOSS_V = [0, 1, 2].map(i => (CONTACT[i] - RELEASE[i]) / (CONTACT_T - RELEASE_T) + (i === 1 ? 0.5 * G * (CONTACT_T - RELEASE_T) : 0));
+export const tossAt = t => { const u = t - RELEASE_T; return [RELEASE[0] + TOSS_V[0] * u, RELEASE[1] + TOSS_V[1] * u - 0.5 * G * u * u, RELEASE[2] + TOSS_V[2] * u]; };
 function toss() {
   const T = CONTACT_T - RELEASE_T, keys = [];
-  const v = [0, 1, 2].map(i => (CONTACT[i] - RELEASE[i]) / T); v[1] += 0.5 * G * T;
-  for (let k = 0; k <= 8; k++) { const t = T * k / 8; if (k === 8) break; keys.push({ t: +(RELEASE_T + t).toFixed(3), pos: [RELEASE[0] + v[0] * t, RELEASE[1] + v[1] * t - 0.5 * G * t * t, RELEASE[2] + v[2] * t].map(n => +n.toFixed(3)) }); }
+  for (let k = 0; k < 8; k++) { const t = RELEASE_T + T * k / 8; keys.push({ t: +t.toFixed(3), pos: tossAt(t).map(n => +n.toFixed(3)) }); }
   return keys;
 }
-// Flight: 200 km/h off the strings, slowed by air drag (Cd 0.55), aimed to land near the T; then one bounce.
-function flight() {
-  const K = 0.5 * 1.2 * 0.55 * Math.PI * 0.033 ** 2 / 0.057, V0 = 200 / 3.6, LAND = [0.45, 17.6];
-  const sim = down => {
-    const dx = LAND[0] - CONTACT[0], dz = LAND[1] - CONTACT[2], h = Math.hypot(dx, dz), c = Math.cos(down), pts = [];
-    let p = [...CONTACT], v = [V0 * c * dx / h, -V0 * Math.sin(down), V0 * c * dz / h], t = 0, bounced = false; const dt = 0.002;
-    while (t < 1.2 && p[2] < 26) {
-      const s = Math.hypot(...v); v = v.map((u, i) => u - K * s * u * dt - (i === 1 ? G * dt : 0)); p = p.map((u, i) => u + v[i] * dt); t += dt;
-      if (p[1] < 0.033 && v[1] < 0) { if (!bounced) pts.land = p[2]; bounced = true; p[1] = 0.033; v = [v[0] * 0.7, -v[1] * 0.73, v[2] * 0.7]; pts.push({ t, p: [...p] }); } // hard court: keeps about 70% of its pace
-      else if (Math.round(t / dt) % 25 === 0) pts.push({ t, p: [...p] });
-    }
-    return pts;
-  };
-  let lo = 0, hi = 0.25; for (let i = 0; i < 30; i++) { const m = (lo + hi) / 2; if ((sim(m).land ?? 99) > LAND[1]) lo = m; else hi = m; }
-  return sim((lo + hi) / 2).map(k => ({ t: +(CONTACT_T + k.t).toFixed(3), pos: k.p.map(n => +n.toFixed(3)) }));
+// Flight: one serve launched `down` radians below level toward LAND, slowed by air drag (Cd 0.55), with one
+// bounce. Returns the path plus the numbers the side panel quotes (times are seconds after contact).
+const K = 0.5 * 1.2 * 0.55 * Math.PI * 0.033 ** 2 / 0.057;
+export function serveFlight(down, contact = CONTACT, kmh = SPEED_KMH) {
+  const V0 = kmh / 3.6, dx = LAND[0] - contact[0], dz = LAND[1] - contact[2], h = Math.hypot(dx, dz), c = Math.cos(down), pts = [], out = { pts };
+  let p = [...contact], v = [V0 * c * dx / h, -V0 * Math.sin(down), V0 * c * dz / h], t = 0, bounced = false; const dt = 0.002;
+  while (t < 1.2 && p[2] < 26) {
+    const s = Math.hypot(...v), q = p; v = v.map((u, i) => u - K * s * u * dt - (i === 1 ? G * dt : 0)); p = p.map((u, i) => u + v[i] * dt); t += dt;
+    for (const [key, z] of [['net', COURT.netZ], ['base', COURT.baseZ]]) if (q[2] < z && p[2] >= z) { const f = (z - q[2]) / (p[2] - q[2]); out[key] = { t: t - dt + f * dt, x: q[0] + f * (p[0] - q[0]), y: q[1] + f * (p[1] - q[1]), kmh: Math.hypot(...v) * 3.6 }; }
+    if (p[1] < 0.033 && v[1] < 0) { // hard court: keeps about 70% of its pace
+      const kmhIn = Math.hypot(...v) * 3.6; if (!bounced) pts.land = p[2]; p[1] = 0.033; v = [v[0] * 0.7, -v[1] * 0.73, v[2] * 0.7];
+      if (!bounced) out.bounce = { t, x: p[0], z: p[2], kmhIn, kmhOut: Math.hypot(...v) * 3.6 }; bounced = true; pts.push({ t, p: [...p] });
+    } else if (Math.round(t / dt) % 25 === 0) pts.push({ t, p: [...p] });
+  }
+  return out;
 }
+/** Bisection on the launch angle: the angle below level at which test(flight) flips from true (too flat) to false. */
+export function solveDown(test, contact = CONTACT, kmh = SPEED_KMH) {
+  let lo = 0, hi = 0.25; for (let i = 0; i < 30; i++) { const m = (lo + hi) / 2; if (test(serveFlight(m, contact, kmh))) lo = m; else hi = m; }
+  return (lo + hi) / 2;
+}
+export const AIM_DOWN = solveDown(f => (f.pts.land ?? 99) > LAND[1]);
+const flight = () => serveFlight(AIM_DOWN).pts.map(k => ({ t: +(CONTACT_T + k.t).toFixed(3), pos: k.p.map(n => +n.toFixed(3)) }));
 
 export const PREMIER_TENNIS_SERVE = {
   title: 'Tennis serve: flat first serve', sport: 'Tennis',
@@ -94,22 +104,24 @@ export const PREMIER_TENNIS_SERVE = {
   ],
   ball: { radius: 0.033, color: '#d8f03a', keys: [{ t: 0, held: 'handL' }, ...toss(), { t: CONTACT_T, contact: true }, ...flight().filter(k => k.t <= 2.7)] },
   moments: [
-    { t: 0.0, label: 'Start', note: 'Stage 1 of the 8-stage model. Platform stance: front foot angled toward the net post, back foot nearly parallel to the baseline, feet about shoulder width apart. He starts bent forward over the front foot with the ball against the strings, then rocks back.' },
+    { t: 0.0, label: 'Start', note: 'Stage 1 of the 8-stage serve model [1]. Platform stance: front foot angled toward the net post, back foot nearly parallel to the baseline, feet about shoulder width apart. The server starts bent forward over the front foot with the ball against the strings, then rocks back.' },
     { t: 0.80, label: 'Release', note: 'The ball leaves the fingertips above head height from a straight, slow tossing arm that lifts along the baseline. Here it rises 1.1 m more, peaks 0.4 m above the contact point and drifts about 0.45 m into the court, so the server has to move forward to hit it.' },
     { t: 1.02, label: 'Loading', note: 'The tossing arm reaches vertical, the knees start to bend and the hitting shoulder drops below the tossing shoulder. The racket comes up late: the hitting arm is still on its way to the trophy position.' },
     { t: 1.20, label: 'Trophy', note: 'Deepest knee bend with both heels off the ground. The hips push forward over the baseline while the trunk leans back, the tossing arm points at the ball, and the hitting elbow sits at shoulder height bent about 90 degrees. The legs drive up from here.' },
-    { t: 1.47, label: 'Racket drop', note: 'The legs have pushed the body off the ground, and that push drives the racket down behind the back. The shoulder is rotated back as far as it goes: elite servers measure about 170 degrees of external rotation here, roughly 0.1 s before contact.' },
-    { t: 1.53, label: 'Acceleration', note: 'Elbow extension comes first, then the upper arm rotates inward at over 2,000 degrees per second in elite men. That inward rotation supplies about half of the racket head speed at contact, and wrist flexion about another third.' },
-    { t: 1.57, label: 'Contact', note: 'Struck 2.72 m up (about 1.5 times his height) and half a metre inside the baseline, with the feet 20 cm off the ground. In elite servers the elbow is still bent about 20 degrees and the trunk tilts well away from the hitting arm. The ball is on the strings for about 5 ms and leaves at 200 km/h.' },
-    { t: 1.62, label: 'Deceleration', note: 'The forearm keeps turning over and the racket swings out and down to the right before crossing the body. The muscles at the back of the shoulder work hardest here, braking the arm, which is why servers train them.' },
-    { t: 1.74, label: 'Landing', note: 'He lands on the front foot about 0.45 m inside the baseline, trunk folded forward, back leg kicked up behind for balance. The ball crosses the net a moment later, 0.25 s after contact.' },
-    { t: 1.94, label: 'Bounce', note: 'The ball lands near the T 0.37 s after contact. Air drag has slowed it from 200 to about 145 km/h, and the bounce takes it to about 100 km/h, so the returner sees roughly half the speed it left the racket with.' }
+    { t: 1.47, label: 'Racket drop', note: 'The legs have pushed the body off the ground, and that push drives the racket down behind the back. The shoulder is rotated back as far as it goes: world-class servers averaged 172 degrees of external rotation at this point [2]. In this serve it comes 0.10 s before contact.' },
+    { t: 1.53, label: 'Acceleration', note: 'The elbow straightens, then the upper arm rotates inward, at 2,420 degrees per second on average in world-class men [2]. In a study of power serves that inward rotation supplied 54% of racket head speed at impact, and flexing the hand another 31% [3].' },
+    { t: 1.57, label: 'Contact', note: 'Struck 2.72 m up, about 1.5 times the server\'s height [4], and half a metre inside the baseline, with the feet about 20 cm off the ground. World-class servers reach impact with the elbow still slightly bent and the trunk tilted 48 degrees above horizontal [2]. The ball is on the strings for about 5 ms [5] and leaves at 200 km/h.' },
+    { t: 1.62, label: 'Deceleration', note: 'The forearm keeps turning over and the racket swings out and down to the hitting side before crossing the body. The muscles at the back of the shoulder work to brake the arm here, which the 8-stage model treats as a stage of its own [1].' },
+    { t: 1.74, label: 'Landing', note: 'The server lands on the front foot about 0.45 m inside the baseline, trunk folded forward, back leg kicked up behind for balance. The ball crosses the net a moment later, 0.23 s after contact.' },
+    { t: 1.94, label: 'Bounce', note: 'The ball lands near the T 0.37 s after contact. Air drag has slowed it from 200 to about 145 km/h: a served ball lands at about three quarters of its serve speed whatever the pace [4]. The bounce, modelled as keeping 70% of the forward speed, takes it to about 100 km/h, so the returner sees roughly half the speed it left the racket with.' }
   ],
   camera: { target: [-0.45, 1.45, 0.0], distance: 4.8, view: 'right' },
   sources: [
-    'Kovacs & Ellenbecker (2011), An 8-stage model for evaluating the tennis serve, Sports Health 3(6)',
-    'Fleisig et al. (2003), Kinematics used by world class tennis players to produce high-velocity serves, Sports Biomechanics 2(1)',
-    'Elliott, Marshall & Noffal (1995), Contributions of upper limb segment rotations during the power serve, J Applied Biomechanics 11',
-    'ITF court dimensions; ball flight from drag on a 57 g, 6.6 cm ball'
+    'Kovacs & Ellenbecker (2011), An 8-stage model for evaluating the tennis serve, Sports Health 3(6): 504-513',
+    'Fleisig et al. (2003), Kinematics used by world class tennis players to produce high-velocity serves, Sports Biomechanics 2(1): 51-64',
+    'Elliott, Marshall & Noffal (1995), Contributions of upper limb segment rotations during the power serve, J Appl Biomech 11(4): 433-442',
+    'Cross, Ball Trajectories (University of Sydney School of Physics): drag on a 57 g ball of radius 3.3 cm',
+    'Physics of Tennis (University of Sydney School of Physics): impact time and sweet spot',
+    'ITF Rules of Tennis 2026: court and net dimensions, foot fault'
   ]
 };
