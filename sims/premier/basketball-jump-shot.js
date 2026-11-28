@@ -178,15 +178,15 @@ export const PREMIER_BASKETBALL_JUMP_SHOT = {
   moments: [
     {"t":0,"label":"Ready","note":"Ball in the shot pocket, knees soft, eyes already on the rim. The feet are hip width and turned about 15 degrees to the left, which lines the shooting hip, elbow and ball up with the basket."},
     {"t":0.47,"label":"Dip","note":"The ball drops to hip height as the knees bend. The dip is what puts the ball and the legs in rhythm: it starts back up just before the legs do, so leg drive flows straight into the shot."},
-    {"t":0.6,"label":"Load","note":"Deepest knee bend, about 110 degrees at the knee, close to the 104 to 110 degrees measured in made jump shots (Cabarkapa 2022). The ball is already rising: in a one-motion shot it never waits for the legs."},
+    {"t":0.6,"label":"Load","note":"Deepest knee bend, about 110 degrees at the knee, close to the 104 to 110 degrees measured in made jump shots (Cabarkapa et al. 2022 [2]). The ball is already rising: in a one-motion shot it never waits for the legs."},
     {"t":0.76,"label":"Lift","note":"The ball rides up a forearm's length in front of the chest and face while the legs extend. The shooting hand turns under the ball and the guide hand stays flat on its side."},
-    {"t":0.84,"label":"Takeoff","note":"The toes leave the floor at 2.25 m/s, the take-off speed measured for mid-range jump shots (Okazaki & Rodacki 2012). That is a 26 cm rise and 0.47 s in the air: a jump shot is a rhythm jump, not a maximum jump."},
+    {"t":0.84,"label":"Takeoff","note":"The toes leave the floor at 2.25 m/s, the take-off speed measured for mid-range jump shots (Okazaki & Rodacki 2012 [1]). That is a 26 cm rise and 0.47 s in the air: a jump shot is a rhythm jump, not a maximum jump."},
     {"t":0.89,"label":"Set point","note":"Ball above the shooting eye, wrist laid back, elbow under the ball and pointing at the rim. The feet are just off the floor and the ball is still moving up: there is no pause here."},
-    {"t":0.97,"label":"Release","note":"Off the fingertips 0.13 s after takeoff, on the way up, 2.43 m above the floor. The ball leaves at 7.2 m/s and 50 degrees with about 2.5 turns of backspin a second. The elbow is not locked yet: studies measure about 135 degrees at release."},
+    {"t":0.97,"label":"Release","note":"Off the fingertips 0.13 s after takeoff, on the way up, 2.43 m above the floor. The ball leaves at 7.2 m/s and 50 degrees with about 2.5 turns of backspin a second. The elbow is not locked yet: a study measured about 135 degrees at release [1]."},
     {"t":1.06,"label":"Follow-through","note":"The wrist snaps through to a gooseneck and the arm finishes high. The guide hand came off first and did not push, so it stays up beside the shot. Shoulders sway back a little as the feet sweep forward."},
     {"t":1.305,"label":"Landing","note":"Toes first, then heels, about 32 cm ahead of where the feet left. Landing forward keeps the body's momentum going toward the rim instead of fading away from it."},
     {"t":1.53,"label":"Top of the arc","note":"3.95 m at the peak. A higher arc opens the rim up, but it needs more speed and magnifies distance errors, so good shooters settle on a medium arc."},
-    {"t":1.96,"label":"Swish","note":"0.99 s of flight. The ball drops in at 45 degrees, 5 cm past the centre of the rim. Shot-tracking data on millions of shots puts the best make rate at a 45 degree entry, 11 inches past the front of the rim."}
+    {"t":1.96,"label":"Swish","note":"0.99 s of flight. The ball drops in at 45 degrees, 5 cm past the centre of the rim. Shot-tracking data on millions of shots puts the best make rate at a 45 degree entry, 11 inches past the front of the rim [4]."}
   ],
   sources: [
     "Okazaki & Rodacki 2012, J Sports Sci Med 11(2): jump shot kinematics at 2.8, 4.6 and 6.4 m",

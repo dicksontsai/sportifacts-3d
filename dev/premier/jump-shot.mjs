@@ -1,5 +1,7 @@
 // Authoring source for the premier basketball jump shot.
-//   node dev/premier/jump-shot.mjs            writes sims/premier/basketball-jump-shot.js and prints a check table
+//   node dev/premier/jump-shot.mjs            prints a check table
+//   node dev/premier/jump-shot.mjs --write    also writes sims/premier/basketball-jump-shot.js and its side panel,
+//                                             sims/premier/basketball-jump-shot-panel.js (content: jump-shot-panel.mjs)
 //
 // The shot is described in task space: where the pelvis is (a real jump: push,
 // ballistic flight, landing), where the feet stand, the path the ball takes
@@ -12,6 +14,7 @@
 import fs from 'fs'; import path from 'path'; import url from 'url';
 import { bakePose, handOnBall, trunkPoints, playback, finishBake, angle, resetBake, V, LEG_FIX, HAND } from '../bake.mjs';
 import { pchip } from '../../lib/timeline.js';
+import { jumpShotPanel, ref } from './jump-shot-panel.mjs';
 
 const D2R = Math.PI / 180, R2D = 180 / Math.PI, G = 9.81;
 const R = 0.119;                               // size 7 ball: 29.5 in around
@@ -203,15 +206,15 @@ const spec = {
   moments: [
     { t: 0, label: 'Ready', note: 'Ball in the shot pocket, knees soft, eyes already on the rim. The feet are hip width and turned about 15 degrees to the left, which lines the shooting hip, elbow and ball up with the basket.' },
     { t: T.ballLow, label: 'Dip', note: 'The ball drops to hip height as the knees bend. The dip is what puts the ball and the legs in rhythm: it starts back up just before the legs do, so leg drive flows straight into the shot.' },
-    { t: T.low, label: 'Load', note: 'Deepest knee bend, about 110 degrees at the knee, close to the 104 to 110 degrees measured in made jump shots (Cabarkapa 2022). The ball is already rising: in a one-motion shot it never waits for the legs.' },
+    { t: T.low, label: 'Load', note: 'Deepest knee bend, about 110 degrees at the knee, close to the 104 to 110 degrees measured in made jump shots (Cabarkapa et al. 2022 ' + ref('cabarkapa') + '). The ball is already rising: in a one-motion shot it never waits for the legs.' },
     { t: 0.76, label: 'Lift', note: 'The ball rides up a forearm\'s length in front of the chest and face while the legs extend. The shooting hand turns under the ball and the guide hand stays flat on its side.' },
-    { t: T.to, label: 'Takeoff', note: `The toes leave the floor at ${f1(V_TO, 2)} m/s, the take-off speed measured for mid-range jump shots (Okazaki & Rodacki 2012). That is a ${Math.round(V_TO * V_TO / (2 * G) * 100)} cm rise and ${f1(TAU, 2)} s in the air: a jump shot is a rhythm jump, not a maximum jump.` },
+    { t: T.to, label: 'Takeoff', note: `The toes leave the floor at ${f1(V_TO, 2)} m/s, the take-off speed measured for mid-range jump shots (Okazaki & Rodacki 2012 ${ref('okazaki')}). That is a ${Math.round(V_TO * V_TO / (2 * G) * 100)} cm rise and ${f1(TAU, 2)} s in the air: a jump shot is a rhythm jump, not a maximum jump.` },
     { t: T.set, label: 'Set point', note: 'Ball above the shooting eye, wrist laid back, elbow under the ball and pointing at the rim. The feet are just off the floor and the ball is still moving up: there is no pause here.' },
-    { t: T.rel, label: 'Release', note: `Off the fingertips ${f1(T.rel - T.to, 2)} s after takeoff, on the way up, ${f1(REL[1], 2)} m above the floor. The ball leaves at ${f1(shot.speed)} m/s and ${Math.round(shot.ang * R2D)} degrees with about ${SPIN_HZ} turns of backspin a second. The elbow is not locked yet: studies measure about 135 degrees at release.` },
+    { t: T.rel, label: 'Release', note: `Off the fingertips ${f1(T.rel - T.to, 2)} s after takeoff, on the way up, ${f1(REL[1], 2)} m above the floor. The ball leaves at ${f1(shot.speed)} m/s and ${Math.round(shot.ang * R2D)} degrees with about ${SPIN_HZ} turns of backspin a second. The elbow is not locked yet: a study measured about 135 degrees at release ${ref('okazaki')}.` },
     { t: T.rel + 0.09, label: 'Follow-through', note: 'The wrist snaps through to a gooseneck and the arm finishes high. The guide hand came off first and did not push, so it stays up beside the shot. Shoulders sway back a little as the feet sweep forward.' },
     { t: LAND, label: 'Landing', note: `Toes first, then heels, about ${Math.round(STEP * 100)} cm ahead of where the feet left. Landing forward keeps the body's momentum going toward the rim instead of fading away from it.` },
     { t: APEX_T, label: 'Top of the arc', note: `${f1(shot.apex, 2)} m at the peak. A higher arc opens the rim up, but it needs more speed and magnifies distance errors, so good shooters settle on a medium arc.` },
-    { t: RIM_T, label: 'Swish', note: `${f1(shot.rim.t, 2)} s of flight. The ball drops in at ${Math.round(shot.rim.entry)} degrees, ${Math.round(DEEP * 100)} cm past the centre of the rim. Shot-tracking data on millions of shots puts the best make rate at a 45 degree entry, 11 inches past the front of the rim.` }
+    { t: RIM_T, label: 'Swish', note: `${f1(shot.rim.t, 2)} s of flight. The ball drops in at ${Math.round(shot.rim.entry)} degrees, ${Math.round(DEEP * 100)} cm past the centre of the rim. Shot-tracking data on millions of shots puts the best make rate at a 45 degree entry, 11 inches past the front of the rim ${ref('noah')}.` }
   ].map(m => ({ ...m, t: r3(m.t) })),
   camera: { target: [-0.1, 1.8, 1.6], distance: 10.5, view: 'right', best: [-5.7, 1.9, -4.0] },
   sources: [
@@ -250,6 +253,12 @@ if (process.argv.includes('--table') || !process.argv.includes('--quiet')) {
   if (process.argv.includes('--arms')) for (const t of TIMES) { const o = pb.at(t); console.log(t.toFixed(3), 'elbowR', angle(o.shoulderR, o.elbowR, o.wristR).toFixed(0), 'wristR', angle(o.elbowR, o.wristR, o.tipR).toFixed(0), 'elbowL', angle(o.shoulderL, o.elbowL, o.wristL).toFixed(0), 'wristL', angle(o.elbowL, o.wristL, o.tipL).toFixed(0), 'kneeR', angle(o.hipR, o.kneeR, o.ankleR).toFixed(0), JSON.stringify({ sR: keyframes[TIMES.indexOf(t)].joints.shoulderR, eR: keyframes[TIMES.indexOf(t)].joints.elbowR[0], wR: keyframes[TIMES.indexOf(t)].joints.wristR, sL: keyframes[TIMES.indexOf(t)].joints.shoulderL, wL: keyframes[TIMES.indexOf(t)].joints.wristL })); }
   if (warns.length) console.log('WARNINGS\n ' + warns.join('\n '));
 }
+// ---------- the side panel: numbers measured from the finished motion and flight ----------
+// Where a shot at this speed and launch angle crosses the rim's height: how far past the middle of the rim (+) or short of it (-), and how steeply
+const flyRim = (speed, ang) => { const f = fly(REL, speed, ang); return f.rim ? { past: f.rim.s - f.D + DEEP, entry: f.rim.entry } : null; };
+const panel = jumpShotPanel({ spec, pb, angle, T, LAND, TAU, V_TO, STEP, YAW, STANCE, REL, HOOP, DEEP, R, SPIN_HZ, shot, flyRim });
+
+if (process.argv.includes('--panel')) console.log(JSON.stringify(panel, (k, v) => k === 'svg' ? '(svg)' : v, 1));
 if (process.argv.includes('--write')) {
   const J = v => JSON.stringify(v), list = (a, pad = '    ') => '[\n' + a.map(v => pad + J(v)).join(',\n') + '\n  ]';
   const { keyframes: kf, plants: pl, ball, moments, sources, environment, ...head } = spec;
@@ -270,4 +279,13 @@ export const PREMIER_BASKETBALL_JUMP_SHOT = {
 `;
   const file = path.resolve(path.dirname(url.fileURLToPath(import.meta.url)), '../../sims/premier/basketball-jump-shot.js');
   fs.writeFileSync(file, out); console.log('wrote', path.relative(process.cwd(), file), (out.length / 1024).toFixed(1), 'KB');
+  const pfile = file.replace(/\.js$/, '-panel.js');
+  const pout = `// Side panel content for the premier jump shot (shape: see lib/panel.js): the setup checklist, the numbers
+// for each position and the Hands tab.
+//
+// GENERATED by \`node dev/premier/jump-shot.mjs --write\` from dev/premier/jump-shot-panel.mjs. Change the wording
+// there, not here: the numbers are measured from the finished motion and ball flight, so they cannot drift from the sim.
+export const PREMIER_BASKETBALL_PANEL = ${JSON.stringify(panel, null, 1)};
+`;
+  fs.writeFileSync(pfile, pout); console.log('wrote', path.relative(process.cwd(), pfile), (pout.length / 1024).toFixed(1), 'KB');
 }
