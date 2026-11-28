@@ -149,7 +149,7 @@ export function buildSwing(setup, fig) {
     const v0 = P.puttIdeal.v0; const back = Math.min(26, 2.5 + v0 * 5.2);
     Tb = 0.6; Td = 0.3;
     const t1 = PRE, t4 = t1 + Tb, t7 = t4 + Td;
-    const k = (t, phiA, ext = {}) => ({ t, phiA, phiC: phiA + (A0.phiC - A0.phiA), beta: A0.beta, delta: delta0, a: A0.a, hip: 0, chest: -phiA * 0.95, sway: 0, side: P.side, lift: 0, tauK: 1, look: 0, heel: 0, footYaw: 0, ...ext });
+    const k = (t, phiA, ext = {}) => ({ t, phiA, phiC: phiA + (A0.phiC - A0.phiA), beta: A0.beta, delta: delta0, a: A0.a, hip: 0, chest: -phiA * 0.95, sway: 0, side: P.side, lift: 0, tauK: 1, look: 0, heel: 0, footYaw: 0, drag: 0, ...ext });
     keys = [k(0, A0.phiA), k(t1, A0.phiA), k(t1 + Tb * 0.5, back * 0.55), k(t4, back), k(t4 + Td * 0.5, back * 0.45), { ...k(t7, I.phiA), phiC: I.phiC, beta: I.beta }, k(t7 + Td * 0.9, -back * 1.15), k(t7 + Td * 0.9 + 1.2, -back * 1.15, { look: 1 })];
     var marks = [{ t: t1, id: 'P1' }, { t: t4, id: 'top', label: 'Top of stroke' }, { t: t7, id: 'P7' }, { t: t7 + Td * 0.9, id: 'P10', label: 'Finish of stroke' }];
     var impactT = t7;
@@ -159,7 +159,7 @@ export function buildSwing(setup, fig) {
     const hq = P.hipQuiet;
     const topClub = 90 + (club.topClub - 90) * L, topArm = club.topArm * 0.88 * (0.75 + 0.25 * L);
     keys = [
-      { t: 0, phiA: A0.phiA, phiC: A0.phiC, beta: A0.beta, delta: delta0, a: A0.a, hip: 0, chest: 0, sway: 0, side: P.side, lift: 0, tauK: 1, look: 0, heel: 0, footYaw: 0 },
+      { t: 0, phiA: A0.phiA, phiC: A0.phiC, beta: A0.beta, delta: delta0, a: A0.a, hip: 0, chest: 0, sway: 0, side: P.side, lift: 0, tauK: 1, look: 0, heel: 0, footYaw: 0, drag: 0 },
       { t: t1, phiA: A0.phiA, phiC: A0.phiC, beta: A0.beta, delta: delta0, a: A0.a, hip: 0, chest: 0, sway: 0, side: P.side, lift: 0, tauK: 1, look: 0, heel: 0, footYaw: 0 },
       { t: t1 + Tb * 0.32, phiA: 30, phiC: 90 + P.steep, beta: A0.beta * 0.5, delta: delta0 * 0.75, a: A0.a, hip: -12 * hq, chest: -36 * L, sway: -0.012 * hq, side: P.side + 1 },
       { t: t1 + Tb * 0.6, phiA: 82 * (0.85 + 0.15 * L), phiC: 82 + 92 + P.steep * 0.5, beta: 0, delta: 0.02, a: A0.a - 0.01, hip: -28 * hq * L, chest: -70 * L, sway: -0.022 * hq, side: P.side + 2 },
@@ -167,10 +167,10 @@ export function buildSwing(setup, fig) {
       { t: t4 + Td * 0.45, phiA: 86, phiC: 86 + 118, beta: 0, delta: 0.06, a: A0.a - 0.07, hip: -12 * hq, chest: -50 * L, sway: sway * 0.45 * hq, side: P.side + 3, lift: -0.012 },
       { t: t4 + Td * 0.8, phiA: 44, phiC: 98, beta: I.beta * 0.55, delta: 0.085, a: A0.a - 0.07, hip: 16 * hq, chest: -16, sway: sway * 0.8 * hq, side: impactPose.side - 1, lift: -0.008 },
       { t: t7, phiA: I.phiA, phiC: I.phiC, beta: I.beta, delta: deltaI, a: I.a, hip: impactPose.hip, chest: impactPose.chest, sway: impactPose.sway, side: impactPose.side, lift: impactPose.lift, look: 0, heel: 4 },
-      { t: t7 + Td * 0.15, phiA: -44 * F, phiC: -92 * F, beta: I.beta * 0.4, delta: 0.06, a: I.a, hip: 54 * hq, chest: 52, sway: sway * 1.1 * hq, side: impactPose.side - 1, lift: 0.02, look: 0, heel: 12 },
-      { t: t7 + Td * 0.38, phiA: -96 * F, phiC: -178 * F, beta: 0, delta: 0.0, a: I.a - 0.02, hip: 66 * hq, chest: 84 * F, sway: sway * 1.3 * hq, side: P.side - 3, lift: 0.03, look: 0.3, heel: 30 * F },
-      { t: t7 + Td + 0.75, phiA: -150 * F - 12, phiC: -255 * F - 20, beta: 0, delta: -0.04, a: A0.a - 0.2 * F, hip: 95 * hq * (0.7 + 0.3 * F), chest: 125 * F, sway: 0.2 * hq * F, side: -4, lift: -0.02, tauK: 0.4 + 0.6 * (1 - F) * 0.5, look: 1, heel: 70 * F, footYaw: 28 * F },
-      { t: t7 + Td + 3.2, phiA: -150 * F - 12, phiC: -255 * F - 20, beta: 0, delta: -0.04, a: A0.a - 0.2 * F, hip: 95 * hq * (0.7 + 0.3 * F), chest: 125 * F, sway: 0.2 * hq * F, side: -4, lift: -0.02, tauK: 0.4 + 0.6 * (1 - F) * 0.5, look: 1, heel: 70 * F, footYaw: 28 * F },
+      { t: t7 + Td * 0.15, phiA: -44 * F, phiC: -92 * F, beta: I.beta * 0.4, delta: 0.06, a: I.a, hip: 54 * hq, chest: 52, sway: sway * 1.1 * hq, side: impactPose.side - 1, lift: 0.02, look: 0, heel: 24, drag: 0.03 * F },
+      { t: t7 + Td * 0.38, phiA: -96 * F, phiC: -178 * F, beta: 0, delta: 0.0, a: I.a - 0.02, hip: 66 * hq, chest: 84 * F, sway: sway * 1.3 * hq, side: P.side - 3, lift: 0.03, look: 0.3, heel: 62 * F, drag: 0.1 * F },
+      { t: t7 + Td + 0.75, phiA: -150 * F - 12, phiC: -255 * F - 20, beta: 0, delta: -0.04, a: A0.a - 0.2 * F, hip: 95 * hq * (0.7 + 0.3 * F), chest: 125 * F, sway: 0.2 * hq * F, side: -4, lift: -0.02, tauK: 0.4 + 0.6 * (1 - F) * 0.5, look: 1, heel: 84 * F, footYaw: 28 * F, drag: 0.15 * F },
+      { t: t7 + Td + 3.2, phiA: -150 * F - 12, phiC: -255 * F - 20, beta: 0, delta: -0.04, a: A0.a - 0.2 * F, hip: 95 * hq * (0.7 + 0.3 * F), chest: 125 * F, sway: 0.2 * hq * F, side: -4, lift: -0.02, tauK: 0.4 + 0.6 * (1 - F) * 0.5, look: 1, heel: 84 * F, footYaw: 28 * F, drag: 0.15 * F },
     ];
     var impactT = t7;
     var marks = [
@@ -178,7 +178,7 @@ export function buildSwing(setup, fig) {
       { t: keys[6].t, id: 'P6' }, { t: t7, id: 'P7' }, { t: keys[8].t, id: 'P8' }, { t: keys[9].t, id: 'P9' }, { t: keys[10].t, id: 'P10' }];
   }
   // carry hold values forward for channels missing on a key
-  const names = ['phiA', 'phiC', 'beta', 'delta', 'a', 'hip', 'chest', 'sway', 'side', 'lift', 'tauK', 'look', 'heel', 'footYaw'];
+  const names = ['phiA', 'phiC', 'beta', 'delta', 'a', 'hip', 'chest', 'sway', 'side', 'lift', 'tauK', 'look', 'heel', 'footYaw', 'drag'];
   for (let i = 1; i < keys.length; i++) for (const n of names) if (keys[i][n] == null) keys[i][n] = keys[i - 1][n];
   const sample = channels(keys);
   marks = marks.map(m => ({ ...m, ...(POSITIONS.find(p => p.id === m.id) || {}), label: m.label || (POSITIONS.find(p => p.id === m.id) || {}).name }));
@@ -229,7 +229,7 @@ export function poseAt(sw, fig, t, lookTarget) {
   const W = p => p.clone().applyMatrix4(toWorld);
   const rootR = fig.root.position.clone();
   const half = P.stance / 2;
-  const footL = V(rootR.x + half, groundAt(P, rootR.z), rootR.z), footR = V(rootR.x - half, groundAt(P, rootR.z), rootR.z);
+  const footL = V(rootR.x + half, groundAt(P, rootR.z), rootR.z), footR = V(rootR.x - half + (s.drag || 0), groundAt(P, rootR.z), rootR.z); // drag: trail toe pulled toward the lead foot in the finish
   const ah = 0.075;
   const flareL = 22 * D2R, flareR = (8 - (s.footYaw || 0)) * D2R; // + toward target for the lead foot
   const ankleL = footL.clone().add(V(0, ah, 0));
