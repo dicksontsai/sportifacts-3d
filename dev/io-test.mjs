@@ -1,7 +1,8 @@
 // Export / import of built sims, with a mocked Claude: node dev/io-test.mjs <out-dir>
 // Checks: a build records its request, prompt and model tier; the export holds the spec exactly as
 // Claude wrote it plus the current moment and camera; an export (or a bare spec) imports and opens
-// at the exported moment; a failed build keeps Claude's raw answer for copying; bad input is refused.
+// at the exported moment; a failed build keeps Claude's raw answer for copying; bad input is refused;
+// a stored sim can be built again, and says so up front when its build instructions are not today's.
 import { createRequire } from 'module'; const { chromium } = createRequire(import.meta.url)('playwright');
 import http from 'http'; import fs from 'fs'; import path from 'path'; import url from 'url';
 const root = path.resolve(path.dirname(url.fileURLToPath(import.meta.url)), '..');
@@ -92,5 +93,21 @@ for (const [q, want] of [['BREAK ME', r => r.reply.includes('"half') && r.spec =
   check(`"${q}" copy holds request, prompt and answer`, r.kind === 'sportifacts-failed-build' && r.build.request === q && /USER REQUEST/.test(r.build.prompt) && want(r), r.error);
 }
 check('failed builds add no sim', (await pg.evaluate(() => JSON.parse(localStorage.getItem('sf.sims')))).length === 3);
+// building a stored sim again: offered on every stored sim, and flagged when its build instructions are not today's
+const againAt = async n => { await pg.evaluate(n => { location.hash = 'sim-' + n; }, n); await pg.waitForTimeout(700); return pg.$eval('#simPanel .again', e => ({ stale: e.classList.contains('stale'), btn: e.querySelector('button').textContent, text: e.textContent, first: e.previousElementSibling === e.parentElement.firstElementChild })).catch(() => null); };
+check('the example has no build-again box', await againAt(0) === null);
+const fresh = await againAt(1);
+check('a sim built with today\'s instructions offers a plain build again', fresh && !fresh.stale && fresh.btn === 'Build it again' && /a jump shot/.test(fresh.text), JSON.stringify(fresh));
+const bare = await againAt(3);
+check('a sim with no build record is flagged and uses its title as the request', bare && bare.stale && bare.first && bare.btn === 'Rebuild with the latest instructions' && bare.text.includes(`Request: "${spec.title}"`), JSON.stringify(bare));
+await pg.locator('#simPanel').screenshot({ path: out + '/again.png' });
+await pg.click('#simPanel .again button'); await pg.waitForTimeout(1500);
+const after = await pg.evaluate(() => JSON.parse(localStorage.getItem('sf.sims')));
+check('rebuild adds a new sim beside the old one and opens it', await pg.evaluate(() => location.hash) === '#sim-4' && after.length === 4 && after[3]._meta.request === spec.title && /USER REQUEST/.test(after[3]._meta.prompt) && !after[2]._meta.prompt);
+check('the rebuilt sim is no longer flagged', (await pg.$eval('#simPanel .again', e => e.classList.contains('stale'))) === false);
+await pg.evaluate(() => { const a = JSON.parse(localStorage.getItem('sf.sims')); a[0]._meta.prompt = 'older instructions\nUSER REQUEST: a jump shot'; localStorage.setItem('sf.sims', JSON.stringify(a)); });
+await pg.reload(); await pg.waitForTimeout(1500);
+const old = await againAt(1);
+check('a sim built with older instructions is flagged', old && old.stale && /older build instructions/.test(old.text) && old.btn === 'Rebuild with the latest instructions', JSON.stringify(old));
 check('no page errors', errs.length === 0);
 await b.close(); srv.close(); process.exit(fail ? 1 : 0);

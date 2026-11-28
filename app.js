@@ -691,11 +691,10 @@ function renderSimList() {
   S.sims.forEach((s, i) => { const b = el('button'); b.type = 'button'; b.append(el('span', 'pid', s.sport || 'Sim'), el('span', 'pn', s.title), el('span', 'muted', i === 0 ? 'Example, built with Claude' : simMeta(i) && simMeta(i).importedAt ? 'Imported' : 'Built with Claude')); b.onclick = () => go('sim-' + i); const li = el('li'); li.append(b); l.append(li); });
 }
 let lastFail = null; // the last build that gave no usable sim, kept so its raw answer can be copied for debugging
-$('#askBtn').onclick = async () => {
-  const q = $('#ask').value.trim(); const st = $('#askStatus');
-  if (!q) { st.textContent = 'Describe a motion first, or tap an example.'; return; }
-  const sample = await sampler(); if (!sample) { st.textContent = 'Claude is not reachable from this view.'; return; }
-  abortCtl = new AbortController(); $('#askBtn').disabled = true; $('#stopBtn').hidden = false; $('#askDebug').hidden = true; lastFail = null;
+/** Ask Claude for a sim and store it, reporting progress in `st`. Resolves to {index} of the new sim, or {fail} (a failed-build export, or null) when nothing usable came back. */
+async function buildSim(q, st) {
+  const sample = await sampler(); if (!sample) { st.className = 'status'; st.textContent = 'Claude is not reachable from this view.'; return { fail: null }; }
+  abortCtl = new AbortController();
   st.className = 'status'; st.textContent = 'Thinking… Claude is working out the biomechanics.';
   const prompt = specPrompt(q), modelTier = 'default'; let reply = '', raw;
   try {
@@ -704,13 +703,22 @@ $('#askBtn').onclick = async () => {
     raw._meta = buildMeta({ request: q, prompt, modelTier, replyChars: reply.length });
     S.rawSims.push(raw); store.set('sf.sims', S.rawSims.slice(-8));
     S.sims.push(clean); st.textContent = `Built "${clean.title}".`;
-    renderSimList(); go('sim-' + (S.sims.length - 1));
+    renderSimList(); return { index: S.sims.length - 1 };
   } catch (e) {
     st.className = e && e.code === 'refused' ? 'status' : 'status err';
     st.textContent = e && e.code === 'not_granted' ? 'Claude was not allowed for this page, so nothing was built.' : e && e.code === 'cancelled' ? 'Stopped.' : e && e.code === 'rate_limited' ? 'Claude is busy. Wait a minute and try again.' : e && e.code === 'invalid_json' ? 'Claude\'s answer was not a usable sim. Try again, or describe the motion more simply.' : (e && e.message) || 'Something went wrong building the sim.';
     const text = (e && typeof e.text === 'string' && e.text) || reply;
-    if ((text || raw !== undefined) && !(e && ['refused', 'cancelled', 'not_granted', 'rate_limited'].includes(e.code))) { lastFail = packFailure({ request: q, prompt, modelTier, error: st.textContent, reply: text, raw }); $('#askDebug').hidden = false; $('#askRawBtn').textContent = 'Copy what Claude wrote'; }
-  } finally { $('#askBtn').disabled = false; $('#stopBtn').hidden = true; }
+    return { fail: (text || raw !== undefined) && !(e && ['refused', 'cancelled', 'not_granted', 'rate_limited'].includes(e.code)) ? packFailure({ request: q, prompt, modelTier, error: st.textContent, reply: text, raw }) : null };
+  }
+}
+$('#askBtn').onclick = async () => {
+  const q = $('#ask').value.trim(); const st = $('#askStatus');
+  if (!q) { st.textContent = 'Describe a motion first, or tap an example.'; return; }
+  $('#askBtn').disabled = true; $('#stopBtn').hidden = false; $('#askDebug').hidden = true; lastFail = null;
+  const r = await buildSim(q, st);
+  $('#askBtn').disabled = false; $('#stopBtn').hidden = true;
+  if (r.index != null) go('sim-' + r.index);
+  else if (r.fail) { lastFail = r.fail; $('#askDebug').hidden = false; $('#askRawBtn').textContent = 'Copy what Claude wrote'; }
 };
 $('#askRawBtn').onclick = async () => { if (!lastFail) return; $('#askRawBtn').textContent = (await copyText(JSON.stringify(lastFail, null, 1))) ? 'Copied' : 'Copying is blocked in this view'; };
 $('#stopBtn').onclick = () => abortCtl && abortCtl.abort();
@@ -816,8 +824,37 @@ function showSim(i) {
   if (s.moments.length) { p.append(el('h3', null, 'Key moments')); p.append(ul); }
   if (s.sources.length) p.append(el('p', 'note', 'Based on: ' + s.sources.join('; ')));
   p.append(el('p', 'note', (i === 0 ? 'This example is one unedited Build with Claude answer, so it shows what you can expect. ' : '') + 'Built by Claude from its own knowledge. Treat the numbers as a well-informed sketch, not measured data.'));
+  const again = i > 0 ? againBox(i) : null; // the example is fixed; stored sims can be built again
+  if (again && !again.stale) p.append(again.el);
   p.append(exportBox(i));
   const c = simChat(); c.setKey('sim-' + i); p.insertBefore(c.el, p.children[s.summary ? 2 : 1] || null);
+  if (again && again.stale) p.insertBefore(again.el, p.children[1] || null); // say so up front: what looks wrong may already be fixed
+}
+/**
+ * A stored sim never picks up later improvements to the build instructions, so offer to build its
+ * request again. `stale` = it was built with instructions that differ from today's (or has no record).
+ * The new answer is added beside the old one, so the two can be compared.
+ */
+function againBox(i) {
+  const m = simMeta(i) || {}, q = (typeof m.request === 'string' && m.request.trim()) || S.sims[i].title;
+  const stale = typeof m.prompt !== 'string' ? 'none' : m.prompt !== specPrompt(q) ? 'old' : null;
+  const box = el('div', 'again' + (stale ? ' stale' : ''));
+  box.append(el('p', 'note', stale === 'old' ? 'This sim was built with older build instructions. They have been improved since, so building it again may fix what looks wrong.'
+    : stale ? 'There is no record of the build instructions behind this sim, so it may predate improvements. Building it again uses the latest ones.'
+      : 'Not quite right? Claude\'s answers vary, so building it again can come out better.'));
+  const b = el('button', 'btn', stale ? 'Rebuild with the latest instructions' : 'Build it again'), stop = el('button', 'btn', 'Stop'); b.type = stop.type = 'button'; stop.hidden = true;
+  const st = el('div', 'status'); st.setAttribute('aria-live', 'polite');
+  const row = el('div', 'btnrow'); row.append(b, stop);
+  box.append(row, el('p', 'note', `Request: "${q}". This sim stays in your list.`), st);
+  sampler().then(sm => { if (!sm) { b.disabled = true; st.textContent = 'Building needs Claude, which isn\'t reachable from this view.'; } });
+  b.onclick = async () => {
+    b.disabled = true; stop.hidden = false;
+    const r = await buildSim(q, st);
+    b.disabled = false; stop.hidden = true;
+    if (r.index != null && route === 'sim-' + i) go('sim-' + r.index); // if the viewer has moved on, the new sim just waits in the list
+  };
+  stop.onclick = () => abortCtl && abortCtl.abort();
+  return { el: box, stale };
 }
 
 // ---------- export / import (debugging a sim that looks wrong) ----------
