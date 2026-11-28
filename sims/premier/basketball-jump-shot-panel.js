@@ -420,12 +420,9 @@ export const PREMIER_BASKETBALL_PANEL = {
    "cite": "National Basketball Association (n.d.). Official rules, Rule No. 1: Court dimensions – equipment.",
    "url": "https://official.nba.com/rule-no-1-court-dimensions-equipment",
    "used": "Rim height and diameter, the free-throw line and the three-point line."
-  },
-  {
-   "cite": "This sim's flight model: gravity, air drag (drag coefficient 0.5) and backspin lift (lift coefficient 0.15) on a 0.62 kg ball 29.5 in around.",
-   "used": "The two coefficients are typical values for a sphere at this speed, chosen for the model. They are assumptions, not measurements."
   }
  ],
+ "assumptions": "The ball flight is this sim's own model: gravity, air drag with a drag coefficient of 0.5 and backspin lift with a lift coefficient of 0.15, on a 0.62 kg ball 29.5 in around. The two coefficients are typical values for a sphere at this speed, not measurements. The room-for-error windows on the Hands tab come from that model.",
  "detail": {
   "label": "Hands",
   "blocks": [
@@ -726,7 +723,7 @@ export const PREMIER_BASKETBALL_PANEL = {
    },
    {
     "type": "note",
-    "text": "The windows show how far the release can stray and still drop through without touching the rim. A flat shot sees the rim as a thin slot: at a 34° entry the opening is 25 cm for a 23.8 cm ball. A high arc opens the rim and forgives speed errors, but it needs 7.5 m/s instead of 7.2 and an error in launch angle moves the ball further. From this spot the launch angle that needs the least speed is 48°; close to it, a degree of angle error barely changes the distance. A medium arc near 45° of entry keeps both windows open, and it is where shot-tracking data finds the best make rate [4]. The windows come from this sim's own flight model [11]; the clean-entry geometry follows [9]."
+    "text": "The windows show how far the release can stray and still drop through without touching the rim. A flat shot sees the rim as a thin slot: at a 34° entry the opening is 25 cm for a 23.8 cm ball. A high arc opens the rim and forgives speed errors, but it needs 7.5 m/s instead of 7.2 and an error in launch angle moves the ball further. From this spot the launch angle that needs the least speed is 48°; close to it, a degree of angle error barely changes the distance. A medium arc near 45° of entry keeps both windows open, and it is where shot-tracking data finds the best make rate [4]. The windows come from this sim's own flight model, described under the sources on the Setup tab; the clean-entry geometry follows [9]."
    },
    {
     "type": "note",

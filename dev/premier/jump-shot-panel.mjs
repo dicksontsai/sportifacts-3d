@@ -20,9 +20,10 @@ const SOURCES = [
   { key: 'jiang', cite: 'Jiang, H., Kruszewski, A., Cherkashina, E., Theodorou, A., Zacharakis, E., Cherkashin, I., Konovalov, I., & Kruszewski, M. (2022). Compensatory action of the index and middle finger in the kinematic chain of a basketball shot. Acta of Bioengineering and Biomechanics, 24(3), 13–20.', url: 'https://reference-global.com/article/10.37190/abb-02092-2022-01', used: 'Index and middle finger pressure control and shooting scores in 122 college players.' },
   { key: 'guide', cite: 'Breakthrough Basketball (n.d.). How to break bad shooting habits and keep your guide hand quiet.', url: 'https://www.breakthroughbasketball.com/fundamentals/shooting/fix-guide-hand', used: 'Guide-hand thumb position and the thumb-flick fault.' },
   { key: 'physics', cite: 'Barzykina, I. (2017). The physics of an optimal basketball free throw. arXiv:1702.07234.', url: 'https://arxiv.org/abs/1702.07234', used: 'Ball and rim geometry for a clean entry, and how the range of launch angles that score depends on speed.' },
-  { key: 'rules', cite: 'National Basketball Association (n.d.). Official rules, Rule No. 1: Court dimensions – equipment.', url: 'https://official.nba.com/rule-no-1-court-dimensions-equipment', used: 'Rim height and diameter, the free-throw line and the three-point line.' },
-  { key: 'model', cite: 'This sim\'s flight model: gravity, air drag (drag coefficient 0.5) and backspin lift (lift coefficient 0.15) on a 0.62 kg ball 29.5 in around.', used: 'The two coefficients are typical values for a sphere at this speed, chosen for the model. They are assumptions, not measurements.' }
+  { key: 'rules', cite: 'National Basketball Association (n.d.). Official rules, Rule No. 1: Court dimensions – equipment.', url: 'https://official.nba.com/rule-no-1-court-dimensions-equipment', used: 'Rim height and diameter, the free-throw line and the three-point line.' }
 ];
+// What is modelled rather than sourced, shown under the Sources list.
+const ASSUMPTIONS = 'The ball flight is this sim\'s own model: gravity, air drag with a drag coefficient of 0.5 and backspin lift with a lift coefficient of 0.15, on a 0.62 kg ball 29.5 in around. The two coefficients are typical values for a sphere at this speed, not measurements. The room-for-error windows on the Hands tab come from that model.';
 /** The bracketed list number of a source, e.g. ref('noah') gives "[4]". */
 export const ref = key => { const i = SOURCES.findIndex(x => x.key === key); if (i < 0) throw new Error('no source ' + key); return `[${i + 1}]`; };
 
@@ -124,6 +125,7 @@ export function jumpShotPanel({ spec, pb, angle, T, LAND, TAU, V_TO, STEP, YAW, 
     ],
     positions: spec.moments.map(m => ({ t: m.t, name: m.label, note: m.note, ...EXTRA[m.label] })),
     sources: SOURCES.map(({ key, ...rest }) => rest),
+    assumptions: ASSUMPTIONS,
     detail: {
       label: 'Hands',
       blocks: [
@@ -154,7 +156,7 @@ export function jumpShotPanel({ spec, pb, angle, T, LAND, TAU, V_TO, STEP, YAW, 
         ] },
         { type: 'bars', title: 'Room for error: release speed', items: [wHere, wFlat, wHigh].map((w, i) => [rowName(w, ['This shot', 'Flat', 'High'][i]), w.pct > 0.02 ? `${f1(w.pct)}% window` : 'Touches the rim', Math.round(Math.min(100, w.pct / 2.5 * 100))]) },
         { type: 'bars', title: 'Room for error: launch angle', items: [wHere, wFlat, wHigh].map((w, i) => [`${['This shot', 'Flat', 'High'][i]}: ${f1(w.speed)} m/s`, w.deg > 0.05 ? `${f1(w.deg)}° window` : 'Touches the rim', Math.round(Math.min(100, w.deg / 6 * 100))]) },
-        { type: 'note', text: `The windows show how far the release can stray and still drop through without touching the rim. A flat shot sees the rim as a thin slot: at a ${deg(wFlat.entry)} entry the opening is ${cm(opening(wFlat.entry))} cm for a ${f1(2 * R * 100)} cm ball. A high arc opens the rim and forgives speed errors, but it needs ${f1(wHigh.speed)} m/s instead of ${f1(wHere.speed)} and an error in launch angle moves the ball further. From this spot the launch angle that needs the least speed is ${deg(easiest.a)}; close to it, a degree of angle error barely changes the distance. A medium arc near 45° of entry keeps both windows open, and it is where shot-tracking data finds the best make rate ${ref('noah')}. The windows come from this sim's own flight model ${ref('model')}; the clean-entry geometry follows ${ref('physics')}.` },
+        { type: 'note', text: `The windows show how far the release can stray and still drop through without touching the rim. A flat shot sees the rim as a thin slot: at a ${deg(wFlat.entry)} entry the opening is ${cm(opening(wFlat.entry))} cm for a ${f1(2 * R * 100)} cm ball. A high arc opens the rim and forgives speed errors, but it needs ${f1(wHigh.speed)} m/s instead of ${f1(wHere.speed)} and an error in launch angle moves the ball further. From this spot the launch angle that needs the least speed is ${deg(easiest.a)}; close to it, a degree of angle error barely changes the distance. A medium arc near 45° of entry keeps both windows open, and it is where shot-tracking data finds the best make rate ${ref('noah')}. The windows come from this sim's own flight model, described under the sources on the Setup tab; the clean-entry geometry follows ${ref('physics')}.` },
         { type: 'note', text: 'Numbers in square brackets point to the sources listed on the Setup tab.' }
       ]
     }
