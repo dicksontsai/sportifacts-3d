@@ -2,8 +2,8 @@
 // Needs local.html (node dev/build-local.mjs). Writes art/hub/*.jpg and prints the
 // measurements the hero quotes, so the page copy can be checked against the sim.
 //
-//   hero-p9*.jpg        one instant of the 7-iron swing (P9) from four cameras
-//   build-with-claude   the Claude-built tennis example
+//   hero-p9*.jpg        one instant of the 7-iron swing (P9) from the six cameras the lab offers
+//   build-with-claude   the built-in Claude-built example (sim-0)
 //   fix-my-swing        a tracked swing (orange) beside the ideal one (blue). This one
 //                       needs a saved analysis: run `node dev/video-smoke.mjs out cache.json`
 //                       once (it needs lib/vendor/mediapipe and samples/, see .gitignore)
@@ -43,18 +43,19 @@ const want = n => !only || only === n;
 if (want('hero')) {
   let pg = await open('golf-pos-P9', 600, '4/3', { overlays: ['Swing plane', 'Club path'] });
   console.log('P9 in the sim:', (await pg.locator('#swingPanel').innerText()).split('\n').filter(Boolean).slice(0, 11).join(' | '));
-  await snap(pg, 'hero-p9', [[3.4, 1.25, 2.2], [0.25, 0.95, 0]], 82);
-  await pg.close();
-  pg = await open('golf-pos-P9', 300, '4/3', { overlays: ['Swing plane', 'Club path'] });
-  await snap(pg, 'hero-p9-face', 'face', 76); await snap(pg, 'hero-p9-dtl', 'dtl', 76); await snap(pg, 'hero-p9-overhead', 'overhead', 76);
+  await snap(pg, 'hero-p9', [[3.4, 1.25, 2.2], [0.25, 0.95, 0]], 80);
+  for (const cam of ['face', 'dtl', 'target', 'overhead', 'impact']) await snap(pg, 'hero-p9-' + cam, cam, 76);
+  console.log('hud:', await pg.locator('#swingHud').innerText(), '| bar:', await pg.locator('.pb .tl').innerText());
   await pg.goto(`http://localhost:${srv.address().port}/local.html#golf-swing`); await pg.waitForTimeout(1200); await pg.click('.tabs button:has-text("Positions")');
   console.log('positions:', (await pg.locator('#swingPanel .pos').innerText()).replace(/\n/g, ' '));
   await pg.close();
 }
 if (want('build')) {
   const pg = await open('sim-0', 600, '2/1');
-  await pg.evaluate(() => window.__sf.seek(1.6));
-  await snap(pg, 'build-with-claude', [[-4.2, 1.3, -15.4], [0.9, 1.75, -11.3]]);
+  // the built-in example is a volleyball spike: T and CAM pick the moment and the angle
+  const T = +(process.env.T || 1.42), CAM = JSON.parse(process.env.CAM || '[[4.0,1.9,-1.3],[-0.95,1.95,-1.2]]');
+  await pg.evaluate(t => window.__sf.seek(t), T);
+  await snap(pg, process.env.NAME || 'build-with-claude', CAM, 78);
   await pg.close();
 }
 if (want('fix')) {
