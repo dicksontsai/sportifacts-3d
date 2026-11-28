@@ -42,14 +42,14 @@ svg.i{width:1.15em;height:1.15em;flex:none;stroke:currentColor;fill:none;stroke-
 .top{display:flex;align-items:center;gap:10px;padding-block:6px 12px;flex-wrap:wrap}
 .back{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--panel);border-radius:999px;padding:7px 14px 7px 10px;font-weight:600;cursor:pointer}
 .back[hidden]{display:none}
-.crumbs{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:14px;min-width:0}
+.crumbs{display:flex;align-items:baseline;gap:6px;flex-wrap:wrap;font-size:14px;min-width:0}
 .crumbs a{color:var(--click);text-decoration:none;font-weight:600}
 .crumbs a:hover{text-decoration:underline}
 .crumbs span.sep{color:var(--muted)}
 .crumbs span.here{font-weight:700}
-.crumbs .home{font-family:var(--f-label);font-weight:700;text-transform:uppercase;letter-spacing:.08em;font-size:16px;display:inline-flex;align-items:center;gap:7px}
-.crumbs a.home{color:var(--ink)}
-.crumbs .home::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--turf)}
+/* the first crumb is the product name: set like the headlines, and the way home from every screen */
+.crumbs a.home,.crumbs span.home{font-family:var(--f-display);font-weight:500;font-size:26px;line-height:1.1;letter-spacing:-.012em;color:var(--ink)}
+.crumbs a.home{font-size:21px}
 :focus-visible{outline:3px solid var(--click);outline-offset:2px}
 /* hub */
 /* hero: the pitch on the left, a still of the real sim screen on the right. Its camera chips swap the still (no script, no 3D); everything else opens the lab. */
@@ -106,7 +106,7 @@ svg.i{width:1.15em;height:1.15em;flex:none;stroke:currentColor;fill:none;stroke-
 .foot a{color:var(--click);font-weight:600;text-decoration:none}
 .foot a:hover{text-decoration:underline}
 /* premier carousel: one slide in the centre, its neighbours peeking in from the sides */
-.prem{--w:min(76cqw,860px);display:grid;gap:14px;min-width:0;container-type:inline-size}
+.prem{--w:min(84cqw,960px);display:grid;gap:14px;min-width:0;container-type:inline-size}
 .premhead{display:flex;align-items:end;justify-content:space-between;gap:8px 12px;flex-wrap:wrap;margin-bottom:10px}
 .prem .premhead{margin-bottom:0}
 .premctl{display:flex;align-items:center;gap:6px}
@@ -116,7 +116,8 @@ svg.i{width:1.15em;height:1.15em;flex:none;stroke:currentColor;fill:none;stroke-
 .premdots button[aria-current="true"]::before{width:20px;background:var(--ink)}
 .premplay{width:32px;height:32px;border-radius:50%;border:1px solid var(--line);background:var(--panel);display:grid;place-items:center;cursor:pointer;color:var(--muted)}
 .premplay svg{width:14px;height:14px;fill:currentColor}
-.premstage{position:relative;height:calc(var(--w)/2);overflow:hidden;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+/* clip, not hidden: a hidden box can still be scrolled sideways (by focus, for one), which slides the whole row off centre */
+.premstage{position:relative;height:calc(var(--w)/2);overflow:hidden;overflow:clip;touch-action:pan-y;user-select:none;-webkit-user-select:none}
 .pcard{--s:.88;--o:0;position:absolute;top:0;left:50%;width:var(--w);height:100%;margin-left:calc(var(--w)/-2);padding:0;border:0;border-radius:18px;overflow:hidden;background:var(--panel2);cursor:pointer;pointer-events:none;
   transform:translateX(calc(var(--d,0)*(94% + 16px) + var(--drag,0px))) scale(var(--s));opacity:var(--o);transition:transform .55s cubic-bezier(.22,.8,.26,1),opacity .55s}
 .pcard.is-near{--o:.45;pointer-events:auto}
@@ -326,7 +327,7 @@ table.nums tr.rough td{color:var(--muted)}
     <div class="hub-hero">
       <div class="hero-copy">
         <h1>See the motion from <em>every angle</em></h1>
-        <p>Pick a sim, drag to orbit the athlete, and slow any moment down to a tenth of real speed.</p>
+        <p>Orbit the ideal motion in 3D, slow any moment to a tenth of real speed, and see exactly what to copy the next time you practice.</p>
         <a class="btn cta" href="#golf">Open the Golf Swing Lab <svg class="i" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></a>
       </div>
       <!-- A still of the Golf Swing Lab at P9. Pictures and the numbers below come from the sim: node dev/hub-art.mjs -->
