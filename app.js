@@ -114,7 +114,7 @@ function render() {
   });
   const parent = info.parent && routeInfo(info.parent);
   $('#backBtn').hidden = !parent;
-  if (parent) { const t = parent.title; $('#backLabel').textContent = info.parent === 'hub' ? 'Home' : typeof t === 'function' ? t() : t; } // the product name is already beside it
+  if (parent) { const t = parent.title, name = typeof t === 'function' ? t() : t; $('#backBtn').setAttribute('aria-label', 'Back to ' + name); $('#backBtn').title = 'Back to ' + name; }
   if (!info.screen.startsWith('vid')) vctx.leaveVideo();
   if (!info.premier) premierEntered = null; // coming back to a premier sim later plays it from the top again
   if (info.screen === 'vidup' || info.screen === 'vidplay') vid.show(info);
@@ -128,10 +128,9 @@ function render() {
 }
 
 // ---------- hub ----------
-// Premier carousel: one slide in the centre with its neighbours peeking in from the sides. The
-// centre slide plays a short flipbook of the motion (dev/premier-art.mjs), then rests on its still;
-// the caption under the stage names it. The carousel turns by itself until the viewer takes over,
-// pauses it, or asks for reduced motion.
+// Premier carousel: one slide in the centre with its neighbours peeking in from the sides, and a
+// caption under the stage that names the centre slide. It turns by itself until the viewer takes
+// over, pauses it, or asks for reduced motion.
 const ART = {
   golf: '<path d="M0 150h400" stroke="#2F7D3B" stroke-width="5"/><circle cx="286" cy="146" r="6" fill="#fff"/><path d="M170 48l19 28 3 40-14 34M192 116l14 34M189 76l-30 22 54-72" stroke="#fff" stroke-width="8" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="181" cy="34" r="12" fill="#fff"/><path d="M213 26 268 144" stroke="#cfd8d2" stroke-width="3"/><path d="M100 110C130 0 310 0 350 96" stroke="#F2B517" stroke-width="3" stroke-dasharray="6 6" fill="none"/>',
   tennis: '<path d="M0 150h400" stroke="#3a6ea5" stroke-width="5"/><path d="M230 150v-40h170" stroke="#e8eef2" stroke-width="2" fill="none" opacity=".6"/><circle cx="170" cy="52" r="12" fill="#fff"/><path d="M172 66l6 42-12 42M178 108l18 40M174 74l-26-30M174 74l30-36 8-22" stroke="#fff" stroke-width="8" fill="none" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="216" cy="2" rx="9" ry="13" fill="none" stroke="#d0392b" stroke-width="4" transform="rotate(18 216 2)"/><circle cx="238" cy="14" r="6" fill="#d8f03a"/><path d="M246 18C300 40 340 80 372 128" stroke="#F2B517" stroke-width="3" stroke-dasharray="6 6" fill="none"/>',
@@ -155,10 +154,8 @@ function renderCarousel() {
     const art = el('div', 'part'); art.innerHTML = `<svg viewBox="0 0 400 170" preserveAspectRatio="xMidYMax slice" aria-hidden="true">${ART[p.art] || ''}</svg>`;
     if (p.img) {
       const im = el('img'); im.alt = ''; im.loading = i ? 'lazy' : 'eager'; im.decoding = 'async'; im.draggable = false; im.onerror = () => im.remove(); im.src = p.img; art.append(im);
-      const clip = el('i', 'pclip'); clip.dataset.src = p.img.replace(/\.\w+$/, '-clip.webp'); clip.addEventListener('animationend', () => clip.classList.remove('play')); art.append(clip); b.clip = clip;
     }
     b.append(art); b.onclick = () => { if (dragged) return; if (place[i] === 0) open(p); else turn(place[i], true); };
-    b.onpointerenter = e => { if (place[i] === 0 && e.pointerType === 'mouse') playClip(); };
     stage.append(b);
     const cap = el('div', 'pcap'), text = el('div', 'pctext'), side = el('div', 'pcside'), facts = el('div', 'pfacts'), cta = el('button', 'btn');
     (p.facts || []).forEach(f => facts.append(el('span', null, f)));
@@ -171,7 +168,6 @@ function renderCarousel() {
     const d = place[i], p = items[i];
     b.style.setProperty('--d', d); b.classList.toggle('is-cur', d === 0); b.classList.toggle('is-near', Math.abs(d) === 1);
     b.tabIndex = d === 0 ? 0 : -1; b.setAttribute('aria-label', d === 0 ? `${p.cta || 'Open'}: ${p.title}` : `Show ${p.title}`);
-    if (d !== 0 && b.clip) b.clip.classList.remove('play');
     caps.children[i].classList.toggle('on', d === 0); dots.children[i].setAttribute('aria-current', String(d === 0));
   });
   // move a slide to a new place without the glide (it is out of sight when this happens)
@@ -184,14 +180,7 @@ function renderCarousel() {
     place.forEach((d, i) => { place[i] = d - k; }); cur = ((cur + k) % n + n) % n; paint();
     clearTimeout(settle); settle = setTimeout(() => slides.forEach((_, i) => jump(i, fold(place[i], 1))), 600);
     caps.setAttribute('aria-live', byUser ? 'polite' : 'off');
-    playClip(); arm();
-  }
-  function playClip() {
-    const b = slides[cur], c = b.clip; if (!c || c.dataset.bad || calm.matches || !seen) return;
-    const start = () => { if (slides[cur] !== b) return; c.classList.remove('play'); void c.offsetWidth; c.classList.add('play'); };
-    if (c.dataset.ok) return start();
-    if (c.dataset.loading) return; c.dataset.loading = '1';
-    const im = new Image(); im.onload = () => { c.style.backgroundImage = `url("${im.src}")`; c.dataset.ok = '1'; start(); }; im.onerror = () => { c.dataset.bad = '1'; }; im.src = c.dataset.src;
+    arm();
   }
   // turning by itself: only on the hub, in view, with nobody pointing at it
   function arm() { clearTimeout(timer); if (auto && !held && seen && !document.hidden) timer = setTimeout(() => { if (route === 'hub') turn(1); }, 7200); }
@@ -200,7 +189,7 @@ function renderCarousel() {
     playBtn.setAttribute('aria-label', auto ? 'Pause the carousel' : 'Play the carousel');
     playBtn.firstElementChild.innerHTML = auto ? '<path d="M7 5h4v14H7zM13 5h4v14h-4z"/>' : '<path d="M8 5.5v13l11-6.5z"/>';
   }
-  playBtn.onclick = () => { held = false; setAuto(!auto); if (auto) playClip(); }; // pressing play means go, even while the pointer or focus is still on the carousel
+  playBtn.onclick = () => { held = false; setAuto(!auto); }; // pressing play means go, even while the pointer or focus is still on the carousel
   $('#premPrev').onclick = () => turn(-1, true); $('#premNext').onclick = () => turn(1, true);
   $('#premPrev').hidden = $('#premNext').hidden = dots.hidden = n < 2;
   box.addEventListener('keydown', e => { if (e.key === 'ArrowLeft') turn(-1, true); else if (e.key === 'ArrowRight') turn(1, true); });
@@ -208,7 +197,7 @@ function renderCarousel() {
   box.addEventListener('pointerenter', () => hold(true)); box.addEventListener('pointerleave', () => hold(false));
   box.addEventListener('focusin', () => hold(true)); box.addEventListener('focusout', () => hold(false));
   document.addEventListener('visibilitychange', arm);
-  new IntersectionObserver(es => { const now = es[0].isIntersecting; if (now && !seen) { seen = true; playClip(); } seen = now; arm(); }, { threshold: 0.5 }).observe(stage);
+  new IntersectionObserver(es => { seen = es[0].isIntersecting; arm(); }, { threshold: 0.5 }).observe(stage);
   // the slides are placed by transform alone, so the stage itself must never scroll (older browsers without overflow:clip can)
   stage.addEventListener('scroll', () => { if (stage.scrollLeft || stage.scrollTop) stage.scrollTo(0, 0); });
   // swipe or drag sideways to turn; a sideways two-finger scroll does the same
