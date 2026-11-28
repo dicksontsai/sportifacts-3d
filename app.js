@@ -21,7 +21,9 @@ const icon = d => `<svg class="i" viewBox="0 0 24 24"><path d="${d}"/></svg>`;
 
 // ---------- shared stage, clock, playback bar ----------
 const stageHost = el('div'); stageHost.id = 'stageHost';
-const stage = new Stage(stageHost, { label: '3D view of the athlete. Drag to orbit, scroll or pinch to zoom.' });
+// The scene is drawn only when something changes (see lib/stage.js). Under browser automation it is drawn
+// every frame, so the dev screenshot scripts can change the scene directly and capture it.
+const stage = new Stage(stageHost, { label: '3D view of the athlete. Drag to orbit, scroll or pinch to zoom.', onDemand: !navigator.webdriver });
 const golf = new GolfScene(stage);
 const spec = new SpecScene(stage);
 const clock = new Clock();
@@ -30,24 +32,32 @@ const bar = new PlaybackBar($('#barSlot'), clock, {
 });
 let active = null; // 'golf' | 'spec'
 window.__sf = { seek: t => { clock.pause(); clock.seek(t); }, spec, stage, THREE, hit: seed => { S.seed = seed; swingEntered = null; showSwing(null); } }; // test hook (dev screenshots)
-let lastT = -1;
+let lastT = -1, posedT = -1, glide = 0;
 stage.onFrame(dt => {
   clock.tick(dt);
-  if (clock.t !== lastT || active === 'golf' && golf.camMode === 'auto') {
-    if (active === 'golf' && golf.setup) golf.update(clock.t);
-    if (active === 'spec' && spec.spec) spec.update(clock.t);
-    if (active === 'video') vctx.updateVideo(clock.t);
-    lastT = clock.t; onTime(clock.t);
+  const t = clock.t, moved = t !== posedT;
+  // The athlete is only posed while the 3D view is on screen and the clock moves: the hub, a paused sim, or a stage
+  // scrolled out of sight costs nothing. The golf Auto camera glides after the ball on its own, so it gets about
+  // three more seconds of steps after the clock stops or the viewer does something, enough for it to settle.
+  if (moved || stage.need > 0) glide = 180;
+  if (stage.visible && (moved || glide > 0 && active === 'golf' && golf.camMode === 'auto')) {
+    if (active === 'golf' && golf.setup) golf.update(t);
+    if (active === 'spec' && spec.spec) spec.update(t);
+    if (active === 'video') vctx.updateVideo(t);
+    if (moved) stage.invalidate();
+    posedT = t; glide--;
   }
+  if (t !== lastT) { lastT = t; onTime(t); }
 });
 function useScene(which) {
+  stage.invalidate(); posedT = -1;
   if (which === 'golf' && active !== 'golf' && golf.setup) golf.setPresets();
   if (which === 'spec' && active !== 'spec' && spec.spec) spec.load(spec.spec);
   active = which; golf.root.visible = which === 'golf' || which === 'video'; spec.root.visible = which === 'spec';
 }
 function mountStage(slotName) {
   const slot = document.querySelector(`[data-slot="${slotName}"]`); if (slot && stageHost.parentElement !== slot) slot.prepend(stageHost);
-  stage.resize();
+  stage.resize(); stage.show();
 }
 
 // ---------- state ----------

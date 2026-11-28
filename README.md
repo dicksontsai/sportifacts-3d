@@ -8,7 +8,7 @@
 
 | Path | What it is |
 | --- | --- |
-| `lib/stage.js` | Three.js stage: renderer, sky, sun with shadows, orbit camera, camera presets |
+| `lib/stage.js` | Three.js stage: renderer, sky, sun with shadows, orbit camera, camera presets. With `onDemand` (the page uses it) a frame is drawn only when the stage is on screen and something changed; call `stage.invalidate()` after changing the scene outside a frame function |
 | `lib/figure.js` | Posable 3D athlete. Forward kinematics (joint angles) and two-bone IK (hands/feet to a point) |
 | `lib/timeline.js` | Monotone cubic keyframe channels and the playback clock |
 | `lib/playback.js` | The shared playback bar (play/pause, ½× ¼× ⅒× slow motion, scrubbable timeline with key moments) used by every immersive in the project |
