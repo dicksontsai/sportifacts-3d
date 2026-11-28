@@ -289,7 +289,7 @@ export function keyFrameNumbers(P, A) {
 }
 
 export function claudePrompt(brief) {
-  return `You are an experienced PGA golf instructor reviewing a student's swing. A pose model tracked the swing from a phone video and rebuilt it in 3D. You get the key positions and measurements, not the video. Coordinates are [toward target, up, toward ball] in cm; angles in degrees.
+  return `You are an experienced golf instructor reviewing a student's swing. A pose model tracked the swing from a phone video and rebuilt it in 3D. You get the key positions and measurements, not the video. Coordinates are [toward target, up, toward ball] in cm; angles in degrees.
 
 DATA:
 ${JSON.stringify(brief)}
