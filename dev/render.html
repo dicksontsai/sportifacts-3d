@@ -1,7 +1,7 @@
 <!doctype html><html><head><meta charset="utf-8"><style>html,body{margin:0;height:100%;background:#222}#v{width:100vw;height:100vh}</style></head><body><div id="v"></div>
 <script type="module">
 // Renders the ideal swing, optionally with an injected fault, for making test / sample videos.
-// ?view=face|dtl&fault=sway|ee|none&club=7i
+// ?view=face|dtl&fault=sway|ee|none|jacks|wave|walk&club=7i
 import { Stage, THREE } from '../lib/stage.js';
 import { GolfScene } from '../sims/golf/scene.js';
 const q = new URLSearchParams(location.search);
@@ -13,8 +13,29 @@ gs.camMode = 'fixed';
 const fault = q.get('fault') || 'none';
 const sm = (a, b, t) => { const x = Math.min(1, Math.max(0, (t - a) / (b - a))); return x * x * (3 - 2 * x); };
 const V = (x, y, z) => new THREE.Vector3(x, y, z);
+// non-golf motions for testing the "is this a golf swing" check: ?fault=jacks|wave|walk
+const D = Math.PI / 180;
+function other(t) {
+  const fig = gs.fig, j = fig.j; gs.club.visible = false; fig.rest();
+  const s = (Math.sin(2 * Math.PI * 1.1 * t) + 1) / 2;
+  if (fault === 'jacks') {
+    j.shoulderL.rotation.z = s * 160 * D; j.shoulderR.rotation.z = -s * 160 * D;
+    j.hipL.rotation.z = s * 14 * D; j.hipR.rotation.z = -s * 14 * D;
+    j.torso.position.y += 0.06 * Math.sin(2 * Math.PI * 2.2 * t) ** 2;
+  } else if (fault === 'wave') {
+    j.shoulderR.rotation.z = -150 * D; j.elbowR.rotation.z = Math.sin(2 * Math.PI * 1.5 * t) * 35 * D;
+    j.shoulderL.rotation.x = -15 * D;
+  } else if (fault === 'walk') {
+    const w = Math.sin(2 * Math.PI * 0.9 * t);
+    j.hipL.rotation.x = -w * 25 * D; j.hipR.rotation.x = w * 25 * D; j.kneeL.rotation.x = Math.max(0, w) * 30 * D; j.kneeR.rotation.x = Math.max(0, -w) * 30 * D;
+    j.shoulderL.rotation.x = w * 25 * D; j.shoulderR.rotation.x = -w * 25 * D;
+    j.torso.position.x += (t - 1.8) * 0.9;
+  }
+  fig.root.updateMatrixWorld(true);
+}
 window.show = (t) => {
   gs.update(t);
+  if (['jacks', 'wave', 'walk'].includes(fault)) { other(t); return; }
   const fig = gs.fig, j = fig.j;
   let dx = 0, dz = 0, stand = 0;
   if (fault === 'sway') dx = -0.11 * sm(1.0, 1.8, t) + 0.07 * sm(1.8, 2.07, t) + 0.05 * sm(2.07, 2.6, t);

@@ -73,6 +73,55 @@ export function detectPhases(frames) {
   return { i: I, t, maxHandSpeed: sp[iv] };
 }
 
+/**
+ * Is this clip a golf swing? Checked after detectPhases on the same frames, so
+ * anything else (a person walking, dancing, waving, a clip with no full body)
+ * is turned away before a 3D figure is built from it. Every test is about the
+ * motion: a still, balanced address with the hands together and low, the hands
+ * rising to about shoulder height or higher, then coming back down through
+ * impact quickly, with the feet staying put. Thresholds are loose on purpose:
+ * a poor golf swing must still pass, only a non-swing should fail.
+ * view decides which axes are trusted for the grip test (the one the camera
+ * looks along is the pose model's guess). Returns {ok, failed: [check ids],
+ * checks: [{id, pass, value}]}.
+ */
+export function checkGolfSwing(frames, ph, { view = 'face' } = {}) {
+  const I = ph.i, F = i => frames[i].P, T = ph.t;
+  const A = F(I.address), Tp = F(I.top), Im = F(I.impact);
+  const ank = P => mid(P[LM.ankleL], P[LM.ankleR]), knee = P => mid(P[LM.kneeL], P[LM.kneeR]);
+  const seenX = view !== 'dtl', seenZ = view !== 'face';
+  const grip = P => { const d = V().subVectors(P[LM.wristL], P[LM.wristR]); return Math.hypot(seenX ? d.x : 0, d.y, seenZ ? d.z : 0); };
+  const flat = v => Math.hypot(v.x, v.z);
+  const checks = [];
+  const add = (id, value, pass) => checks.push({ id, value: Math.round(value * 100) / 100, pass: !!pass });
+  // standing at address: ankles, knees, hips, shoulders stacked upward and the head above the hips
+  // (the head sits close to shoulder height when bent over the ball, so it is not held to the shoulders)
+  const up = [ank(A).y, knee(A).y, hipC(A).y, shC(A).y];
+  const gap = Math.min(...up.slice(1).map((y, k) => y - up[k]), head(A).y - hipC(A).y);
+  add('standing', gap, gap > 0.04);
+  const lean = Math.acos(Math.min(1, V().subVectors(shC(A), hipC(A)).normalize().y)) * R2D;
+  add('upright', lean, lean < 65);
+  // the hands hold one club: wrists close together through the swing (median, so a few noisy frames do not count)
+  const gs = []; for (let i = I.address; i <= I.impact; i++) gs.push(grip(F(i)));
+  gs.sort((a, b) => a - b); const g = gs[gs.length >> 1] || 0;
+  add('grip', g, g < 0.26);
+  // address: hands hang low in front of the body, below the chest
+  add('handsLow', shC(A).y - hands(A).y, shC(A).y - hands(A).y > 0.18);
+  // top: hands up near or above the shoulders
+  add('handsUp', hands(Tp).y - shC(Tp).y, hands(Tp).y - shC(Tp).y > -0.08);
+  // impact: hands back down near where they started
+  add('handsReturn', Math.abs(hands(Im).y - hands(A).y), Math.abs(hands(Im).y - hands(A).y) < 0.28 && shC(Im).y - hands(Im).y > 0.15);
+  // feet stay planted from address to impact (not walking or jumping around)
+  const drift = Math.max(flat(V().subVectors(F(I.impact)[LM.ankleL], A[LM.ankleL])), flat(V().subVectors(F(I.impact)[LM.ankleR], A[LM.ankleR])));
+  add('feetPlanted', drift, drift < 0.3);
+  // swing-like timing: backswing well under a few seconds, downswing quicker than the backswing
+  const back = T.top - T.takeaway, down = T.impact - T.top;
+  add('backswingTime', back, back > 0.35 && back < 2.5);
+  add('downswingTime', down, down > 0.08 && down < 0.75 && down < back);
+  const failed = checks.filter(c => !c.pass).map(c => c.id);
+  return { ok: failed.length === 0, failed, checks };
+}
+
 export const KEY_POSITIONS = [
   { id: 'address', name: 'Address', short: 'Address' },
   { id: 'p3', name: 'Lead arm parallel', short: 'P3' },
@@ -83,8 +132,10 @@ export const KEY_POSITIONS = [
 ];
 
 // ---------- metrics ----------
-// ideal: typical range for good players (approximate, from published 3D swing
-// studies and coaching norms). needs: x (target line), z (toward the ball), y, 3d (any view, rough), time.
+// ideal: typical range for skilled players. Shoulder and hip turn ranges bracket
+// the professional benchmarks in SOURCES [15] in data.js (peak upper-torso
+// rotation 99 +/- 6 degrees, peak pelvis rotation 46 +/- 6); the 3:1 tempo is
+// SOURCES [4]; the other ranges are our own estimates from common coaching checkpoints. needs: x (target line), z (toward the ball), y, 3d (any view, rough), time.
 // fault: {low|high: {title, sev}}: what it means when the value is outside the range.
 const DEFS = [
   { id: 'sway', name: 'Hip sway at the top', unit: 'cm', needs: 'x', at: 'top', ideal: [-6, 2], dir: '+ toward the target',

@@ -6,7 +6,7 @@ import { THREE, mat } from './lib/stage.js';
 import { Figure } from './lib/figure.js';
 import { trackVideo, cleanTrack, videoReady, loadPoseModel } from './lib/posevideo.js';
 import { toScene, framesAt, Retargeter } from './lib/retarget.js';
-import { VIEWS, VIDEO_SPEEDS, COMPARE_CLUBS, KEY_POSITIONS, detectPhases, measure, fmtMetric, fmtRange, poseNumbers, figureLandmarks, claudeBrief, keyFrameNumbers, claudePrompt, sanitizeReview } from './sims/golf/video.js';
+import { VIEWS, VIDEO_SPEEDS, COMPARE_CLUBS, KEY_POSITIONS, detectPhases, checkGolfSwing, measure, fmtMetric, fmtRange, poseNumbers, figureLandmarks, claudeBrief, keyFrameNumbers, claudePrompt, sanitizeReview } from './sims/golf/video.js';
 
 const V = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z);
 const STORE_KEY = 'sf.video.v1';
@@ -51,13 +51,23 @@ export function initVideo(ctx) {
 
   // ---------- upload screen ----------
   const preview = $('#vidPreview');
-  function savePrefs() { store.set('sf.video.prefs', { view: S.view, lefty: S.lefty, club: S.club, speed: S.speed, layout: S.layout, paths: S.paths, pip: S.pip }); }
+  function savePrefs() { store.set('sf.video.prefs', { view: S.view, lefty: S.lefty, club: S.club, speed: S.speed, agreed: !!S.agreed, layout: S.layout, paths: S.paths, pip: S.pip }); }
   function setFile(file, url) {
     if (S.url && S.url.startsWith('blob:') && S.url !== url) URL.revokeObjectURL(S.url);
     S.file = file; S.url = url;
-    preview.src = url; preview.hidden = false; $('#vidDropHint').hidden = true;
+    // the clip is not shown until a golf swing is found in it (see checkGolfSwing)
+    preview.src = url || ''; if (!url) preview.removeAttribute('src');
+    preview.hidden = true; $('#vidDropHint').hidden = false;
+    $('#vidDropHint').textContent = file ? 'Video chosen. It appears here only after a golf swing is found in it.' : DROP_HINT;
     $('#vidFileName').textContent = file ? `${file.name} · ${(file.size / 1e6).toFixed(1)} MB` : '';
     buildUploadUI();
+  }
+  const DROP_HINT = $('#vidDropHint').textContent;
+  /** forget the chosen clip completely: nothing shown, nothing kept */
+  function dropFile() {
+    if (S.url && S.url.startsWith('blob:')) URL.revokeObjectURL(S.url);
+    S.file = null; S.url = null; $('#vidFile').value = '';
+    setFile(null, null); preview.load();
   }
   $('#vidFile').addEventListener('change', e => { const f = e.target.files[0]; if (f) setFile(f, URL.createObjectURL(f)); });
   const drop = $('#vidDrop');
@@ -75,15 +85,17 @@ export function initVideo(ctx) {
     COMPARE_CLUBS.forEach(([id, l]) => cc.append(chip(l, null, S.club === id, () => { S.club = id; savePrefs(); buildUploadUI(); })));
     const sc = $('#vidSpeedChips'); sc.textContent = '';
     VIDEO_SPEEDS.forEach(([v, l]) => sc.append(chip(l, v === 1 ? 'normal video' : `${v * 30} fps played at 30`, S.speed === v, () => { S.speed = v; savePrefs(); buildUploadUI(); })));
-    $('#vidGo').disabled = !S.url || !!S.busy;
+    $('#vidAgree').checked = !!S.agreed;
+    $('#vidGo').disabled = !S.url || !!S.busy || !S.agreed;
     $('#vidLast').hidden = !restore(true);
   }
+  $('#vidAgree').addEventListener('change', e => { S.agreed = e.target.checked; savePrefs(); buildUploadUI(); });
   $('#vidLast').onclick = () => { if (restore()) go('golf-video-play'); };
 
   // ---------- analysis ----------
   $('#vidStop').onclick = () => S.busy && S.busy.abort();
   $('#vidGo').onclick = async () => {
-    if (!S.url || S.busy) return;
+    if (!S.url || S.busy || !S.agreed) return;
     const st = $('#vidStatus'), prog = $('#vidProg');
     const ctl = S.busy = new AbortController();
     $('#vidGo').disabled = true; $('#vidStop').hidden = false; prog.hidden = false; prog.value = 0; st.className = 'status';
@@ -108,11 +120,17 @@ export function initVideo(ctx) {
       const a = analyse({ track, view: S.view, lefty: S.lefty, club: S.club, speed: S.speed, videoT0: t0 });
       a.videoUrl = S.url; a.title = S.file ? S.file.name : 'Your swing';
       S.a = a; S.review = null; persist(a); saveVideo(a);
+      preview.hidden = false; $('#vidDropHint').hidden = true; // a swing was found: the clip can be shown
       say(''); prog.hidden = true;
       go('golf-video-play');
     } catch (e) {
       st.className = 'status err';
-      st.textContent = e && e.code === 'cancelled' ? 'Stopped.' : (e && e.message) || 'Something went wrong reading the video.';
+      if (e && e.code === 'cancelled') st.textContent = 'Stopped.';
+      else {
+        // not a readable golf swing: build nothing, show nothing, keep nothing
+        dropFile();
+        st.textContent = e && e.code === 'format' ? e.message : NO_SWING;
+      }
       prog.hidden = true; console.error(e);
     } finally { S.busy = null; $('#vidStop').hidden = true; buildUploadUI(); }
   };
@@ -126,6 +144,8 @@ export function initVideo(ctx) {
     return tr.t0 + bt;
   }
 
+  const TERMS_SHORT = 'Everything here is an estimate from one camera, for practice only, not professional coaching or medical advice. You are responsible for the videos you use and for any screenshots or recordings you make of this page.';
+  const NO_SWING = 'No golf swing found in this video, so nothing was built and the video has been cleared from this page. Use a clip of one full golf swing with your whole body and the club in view, the camera held still, filmed face-on or down the line.';
   /** Everything derived from a cleaned track: scene points, key positions, metrics, ideal comparison. */
   function analyse(a) {
     const opts = { camAz: VIEWS[a.view].camAz, mirror: a.lefty, autoYaw: 30 };
@@ -133,6 +153,9 @@ export function initVideo(ctx) {
     let ph = detectPhases(scene.frames);
     scene = toScene(a.track, { ...opts, refFrame: ph.i.address }); // square up at address
     ph = detectPhases(scene.frames);
+    const gate = checkGolfSwing(scene.frames, ph, { view: a.view });
+    if (a.track.found != null && a.track.found < 0.7 * a.track.frames.length) gate.failed.push('person'), gate.ok = false;
+    if (!gate.ok) { console.info('not a golf swing:', gate.failed.join(', ')); throw Object.assign(new Error(NO_SWING), { code: 'notgolf', gate }); }
     const metrics = measure(scene.frames, ph, { view: a.view, club: a.club });
     loadIdeal(a.club);
     const ideal = idealTrack();
@@ -193,7 +216,12 @@ export function initVideo(ctx) {
     let saved = null; try { saved = JSON.parse(localStorage.getItem(STORE_KEY) || 'null'); } catch { saved = null; }
     if (!saved || !saved.track) return false;
     if (check) return true;
-    try { S.a = analyse(saved); S.a.title = saved.title; S.a.videoUrl = null; S.review = saved.review || null; loadSavedVideo(S.a); return true; } catch (e) { console.warn(e); return false; }
+    try { S.a = analyse(saved); S.a.title = saved.title; S.a.videoUrl = null; S.review = saved.review || null; loadSavedVideo(S.a); return true; }
+    catch (e) {
+      console.warn(e);
+      if (e && e.code === 'notgolf') { try { localStorage.removeItem(STORE_KEY); } catch { /* blocked */ } vidDB.del().catch(() => {}); }
+      return false;
+    }
   }
 
   // ---------- 3D comparison ----------
@@ -383,7 +411,7 @@ export function initVideo(ctx) {
       d.textContent = (a.videoKept ? 'Your video is kept on this device only (never uploaded), so it is here next time. ' : '') + (a.videoNote ? a.videoNote + ' ' : '') + 'It plays in step with the 3D swing; tap it to make it bigger. ';
       if (a.videoKept) { const rm = el('button', 'linkbtn', 'Remove video from this device'); rm.type = 'button'; rm.onclick = removeVideo; d.append(rm); }
     } else d.textContent = a.videoNote || 'The 3D swing and numbers are kept on this device. Upload the clip again to see it alongside.';
-    p.append(d);
+    p.append(d, el('p', 'kbd', TERMS_SHORT));
   }
   function momentBtn(id) {
     const k = KEY_POSITIONS.find(x => x.id === id) || KEY_POSITIONS[4];
