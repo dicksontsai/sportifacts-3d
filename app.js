@@ -4,7 +4,7 @@
 import { Stage, THREE } from './lib/stage.js';
 import { Clock } from './lib/timeline.js';
 import { PlaybackBar } from './lib/playback.js';
-import { SpecScene, sanitizeSpec, specPrompt, SPEC_FORMAT } from './lib/specplayer.js';
+import { SpecScene, sanitizeSpec, specPrompt, SPEC_FORMAT, openSide } from './lib/specplayer.js';
 import { SimChat } from './lib/chat.js';
 import { buildMeta, bareSpec, packSim, packFailure, unpackSim, exportName } from './lib/simio.js';
 import { GolfScene } from './sims/golf/scene.js';
@@ -552,7 +552,7 @@ function showSim(i, s = S.sims[i], premier = null) {
   clock.setRange(0, s.duration); bar.setWarp(spec.warp()); bar.setMarks(spec.marks());
   const best = stage.presets.best ? ['best'] : []; // a sim can name its own opening angle
   camRow($('#simCams'), [...best, 'side', 'right', 'front', 'behind', 'overhead'], false);
-  curCam = best[0] || s.camera.view; stage.goTo(curCam, { instant: true }); $('#simCams')._sync();
+  curCam = best[0] || (premier ? s.camera.view : openSide(s)); stage.goTo(curCam, { instant: true }); $('#simCams')._sync(); // premier views are chosen by hand; a Claude-built side view opens on the athlete's chest side
   clock.seek(0); clock.setSpeed(1); clock.play();
   if (S.openView && !premier) { applyView(S.openView); S.openView = null; }
   const p = $('#simPanel'); p.textContent = '';
