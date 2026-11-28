@@ -109,12 +109,12 @@ function render() {
   chain.forEach((id, i) => {
     const t = routeInfo(id).title; const txt = typeof t === 'function' ? t() : t;
     if (i) cr.append(el('span', 'sep', '›'));
-    const home = i ? '' : ' home'; // the first crumb is the product name, styled as the logo
+    const home = i ? '' : ' home'; // the first crumb is the product name, set like the headlines
     if (i < chain.length - 1) { const a = el('a', home.trim() || null, txt); a.href = '#' + id; cr.append(a); } else cr.append(el('span', 'here' + home, txt));
   });
   const parent = info.parent && routeInfo(info.parent);
   $('#backBtn').hidden = !parent;
-  if (parent) { const t = parent.title; $('#backLabel').textContent = typeof t === 'function' ? t() : t; }
+  if (parent) { const t = parent.title; $('#backLabel').textContent = info.parent === 'hub' ? 'Home' : typeof t === 'function' ? t() : t; } // the product name is already beside it
   if (!info.screen.startsWith('vid')) vctx.leaveVideo();
   if (!info.premier) premierEntered = null; // coming back to a premier sim later plays it from the top again
   if (info.screen === 'vidup' || info.screen === 'vidplay') vid.show(info);
@@ -209,6 +209,8 @@ function renderCarousel() {
   box.addEventListener('focusin', () => hold(true)); box.addEventListener('focusout', () => hold(false));
   document.addEventListener('visibilitychange', arm);
   new IntersectionObserver(es => { const now = es[0].isIntersecting; if (now && !seen) { seen = true; playClip(); } seen = now; arm(); }, { threshold: 0.5 }).observe(stage);
+  // the slides are placed by transform alone, so the stage itself must never scroll (older browsers without overflow:clip can)
+  stage.addEventListener('scroll', () => { if (stage.scrollLeft || stage.scrollTop) stage.scrollTo(0, 0); });
   // swipe or drag sideways to turn; a sideways two-finger scroll does the same
   let px = null, dx = 0;
   stage.addEventListener('pointerdown', e => { if (e.button || e.target.closest('.premarrow')) return; px = e.clientX; dx = 0; dragged = false; });
