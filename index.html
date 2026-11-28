@@ -270,6 +270,11 @@ details.io>summary{cursor:pointer;font-weight:700;color:var(--click);width:fit-c
 .iobody{display:flex;flex-direction:column;gap:10px;padding-top:8px}
 details.io textarea{font:12px/1.4 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;min-height:0}
 details.io .btn{padding:9px 14px;font-size:15px}
+.carryrow{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.carryin{display:inline-flex;align-items:baseline;gap:6px;border:1.5px solid var(--line);border-radius:10px;padding:5px 12px;background:var(--panel);color:var(--muted);font-weight:600}
+.carryin:focus-within{border-color:var(--click)}
+.carryin input{width:4ch;border:0;outline:0;background:none;color:var(--ink);font:inherit;font-weight:700;font-size:18px;text-align:right;font-variant-numeric:tabular-nums;-moz-appearance:textfield;appearance:textfield}
+.carryin input::-webkit-outer-spin-button,.carryin input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
 details.srcs ol{margin:8px 0 0;padding-left:22px;display:grid;gap:10px;font-size:14px}
 details.srcs li span{display:block;color:var(--muted)}
 details.srcs a{color:var(--click);overflow-wrap:anywhere}
@@ -395,6 +400,7 @@ table.nums tr.rough td{color:var(--muted)}
       <div class="panel">
         <div><span class="eyebrow">Golf Swing Lab</span><h2>Set up the shot</h2></div>
         <div class="group"><h3>Club</h3><div class="chips" id="clubChips" role="group" aria-label="Club"></div></div>
+        <div class="group" id="carryGroup"><h3 id="carryTitle">Your carry</h3><div class="carryrow"><button class="chip" id="carryDown" type="button" aria-label="5 yards shorter">&minus;5</button><label class="carryin"><input id="carryIn" type="number" inputmode="numeric" step="1" aria-labelledby="carryTitle"><span>yd</span></label><button class="chip" id="carryUp" type="button" aria-label="5 yards longer">+5</button><button class="chip" id="carryReset" type="button" hidden>Reset all clubs</button></div><p class="note" id="carryNote"></p></div>
         <div class="group"><h3>Terrain</h3><div class="chips" id="terChips" role="group" aria-label="Terrain"></div><p class="note" id="terNote"></p></div>
         <div class="group" id="slopeGroup"><h3>Lie</h3><div class="chips" id="slopeChips" role="group" aria-label="Lie"></div><div class="chips" id="sevChips" role="group" aria-label="Slope"></div></div>
         <div class="group" id="puttGroup" hidden><h3>Putt length</h3><div class="chips" id="puttChips" role="group" aria-label="Putt length"></div></div>

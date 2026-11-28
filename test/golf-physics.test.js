@@ -1,11 +1,17 @@
 // Checks the golf model against the real-world anchors it was calibrated to.
 // Run: npm test
-import { expected, odds } from '../sims/golf/physics.js';
+import { expected, odds, baseLaunch } from '../sims/golf/physics.js';
+import { carryFor, clubById } from '../sims/golf/data.js';
 const YD = 0.9144; let fails = 0;
 const check = (name, v, lo, hi) => { const ok = v >= lo && v <= hi; if (!ok) fails++; console.log(`${ok ? 'ok  ' : 'FAIL'} ${name}: ${v.toFixed(1)} (want ${lo}-${hi})`); };
 const T = { tour: 'tour' };
 // Tour carries from the launch monitor table (SOURCES [1] in sims/golf/data.js)
 for (const [club, carry] of [['D', 275], ['7i', 172], ['PW', 136]]) check(`${club} carry yd`, expected({ club, terrain: club === 'D' ? 'tee' : 'fairway', slope: 'flat', sev: 1, player: 'tour' }).carry / YD, carry - 3, carry + 3);
+// The viewer's own distances: a full swing carries the number they entered, with a slower, higher, softer launch
+for (const [club, carry] of [['D', 220], ['7i', 140], ['7i', 110], ['PW', 150]]) check(`${club} own carry ${carry} yd`, expected({ club, terrain: club === 'D' ? 'tee' : 'fairway', slope: 'flat', sev: 1, player: 'tour', carry }).carry / YD, carry - 2, carry + 2);
+check('Driver 220 yd club speed mph', baseLaunch({ club: 'D', terrain: 'tee', slope: 'flat', sev: 1, player: 'tour', carry: 220 }).cs, 88, 100);
+check('Half PW with own 110 yd carry', expected({ club: 'PW', terrain: 'fairway', slope: 'flat', sev: 1, player: 'tour', carry: 110, swing: 'half' }).carry / YD, 68, 84);
+check('Default 7i carry yd', carryFor(clubById('7i')), 135, 145); check('7i scaled from an own driver of 250', carryFor(clubById('7i'), { D: 250 }), 150, 162);
 const d = expected({ club: 'D', terrain: 'tee', slope: 'flat', sev: 1, player: 'tour' }); check('Driver roll yd', (d.total - d.carry) / YD, 12, 30);
 check('Driver fairways %', odds({ club: 'D', terrain: 'tee', slope: 'flat', sev: 1, player: 'tour' }, 300).fairway, 50, 72);
 check('7i proximity ft', odds({ club: '7i', terrain: 'fairway', slope: 'flat', sev: 1, player: 'tour' }, 300).avgProx / 0.3048, 18, 36);

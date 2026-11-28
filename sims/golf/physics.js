@@ -96,6 +96,22 @@ function fixFor(club) {
   return carryFix[club.id];
 }
 
+/** How hard this golfer swings the club, as a fraction of the tour ball speed, solved once per club and
+ *  carry so a full swing from a flat lie carries carryYd (the viewer's own number, setup.carry). A slower
+ *  swing also launches a little higher (+1.2 deg per 10% of speed) and, with an iron or wedge, spins less
+ *  (about -5% per 10%; a driver keeps its spin); both are our own estimates. Without a carry the tour
+ *  table itself is used. */
+const powerMemo = new Map();
+const softer = (club, f) => ({ launchAdd: (1 - f) * 12, spinMul: Math.pow(f, club.type === 'driver' ? 0 : club.type === 'wood' || club.type === 'hybrid' ? 0.25 : 0.5) });
+export function powerFor(club, carryYd) {
+  if (!club.tour || !(carryYd > 0)) return 1;
+  const key = club.id + '|' + carryYd; if (powerMemo.has(key)) return powerMemo.get(key);
+  const k = fixFor(club), [, ball0, launch0, spin0] = club.tour;
+  let lo = 0.3, hi = 1.3;
+  for (let i = 0; i < 22; i++) { const f = (lo + hi) / 2, s = softer(club, f); if (fly({ ball: ball0 * f, launch: launch0 + s.launchAdd, spin: spin0 * s.spinMul, dir: 0, axis: 0 }).carry * k < carryYd * YD) lo = f; else hi = f; }
+  const f = (lo + hi) / 2; powerMemo.set(key, f); return f;
+}
+
 /** Launch for a partial swing from a flat fairway lie. Solved once per club so the carry (and for a
  *  chip, the split between carry and roll) matches the taught distances in data.js. */
 const partMemo = new Map(), reachMemo = new Map();
@@ -134,7 +150,10 @@ export function baseLaunch(setup) {
   let [cs, ball, launch, spin, attack] = club.tour;
   const sw = swingFor(setup);
   if (sw.id !== 'full') { const pb = partialBase(club, sw); cs = pb.cs; ball = pb.ball; launch = pb.launch; spin = pb.spin; attack = sw.attack; }
-  cs *= pl.speed; ball *= pl.speed;
+  // the viewer's own distance: full and half swings scale with how hard they swing; a pitch or chip is played to a fixed distance
+  const power = sw.id === 'pitch' || sw.id === 'chip' ? 1 : powerFor(club, setup.carry);
+  if (power !== 1) { const s = softer(club, power); launch += s.launchAdd; spin *= s.spinMul; }
+  cs *= pl.speed * power; ball *= pl.speed * power;
   if (pl.id === 'mid') { launch += 1.5; spin *= 0.92; ball *= 0.97; }
   if (setup.terrain === 'tee' && club.type !== 'driver' && club.type !== 'wood') { spin *= 0.97; }
   if (club.type === 'driver' && setup.terrain !== 'tee') { launch -= 2.5; spin += 400; ball *= 0.96; } // driver off the deck

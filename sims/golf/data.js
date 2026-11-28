@@ -92,6 +92,31 @@ export const CLUBS = [
 ];
 export const clubById = id => CLUBS.find(c => c.id === id);
 
+// ---- the viewer's own distances ----
+// The lab does not assume tour distances. The tour table above stays the anchor for how launch and
+// spin go together [1], and each club's speed is then solved so a full swing from a flat lie carries
+// the viewer's own number (physics.js powerFor). Until the viewer enters a number, every club is
+// scaled to DEFAULT_POWER of the tour carry: about 220 yd with the driver and 140 yd with a 7-iron,
+// our own estimate of a typical club golfer.
+export const DEFAULT_POWER = 0.8, POWER_RANGE = [0.45, 1.1];
+const round5 = v => Math.round(v / 5) * 5;
+/** Lowest and highest carry (yd) the lab accepts for a club. */
+export const carryRange = club => club.tour ? [round5(club.tour[5] * POWER_RANGE[0]), round5(club.tour[5] * POWER_RANGE[1])] : null;
+/** Full-swing carry (yd) for a club. own = { clubId: yd } holds the numbers the viewer entered. A club they
+ *  have not set takes its share of the tour carry from the nearest clubs they have set (blended between
+ *  the one above and the one below it in the bag), or DEFAULT_POWER when none is set. */
+export function carryFor(club, own = {}) {
+  if (!club.tour) return null;
+  const [lo, hi] = carryRange(club), fit = v => Math.min(hi, Math.max(lo, v));
+  if (own[club.id] > 0) return fit(Math.round(own[club.id]));
+  const bag = CLUBS.filter(c => c.tour), i = bag.indexOf(club), ratio = j => own[bag[j].id] / bag[j].tour[5];
+  let up = i - 1, down = i + 1;
+  while (up >= 0 && !(own[bag[up].id] > 0)) up--;
+  while (down < bag.length && !(own[bag[down].id] > 0)) down++;
+  const k = up >= 0 && down < bag.length ? ratio(up) + (ratio(down) - ratio(up)) * (i - up) / (down - up) : up >= 0 ? ratio(up) : down < bag.length ? ratio(down) : DEFAULT_POWER;
+  return fit(round5(club.tour[5] * k));
+}
+
 const FULL = ['D', '3W', '5W', 'H', '4i', '5i', '6i', '7i', '8i', '9i', 'PW', 'GW', 'SW', 'LW'];
 const NO_DRIVER = FULL.filter(c => c !== 'D');
 
