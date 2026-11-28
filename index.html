@@ -101,6 +101,10 @@ svg.i{width:1.15em;height:1.15em;flex:none;stroke:currentColor;fill:none;stroke-
   .pb .spd button{min-height:40px}
 }
 .btnrow{display:flex;gap:8px;flex-wrap:wrap}
+/* setup: the two actions stay pinned at the bottom while the parameters scroll */
+.setup-actions{position:sticky;bottom:0;z-index:3;display:flex;flex-direction:column;gap:8px;margin:auto -16px -16px;padding:12px 16px calc(12px + env(safe-area-inset-bottom));background:var(--panel);border-top:1px solid var(--line);border-radius:0 0 14px 14px;box-shadow:0 -6px 14px -10px rgba(0,0,0,.35)}
+.setup-actions .btn{width:100%}
+@media (min-width:1000px){.setup-actions{padding-bottom:12px;bottom:-16px}} /* the panel scrolls itself here; cover its bottom padding */
 /* checklist */
 .check{display:grid;gap:0;margin:0;padding:0;list-style:none}
 .check li{display:grid;grid-template-columns:104px 1fr;gap:10px;padding:9px 0;border-top:1px solid var(--line);font-size:15px}
@@ -233,8 +237,7 @@ table.nums tr.rough td{color:var(--muted)}
         <div class="group" id="puttGroup" hidden><h3>Putt length</h3><div class="chips" id="puttChips" role="group" aria-label="Putt length"></div></div>
         <div class="group" id="shapeGroup"><h3>Shot shape</h3><div class="chips" id="shapeChips" role="group" aria-label="Shot shape"></div><p class="note" id="shapeNote"></p></div>
         <div class="group" id="trajGroup"><h3 id="trajTitle">Trajectory</h3><div class="chips" id="trajChips" role="group" aria-label="Trajectory"></div><p class="note" id="trajNote"></p></div>
-        <div class="btnrow"><button class="btn" id="setupVideo" type="button"><svg class="i" viewBox="0 0 24 24"><rect x="3" y="6" width="13" height="12" rx="2"/><path d="M16 10l5-3v10l-5-3"/></svg>Fix my swing from a video</button></div>
-        <div class="btnrow"><button class="btn cta" id="watchBtn" type="button"><svg class="i" viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z" fill="currentColor" stroke="none"/></svg>Watch the ideal swing</button></div>
+        <div class="setup-actions"><button class="btn cta" id="watchBtn" type="button"><svg class="i" viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z" fill="currentColor" stroke="none"/></svg>Watch the ideal swing</button><button class="btn" id="setupVideo" type="button"><svg class="i" viewBox="0 0 24 24"><rect x="3" y="6" width="13" height="12" rx="2"/><path d="M16 10l5-3v10l-5-3"/></svg>Fix my swing from a video</button></div>
       </div>
     </div>
   </section>
