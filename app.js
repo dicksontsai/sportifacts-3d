@@ -577,7 +577,8 @@ function onTime(t) {
 // ---------- build with Claude ----------
 let samplePromise = null, abortCtl = null;
 function sampler() { if (!samplePromise) samplePromise = (window.claude && window.claude.use) ? window.claude.use('sample').catch(() => null) : Promise.resolve(null); return samplePromise; }
-const EXAMPLES = [['🏀', 'Basketball jump shot from the free-throw line'], ['🏈', 'Quarterback throwing a football, three-step drop and a 20-yard pass'], ['🏊', 'Freestyle swimming stroke, one full cycle'], ['⚽', 'Soccer penalty kick, right-footed, placed low left'], ['⚾', 'Baseball pitch, four-seam fastball'], ['🏐', 'Volleyball spike approach and hit'], ['🏃', 'Sprint start out of the blocks'],
+// Example requests: none repeats a premier sim, and several are everyday jobs rather than sports.
+const EXAMPLES = [['🏈', 'Quarterback throwing a football, three-step drop and a 20-yard pass'], ['🏊', 'Freestyle swimming stroke, one full cycle'], ['⚽', 'Soccer penalty kick, right-footed, placed low left'], ['🏐', 'Volleyball spike approach and hit'], ['🏃', 'Sprint start out of the blocks'],
   ['🔨', 'Driving a nail with a framing hammer'], ['📦', 'Lifting a heavy box from the floor with a safe back'], ['❄️', 'Shoveling snow without straining the back'], ['🖌️', 'Rolling paint onto a wall with a long-handled roller']];
 function showBuild() {
   clock.pause(); useScene('spec');
