@@ -6,6 +6,7 @@ import { Clock } from './lib/timeline.js';
 import { PlaybackBar } from './lib/playback.js';
 import { SpecScene, sanitizeSpec, specPrompt, SPEC_FORMAT, openSide } from './lib/specplayer.js';
 import { SimChat } from './lib/chat.js';
+import { renderRows, renderPositions, renderBlocks, renderSources, panelText } from './lib/panel.js';
 import { buildMeta, bareSpec, packSim, packFailure, unpackSim, exportName } from './lib/simio.js';
 import { GolfScene } from './sims/golf/scene.js';
 import { CLUBS, TERRAINS, SLOPES, SEVERITY, PLAYERS, PUTT_FT, POSITIONS, CLUB_SETUP, SLOPE_SETUP, SHAPES, SWINGS, PART_TERRAINS, swingFor, trajFor, shapingAllowed, clubById, terrainById, YD, IN } from './sims/golf/data.js';
@@ -81,6 +82,8 @@ function routeInfo(r) {
   const vr = vid.routes(r); if (vr) return vr;
   const pm = /^golf-pos-(P\d+|top)$/.exec(r);
   if (pm) { const p = POSITIONS.find(x => x.id === pm[1]); return { title: p ? `${p.id} ${p.name}` : pm[1], parent: 'golf-swing', screen: 'swing', pos: pm[1] }; }
+  const pp = /^premier-([\w-]+)-pos-(\d+)$/.exec(r);
+  if (pp && PREMIER_SPECS[pp[1]] && premierPositions(pp[1])[+pp[2] - 1]) return { title: premierPositions(pp[1])[+pp[2] - 1].name, parent: 'premier-' + pp[1], screen: 'sim', premier: pp[1], pos: +pp[2] - 1 };
   const pr = /^premier-([\w-]+)$/.exec(r);
   if (pr && PREMIER_SPECS[pr[1]]) return { title: PREMIER_SPECS[pr[1]].title, parent: 'hub', screen: 'sim', premier: pr[1] };
   const sm = /^sim-(\d+)$/.exec(r);
@@ -106,57 +109,128 @@ function render() {
   chain.forEach((id, i) => {
     const t = routeInfo(id).title; const txt = typeof t === 'function' ? t() : t;
     if (i) cr.append(el('span', 'sep', '›'));
-    if (i < chain.length - 1) { const a = el('a', null, txt); a.href = '#' + id; cr.append(a); } else cr.append(el('span', 'here', txt));
+    const home = i ? '' : ' home'; // the first crumb is the product name, styled as the logo
+    if (i < chain.length - 1) { const a = el('a', home.trim() || null, txt); a.href = '#' + id; cr.append(a); } else cr.append(el('span', 'here' + home, txt));
   });
   const parent = info.parent && routeInfo(info.parent);
   $('#backBtn').hidden = !parent;
   if (parent) { const t = parent.title; $('#backLabel').textContent = typeof t === 'function' ? t() : t; }
   if (!info.screen.startsWith('vid')) vctx.leaveVideo();
+  if (!info.premier) premierEntered = null; // coming back to a premier sim later plays it from the top again
   if (info.screen === 'vidup' || info.screen === 'vidplay') vid.show(info);
   else if (info.screen === 'golf') showSetup();
   else if (info.screen === 'swing') showSwing(info.pos);
   else if (info.screen === 'build') showBuild();
-  else if (info.screen === 'sim') { if (info.premier) showPremier(info.premier); else showSim(info.sim); }
+  else if (info.screen === 'sim') { if (info.premier) showPremier(info.premier, info.pos); else showSim(info.sim); }
   else if (info.screen === 'hub') { clock.pause(); renderCarousel(); }
   else { clock.pause(); }
   if (moved) window.scrollTo({ top: 0 }); // setup chips re-render in place; only a new screen starts at the top
 }
 
 // ---------- hub ----------
-// Premier carousel: one big card per researched sim, scroll-snapped, with arrows and dots.
+// Premier carousel: one slide in the centre with its neighbours peeking in from the sides. The
+// centre slide plays a short flipbook of the motion (dev/premier-art.mjs), then rests on its still;
+// the caption under the stage names it. The carousel turns by itself until the viewer takes over,
+// pauses it, or asks for reduced motion.
 const ART = {
   golf: '<path d="M0 150h400" stroke="#2F7D3B" stroke-width="5"/><circle cx="286" cy="146" r="6" fill="#fff"/><path d="M170 48l19 28 3 40-14 34M192 116l14 34M189 76l-30 22 54-72" stroke="#fff" stroke-width="8" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="181" cy="34" r="12" fill="#fff"/><path d="M213 26 268 144" stroke="#cfd8d2" stroke-width="3"/><path d="M100 110C130 0 310 0 350 96" stroke="#F2B517" stroke-width="3" stroke-dasharray="6 6" fill="none"/>',
   tennis: '<path d="M0 150h400" stroke="#3a6ea5" stroke-width="5"/><path d="M230 150v-40h170" stroke="#e8eef2" stroke-width="2" fill="none" opacity=".6"/><circle cx="170" cy="52" r="12" fill="#fff"/><path d="M172 66l6 42-12 42M178 108l18 40M174 74l-26-30M174 74l30-36 8-22" stroke="#fff" stroke-width="8" fill="none" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="216" cy="2" rx="9" ry="13" fill="none" stroke="#d0392b" stroke-width="4" transform="rotate(18 216 2)"/><circle cx="238" cy="14" r="6" fill="#d8f03a"/><path d="M246 18C300 40 340 80 372 128" stroke="#F2B517" stroke-width="3" stroke-dasharray="6 6" fill="none"/>',
   baseball: '<path d="M0 152h400" stroke="#2F7D3B" stroke-width="5"/><path d="M60 151C110 128 230 128 290 151z" fill="#a8703f"/><rect x="146" y="131" width="26" height="5" rx="2" fill="#fff"/><circle cx="196" cy="50" r="12" fill="#fff"/><path d="M196 66l-6 44-38 24M190 110l34 14 12 22M196 72l-30-6-6-28M196 72l28 8-2 22" stroke="#fff" stroke-width="8" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="222" cy="104" r="9" fill="#2b4f9e"/><circle cx="158" cy="30" r="6" fill="#fff"/><path d="M166 26C240 8 330 40 384 96" stroke="#F2B517" stroke-width="3" stroke-dasharray="6 6" fill="none"/><path d="M372 84h20v26h-20z" stroke="#e8eef2" stroke-width="2" fill="none" opacity=".7"/>',
   basketball: '<path d="M0 150h400" stroke="#c99a62" stroke-width="5"/><path d="M318 18v52M300 70h36" stroke="#e8eef2" stroke-width="3" fill="none" opacity=".7"/><ellipse cx="302" cy="72" rx="16" ry="4" fill="none" stroke="#e2561c" stroke-width="3"/><path d="M288 74l6 22h16l6-22" stroke="#fff" stroke-width="1.5" fill="none" opacity=".8"/><circle cx="118" cy="62" r="11" fill="#fff"/><path d="M118 76l-2 38-6 34M116 114l12 34M118 82l22-18 6-30M118 84l18-12 2-22" stroke="#fff" stroke-width="8" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="156" cy="20" r="9" fill="#e2761c"/><path d="M166 16C210 -6 262 10 296 60" stroke="#F2B517" stroke-width="3" stroke-dasharray="6 6" fill="none"/>'
 };
-let carouselBuilt = false;
+let carousel = null;
 function renderCarousel() {
-  if (carouselBuilt) return; carouselBuilt = true;
-  const track = $('#premTrack'), dots = $('#premDots');
-  const items = PREMIER.filter(p => !p.draft && (p.route || PREMIER_SPECS[p.id]));
-  items.forEach((p, i) => {
+  if (carousel) { carousel.wake(); return; }
+  const stage = $('#premTrack'), dots = $('#premDots'), caps = $('#premCap'), box = stage.closest('.prem'), playBtn = $('#premPlay');
+  const items = PREMIER.filter(p => !p.draft && (p.route || PREMIER_SPECS[p.id])), n = items.length;
+  carousel = { wake() { } }; if (!n) { box.hidden = true; return; }
+  const calm = matchMedia('(prefers-reduced-motion: reduce)');
+  const open = p => go(p.route || 'premier-' + p.id);
+  let cur = 0, auto = n > 1 && !calm.matches, held = false, seen = false, timer = 0, dragged = false;
+  // each slide's place relative to the centre: 0 is the centre, -1 and 1 peek in, the rest wait out of sight
+  const fold = (d, dir) => dir >= 0 ? ((d + 1) % n + n) % n - 1 : -(((1 - d) % n + n) % n - 1);
+  const place = items.map((_, i) => fold(i, 1));
+  const slides = items.map((p, i) => {
     const b = el('button', 'pcard'); b.type = 'button'; b.dataset.art = p.art || '';
     const art = el('div', 'part'); art.innerHTML = `<svg viewBox="0 0 400 170" preserveAspectRatio="xMidYMax slice" aria-hidden="true">${ART[p.art] || ''}</svg>`;
-    if (p.img) { const im = el('img'); im.alt = ''; im.loading = i ? 'lazy' : 'eager'; im.decoding = 'async'; im.onerror = () => im.remove(); im.src = p.img; art.append(im); }
-    const body = el('div', 'pbody');
-    const facts = el('div', 'pfacts'); (p.facts || []).forEach(f => facts.append(el('span', null, f)));
-    const cta = el('span', 'pgo'); cta.innerHTML = `${p.cta || 'Open'} ${icon('M9 6l6 6-6 6')}`;
-    body.append(el('span', 'ptag', `${p.sport} · ${p.tag}`), el('h2', null, p.title), el('p', null, p.blurb), facts, cta);
-    b.append(art, body); b.onclick = () => go(p.route || 'premier-' + p.id);
-    track.append(b);
-    const d = el('button'); d.type = 'button'; d.setAttribute('aria-label', `Show ${p.title}`); d.onclick = () => b.scrollIntoView({ behavior: 'smooth', inline: 'start', block: 'nearest' }); dots.append(d);
+    if (p.img) {
+      const im = el('img'); im.alt = ''; im.loading = i ? 'lazy' : 'eager'; im.decoding = 'async'; im.draggable = false; im.onerror = () => im.remove(); im.src = p.img; art.append(im);
+      const clip = el('i', 'pclip'); clip.dataset.src = p.img.replace(/\.\w+$/, '-clip.webp'); clip.addEventListener('animationend', () => clip.classList.remove('play')); art.append(clip); b.clip = clip;
+    }
+    b.append(art); b.onclick = () => { if (dragged) return; if (place[i] === 0) open(p); else turn(place[i], true); };
+    b.onpointerenter = e => { if (place[i] === 0 && e.pointerType === 'mouse') playClip(); };
+    stage.append(b);
+    const cap = el('div', 'pcap'), text = el('div', 'pctext'), side = el('div', 'pcside'), facts = el('div', 'pfacts'), cta = el('button', 'btn');
+    (p.facts || []).forEach(f => facts.append(el('span', null, f)));
+    cta.type = 'button'; cta.innerHTML = `<span></span>${icon('M9 6l6 6-6 6')}`; cta.firstChild.textContent = p.cta || 'Open'; cta.onclick = () => open(p);
+    text.append(el('span', 'ptag', `${p.sport} · ${p.tag}`), el('h3', 'ptitle', p.title), el('p', null, p.blurb)); side.append(facts, cta); cap.append(text, side); caps.append(cap);
+    const d = el('button'); d.type = 'button'; d.setAttribute('aria-label', `Show ${p.title}`); d.onclick = () => { let k = ((i - cur) % n + n) % n; if (k > n / 2) k -= n; turn(k, true); }; dots.append(d);
+    return b;
   });
-  const step = dir => track.scrollBy({ left: dir * (track.firstElementChild.offsetWidth + 14), behavior: 'smooth' });
-  $('#premPrev').onclick = () => step(-1); $('#premNext').onclick = () => step(1);
-  const sync = () => {
-    const max = track.scrollWidth - track.clientWidth, w = track.firstElementChild.offsetWidth + 14;
-    const cur = track.scrollLeft >= max - 4 && max > 0 ? Math.max(Math.round(track.scrollLeft / w), [...track.children].findIndex(c => c.offsetLeft - track.offsetLeft >= track.scrollLeft - 4)) : Math.round(track.scrollLeft / w);
-    [...dots.children].forEach((d, i) => d.setAttribute('aria-current', String(i === cur)));
-    $('#premPrev').disabled = track.scrollLeft < 4; $('#premNext').disabled = track.scrollLeft > max - 4;
-    const fits = max < 4; $('#premPrev').hidden = $('#premNext').hidden = dots.hidden = fits;
+  const paint = () => slides.forEach((b, i) => {
+    const d = place[i], p = items[i];
+    b.style.setProperty('--d', d); b.classList.toggle('is-cur', d === 0); b.classList.toggle('is-near', Math.abs(d) === 1);
+    b.tabIndex = d === 0 ? 0 : -1; b.setAttribute('aria-label', d === 0 ? `${p.cta || 'Open'}: ${p.title}` : `Show ${p.title}`);
+    if (d !== 0 && b.clip) b.clip.classList.remove('play');
+    caps.children[i].classList.toggle('on', d === 0); dots.children[i].setAttribute('aria-current', String(d === 0));
+  });
+  // move a slide to a new place without the glide (it is out of sight when this happens)
+  const jump = (i, d) => { if (place[i] === d) return; const b = slides[i]; place[i] = d; b.classList.add('snap'); b.style.setProperty('--d', d); void b.offsetWidth; b.classList.remove('snap'); };
+  let settle = 0;
+  function turn(k, byUser) {
+    if (!k || n < 2) return;
+    if (byUser) setAuto(false);
+    const dir = Math.sign(k); slides.forEach((_, i) => jump(i, fold(place[i], dir))); // incoming slides line up on the side they arrive from
+    place.forEach((d, i) => { place[i] = d - k; }); cur = ((cur + k) % n + n) % n; paint();
+    clearTimeout(settle); settle = setTimeout(() => slides.forEach((_, i) => jump(i, fold(place[i], 1))), 600);
+    caps.setAttribute('aria-live', byUser ? 'polite' : 'off');
+    playClip(); arm();
+  }
+  function playClip() {
+    const b = slides[cur], c = b.clip; if (!c || c.dataset.bad || calm.matches || !seen) return;
+    const start = () => { if (slides[cur] !== b) return; c.classList.remove('play'); void c.offsetWidth; c.classList.add('play'); };
+    if (c.dataset.ok) return start();
+    if (c.dataset.loading) return; c.dataset.loading = '1';
+    const im = new Image(); im.onload = () => { c.style.backgroundImage = `url("${im.src}")`; c.dataset.ok = '1'; start(); }; im.onerror = () => { c.dataset.bad = '1'; }; im.src = c.dataset.src;
+  }
+  // turning by itself: only on the hub, in view, with nobody pointing at it
+  function arm() { clearTimeout(timer); if (auto && !held && seen && !document.hidden) timer = setTimeout(() => { if (route === 'hub') turn(1); }, 7200); }
+  function setAuto(on) {
+    auto = on && n > 1; arm(); playBtn.hidden = n < 2;
+    playBtn.setAttribute('aria-label', auto ? 'Pause the carousel' : 'Play the carousel');
+    playBtn.firstElementChild.innerHTML = auto ? '<path d="M7 5h4v14H7zM13 5h4v14h-4z"/>' : '<path d="M8 5.5v13l11-6.5z"/>';
+  }
+  playBtn.onclick = () => { held = false; setAuto(!auto); if (auto) playClip(); }; // pressing play means go, even while the pointer or focus is still on the carousel
+  $('#premPrev').onclick = () => turn(-1, true); $('#premNext').onclick = () => turn(1, true);
+  $('#premPrev').hidden = $('#premNext').hidden = dots.hidden = n < 2;
+  box.addEventListener('keydown', e => { if (e.key === 'ArrowLeft') turn(-1, true); else if (e.key === 'ArrowRight') turn(1, true); });
+  const hold = on => { held = on; arm(); };
+  box.addEventListener('pointerenter', () => hold(true)); box.addEventListener('pointerleave', () => hold(false));
+  box.addEventListener('focusin', () => hold(true)); box.addEventListener('focusout', () => hold(false));
+  document.addEventListener('visibilitychange', arm);
+  new IntersectionObserver(es => { const now = es[0].isIntersecting; if (now && !seen) { seen = true; playClip(); } seen = now; arm(); }, { threshold: 0.5 }).observe(stage);
+  // swipe or drag sideways to turn; a sideways two-finger scroll does the same
+  let px = null, dx = 0;
+  stage.addEventListener('pointerdown', e => { if (e.button || e.target.closest('.premarrow')) return; px = e.clientX; dx = 0; dragged = false; });
+  stage.addEventListener('pointermove', e => {
+    if (px == null) return; dx = e.clientX - px;
+    if (!dragged && Math.abs(dx) > 8) { dragged = true; stage.classList.add('drag'); try { stage.setPointerCapture(e.pointerId); } catch { } }
+    if (dragged) stage.style.setProperty('--drag', dx + 'px');
+  });
+  const drop = () => {
+    if (px == null) return; px = null; stage.classList.remove('drag'); stage.style.removeProperty('--drag');
+    if (dragged && Math.abs(dx) > 48) turn(dx < 0 ? 1 : -1, true);
+    setTimeout(() => { dragged = false; }, 0); // the click that ends a drag must not open the sim
   };
-  track.addEventListener('scroll', sync, { passive: true }); new ResizeObserver(sync).observe(track); sync();
+  stage.addEventListener('pointerup', drop); stage.addEventListener('pointercancel', drop);
+  let wsum = 0, wlock = 0;
+  stage.addEventListener('wheel', e => {
+    if (Math.abs(e.deltaX) <= Math.abs(e.deltaY)) return; e.preventDefault();
+    const now = performance.now(); if (now < wlock) { wsum = 0; return; }
+    wsum += e.deltaX; if (Math.abs(wsum) > 50) { turn(wsum > 0 ? 1 : -1, true); wsum = 0; wlock = now + 800; }
+  }, { passive: false });
+  carousel.wake = () => { arm(); };
+  paint(); setAuto(auto);
 }
 $('#goGolf').onclick = () => go('golf');
 $('#goBuild').onclick = () => go('build');
@@ -576,7 +650,7 @@ function onTime(t) {
     if (S.tab === 'shot' && route === 'golf-swing') { const done = t >= golf.impactT + golf.shot.restT - 0.05; if (done !== S.shotShown) { S.shotShown = done; renderSwingPanel(); } }
   }
   if (active === 'video') vid.onTime(t);
-  if (active === 'spec' && route.startsWith('sim-')) {
+  if (active === 'spec' && (route.startsWith('sim-') || route.startsWith('premier-'))) {
     const h = $('#simHud'); const m = bar.currentMark(); h.textContent = ''; h.append(el('b', null, m ? m.label : spec.spec.title)); h.append(el('div', null, speedName()));
   }
 }
@@ -584,7 +658,8 @@ function onTime(t) {
 // ---------- build with Claude ----------
 let samplePromise = null, abortCtl = null;
 function sampler() { if (!samplePromise) samplePromise = (window.claude && window.claude.use) ? window.claude.use('sample').catch(() => null) : Promise.resolve(null); return samplePromise; }
-const EXAMPLES = [['🏀', 'Basketball jump shot from the free-throw line'], ['🏈', 'Quarterback throwing a football, three-step drop and a 20-yard pass'], ['🏊', 'Freestyle swimming stroke, one full cycle'], ['⚽', 'Soccer penalty kick, right-footed, placed low left'], ['⚾', 'Baseball pitch, four-seam fastball'], ['🏐', 'Volleyball spike approach and hit'], ['🏃', 'Sprint start out of the blocks'],
+// Example requests: none repeats a premier sim, and several are everyday jobs rather than sports.
+const EXAMPLES = [['🏈', 'Quarterback throwing a football, three-step drop and a 20-yard pass'], ['🏊', 'Freestyle swimming stroke, one full cycle'], ['⚽', 'Soccer penalty kick, right-footed, placed low left'], ['🏐', 'Volleyball spike approach and hit'], ['🏃', 'Sprint start out of the blocks'],
   ['🔨', 'Driving a nail with a framing hammer'], ['📦', 'Lifting a heavy box from the floor with a safe back'], ['❄️', 'Shoveling snow without straining the back'], ['🖌️', 'Rolling paint onto a wall with a long-handled roller']];
 function showBuild() {
   clock.pause(); useScene('spec');
@@ -622,27 +697,109 @@ $('#askBtn').onclick = async () => {
 $('#askRawBtn').onclick = async () => { if (!lastFail) return; $('#askRawBtn').textContent = (await copyText(JSON.stringify(lastFail, null, 1))) ? 'Copied' : 'Copying is blocked in this view'; };
 $('#stopBtn').onclick = () => abortCtl && abortCtl.abort();
 
-function showPremier(id) { showSim(null, PREMIER_SPECS[id], id); }
-function showSim(i, s = S.sims[i], premier = null) {
+// ---------- premier sims: the same tabbed panel as the Golf Swing Lab ----------
+// A premier entry's `panel` (see lib/panel.js) supplies the Setup checklist, the Positions and the
+// detail tab. Without one, the spec's own summary and moments fill Setup and Positions.
+const premierEntry = id => PREMIER.find(p => p.id === id);
+function premierPositions(id) {
+  const e = premierEntry(id), s = PREMIER_SPECS[id];
+  const own = e && e.panel && e.panel.positions;
+  return own && own.length ? own : s.moments.map(m => ({ t: m.t, name: m.label, note: m.note, measures: [] }));
+}
+function cutTo(cam) { // a preset name, or a close-up {pos, target}
+  if (!cam) return;
+  if (typeof cam === 'string') { if (stage.presets[cam]) { curCam = cam; stage.goTo(cam); } }
+  else if (Array.isArray(cam.pos) && Array.isArray(cam.target)) { stage.presets._cut = { label: 'Close-up', pos: cam.pos, target: cam.target }; curCam = null; stage.goTo('_cut'); }
+  $('#simCams')._sync && $('#simCams')._sync();
+}
+let premierEntered = null;
+const premierCam = s => stage.presets.best ? 'best' : s.camera.view; // a sim can name its own opening angle
+function showPremier(id, pos) {
+  const s = PREMIER_SPECS[id];
+  useScene('spec'); mountStage('sim'); $('#barSlot2').append(bar.el);
+  if (spec.spec !== s) spec.load(s);
+  clock.setRange(0, s.duration); bar.setWarp(spec.warp());
+  bar.setMarks(premierPositions(id).map(p => ({ t: p.t, label: p.name, short: p.name.length > 12 ? p.name.slice(0, 11) + '…' : p.name, kind: 'major', note: p.note })));
+  camRow($('#simCams'), [...(stage.presets.best ? ['best'] : []), 'side', 'right', 'front', 'behind', 'overhead'], false);
+  if (premierEntered !== id) { // first time in: play from the top at real speed. Tabs and positions keep the clock where it is.
+    premierEntered = id; S.ptab = 'setup';
+    curCam = premierCam(s); stage.goTo(curCam, { instant: true });
+    if (pos == null) { clock.seek(0); clock.setSpeed(1); clock.play(); }
+  }
+  $('#simCams')._sync();
+  if (pos != null) {
+    const p = premierPositions(id)[pos];
+    clock.pause(); clock.seek(p.t); cutTo(p.cam);
+    renderPremierPosition(id, pos);
+  } else renderPremierPanel(id);
+}
+function renderPremierPanel(id) {
+  const s = PREMIER_SPECS[id], e = premierEntry(id), panel = e.panel || {};
+  const p = $('#simPanel'); p.textContent = '';
+  const head = el('div'); head.append(el('span', 'eyebrow', `${s.sport} · Premier`), el('h2', null, s.title)); p.append(head);
+  const tabs = el('div', 'tabs'); tabs.setAttribute('role', 'tablist');
+  const body = el('div'); body.id = 'ptabBody';
+  const list = [['setup', 'Setup'], ['positions', 'Positions'], ...(panel.detail ? [['detail', panel.detail.label || 'Detail']] : []), ['ask', 'Ask Claude']];
+  if (!list.some(([k]) => k === S.ptab)) S.ptab = 'setup';
+  list.forEach(([k, lab]) => {
+    const b = el('button', null, lab); b.type = 'button'; b.setAttribute('role', 'tab'); b.setAttribute('aria-selected', String(S.ptab === k));
+    b.onclick = () => { S.ptab = k; renderPremierPanel(id); $('#simPanel').scrollTop = 0; }; tabs.append(b);
+  });
+  p.append(tabs, body);
+  if (S.ptab === 'setup') {
+    if (s.summary) body.append(el('p', null, s.summary));
+    if (panel.setup && panel.setup.length) body.append(renderRows(panel.setup));
+    if (panel.sources && panel.sources.length) body.append(renderSources(panel.sources));
+    else if (s.sources.length) body.append(el('p', 'note', 'Based on: ' + s.sources.join('; ')));
+    if (panel.assumptions) body.append(el('p', 'note', panel.assumptions));
+    body.append(el('p', 'note', 'Premier example: hand-checked against the sources above. You can ask Claude anything about it; the sim itself stays as it is and nothing you ask is saved.'));
+    body.style.cssText = 'display:flex;flex-direction:column;gap:12px';
+  } else if (S.ptab === 'positions') {
+    body.append(renderPositions(premierPositions(id), i => go(`premier-${id}-pos-${i + 1}`)));
+    body.append(el('p', 'note', 'Open a position to freeze it and see the numbers. Shift + arrow keys also jump between positions.'));
+  } else if (S.ptab === 'detail') {
+    renderBlocks(body, panel.detail.blocks, { seek: (t, cam) => { clock.pause(); clock.seek(t); cutTo(cam); } });
+  } else { const c = premierChat(); c.setKey('premier-' + id); body.append(c.el); }
+  const row = el('div', 'btnrow');
+  const again = el('button', 'btn cta'); again.type = 'button'; again.innerHTML = icon('M12 5a7 7 0 1 1-6.6 4.7') + 'Play from the start';
+  again.onclick = () => { curCam = premierCam(s); stage.goTo(curCam); $('#simCams')._sync(); clock.seek(0); clock.setSpeed(1); clock.play(); };
+  const slow = el('button', 'btn'); slow.type = 'button'; slow.textContent = 'Watch at ¼ speed'; slow.onclick = () => { clock.seek(0); clock.setSpeed(0.25); clock.play(); };
+  row.append(again, slow); p.append(row);
+}
+function renderPremierPosition(id, i) {
+  const s = PREMIER_SPECS[id], ps = premierPositions(id), m = ps[i];
+  const p = $('#simPanel'); p.textContent = ''; p.scrollTop = 0;
+  const head = el('div'); head.append(el('span', 'eyebrow', s.title), el('h2', null, `${i + 1}. ${m.name}`)); p.append(head);
+  if (m.note) p.append(el('p', null, m.note));
+  if (m.measures && m.measures.length) p.append(renderRows(m.measures.map(([k, v]) => ({ k, v }))));
+  const row = el('div', 'btnrow');
+  const prev = el('button', 'btn'); prev.type = 'button'; prev.innerHTML = icon('M15 18l-6-6 6-6') + 'Previous'; prev.disabled = i <= 0; prev.onclick = () => go(`premier-${id}-pos-${i}`);
+  const next = el('button', 'btn'); next.type = 'button'; next.innerHTML = 'Next' + icon('M9 6l6 6-6 6'); next.disabled = i >= ps.length - 1; next.onclick = () => go(`premier-${id}-pos-${i + 2}`);
+  const play = el('button', 'btn cta'); play.type = 'button'; play.textContent = 'Play from here'; play.onclick = () => { clock.setSpeed(0.25); clock.play(); };
+  row.append(prev, next, play); p.append(row);
+  p.append(el('p', 'kbd', 'Back returns to the full motion. Drag the 3D view to see this position from any side.'));
+  const c = premierChat(); c.setKey('premier-' + id); p.append(c.el);
+}
+function showSim(i) {
+  const s = S.sims[i];
   useScene('spec'); mountStage('sim'); $('#barSlot2').append(bar.el);
   if (spec.spec !== s) spec.load(s);
   clock.setRange(0, s.duration); bar.setWarp(spec.warp()); bar.setMarks(spec.marks());
   const best = stage.presets.best ? ['best'] : []; // a sim can name its own opening angle
   camRow($('#simCams'), [...best, 'side', 'right', 'front', 'behind', 'overhead'], false);
-  curCam = best[0] || (premier ? s.camera.view : openSide(s)); stage.goTo(curCam, { instant: true }); $('#simCams')._sync(); // premier views are chosen by hand; a Claude-built side view opens on the athlete's chest side
+  curCam = best[0] || openSide(s); stage.goTo(curCam, { instant: true }); $('#simCams')._sync(); // a Claude-built side view opens on the athlete's chest side
   clock.seek(0); clock.setSpeed(1); clock.play();
-  if (S.openView && !premier) { applyView(S.openView); S.openView = null; }
+  if (S.openView) { applyView(S.openView); S.openView = null; }
   const p = $('#simPanel'); p.textContent = '';
-  const head = el('div'); head.append(el('span', 'eyebrow', premier ? `${s.sport} · Premier` : s.sport || 'Sim'), el('h2', null, s.title)); p.append(head);
+  const head = el('div'); head.append(el('span', 'eyebrow', s.sport || 'Sim'), el('h2', null, s.title)); p.append(head);
   if (s.summary) p.append(el('p', null, s.summary));
   const ul = el('ul', 'pos');
   s.moments.forEach(m => { const li = el('li'); const b = el('button'); b.type = 'button'; b.append(el('span', 'pid', `${m.t.toFixed(2)}s`), el('span', 'pn', m.label), el('span')); const note = el('p', 'note', m.note); b.onclick = () => { clock.pause(); clock.seek(m.t); }; li.append(b, note); ul.append(li); });
   if (s.moments.length) { p.append(el('h3', null, 'Key moments')); p.append(ul); }
   if (s.sources.length) p.append(el('p', 'note', 'Based on: ' + s.sources.join('; ')));
-  if (premier) p.append(el('p', 'note', 'Premier example: hand-checked against the sources above. You can ask Claude anything about it; the sim itself stays as it is and nothing you ask is saved.'));
-  else p.append(el('p', 'note', (i === 0 ? 'This example is one unedited Build with Claude answer, so it shows what you can expect. ' : '') + 'Built by Claude from its own knowledge. Treat the numbers as a well-informed sketch, not measured data.'));
-  if (!premier) p.append(exportBox(i));
-  const c = premier ? premierChat() : simChat(); c.setKey(premier ? 'premier-' + premier : 'sim-' + i); p.insertBefore(c.el, p.children[s.summary ? 2 : 1] || null);
+  p.append(el('p', 'note', (i === 0 ? 'This example is one unedited Build with Claude answer, so it shows what you can expect. ' : '') + 'Built by Claude from its own knowledge. Treat the numbers as a well-informed sketch, not measured data.'));
+  p.append(exportBox(i));
+  const c = simChat(); c.setKey('sim-' + i); p.insertBefore(c.el, p.children[s.summary ? 2 : 1] || null);
 }
 
 // ---------- export / import (debugging a sim that looks wrong) ----------
@@ -754,12 +911,12 @@ function simChat() {
 
 // Premier specs: questions only. No onSim, canEdit is false, and nothing is written to storage.
 let _premChat = null;
-const curPremier = () => (route.match(/^premier-([\w-]+)$/) || [])[1] || null;
+const curPremier = () => (route.match(/^premier-([\w-]+?)(?:-pos-\d+)?$/) || [])[1] || null;
 function premierChat() {
   if (!_premChat) _premChat = new SimChat({ sampler, canEdit: () => false, now: simNow,
     readOnlyNote: 'This is a curated, researched example and cannot be changed from chat. If the viewer wants a different version of the motion, tell them to go back to the hub and use "Build a sim with Claude".',
     context: () => { const id = curPremier(), p = PREMIER.find(x => x.id === id), s = PREMIER_SPECS[id];
-      return `A premier (hand-researched, read-only) sim: "${s.title}" (${s.sport}). Duration ${s.duration} s. The viewer is at ${simNow()}.\nSources it was checked against: ${s.sources.join('; ')}\nSIM JSON (joint angles in degrees, positions in metres):\n${JSON.stringify(p.spec)}`; },
+      return `A premier (hand-researched, read-only) sim: "${s.title}" (${s.sport}). Duration ${s.duration} s. The viewer is at ${simNow()}.\nSources it was checked against: ${s.sources.join('; ')}\nWHAT THE SIDE PANEL TELLS THE VIEWER\n${panelText(p.panel) || '(summary and key moments only)'}\nSIM JSON (joint angles in degrees, positions in metres):\n${JSON.stringify(p.spec)}`; },
     suggestions: () => ['What should I notice at this moment?', 'Where does the power come from?', 'What do most amateurs get wrong here?'] });
   return _premChat;
 }
