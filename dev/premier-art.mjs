@@ -7,6 +7,7 @@ const root = path.resolve(path.dirname(url.fileURLToPath(import.meta.url)), '..'
 const SHOTS = [
   ['golf', 'golf-swing', 0.8, [3.4, 1.25, 2.2], [0.25, 0.95, 0]],
   ['tennis-serve', 'premier-tennis-serve', 1.565, [-4.7, 1.1, -3.3], [-0.35, 1.62, 0.5]],
+  ['baseball-fastball', 'premier-baseball-fastball', 1.765, [-3.5, 0.95, 2.9], [-0.25, 1.05, 1.05]],
   ['basketball-jump-shot', 'premier-basketball-jump-shot', 1.0, [-4.3, 1.5, -2.6], [-0.1, 1.95, 1.3]],
 ];
 const only = process.argv[2];

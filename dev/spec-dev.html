@@ -1,0 +1,27 @@
+<!doctype html><html><head><meta charset="utf-8"><style>html,body{margin:0;height:100%;background:#222}#v{width:100vw;height:100vh}</style></head><body><div id="v"></div>
+<script type="module">
+// Dev page for sim specs: loads one spec into the spec player with no app chrome, so a script can
+// seek, place the camera anywhere and read joint positions. Used by dev/spec-sheet.mjs.
+import { Stage, THREE } from '../lib/stage.js';
+import { SpecScene, sanitizeSpec } from '../lib/specplayer.js';
+const st = new Stage(document.getElementById('v'), { preserve: true });
+const sc = new SpecScene(st);
+const V = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z);
+window.loadModule = async (path, name) => { const m = await import(path + '?' + Date.now()); const raw = name ? m[name] : (m.default || Object.values(m).find(v => v && v.keyframes)); return window.load(raw); };
+window.load = raw => { const s = sanitizeSpec(raw); sc.load(s); window.spec = s; return { duration: s.duration, moments: s.moments.map(m => [m.label, m.t]) }; };
+// cam: preset name, or "x,y,z>tx,ty,tz"
+window.show = (t, cam) => { sc.update(t); if (cam) { if (cam.includes('>')) { const [p, q] = cam.split('>').map(a => a.split(',').map(Number)); st.goTo({ pos: p, target: q }, { instant: true }); } else st.goTo(cam, { instant: true }); st.controls.update(); } st.renderer.render(st.scene, st.camera); };
+window.probe = t => { sc.update(t); sc.fig.root.updateMatrixWorld(true); const o = {}; const r = v => v.toArray().map(x => +x.toFixed(3));
+  for (const n of ['pelvis', 'chest', 'head', 'shoulderL', 'shoulderR', 'elbowL', 'elbowR', 'wristL', 'wristR', 'hipL', 'hipR', 'kneeL', 'kneeR', 'ankleL', 'ankleR']) o[n] = r(sc.fig.j[n].getWorldPosition(V()));
+  for (const s of ['L', 'R']) { o['toe' + s] = r(sc.fig.j['ankle' + s].localToWorld(V(0, -0.075, 0.2))); o['heel' + s] = r(sc.fig.j['ankle' + s].localToWorld(V(0, -0.075, -0.07))); o['hand' + s] = r(sc.fig.j['wrist' + s].localToWorld(V(0, -0.09, 0.03))); }
+  if (sc.ball) o.ball = r(sc.ball.position); return o; };
+// shoulder [flex, abduct] that points the upper arm along a world direction at time t (authoring aid)
+window.armFor = (t, side, d) => { sc.update(t); const q = sc.fig.j.chest.getWorldQuaternion(new THREE.Quaternion()).invert(), v = V(...d).normalize().applyQuaternion(q); return [Math.asin(v.z) * 57.3, Math.atan2(side === 'R' ? -v.x : v.x, -v.y) * 57.3].map(Math.round); };
+// try a shoulder [flex, abduct, twist] and elbow flex at time t without editing the spec: returns where the elbow and hand end up
+window.tryArm = (t, side, sh, el) => { sc.update(t); const j = sc.fig.j, s = side === 'L' ? 1 : -1, D = Math.PI / 180, r = v => v.toArray().map(x => +x.toFixed(3));
+  j['shoulder' + side].rotation.set(-sh[0] * D, s * sh[2] * D, s * sh[1] * D); j['elbow' + side].rotation.set(-el * D, 0, 0); sc.fig.root.updateMatrixWorld(true);
+  const S = j['shoulder' + side].getWorldPosition(V()), E = j['elbow' + side].getWorldPosition(V()), W = j['wrist' + side].getWorldPosition(V()), Hd = j['wrist' + side].localToWorld(V(0, -0.09, 0.03));
+  return { upper: r(E.clone().sub(S).normalize()), fore: r(W.clone().sub(E).normalize()), hand: r(Hd) }; };
+Object.assign(window, { st, sc, THREE });
+document.title = 'ready';
+</script></body></html>
