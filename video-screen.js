@@ -13,7 +13,6 @@ const STORE_KEY = 'sf.video.v1';
 const VIDEO_MAX_MB = 150; // bigger clips are not kept on the device
 
 // The last video, kept on this device only (IndexedDB), so it is still there on a revisit.
-// Samples are stored as their path, uploads as the file itself.
 const vidDB = {
   open() { return new Promise((res, rej) => { const r = indexedDB.open('sf-video', 1); r.onupgradeneeded = () => r.result.createObjectStore('clips'); r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error); }); },
   async run(mode, fn) { const db = await this.open(); return new Promise((res, rej) => { const tx = db.transaction('clips', mode); const r = fn(tx.objectStore('clips')); tx.oncomplete = () => { db.close(); res(r && r.result); }; tx.onerror = tx.onabort = () => { db.close(); rej(tx.error); }; }); },
@@ -41,7 +40,7 @@ const WHY = {
 export function initVideo(ctx) {
   const { $, el, chip, go, stage, golf, clock, bar, camRow, mountStage, store, sampler } = ctx;
   const S = {
-    view: 'face', lefty: false, club: '7i', speed: 1, file: null, url: null, sampleName: null,
+    view: 'face', lefty: false, club: '7i', speed: 1, file: null, url: null,
     a: null, tab: 'faults', busy: null, review: null, reviewBusy: null, layout: 'side', paths: true, pip: true,
   };
   Object.assign(S, store.get('sf.video.prefs', {}), { file: null, url: null });
@@ -53,11 +52,11 @@ export function initVideo(ctx) {
   // ---------- upload screen ----------
   const preview = $('#vidPreview');
   function savePrefs() { store.set('sf.video.prefs', { view: S.view, lefty: S.lefty, club: S.club, speed: S.speed, layout: S.layout, paths: S.paths, pip: S.pip }); }
-  function setFile(file, url, sampleName) {
+  function setFile(file, url) {
     if (S.url && S.url.startsWith('blob:') && S.url !== url) URL.revokeObjectURL(S.url);
-    S.file = file; S.url = url; S.sampleName = sampleName || null; if (!sampleName) S.samplePath = null;
+    S.file = file; S.url = url;
     preview.src = url; preview.hidden = false; $('#vidDropHint').hidden = true;
-    $('#vidFileName').textContent = sampleName ? `Sample: ${sampleName}` : file ? `${file.name} · ${(file.size / 1e6).toFixed(1)} MB` : '';
+    $('#vidFileName').textContent = file ? `${file.name} · ${(file.size / 1e6).toFixed(1)} MB` : '';
     buildUploadUI();
   }
   $('#vidFile').addEventListener('change', e => { const f = e.target.files[0]; if (f) setFile(f, URL.createObjectURL(f)); });
@@ -65,17 +64,6 @@ export function initVideo(ctx) {
   drop.addEventListener('dragover', e => { e.preventDefault(); drop.classList.add('over'); });
   drop.addEventListener('dragleave', () => drop.classList.remove('over'));
   drop.addEventListener('drop', e => { e.preventDefault(); drop.classList.remove('over'); const f = e.dataTransfer.files[0]; if (f && f.type.startsWith('video/')) setFile(f, URL.createObjectURL(f)); });
-  async function loadSample(name, path, view) {
-    const st = $('#vidStatus'); st.className = 'status'; st.textContent = 'Loading the sample…';
-    try {
-      // fetch as a blob: a blob URL can always seek frame by frame
-      const blob = await (await fetch(new URL(path, location.href))).blob();
-      S.view = view; S.lefty = false; S.speed = 1; S.club = '7i';
-      setFile(null, URL.createObjectURL(blob), name); S.samplePath = path; st.textContent = '';
-    } catch (e) { st.className = 'status err'; st.textContent = 'The sample did not load.'; }
-  }
-  $('#vidSampleFace').onclick = () => loadSample('face-on, sways off the ball', 'samples/face-sway.webm', 'face');
-  $('#vidSampleDtl').onclick = () => loadSample('down the line, early extension', 'samples/dtl-ee.webm', 'dtl');
 
   function buildUploadUI() {
     const vc = $('#vidViewChips'); vc.textContent = '';
@@ -118,7 +106,7 @@ export function initVideo(ctx) {
       const track = cleanTrack(raw);
       if (S.speed !== 1) { track.frames.forEach(f => { f.t /= S.speed; }); track.fps *= S.speed; track.duration /= S.speed; }
       const a = analyse({ track, view: S.view, lefty: S.lefty, club: S.club, speed: S.speed, videoT0: t0 });
-      a.videoUrl = S.url; a.title = S.sampleName ? `Sample: ${S.sampleName}` : (S.file ? S.file.name : 'Your swing');
+      a.videoUrl = S.url; a.title = S.file ? S.file.name : 'Your swing';
       S.a = a; S.review = null; persist(a); saveVideo(a);
       say(''); prog.hidden = true;
       go('golf-video-play');
@@ -175,8 +163,7 @@ export function initVideo(ctx) {
   async function saveVideo(a) {
     a.videoKept = false; a.videoNote = '';
     try {
-      if (S.samplePath) await vidDB.put({ path: S.samplePath, title: a.title });
-      else if (S.file && S.file.size <= VIDEO_MAX_MB * 1e6) await vidDB.put({ blob: S.file, type: S.file.type, title: a.title });
+      if (S.file && S.file.size <= VIDEO_MAX_MB * 1e6) await vidDB.put({ blob: S.file, type: S.file.type, title: a.title });
       else { await vidDB.del(); if (S.file) a.videoNote = `This video is over ${VIDEO_MAX_MB} MB, so it is not kept for your next visit.`; return; }
       a.videoKept = true;
     } catch (e) { console.warn('video not saved', e); a.videoNote = 'This browser would not keep the video for your next visit.'; }
@@ -185,7 +172,7 @@ export function initVideo(ctx) {
   async function loadSavedVideo(a) {
     try {
       const v = await vidDB.get(); if (!v || S.a !== a) return;
-      const blob = v.blob || (v.path ? await (await fetch(new URL(v.path, location.href))).blob() : null);
+      const blob = v.blob || null;
       if (!blob || S.a !== a) return;
       a.videoUrl = URL.createObjectURL(blob); a.videoKept = true;
       if (ctx.route().startsWith('golf-video-')) { optionRow(); renderSide(); update(clock.t); }
