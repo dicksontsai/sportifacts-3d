@@ -23,8 +23,8 @@ import { PREMIER_BASKETBALL_PANEL } from './basketball-jump-shot-panel.js';
 
 export const PREMIER = [
   { id: 'golf', route: 'golf', sport: 'Golf', title: 'Golf Swing Lab', tag: 'Fully researched', img: 'sims/premier/art/golf.jpg',
-    blurb: 'Every club, lie and slope, with ball flight fitted to TrackMan Tour data and chance-calibrated outcomes.',
-    facts: ['15 clubs', 'P1 to P10 positions', 'Tour Tempo 3:1'], cta: 'Open the lab', art: 'golf' },
+    blurb: 'Every club, lie and slope, with ball flight fitted to tour launch monitor averages and chance-calibrated outcomes. Sources are listed in the lab.',
+    facts: ['15 clubs', 'P1 to P10 positions', '3:1 tempo'], cta: 'Open the lab', art: 'golf' },
   { id: 'tennis-serve', spec: PREMIER_TENNIS_SERVE, sport: 'Tennis', title: 'The flat first serve', tag: 'Researched', img: 'sims/premier/art/tennis-serve.jpg',
     blurb: 'A 200 km/h serve down the T: knee bend, trophy position, racket drop and a leap up into contact, staged with the 8-stage serve model from sports medicine.',
     facts: ['8 stages', 'Contact 2.72 m up', 'Real ball flight'], cta: 'Watch the serve', art: 'tennis',

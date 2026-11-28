@@ -35,7 +35,9 @@ Sportifacts is MIT licensed (`LICENSE`). It is built on three.js (MIT), MediaPip
 
 ## Golf model in one paragraph
 
-Hands and club ride a tilted swing plane through the target line and the golfer's hub. At address and impact the hands are solved so the clubhead meets the ball from the body pose at that moment, so posture, ball position and lie all change the motion consistently. Timing follows Tour Tempo (3:1, about 0.80 s back and 0.27 s down). Ball flight integrates drag and Magnus lift fitted to TrackMan PGA Tour launch data; every shot is a chance roll on face, path, speed and strike, calibrated to Tour stats (about 60% fairways, about 27 ft from 150-175 yd, 5 ft putts about 77%).
+Hands and club ride a tilted swing plane through the target line and the golfer's hub. At address and impact the hands are solved so the clubhead meets the ball from the body pose at that moment, so posture, ball position and lie all change the motion consistently. Timing follows a 3:1 backswing to downswing ratio (about 0.80 s back and 0.27 s down). Ball flight integrates drag and Magnus lift fitted to tour launch monitor averages; every shot is a chance roll on face, path, speed and strike, calibrated to tour stats (about 60% fairways, about 27 ft from 150-175 yd, 5 ft putts about 77%).
+
+Every borrowed number and piece of setup guidance is traced to a full reference in `SOURCES` in `sims/golf/data.js` (author, title, publisher, date, link). The page shows the same list under Sources on the golf setup screen, and Ask Claude is given it. When you add or change a number, add or update its entry; say so in the comment when a value is our own estimate.
 
 ## Adding a sport
 
