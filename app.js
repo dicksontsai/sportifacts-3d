@@ -4,7 +4,8 @@
 import { Stage, THREE } from './lib/stage.js';
 import { Clock } from './lib/timeline.js';
 import { PlaybackBar } from './lib/playback.js';
-import { SpecScene, sanitizeSpec, specPrompt } from './lib/specplayer.js';
+import { SpecScene, sanitizeSpec, specPrompt, SPEC_FORMAT } from './lib/specplayer.js';
+import { SimChat } from './lib/chat.js';
 import { GolfScene } from './sims/golf/scene.js';
 import { CLUBS, TERRAINS, SLOPES, SEVERITY, PLAYERS, PUTT_FT, POSITIONS, CLUB_SETUP, SLOPE_SETUP, clubById, terrainById, YD, IN } from './sims/golf/data.js';
 import { odds, baseLaunch, expected } from './sims/golf/physics.js';
@@ -25,6 +26,7 @@ const bar = new PlaybackBar($('#barSlot'), clock, {
   format: (t, m) => (m ? (m.short || m.id || m.label) + ' · ' : '') + `${t.toFixed(2)}s` // fixed width: a changing label must never resize the scrubber mid-drag
 });
 let active = null; // 'golf' | 'spec'
+window.__sf = { seek: t => { clock.pause(); clock.seek(t); } }; // test hook (dev screenshots)
 let lastT = -1;
 stage.onFrame(dt => {
   clock.tick(dt);
@@ -226,7 +228,7 @@ function renderSwingPanel() {
   const head = el('div'); head.append(el('span', 'eyebrow', 'The ideal swing for'), el('h2', null, setupLabel())); p.append(head);
   const tabs = el('div', 'tabs'); tabs.setAttribute('role', 'tablist');
   const body = el('div'); body.id = 'tabBody';
-  [['setup', 'Setup'], ['positions', 'Positions'], ['shot', 'Shot']].forEach(([id, lab]) => {
+  [['setup', 'Setup'], ['positions', 'Positions'], ['shot', 'Shot'], ['ask', 'Ask Claude']].forEach(([id, lab]) => {
     const b = el('button', null, lab); b.type = 'button'; b.setAttribute('role', 'tab'); b.setAttribute('aria-selected', String(S.tab === id));
     b.onclick = () => { S.tab = id; renderSwingPanel(); }; tabs.append(b);
   });
@@ -234,6 +236,7 @@ function renderSwingPanel() {
   if (S.tab === 'setup') renderSetupTab(body);
   if (S.tab === 'positions') renderPositionsTab(body);
   if (S.tab === 'shot') renderShotTab(body);
+  if (S.tab === 'ask') { const c = golfChat(); c.setKey(setupKey()); body.append(c.el); }
   const row = el('div', 'btnrow');
   const again = el('button', 'btn cta'); again.type = 'button'; again.innerHTML = icon('M12 5a7 7 0 1 1-6.6 4.7') + 'Hit another';
   again.title = 'Same setup, a new chance roll for the outcome';
@@ -317,6 +320,7 @@ function renderPosition(id) {
   const play = el('button', 'btn cta'); play.type = 'button'; play.textContent = 'Play from here'; play.onclick = () => { clock.setSpeed(0.25); clock.play(); };
   row.append(prev, next, play); p.append(row);
   p.append(el('p', 'kbd', 'Back returns to the full swing. Drag the 3D view to see this position from any side.'));
+  const c = golfChat(); c.setKey(setupKey()); p.append(c.el);
 }
 function positionExtra(id) {
   const P = golf.sw.P, c = P.club;
@@ -454,6 +458,60 @@ function showSim(i) {
   if (s.moments.length) { p.append(el('h3', null, 'Key moments')); p.append(ul); }
   if (s.sources.length) p.append(el('p', 'note', 'Based on: ' + s.sources.join('; ')));
   if (i > 0) p.append(el('p', 'note', 'Built by Claude from its own knowledge. Treat the numbers as a well-informed sketch, not measured data.'));
+  const c = simChat(); c.setKey('sim-' + i); p.insertBefore(c.el, p.children[s.summary ? 2 : 1] || null);
+}
+
+// ---------- Ask Claude chat (one per scene type; history resets when the scene changes) ----------
+let _golfChat = null, _simChat = null;
+const lines = rows => rows.map(([k, v]) => `- ${k}: ${v}`).join('\n');
+function golfNow() {
+  const t = clock.t, m = bar.currentMark();
+  return `${t.toFixed(2)} s, ${m ? m.label : 'address'}${t < golf.impactT ? '' : t < golf.impactT + golf.shot.restT ? ' (ball in flight)' : ' (ball has stopped)'}. Measurements here:\n${lines(measures(Math.min(t, golf.sw.swingEnd)))}`;
+}
+function golfContext() {
+  const sh = golf.shot, done = clock.t >= golf.impactT + sh.restT - 0.05;
+  const res = !done ? 'Shot result: not shown yet.' : golf.lay.kind === 'putt' ? `Shot result: ${sh.holed ? 'holed' : `missed, ${(sh.toPin / 0.3048).toFixed(1)} ft left`}.` : `Shot result (one chance roll, calibrated to real players): ${sh.shot.strikeName}, carry ${fmtYd(sh.carry)} yd, total ${fmtYd(sh.total)} yd, ${Math.abs(Math.round(sh.offline / YD))} yd ${sh.offline > 0 ? 'right' : 'left'}, finished on ${sh.surface}, ${Math.round(sh.toPin / 0.3048)} ft from the pin.`;
+  return `Golf Swing Lab: the ideal swing for ${setupLabel()} (${PLAYERS.find(p => p.id === S.setup.player).name}).
+Setup checklist shown to the viewer:
+${setupItems().map(it => `- ${it.k}: ${it.v}${it.why ? ' (' + it.why + ')' : ''}`).join('\n')}
+Timeline: Tour Tempo 3:1, backswing ${golf.sw.Tb.toFixed(2)} s, downswing ${golf.sw.Td.toFixed(2)} s; impact at ${golf.impactT.toFixed(2)} s. Positions P1-P10 are marked.
+${res}
+Current moment: ${golfNow()}
+Model notes: swing-plane model with IK arms and legs, ball flight with drag and lift fitted to TrackMan Tour data; the figure has no fingers.`;
+}
+function golfChat() {
+  if (!_golfChat) _golfChat = new SimChat({ sampler, canEdit: () => false, context: golfContext, now: golfNow,
+    suggestions: () => S.setup.club === 'P' ? ['How do I read this putt?', 'Why do the wrists stay quiet?', 'How hard should I hit it?'] : ['Why is the ball there in my stance?', 'What starts the downswing?', 'How does this lie change my swing?', 'What should I feel at the top?'] });
+  return _golfChat;
+}
+const curSim = () => { const i = +(route.match(/^sim-(\d+)$/) || [])[1]; return Number.isFinite(i) ? i : null; };
+const rawSim = i => i === 0 ? TENNIS_SERVE : S.rawSims[i - 1];
+function simNow() { const m = bar.currentMark(); return `${clock.t.toFixed(2)} s${m ? `, at or after "${m.label}"` : ''}`; }
+function simContext() {
+  const i = curSim(), s = S.sims[i];
+  return `A sim built ${i === 0 ? 'by hand as an example' : 'by Claude'}: "${s.title}" (${s.sport || 'sport'}). Duration ${s.duration} s. The viewer is at ${simNow()}.
+CURRENT SIM JSON:
+${JSON.stringify(rawSim(i))}`;
+}
+function setSim(i, raw) {
+  const clean = sanitizeSpec(raw);
+  if (i === 0) { S.rawSims.push(raw); S.sims.push(clean); i = S.sims.length - 1; }
+  else { S.rawSims[i - 1] = raw; S.sims[i] = clean; }
+  store.set('sf.sims', S.rawSims.slice(-8));
+  return i;
+}
+function simChat() {
+  if (!_simChat) _simChat = new SimChat({ sampler, canEdit: () => true, context: simContext, now: simNow, format: () => SPEC_FORMAT,
+    suggestions: () => ['What should I notice at this moment?', 'Which part of this is least realistic?', 'Show it in slower, more detailed steps'],
+    onSim: raw => {
+      const i = curSim(); if (i == null) return { ok: false, error: 'no sim open' };
+      const prev = rawSim(i);
+      let ni; try { ni = setSim(i, raw); } catch (e) { return { ok: false, error: e.message }; }
+      _simChat.key = 'sim-' + ni; // keep the conversation going on the rebuilt sim
+      if (ni !== i) go('sim-' + ni); else showSim(i);
+      return { ok: true, undo: ni === i ? () => { setSim(i, prev); _simChat.key = 'sim-' + i; showSim(i); } : () => { S.rawSims.pop(); S.sims.pop(); store.set('sf.sims', S.rawSims.slice(-8)); _simChat.key = 'sim-0'; go('sim-0'); } };
+    } });
+  return _simChat;
 }
 
 render();
