@@ -61,10 +61,30 @@ function mountStage(slotName) {
 }
 
 // ---------- state ----------
+// What an earlier visit saved may come from an older version of the page, so only values that still exist are kept.
+function savedSetup() {
+  const s = { club: '7i', terrain: 'fairway', slope: 'flat', sev: 2, puttFt: 10, shape: 'straight', traj: 'normal', swing: 'full' };
+  const v = store.get('sf.setup', null), has = (list, x) => list.some(o => o.id === x);
+  if (!v || typeof v !== 'object') return s;
+  if (has(CLUBS, v.club) && has(TERRAINS, v.terrain) && terrainById(v.terrain).clubs.includes(v.club)) { s.club = v.club; s.terrain = v.terrain; }
+  if (has(SLOPES, v.slope) && terrainById(s.terrain).slopes !== false) s.slope = v.slope;
+  if (has(SEVERITY, v.sev)) s.sev = v.sev;
+  if (PUTT_FT.includes(v.puttFt)) s.puttFt = v.puttFt;
+  if (has(SHAPES, v.shape)) s.shape = v.shape;
+  const tf = trajFor(clubById(s.club)); if (tf && has(tf.opts, v.traj)) s.traj = v.traj;
+  if (has(SWINGS, v.swing)) s.swing = v.swing;
+  return s;
+}
+function savedSims() { // [raw, clean] pairs, so the two lists below always line up
+  const v = store.get('sf.sims', []), out = [];
+  for (const raw of Array.isArray(v) ? v : []) { try { out.push([raw, sanitizeSpec(raw)]); } catch { /* no longer a valid sim */ } }
+  return out;
+}
+const _saved = savedSims();
 const S = {
-  setup: Object.assign({ club: '7i', terrain: 'fairway', slope: 'flat', sev: 2, puttFt: 10, shape: 'straight', traj: 'normal', swing: 'full' }, store.get('sf.setup', {}), { player: 'tour' }), // one player model: tour-level consistency
-  seed: 1, loadedKey: null, tab: 'setup', sims: [EXAMPLE, ...store.get('sf.sims', [])].map(s => { try { return sanitizeSpec(s); } catch { return null; } }).filter(Boolean),
-  rawSims: store.get('sf.sims', [])
+  setup: Object.assign(savedSetup(), { player: 'tour' }), // one player model: tour-level consistency
+  seed: 1, loadedKey: null, tab: 'setup', sims: [sanitizeSpec(EXAMPLE), ..._saved.map(x => x[1])],
+  rawSims: _saved.map(x => x[0])
 };
 const PREMIER_SPECS = {}; // id -> sanitized spec (read-only: never stored)
 for (const p of PREMIER) if (p.spec) { try { PREMIER_SPECS[p.id] = sanitizeSpec(p.spec); } catch (e) { console.warn('premier spec', p.id, e.message); } }
@@ -107,8 +127,8 @@ function showVideoWait() {
 function routeInfo(r) {
   if (ROUTES[r]) return ROUTES[r];
   if (VID_ROUTE.test(r)) return vid ? vid.routes(r) : { title: 'Fix my swing', parent: 'golf', screen: 'vidwait' };
-  const pm = /^golf-pos-(P\d+|top)$/.exec(r);
-  if (pm) { const p = POSITIONS.find(x => x.id === pm[1]); return { title: p ? `${p.id} ${p.name}` : pm[1], parent: 'golf-swing', screen: 'swing', pos: pm[1] }; }
+  const pm = /^golf-pos-(P\d+)$/.exec(r);
+  if (pm) { const p = POSITIONS.find(x => x.id === pm[1]); return p ? { title: `${p.id} ${p.name}`, parent: 'golf-swing', screen: 'swing', pos: pm[1] } : null; }
   const pp = /^premier-([\w-]+)-pos-(\d+)$/.exec(r);
   if (pp && PREMIER_SPECS[pp[1]] && premierPositions(pp[1])[+pp[2] - 1]) return { title: premierPositions(pp[1])[+pp[2] - 1].name, parent: 'premier-' + pp[1], screen: 'sim', premier: pp[1], pos: +pp[2] - 1 };
   const pr = /^premier-([\w-]+)$/.exec(r);
