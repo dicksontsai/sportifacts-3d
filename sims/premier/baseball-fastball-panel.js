@@ -3,17 +3,18 @@
 // Data only. Every ball number comes from FASTBALL_FACTS, the same flight the sim draws; body numbers
 // were measured from the rig at each position, so re-measure them if the keyframes change.
 //
-// Every statistic is cited in SOURCES at the bottom of this file, which the Pitch tab prints in full.
+// Every statistic is cited in SOURCES at the bottom of this file; the Setup tab prints the list in full
+// and the copy refers to it by number.
 import { PREMIER_BASEBALL_FASTBALL as SPEC, FASTBALL_FACTS as F } from './baseball-fastball.js';
 
 const n0 = v => String(Math.round(v)), n1 = v => v.toFixed(1);
 
 // ---- Setup ------------------------------------------------------------------------------------------
 const SETUP = [
-  { k: 'Rubber', v: 'Back foot parallel to the rubber and touching its front edge, front foot ahead of it toward the plate.', why: 'The rules require the pivot foot to stay in contact with the rubber until the pitch is delivered.' },
+  { k: 'Rubber', v: 'Back foot parallel to the rubber and touching its front edge, front foot ahead of it toward the plate.', why: 'The rules require the pivot foot to stay in contact with the rubber until the pitch is delivered [8].' },
   { k: 'Stance', v: 'The stretch: side-on to the plate, front shoulder pointing at the target, feet about shoulder width apart, knees soft.' },
-  { k: 'Hands', v: 'Together at the chest with the ball hidden in the glove.', why: 'With runners on base he must come to a complete stop here before starting, or it is a balk.' },
-  { k: 'Grip', v: 'Four-seam: index and middle fingers across the horseshoe, pads on the seam, thumb directly underneath. The Pitch tab shows it.' },
+  { k: 'Hands', v: 'Together at the chest with the ball hidden in the glove.', why: 'With runners on base he must come to a complete stop here before starting, or it is a balk [8].' },
+  { k: 'Grip', v: 'Four-seam: index and middle fingers across the horseshoe, pads on the seam, thumb directly underneath [9]. The Pitch tab shows it.' },
   { k: 'Eyes', v: 'Head turned over the front shoulder, eyes on the target from the set until the ball is gone.' },
   { k: 'Target', v: 'Upper middle of the strike zone, where this pitch is drawn to cross.' },
   { k: 'Tempo', v: 'Unhurried up to the top of the leg lift, then fast: the stride takes 0.65 s and foot strike to release only 0.145 s.' }
@@ -24,9 +25,9 @@ const MEASURES = {
   'Set': [['Back foot', 'Against the front edge of the rubber'], ['Shoulders', 'Side-on, front shoulder at the target'], ['Rubber height', '10 in above home plate']],
   'Leg lift': [['Front knee', 'About hip height'], ['Balance', 'Head over the back foot'], ['Hands', 'Still together at the chest']],
   'Stride': [['Leads the move', 'The front hip, not the shoulder'], ['Hands', 'Apart: ball down and back, glove toward the plate'], ['Front foot', 'Low, a few inches above the slope']],
-  'Foot strike': [['Stride length', '89% of height (pros 85 to 90%)'], ['Front knee', 'Bent about 40°'], ['Pelvis', 'About 35° open to the plate'], ['Shoulders', 'Still closed'], ['Throwing elbow', 'Shoulder height, bent about 90°']],
-  'Max layback': [['Shoulder external rotation', 'About 170°'], ['Chest', 'Square to the plate'], ['Elbow', 'Bent about 95°'], ['Time to release', '0.03 s']],
-  'Release': [['After foot strike', '0.145 s'], ['Trunk', '35° forward, 20° to the glove side'], ['Elbow', '25° short of straight'], ['Front knee', 'Bent about 30° and straightening'], ['Release height', `${n1(F.releaseHeightFt)} ft`], ['Extension', `${n1(F.extensionFt)} ft in front of the rubber`]],
+  'Foot strike': [['Stride length', '89% of height (pros 85 to 90% [7])'], ['Front knee', 'Bent about 40°'], ['Pelvis', 'About 35° open to the plate'], ['Shoulders', 'Still closed'], ['Throwing elbow', 'Shoulder height, bent about 90°']],
+  'Max layback': [['Shoulder external rotation', 'About 170° [7]'], ['Chest', 'Square to the plate'], ['Elbow', 'Bent about 95°'], ['Time to release', '0.03 s']],
+  'Release': [['After foot strike', '0.145 s [6]'], ['Trunk', '35° forward, 20° to the glove side'], ['Elbow', '25° short of straight'], ['Front knee', 'Bent about 30° and straightening'], ['Release height', `${n1(F.releaseHeightFt)} ft`], ['Extension', `${n1(F.extensionFt)} ft in front of the rubber`]],
   'Deceleration': [['Arm', 'Still turning in and crossing the body'], ['Trunk', 'Keeps folding over the front leg'], ['Front leg', 'Firm']],
   'Follow-through': [['Throwing hand', 'Outside the front knee'], ['Back leg', 'Swings up behind as a counterweight'], ['Chest', 'Over the front thigh']],
   'At the plate': [['Time from release', `${F.time.toFixed(2)} s`], ['Speed', `${n0(F.plateMph)} mph, down from 94.5`], ['Ride', `${n0(F.rideIn)} in above a spinless ball`], ['Run', `${n0(F.runIn)} in toward the arm side`]],
@@ -111,9 +112,9 @@ const DETAIL = {
     { type: 'big', items: [['94.5', 'mph at release'], [n0(F.plateMph), 'mph at the plate'], ['2,322', 'rpm backspin'], [F.time.toFixed(2), 's to the plate'],
       [`+${n0(F.rideIn)}`, 'in of ride'], [n0(F.runIn), 'in arm-side run'], [n1(F.releaseHeightFt), 'ft release height'], [n1(F.extensionFt), 'ft extension']] },
     { type: 'grid', items: [['Total drop', `${n0(F.dropIn)} in`], ['Turns in flight', n0(TURNS)], ['Distance', '60 ft 6 in']] },
-    { type: 'note', text: 'Speed and spin are the 2025 major-league averages for a four-seam fastball. Ride and run are measured against the same throw with no spin. Every number is cited under Sources at the bottom of this tab.' },
+    { type: 'note', text: 'Speed and spin are the 2025 major-league averages for a four-seam fastball [1]. Ride [2] and run [3] are measured against the same throw with no spin, and air drag follows [5]. The numbered sources are listed on the Setup tab.' },
     { type: 'figure', title: 'Where it crosses the plate', svg: zoneSvg(), caption: `Seen from the mound. Gravity alone would pull the ball ${n0(F.dropIn + F.rideIn)} in below the line it was thrown on. Backspin gives ${n0(F.rideIn)} in of that back and slides the ball ${n0(F.runIn)} in toward the throwing-arm side. The ball never rises: it drops less than a hitter's eye expects.` },
-    { type: 'figure', title: 'The four-seam grip', svg: gripSvg(), caption: 'Looking down on the back of a right hand.' },
+    { type: 'figure', title: 'The four-seam grip', svg: gripSvg(), caption: 'Looking down on the back of a right hand [9] [10].' },
     { type: 'rows', title: 'Fingers and release', items: [
       { k: 'Two fingers', v: 'Index and middle fingers lie across the horseshoe, where the seams are farthest apart. The pads sit on the far seam, about half an inch apart.' },
       { k: 'Thumb', v: 'Directly under the ball, in line with the gap between the two fingers, on or near the bottom seam.' },
@@ -126,19 +127,29 @@ const DETAIL = {
   ]
 };
 
-// ---- Sources: one row per group of numbers, with the full citation ----------------------------------
-const url = u => u.replace(/([/.])/g, '$1\u200b'); // lets a long address wrap on a narrow screen
+// ---- Sources: numbered in this order; the copy above cites them as [1], [2] ... ----------------------
 const SOURCES = [
-  { k: 'Speed and spin', v: 'Blum, R. (2025, September 30). Flamethrowers rule mound as right-hander average 4-seam fastball reaches 95 mph. Associated Press.', why: 'League tracking data for the 2025 season: four-seam fastballs averaged 94.5 mph and a record 2,322 rpm.' },
-  { k: 'Ride', v: 'Major League Baseball (2024). Induced Vertical Break (IVB). MLB.com Glossary. ' + url('mlb.com/glossary/statcast/induced-vertical-break'), why: 'Four-seam fastballs averaged +16 in of induced vertical break in the 2024 season.' },
-  { k: 'Run', v: 'Gielen, A. (2022, July 12). Basics of Baseball Pitch Movement. Driveline Baseball. ' + url('drivelinebaseball.com/blogs/blog/basics-of-baseball-pitch-movement'), why: 'The average right-handed four-seam fastball has about 7.5 in of horizontal break. Schwartz, N. (2026, April 7). The Cut Fastball is Back in Style. Pitcher List, gives about 8 in.' },
-  { k: 'Air drag', v: 'Nathan, A., & Young, C. (2020, July 31). Exploring the Variation in the Drag Coefficient of the Baseball. FanGraphs. ' + url('blogs.fangraphs.com/exploring-the-variation-in-the-drag-coefficient-of-the-baseball'), why: 'Mean drag coefficient 0.34 across 24,000 tracked pitches; a pitch loses 9 to 10% of its speed on the way to the plate.' },
-  { k: 'Timing and arm speed', v: 'Fleisig, G. S., Barrentine, S. W., Zheng, N., Escamilla, R. F., & Andrews, J. R. (1999). Kinematic and kinetic comparison of baseball pitching among various levels of development. Journal of Biomechanics, 32(12), 1371-1375. doi:10.1016/S0021-9290(99)00127-X', why: 'Foot strike to release 0.145 s in professional pitchers; elbow extension and shoulder rotation speeds.' },
-  { k: 'Body positions', v: 'Diffendaffer, A. Z., Bagwell, M. S., Fleisig, G. S., Yanagita, Y., Stewart, M., Cain, E. L., Dugas, J. R., & Wilk, K. E. (2023). The Clinician\'s Guide to Baseball Pitching Biomechanics. Sports Health, 15(2), 274-281. doi:10.1177/19417381221078537', why: 'Stride length, knee, pelvis, trunk, shoulder and elbow angles at foot strike, maximum external rotation and release.' },
-  { k: 'Mound and set', v: 'Office of the Commissioner of Baseball (2024). Official Baseball Rules, 2024 edition. Rule 2.01 (layout of the field, the mound, rubber and plate); Rule 5.07(a)(2) (the set position).' },
-  { k: 'Grip', v: 'Major League Baseball. Four-Seam Fastball (FF). MLB.com Glossary. ' + url('mlb.com/glossary/pitch-types/four-seam-fastball'), why: 'Finger spacing, thumb and palm details follow: How to Teach the Four-Seam Fastball Grip (2011). Active.com.' },
-  { k: 'Worked out here', v: 'Speed at the plate, time to the plate, total drop, release height, extension and turns in flight are computed by this sim from the inputs above.' }
+  { cite: 'Blum, R. (2025, September 30). Flamethrowers rule mound as right-hander average 4-seam fastball reaches 95 mph. Associated Press.', url: 'https://www.news4jax.com/sports/2025/09/30/flamethrowers-rule-mound-as-right-hander-average-4-seam-fastball-reaches-95-mph/',
+    used: 'league tracking averages for four-seam fastballs in the 2025 season: 94.5 mph and 2,322 rpm.' },
+  { cite: 'Major League Baseball (2024). Induced Vertical Break (IVB). MLB.com Glossary.', url: 'https://www.mlb.com/glossary/statcast/induced-vertical-break',
+    used: 'ride: four-seam fastballs averaged +16 in of induced vertical break in the 2024 season.' },
+  { cite: 'Gielen, A. (2022, July 12). Basics of Baseball Pitch Movement. Driveline Baseball.', url: 'https://drivelinebaseball.com/blogs/blog/basics-of-baseball-pitch-movement',
+    used: 'run: the average right-handed four-seam fastball has about 7.5 in of horizontal break.' },
+  { cite: 'Schwartz, N. (2026, April 7). The Cut Fastball is Back in Style. Pitcher List.', url: 'https://pitcherlist.com/the-cut-fastball-is-back-in-style/',
+    used: 'a second figure for run: about 8 in of arm-side movement is league average.' },
+  { cite: 'Nathan, A., & Young, C. (2020, July 31). Exploring the Variation in the Drag Coefficient of the Baseball. FanGraphs.', url: 'https://blogs.fangraphs.com/exploring-the-variation-in-the-drag-coefficient-of-the-baseball/',
+    used: 'air drag: mean drag coefficient 0.34 across 24,000 tracked pitches, and a pitch loses 9 to 10% of its speed on the way to the plate.' },
+  { cite: 'Fleisig, G. S., Barrentine, S. W., Zheng, N., Escamilla, R. F., & Andrews, J. R. (1999). Kinematic and kinetic comparison of baseball pitching among various levels of development. Journal of Biomechanics, 32(12), 1371-1375.', url: 'https://doi.org/10.1016/S0021-9290(99)00127-X',
+    used: 'timing and arm speed: foot strike to release 0.145 s in professional pitchers, elbow extension and shoulder rotation speeds.' },
+  { cite: 'Diffendaffer, A. Z., Bagwell, M. S., Fleisig, G. S., Yanagita, Y., Stewart, M., Cain, E. L., Dugas, J. R., & Wilk, K. E. (2023). The Clinician\'s Guide to Baseball Pitching Biomechanics. Sports Health, 15(2), 274-281.', url: 'https://doi.org/10.1177/19417381221078537',
+    used: 'body positions: stride length and the knee, pelvis, trunk, shoulder and elbow angles at foot strike, maximum external rotation and release.' },
+  { cite: 'Office of the Commissioner of Baseball (2024). Official Baseball Rules, 2024 edition. Rule 2.01 (layout of the field, the mound, rubber and plate) and Rule 5.07(a)(2) (the set position).',
+    used: 'the mound, the 60 ft 6 in distance and the set position.' },
+  { cite: 'Major League Baseball. Four-Seam Fastball (FF). MLB.com Glossary.', url: 'https://www.mlb.com/glossary/pitch-types/four-seam-fastball',
+    used: 'the grip across the horseshoe, the backspin and the name.' },
+  { cite: 'How to Teach the Four-Seam Fastball Grip (2011). Active.com.', url: 'https://www.active.com/baseball/articles/how-to-teach-the-four-seam-fastball-grip',
+    used: 'finger spacing, thumb position and the space between ball and palm.' }
 ];
-DETAIL.blocks.push({ type: 'rows', title: 'Sources', items: SOURCES });
+const ASSUMPTIONS = 'Not from a source: speed at the plate, time to the plate, total drop, release height, extension and turns in flight are computed by this sim from the cited speed, spin and drag, with the lift set so that ride and run match [2] and [3]. The body angles in Positions were measured from this 3D figure.';
 
-export const FASTBALL_PANEL = { setup: SETUP, positions: POSITIONS, detail: DETAIL };
+export const FASTBALL_PANEL = { setup: SETUP, positions: POSITIONS, detail: DETAIL, sources: SOURCES, assumptions: ASSUMPTIONS };
