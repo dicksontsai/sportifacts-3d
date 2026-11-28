@@ -151,7 +151,13 @@ svg.i{width:1.15em;height:1.15em;flex:none;stroke:currentColor;fill:none;stroke-
 .pos button:hover{border-color:var(--click)}
 .pos button.on{border-color:var(--cta);box-shadow:inset 3px 0 0 var(--cta)}
 .pos .pid{font-family:var(--f-display);font-weight:700;font-size:17px}
-.pos .pn{font-weight:600}
+.pos .pn{font-weight:600;min-width:0}
+/* built sims: the sport name can be any length, so it sits above the title instead of in the fixed id column */
+#simList button{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"sport src" "title src";gap:1px 12px;padding:9px 12px}
+#simList .pid{grid-area:sport;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--turf)}
+#simList .pn{grid-area:title;overflow-wrap:anywhere}
+#simList .muted{grid-area:src;font-size:13px;text-align:right}
+@media (max-width:560px){#simList button{grid-template-columns:minmax(0,1fr);grid-template-areas:"sport" "title" "src"}#simList .muted{text-align:left}}
 /* result */
 .big{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
 @media (max-width:480px){.big{grid-template-columns:repeat(2,1fr)}}
