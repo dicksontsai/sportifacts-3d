@@ -106,7 +106,8 @@ function render() {
   chain.forEach((id, i) => {
     const t = routeInfo(id).title; const txt = typeof t === 'function' ? t() : t;
     if (i) cr.append(el('span', 'sep', '›'));
-    if (i < chain.length - 1) { const a = el('a', null, txt); a.href = '#' + id; cr.append(a); } else cr.append(el('span', 'here', txt));
+    const home = i ? '' : ' home'; // the first crumb is the product name, styled as the logo
+    if (i < chain.length - 1) { const a = el('a', home.trim() || null, txt); a.href = '#' + id; cr.append(a); } else cr.append(el('span', 'here' + home, txt));
   });
   const parent = info.parent && routeInfo(info.parent);
   $('#backBtn').hidden = !parent;
@@ -123,40 +124,109 @@ function render() {
 }
 
 // ---------- hub ----------
-// Premier carousel: one big card per researched sim, scroll-snapped, with arrows and dots.
+// Premier carousel: one slide in the centre with its neighbours peeking in from the sides. The
+// centre slide plays a short flipbook of the motion (dev/premier-art.mjs), then rests on its still;
+// the caption under the stage names it. The carousel turns by itself until the viewer takes over,
+// pauses it, or asks for reduced motion.
 const ART = {
   golf: '<path d="M0 150h400" stroke="#2F7D3B" stroke-width="5"/><circle cx="286" cy="146" r="6" fill="#fff"/><path d="M170 48l19 28 3 40-14 34M192 116l14 34M189 76l-30 22 54-72" stroke="#fff" stroke-width="8" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="181" cy="34" r="12" fill="#fff"/><path d="M213 26 268 144" stroke="#cfd8d2" stroke-width="3"/><path d="M100 110C130 0 310 0 350 96" stroke="#F2B517" stroke-width="3" stroke-dasharray="6 6" fill="none"/>',
   tennis: '<path d="M0 150h400" stroke="#3a6ea5" stroke-width="5"/><path d="M230 150v-40h170" stroke="#e8eef2" stroke-width="2" fill="none" opacity=".6"/><circle cx="170" cy="52" r="12" fill="#fff"/><path d="M172 66l6 42-12 42M178 108l18 40M174 74l-26-30M174 74l30-36 8-22" stroke="#fff" stroke-width="8" fill="none" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="216" cy="2" rx="9" ry="13" fill="none" stroke="#d0392b" stroke-width="4" transform="rotate(18 216 2)"/><circle cx="238" cy="14" r="6" fill="#d8f03a"/><path d="M246 18C300 40 340 80 372 128" stroke="#F2B517" stroke-width="3" stroke-dasharray="6 6" fill="none"/>',
   baseball: '<path d="M0 152h400" stroke="#2F7D3B" stroke-width="5"/><path d="M60 151C110 128 230 128 290 151z" fill="#a8703f"/><rect x="146" y="131" width="26" height="5" rx="2" fill="#fff"/><circle cx="196" cy="50" r="12" fill="#fff"/><path d="M196 66l-6 44-38 24M190 110l34 14 12 22M196 72l-30-6-6-28M196 72l28 8-2 22" stroke="#fff" stroke-width="8" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="222" cy="104" r="9" fill="#2b4f9e"/><circle cx="158" cy="30" r="6" fill="#fff"/><path d="M166 26C240 8 330 40 384 96" stroke="#F2B517" stroke-width="3" stroke-dasharray="6 6" fill="none"/><path d="M372 84h20v26h-20z" stroke="#e8eef2" stroke-width="2" fill="none" opacity=".7"/>',
   basketball: '<path d="M0 150h400" stroke="#c99a62" stroke-width="5"/><path d="M318 18v52M300 70h36" stroke="#e8eef2" stroke-width="3" fill="none" opacity=".7"/><ellipse cx="302" cy="72" rx="16" ry="4" fill="none" stroke="#e2561c" stroke-width="3"/><path d="M288 74l6 22h16l6-22" stroke="#fff" stroke-width="1.5" fill="none" opacity=".8"/><circle cx="118" cy="62" r="11" fill="#fff"/><path d="M118 76l-2 38-6 34M116 114l12 34M118 82l22-18 6-30M118 84l18-12 2-22" stroke="#fff" stroke-width="8" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="156" cy="20" r="9" fill="#e2761c"/><path d="M166 16C210 -6 262 10 296 60" stroke="#F2B517" stroke-width="3" stroke-dasharray="6 6" fill="none"/>'
 };
-let carouselBuilt = false;
+let carousel = null;
 function renderCarousel() {
-  if (carouselBuilt) return; carouselBuilt = true;
-  const track = $('#premTrack'), dots = $('#premDots');
-  const items = PREMIER.filter(p => !p.draft && (p.route || PREMIER_SPECS[p.id]));
-  items.forEach((p, i) => {
+  if (carousel) { carousel.wake(); return; }
+  const stage = $('#premTrack'), dots = $('#premDots'), caps = $('#premCap'), box = stage.closest('.prem'), playBtn = $('#premPlay');
+  const items = PREMIER.filter(p => !p.draft && (p.route || PREMIER_SPECS[p.id])), n = items.length;
+  carousel = { wake() { } }; if (!n) { box.hidden = true; return; }
+  const calm = matchMedia('(prefers-reduced-motion: reduce)');
+  const open = p => go(p.route || 'premier-' + p.id);
+  let cur = 0, auto = n > 1 && !calm.matches, held = false, seen = false, timer = 0, dragged = false;
+  // each slide's place relative to the centre: 0 is the centre, -1 and 1 peek in, the rest wait out of sight
+  const fold = (d, dir) => dir >= 0 ? ((d + 1) % n + n) % n - 1 : -(((1 - d) % n + n) % n - 1);
+  const place = items.map((_, i) => fold(i, 1));
+  const slides = items.map((p, i) => {
     const b = el('button', 'pcard'); b.type = 'button'; b.dataset.art = p.art || '';
     const art = el('div', 'part'); art.innerHTML = `<svg viewBox="0 0 400 170" preserveAspectRatio="xMidYMax slice" aria-hidden="true">${ART[p.art] || ''}</svg>`;
-    if (p.img) { const im = el('img'); im.alt = ''; im.loading = i ? 'lazy' : 'eager'; im.decoding = 'async'; im.onerror = () => im.remove(); im.src = p.img; art.append(im); }
-    const body = el('div', 'pbody');
-    const facts = el('div', 'pfacts'); (p.facts || []).forEach(f => facts.append(el('span', null, f)));
-    const cta = el('span', 'pgo'); cta.innerHTML = `${p.cta || 'Open'} ${icon('M9 6l6 6-6 6')}`;
-    body.append(el('span', 'ptag', `${p.sport} · ${p.tag}`), el('h2', null, p.title), el('p', null, p.blurb), facts, cta);
-    b.append(art, body); b.onclick = () => go(p.route || 'premier-' + p.id);
-    track.append(b);
-    const d = el('button'); d.type = 'button'; d.setAttribute('aria-label', `Show ${p.title}`); d.onclick = () => b.scrollIntoView({ behavior: 'smooth', inline: 'start', block: 'nearest' }); dots.append(d);
+    if (p.img) {
+      const im = el('img'); im.alt = ''; im.loading = i ? 'lazy' : 'eager'; im.decoding = 'async'; im.draggable = false; im.onerror = () => im.remove(); im.src = p.img; art.append(im);
+      const clip = el('i', 'pclip'); clip.dataset.src = p.img.replace(/\.\w+$/, '-clip.webp'); clip.addEventListener('animationend', () => clip.classList.remove('play')); art.append(clip); b.clip = clip;
+    }
+    b.append(art); b.onclick = () => { if (dragged) return; if (place[i] === 0) open(p); else turn(place[i], true); };
+    b.onpointerenter = e => { if (place[i] === 0 && e.pointerType === 'mouse') playClip(); };
+    stage.append(b);
+    const cap = el('div', 'pcap'), text = el('div', 'pctext'), side = el('div', 'pcside'), facts = el('div', 'pfacts'), cta = el('button', 'btn');
+    (p.facts || []).forEach(f => facts.append(el('span', null, f)));
+    cta.type = 'button'; cta.innerHTML = `<span></span>${icon('M9 6l6 6-6 6')}`; cta.firstChild.textContent = p.cta || 'Open'; cta.onclick = () => open(p);
+    text.append(el('span', 'ptag', `${p.sport} · ${p.tag}`), el('h3', 'ptitle', p.title), el('p', null, p.blurb)); side.append(facts, cta); cap.append(text, side); caps.append(cap);
+    const d = el('button'); d.type = 'button'; d.setAttribute('aria-label', `Show ${p.title}`); d.onclick = () => { let k = ((i - cur) % n + n) % n; if (k > n / 2) k -= n; turn(k, true); }; dots.append(d);
+    return b;
   });
-  const step = dir => track.scrollBy({ left: dir * (track.firstElementChild.offsetWidth + 14), behavior: 'smooth' });
-  $('#premPrev').onclick = () => step(-1); $('#premNext').onclick = () => step(1);
-  const sync = () => {
-    const max = track.scrollWidth - track.clientWidth, w = track.firstElementChild.offsetWidth + 14;
-    const cur = track.scrollLeft >= max - 4 && max > 0 ? Math.max(Math.round(track.scrollLeft / w), [...track.children].findIndex(c => c.offsetLeft - track.offsetLeft >= track.scrollLeft - 4)) : Math.round(track.scrollLeft / w);
-    [...dots.children].forEach((d, i) => d.setAttribute('aria-current', String(i === cur)));
-    $('#premPrev').disabled = track.scrollLeft < 4; $('#premNext').disabled = track.scrollLeft > max - 4;
-    const fits = max < 4; $('#premPrev').hidden = $('#premNext').hidden = dots.hidden = fits;
+  const paint = () => slides.forEach((b, i) => {
+    const d = place[i], p = items[i];
+    b.style.setProperty('--d', d); b.classList.toggle('is-cur', d === 0); b.classList.toggle('is-near', Math.abs(d) === 1);
+    b.tabIndex = d === 0 ? 0 : -1; b.setAttribute('aria-label', d === 0 ? `${p.cta || 'Open'}: ${p.title}` : `Show ${p.title}`);
+    if (d !== 0 && b.clip) b.clip.classList.remove('play');
+    caps.children[i].classList.toggle('on', d === 0); dots.children[i].setAttribute('aria-current', String(d === 0));
+  });
+  // move a slide to a new place without the glide (it is out of sight when this happens)
+  const jump = (i, d) => { if (place[i] === d) return; const b = slides[i]; place[i] = d; b.classList.add('snap'); b.style.setProperty('--d', d); void b.offsetWidth; b.classList.remove('snap'); };
+  let settle = 0;
+  function turn(k, byUser) {
+    if (!k || n < 2) return;
+    if (byUser) setAuto(false);
+    const dir = Math.sign(k); slides.forEach((_, i) => jump(i, fold(place[i], dir))); // incoming slides line up on the side they arrive from
+    place.forEach((d, i) => { place[i] = d - k; }); cur = ((cur + k) % n + n) % n; paint();
+    clearTimeout(settle); settle = setTimeout(() => slides.forEach((_, i) => jump(i, fold(place[i], 1))), 600);
+    caps.setAttribute('aria-live', byUser ? 'polite' : 'off');
+    playClip(); arm();
+  }
+  function playClip() {
+    const b = slides[cur], c = b.clip; if (!c || c.dataset.bad || calm.matches || !seen) return;
+    const start = () => { if (slides[cur] !== b) return; c.classList.remove('play'); void c.offsetWidth; c.classList.add('play'); };
+    if (c.dataset.ok) return start();
+    if (c.dataset.loading) return; c.dataset.loading = '1';
+    const im = new Image(); im.onload = () => { c.style.backgroundImage = `url("${im.src}")`; c.dataset.ok = '1'; start(); }; im.onerror = () => { c.dataset.bad = '1'; }; im.src = c.dataset.src;
+  }
+  // turning by itself: only on the hub, in view, with nobody pointing at it
+  function arm() { clearTimeout(timer); if (auto && !held && seen && !document.hidden) timer = setTimeout(() => { if (route === 'hub') turn(1); }, 7200); }
+  function setAuto(on) {
+    auto = on && n > 1; arm(); playBtn.hidden = n < 2;
+    playBtn.setAttribute('aria-label', auto ? 'Pause the carousel' : 'Play the carousel');
+    playBtn.firstElementChild.innerHTML = auto ? '<path d="M7 5h4v14H7zM13 5h4v14h-4z"/>' : '<path d="M8 5.5v13l11-6.5z"/>';
+  }
+  playBtn.onclick = () => { held = false; setAuto(!auto); if (auto) playClip(); }; // pressing play means go, even while the pointer or focus is still on the carousel
+  $('#premPrev').onclick = () => turn(-1, true); $('#premNext').onclick = () => turn(1, true);
+  $('#premPrev').hidden = $('#premNext').hidden = dots.hidden = n < 2;
+  box.addEventListener('keydown', e => { if (e.key === 'ArrowLeft') turn(-1, true); else if (e.key === 'ArrowRight') turn(1, true); });
+  const hold = on => { held = on; arm(); };
+  box.addEventListener('pointerenter', () => hold(true)); box.addEventListener('pointerleave', () => hold(false));
+  box.addEventListener('focusin', () => hold(true)); box.addEventListener('focusout', () => hold(false));
+  document.addEventListener('visibilitychange', arm);
+  new IntersectionObserver(es => { const now = es[0].isIntersecting; if (now && !seen) { seen = true; playClip(); } seen = now; arm(); }, { threshold: 0.5 }).observe(stage);
+  // swipe or drag sideways to turn; a sideways two-finger scroll does the same
+  let px = null, dx = 0;
+  stage.addEventListener('pointerdown', e => { if (e.button || e.target.closest('.premarrow')) return; px = e.clientX; dx = 0; dragged = false; });
+  stage.addEventListener('pointermove', e => {
+    if (px == null) return; dx = e.clientX - px;
+    if (!dragged && Math.abs(dx) > 8) { dragged = true; stage.classList.add('drag'); try { stage.setPointerCapture(e.pointerId); } catch { } }
+    if (dragged) stage.style.setProperty('--drag', dx + 'px');
+  });
+  const drop = () => {
+    if (px == null) return; px = null; stage.classList.remove('drag'); stage.style.removeProperty('--drag');
+    if (dragged && Math.abs(dx) > 48) turn(dx < 0 ? 1 : -1, true);
+    setTimeout(() => { dragged = false; }, 0); // the click that ends a drag must not open the sim
   };
-  track.addEventListener('scroll', sync, { passive: true }); new ResizeObserver(sync).observe(track); sync();
+  stage.addEventListener('pointerup', drop); stage.addEventListener('pointercancel', drop);
+  let wsum = 0, wlock = 0;
+  stage.addEventListener('wheel', e => {
+    if (Math.abs(e.deltaX) <= Math.abs(e.deltaY)) return; e.preventDefault();
+    const now = performance.now(); if (now < wlock) { wsum = 0; return; }
+    wsum += e.deltaX; if (Math.abs(wsum) > 50) { turn(wsum > 0 ? 1 : -1, true); wsum = 0; wlock = now + 800; }
+  }, { passive: false });
+  carousel.wake = () => { arm(); };
+  paint(); setAuto(auto);
 }
 $('#goGolf').onclick = () => go('golf');
 $('#goBuild').onclick = () => go('build');

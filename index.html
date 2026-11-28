@@ -47,8 +47,9 @@ svg.i{width:1.15em;height:1.15em;flex:none;stroke:currentColor;fill:none;stroke-
 .crumbs a:hover{text-decoration:underline}
 .crumbs span.sep{color:var(--muted)}
 .crumbs span.here{font-weight:700}
-.brand{margin-left:auto;font-family:var(--f-label);font-weight:700;text-transform:uppercase;letter-spacing:.08em;font-size:15px;display:flex;align-items:center;gap:6px;color:var(--muted)}
-.brand i{width:9px;height:9px;border-radius:50%;background:var(--turf);display:inline-block}
+.crumbs .home{font-family:var(--f-label);font-weight:700;text-transform:uppercase;letter-spacing:.08em;font-size:16px;display:inline-flex;align-items:center;gap:7px}
+.crumbs a.home{color:var(--ink)}
+.crumbs .home::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--turf)}
 :focus-visible{outline:3px solid var(--click);outline-offset:2px}
 /* hub */
 /* hero: the pitch on the left, a still of the real sim screen on the right. Its camera chips swap the still (no script, no 3D); everything else opens the lab. */
@@ -104,37 +105,58 @@ svg.i{width:1.15em;height:1.15em;flex:none;stroke:currentColor;fill:none;stroke-
 .foot{margin-top:36px;padding-top:14px;border-top:1px solid var(--line);font-size:14px;color:var(--muted);display:flex;flex-wrap:wrap;gap:6px 18px;justify-content:space-between}
 .foot a{color:var(--click);font-weight:600;text-decoration:none}
 .foot a:hover{text-decoration:underline}
-/* premier carousel */
-.prem{display:grid;gap:10px;min-width:0}
-.premhead{display:flex;align-items:end;justify-content:space-between;gap:12px;margin-bottom:10px}
+/* premier carousel: one slide in the centre, its neighbours peeking in from the sides */
+.prem{--w:min(76cqw,860px);display:grid;gap:14px;min-width:0;container-type:inline-size}
+.premhead{display:flex;align-items:end;justify-content:space-between;gap:8px 12px;flex-wrap:wrap;margin-bottom:10px}
 .prem .premhead{margin-bottom:0}
-.premnav{display:flex;gap:6px}
-.premnav button{width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:var(--panel);display:grid;place-items:center;cursor:pointer}
-.premnav button:disabled{opacity:.35;cursor:default}
-.premnav button[hidden],.premdots[hidden]{display:none}
-.premtrack{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:2px;margin:-2px;overscroll-behavior-x:contain}
-.premtrack::-webkit-scrollbar{display:none}
-.pcard{flex:0 0 min(86%,620px);scroll-snap-align:start;display:grid;grid-template-rows:auto 1fr;text-align:left;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--panel);cursor:pointer;padding:0;transition:border-color .15s,transform .15s}
-.pcard:only-child{flex-basis:min(100%,760px)}
-.pcard:hover{border-color:var(--click);transform:translateY(-1px)}
-.part{height:clamp(150px,24vw,230px);background:linear-gradient(180deg,#0f2a1c,#1f5a34)}
+.premctl{display:flex;align-items:center;gap:6px}
+.premdots{display:flex;gap:2px}
+.premdots button{width:24px;height:24px;border:0;background:none;padding:0;cursor:pointer;display:grid;place-items:center}
+.premdots button::before{content:"";width:8px;height:8px;border-radius:999px;background:var(--line);transition:width .3s,background .3s}
+.premdots button[aria-current="true"]::before{width:20px;background:var(--ink)}
+.premplay{width:32px;height:32px;border-radius:50%;border:1px solid var(--line);background:var(--panel);display:grid;place-items:center;cursor:pointer;color:var(--muted)}
+.premplay svg{width:14px;height:14px;fill:currentColor}
+.premstage{position:relative;height:calc(var(--w)/2);overflow:hidden;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.pcard{--s:.88;--o:0;position:absolute;top:0;left:50%;width:var(--w);height:100%;margin-left:calc(var(--w)/-2);padding:0;border:0;border-radius:18px;overflow:hidden;background:var(--panel2);cursor:pointer;pointer-events:none;
+  transform:translateX(calc(var(--d,0)*(94% + 16px) + var(--drag,0px))) scale(var(--s));opacity:var(--o);transition:transform .55s cubic-bezier(.22,.8,.26,1),opacity .55s}
+.pcard.is-near{--o:.45;pointer-events:auto}
+.pcard.is-near:hover{--o:.7}
+.pcard.is-cur{--s:1;--o:1;pointer-events:auto}
+.pcard.snap,.premstage.drag .pcard{transition:none}
+.premstage.drag .pcard{cursor:grabbing}
+.part{position:absolute;inset:0;overflow:hidden;background:linear-gradient(180deg,#0f2a1c,#1f5a34)}
 .pcard[data-art="tennis"] .part{background:linear-gradient(180deg,#0f2038,#27558a)}
 .pcard[data-art="baseball"] .part{background:linear-gradient(180deg,#12233d,#2f6a45)}
 .pcard[data-art="basketball"] .part{background:linear-gradient(180deg,#2a1c12,#7a4a22)}
-.part{position:relative;overflow:hidden}
 .part svg{width:100%;height:100%;display:block}
-.part img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 40%;max-width:none}
-.pbody{display:flex;flex-direction:column;gap:8px;padding:16px 18px 18px}
-.pbody p{color:var(--muted)}
+.part img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;max-width:none;pointer-events:none}
+/* the motion: a 4x4 sheet of frames stepped through twice, then the still shows again */
+.pclip{position:absolute;inset:0;background-size:400% 400%;opacity:0;transition:opacity .35s}
+.pclip.play{opacity:1;animation:pflip 2.1s step-end 2}
+@keyframes pflip{0%{background-position:0 0}4.76%{background-position:33.333% 0}9.53%{background-position:66.667% 0}14.29%{background-position:100% 0}19.05%{background-position:0 33.333%}23.81%{background-position:33.333% 33.333%}28.58%{background-position:66.667% 33.333%}33.34%{background-position:100% 33.333%}38.1%{background-position:0 66.667%}42.86%{background-position:33.333% 66.667%}47.62%{background-position:66.667% 66.667%}52.39%{background-position:100% 66.667%}57.15%{background-position:0 100%}61.91%{background-position:33.333% 100%}66.67%{background-position:66.667% 100%}71.44%{background-position:100% 100%}76.2%,100%{background-position:100% 100%}}
+.premarrow{position:absolute;top:50%;z-index:2;width:44px;height:44px;margin-top:-22px;border-radius:50%;border:1px solid var(--line);background:var(--panel);color:var(--ink);display:grid;place-items:center;cursor:pointer;box-shadow:0 2px 10px rgba(0,0,0,.18)}
+.premarrow.prev{left:calc(50% - var(--w)/2 - 22px)}
+.premarrow.next{right:calc(50% - var(--w)/2 - 22px)}
+.premcap{display:grid;width:var(--w);max-width:100%;margin-inline:auto}
+.pcap{grid-area:1/1;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px 28px;align-items:start;align-content:start;visibility:hidden;opacity:0;transition:opacity .25s,visibility 0s .25s}
+.pcap.on{visibility:visible;opacity:1;transition:opacity .35s .15s,visibility 0s}
+.pctext{display:grid;gap:6px;min-width:0}
+.pctext p{color:var(--muted);max-width:34em}
+.ptitle{font-family:var(--f-display);font-weight:500;font-size:clamp(24px,2.6vw,30px);line-height:1.1;letter-spacing:-.012em;text-transform:none}
 .ptag{font-family:var(--f-label);text-transform:uppercase;letter-spacing:.1em;font-size:13px;font-weight:700;color:var(--turf)}
-.pfacts{display:flex;flex-wrap:wrap;gap:6px}
+.pcside{display:grid;gap:12px;justify-items:end;max-width:22em}
+.pfacts{display:flex;flex-wrap:wrap;gap:6px;justify-content:flex-end}
 .pfacts span{background:var(--panel2);border-radius:999px;padding:4px 10px;font-size:13px;font-weight:600;font-variant-numeric:tabular-nums}
-.pgo{margin-top:4px;font-weight:700;color:var(--click);display:flex;gap:6px;align-items:center}
-.premdots{display:flex;gap:6px;justify-content:center}
-.premdots button{width:22px;height:22px;border:0;background:none;padding:0;cursor:pointer;display:grid;place-items:center}
-.premdots button::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--line)}
-.premdots button[aria-current="true"]::before{background:var(--ink)}
-@media (prefers-reduced-motion:reduce){.pcard{transition:none}}
+@media (max-width:760px){
+  .prem{--w:86cqw}
+  .pcard{border-radius:12px;transform:translateX(calc(var(--d,0)*(94% + 8px) + var(--drag,0px))) scale(var(--s))}
+  .premarrow{display:none}
+  .premcap{width:auto}
+  .pcap{grid-template-columns:minmax(0,1fr)}
+  .pcside{justify-items:start;max-width:none}
+  .pfacts{justify-content:flex-start}
+}
+@media (prefers-reduced-motion:reduce){.pcard,.pcap,.pcap.on,.premdots button::before{transition:none}.premplay{display:none}}
 /* immersive layout */
 .imm{display:grid;gap:12px}
 @media (min-width:1000px){.imm{grid-template-columns:minmax(0,1.65fr) minmax(330px,1fr);align-items:start}}
@@ -274,14 +296,12 @@ table.nums tr.rough td{color:var(--muted)}
   <header class="top">
     <button class="back" id="backBtn" type="button" hidden><svg class="i" viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg><span id="backLabel">Back</span></button>
     <nav class="crumbs" id="crumbs" aria-label="Breadcrumb"></nav>
-    <div class="brand"><i></i>Sportifacts 3D</div>
   </header>
 
   <!-- HUB -->
   <section data-screen="hub" hidden>
     <div class="hub-hero">
       <div class="hero-copy">
-        <span class="eyebrow">3D sports lab</span>
         <h1>See the motion from <em>every angle</em></h1>
         <p>Pick a sim, drag to orbit the athlete, and slow any moment down to a tenth of real speed.</p>
         <a class="btn cta" href="#golf">Open the Golf Swing Lab <svg class="i" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></a>
@@ -305,13 +325,16 @@ table.nums tr.rough td{color:var(--muted)}
         <p class="kbd">A still from the Golf Swing Lab. Pick a camera to change the view, or press play to open it in 3D.</p>
       </div>
     </div>
-    <div class="prem" aria-label="Premier sims">
-      <div class="premhead"><div><span class="eyebrow">Premier</span><h2>Explore Ideal Motions</h2></div>
-        <div class="premnav"><button type="button" id="premPrev" aria-label="Previous premier sim"><svg class="i" viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg></button><button type="button" id="premNext" aria-label="Next premier sim"><svg class="i" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button></div></div>
-      <div class="premtrack" id="premTrack"></div>
-      <div class="premdots" id="premDots"></div>
+    <div class="prem" role="group" aria-roledescription="carousel" aria-label="Ideal motions">
+      <div class="premhead"><h2>Explore Ideal Motions</h2>
+        <div class="premctl"><div class="premdots" id="premDots"></div><button type="button" class="premplay" id="premPlay" aria-label="Pause the carousel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg></button></div></div>
+      <div class="premstage" id="premTrack">
+        <button type="button" class="premarrow prev" id="premPrev" aria-label="Previous sim"><svg class="i" viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg></button>
+        <button type="button" class="premarrow next" id="premNext" aria-label="Next sim"><svg class="i" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button>
+      </div>
+      <div class="premcap" id="premCap"></div>
     </div>
-    <div class="premhead" style="margin-top:22px"><div><span class="eyebrow">More to do</span><h2>Personalize Your Lab</h2></div></div>
+    <div class="premhead" style="margin-top:26px"><h2>Personalize Your Lab</h2></div>
     <div class="cards">
       <button class="card" id="goGolf" hidden type="button">
         <div class="art"><img src="sims/premier/art/golf.jpg" alt="" width="1200" height="600" loading="lazy"></div>

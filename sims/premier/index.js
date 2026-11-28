@@ -5,6 +5,8 @@
 //
 // `img` is a 2:1 render of the sim made by `node dev/premier-art.mjs`; `art` names
 // the drawn fallback in app.js, shown if the image is missing.
+// The same script writes a flipbook of the motion beside each image (<id>-clip.webp);
+// the carousel plays it on the centre slide and finds it by that name.
 //
 // An entry marked `draft: true` is still being built: it is left out of the
 // carousel but can be opened at #premier-<id> for rendering and review. Remove
