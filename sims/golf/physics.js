@@ -8,7 +8,7 @@
 // speed and strike from distributions (Tour: driver offline sd ~15 yd so about
 // 60% of 32-yard fairways are hit; 7-iron ~70% greens, ~30 ft average proximity;
 // putting 5 ft ~77%, 10 ft ~40%, 20 ft ~15%, 40 ft ~5% holed).
-import { CLUBS, clubById, terrainById, PLAYERS, SEVERITY, YD } from './data.js';
+import { CLUBS, clubById, terrainById, PLAYERS, SEVERITY, YD, SHAPES, trajFor, shapingAllowed } from './data.js';
 
 const D2R = Math.PI / 180, MPH = 0.44704, R = 0.02134, M = 0.04593, RHO = 1.2, AREA = Math.PI * R * R, G = 9.81;
 const AERO = { cd0: 0.2, cd1: 0.15, cl: 0.5, cle: 0.5, tau: 30, cdl: 0.5, vc: 45 }; // cdl: extra drag below vc m/s (drag rises as the ball slows)
@@ -117,15 +117,22 @@ export function baseLaunch(setup) {
   let dir = 0;
   if (setup.slope === 'up') { launch += 0.85 * deg; spin *= 1 + 0.012 * deg; ball *= 1 - 0.004 * deg; dir -= 0.12 * deg; }
   if (setup.slope === 'down') { launch = Math.max(3, launch - 0.5 * deg); spin *= 1 - 0.01 * deg; ball *= 1 + 0.001 * deg; dir += 0.12 * deg; }
-  const face = sidehillFace(club, setup.slope, deg);
-  return { club, ter, pl, cs, ball, launch, spin, attack, dir, face, deg };
+  let face = sidehillFace(club, setup.slope, deg), path = 0;
+  // intended shape and trajectory (only on full swings)
+  const shaping = club.tour && shapingAllowed(setup);
+  const shape = shaping ? SHAPES.find(x => x.id === setup.shape) || SHAPES[0] : SHAPES[0];
+  face += shape.face; path += shape.path;
+  if (shape.id === 'hook') { launch -= 1.5; spin *= 0.9; } if (shape.id === 'slice') { launch += 1.5; spin *= 1.1; ball *= 0.97; }
+  const tf = shaping && trajFor(club), traj = tf ? tf.opts.find(o => o.id === setup.traj) || tf.opts[0] : null;
+  if (traj && traj.id !== 'normal') { launch += traj.launch || 0; spin *= traj.spin || 1; ball *= traj.ball || 1; attack += traj.attack || 0; }
+  return { club, ter, pl, cs, ball, launch, spin, attack, dir, face, path, deg, shape, traj };
 }
 
 /** The ideal aim (deg, + = aim right) that cancels the expected sidehill / slope curve. */
 export function idealAim(setup) {
   const b = baseLaunch(setup);
   if (!b.club.tour) return 0;
-  const sh = shapeFrom(b, b.face, 0);
+  const sh = shapeFrom(b, b.face, b.path);
   const f = fly({ ball: b.ball, launch: b.launch, spin: b.spin, dir: b.dir + sh.start, axis: sh.axis });
   return -Math.atan2(f.pts[f.pts.length - 1].z, f.pts[f.pts.length - 1].x) / D2R;
 }
@@ -144,12 +151,12 @@ const STRIKES = { pure: 'Pure strike', fat: 'Hit it fat', thin: 'Caught it thin'
 export function drawShot(setup, r) {
   const b = baseLaunch(setup);
   const { club, ter, pl } = b; const fx = ter.fx || {};
-  const disp = pl.disp * (fx.dispMul || 1) * (setup.slope === 'flat' ? 1 : 1 + 0.025 * b.deg);
+  const disp = pl.disp * (fx.dispMul || 1) * (b.shape.dispMul || 1) * ((b.traj && b.traj.dispMul) || 1) * (setup.slope === 'flat' ? 1 : 1 + 0.025 * b.deg);
   const isD = club.type === 'driver' || club.type === 'wood';
   // face and path are correlated in real swings (a closed face usually comes with an in-to-out path)
   const faceSd = (isD ? 1.25 : 0.8) * disp, pathSd = (isD ? 1.2 : 0.95) * disp;
   const fN = gauss(r) * faceSd;
-  let face = b.face + fN, path = 0.6 * fN + gauss(r) * pathSd;
+  let face = b.face + fN, path = b.path + 0.6 * fN + gauss(r) * pathSd;
   // aim: the golfer lines up to cancel the expected lie curve
   const aim = setup.aim || 0;
   let ball = b.ball * (1 + gauss(r) * 0.012 * Math.sqrt(pl.disp)), launch = b.launch + gauss(r) * 0.8 * Math.sqrt(pl.disp), spin = b.spin * (1 + gauss(r) * 0.07 * Math.sqrt(pl.disp));
@@ -179,7 +186,8 @@ export function layout(setup) {
   if (setup.terrain === 'gsbunker') return { kind: 'bunker', pin: 15 * YD, greenStart: 6 * YD, greenR: 12 * YD };
   // reference: this club, this player, from a flat fairway (or tee for the driver)
   const ref = expected({ ...setup, terrain: club.type === 'driver' ? 'tee' : 'fairway', slope: 'flat', aim: 0 });
-  const green = !(club.type === 'driver' || club.id === '3W');
+  const tf = trajFor(club), runner = tf && tf.label === 'Trajectory' && tf !== null && setup.traj === 'low' && (club.type !== 'iron' || club.id === '4i' || club.id === '5i'); // a stinger is a fairway shot that runs
+  const green = !(club.type === 'driver' || club.id === '3W' || runner);
   return { kind: green ? 'green' : 'fairway', pin: ref.total, carryRef: ref.carry, greenR: 9.5 * YD, fairwayHalf: 16 * YD };
 }
 
@@ -194,7 +202,7 @@ function surfFn(lay) {
 /** Deterministic mean result (used for layout and for "what this setup should do"). */
 export function expected(setup) {
   const b = baseLaunch(setup);
-  const sh = shapeFrom(b, b.face, 0);
+  const sh = shapeFrom(b, b.face, b.path);
   const L = { ball: b.ball, launch: b.launch, spin: b.spin, dir: b.dir + sh.start + (setup.aim || 0), axis: sh.axis };
   const f = fly(L); const k = fixFor(b.club);
   const end = f.pts[f.pts.length - 1];

@@ -7,7 +7,7 @@ import { PlaybackBar } from './lib/playback.js';
 import { SpecScene, sanitizeSpec, specPrompt, SPEC_FORMAT } from './lib/specplayer.js';
 import { SimChat } from './lib/chat.js';
 import { GolfScene } from './sims/golf/scene.js';
-import { CLUBS, TERRAINS, SLOPES, SEVERITY, PLAYERS, PUTT_FT, POSITIONS, CLUB_SETUP, SLOPE_SETUP, clubById, terrainById, YD, IN } from './sims/golf/data.js';
+import { CLUBS, TERRAINS, SLOPES, SEVERITY, PLAYERS, PUTT_FT, POSITIONS, CLUB_SETUP, SLOPE_SETUP, SHAPES, trajFor, shapingAllowed, clubById, terrainById, YD, IN } from './sims/golf/data.js';
 import { odds, baseLaunch, expected } from './sims/golf/physics.js';
 import { TENNIS_SERVE } from './sims/custom/examples.js';
 
@@ -48,7 +48,7 @@ function mountStage(slotName) {
 
 // ---------- state ----------
 const S = {
-  setup: Object.assign({ club: '7i', terrain: 'fairway', slope: 'flat', sev: 2, player: 'tour', puttFt: 10 }, store.get('sf.setup', {})),
+  setup: Object.assign({ club: '7i', terrain: 'fairway', slope: 'flat', sev: 2, puttFt: 10, shape: 'straight', traj: 'normal' }, store.get('sf.setup', {}), { player: 'tour' }), // one player model: tour-level consistency
   seed: 1, loadedKey: null, tab: 'setup', sims: [TENNIS_SERVE, ...store.get('sf.sims', [])].map(s => { try { return sanitizeSpec(s); } catch { return null; } }).filter(Boolean),
   rawSims: store.get('sf.sims', [])
 };
@@ -56,7 +56,10 @@ const setupKey = () => JSON.stringify(S.setup) + '#' + S.seed;
 function setupLabel(s = S.setup) {
   const c = clubById(s.club), t = terrainById(s.terrain);
   const lie = s.slope === 'flat' ? '' : `, ${SLOPES.find(x => x.id === s.slope).name.toLowerCase()}`;
-  return c.type === 'putter' && s.terrain === 'green' ? `${s.puttFt} ft putt${lie}` : `${c.name}, ${t.name.toLowerCase()}${lie}`;
+  if (c.type === 'putter' && s.terrain === 'green') return `${s.puttFt} ft putt${lie}`;
+  const sh = shapingAllowed(s) && s.shape !== 'straight' ? ', ' + SHAPES.find(x => x.id === s.shape).name.toLowerCase() : '';
+  const tf = shapingAllowed(s) && trajFor(c), tr = tf && s.traj !== 'normal' && tf.opts.find(o => o.id === s.traj);
+  return `${c.name}, ${t.name.toLowerCase()}${lie}${sh}${tr ? ', ' + tr.name.toLowerCase() : ''}`;
 }
 
 // ---------- routing ----------
@@ -146,7 +149,7 @@ function threeQuarter() { const f = stage.presets.face.pos, d = stage.presets.dt
 function buildSetupUI() {
   const s = S.setup, club = clubById(s.club), ter = terrainById(s.terrain);
   const cc = $('#clubChips'); cc.textContent = '';
-  CLUBS.forEach(c => cc.append(chip(CLUB_SHORT[c.id] || c.id, c.tour ? `${Math.round(c.tour[5] * PLAYERS.find(p => p.id === s.player).speed ** 1.6)} yd` : 'green', c.id === s.club, () => { s.club = c.id; setupNote = fixSetup('club'); changed(); }, { title: c.name + (ter.clubs.includes(c.id) ? '' : ` (moves you to the ${terrainById(naturalTerrain(c)).name.toLowerCase()})`) })));
+  CLUBS.forEach(c => cc.append(chip(CLUB_SHORT[c.id] || c.id, c.tour ? `${Math.round(c.tour[5])} yd` : 'green', c.id === s.club, () => { s.club = c.id; setupNote = fixSetup('club'); changed(); }, { title: c.name + (ter.clubs.includes(c.id) ? '' : ` (moves you to the ${terrainById(naturalTerrain(c)).name.toLowerCase()})`) })));
   const tc = $('#terChips'); tc.textContent = '';
   TERRAINS.forEach(t => tc.append(chip(t.name, null, t.id === s.terrain, () => { s.terrain = t.id; setupNote = fixSetup('terrain'); changed(); })));
   $('#terNote').textContent = (setupNote ? setupNote + ' ' : '') + ter.blurb;
@@ -158,8 +161,20 @@ function buildSetupUI() {
   $('#puttGroup').hidden = s.terrain !== 'green';
   const pc = $('#puttChips'); pc.textContent = '';
   PUTT_FT.forEach(f => pc.append(chip(`${f} ft`, null, f === s.puttFt, () => { s.puttFt = f; changed(); })));
-  const pl = $('#playerChips'); pl.textContent = '';
-  PLAYERS.forEach(p => pl.append(chip(p.name, null, p.id === s.player, () => { s.player = p.id; changed(); })));
+  // shot shape and trajectory: full swings only; the trajectory options depend on the club
+  const can = shapingAllowed(s), tf = can && trajFor(club);
+  $('#shapeGroup').hidden = !can; $('#trajGroup').hidden = !tf;
+  if (tf && !tf.opts.some(o => o.id === s.traj)) s.traj = 'normal';
+  const shc = $('#shapeChips'); shc.textContent = '';
+  SHAPES.forEach(x => shc.append(chip(x.name, null, x.id === s.shape, () => { s.shape = x.id; changed(); })));
+  const shp = SHAPES.find(x => x.id === s.shape) || SHAPES[0];
+  $('#shapeNote').textContent = shp.how || 'Face square to the target and a neutral path. Pick a shape to see how to curve it on purpose.';
+  if (tf) {
+    $('#trajTitle').textContent = tf.label;
+    const trc = $('#trajChips'); trc.textContent = '';
+    tf.opts.forEach(o => trc.append(chip(o.name, null, o.id === s.traj, () => { s.traj = o.id; changed(); })));
+    const tr = tf.opts.find(o => o.id === s.traj); $('#trajNote').textContent = (tr && tr.how ? tr.how + ' ' : '') + tf.note;
+  }
   $('#watchBtn').onclick = () => { S.seed = Math.floor(Math.random() * 1e9); go('golf-swing'); };
 }
 function changed() { store.set('sf.setup', S.setup); buildSetupUI(); loadGolf(false); golf.update(0); updateSetupHud(); render(); }
@@ -263,12 +278,20 @@ function setupItems() {
     add('Pace', 'Roll it to finish about 17 in past the hole: the speed that holes the most putts.', '');
     add('Stroke', `Shoulders rock, wrists quiet. Back ${(0.6).toFixed(1)} s, through ${(0.3).toFixed(1)} s (2:1).`, '');
   } else {
-    if (Math.abs(P.aim) > 0.4) { const yd = Math.abs(Math.tan(P.aim * Math.PI / 180) * golf.lay.pin / YD); add('Aim', `About ${yd.toFixed(0)} yd ${P.aim > 0 ? 'right' : 'left'} of the pin (the white stick shows your body line).`, `The ${s.slope === 'above' ? 'face points left with the ball above your feet' : s.slope === 'below' ? 'face points right with the ball below your feet' : 'slope pushes the ball off line'}.`); }
+    if (Math.abs(P.aim) > 0.4) { const yd = Math.abs(Math.tan(P.aim * Math.PI / 180) * golf.lay.pin / YD); add('Aim', `About ${yd.toFixed(0)} yd ${P.aim > 0 ? 'right' : 'left'} of the pin (the white stick shows your body line).`, (shapingAllowed(s) && s.shape !== 'straight' ? 'Start it out there so the curve brings it back to the pin. ' : '') + (s.slope === 'flat' ? '' : `The ${s.slope === 'above' ? 'face points left with the ball above your feet' : s.slope === 'below' ? 'face points right with the ball below your feet' : 'slope pushes the ball off line'}.`)); }
     else add('Aim', P.stanceOpen ? 'Body open to the left, clubface open to the right. The face sends the ball at the pin.' : 'Feet, hips and shoulders parallel to the target line (yellow stick).', '');
     add('Swing', ts.swing || fam.thought + '.', [ts.steep ? 'Steeper swing.' : '', P.swingLen < 0.97 ? `About ${Math.round(P.swingLen * 100)}% length for balance.` : ''].filter(Boolean).join(' '));
     add('Tempo', `Tour Tempo 3:1. Backswing ${golf.sw.Tb.toFixed(2)} s, downswing ${golf.sw.Td.toFixed(2)} s.`, '');
     if (s.terrain === 'gsbunker' || s.terrain === 'fwbunker') add('Rule', 'Hover the club above the sand at address: touching the sand in a bunker before the stroke is a penalty (Rule 12.2b).', '');
     if (club.type === 'driver' && fam.tee) add('Tee', fam.tee + '.', '');
+  }
+  if (!P.putt && shapingAllowed(s)) {
+    const shp = SHAPES.find(x => x.id === s.shape) || SHAPES[0], tf = trajFor(club), tr = tf && tf.opts.find(o => o.id === s.traj);
+    const stock = (() => { try { return expected({ ...s, shape: 'straight', traj: 'normal' }); } catch { return null; } })();
+    const mine = (() => { try { return expected({ ...s, aim: P.aim }); } catch { return null; } })();
+    const dTot = stock && mine ? (mine.total - stock.total) / YD : 0;
+    if (shp.id !== 'straight') add('Shape', shp.how + (mine ? ` Starts about ${Math.abs(Math.round(Math.tan(mine.launch.dir * Math.PI / 180) * mine.carry / YD))} yd ${mine.launch.dir > 0 ? 'right' : 'left'} of the target line and curves back.` : ''), 'Changed for the shape you picked.');
+    if (tr && tr.id !== 'normal') add(tf.label, tr.how + (Math.abs(dTot) >= 3 ? ` Goes about ${Math.round(Math.abs(dTot))} yd ${dTot < 0 ? 'shorter' : 'longer'} than the stock shot.` : ''), 'Changed for the trajectory you picked.');
   }
   if (!P.putt && s.terrain !== 'gsbunker' && (s.slope === 'up' || s.slope === 'down' || ter.fx?.speedMul < 0.98 || ter.fx?.launchAdd)) {
     try {
@@ -471,7 +494,7 @@ function golfNow() {
 function golfContext() {
   const sh = golf.shot, done = clock.t >= golf.impactT + sh.restT - 0.05;
   const res = !done ? 'Shot result: not shown yet.' : golf.lay.kind === 'putt' ? `Shot result: ${sh.holed ? 'holed' : `missed, ${(sh.toPin / 0.3048).toFixed(1)} ft left`}.` : `Shot result (one chance roll, calibrated to real players): ${sh.shot.strikeName}, carry ${fmtYd(sh.carry)} yd, total ${fmtYd(sh.total)} yd, ${Math.abs(Math.round(sh.offline / YD))} yd ${sh.offline > 0 ? 'right' : 'left'}, finished on ${sh.surface}, ${Math.round(sh.toPin / 0.3048)} ft from the pin.`;
-  return `Golf Swing Lab: the ideal swing for ${setupLabel()} (${PLAYERS.find(p => p.id === S.setup.player).name}).
+  return `Golf Swing Lab: the ideal swing for ${setupLabel()} (outcomes use tour-level consistency).
 Setup checklist shown to the viewer:
 ${setupItems().map(it => `- ${it.k}: ${it.v}${it.why ? ' (' + it.why + ')' : ''}`).join('\n')}
 Timeline: Tour Tempo 3:1, backswing ${golf.sw.Tb.toFixed(2)} s, downswing ${golf.sw.Td.toFixed(2)} s; impact at ${golf.impactT.toFixed(2)} s. Positions P1-P10 are marked.

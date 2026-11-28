@@ -123,3 +123,41 @@ export const SLOPE_SETUP = {
   above: { setup: 'Stand taller and choke down. The swing gets flatter, more around your body. Aim right.', flight: 'The tilted face points left, so the ball starts and curves left. Wedges go left the most.' },
   below: { setup: 'Widen the stance, bend more from the hips and knees, and stay down. The swing gets more upright. Aim left.', flight: 'The face points right, so the ball fades or pushes right. Thin and toe strikes go up.' },
 };
+
+// ---- intentional shot shaping (right-handed golfer) ----
+// face / path in degrees, + = right of target. The ball starts mostly where the face points
+// (D-plane) and curves away from the path: face closed to path = draw, open to path = fade.
+// Aim is solved so the finished shot ends at the target, so a draw aims right and curves back.
+export const SHAPES = [
+  { id: 'straight', name: 'Straight', face: 0, path: 0, dispMul: 1, how: '' },
+  { id: 'draw', name: 'Draw', face: 1.5, path: 4, dispMul: 1.05,
+    how: 'Align feet, hips and shoulders right of the target along the path you want; set the clubface between that line and the target (closed to your body line). Swing out along your body line: the ball starts right and curves back.' },
+  { id: 'fade', name: 'Fade', face: -1.5, path: -4, dispMul: 1.05,
+    how: 'Align your body left of the target; set the clubface between that line and the target (open to your body line). Swing along your body line, holding the face a touch open through impact: the ball starts left and drifts back.' },
+  { id: 'hook', name: 'Hook', face: 2.5, path: 8, dispMul: 1.3,
+    how: 'For bending it around trouble: aim well right, close the face more, swing hard from the inside and let the forearms roll. Expect a lower flight and more run, and a wider spread.' },
+  { id: 'slice', name: 'Slice', face: -2.5, path: -8, dispMul: 1.3,
+    how: 'For bending it around trouble: aim well left, open the face, swing out-to-in along your feet and hold the face off through the finish. Expect a higher, weaker flight that lands softer and shorter.' },
+];
+// Height / spin options depend on the club. Long clubs can only change trajectory (spin follows);
+// wedges are where spin is a real choice. launch deg added, spin and ball speed multiplied.
+export const TRAJ = {
+  driver: { label: 'Trajectory', note: 'With the driver you trade height and spin through tee height and ball position, not by trying to spin it.', opts: [
+    { id: 'normal', name: 'Stock' },
+    { id: 'high', name: 'High launch, low spin', launch: 2.5, spin: 0.86, ball: 1.0, attack: 3, dispMul: 1.15, ballPos: 0.012, how: 'Tee it so half the ball sits above the crown, ball off the lead heel, tilt the spine away from the target and hit up on it (about +3° attack). The longest drive in calm air.' },
+    { id: 'low', name: 'Low (into the wind)', launch: -3, spin: 0.95, ball: 0.97, attack: -2, ballPos: -0.03, swingLen: 0.9, finishLen: 0.7, how: 'Tee it lower, ball an inch back, a three-quarter finish with the chest over the ball. Less height so the wind has less to work on.' }] },
+  long: { label: 'Trajectory', note: 'With long clubs you cannot dial spin directly. You change height, and spin follows from the launch.', opts: [
+    { id: 'normal', name: 'Stock' },
+    { id: 'high', name: 'High', launch: 2.5, spin: 1.05, ball: 0.99, ballPos: 0.015, how: 'Ball a ball-width forward, a little more weight on the trail side at address, full high finish. Lands steeper over a hazard.' },
+    { id: 'low', name: 'Stinger / punch', launch: -3.5, spin: 0.85, ball: 0.97, ballPos: -0.03, swingLen: 0.8, finishLen: 0.55, handsAhead: 2, how: 'Ball back of centre, hands ahead, weight forward, abbreviated finish with the hands low. Runs out once it lands.' }] },
+  mid: { label: 'Trajectory', note: 'Mid and short irons change height and a little spin with ball position and finish length.', opts: [
+    { id: 'normal', name: 'Stock' },
+    { id: 'high', name: 'High, soft landing', launch: 2.5, spin: 1.07, ball: 0.99, ballPos: 0.015, how: 'Ball slightly forward, full release and a high finish. Stops faster on a firm green.' },
+    { id: 'low', name: 'Knockdown', launch: -3, spin: 0.9, ball: 0.97, ballPos: -0.025, swingLen: 0.8, finishLen: 0.55, handsAhead: 2, how: 'Take one more club, grip down an inch, ball back, three-quarter swing, hold the finish low. Flies lower and is less affected by wind.' }] },
+  wedge: { label: 'Trajectory and spin', note: 'Wedges are where spin is a real choice: clean contact, a slightly lower launch and an accelerating strike add spin; a high, floaty shot actually spins a little less.', opts: [
+    { id: 'normal', name: 'Stock' },
+    { id: 'high', name: 'High and soft', launch: 6, spin: 0.92, ball: 0.88, ballPos: 0.02, faceOpen: 10, how: 'Open the face about 10°, ball forward, longer and slower swing with full release. Lands softly and rolls only a little.' },
+    { id: 'spin', name: 'Low checker (max spin)', launch: -4, spin: 1.12, ball: 0.95, ballPos: -0.02, swingLen: 0.8, finishLen: 0.6, handsAhead: 1.5, how: 'Ball slightly back, hands ahead, a crisp ball-first strike with a short, held finish. Comes in low, takes two hops and checks. Needs a clean lie and clean grooves.' }] },
+};
+export function trajFor(club) { return club.type === 'driver' ? TRAJ.driver : club.type === 'wedge' ? TRAJ.wedge : club.type === 'wood' || club.type === 'hybrid' || club.id === '4i' || club.id === '5i' ? TRAJ.long : club.type === 'iron' ? TRAJ.mid : null; }
+export function shapingAllowed(setup) { const c = clubById(setup.club); return c.type !== 'putter' && setup.terrain !== 'gsbunker' && setup.terrain !== 'green'; }

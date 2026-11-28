@@ -11,10 +11,11 @@
 // Rig frame: ball at the origin, target along +X, golfer on the -Z side facing +Z.
 import { THREE } from '../../lib/stage.js';
 import { channels } from '../../lib/timeline.js';
-import { clubById, terrainById, SEVERITY, IN, POSITIONS } from './data.js';
+import { clubById, terrainById, SEVERITY, IN, POSITIONS, trajFor, shapingAllowed } from './data.js';
 import { sidehillFace, idealAim, idealPutt } from './physics.js';
 import { DIMS } from '../../lib/figure.js';
 const LEG_Y = DIMS.thigh + DIMS.shin + DIMS.ankleH - DIMS.hipY; // hips over straight legs
+const ARM = DIMS.upper + DIMS.fore; // shoulder to wrist, straight
 
 const D2R = Math.PI / 180, V = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z);
 const PRE = 1.0; // seconds at address before the takeaway
@@ -39,6 +40,10 @@ export function setupPlan(setup) {
     hipQuiet: ts.hipQuiet || 1, faceOpen: ts.faceOpen || 0, stanceOpen: ts.stanceOpen || 0, handsAhead: ts.handsAhead || 0,
     knee: 0, aim: 0, rigTilt: 0, ground: 'flat'
   };
+  { // intended trajectory changes the setup (ball position, swing and finish length, hands)
+    const tf = club.tour && shapingAllowed(setup) && trajFor(club), tr = tf && tf.opts.find(o => o.id === setup.traj);
+    if (tr && tr.id !== 'normal') { p.ballPos += tr.ballPos || 0; p.swingLen *= tr.swingLen || 1; p.finishLen *= tr.finishLen || 1; p.handsAhead += tr.handsAhead || 0; p.faceOpen += tr.faceOpen || 0; }
+  }
   if (setup.slope === 'up') { p.rigTilt = deg; p.ballPos += 0.02; p.swingLen *= 0.94; p.finishLen *= 0.85; }
   if (setup.slope === 'down') { p.rigTilt = -deg; p.ballPos -= 0.035; p.swingLen *= 0.92; p.finishLen *= 0.85; }
   if (setup.slope === 'above') { p.ground = 'above'; p.tau -= deg * 0.45; p.gripDown += Math.min(2, deg / 5) * IN; p.swingLen *= 0.92; p.hipQuiet *= 0.85; }
@@ -135,13 +140,27 @@ export function buildSwing(setup, fig) {
     const s = solveHands(C, HTa, B, Lg, delta0, hxA);
     if (!s) { hi = dz; continue; }
     A0 = { ...s, C, B };
-    if (s.a > aTarget) hi = dz; else lo = dz; // farther away -> more reach needed
+    // reach measured from the lead SHOULDER (not the neck), so the lead arm hangs straight but
+    // never past its length: an over-stretched arm is what lets the hands slide off the grip
+    const shL = fig.j.shoulderL.getWorldPosition(V()); if (fig.root.parent) shL.applyMatrix4(new THREE.Matrix4().copy(fig.root.parent.matrixWorld).invert());
+    const handsA = C.clone().add(dirOf(B, s.phiA).multiplyScalar(s.a)).sub(B.n.clone().multiplyScalar(delta0));
+    const reach = P.putt ? s.a / aTarget * ARM * 0.9 : handsA.distanceTo(shL);
+    if (reach > (P.putt ? ARM * 0.9 : ARM * 0.995)) hi = dz; else lo = dz; // farther away -> more reach needed
   }
   const B = A0.B;
-  const Ci = bodyAt(impactPose, dz);
-  const deltaI = P.putt ? delta0 : 0.1;
-  const I = solveHands(Ci, HTi, B, Lg, deltaI, hxI);
-
+  // impact: keep the hands where they put the clubhead on the ball, and lower the body (a little
+  // more knee flex, the tour "squat") until both arms actually reach the grip, so no hand floats
+  let Ci, I, deltaI = P.putt ? delta0 : 0.1;
+  for (let k = 0; k < 12; k++) {
+    Ci = bodyAt(impactPose, dz); I = solveHands(Ci, HTi, B, Lg, deltaI, hxI);
+    if (P.putt || !I) break;
+    const inv = fig.root.parent ? new THREE.Matrix4().copy(fig.root.parent.matrixWorld).invert() : new THREE.Matrix4();
+    const shL = fig.j.shoulderL.getWorldPosition(V()).applyMatrix4(inv), shR = fig.j.shoulderR.getWorldPosition(V()).applyMatrix4(inv);
+    const h = Ci.clone().add(dirOf(B, I.phiA).multiplyScalar(I.a)).sub(B.n.clone().multiplyScalar(deltaI));
+    const over = Math.max(h.distanceTo(shL) - ARM * 1.02, h.clone().add(HTi.clone().sub(h).normalize().multiplyScalar(0.088)).distanceTo(shR) - ARM * 1.02);
+    if (over <= 0) break;
+    impactPose.lift -= Math.min(0.012, over + 0.002);
+  }
   // ---- timing (Tour Tempo 3:1) ----
   const L = P.swingLen, F = P.finishLen;
   let keys, Tb, Td;
@@ -220,6 +239,20 @@ export function poseAt(sw, fig, t, lookTarget) {
   const u = dirOf(B, s.phiA);
   const handsR = Cr.clone().add(u.multiplyScalar(s.a)).sub(B.n.clone().multiplyScalar(s.delta));
   const cd = dirOf(B, s.phiC).add(B.n.clone().multiplyScalar(s.beta)).normalize();
+  // Keep both hands on the grip: if either wrist target is beyond that arm's reach, bring the
+  // hands in toward that shoulder (the arm then bends, as in a real swing) instead of letting the
+  // IK fall short and the hand float off the club. Eased out around impact, where the solved
+  // hands put the clubhead on the ball.
+  {
+    const shL = fig.j.shoulderL.getWorldPosition(V()).applyMatrix4(toRig), shR = fig.j.shoulderR.getWorldPosition(V()).applyMatrix4(toRig);
+    const wImp = P.putt ? 1 : 1 - Math.max(0, 1 - Math.abs(t - sw.impactT) / 0.04);
+    const R = ARM * 1.0;
+    for (let k = 0; k < 3; k++) {
+      const lead = handsR.clone().sub(cd.clone().multiplyScalar(0.01)), trail = handsR.clone().add(cd.clone().multiplyScalar(0.088));
+      const eL = lead.distanceTo(shL) - R; if (eL > 0) handsR.add(shL.clone().sub(lead).normalize().multiplyScalar(eL * wImp));
+      const eR = trail.distanceTo(shR) - R * 0.98; if (eR > 0) handsR.add(shR.clone().sub(trail).normalize().multiplyScalar(eR * wImp));
+    }
+  }
   const headR = handsR.clone().add(cd.clone().multiplyScalar(sw.Lg));
   // face: square to the arc, then opened by the setup
   const tan = B.e1.clone().multiplyScalar(Math.cos(s.phiC * D2R)).sub(B.e2.clone().multiplyScalar(Math.sin(s.phiC * D2R)));
