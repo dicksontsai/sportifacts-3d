@@ -18,7 +18,7 @@
 | `lib/simio.js` | Export and import of sim specs for debugging: an export is the spec exactly as Claude wrote it, plus the request, the full prompt, the model tier and the moment and camera the viewer was on. `node dev/io-test.mjs` checks it with a mocked Claude. `node dev/prompt-landmarks.mjs` checks that every joint-angle landmark the build prompt teaches Claude is what the figure really does |
 | `sims/golf/` | Golf Swing Lab: researched data, ball physics and chance model, swing-plane swing model, props, scene |
 | `sims/premier/` | The premier lineup shown in the hub carousel: `index.js` is the registry, one file per hand-researched spec. Premier sims are read-only (chat answers questions, nothing is rebuilt or saved); `draft: true` keeps one out of the carousel while it is built |
-| `sims/custom/examples.js` | The built-in Build with Claude example: one unedited answer from Claude to the build prompt (a tennis serve), kept as written |
+| `sims/custom/examples.js` | The built-in Build with Claude example: one unedited answer from Claude to the build prompt (a volleyball spike, a motion that is not in the premier lineup), kept as written |
 | `sims/golf/video.js` | Fix my swing: key positions from the hands' path, fault metrics with typical ranges and which camera angle each needs, the ideal swing as the same landmarks, and the brief Claude explains |
 | `index.html`, `app.js`, `video-screen.js` | The page: hub, Golf Swing Lab (with Fix my swing), Build with Claude |
 | `test/` | `npm test` checks the golf model against its real-world anchors |

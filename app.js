@@ -10,7 +10,7 @@ import { buildMeta, bareSpec, packSim, packFailure, unpackSim, exportName } from
 import { GolfScene } from './sims/golf/scene.js';
 import { CLUBS, TERRAINS, SLOPES, SEVERITY, PLAYERS, PUTT_FT, POSITIONS, CLUB_SETUP, SLOPE_SETUP, SHAPES, SWINGS, PART_TERRAINS, swingFor, trajFor, shapingAllowed, clubById, terrainById, YD, IN } from './sims/golf/data.js';
 import { odds, baseLaunch, expected } from './sims/golf/physics.js';
-import { TENNIS_SERVE, TENNIS_SERVE_REQUEST } from './sims/custom/examples.js';
+import { EXAMPLE, EXAMPLE_REQUEST } from './sims/custom/examples.js';
 import { PREMIER } from './sims/premier/index.js';
 import { initVideo } from './video-screen.js';
 
@@ -53,7 +53,7 @@ function mountStage(slotName) {
 // ---------- state ----------
 const S = {
   setup: Object.assign({ club: '7i', terrain: 'fairway', slope: 'flat', sev: 2, puttFt: 10, shape: 'straight', traj: 'normal', swing: 'full' }, store.get('sf.setup', {}), { player: 'tour' }), // one player model: tour-level consistency
-  seed: 1, loadedKey: null, tab: 'setup', sims: [TENNIS_SERVE, ...store.get('sf.sims', [])].map(s => { try { return sanitizeSpec(s); } catch { return null; } }).filter(Boolean),
+  seed: 1, loadedKey: null, tab: 'setup', sims: [EXAMPLE, ...store.get('sf.sims', [])].map(s => { try { return sanitizeSpec(s); } catch { return null; } }).filter(Boolean),
   rawSims: store.get('sf.sims', [])
 };
 const PREMIER_SPECS = {}; // id -> sanitized spec (read-only: never stored)
@@ -643,8 +643,8 @@ function golfChat() {
   return _golfChat;
 }
 const curSim = () => { const i = +(route.match(/^sim-(\d+)$/) || [])[1]; return Number.isFinite(i) ? i : null; };
-const rawSim = i => i === 0 ? TENNIS_SERVE : S.rawSims[i - 1];
-const EXAMPLE_META = { request: TENNIS_SERVE_REQUEST, note: 'Built-in example: one unedited Build with Claude answer to this request.' };
+const rawSim = i => i === 0 ? EXAMPLE : S.rawSims[i - 1];
+const EXAMPLE_META = { request: EXAMPLE_REQUEST, note: 'Built-in example: one unedited Build with Claude answer to this request.' };
 const simMeta = i => i === 0 ? EXAMPLE_META : (rawSim(i) && rawSim(i)._meta) || null;
 function simNow() { const m = bar.currentMark(); return `${clock.t.toFixed(2)} s${m ? `, at or after "${m.label}"` : ''}`; }
 function simContext() {

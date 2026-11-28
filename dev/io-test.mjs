@@ -57,7 +57,7 @@ check('chat sees the sim but not the build details', /CURRENT SIM JSON/.test(cha
 await pg.evaluate(() => { location.hash = 'sim-0'; }); await pg.waitForTimeout(800);
 await pg.click('#simPanel details.io summary'); await pg.waitForTimeout(200);
 const ex0 = JSON.parse(await pg.$eval('#simPanel details.io textarea', e => e.value));
-check('example export names its request', /Tennis serve/.test(ex0.build.request) && Array.isArray(ex0.spec.keyframes));
+check('example export names its request', /Volleyball spike/.test(ex0.build.request) && Array.isArray(ex0.spec.keyframes));
 
 // import the export: opens at the same instant and camera
 await pg.evaluate(() => { location.hash = 'build'; }); await pg.waitForTimeout(500);
