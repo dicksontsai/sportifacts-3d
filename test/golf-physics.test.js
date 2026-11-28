@@ -11,7 +11,8 @@ check('Driver fairways %', odds({ club: 'D', terrain: 'tee', slope: 'flat', sev:
 check('7i proximity ft', odds({ club: '7i', terrain: 'fairway', slope: 'flat', sev: 1, player: 'tour' }, 300).avgProx / 0.3048, 18, 36);
 check('Uphill 7i carry loss yd', (expected({ club: '7i', terrain: 'fairway', slope: 'flat', sev: 2, player: 'tour' }).carry - expected({ club: '7i', terrain: 'fairway', slope: 'up', sev: 2, player: 'tour' }).carry) / YD, 4, 25);
 check('Deep rough flyer %', odds({ club: '7i', terrain: 'rough', slope: 'flat', sev: 1, player: 'tour' }, 300).flyer, 10, 40);
-for (const [ft, lo, hi] of [[5, 65, 88], [10, 30, 55], [20, 8, 25]]) check(`${ft} ft putts made %`, odds({ club: 'P', terrain: 'green', slope: 'flat', sev: 1, player: 'tour', puttFt: ft }, 250).made, lo, hi);
+for (const [ft, lo, hi] of [[5, 68, 86], [10, 32, 48], [20, 9, 21], [40, 1, 8]]) check(`${ft} ft putts made %`, odds({ club: 'P', terrain: 'green', slope: 'flat', sev: 1, player: 'tour', puttFt: ft }, 250).made, lo, hi);
+for (const [ft, lo, hi] of [[5, 40, 60], [10, 12, 27]]) check(`15 handicap ${ft} ft putts made %`, odds({ club: 'P', terrain: 'green', slope: 'flat', sev: 1, player: 'mid', puttFt: ft }, 250).made, lo, hi);
 check('Bunker proximity ft', odds({ club: 'SW', terrain: 'gsbunker', slope: 'flat', sev: 1, player: 'tour' }, 300).avgProx / 0.3048, 5, 16);
 // Half swing, pitch, chip. Anchors: a 9-to-3 wedge carries about 70% of full (clock system, SOURCES [5]); a 30 yd pitch
 // finishes about 10 ft away and a 15 yd chip about 6-7 ft on Tour, with a few percent holed; an 8-iron chip

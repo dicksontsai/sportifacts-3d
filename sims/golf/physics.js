@@ -359,7 +359,9 @@ function playPutt(setup, lay, r) {
   const grad = greenGrad(setup), D = lay.pin;
   const ideal = idealPutt(D, grad);
   const readErr = gauss(r) * (0.12 + 0.05 * pl.disp) * ideal.aim; // misjudged break
-  const aim = ideal.aim + readErr + gauss(r) * pl.putt.ang * (0.75 + 0.9 / D);
+  // Start-line spread in degrees, fitted so flat tour-level putts drop about 77% from 5 ft, 40% from 10 ft,
+  // 15% from 20 ft and 4% from 40 ft (SOURCES [7] in data.js).
+  const aim = ideal.aim + readErr + gauss(r) * pl.putt.ang * Math.max(0.9, 1.36 - 0.3 / (D * D));
   const v0 = ideal.v0 * (1 + gauss(r) * pl.putt.spd * (0.8 + D / 25));
   const bumpSd = 0.01 + 0.006 * pl.disp; const phase = r() * 6.28, f2 = 1 + r();
   const bumps = t => bumpSd * Math.sin(phase + t * 3.1 * f2) * 0.6 + bumpSd * Math.sin(phase * 1.7 + t * 7.3) * 0.4;
