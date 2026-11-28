@@ -142,10 +142,12 @@ export const SLOPES = [
 ];
 export const SEVERITY = [{ id: 1, name: 'Gentle', deg: 4, pct: 1 }, { id: 2, name: 'Moderate', deg: 8, pct: 2 }, { id: 3, name: 'Steep', deg: 13, pct: 3 }];
 
+// putt.ang: start-line spread (deg), putt.spd: pace spread. Tour values reproduce the tour make rates [7];
+// the amateur values are our own estimate (a 15 handicap holes about half from 5 ft and a fifth from 10 ft).
 export const PLAYERS = [
   { id: 'tour', name: 'Tour pro', speed: 1, disp: 1, mishit: 1, putt: { ang: 1.1, spd: 0.045 } },
-  { id: 'scratch', name: 'Scratch', speed: 0.93, disp: 1.9, mishit: 2, putt: { ang: 1.6, spd: 0.065 } },
-  { id: 'mid', name: '15 handicap', speed: 0.8, disp: 3.6, mishit: 4.5, putt: { ang: 2.4, spd: 0.1 } },
+  { id: 'scratch', name: 'Scratch', speed: 0.93, disp: 1.9, mishit: 2, putt: { ang: 1.4, spd: 0.065 } },
+  { id: 'mid', name: '15 handicap', speed: 0.8, disp: 3.6, mishit: 4.5, putt: { ang: 1.8, spd: 0.1 } },
 ];
 
 export const PUTT_FT = [5, 10, 20, 40];
