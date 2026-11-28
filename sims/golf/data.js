@@ -1,15 +1,72 @@
 // Golf Swing Lab: researched data.
 //
-// Launch numbers: TrackMan PGA Tour averages (club speed mph, ball speed mph,
-// launch deg, spin rpm, attack deg, carry yd) for Driver..PW. Wedges GW/SW/LW
-// are estimates extrapolated from the same trend (TrackMan does not publish
-// full-swing wedge averages in that table).
-// Setup and lie guidance: PGA/GOLF.com/Golf Digest/GOLFTEC instruction on
-// uneven lies, bunker play (enter 1-2 in behind the ball, open face, open stance,
-// ball forward), rough (steeper, firmer grip, flyer risk), divots (ball back,
-// hands ahead, punch finish) and hardpan (pick it clean, low-bounce club).
-// Tempo: John Novosel "Tour Tempo" 3:1 backswing:downswing (about 0.80 s : 0.27 s),
-// putting about 2:1.
+// Every number here that was taken from somewhere is traced to an entry in SOURCES below
+// (the page shows the same list under "Sources" on the setup screen). Numbers in square
+// brackets in comments, such as [1], are SOURCES ids. Anything not tied to a source is
+// our own estimate and says so.
+//
+// Launch numbers (club speed mph, ball speed mph, launch deg, spin rpm, attack deg, carry yd)
+// for driver to pitching wedge: tour averages measured by launch monitor [1]. The gap, sand
+// and lob wedge rows are our own extrapolation of the same trend (the table stops at the
+// pitching wedge).
+// Setup and lie guidance: uphill, downhill and sidehill lies [9][10][11]; greenside sand [12],
+// deep rough [13] and divots [14]. Fairway bunker, hardpan and flyer-lie guidance and every
+// launch multiplier in TERRAINS are our own summary and estimates.
+// Tempo: a 3:1 backswing to downswing ratio, about 0.80 s : 0.27 s (24 and 8 video frames) [4].
+// Putting tempo of about 2:1 is our own estimate.
+
+// id: the number used in comments. cite: the full reference. url: where to read it. use: what
+// the lab takes from it.
+export const SOURCES = [
+  { id: 1, cite: 'Trackman, "PGA Tour averages" launch monitor table, as reproduced in L. Kerr-Dineen, "This is how far PGA and LPGA Tour players hit it with every club", GOLF.com, 23 April 2019.',
+    url: 'https://golf.com/instruction/driving/this-is-how-far-pga-and-lpga-tour-players-hit-it-with-every-club/',
+    use: 'Club speed, ball speed, launch angle, spin, attack angle and carry for the driver through the pitching wedge.' },
+  { id: 2, cite: 'Trackman Editorial Team, "Trackman Tour Averages", Trackman, 2 May 2024.',
+    url: 'https://www.trackman.com/blog/introducing-updated-tour-averages',
+    use: 'The publisher\'s updated table (2023 season). The lab still uses the earlier figures in [1].' },
+  { id: 3, cite: 'P. W. Bearman and J. K. Harvey, "Golf ball aerodynamics", The Aeronautical Quarterly, vol. 27, no. 2, pp. 112-122, 1976 (Cambridge University Press).',
+    url: null,
+    use: 'The shape of the flight model: drag and lift that both rise with the ratio of spin to speed. The coefficients themselves are our own fit to the carries in [1].' },
+  { id: 4, cite: 'J. Novosel and J. Garrity, "Tour Tempo: Golf\'s Last Secret Finally Revealed", Doubleday, 2004. ISBN 9780385509275.',
+    url: null,
+    use: 'Full-swing tempo: backswing to downswing in a 3:1 ratio.' },
+  { id: 5, cite: 'D. Pelz with J. A. Frank, "Dave Pelz\'s Short Game Bible: Master the Finesse Swing and Lower Your Score", Broadway Books, 1999. ISBN 9780767903448.',
+    url: null,
+    use: 'Half swing: backswing length as a clock position, with the 9 o\'clock swing carrying about three quarters of the longest finesse swing.' },
+  { id: 6, cite: 'S. Lanoue, "What Is the Rule of 12 in Golf Chipping?", Caddie, 2 November 2025.',
+    url: 'https://www.caddiehq.com/resources/what-is-the-rule-of-12-in-golf-chipping',
+    use: 'Chip carry and roll: one part carry to (12 minus the club number) parts roll, counting the pitching wedge as 10 and the gap wedge as 11.' },
+  { id: 7, cite: 'M. Broadie, "Every Shot Counts: Using the Revolutionary Strokes Gained Approach to Improve Your Golf Performance and Strategy", Gotham Books, 2014. ISBN 9781592407507.',
+    url: 'https://www.penguinrandomhouse.com/books/309737/every-shot-counts-by-mark-broadie/9781592407507/',
+    use: 'Tour putting make rates by distance (about 77% from 5 ft, 50% from 8 ft, 40% from 10 ft, 15% from 20 ft) and the idea of judging each shot against a tour baseline.' },
+  { id: 8, cite: 'PGA TOUR, "Stats" (ShotLink data): Driving Accuracy Percentage (stat 102), Proximity to Hole from 10-20 yards (stat 381), approach proximity by distance, Putting from 6\' (stat 344) and Putting from 10\' (stat 348).',
+    url: 'https://www.pgatour.com/stats',
+    use: 'Outcome calibration: about 60% of fairways hit, about 27 ft average proximity from 150 to 175 yd, 6 to 7 ft from 10 to 20 yd off the green.' },
+  { id: 9, cite: 'K. Stewart, "All You Need to Know to Handle Uphill & Downhill Lies on the Golf Course", PGA of America (pga.com).',
+    url: 'https://www.pga.com/story/all-you-need-to-know-to-handle-uphill-and-downhill-lies-on-the-golf-course',
+    use: 'Uphill and downhill lies: shoulders parallel to the slope, weight on the lower leg, ball toward the higher foot.' },
+  { id: 10, cite: 'S. A. Fletcher, "Balance is Key When Hitting Shots from Uneven Lies", PGA of America (pga.com).',
+    url: 'https://www.pga.com/story/balance-is-key-when-hitting-from-uneven-lies',
+    use: 'Ball above and below the feet: balance, posture and where the ball tends to go.' },
+  { id: 11, cite: 'G. Weir, "Hit the slopes! Master any lie with our comprehensive guide", GOLF.com, 22 October 2018.',
+    url: 'https://golf.com/instruction/master-any-lie-with-our-comprehensive-guide/',
+    use: 'All four slopes: grip down and aim right with the ball above the feet, aim left with it below, lower flight downhill.' },
+  { id: 12, cite: 'B. Elliott, "These 5 Bunker Tips Will Instantly Improve Your Sand Shots", PGA of America (pga.com).',
+    url: 'https://www.pga.com/story/these-5-bunker-tips-will-instantly-improve-your-sand-shots',
+    use: 'Greenside sand: open the face before gripping, dig the feet in, weight forward, enter the sand about two inches behind the ball.' },
+  { id: 13, cite: 'B. Elliott, "How to Hit Out of Heavy Rough: 10 Keys to Escape Every Time", PGA of America (pga.com), 15 February 2025.',
+    url: 'https://www.pga.com/story/how-to-hit-out-of-heavy-rough-10-keys-to-escape-every-time',
+    use: 'Deep rough: a steeper swing, a firmer grip, more loft and a slightly open face.' },
+  { id: 14, cite: 'J. Plecker, "Hitting Out of Divots", PGA of America (pga.com).',
+    url: 'https://www.pga.com/story/hitting-out-of-divots',
+    use: 'Divots: ball a little back, hands and weight forward, a descending strike and a lower flight that runs out.' },
+  { id: 15, cite: 'D. W. Meister, A. L. Ladd, E. E. Butler, B. Zhao, A. P. Rogers, C. J. Ray and J. Rose, "Rotational Biomechanics of the Elite Golf Swing: Benchmarks for Amateurs", Journal of Applied Biomechanics, vol. 27, pp. 242-251, 2011.',
+    url: null,
+    use: 'Body turn of skilled players: peak upper-torso rotation near 99 degrees and peak pelvis rotation near 46 degrees (the ranges Fix my swing checks a swing against).' },
+  { id: 16, cite: 'D. Dethier, "Just how often do Tour pros miss short putts? Here\'s some context", GOLF.com, 31 July 2019.',
+    url: 'https://golf.com/instruction/putting/pga-tour-putting-make-percentages-distance/',
+    use: 'A second check on tour putting make rates by distance.' },
+];
 
 export const IN = 0.0254, YD = 0.9144;
 
@@ -163,13 +220,14 @@ export function trajFor(club) { return club.type === 'driver' ? TRAJ.driver : cl
 export function shapingAllowed(setup) { const c = clubById(setup.club); return c.type !== 'putter' && setup.terrain !== 'gsbunker' && setup.terrain !== 'green' && swingFor(setup).id === 'full'; }
 
 // ---- partial swings: half swing, pitch, chip ----
-// Sources: Dave Pelz's clock system for wedge distance control (the lead arm stops at 7:30, 9:00 or
-// 10:30 on a clock face; 9:00 carries about three quarters of the 10:30 swing, so roughly 70% of a
-// full-power swing); the "rule of 12" for chipping (carry : roll is 1 : (12 - club number), so an
-// 8-iron flies one part and rolls four, a pitching wedge one and two, a sand wedge about even);
-// TrackMan numbers for partial wedges (a 30-40 yd pitch with a 56 degree wedge launches near 30 degrees
-// with 5,000-6,500 rpm). Short-game tempo is closer to 2:1 than the full swing's 3:1 (Tour Tempo).
-// Outcome spread is calibrated to PGA Tour proximity: about 6-7 ft from 10-20 yd off the green,
+// Half swing: the lead arm stops at 9 o'clock on a clock face; in the clock system for wedge
+// distance control that swing carries about three quarters of the longest finesse swing, so
+// roughly 70% of a full-power swing [5]. Chips: the rule of 12, carry : roll is
+// 1 : (12 - club number), so an 8-iron flies one part and rolls four and a pitching wedge one
+// and two [6]; the sand and lob wedge shares (about half and 0.6 carry) are our own estimates.
+// Pitch launch and spin (a 30-40 yd pitch with a 56 degree wedge launching near 30 degrees
+// with 5,000-6,500 rpm) and the short-game tempo of about 2:1 are our own estimates.
+// Outcome spread is calibrated to tour proximity [8]: about 6-7 ft from 10-20 yd off the green,
 // 9-10 ft from 20-30 yd, 15-17 ft from 50-100 yd in the fairway.
 //
 // back / hinge: how far the hands travel and the wrists set, on a path address (0) -> shaft parallel

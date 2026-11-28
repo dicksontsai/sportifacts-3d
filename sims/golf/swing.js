@@ -204,7 +204,7 @@ export function buildSwing(setup, fig) {
   }
   const imp = { shL: shoulder('L'), shR: shoulder('R'), G: GI.clone(), pose: { ...impactPose } };
   const deltaI = I.delta;
-  // ---- timing (Tour Tempo 3:1) ----
+  // ---- timing: 3:1 backswing to downswing (SOURCES [4] in data.js) ----
   const L = P.swingLen, F = P.finishLen;
   let keys, Tb, Td;
   if (P.putt) {

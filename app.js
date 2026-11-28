@@ -8,7 +8,7 @@ import { SpecScene, sanitizeSpec, specPrompt, SPEC_FORMAT, openSide } from './li
 import { SimChat } from './lib/chat.js';
 import { buildMeta, bareSpec, packSim, packFailure, unpackSim, exportName } from './lib/simio.js';
 import { GolfScene } from './sims/golf/scene.js';
-import { CLUBS, TERRAINS, SLOPES, SEVERITY, PLAYERS, PUTT_FT, POSITIONS, CLUB_SETUP, SLOPE_SETUP, SHAPES, SWINGS, PART_TERRAINS, swingFor, trajFor, shapingAllowed, clubById, terrainById, YD, IN } from './sims/golf/data.js';
+import { CLUBS, TERRAINS, SLOPES, SEVERITY, PLAYERS, PUTT_FT, POSITIONS, CLUB_SETUP, SLOPE_SETUP, SHAPES, SWINGS, PART_TERRAINS, SOURCES, swingFor, trajFor, shapingAllowed, clubById, terrainById, YD, IN } from './sims/golf/data.js';
 import { odds, baseLaunch, expected } from './sims/golf/physics.js';
 import { EXAMPLE, EXAMPLE_REQUEST } from './sims/custom/examples.js';
 import { PREMIER } from './sims/premier/index.js';
@@ -200,7 +200,17 @@ function showSetup() {
   camRow($('#setupCams'), ['face', 'dtl', 'target', 'overhead'], false);
 }
 function threeQuarter() { const f = stage.presets.face.pos, d = stage.presets.dtl.pos; return [f[0] * 0.45 + d[0] * 0.55, 1.5, f[2] * 0.55 + d[2] * 0.45]; }
+// The golf lab's reference list (sims/golf/data.js SOURCES), shown under "Sources" on the setup screen.
+function buildSources() {
+  const ol = $('#golfSourceList'); if (!ol || ol.children.length) return;
+  for (const src of SOURCES) {
+    const li = el('li', null, src.cite);
+    if (src.url && src.url.startsWith('https://')) { const a = el('a', null, src.url.replace(/^https:\/\/(www\.)?/, '').split('/')[0]); a.href = src.url; a.target = '_blank'; a.rel = 'noopener'; li.append(' ', a); }
+    li.append(el('span', null, 'Used for: ' + src.use)); ol.append(li);
+  }
+}
 function buildSetupUI() {
+  buildSources();
   const s = S.setup, club = clubById(s.club), ter = terrainById(s.terrain);
   const cc = $('#clubChips'); cc.textContent = '';
   CLUBS.forEach(c => cc.append(chip(CLUB_SHORT[c.id] || c.id, c.tour ? `${Math.round(c.tour[5])} yd` : 'green', c.id === s.club, () => { s.club = c.id; setupNote = fixSetup('club'); changed(); }, { title: c.name + (ter.clubs.includes(c.id) ? '' : ` (moves you to the ${terrainById(naturalTerrain(c)).name.toLowerCase()})`) })));
@@ -349,7 +359,7 @@ function setupItems() {
     if (Math.abs(P.aim) > 0.4) { const yd = Math.abs(Math.tan(P.aim * Math.PI / 180) * golf.lay.pin / YD); add('Aim', `About ${yd.toFixed(0)} yd ${P.aim > 0 ? 'right' : 'left'} of the pin (the white stick shows your body line).`, (shapingAllowed(s) && s.shape !== 'straight' ? 'Start it out there so the curve brings it back to the pin. ' : '') + (s.slope === 'flat' ? '' : `The ${s.slope === 'above' ? 'face points left with the ball above your feet' : s.slope === 'below' ? 'face points right with the ball below your feet' : 'slope pushes the ball off line'}.`)); }
     else add('Aim', part && P.stanceOpen ? 'Feet a little open to the target line, clubface square to it. The open stance makes room for the arms to swing through.' : P.stanceOpen ? 'Body open to the left, clubface open to the right. The face sends the ball at the pin.' : 'Feet, hips and shoulders parallel to the target line (yellow stick).', '');
     add('Swing', part ? fam.thought + '.' + (ts.swing ? ' From this lie: ' + ts.swing : '') : ts.swing || fam.thought + '.', [ts.steep ? 'Steeper swing.' : '', P.swingLen < 0.97 ? `About ${Math.round(P.swingLen * 100)}% length for balance.` : ''].filter(Boolean).join(' '));
-    add('Tempo', part ? `Shorter and smoother than a full swing: back ${golf.sw.Tb.toFixed(2)} s, down ${golf.sw.Td.toFixed(2)} s (${(golf.sw.Tb / golf.sw.Td).toFixed(1)}:1). Never slow down into the ball.` : `Tour Tempo 3:1. Backswing ${golf.sw.Tb.toFixed(2)} s, downswing ${golf.sw.Td.toFixed(2)} s.`, part ? 'Short-game tempo is nearer 2:1 than the 3:1 of a full swing.' : '');
+    add('Tempo', part ? `Shorter and smoother than a full swing: back ${golf.sw.Tb.toFixed(2)} s, down ${golf.sw.Td.toFixed(2)} s (${(golf.sw.Tb / golf.sw.Td).toFixed(1)}:1). Never slow down into the ball.` : `3:1 tempo, back to down. Backswing ${golf.sw.Tb.toFixed(2)} s, downswing ${golf.sw.Td.toFixed(2)} s.`, part ? 'Short-game tempo is nearer 2:1 than the 3:1 of a full swing.' : '');
     if (part) { try { const e = expected(s); add('Distance', part.id === 'chip' ? `Lands about ${Math.max(1, Math.round(e.carry / YD))} yd on and rolls the rest of the ${Math.round(e.total / YD)} yd to the hole. Less loft means less air and more roll.` : `Carries about ${Math.round(e.carry / YD)} yd and finishes about ${Math.round(e.total / YD)} yd away${part.id === 'half' ? `, roughly ${Math.round(100 * part.carryFrac)}% of the full ${club.name.toLowerCase()}` : ''}.`, 'From the launch model for this club and swing length.'); } catch {} }
     if (s.terrain === 'gsbunker' || s.terrain === 'fwbunker') add('Rule', 'Hover the club above the sand at address: touching the sand in a bunker before the stroke is a penalty (Rule 12.2b).', '');
     if (club.type === 'driver' && fam.tee) add('Tee', fam.tee + '.', '');
@@ -632,10 +642,12 @@ function golfContext() {
   return `Golf Swing Lab: the ideal swing for ${setupLabel()} (outcomes use tour-level consistency).
 Setup checklist shown to the viewer:
 ${setupItems().map(it => `- ${it.k}: ${it.v}${it.why ? ' (' + it.why + ')' : ''}`).join('\n')}
-Timeline: ${golf.sw.P.part ? 'part swing, short-game tempo' : 'Tour Tempo 3:1'}, backswing ${golf.sw.Tb.toFixed(2)} s, downswing ${golf.sw.Td.toFixed(2)} s; impact at ${golf.impactT.toFixed(2)} s. Positions ${golf.sw.P.part ? 'address, top, impact and finish' : 'P1-P10'} are marked.
+Timeline: ${golf.sw.P.part ? 'part swing, short-game tempo' : '3:1 backswing to downswing tempo'}, backswing ${golf.sw.Tb.toFixed(2)} s, downswing ${golf.sw.Td.toFixed(2)} s; impact at ${golf.impactT.toFixed(2)} s. Positions ${golf.sw.P.part ? 'address, top, impact and finish' : 'P1-P10'} are marked.
 ${res}
 Current moment: ${golfNow()}
-Model notes: swing-plane model with IK arms and legs, ball flight with drag and lift fitted to TrackMan Tour data; the figure has no fingers.`;
+Model notes: swing-plane model with IK arms and legs, ball flight with drag and lift fitted to tour launch monitor averages; the figure has no fingers.
+Sources behind the numbers (cite these when asked where a number comes from, and say plainly when something is the lab's own estimate):
+${SOURCES.map(x => `[${x.id}] ${x.cite} Used for: ${x.use}`).join('\n')}`;
 }
 function golfChat() {
   if (!_golfChat) _golfChat = new SimChat({ sampler, canEdit: () => false, context: golfContext, now: golfNow,

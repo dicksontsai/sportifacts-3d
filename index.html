@@ -228,6 +228,9 @@ details.io>summary{cursor:pointer;font-weight:700;color:var(--click);width:fit-c
 .iobody{display:flex;flex-direction:column;gap:10px;padding-top:8px}
 details.io textarea{font:12px/1.4 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;min-height:0}
 details.io .btn{padding:9px 14px;font-size:15px}
+details.srcs ol{margin:8px 0 0;padding-left:22px;display:grid;gap:10px;font-size:14px}
+details.srcs li span{display:block;color:var(--muted)}
+details.srcs a{color:var(--click);overflow-wrap:anywhere}
 .kbd{font-size:12px;color:var(--muted)}
 @media (prefers-reduced-motion:reduce){.card{transition:none}}
 /* fix my swing */
@@ -354,6 +357,7 @@ table.nums tr.rough td{color:var(--muted)}
         <div class="group" id="swingGroup"><h3>Swing</h3><div class="chips" id="swingChips" role="group" aria-label="Swing"></div><p class="note" id="swingNote"></p></div>
         <div class="group" id="shapeGroup"><h3>Shot shape</h3><div class="chips" id="shapeChips" role="group" aria-label="Shot shape"></div><p class="note" id="shapeNote"></p></div>
         <div class="group" id="trajGroup"><h3 id="trajTitle">Trajectory</h3><div class="chips" id="trajChips" role="group" aria-label="Trajectory"></div><p class="note" id="trajNote"></p></div>
+        <details class="io srcs" id="golfSources"><summary>Sources</summary><p class="note">Where the lab's numbers and setup guidance come from. Anything not listed here is our own estimate.</p><ol id="golfSourceList"></ol></details>
         <div class="setup-actions"><button class="btn cta" id="watchBtn" type="button"><svg class="i" viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z" fill="currentColor" stroke="none"/></svg>Watch the ideal swing</button><button class="btn" id="setupVideo" type="button"><svg class="i" viewBox="0 0 24 24"><rect x="3" y="6" width="13" height="12" rx="2"/><path d="M16 10l5-3v10l-5-3"/></svg>Fix my swing from a video</button></div>
       </div>
     </div>

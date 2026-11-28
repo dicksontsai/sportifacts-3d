@@ -1,13 +1,15 @@
 // Golf ball physics and the chance model behind every shot.
 //
-// Flight: 3D integration with drag and Magnus lift. Coefficients were fitted so
-// TrackMan PGA Tour launch numbers (ball speed, launch, spin) reproduce the
-// Tour carry, apex and landing angle for Driver..PW within about 4 yards;
+// Sources are listed in SOURCES in data.js; numbers in square brackets are its ids.
+// Flight: 3D integration with drag and Magnus lift that both rise with the spin ratio [3].
+// The coefficients are our own fit, chosen so the tour launch numbers (ball speed, launch,
+// spin) reproduce the tour carry for driver to pitching wedge within about 4 yards [1];
 // a per-club carry factor removes the rest.
-// Outcomes are calibrated chances, never scripts: each swing draws face, path,
-// speed and strike from distributions (Tour: driver offline sd ~15 yd so about
-// 60% of 32-yard fairways are hit; 7-iron ~70% greens, ~30 ft average proximity;
-// putting 5 ft ~77%, 10 ft ~40%, 20 ft ~15%, 40 ft ~5% holed).
+// Outcomes are calibrated chances, never scripts: each swing draws face, path, speed and
+// strike from distributions. Tour-level targets: driver offline sd about 15 yd so about 60%
+// of 32-yard fairways are hit, 7-iron about 70% of greens and about 30 ft average
+// proximity [8]; putts holed about 77% from 5 ft, 40% from 10 ft, 15% from 20 ft and
+// 4% from 40 ft [7][16].
 import { CLUBS, clubById, terrainById, PLAYERS, SEVERITY, YD, SHAPES, trajFor, shapingAllowed, swingFor } from './data.js';
 
 const D2R = Math.PI / 180, MPH = 0.44704, R = 0.02134, M = 0.04593, RHO = 1.2, AREA = Math.PI * R * R, G = 9.81;

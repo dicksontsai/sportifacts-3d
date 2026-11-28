@@ -4,7 +4,7 @@ import { expected, odds } from '../sims/golf/physics.js';
 const YD = 0.9144; let fails = 0;
 const check = (name, v, lo, hi) => { const ok = v >= lo && v <= hi; if (!ok) fails++; console.log(`${ok ? 'ok  ' : 'FAIL'} ${name}: ${v.toFixed(1)} (want ${lo}-${hi})`); };
 const T = { tour: 'tour' };
-// TrackMan Tour carries
+// Tour carries from the launch monitor table (SOURCES [1] in sims/golf/data.js)
 for (const [club, carry] of [['D', 275], ['7i', 172], ['PW', 136]]) check(`${club} carry yd`, expected({ club, terrain: club === 'D' ? 'tee' : 'fairway', slope: 'flat', sev: 1, player: 'tour' }).carry / YD, carry - 3, carry + 3);
 const d = expected({ club: 'D', terrain: 'tee', slope: 'flat', sev: 1, player: 'tour' }); check('Driver roll yd', (d.total - d.carry) / YD, 12, 30);
 check('Driver fairways %', odds({ club: 'D', terrain: 'tee', slope: 'flat', sev: 1, player: 'tour' }, 300).fairway, 50, 72);
@@ -13,9 +13,9 @@ check('Uphill 7i carry loss yd', (expected({ club: '7i', terrain: 'fairway', slo
 check('Deep rough flyer %', odds({ club: '7i', terrain: 'rough', slope: 'flat', sev: 1, player: 'tour' }, 300).flyer, 10, 40);
 for (const [ft, lo, hi] of [[5, 65, 88], [10, 30, 55], [20, 8, 25]]) check(`${ft} ft putts made %`, odds({ club: 'P', terrain: 'green', slope: 'flat', sev: 1, player: 'tour', puttFt: ft }, 250).made, lo, hi);
 check('Bunker proximity ft', odds({ club: 'SW', terrain: 'gsbunker', slope: 'flat', sev: 1, player: 'tour' }, 300).avgProx / 0.3048, 5, 16);
-// Half swing, pitch, chip. Anchors: a 9-to-3 wedge carries about 70% of full (Pelz clock system); a 30 yd pitch
+// Half swing, pitch, chip. Anchors: a 9-to-3 wedge carries about 70% of full (clock system, SOURCES [5]); a 30 yd pitch
 // finishes about 10 ft away and a 15 yd chip about 6-7 ft on Tour, with a few percent holed; an 8-iron chip
-// flies about a fifth of the way (rule of 12) and a sand wedge chip about half.
+// flies about a fifth of the way (rule of 12, SOURCES [6]) and a sand wedge chip about half.
 {
   const s = o => ({ club: 'SW', terrain: 'fairway', slope: 'flat', sev: 1, player: 'tour', ...o });
   check('Half SW carry, % of full', 100 * expected(s({ swing: 'half' })).carry / expected(s({})).carry, 65, 75);
