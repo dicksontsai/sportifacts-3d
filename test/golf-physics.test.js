@@ -1,6 +1,6 @@
 // Checks the golf model against the real-world anchors it was calibrated to.
 // Run: npm test
-import { expected, odds, baseLaunch } from '../sims/golf/physics.js';
+import { expected, odds, baseLaunch, layout, idealAim } from '../sims/golf/physics.js';
 import { carryFor, clubById } from '../sims/golf/data.js';
 const YD = 0.9144; let fails = 0;
 const check = (name, v, lo, hi) => { const ok = v >= lo && v <= hi; if (!ok) fails++; console.log(`${ok ? 'ok  ' : 'FAIL'} ${name}: ${v.toFixed(1)} (want ${lo}-${hi})`); };
@@ -39,5 +39,16 @@ check('Bunker proximity ft', odds({ club: 'SW', terrain: 'gsbunker', slope: 'fla
   check('Rough chip is harder (ft)', odds(s({ terrain: 'rough', swing: 'chip' }), 1500).avgProx / 0.3048 - odds(s({ swing: 'chip' }), 1500).avgProx / 0.3048, 0.5, 5);
   const up = expected(s({ swing: 'chip', slope: 'up', sev: 3 })); check('Uphill chip still reaches the hole (yd)', up.total / YD, 14, 16);
   check('Part swing ignored where it cannot be played (driver carry yd)', expected(s({ club: 'D', terrain: 'tee', swing: 'chip' })).carry / YD, 272, 278);
+}
+// the pin sits where a clean strike from the lie finishes, so a slope or a poor lie is harder but never hopeless
+{
+  const s = o => { const q = { club: '7i', terrain: 'fairway', slope: 'flat', sev: 3, player: 'tour', carry: 140, ...o }; return { ...q, aim: idealAim(q) }; };
+  const flat = layout(s({})).pin / YD;
+  check('Uphill 7i pin is shorter (yd)', flat - layout(s({ slope: 'up' })).pin / YD, 10, 32);
+  check('Downhill 7i pin is longer with the run (yd)', layout(s({ slope: 'down' })).pin / YD - flat, 5, 30);
+  check('Uphill fairway bunker 7i on the green %', odds(s({ terrain: 'fwbunker', slope: 'up' }), 400).green, 55, 88);
+  check('Downhill 7i on the green %', odds(s({ slope: 'down' }), 400).green, 35, 80);
+  check('Flat 7i beats the uphill bunker (points)', odds(s({}), 400).green - odds(s({ terrain: 'fwbunker', slope: 'up' }), 400).green, 3, 35);
+  const low = expected(s({ club: '4i', traj: 'low', carry: undefined })); check('Low 4i runner roll yd', (low.total - low.carry) / YD, 20, 60);
 }
 if (fails) { console.log(`${fails} check(s) failed`); process.exit(1); } else console.log('all checks passed');
