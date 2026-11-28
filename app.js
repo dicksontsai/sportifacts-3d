@@ -30,7 +30,7 @@ const bar = new PlaybackBar($('#barSlot'), clock, {
   format: (t, m) => (m ? (m.short || m.id || m.label) + ' · ' : '') + `${t.toFixed(2)}s` // fixed width: a changing label must never resize the scrubber mid-drag
 });
 let active = null; // 'golf' | 'spec'
-window.__sf = { seek: t => { clock.pause(); clock.seek(t); }, spec, stage, THREE }; // test hook (dev screenshots)
+window.__sf = { seek: t => { clock.pause(); clock.seek(t); }, spec, stage, THREE, hit: seed => { S.seed = seed; swingEntered = null; showSwing(null); } }; // test hook (dev screenshots)
 let lastT = -1;
 stage.onFrame(dt => {
   clock.tick(dt);
@@ -505,62 +505,139 @@ function renderShotTab(body) {
     const skip = el('button', 'btn'); skip.type = 'button'; skip.textContent = 'Skip to result'; skip.onclick = () => { clock.pause(); clock.seek(golf.impactT + sh.restT); renderSwingPanel(); };
     body.append(w, skip); return;
   }
+  const wrap = el('div', 'shot'); body.append(wrap);
+  const sec = (...kids) => { const s = el('div', 'sec'); s.append(...kids); wrap.append(s); return s; };
   const res = el('div', 'odds'), short = ['pitch', 'chip'].includes(swingFor(S.setup).id);
+  // result: what happened, then the four headline numbers
   const outcome = el('div', 'btnrow');
   const good = lay.kind === 'putt' ? sh.holed : lay.kind === 'fairway' ? sh.surface === 'fairway' : sh.surface === 'green';
   const strike = sh.shot.strike;
   outcome.append(el('span', `pill ${good ? 'good' : strike === 'pure' ? 'warn' : 'bad'}`, lay.kind === 'putt' ? (sh.holed ? 'Holed' : 'Missed') : `${sh.holed ? 'Holed it' : good ? (lay.kind === 'fairway' ? 'Fairway' : 'Green') : sh.surface === 'rough' ? 'In the rough' : sh.surface === 'sand' ? 'Still in the bunker' : 'Missed the green'}`));
-  outcome.append(el('span', 'pill ' + (strike === 'pure' || strike === 'holed' ? 'good' : strike === 'flyer' ? 'warn' : strike === 'miss' ? 'warn' : 'bad'), sh.shot.strikeName));
-  body.append(outcome);
+  if (lay.kind !== 'putt') outcome.append(el('span', 'pill ' + (strike === 'pure' ? 'good' : strike === 'flyer' ? 'warn' : 'bad'), sh.shot.strikeName)); // a putt's strike label only repeats holed or missed
   const big = el('div', 'big');
-  const cell = (v, l) => { const d = el('div'); d.append(el('b', null, v), el('span', null, l)); return d; };
+  const cell = (v, l) => { const d = el('div'); d.append(el('b', null, v), el('span', 'lab', l)); return d; };
   const off = sh.offline;
   if (lay.kind === 'putt') {
     big.append(cell(`${S.setup.puttFt}`, 'ft putt'), cell(sh.holed ? '0' : (sh.toPin / 0.3048).toFixed(1), 'ft left'), cell(`${Math.abs(off / 0.0254).toFixed(0)}`, `in ${off > 0 ? 'right' : 'left'}`), cell((sh.shot.v0 * 2.237).toFixed(1), 'mph start'));
   } else {
     big.append(cell(fmtYd(sh.carry), 'carry yd'), cell(fmtYd(sh.total), 'total yd'), cell(`${Math.abs(Math.round(off / YD))}${Math.abs(off) > YD / 2 ? (off > 0 ? 'R' : 'L') : ''}`, 'yd offline'), cell(lay.kind === 'fairway' ? `${Math.round(sh.apex / YD)}` : `${Math.round(sh.toPin / 0.3048)}`, lay.kind === 'fairway' ? 'apex yd' : 'ft to pin'));
   }
-  body.append(big);
+  sec(outcome, big);
+  // strike: where on the face the ball should meet the club, and where this one did
+  const sand = sh.shot.depth != null, type = P.club.type, wood = type === 'driver' || type === 'wood';
+  const card = el('div', 'strike'), txt = el('div', 'txt'), keys = el('div', 'keys');
+  const key = (cls, label) => { const k = el('span'); k.append(el('i', cls), document.createTextNode(label)); keys.append(k); };
+  key('k-sweet', 'Sweet spot');
+  if (lay.kind !== 'putt' && !(sand && strike === 'pure')) key('k-hit', 'This shot');
+  if (sand && strike !== 'thin') key('k-sand', 'Sand'); else if (strike === 'fat') key('k-turf', 'Turf'); else if (strike === 'flyer') key('k-turf', 'Grass');
+  txt.append(el('span', 'lab', lay.kind === 'putt' ? 'Where to strike it' : 'Strike on the clubface'), el('b', null, lay.kind === 'putt' ? 'Middle of the putter face' : sh.shot.strikeName), el('p', null, strikeNote(lay.kind === 'putt' ? 'putt' : strike, { wood, short, sand })), keys);
+  card.append(clubface(type, lay.kind === 'putt' ? null : strike, sand), txt);
+  wrap.append(card);
   if (lay.kind !== 'putt') {
     const L = el('div', 'launch'); const x = sh.shot;
-    [['Club speed', `${Math.round(x.cs)} mph`], ['Ball speed', `${Math.round(x.ball)} mph`], ['Launch', `${x.launch.toFixed(1)}°`], ['Spin', `${Math.round(x.spin).toLocaleString()} rpm`], ['Face to path', `${(x.face - x.path).toFixed(1)}°`], ['Land angle', `${Math.round(sh.landAngle)}°`]].forEach(([k, v]) => { const d = el('div'); d.append(el('span', null, k + ' '), document.createTextNode(v)); L.append(d); });
-    body.append(L);
-    if (golf.lay.carryRef && !short) { const diff = (sh.carry - golf.lay.carryRef) / YD, dr = Math.round(diff) || 0; body.append(el('p', 'note', `Carry vs. the same club from a flat fairway: ${dr >= 0 ? '+' : ''}${dr} yd.${Math.abs(diff) > 6 && S.setup.slope === 'up' ? ' That is why you take more club on an upslope.' : ''}`)); }
+    [['Club speed', `${Math.round(x.cs)} mph`], ['Ball speed', `${Math.round(x.ball)} mph`], ['Launch', `${x.launch.toFixed(1)}°`], ['Spin', `${Math.round(x.spin).toLocaleString()} rpm`], ['Face to path', `${(x.face - x.path).toFixed(1)}°`], ['Land angle', `${Math.round(sh.landAngle)}°`]].forEach(([k, v]) => { const d = el('div'); d.append(el('span', 'lab', k), el('b', null, v)); L.append(d); });
+    const s = sec(L);
+    if (golf.lay.carryRef && !short) { const diff = (sh.carry - golf.lay.carryRef) / YD, dr = Math.round(diff) || 0; s.append(el('p', 'note', `Carry vs. the same club from a flat fairway: ${dr >= 0 ? '+' : ''}${dr} yd.${Math.abs(diff) > 6 && S.setup.slope === 'up' ? ' That is why you take more club on an upslope.' : ''}`)); }
   }
   // odds
   if (!S.odds) S.odds = odds({ ...S.setup, aim: P.putt ? 0 : P.aim }, lay.kind === 'putt' ? 250 : 400, 99);
   const o = S.odds;
-  const oh = el('h3', null, `Odds for this setup (${o.n} simulated swings)`); body.append(oh);
+  const oh = el('h3', null, 'Odds for this setup'); oh.append(el('small', null, `${o.n} simulated ${lay.kind === 'putt' ? 'putts' : 'swings'}`));
   const row = (label, v, pct) => { const r = el('div', 'oddrow'); r.append(el('span', null, label), el('b', null, v)); if (pct != null) { const b = el('div', 'bar'); const i = el('i'); i.style.width = pct + '%'; b.append(i); r.append(b); } res.append(r); };
   if (lay.kind === 'putt') { row('Holed', `${o.made}%`, o.made); row('Left inside 3 ft (or holed)', `${o.inside3}%`, o.inside3); row('Average left', `${(o.avgLeft / 0.3048).toFixed(1)} ft`); }
-  else if (lay.kind === 'fairway') { row('Fairway hit', `${o.fairway}%`, o.fairway); row('Average total', `${Math.round(o.avgTotal / YD)} yd`); row('Typical miss (sd)', `${Math.round(o.sdOff / YD)} yd`); row('Pure strike', `${o.pure}%`, o.pure); }
-  else if (short) { row('Left inside 6 ft (or holed)', `${o.inside6}%`, o.inside6); row('Holed', `${o.holed < 10 ? o.holed.toFixed(1) : Math.round(o.holed)}%`, o.holed); row('Average proximity', `${(o.avgProx / 0.3048).toFixed(1)} ft`); row('Mishits (chunked or thin)', `${o.mishit}%`, o.mishit); if (o.flyer) row('Jumped out of the grass', `${o.flyer}%`, o.flyer); }
-  else { row('On the green', `${o.green}%`, o.green); row('Average proximity', `${Math.round(o.avgProx / 0.3048)} ft`); row('Mishits (fat, thin, toe, heel)', `${o.mishit}%`, o.mishit); if (o.flyer) row('Flyers', `${o.flyer}%`, o.flyer); }
-  body.append(res);
-  body.append(dispersion(o, sh));
+  else if (lay.kind === 'fairway') { row('Fairway hit', `${o.fairway}%`, o.fairway); row('Pure strike', `${o.pure}%`, o.pure); row('Average total', `${Math.round(o.avgTotal / YD)} yd`); row('Typical miss (sd)', `${Math.round(o.sdOff / YD)} yd`); }
+  else if (short) { row('Left inside 6 ft (or holed)', `${o.inside6}%`, o.inside6); row('Holed', `${o.holed < 10 ? o.holed.toFixed(1) : Math.round(o.holed)}%`, o.holed); row('Mishits (chunked or thin)', `${o.mishit}%`, o.mishit); if (o.flyer) row('Jumped out of the grass', `${o.flyer}%`, o.flyer); row('Average proximity', `${(o.avgProx / 0.3048).toFixed(1)} ft`); }
+  else { row('On the green', `${o.green}%`, o.green); row('Mishits (fat, thin, toe, heel)', `${o.mishit}%`, o.mishit); if (o.flyer) row('Flyers', `${o.flyer}%`, o.flyer); row('Average proximity', `${Math.round(o.avgProx / 0.3048)} ft`); }
   const verdict = good && strike !== 'pure' && strike !== 'holed' ? 'You got away with one: not a pure strike, but a good result.' : !good && (strike === 'pure' || strike === 'miss') ? 'Right swing, wrong result. Even ideal mechanics spread like the dots above.' : good ? 'Good swing, good result.' : 'A mishit and a miss. It happens to everyone a few percent of the time.';
-  body.append(el('p', 'note', verdict + (short ? ' Tour reference: chips from just off the green finish about 6 to 7 ft away on average, 30 yd pitches about 10 ft, and a few percent drop.' : ' Tour reference: about 27 ft average proximity from 150-175 yd, 60% of fairways, 50% of 8-footers holed.')));
+  sec(oh, res);
+  sec(dispersion(o, sh), el('p', 'note', verdict + (short ? ' Tour reference: chips from just off the green finish about 6 to 7 ft away on average, 30 yd pitches about 10 ft, and a few percent drop.' : ' Tour reference: about 27 ft average proximity from 150-175 yd, 60% of fairways, 50% of 8-footers holed.')));
+}
+// What each strike does to the ball, in the words of the launch model (sims/golf/physics.js).
+function strikeNote(strike, { wood, short, sand }) {
+  if (strike === 'putt') return 'Meet the ball with the middle of the face, under the sight line. This model rolls each putt from its start line and speed, so it does not track where on the face it was struck.';
+  if (sand) return strike === 'thin' ? 'The leading edge caught the ball itself instead of the sand, so it comes out low and much too fast.' : strike === 'fat' ? 'Too much sand. The club went in too far behind the ball, the sand soaked up its speed, and the ball comes out short.' : 'Sand first, on purpose. The club enters the sand behind the ball and the sand throws the ball out, so the face never touches it.';
+  return ({
+    pure: 'Middle of the face, on the sweet spot. The ball gets all of the speed the club has to give and the spin its loft is built for.',
+    toe: 'Struck toward the toe. The ball loses a few percent of its speed' + (wood ? ', and on a wood the curved face adds draw spin, so it bends left.' : '.'),
+    heel: 'Struck toward the heel, near the shaft. The ball loses a few percent of its speed' + (wood ? ', and on a wood the curved face adds fade spin, so it bends right.' : '.'),
+    thin: short ? 'Struck low, with the leading edge near the middle of the ball. It comes out low and hot with little spin and runs past.' : 'Struck low on the face, near the leading edge. The ball launches lower, with about half the spin and less speed.',
+    fat: short ? 'Ground first. The club hit the turf behind the ball and lost its speed there, so the ball comes up well short.' : 'Ground first. The club hit the turf behind the ball and lost speed before reaching it, so the ball comes up short.',
+    flyer: 'A middle strike, but grass was trapped between the face and the ball. The grooves cannot grip it, so it leaves with less spin and a little more speed.',
+  })[strike] || '';
+}
+// The clubface as the ball sees it (right-handed: toe on the left, heel and shaft on the right).
+// Dashed ring = sweet spot; filled mark = where this shot met the face. strike null draws the sweet spot only.
+function clubface(type, strike, sand) {
+  const NS = 'http://www.w3.org/2000/svg', svg = document.createElementNS(NS, 'svg');
+  const add = (tag, attrs, parent = svg) => { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); parent.append(e); return e; };
+  const kind = type === 'putter' ? 'putter' : type === 'driver' || type === 'wood' || type === 'hybrid' ? 'wood' : 'iron';
+  const G = {
+    iron: { face: 'M40 114C23 114 13 102 15 85L20 46C22 30 35 23 50 27L139 51C150 54 157 62 157 73L157 97C157 107 149 114 139 114Z', neck: 'M140 60L150 5L167 8L157 96Z', sweet: [88, 83], toe: [46, 74], heel: [135, 88], thin: [88, 108], fat: [88, 68], low: 96 },
+    wood: { face: 'M32 104C13 98 11 62 30 46C54 27 122 26 147 42C164 53 166 86 151 100C140 109 54 111 32 104Z', neck: 'M143 56L154 5L170 8L160 74Z', sweet: [88, 68], toe: [45, 68], heel: [133, 72], thin: [88, 96], fat: [88, 50], low: 86 },
+    putter: { face: 'M34 62C34 57 38 54 43 54L147 54C152 54 156 57 156 62L156 92C156 97 152 100 147 100L43 100C38 100 34 97 34 92Z', neck: 'M124 54L124 34L132 34L137 5L147 7L140 42L132 42L132 54Z', sweet: [95, 77], low: 90 },
+  }[kind];
+  const names = { pure: 'on the sweet spot', toe: 'toward the toe', heel: 'toward the heel', thin: 'low, on the leading edge', fat: 'after the club hit the ground', flyer: 'on the sweet spot with grass in between' };
+  svg.setAttribute('viewBox', '0 0 180 132'); svg.setAttribute('role', 'img');
+  svg.setAttribute('aria-label', `The clubface seen from the ball, toe on the left. The sweet spot is in the middle of the face.${strike ? sand && strike === 'pure' ? ' This shot: the club hit the sand, not the ball.' : ` This shot struck the ball ${names[strike] || ''}.` : ''}`);
+  add('path', { d: G.face }, add('clipPath', { id: 'cfClip' }));
+  add('path', { d: G.neck, fill: 'var(--line)', stroke: 'var(--muted)', 'stroke-width': 1.5, 'stroke-linejoin': 'round' });
+  add('path', { d: G.face, fill: 'var(--panel2)', stroke: 'var(--muted)', 'stroke-width': 1.5, 'stroke-linejoin': 'round' });
+  const [sx, sy] = G.sweet;
+  if (kind === 'iron') for (let y = 62; y <= 104; y += 7) add('line', { x1: 44, x2: 132, y1: y, y2: y, stroke: 'var(--line)', 'stroke-width': 1.5 });
+  if (kind === 'wood') for (let y = 52; y <= 84; y += 8) { add('line', { x1: 34, x2: 62, y1: y, y2: y, stroke: 'var(--line)', 'stroke-width': 1.5 }); add('line', { x1: 114, x2: 142, y1: y, y2: y, stroke: 'var(--line)', 'stroke-width': 1.5 }); }
+  if (kind === 'putter') add('line', { x1: sx, x2: sx, y1: 44, y2: 54, stroke: 'var(--muted)', 'stroke-width': 2, 'stroke-linecap': 'round' });
+  const clip = add('g', { 'clip-path': 'url(#cfClip)' });
+  if (sand && strike !== 'thin') { // sand between the face and the ball: a little for a splash, a lot for a fat one
+    const top = strike === 'fat' ? 30 : 58;
+    add('rect', { x: 0, y: top, width: 180, height: 132, fill: 'var(--warn)', opacity: 0.28 }, clip);
+    for (let i = 0; i < 46; i++) add('circle', { cx: 18 + (i * 37) % 140, cy: top + 6 + (i * 23) % (112 - top), r: 1.2, fill: 'var(--warn)', opacity: 0.75 }, clip);
+  } else if (strike === 'fat') { // turf packed along the bottom of the face
+    add('path', { d: `M0 ${G.low}q10 -7 20 -1t20 -2t20 2t20 -3t20 2t20 -2t20 3t20 -2t20 1V132H0Z`, fill: 'var(--turf)', opacity: 0.45 }, clip);
+  }
+  add('circle', { cx: sx, cy: sy, r: 14, fill: 'none', stroke: 'var(--good)', 'stroke-width': 1.8, 'stroke-dasharray': '4 3' });
+  add('circle', { cx: sx, cy: sy, r: 1.8, fill: 'var(--good)' });
+  if (strike && !(sand && strike === 'pure')) {
+    const [hx, hy] = G[strike === 'flyer' ? 'sweet' : strike] || G.sweet;
+    add('circle', { cx: hx, cy: hy, r: 9.5, fill: 'var(--click)', opacity: 0.85, stroke: 'var(--panel)', 'stroke-width': 1.5 });
+  }
+  if (strike === 'flyer' && !sand) { // blades of grass over the mark: they sat between the face and the ball
+    const over = add('g', { 'clip-path': 'url(#cfClip)' });
+    for (let i = 0; i < 9; i++) { const x = sx - 34 + i * 8.5, lean = (i % 3 - 1) * 7; add('path', { d: `M${x} 132Q${x + lean} ${sy + 8} ${x + lean * 1.8} ${sy - 22 - (i % 2) * 8}`, fill: 'none', stroke: 'var(--turf)', 'stroke-width': 2, 'stroke-linecap': 'round', opacity: 0.7 }, over); }
+  }
+  const tag = (x, anchor, t) => { const e = add('text', { x, y: 128, 'text-anchor': anchor, fill: 'var(--muted)', 'font-size': 10, 'font-weight': 600, 'letter-spacing': '.08em', style: 'font-family:var(--f-label)' }); e.textContent = t; };
+  tag(14, 'start', 'TOE'); tag(166, 'end', 'HEEL');
+  return svg;
 }
 function dispersion(o, sh) {
   const lay = o.lay; const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); svg.setAttribute('class', 'disp');
   const pin = lay.pin; const pts = o.dots;
   const xs = pts.map(p => p.x), zs = pts.map(p => Math.abs(p.z));
-  const W = 320, H = 200;
   const p95 = a => { const v = [...a].sort((x, y) => x - y); return v[Math.floor(v.length * 0.95)] || 0; }; // scale to the main cluster; outliers pin to the edge
-  const need = Math.max(Math.max(p95(xs.map(x => Math.abs(x - pin))), 8) * 1.15 / (H / 2 - 12), Math.max(p95(zs), lay.greenR || 10) * 1.15 / (W / 2 - 10));
-  const spanX = need * (H / 2 - 12), spanZ = need * (W / 2 - 10); svg.setAttribute('viewBox', `0 0 ${W} ${H}`); svg.setAttribute('role', 'img'); svg.setAttribute('aria-label', 'Where 400 simulated shots finished, seen from above');
   const clampv = (v, a, b) => Math.max(a, Math.min(b, v));
+  const putt = lay.kind === 'putt'; // putts finish within a few feet, so the chart zooms to the hole instead of the whole green
+  const halfX = Math.max(p95(xs.map(x => Math.abs(x - pin))), putt ? 0.45 : 8) * 1.15, halfZ = Math.max(p95(zs), putt ? 0.3 : lay.greenR || 10) * 1.15;
+  const W = 320, H = Math.round(clampv(2 * (halfX / halfZ * (W / 2 - 10) + 12), 180, 270)); // taller when the spread is mostly long and short
+  const need = Math.max(halfX / (H / 2 - 12), halfZ / (W / 2 - 10));
+  const spanX = need * (H / 2 - 12), spanZ = need * (W / 2 - 10); svg.setAttribute('viewBox', `0 0 ${W} ${H}`); svg.setAttribute('role', 'img'); svg.setAttribute('aria-label', `Where ${o.n} simulated shots finished, seen from above`);
   const sx = z => clampv(W / 2 + z / spanZ * (W / 2 - 10), 4, W - 4), sy = x => clampv(H / 2 - (x - pin) / spanX * (H / 2 - 12), 4, H - 4);
   const NS = 'http://www.w3.org/2000/svg';
   const add = (tag, attrs) => { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); svg.append(e); return e; };
   if (lay.kind === 'fairway') add('rect', { x: sx(-lay.fairwayHalf), y: 0, width: sx(lay.fairwayHalf) - sx(-lay.fairwayHalf), height: H, fill: 'var(--turf)', opacity: 0.18 });
+  else if (putt) add('rect', { x: 0, y: 0, width: W, height: H, fill: 'var(--turf)', opacity: 0.18 });
   else add('ellipse', { cx: sx(0), cy: sy(pin), rx: Math.abs(sx(lay.greenR || 6) - sx(0)), ry: Math.abs(sy(pin + (lay.greenR || 6) * 1.15) - sy(pin)), fill: 'var(--turf)', opacity: 0.22 });
-  pts.forEach(p => add('circle', { cx: sx(p.z), cy: sy(p.x), r: 2.2, fill: p.s === 'pure' || p.s === 'holed' || p.s === 'miss' ? 'var(--muted)' : 'var(--bad)', opacity: 0.55 }));
-  add('circle', { cx: sx(0), cy: sy(pin), r: 4, fill: 'var(--cta)', stroke: 'var(--ink)', 'stroke-width': 1 });
+  const clean = p => p.s === 'pure' || p.s === 'holed' || p.s === 'miss';
+  pts.forEach(p => add('circle', { cx: sx(p.z), cy: sy(p.x), r: 2.2, fill: clean(p) ? 'var(--muted)' : 'var(--bad)', opacity: 0.55 }));
+  add('circle', { cx: sx(0), cy: sy(pin), r: putt ? Math.max(4, 0.054 / spanZ * (W / 2 - 10)) : 4, fill: 'var(--cta)', stroke: 'var(--ink)', 'stroke-width': 1 });
   const end = sh.pts[sh.pts.length - 1];
-  add('circle', { cx: sx(end.z), cy: sy(end.x), r: 6, fill: 'none', stroke: 'var(--click)', 'stroke-width': 2.5 });
-  const lab = add('text', { x: 8, y: H - 8, fill: 'var(--muted)', 'font-size': 11 }); lab.textContent = 'Grey: clean strikes · red: mishits · ring: this shot · gold: pin';
-  return svg;
+  add('circle', { cx: clampv(sx(end.z), 9, W - 9), cy: clampv(sy(end.x), 9, H - 9), r: 6, fill: 'none', stroke: 'var(--click)', 'stroke-width': 2.5 }); // the ring stays whole at the edge
+  // the key sits under the chart, where no dot can land on it
+  const fig = el('figure', 'dispfig'), keys = el('figcaption', 'keys');
+  const key = (cls, label) => { const k = el('span'); k.append(el('i', cls), document.createTextNode(label)); keys.append(k); };
+  key('k-shot', putt ? 'This putt' : 'This shot'); key('k-pin', putt ? 'Hole' : lay.kind === 'fairway' ? 'Target' : 'Pin');
+  key('k-clean', putt ? 'Other putts' : 'Clean strikes'); if (pts.some(p => !clean(p))) key('k-mis', pts.some(p => p.s === 'flyer') ? 'Mishits and flyers' : 'Mishits');
+  keys.append(el('span', null, 'Seen from above: up is long, down is short'));
+  fig.append(svg, keys);
+  return fig;
 }
 function speedName() { return clock.speed === 1 ? 'Real speed' : ({ 0.5: '½×', 0.25: '¼×', 0.1: '⅒×' }[clock.speed] || clock.speed + '×') + ' speed'; }
 clock.on(() => onTime(clock.t)); // speed changes while paused still update the HUD
