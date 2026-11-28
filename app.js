@@ -10,7 +10,7 @@ import { renderRows, renderPositions, renderBlocks, renderSources, panelText } f
 import { buildMeta, bareSpec, packSim, packFailure, unpackSim, exportName } from './lib/simio.js';
 import { GolfScene } from './sims/golf/scene.js';
 import { CLUBS, TERRAINS, SLOPES, SEVERITY, PLAYERS, PUTT_FT, POSITIONS, CLUB_SETUP, SLOPE_SETUP, SHAPES, SWINGS, PART_TERRAINS, SOURCES, swingFor, trajFor, shapingAllowed, carryFor, carryRange, clubById, terrainById, YD, IN } from './sims/golf/data.js';
-import { odds, baseLaunch, expected } from './sims/golf/physics.js';
+import { odds, baseLaunch, expected, layout } from './sims/golf/physics.js';
 import { EXAMPLE, EXAMPLE_REQUEST } from './sims/custom/examples.js';
 import { PREMIER } from './sims/premier/index.js';
 
@@ -507,7 +507,8 @@ function setupItems() {
   }
   if (!P.putt && s.terrain !== 'gsbunker' && (s.slope === 'up' || s.slope === 'down' || ter.fx?.speedMul < 0.98 || ter.fx?.launchAdd)) {
     try {
-      const here = expected(s).carry, ref = expected({ ...s, slope: 'flat', terrain: s.terrain === 'tee' ? 'tee' : 'fairway' }).carry, dy = (here - ref) / YD;
+      // the pin sits where a clean strike from this lie finishes, so its distance against the flat-fairway total is how the lie plays
+      const here = golf.lay.pin, ref = layout({ ...s, slope: 'flat', terrain: s.terrain === 'tee' ? 'tee' : 'fairway' }).pin, dy = (here - ref) / YD;
       if (Math.abs(dy) >= 4) { const n = Math.abs(dy) / 11; add('Distance', `Plays about ${Math.round(Math.abs(dy))} yd ${dy < 0 ? 'shorter' : 'longer'} than from a flat fairway lie: ${n < 0.75 ? `half a club ${dy < 0 ? 'more' : 'less'}` : `take ${Math.round(n)} club${Math.round(n) > 1 ? 's' : ''} ${dy < 0 ? 'more' : 'less'}`}.`, 'From the launch model for this lie.'); }
     } catch (e) { /* model unavailable */ }
   }

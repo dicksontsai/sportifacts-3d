@@ -55,6 +55,11 @@ export const SURF = {
   sand: { e: 0.05, mu: 0.9, spinK: 0, roll: 9 },
 };
 
+// A ball running fast along the ground skips and drags through the grass, so it slows much quicker than a ball at
+// putting pace: above FAST_ROLL m/s the rolling resistance grows with speed (our own estimate, so a low runner or a
+// thinned shot stops in tens of yards, not a hundred).
+const FAST_ROLL = 6;
+
 /** Bounce and roll from a landing state. surfAt(x,z) -> surface key. Returns points continuing the timeline. */
 export function bounceRoll(start, surfAt, rollMul = 1) {
   let { x, z, t } = start; let [vx, vy, vz] = start.v; let w = start.w; const pts = [];
@@ -76,7 +81,7 @@ export function bounceRoll(start, surfAt, rollMul = 1) {
   const back = Math.hypot(vx, vz) > 0 && (vx * (start.v[0]) + vz * start.v[2]) < 0;
   const dt = 1 / 60;
   while (vh > 0.02) {
-    const s = SURF[surfAt(x, z)]; vh -= s.roll / rollMul * dt * (back ? 2.2 : 1);
+    const s = SURF[surfAt(x, z)]; vh -= s.roll / rollMul * dt * (back ? 2.2 : 1) * (1 + Math.max(0, vh - FAST_ROLL) / 3);
     if (vh <= 0) break;
     x += ux * vh * dt * sgn; z += uz * vh * dt * sgn; t += dt; pts.push({ t, x, y: 0, z });
     if (t - start.t > 25) break;
@@ -241,17 +246,31 @@ export function drawShot(setup, r) {
 }
 
 /** Course layout for a setup: where the pin/green is, in metres from the ball. */
+const layMemo = new Map();
 export function layout(setup) {
   const club = clubById(setup.club);
   if (setup.terrain === 'green') return { kind: 'putt', pin: (setup.puttFt || 10) * 0.3048, greenR: 14 };
   if (setup.terrain === 'gsbunker') return { kind: 'bunker', pin: 15 * YD, greenStart: 6 * YD, greenR: 12 * YD };
+  const key = JSON.stringify({ ...setup, aim: 0 }); if (layMemo.has(key)) return layMemo.get(key);
   // reference: this club, this player, from a flat fairway (or tee for the driver)
   const ref = expected({ ...setup, terrain: club.type === 'driver' ? 'tee' : 'fairway', slope: 'flat', aim: 0 });
   const tf = trajFor(club), runner = tf && tf.label === 'Trajectory' && tf !== null && setup.traj === 'low' && (club.type !== 'iron' || club.id === '4i' || club.id === '5i'); // a stinger is a fairway shot that runs
   const green = !(club.type === 'driver' || club.id === '3W' || runner);
+  let lay;
   // a chip is played from a couple of steps off the putting surface: the green starts 2 yd in front of the ball
-  if (swingFor(setup).id === 'chip') return { kind: 'green', pin: ref.total, carryRef: ref.carry, greenR: (ref.total - 2 * YD) / 1.15, fairwayHalf: 16 * YD, patchR: 1.7 };
-  return { kind: green ? 'green' : 'fairway', pin: ref.total, carryRef: ref.carry, greenR: 9.5 * YD, fairwayHalf: 16 * YD };
+  if (swingFor(setup).id === 'chip') lay = { kind: 'green', pin: ref.total, carryRef: ref.carry, greenR: (ref.total - 2 * YD) / 1.15, fairwayHalf: 16 * YD, patchR: 1.7 };
+  else {
+    lay = { kind: green ? 'green' : 'fairway', pin: ref.total, carryRef: ref.carry, greenR: 9.5 * YD, fairwayHalf: 16 * YD };
+    // The golfer picked this club because it covers the distance from this lie: the pin sits where a clean strike
+    // finishes (shorter off an upslope, longer with the run off a downslope), not at the flat-fairway number.
+    // A pitch adjusts its swing to a fixed distance instead.
+    if (swingFor(setup).id !== 'pitch') {
+      const m = meanLanding({ ...setup, aim: idealAim(setup) }), roll = m.b.ter.fx.rollMul || 1;
+      for (let i = 0; i < 8; i++) { const br = bounceRoll(m.land, surfFn(lay), roll), d = Math.hypot(br.x, br.z); if (Math.abs(d - lay.pin) < 0.3) break; lay.pin = i < 2 ? d : (lay.pin + d) / 2; }
+    }
+  }
+  if (layMemo.size > 300) layMemo.clear();
+  layMemo.set(key, lay); return lay;
 }
 
 function surfFn(lay) {
@@ -263,13 +282,17 @@ function surfFn(lay) {
 }
 
 /** Deterministic mean result (used for layout and for "what this setup should do"). */
-export function expected(setup) {
+function meanLanding(setup) {
   const b = baseLaunch(setup);
   const sh = shapeFrom(b, b.face, b.path);
   const L = { ball: b.ball, launch: b.launch, spin: b.spin, dir: b.dir + sh.start + (setup.aim || 0), axis: sh.axis };
   const f = fly(L); const k = fixFor(b.club);
   const end = f.pts[f.pts.length - 1];
-  const land = { t: f.t, x: end.x * k, y: 0, z: end.z * k, v: f.v, w: f.w };
+  return { b, f, k, L, land: { t: f.t, x: end.x * k, y: 0, z: end.z * k, v: f.v, w: f.w } };
+}
+
+export function expected(setup) {
+  const { b, f, k, L, land } = meanLanding(setup);
   const surf = b.club.type === 'driver' || b.club.id === '3W' ? 'fairway' : 'green';
   const br = bounceRoll(land, () => surf, b.ter.fx.rollMul || 1);
   return { carry: f.carry * k, total: Math.hypot(br.x, br.z), apex: f.apex, launch: L };
