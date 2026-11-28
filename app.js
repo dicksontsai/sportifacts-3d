@@ -124,7 +124,8 @@ function render() {
 // Premier carousel: one big card per researched sim, scroll-snapped, with arrows and dots.
 const ART = {
   golf: '<path d="M0 150h400" stroke="#2F7D3B" stroke-width="5"/><circle cx="286" cy="146" r="6" fill="#fff"/><path d="M170 48l19 28 3 40-14 34M192 116l14 34M189 76l-30 22 54-72" stroke="#fff" stroke-width="8" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="181" cy="34" r="12" fill="#fff"/><path d="M213 26 268 144" stroke="#cfd8d2" stroke-width="3"/><path d="M100 110C130 0 310 0 350 96" stroke="#F2B517" stroke-width="3" stroke-dasharray="6 6" fill="none"/>',
-  tennis: '<path d="M0 150h400" stroke="#3a6ea5" stroke-width="5"/><path d="M230 150v-40h170" stroke="#e8eef2" stroke-width="2" fill="none" opacity=".6"/><circle cx="170" cy="52" r="12" fill="#fff"/><path d="M172 66l6 42-12 42M178 108l18 40M174 74l-26-30M174 74l30-36 8-22" stroke="#fff" stroke-width="8" fill="none" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="216" cy="2" rx="9" ry="13" fill="none" stroke="#d0392b" stroke-width="4" transform="rotate(18 216 2)"/><circle cx="238" cy="14" r="6" fill="#d8f03a"/><path d="M246 18C300 40 340 80 372 128" stroke="#F2B517" stroke-width="3" stroke-dasharray="6 6" fill="none"/>'
+  tennis: '<path d="M0 150h400" stroke="#3a6ea5" stroke-width="5"/><path d="M230 150v-40h170" stroke="#e8eef2" stroke-width="2" fill="none" opacity=".6"/><circle cx="170" cy="52" r="12" fill="#fff"/><path d="M172 66l6 42-12 42M178 108l18 40M174 74l-26-30M174 74l30-36 8-22" stroke="#fff" stroke-width="8" fill="none" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="216" cy="2" rx="9" ry="13" fill="none" stroke="#d0392b" stroke-width="4" transform="rotate(18 216 2)"/><circle cx="238" cy="14" r="6" fill="#d8f03a"/><path d="M246 18C300 40 340 80 372 128" stroke="#F2B517" stroke-width="3" stroke-dasharray="6 6" fill="none"/>',
+  basketball: '<path d="M0 150h400" stroke="#c99a62" stroke-width="5"/><path d="M318 18v52M300 70h36" stroke="#e8eef2" stroke-width="3" fill="none" opacity=".7"/><ellipse cx="302" cy="72" rx="16" ry="4" fill="none" stroke="#e2561c" stroke-width="3"/><path d="M288 74l6 22h16l6-22" stroke="#fff" stroke-width="1.5" fill="none" opacity=".8"/><circle cx="118" cy="62" r="11" fill="#fff"/><path d="M118 76l-2 38-6 34M116 114l12 34M118 82l22-18 6-30M118 84l18-12 2-22" stroke="#fff" stroke-width="8" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="156" cy="20" r="9" fill="#e2761c"/><path d="M166 16C210 -6 262 10 296 60" stroke="#F2B517" stroke-width="3" stroke-dasharray="6 6" fill="none"/>'
 };
 let carouselBuilt = false;
 function renderCarousel() {
@@ -238,7 +239,7 @@ function updateSetupHud() {
 }
 
 // ---------- camera + overlay buttons ----------
-const CAM_LABEL = { auto: 'Auto', face: 'Face-on', dtl: 'Down the line', target: 'From target', overhead: 'Overhead', impact: 'Impact cam', side: 'Left side', right: 'Right side', front: 'Front', behind: 'Behind' };
+const CAM_LABEL = { auto: 'Auto', face: 'Face-on', dtl: 'Down the line', target: 'From target', overhead: 'Overhead', impact: 'Impact cam', side: 'Left side', right: 'Right side', front: 'Front', behind: 'Behind', best: 'Best angle' };
 function camRow(host, names, withAuto, onChange) {
   host.textContent = '';
   const btns = [];
@@ -519,8 +520,9 @@ function showSim(i, s = S.sims[i], premier = null) {
   useScene('spec'); mountStage('sim'); $('#barSlot2').append(bar.el);
   if (spec.spec !== s) spec.load(s);
   clock.setRange(0, s.duration); bar.setWarp(null); bar.setMarks(spec.marks());
-  camRow($('#simCams'), ['side', 'right', 'front', 'behind', 'overhead'], false);
-  curCam = s.camera.view; stage.goTo(curCam, { instant: true }); $('#simCams')._sync();
+  const best = stage.presets.best ? ['best'] : []; // a sim can name its own opening angle
+  camRow($('#simCams'), [...best, 'side', 'right', 'front', 'behind', 'overhead'], false);
+  curCam = best[0] || s.camera.view; stage.goTo(curCam, { instant: true }); $('#simCams')._sync();
   clock.seek(0); clock.setSpeed(1); clock.play();
   const p = $('#simPanel'); p.textContent = '';
   const head = el('div'); head.append(el('span', 'eyebrow', premier ? `${s.sport} · Premier` : s.sport || 'Sim'), el('h2', null, s.title)); p.append(head);

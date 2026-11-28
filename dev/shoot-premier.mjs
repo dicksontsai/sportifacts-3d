@@ -14,7 +14,7 @@ await pg.keyboard.press('p');
 fs.mkdirSync(out, { recursive: true });
 const all = [];
 for (const v of views.split(',')) {
-  await pg.click(`#simCams button:text-is("${{ side: 'Left side', right: 'Right side' }[v] || v[0].toUpperCase() + v.slice(1)}")`); await pg.waitForTimeout(900);
+  await pg.click(`#simCams button:text-is("${{ side: 'Left side', right: 'Right side', best: 'Best angle' }[v] || v[0].toUpperCase() + v.slice(1)}")`); await pg.waitForTimeout(900);
   const shots = [];
   for (const t of ts.split(',')) {
     await pg.evaluate(t => window.__sf && window.__sf.seek(+t), t);
