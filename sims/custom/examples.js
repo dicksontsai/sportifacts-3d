@@ -1,45 +1,427 @@
-// Built-in example spec (hand-written in the same format Claude produces), so the
-// sim player has something to show before anyone asks Claude for a new one.
+// The built-in example on the Build with Claude screen.
+//
+// This is one unedited answer from Claude to the same prompt the Build with Claude button sends
+// (specPrompt in lib/specplayer.js) for the request below. It is kept exactly as written, flaws
+// included, so the example shows what people really get. To refresh it, send the prompt again and
+// paste the answer; do not hand-tune it.
+export const TENNIS_SERVE_REQUEST = 'Tennis serve, a flat first serve from a right-handed player';
 export const TENNIS_SERVE = {
-  title: 'Tennis serve (flat)', sport: 'Tennis',
-  summary: 'A right-hander\'s flat first serve from the deuce court. The legs load in the trophy position, the racket drops behind the back, and the body uncoils from the ground up so the racket head peaks at contact, about 1 m in front of the baseline and 2.7 m high.',
-  duration: 2.6,
-  environment: {
-    surface: 'hardcourt',
-    lines: [
-      { from: [0, -5.485], to: [0, 5.485] }, { from: [0, -4.115], to: [23.77, -4.115] }, { from: [0, 4.115], to: [23.77, 4.115] },
-      { from: [0, -5.485], to: [23.77, -5.485] }, { from: [0, 5.485], to: [23.77, 5.485] },
-      { from: [18.29, -4.115], to: [18.29, 4.115] }, { from: [5.48, -4.115], to: [5.48, 4.115] }, { from: [5.48, 0], to: [18.29, 0] }, { from: [23.77, -5.485], to: [23.77, 5.485] }, { from: [0, -0.1], to: [0.15, -0.1] }
-    ],
-    fixtures: [{ type: 'net', from: [11.89, -6.4], to: [11.89, 6.4], height: 0.914, color: '#f4f4f4' }]
+ "title": "Tennis serve (flat)",
+ "sport": "Tennis",
+ "summary": "A right-handed flat first serve from the deuce side, showing the toss, deep knee bend, trophy position, explosive leg drive and rotation, and contact at full reach. The flat serve sends the ball nearly straight with little spin, so speed comes from the kinetic chain: legs, hips, trunk, upper arm, forearm and wrist.",
+ "duration": 2.6,
+ "environment": {
+  "surface": "hardcourt",
+  "lines": [
+   {
+    "from": [-4.115, -11.885],
+    "to": [-4.115, 11.885]
+   },
+   {
+    "from": [4.115, -11.885],
+    "to": [4.115, 11.885]
+   },
+   {
+    "from": [-5.485, -11.885],
+    "to": [-5.485, 11.885]
+   },
+   {
+    "from": [5.485, -11.885],
+    "to": [5.485, 11.885]
+   },
+   {
+    "from": [-5.485, -11.885],
+    "to": [5.485, -11.885]
+   },
+   {
+    "from": [-5.485, 11.885],
+    "to": [5.485, 11.885]
+   },
+   {
+    "from": [-4.115, -6.4],
+    "to": [4.115, -6.4]
+   },
+   {
+    "from": [-4.115, 6.4],
+    "to": [4.115, 6.4]
+   },
+   {
+    "from": [0, -6.4],
+    "to": [0, 6.4]
+   },
+   {
+    "from": [0, -11.885],
+    "to": [0, -11.685]
+   }
+  ],
+  "fixtures": [
+   {
+    "type": "net",
+    "from": [-6.4, 0],
+    "to": [6.4, 0],
+    "height": 0.914
+   }
+  ]
+ },
+ "figure": {
+  "shirt": "#F5F5F5",
+  "pants": "#1F3A5F",
+  "cap": true
+ },
+ "props": [
+  {
+   "type": "racket",
+   "attach": "handR",
+   "length": 0.69,
+   "color": "#C0392B",
+   "tilt": 0,
+   "twist": 0
+  }
+ ],
+ "keyframes": [
+  {
+   "t": 0,
+   "root": [0.5, 0.95, -11.9],
+   "yaw": -80,
+   "joints": {
+    "pelvis": [0, 0, 0],
+    "spine": [0, 0, 0],
+    "chest": [0, 0, 0],
+    "shoulderL": [30, 15, 0],
+    "shoulderR": [25, 15, 0],
+    "elbowL": [20, 0, 0],
+    "elbowR": [40, 0, 0],
+    "wristR": [0, 0, 0],
+    "hipL": [0, 0, 0],
+    "hipR": [0, 0, 0],
+    "kneeL": [5, 0, 0],
+    "kneeR": [5, 0, 0],
+    "head": [0, 0, 0]
+   }
   },
-  figure: { shirt: '#f2f2ee', pants: '#1f2a3a', cap: true },
-  props: [{ type: 'racket', attach: 'handR', length: 0.69, color: '#d0392b', tilt: -15 }],
-  keyframes: [
-    { t: 0.0, root: [-0.25, 0.93, -0.3], yaw: 0, joints: { pelvis: [5, 0, 0], kneeL: [12, 0, 0], kneeR: [12, 0, 0], hipL: [8, 0, 0], hipR: [8, 0, 0], shoulderL: [35, 0, 0], elbowL: [70, 0, 0], shoulderR: [30, 10, 0], elbowR: [55, 0, 0], wristR: [0, 0, 0], neck: [10, 30, 0] } },
-    { t: 0.35, root: [-0.27, 0.93, -0.3], yaw: 0, joints: { pelvis: [8, -10, 0], kneeL: [10, 0, 0], kneeR: [14, 0, 0], shoulderL: [5, 5, 0], elbowL: [10, 0, 0], shoulderR: [-15, 15, 0], elbowR: [20, 0, 0], neck: [5, 35, 0] } },
-    { t: 0.7, root: [-0.24, 0.9, -0.3], yaw: 0, joints: { pelvis: [2, -25, 8], chest: [-5, -10, 8], kneeL: [22, 0, 0], kneeR: [24, 0, 0], hipL: [14, 0, 0], hipR: [14, 0, 0], shoulderL: [120, 15, 0], elbowL: [5, 0, 0], shoulderR: [-30, 70, 35], elbowR: [70, 0, 0], neck: [-15, 35, 0] } },
-    { t: 1.0, root: [-0.2, 0.86, -0.28], yaw: 0, joints: { pelvis: [-4, -30, 14], chest: [-10, -15, 10], kneeL: [38, 0, 0], kneeR: [36, 0, 0], hipL: [22, 0, 0], hipR: [20, 0, 0], ankleL: [8, 0, 0], ankleR: [8, 0, 0], shoulderL: [160, 20, 0], elbowL: [0, 0, 0], shoulderR: [0, 95, 70], elbowR: [95, 0, 0], neck: [-35, 30, 0] } },
-    { t: 1.2, root: [-0.12, 0.9, -0.25], yaw: 0, joints: { pelvis: [-8, -20, 12], chest: [-14, -10, 8], kneeL: [25, 0, 0], kneeR: [28, 0, 0], hipL: [12, 0, 0], hipR: [10, 0, 0], ankleL: [-10, 0, 0], ankleR: [-10, 0, 0], shoulderL: [120, 15, 0], elbowL: [10, 0, 0], shoulderR: [30, 110, 125], elbowR: [120, 0, 0], neck: [-40, 20, 0] } },
-    { t: 1.31, root: [0.0, 1.0, -0.2], yaw: 0, joints: { pelvis: [-4, 0, 6], chest: [-10, 5, 4], kneeL: [8, 0, 0], kneeR: [10, 0, 0], hipL: [2, 0, 0], hipR: [0, 0, 0], ankleL: [-30, 0, 0], ankleR: [-30, 0, 0], shoulderL: [70, 10, 0], elbowL: [30, 0, 0], shoulderR: [120, 60, 60], elbowR: [60, 0, 0], neck: [-45, 10, 0] } },
-    { t: 1.37, root: [0.12, 1.06, -0.15], yaw: 0, joints: { pelvis: [0, 20, 0], chest: [-6, 15, -4], kneeL: [2, 0, 0], kneeR: [4, 0, 0], ankleL: [-35, 0, 0], ankleR: [-35, 0, 0], shoulderL: [40, 5, 0], elbowL: [60, 0, 0], shoulderR: [172, 15, 20], elbowR: [5, 0, 0], wristR: [10, 0, 0], neck: [-45, 0, 0] } },
-    { t: 1.46, root: [0.3, 1.02, -0.1], yaw: 0, joints: { pelvis: [12, 40, -4], chest: [12, 20, -6], kneeL: [10, 0, 0], kneeR: [5, 0, 0], hipR: [-20, 0, 0], ankleL: [-20, 0, 0], ankleR: [-30, 0, 0], shoulderL: [25, 0, 0], elbowL: [80, 0, 0], shoulderR: [130, 10, 60], elbowR: [10, 0, 0], wristR: [30, 0, 0], neck: [-20, 0, 0] } },
-    { t: 1.75, root: [0.55, 0.9, -0.05], yaw: 0, joints: { pelvis: [25, 55, -6], chest: [15, 20, -8], kneeL: [30, 0, 0], kneeR: [10, 0, 0], hipL: [30, 0, 0], hipR: [-35, 0, 0], ankleL: [0, 0, 0], shoulderL: [15, 20, 0], elbowL: [90, 0, 0], shoulderR: [40, -30, 70], elbowR: [20, 0, 0], wristR: [20, 0, 0], neck: [0, -10, 0] } },
-    { t: 2.6, root: [0.85, 0.92, 0.0], yaw: 60, joints: { pelvis: [8, 10, 0], chest: [5, 0, 0], kneeL: [18, 0, 0], kneeR: [16, 0, 0], hipL: [10, 0, 0], hipR: [10, 0, 0], shoulderL: [30, 10, 0], elbowL: [60, 0, 0], shoulderR: [35, 10, 0], elbowR: [60, 0, 0], neck: [10, -20, 0] } }
-  ],
-  ball: { radius: 0.033, color: '#d8f03a', keys: [
-    { t: 0, held: 'handL' },
-    { t: 0.62, pos: [-0.05, 1.35, 0.15] }, { t: 0.8, pos: [0.08, 2.35, 0.2] }, { t: 1.0, pos: [0.18, 3.05, 0.16] }, { t: 1.12, pos: [0.22, 3.25, 0.14] }, { t: 1.25, pos: [0.26, 3.2, 0.12] }, { t: 1.37, contact: true },
-    { t: 1.47, pos: [5.0, 2.25, 0.9] }, { t: 1.57, pos: [9.6, 1.65, 1.5] }, { t: 1.66, pos: [13.6, 0.95, 2.0] }, { t: 1.76, pos: [17.2, 0.03, 2.5] }, { t: 1.9, pos: [20.6, 0.8, 2.9] }, { t: 2.1, pos: [24.5, 1.15, 3.4] }, { t: 2.6, pos: [31, 0.2, 4.2] }
-  ] },
-  moments: [
-    { t: 0.62, label: 'Toss', note: 'The ball leaves the fingers at about head height with a straight, slow arm. A consistent toss peaks roughly 0.5 m above the contact point.' },
-    { t: 1.0, label: 'Trophy', note: 'Knees bent about 35-40 degrees, shoulders tilted up toward the ball and turned away from the net. This is where the legs load.' },
-    { t: 1.2, label: 'Racket drop', note: 'The shoulder externally rotates so the racket head drops behind the back. Elite servers reach well over 150 degrees of external rotation here.' },
-    { t: 1.37, label: 'Contact', note: 'Fully extended, hitting up and out about a racket length above the head. The legs have driven the body off the ground; racket head speed peaks near 50 m/s for top men.' },
-    { t: 1.47, label: 'Pronation', note: 'The forearm pronates through contact and the shoulder internally rotates; that rotation is the single biggest contributor to racket speed.' },
-    { t: 1.75, label: 'Landing', note: 'The server lands on the front (left) foot inside the court, with the right leg kicking back for balance.' }
-  ],
-  camera: { target: [0.2, 1.4, 0], distance: 5.5, view: 'front' },
-  sources: ['ITF / USTA serve technique guides', 'Elliott et al., serve biomechanics (shoulder rotation and leg drive)']
+  {
+   "t": 0.35,
+   "root": [0.5, 0.93, -11.9],
+   "yaw": -85,
+   "joints": {
+    "pelvis": [0, 0, 0],
+    "spine": [3, 0, 0],
+    "chest": [0, 0, 0],
+    "shoulderL": [60, 15, 0],
+    "shoulderR": [-20, 25, 0],
+    "elbowL": [10, 0, 0],
+    "elbowR": [60, 0, 0],
+    "wristR": [0, 0, 0],
+    "hipL": [5, 0, 0],
+    "hipR": [5, 0, 0],
+    "kneeL": [15, 0, 0],
+    "kneeR": [15, 0, 0],
+    "head": [0, 0, 0]
+   }
+  },
+  {
+   "t": 0.7,
+   "root": [0.5, 0.92, -11.9],
+   "yaw": -90,
+   "joints": {
+    "pelvis": [0, 0, 0],
+    "spine": [3, 0, 3],
+    "chest": [0, 0, 0],
+    "shoulderL": [150, 5, 0],
+    "shoulderR": [-10, 70, 0],
+    "elbowL": [0, 0, 0],
+    "elbowR": [75, 0, 0],
+    "wristR": [0, 0, 0],
+    "hipL": [8, 0, 0],
+    "hipR": [8, 0, 0],
+    "kneeL": [20, 0, 0],
+    "kneeR": [20, 0, 0],
+    "head": [-10, 0, 0]
+   }
+  },
+  {
+   "t": 1,
+   "root": [0.5, 0.8, -11.9],
+   "yaw": -95,
+   "joints": {
+    "pelvis": [5, 0, 0],
+    "spine": [-5, 0, 8],
+    "chest": [0, 0, 0],
+    "shoulderL": [170, 0, 0],
+    "shoulderR": [10, 90, -10],
+    "elbowL": [0, 0, 0],
+    "elbowR": [100, 0, 0],
+    "wristR": [0, 0, 0],
+    "hipL": [35, 0, 0],
+    "hipR": [35, 0, 0],
+    "kneeL": [50, 0, 0],
+    "kneeR": [50, 0, 0],
+    "head": [-25, 0, 0]
+   }
+  },
+  {
+   "t": 1.25,
+   "root": [0.5, 0.78, -11.9],
+   "yaw": -100,
+   "joints": {
+    "pelvis": [8, 0, 0],
+    "spine": [-12, 0, 10],
+    "chest": [-5, 0, 0],
+    "shoulderL": [120, 0, 0],
+    "shoulderR": [30, 90, -10],
+    "elbowL": [60, 0, 0],
+    "elbowR": [95, 0, 0],
+    "wristR": [-10, 0, 0],
+    "hipL": [40, 0, 0],
+    "hipR": [40, 0, 0],
+    "kneeL": [60, 0, 0],
+    "kneeR": [60, 0, 0],
+    "head": [-30, 0, 0]
+   }
+  },
+  {
+   "t": 1.5,
+   "root": [0.5, 1, -11.9],
+   "yaw": -50,
+   "joints": {
+    "pelvis": [0, 0, 0],
+    "spine": [-10, 0, 20],
+    "chest": [0, 0, 0],
+    "shoulderL": [60, 0, 0],
+    "shoulderR": [130, 60, 0],
+    "elbowL": [90, 0, 0],
+    "elbowR": [100, 0, 0],
+    "wristR": [-15, 0, 0],
+    "hipL": [5, 0, 0],
+    "hipR": [-5, 0, 0],
+    "kneeL": [10, 0, 0],
+    "kneeR": [10, 0, 0],
+    "head": [-30, 0, 0]
+   }
+  },
+  {
+   "t": 1.58,
+   "root": [0.5, 1.2, -11.8],
+   "yaw": -10,
+   "joints": {
+    "pelvis": [-5, 0, 0],
+    "spine": [-8, 0, 15],
+    "chest": [0, 0, 0],
+    "shoulderL": [50, 0, 0],
+    "shoulderR": [170, 20, 0],
+    "elbowL": [100, 0, 0],
+    "elbowR": [20, 0, 0],
+    "wristR": [-20, 0, 0],
+    "hipL": [-5, 0, 0],
+    "hipR": [-15, 0, 0],
+    "kneeL": [5, 0, 0],
+    "kneeR": [5, 0, 0],
+    "ankleL": [-30, 0, 0],
+    "ankleR": [-40, 0, 0],
+    "head": [-30, 0, 0]
+   }
+  },
+  {
+   "t": 1.64,
+   "root": [0.5, 1.28, -11.7],
+   "yaw": 5,
+   "joints": {
+    "pelvis": [-3, 0, 0],
+    "spine": [0, 0, 10],
+    "chest": [0, 0, 0],
+    "shoulderL": [60, 10, 0],
+    "shoulderR": [175, 10, 0],
+    "elbowL": [110, 0, 0],
+    "elbowR": [0, 0, 0],
+    "wristR": [10, 0, 0],
+    "hipL": [-5, 0, 0],
+    "hipR": [-10, 0, 0],
+    "kneeL": [0, 0, 0],
+    "kneeR": [0, 0, 0],
+    "ankleL": [-40, 0, 0],
+    "ankleR": [-40, 0, 0],
+    "head": [-20, 0, 0]
+   }
+  },
+  {
+   "t": 1.72,
+   "root": [0.5, 1.25, -11.5],
+   "yaw": 25,
+   "joints": {
+    "pelvis": [10, 0, 0],
+    "spine": [15, 0, 0],
+    "chest": [0, 0, 0],
+    "shoulderL": [40, 25, 0],
+    "shoulderR": [120, -20, 0],
+    "elbowL": [100, 0, 0],
+    "elbowR": [10, 0, 0],
+    "wristR": [30, 0, 0],
+    "hipL": [10, 0, 0],
+    "hipR": [20, 0, 0],
+    "kneeL": [10, 0, 0],
+    "kneeR": [25, 0, 0],
+    "ankleL": [-20, 0, 0],
+    "ankleR": [-30, 0, 0],
+    "head": [10, 0, 0]
+   }
+  },
+  {
+   "t": 1.95,
+   "root": [0.5, 1, -11.2],
+   "yaw": 40,
+   "joints": {
+    "pelvis": [30, 0, 0],
+    "spine": [30, 0, 0],
+    "chest": [0, 0, 0],
+    "shoulderL": [30, 30, 0],
+    "shoulderR": [-10, -30, 0],
+    "elbowL": [70, 0, 0],
+    "elbowR": [60, 0, 0],
+    "wristR": [10, 0, 0],
+    "hipL": [10, 0, 0],
+    "hipR": [35, 0, 0],
+    "kneeL": [30, 0, 0],
+    "kneeR": [55, 0, 0],
+    "ankleL": [0, 0, 0],
+    "ankleR": [-10, 0, 0],
+    "head": [20, 0, 0]
+   }
+  },
+  {
+   "t": 2.6,
+   "root": [0.4, 0.88, -10.9],
+   "yaw": 30,
+   "joints": {
+    "pelvis": [10, 0, 0],
+    "spine": [5, 0, 0],
+    "chest": [0, 0, 0],
+    "shoulderL": [20, 15, 0],
+    "shoulderR": [20, 10, 0],
+    "elbowL": [30, 0, 0],
+    "elbowR": [40, 0, 0],
+    "wristR": [0, 0, 0],
+    "hipL": [-5, 0, 0],
+    "hipR": [30, 0, 0],
+    "kneeL": [10, 0, 0],
+    "kneeR": [20, 0, 0],
+    "head": [0, 0, 0]
+   }
+  }
+ ],
+ "ball": {
+  "radius": 0.033,
+  "color": "#CCFF00",
+  "keys": [
+   {
+    "t": 0,
+    "held": "handL"
+   },
+   {
+    "t": 0.7,
+    "held": "handL"
+   },
+   {
+    "t": 0.8,
+    "pos": [0.9, 2, -11.5]
+   },
+   {
+    "t": 1,
+    "pos": [0.9, 3, -11.35]
+   },
+   {
+    "t": 1.2,
+    "pos": [0.9, 3.4, -11.25]
+   },
+   {
+    "t": 1.4,
+    "pos": [0.9, 3.3, -11.2]
+   },
+   {
+    "t": 1.6,
+    "pos": [0.9, 2.95, -11.1]
+   },
+   {
+    "t": 1.64,
+    "contact": true
+   },
+   {
+    "t": 1.74,
+    "pos": [0.9, 2.6, -9.5]
+   },
+   {
+    "t": 1.84,
+    "pos": [0.9, 2.2, -6.8]
+   },
+   {
+    "t": 1.94,
+    "pos": [0.9, 1.9, -4]
+   },
+   {
+    "t": 2.04,
+    "pos": [0.9, 1.4, -1.2]
+   },
+   {
+    "t": 2.14,
+    "pos": [0.9, 1, 1.6]
+   },
+   {
+    "t": 2.24,
+    "pos": [0.9, 0.5, 4.3]
+   },
+   {
+    "t": 2.34,
+    "pos": [0.9, 0.033, 6.2]
+   },
+   {
+    "t": 2.6,
+    "pos": [0.9, 0.6, 9.5]
+   }
+  ]
+ },
+ "contacts": [
+  {
+   "hand": "handL",
+   "on": "ball",
+   "from": 0,
+   "to": 0.75
+  }
+ ],
+ "moments": [
+  {
+   "t": 0.8,
+   "label": "Ball toss",
+   "note": "The tossing arm rises straight up and releases the ball at about eye level to just above head height; the ball peaks near 3.3 to 3.5 m, slightly in front of the baseline and in line with the hitting shoulder."
+  },
+  {
+   "t": 1.25,
+   "label": "Trophy position",
+   "note": "Knees bend about 60 to 70 degrees and the hitting elbow is near shoulder height, with the racket dropping behind the back. The shoulders tilt about 30 to 40 degrees, loading the legs and trunk."
+  },
+  {
+   "t": 1.5,
+   "label": "Racket drop",
+   "note": "The racket falls behind the back while the legs drive upward, stretching the shoulder and trunk. This stretch-shortening loop adds power for the upward swing."
+  },
+  {
+   "t": 1.64,
+   "label": "Contact",
+   "note": "The ball is struck at full extension, about 2.8 to 3.0 m up and slightly in front of the body. Elite flat serves reach 190 to 220 km/h, and the racket head moves about 130 to 160 km/h at impact."
+  },
+  {
+   "t": 1.95,
+   "label": "Follow-through",
+   "note": "The arm pronates and wraps across the body to the left hip as the player lands on the left foot. This decelerates the arm safely over about 0.3 s and protects the shoulder."
+  }
+ ],
+ "camera": {
+  "target": [0.5, 1.6, -9],
+  "distance": 7,
+  "view": "side"
+ },
+ "sources": [
+  "ITF Coaching Tennis serve biomechanics",
+  "USTA serve kinetic chain",
+  "Elliott, Fleisig & Nicholls serve research",
+  "ITF court dimensions"
+ ]
 };

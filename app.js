@@ -443,17 +443,18 @@ function onTime(t) {
 // ---------- build with Claude ----------
 let samplePromise = null, abortCtl = null;
 function sampler() { if (!samplePromise) samplePromise = (window.claude && window.claude.use) ? window.claude.use('sample').catch(() => null) : Promise.resolve(null); return samplePromise; }
-const EXAMPLES = ['Basketball jump shot from the free-throw line', 'Freestyle swimming stroke, one full cycle', 'Soccer penalty kick, right-footed, placed low left', 'Baseball pitch, four-seam fastball', 'Volleyball spike approach and hit', 'Sprint start out of the blocks'];
+const EXAMPLES = [['🏀', 'Basketball jump shot from the free-throw line'], ['🏈', 'Quarterback throwing a football, three-step drop and a 20-yard pass'], ['🏊', 'Freestyle swimming stroke, one full cycle'], ['⚽', 'Soccer penalty kick, right-footed, placed low left'], ['⚾', 'Baseball pitch, four-seam fastball'], ['🏐', 'Volleyball spike approach and hit'], ['🏃', 'Sprint start out of the blocks'],
+  ['🔨', 'Driving a nail with a framing hammer'], ['📦', 'Lifting a heavy box from the floor with a safe back'], ['❄️', 'Shoveling snow without straining the back'], ['🖌️', 'Rolling paint onto a wall with a long-handled roller']];
 function showBuild() {
   clock.pause(); useScene('spec');
   const ex = $('#askEx'); ex.textContent = '';
-  EXAMPLES.forEach(t => ex.append(chip(t, null, false, () => { $('#ask').value = t; $('#ask').focus(); })));
+  EXAMPLES.forEach(([icon, t]) => { const b = chip('', null, false, () => { $('#ask').value = t; $('#ask').focus(); }); b.classList.add('ex'); const i = el('span', 'ico', icon); i.setAttribute('aria-hidden', 'true'); b.append(i, t); ex.append(b); });
   renderSimList();
   sampler().then(s => { $('#askAvail').textContent = s ? 'Claude is available here. Building uses your own Claude usage.' : 'Claude is not reachable from this view (it needs the page open in claude.ai). You can still play the built-in sims.'; $('#askBtn').disabled = !s; if (!s) $('#askStatus').textContent = 'Building needs Claude, which isn\'t reachable from this view. Open the page in claude.ai to build new sims.'; });
 }
 function renderSimList() {
   const l = $('#simList'); l.textContent = '';
-  S.sims.forEach((s, i) => { const b = el('button'); b.type = 'button'; b.append(el('span', 'pid', s.sport || 'Sim'), el('span', 'pn', s.title), el('span', 'muted', i === 0 ? 'Example' : 'Built with Claude')); b.onclick = () => go('sim-' + i); const li = el('li'); li.append(b); l.append(li); });
+  S.sims.forEach((s, i) => { const b = el('button'); b.type = 'button'; b.append(el('span', 'pid', s.sport || 'Sim'), el('span', 'pn', s.title), el('span', 'muted', i === 0 ? 'Example, built with Claude' : 'Built with Claude')); b.onclick = () => go('sim-' + i); const li = el('li'); li.append(b); l.append(li); });
 }
 $('#askBtn').onclick = async () => {
   const q = $('#ask').value.trim(); const st = $('#askStatus');
@@ -468,7 +469,7 @@ $('#askBtn').onclick = async () => {
     S.sims.push(clean); st.textContent = `Built "${clean.title}".`;
     renderSimList(); go('sim-' + (S.sims.length - 1));
   } catch (e) {
-    st.className = 'status err';
+    st.className = e && e.code === 'refused' ? 'status' : 'status err';
     st.textContent = e && e.code === 'not_granted' ? 'Claude was not allowed for this page, so nothing was built.' : e && e.code === 'cancelled' ? 'Stopped.' : e && e.code === 'rate_limited' ? 'Claude is busy. Wait a minute and try again.' : e && e.code === 'invalid_json' ? 'Claude\'s answer was not a usable sim. Try again, or describe the motion more simply.' : (e && e.message) || 'Something went wrong building the sim.';
   } finally { $('#askBtn').disabled = false; $('#stopBtn').hidden = true; }
 };
@@ -488,7 +489,7 @@ function showSim(i) {
   s.moments.forEach(m => { const li = el('li'); const b = el('button'); b.type = 'button'; b.append(el('span', 'pid', `${m.t.toFixed(2)}s`), el('span', 'pn', m.label), el('span')); const note = el('p', 'note', m.note); b.onclick = () => { clock.pause(); clock.seek(m.t); }; li.append(b, note); ul.append(li); });
   if (s.moments.length) { p.append(el('h3', null, 'Key moments')); p.append(ul); }
   if (s.sources.length) p.append(el('p', 'note', 'Based on: ' + s.sources.join('; ')));
-  if (i > 0) p.append(el('p', 'note', 'Built by Claude from its own knowledge. Treat the numbers as a well-informed sketch, not measured data.'));
+  p.append(el('p', 'note', (i === 0 ? 'This example is one unedited Build with Claude answer, so it shows what you can expect. ' : '') + 'Built by Claude from its own knowledge. Treat the numbers as a well-informed sketch, not measured data.'));
   const c = simChat(); c.setKey('sim-' + i); p.insertBefore(c.el, p.children[s.summary ? 2 : 1] || null);
 }
 
@@ -520,7 +521,7 @@ const rawSim = i => i === 0 ? TENNIS_SERVE : S.rawSims[i - 1];
 function simNow() { const m = bar.currentMark(); return `${clock.t.toFixed(2)} s${m ? `, at or after "${m.label}"` : ''}`; }
 function simContext() {
   const i = curSim(), s = S.sims[i];
-  return `A sim built ${i === 0 ? 'by hand as an example' : 'by Claude'}: "${s.title}" (${s.sport || 'sport'}). Duration ${s.duration} s. The viewer is at ${simNow()}.
+  return `A sim built by Claude: "${s.title}" (${s.sport || 'sport'}). Duration ${s.duration} s. The viewer is at ${simNow()}.
 CURRENT SIM JSON:
 ${JSON.stringify(rawSim(i))}`;
 }
