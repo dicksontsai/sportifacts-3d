@@ -55,8 +55,9 @@ svg.i{width:1.15em;height:1.15em;flex:none;stroke:currentColor;fill:none;stroke-
 .card .tag{font-family:var(--f-display);text-transform:uppercase;letter-spacing:.1em;font-size:12px;font-weight:700;color:var(--turf)}
 .card p{color:var(--muted)}
 .card .go{margin-top:auto;font-weight:700;color:var(--click);display:flex;gap:6px;align-items:center}
-.card .art{height:120px;border-radius:10px;background:var(--panel2);display:grid;place-items:center;overflow:hidden}
-.card .art svg{width:100%;height:100%}
+/* card pictures are renders of the real sims (node dev/hub-art.mjs) */
+.card .art{aspect-ratio:2/1;border-radius:10px;background:var(--panel2);overflow:hidden}
+.card .art img{display:block;width:100%;height:100%;object-fit:cover}
 .facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin-top:18px}
 .fact{border-top:2px solid var(--line);padding-top:8px;font-size:14px;color:var(--muted)}
 .fact b{display:block;color:var(--ink);font-family:var(--f-display);font-size:18px;text-transform:uppercase;letter-spacing:.02em}
@@ -248,21 +249,21 @@ table.nums tr.rough td{color:var(--muted)}
     <div class="premhead" style="margin-top:22px"><div><span class="eyebrow">More to do</span><h2>Your swing, your sims</h2></div></div>
     <div class="cards">
       <button class="card" id="goGolf" hidden type="button">
-        <div class="art"><svg viewBox="0 0 300 120" aria-hidden="true"><rect width="300" height="120" fill="var(--panel2)"/><path d="M0 96h300" stroke="var(--turf)" stroke-width="3"/><circle cx="214" cy="93" r="4" fill="#fff" stroke="var(--muted)"/><path d="M128 30l14 18 2 26-10 22M144 74l10 22M142 48l-22 14 40-46" stroke="var(--ink)" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="136" cy="22" r="8" fill="var(--ink)"/><path d="M160 16 200 92" stroke="var(--muted)" stroke-width="2"/><path d="M80 70 C 100 0, 230 0, 260 60" stroke="var(--cta)" stroke-width="2" stroke-dasharray="4 4" fill="none"/></svg></div>
+        <div class="art"><img src="sims/premier/art/golf.jpg" alt="" width="1200" height="600" loading="lazy"></div>
         <span class="tag">Fully researched</span>
         <h2>Golf Swing Lab</h2>
         <p>Choose any club, lie and terrain and watch the ideal swing for it, then see where a calibrated chance roll sends the ball.</p>
         <span class="go">Open the lab <svg class="i" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></span>
       </button>
       <button class="card" id="goVideo" type="button">
-        <div class="art"><svg viewBox="0 0 300 120" aria-hidden="true"><rect width="300" height="120" fill="var(--panel2)"/><rect x="22" y="22" width="96" height="76" rx="8" fill="none" stroke="var(--muted)" stroke-width="3"/><path d="M60 46v28l22-14z" fill="var(--muted)"/><path d="M132 60h36m-10-10 10 10-10 10" stroke="var(--click)" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/><g fill="none" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><circle cx="210" cy="30" r="7" fill="#d8692e" stroke="none"/><path d="M206 38l-6 26 4 28M200 64l-8 28M204 46l-18 4" stroke="#d8692e"/><circle cx="250" cy="30" r="7" fill="var(--click)" stroke="none" opacity=".5"/><path d="M250 38l2 26-4 28M252 64l10 28M250 46l-18 6" stroke="var(--click)" opacity=".5"/></g><path d="M180 98h100" stroke="var(--turf)" stroke-width="3"/></svg></div>
+        <div class="art"><img src="art/hub/fix-my-swing.jpg" alt="" width="1200" height="600" loading="lazy"></div>
         <span class="tag">Your video · Claude explains</span>
         <h2>Fix my swing</h2>
         <p>Upload a phone video of your swing. It is rebuilt in 3D beside the ideal swing, the faults are measured, and Claude explains why they cost you.</p>
         <span class="go">Upload a swing <svg class="i" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></span>
       </button>
       <button class="card" id="goBuild" type="button">
-        <div class="art"><svg viewBox="0 0 300 120" aria-hidden="true"><rect width="300" height="120" fill="var(--panel2)"/><g fill="none" stroke="var(--ink)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><circle cx="70" cy="30" r="8" fill="var(--ink)"/><path d="M70 40v30l-12 26M70 70l14 26M70 48l-18 14M70 48l20-20"/><circle cx="160" cy="34" r="8" fill="var(--ink)"/><path d="M160 44l6 26-16 26M166 70l10 26M162 52l22-8M162 52l-20 6"/><circle cx="240" cy="40" r="8" fill="var(--ink)"/><path d="M232 50l-30 14M232 50l12 20 22 4M220 58l-10 18"/></g><path d="M20 98h260" stroke="var(--line)" stroke-width="3"/></svg></div>
+        <div class="art"><img src="art/hub/build-with-claude.jpg" alt="" width="1200" height="600" loading="lazy"></div>
         <span class="tag">Ask Claude</span>
         <h2>Build a sim with Claude</h2>
         <p>Describe any motion (a tennis serve, a freestyle stroke, a jump shot) and Claude builds it on the same 3D athlete and playback bar.</p>
