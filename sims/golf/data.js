@@ -39,9 +39,9 @@ export const SOURCES = [
   { id: 7, cite: 'M. Broadie, "Every Shot Counts: Using the Revolutionary Strokes Gained Approach to Improve Your Golf Performance and Strategy", Gotham Books, 2014. ISBN 9781592407507.',
     url: 'https://www.penguinrandomhouse.com/books/309737/every-shot-counts-by-mark-broadie/9781592407507/',
     use: 'Tour putting make rates by distance (about 77% from 5 ft, 50% from 8 ft, 40% from 10 ft, 15% from 20 ft) and the idea of judging each shot against a tour baseline.' },
-  { id: 8, cite: 'PGA TOUR, "Stats" (ShotLink data): Driving Accuracy Percentage (stat 102), Proximity to Hole from 10-20 yards (stat 381), approach proximity by distance, Putting from 6\' (stat 344) and Putting from 10\' (stat 348).',
+  { id: 8, cite: 'PGA TOUR, "Stats" (ShotLink data): Driving Accuracy Percentage (stat 102), Proximity to Hole from 10-20 yards (stat 381), Approaches from 50-125 yards (stat 340), from 125-150 yards (stat 339) and from 175-200 yards (stat 337), the same from the rough at 125-150 yards (stat 02366) and 175-200 yards (stat 02368), Putting from 6\' (stat 344) and Putting from 10\' (stat 348).',
     url: 'https://www.pgatour.com/stats',
-    use: 'Outcome calibration: about 60% of fairways hit, about 27 ft average proximity from 150 to 175 yd, 6 to 7 ft from 10 to 20 yd off the green.' },
+    use: 'Outcome calibration: about 60% of fairways hit, 6 to 7 ft from 10 to 20 yd off the green, and the tour average proximity of approach shots as shown in November 2026: 18 ft 10 in from 50 to 125 yd, 24 ft 4 in from 125 to 150 yd, 34 ft 9 in from 175 to 200 yd, and from the rough 36 ft 0 in (125 to 150 yd) and 52 ft 3 in (175 to 200 yd). Those averages cover every lie, so the fairway figures in the lab sit a little under them (our own estimate).' },
   { id: 9, cite: 'K. Stewart, "All You Need to Know to Handle Uphill & Downhill Lies on the Golf Course", PGA of America (pga.com).',
     url: 'https://www.pga.com/story/all-you-need-to-know-to-handle-uphill-and-downhill-lies-on-the-golf-course',
     use: 'Uphill and downhill lies: shoulders parallel to the slope, weight on the lower leg, ball toward the higher foot.' },
@@ -122,6 +122,8 @@ const NO_DRIVER = FULL.filter(c => c !== 'D');
 
 // Terrain effects on launch (multipliers / adders) and on contact odds.
 // mishit: chance per swing for a Tour player from this terrain; scaled up for higher handicaps.
+// fat: share of ball speed a heavy strike costs, [base, extra at its worst]; turf default is FAT_TURF in physics.js.
+// dispMul: how much wider face and path spread from this lie. Deep rough is set against the tour's rough proximity [8].
 // flyer: chance that grass is trapped between face and ball on a clean strike, and what it does to spin and speed.
 // Our own estimates, set so the first cut costs a little and deep rough costs a lot. A first-cut flyer is common
 // but mild (about 10 yd long); out of deep rough it is rarer and jumps further.
@@ -139,11 +141,11 @@ export const TERRAINS = [
     setup: { grip: 'Grip a touch firmer so the grass does not twist the face.' } },
   { id: 'rough', name: 'Deep rough', clubs: NO_DRIVER.filter(c => c !== '3W'),
     blurb: 'Ball sitting down in thick grass. Grass grabs the hosel and kills spin.',
-    fx: { spinMul: 0.62, speedMul: 0.93, launchAdd: 1.2, flyer: { p: 0.12, spinMul: 0.45, speedMul: 1.03 }, mishit: { fat: 0.06, thin: 0.03, toe: 0.05, heel: 0.05 }, dispMul: 1.5 },
+    fx: { spinMul: 0.62, speedMul: 0.93, launchAdd: 1.2, flyer: { p: 0.12, spinMul: 0.45, speedMul: 1.03 }, mishit: { fat: 0.06, thin: 0.03, toe: 0.05, heel: 0.05 }, fat: [0.08, 0.2], dispMul: 2.2 },
     setup: { ballPosAdd: -0.02, steep: 12, faceOpen: 4, grip: 'Grip firmer; the grass grabs the hosel and shuts the face.', swing: 'Hinge the wrists earlier for a steeper, V-shaped swing so less grass gets between face and ball.' } },
   { id: 'fwbunker', name: 'Fairway bunker', clubs: NO_DRIVER.filter(c => c !== '3W'),
     blurb: 'Ball sitting on sand 100+ yards out. Ball first, then a little sand.',
-    fx: { speedMul: 0.97, spinMul: 0.9, mishit: { fat: 0.08, thin: 0.06, toe: 0.04, heel: 0.03 } },
+    fx: { speedMul: 0.97, spinMul: 0.9, mishit: { fat: 0.08, thin: 0.06, toe: 0.04, heel: 0.03 }, fat: [0.12, 0.3] },
     setup: { ballPosAdd: -0.015, gripDown: 1, dig: true, hipQuiet: 0.7, grip: 'Choke down an inch to match feet dug into the sand.', swing: 'Quiet lower body and pick the ball clean. Hit the ball before the sand.' } },
   { id: 'gsbunker', name: 'Greenside bunker', clubs: ['GW', 'SW', 'LW'], slopes: true,
     blurb: 'Explosion shot to a pin 15 yards away. The club never touches the ball.',

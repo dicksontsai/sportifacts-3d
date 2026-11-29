@@ -58,4 +58,15 @@ check('Bunker proximity ft', odds({ club: 'SW', terrain: 'gsbunker', slope: 'fla
   check('Deep rough proximity vs fairway (x)', rg.avgProx / fw.avgProx, 1.35, 2);
   check('First cut greens hit sit between fairway and rough (points above rough)', fc.green - rg.green, 4, fw.green - rg.green - 2);
 }
+// approach proximity against the tour averages [8]: 24 ft 4 in from 125-150 yd and 34 ft 9 in from 175-200 yd over every lie
+// (so the fairway sits a little under), 36 ft 0 in and 52 ft 3 in from the rough
+{
+  const o = (club, terrain) => odds({ club, terrain, slope: 'flat', sev: 1, player: 'tour' }, 1500, 11), ft = (...os) => os.reduce((a, x) => a + x.avgProx, 0) / os.length / 0.3048;
+  check('Fairway proximity 125-150 yd ft', ft(o('PW', 'fairway'), o('9i', 'fairway')), 16, 24.3);
+  check('Fairway proximity 175-200 yd ft', ft(o('6i', 'fairway')), 23, 34.7);
+  check('Rough proximity 125-150 yd ft', ft(o('PW', 'rough'), o('9i', 'rough')), 29, 41);
+  check('Rough proximity 175-200 yd ft', ft(o('6i', 'rough')), 45, 60);
+  const s7 = { club: '7i', terrain: 'fairway', slope: 'flat', sev: 1, player: 'tour' }, far = Math.min(...odds(s7, 1500, 11).dots.map(d => d.x)) / YD;
+  check('A heavy 7i off the fairway still gets most of the way (shortest of 1,500, yd)', far, 110, 165);
+}
 if (fails) { console.log(`${fails} check(s) failed`); process.exit(1); } else console.log('all checks passed');
