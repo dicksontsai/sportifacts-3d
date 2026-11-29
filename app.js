@@ -7,7 +7,7 @@ import { PlaybackBar } from './lib/playback.js';
 import { SpecScene, sanitizeSpec, specPrompt, SPEC_FORMAT, openSide } from './lib/specplayer.js';
 import { SimChat } from './lib/chat.js';
 import { renderRows, renderPositions, renderBlocks, renderSources, panelText } from './lib/panel.js';
-import { buildMeta, bareSpec, packSim, packFailure, unpackSim, exportName } from './lib/simio.js';
+import { buildMeta, bareSpec, packSim, packFailure, unpackSim, exportName, BUILD_MODEL, modelOptions, parseReply } from './lib/simio.js';
 import { GolfScene } from './sims/golf/scene.js';
 import { CLUBS, TERRAINS, SLOPES, SEVERITY, PLAYERS, POSITIONS, CLUB_SETUP, SLOPE_SETUP, SHAPES, SWINGS, PART_TERRAINS, SOURCES, swingFor, trajFor, shapingAllowed, carryFor, carryRange, clubById, terrainById, YD, IN } from './sims/golf/data.js';
 import { odds, baseLaunch, expected, layout } from './sims/golf/physics.js';
@@ -781,11 +781,15 @@ async function buildSim(q, st) {
   const sample = await sampler(); if (!sample) { st.className = 'status'; st.textContent = 'Claude is not reachable from this view.'; return { fail: null }; }
   abortCtl = new AbortController();
   st.className = 'status'; st.textContent = 'Thinking… Claude is working out the biomechanics.';
-  const prompt = specPrompt(q), modelTier = 'default'; let reply = '', raw;
+  const prompt = specPrompt(q), asked = BUILD_MODEL; let reply = '', raw, result = null;
   try {
-    raw = await sample.json(prompt, { modelTier, signal: abortCtl.signal, onText: ({ text }) => { reply = text; st.textContent = `Writing the keyframes… ${text.length.toLocaleString()} characters so far.`; } });
+    // a plain sample call, not sample.json: only its result says which model answered
+    result = await sample(prompt, { ...modelOptions(asked), cache: false, signal: abortCtl.signal, onText: ({ text }) => { reply = text; st.textContent = `Writing the keyframes… ${text.length.toLocaleString()} characters so far.`; } });
+    reply = (result && result.text) || reply;
+    if (result && result.truncated) throw { code: 'invalid_json', message: 'The answer was cut short.', text: reply };
+    raw = parseReply(reply);
     const clean = sanitizeSpec(raw);
-    raw._meta = buildMeta({ request: q, prompt, modelTier, replyChars: reply.length });
+    raw._meta = buildMeta({ request: q, prompt, asked, result, replyChars: reply.length });
     S.rawSims.push(raw); store.set('sf.sims', S.rawSims.slice(-8));
     S.sims.push(clean); st.textContent = `Built "${clean.title}".`;
     renderSimList(); return { index: S.sims.length - 1 };
@@ -793,7 +797,7 @@ async function buildSim(q, st) {
     st.className = e && e.code === 'refused' ? 'status' : 'status err';
     st.textContent = e && e.code === 'not_granted' ? 'Claude was not allowed for this page, so nothing was built.' : e && e.code === 'cancelled' ? 'Stopped.' : e && e.code === 'rate_limited' ? 'Claude is busy. Wait a minute and try again.' : e && e.code === 'invalid_json' ? 'Claude\'s answer was not a usable sim. Try again, or describe the motion more simply.' : (e && e.message) || 'Something went wrong building the sim.';
     const text = (e && typeof e.text === 'string' && e.text) || reply;
-    return { fail: (text || raw !== undefined) && !(e && ['refused', 'cancelled', 'not_granted', 'rate_limited'].includes(e.code)) ? packFailure({ request: q, prompt, modelTier, error: st.textContent, reply: text, raw }) : null };
+    return { fail: (text || raw !== undefined) && !(e && ['refused', 'cancelled', 'not_granted', 'rate_limited'].includes(e.code)) ? packFailure({ request: q, prompt, asked, result, error: st.textContent, reply: text, raw }) : null };
   }
 }
 $('#askBtn').onclick = async () => {
@@ -970,7 +974,7 @@ function applyView(v) {
 }
 function exportBox(i) {
   const d = el('details', 'io'); d.append(el('summary', null, 'Export this sim'));
-  const note = el('p', 'note', 'For debugging a sim that looks wrong. The export is the JSON Claude wrote, unedited, with the request and the full prompt that produced it, plus the moment and camera angle you are on now. The exact model is not shown to this page, so the export records the model tier that was asked for.');
+  const note = el('p', 'note', 'For debugging a sim that looks wrong. The export is the JSON Claude wrote, unedited, with the request and the full prompt that produced it, plus the moment and camera angle you are on now. It also records the model and effort the page asked for and whether that model answered.');
   const ta = el('textarea'); ta.readOnly = true; ta.rows = 7; ta.spellcheck = false; ta.setAttribute('aria-label', 'Sim export, JSON');
   const st = el('div', 'status'); st.setAttribute('aria-live', 'polite');
   const fill = () => (ta.value = JSON.stringify(packSim(rawSim(i), { view: viewNow(), meta: simMeta(i) }), null, 1));
