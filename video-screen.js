@@ -7,8 +7,9 @@ import { Figure } from './lib/figure.js';
 import { trackVideo, cleanTrack, videoReady, loadPoseModel } from './lib/posevideo.js';
 import { toScene, framesAt, Retargeter } from './lib/retarget.js';
 import { termsAgreed, agreeTerms, withTerms, showTerms } from './lib/videoterms.js';
+import { showPicked, pointToRebuild } from './lib/videopick.js';
 import { claudeAsk, modelOptions } from './lib/claudeprefs.js';
-import { VIEWS, VIDEO_SPEEDS, COMPARE_CLUBS, KEY_POSITIONS, detectPhases, checkGolfSwing, measure, fmtMetric, fmtRange, poseNumbers, figureLandmarks, claudeBrief, keyFrameNumbers, claudePrompt, sanitizeReview } from './sims/golf/video.js';
+import { VIEWS, COMPARE_CLUBS, KEY_POSITIONS, detectPhases, checkGolfSwing, measure, fmtMetric, fmtRange, poseNumbers, figureLandmarks, claudeBrief, keyFrameNumbers, claudePrompt, sanitizeReview } from './sims/golf/video.js';
 
 const V = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z);
 const STORE_KEY = 'sf.video.v1';
@@ -49,7 +50,7 @@ export function initVideo(ctx) {
   // saved choices may come from an older version of the page: fall back to the defaults for anything that no longer exists
   if (!VIEWS[S.view]) S.view = 'face';
   if (!COMPARE_CLUBS.some(c => c[0] === S.club)) S.club = '7i';
-  if (!VIDEO_SPEEDS.some(v => v[0] === S.speed)) S.speed = 1;
+  S.speed = 1; // clips are taken as normal speed: the slow-motion choice was removed from the screen
   S.lefty = S.lefty === true;
   if (S.agreed === true) agreeTerms(); // agreed in an older version of the page: carried over, not asked again
   delete S.agreed;
@@ -60,17 +61,18 @@ export function initVideo(ctx) {
 
   // ---------- upload screen ----------
   const preview = $('#vidPreview');
-  function savePrefs() { store.set('sf.video.prefs', { view: S.view, lefty: S.lefty, club: S.club, speed: S.speed, layout: S.layout, paths: S.paths, pip: S.pip }); }
+  function savePrefs() { store.set('sf.video.prefs', { view: S.view, lefty: S.lefty, club: S.club, layout: S.layout, paths: S.paths, pip: S.pip }); }
   function setFile(file, url) {
     if (S.url && S.url.startsWith('blob:') && S.url !== url) URL.revokeObjectURL(S.url);
     S.file = file; S.url = url;
     // the clip is not shown until a golf swing is found in it (see checkGolfSwing)
     preview.src = url || ''; if (!url) preview.removeAttribute('src');
-    preview.hidden = true; $('#vidDropHint').hidden = false;
-    $('#vidDropHint').textContent = file ? 'Video chosen. It appears here only after a golf swing is found in it.' : DROP_HINT;
-    $('#vidFileName').textContent = file ? `${file.name} · ${(file.size / 1e6).toFixed(1)} MB` : '';
+    preview.hidden = true;
+    picked();
     buildUploadUI();
+    if (file) pointToRebuild({ go: $('#vidGo'), status: $('#vidStatus') });
   }
+  const picked = (shown = false) => showPicked({ drop: $('#vidDrop'), hint: $('#vidDropHint'), info: $('#vidFileName'), choose: $('#vidChoose'), file: S.file, emptyHint: DROP_HINT, found: 'a golf swing', shown });
   const DROP_HINT = $('#vidDropHint').textContent;
   /** forget the chosen clip completely: nothing shown, nothing kept */
   function dropFile() {
@@ -94,8 +96,6 @@ export function initVideo(ctx) {
     [[false, 'Right-handed'], [true, 'Left-handed']].forEach(([v, l]) => hc.append(chip(l, null, S.lefty === v, () => { S.lefty = v; savePrefs(); buildUploadUI(); })));
     const cc = $('#vidClubChips'); cc.textContent = '';
     COMPARE_CLUBS.forEach(([id, l]) => cc.append(chip(l, null, S.club === id, () => { S.club = id; savePrefs(); buildUploadUI(); })));
-    const sc = $('#vidSpeedChips'); sc.textContent = '';
-    VIDEO_SPEEDS.forEach(([v, l]) => sc.append(chip(l, v === 1 ? 'normal video' : `${v * 30} fps played at 30`, S.speed === v, () => { S.speed = v; savePrefs(); buildUploadUI(); })));
     // always on the page: dimmed with a hint until a video is chosen, never hidden behind the terms
     const gb = $('#vidGo'), why = !S.url && !S.busy ? 'Choose a video first' : '';
     gb.disabled = !!S.busy; gb.setAttribute('aria-disabled', why ? 'true' : 'false'); gb.title = why;
@@ -134,7 +134,7 @@ export function initVideo(ctx) {
       const a = analyse({ track, view: S.view, lefty: S.lefty, club: S.club, speed: S.speed, videoT0: t0 });
       a.videoUrl = S.url; a.title = S.file ? S.file.name : 'Your swing';
       S.a = a; S.review = null; persist(a); saveVideo(a);
-      preview.hidden = false; $('#vidDropHint').hidden = true; // a swing was found: the clip can be shown
+      preview.hidden = false; picked(true); // a swing was found: the clip can be shown
       say(''); prog.hidden = true;
       go('golf-video-play');
     } catch (e) {

@@ -16,11 +16,11 @@ import { framesAt, Retargeter } from './lib/retarget.js';
 import { claudeAsk, modelOptions } from './lib/claudeprefs.js';
 import { figureLandmarks, fixSwaps, buildIdeal, matchMotion, checkMotion, compare, cameraSide, fmt, atMoment, claudeBrief, claudePrompt, sanitizeReview } from './lib/motionmatch.js';
 import { termsAgreed, agreeTerms, withTerms, showTerms } from './lib/videoterms.js';
+import { showPicked, pointToRebuild } from './lib/videopick.js';
 
 const V = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z);
 const STORE_KEY = 'sf.mvideo.v1', PREFS_KEY = 'sf.mvideo.prefs';
 const VIDEO_MAX_MB = 150; // bigger clips are not kept on the device
-const SPEEDS = [[1, 'Real speed'], [4, 'Slow-mo ¼'], [8, 'Slow-mo ⅛']];
 const HANDS = [['auto', 'Work it out'], ['same', 'Same as the model'], ['opp', 'Opposite hand']];
 const SOLE = 0.083;
 
@@ -41,9 +41,9 @@ const SCREENS = `
         <video id="mvPreview" controls muted playsinline hidden></video>
         <div class="hint" id="mvDropHint"></div>
         <div class="btnrow" style="justify-content:center">
-          <label class="btn cta filebtn"><svg class="i" viewBox="0 0 24 24"><path d="M12 16V4m-5 5 5-5 5 5M5 20h14"/></svg>Choose a video<input type="file" id="mvFile" accept="video/*"></label>
+          <label class="btn cta filebtn" id="mvChoose"><svg class="i" viewBox="0 0 24 24"><path d="M12 16V4m-5 5 5-5 5 5M5 20h14"/></svg><span class="lbl">Choose a video</span><input type="file" id="mvFile" accept="video/*"></label>
         </div>
-        <div class="filename" id="mvFileName"></div>
+        <div class="picked" id="mvFileName" aria-live="polite"></div>
       </div>
       <div class="panel">
         <h3>Filming tips</h3>
@@ -54,8 +54,7 @@ const SCREENS = `
       <div><span class="eyebrow" id="mvEyebrow"></span><h2 id="mvTitle"></h2></div>
       <p class="note" id="mvModelNote"></p>
       <div class="group"><h3>Which hand</h3><div class="chips" id="mvHandChips" role="group" aria-label="Which hand"></div><p class="note" id="mvHandNote"></p></div>
-      <div class="group"><h3>Video speed</h3><div class="chips" id="mvSpeedChips" role="group" aria-label="Video speed"></div></div>
-      <div class="btnrow"><button class="btn cta" id="mvGo" type="button" aria-disabled="true" title="Choose a video first">Rebuild in 3D</button><button class="btn ghost" id="mvStop" type="button" hidden>Stop</button><button class="btn" id="mvLast" type="button" hidden></button></div>
+      <div class="btnrow sep"><button class="btn cta" id="mvGo" type="button" aria-disabled="true" title="Choose a video first">Rebuild in 3D</button><button class="btn ghost" id="mvStop" type="button" hidden>Stop</button><button class="btn" id="mvLast" type="button" hidden></button></div>
       <progress id="mvProg" max="1" value="0" hidden></progress>
       <div class="status" id="mvStatus" aria-live="polite"></div>
       <p class="note">Tracking takes about 10 to 60 seconds depending on your device. <button class="linkbtn" id="mvTerms" type="button">Video terms</button></p>
@@ -81,13 +80,12 @@ export function initMotionVideo(ctx) {
   const S = { speed: 1, hand: 'auto', layout: 'side', paths: true, pip: true, file: null, url: null, a: null, sub: null, tab: 'diffs', busy: null, review: null, reviewBusy: null, askMsg: '' };
   { // saved choices may come from an older version of the page: anything that no longer exists falls back to its default
     const p = store.get(PREFS_KEY, {}) || {};
-    if (SPEEDS.some(v => v[0] === p.speed)) S.speed = p.speed;
     if (HANDS.some(v => v[0] === p.hand)) S.hand = p.hand;
     if (p.agreed === true) agreeTerms(); // agreed in an older version of the page: carried over, not asked again
     if (p.layout === 'overlay') S.layout = 'overlay';
     S.paths = p.paths !== false; S.pip = p.pip !== false;
   }
-  const savePrefs = () => store.set(PREFS_KEY, { speed: S.speed, hand: S.hand, layout: S.layout, paths: S.paths, pip: S.pip });
+  const savePrefs = () => store.set(PREFS_KEY, { hand: S.hand, layout: S.layout, paths: S.paths, pip: S.pip });
   const vfig = new Figure({ cap: false, colors: { shirt: 0xd8692e, pants: 0x2b2f38 } });
   const rt = new Retargeter(vfig);
   let mode = false, ghostOn = false, paths = null, basePresets = null, loadedFor = null;
@@ -114,9 +112,9 @@ export function initMotionVideo(ctx) {
     S.file = file; S.url = url;
     // the clip is not shown until the motion is found in it
     preview.src = url || ''; if (!url) preview.removeAttribute('src');
-    preview.hidden = true; $('#mvDropHint').hidden = false;
-    $('#mvFileName').textContent = file ? `${file.name} · ${(file.size / 1e6).toFixed(1)} MB` : '';
+    preview.hidden = true; S.shown = false;
     buildUploadUI();
+    if (file) pointToRebuild({ go: $('#mvGo'), status: $('#mvStatus') });
   }
   /** forget the chosen clip completely: nothing shown, nothing kept */
   function dropFile() {
@@ -138,18 +136,17 @@ export function initMotionVideo(ctx) {
     $('#mvEyebrow').textContent = sub.title;
     $('#mvTitle').textContent = `Rebuild your ${name()} in 3D`;
     $('#mvModelNote').textContent = `Your ${name()} is rebuilt on a 3D figure beside this sim's model, lined up at each key moment, and the differences are measured.` + (sub.builtByClaude ? ' The model here was written by Claude from its own knowledge, so read the comparison as a sketch.' : '');
-    $('#mvDropHint').textContent = S.file ? `Video chosen. It appears here only after ${a_(name())} is found in it.` : `Drop a video of your ${name()} here, or choose one below. It stays on your device: the pose model runs in this page, and the clip is kept only in this browser so you can watch it beside the 3D version later.`;
+    showPicked({ drop: $('#mvDrop'), hint: $('#mvDropHint'), info: $('#mvFileName'), choose: $('#mvChoose'), file: S.file, found: a_(name()), shown: !!S.shown,
+      emptyHint: `Drop a video of your ${name()} here, or choose one below. It stays on your device: the pose model runs in this page, and the clip is kept only in this browser so you can watch it beside the 3D version later.` });
     list($('#mvTips'), [
       'Whole body in the frame from start to finish, phone held still (lean it on something), 3 to 5 m away at about hip height.',
       `One ${name()} per clip is best. Trim long clips if you can.`,
       `Best filmed ${bestSide(sub)}, the angle this sim opens on. Other angles work too: the page works out where the camera stood.`,
-      'Phone slow-motion works: pick the slow-motion setting so the timing comes out right.',
+      'Film at normal speed. A slow-motion clip throws the timing off.',
     ]);
     const hc = $('#mvHandChips'); hc.textContent = '';
     HANDS.forEach(([v, l]) => hc.append(chip(l, null, S.hand === v, () => { S.hand = v; savePrefs(); buildUploadUI(); })));
     $('#mvHandNote').textContent = S.hand === 'auto' ? 'The page tries both and keeps the better fit. Pick one if it gets it wrong.' : S.hand === 'opp' ? 'Your video is mirrored so it reads like the model.' : '';
-    const sc = $('#mvSpeedChips'); sc.textContent = '';
-    SPEEDS.forEach(([v, l]) => sc.append(chip(l, v === 1 ? 'normal video' : `${v * 30} fps played at 30`, S.speed === v, () => { S.speed = v; savePrefs(); buildUploadUI(); })));
     // always on the page: dimmed with a hint until a video is chosen, never hidden behind the terms
     const gb = $('#mvGo'), why = !S.url && !S.busy ? 'Choose a video first' : '';
     gb.disabled = !!S.busy; gb.setAttribute('aria-disabled', why ? 'true' : 'false'); gb.title = why;
@@ -201,7 +198,7 @@ export function initMotionVideo(ctx) {
       const a = analyse({ key: sub.key, track, speed: S.speed, hand: S.hand, videoT0: t0, title: S.file ? S.file.name : `Your ${name()}` }, sub);
       a.videoUrl = S.url;
       S.a = a; S.review = null; S.entered = null; persist(a); saveVideo(a);
-      preview.hidden = false; $('#mvDropHint').hidden = true; // the motion was found: the clip can be shown
+      preview.hidden = false; S.shown = true; buildUploadUI(); // the motion was found: the clip can be shown
       say(''); prog.hidden = true;
       go(sub.base + '-video-play');
     } catch (e) {
@@ -261,7 +258,8 @@ export function initMotionVideo(ctx) {
     if (!saved || typeof saved !== 'object' || saved.key !== sub.key || !saved.track || !Array.isArray(saved.track.frames)) return false;
     if (check) return true;
     try {
-      const a = analyse({ key: saved.key, track: saved.track, speed: SPEEDS.some(v => v[0] === saved.speed) ? saved.speed : 1, hand: HANDS.some(v => v[0] === saved.hand) ? saved.hand : 'auto', videoT0: Number(saved.videoT0) || 0, title: typeof saved.title === 'string' ? saved.title : '' }, sub);
+      const a = analyse({ key: saved.key, track: saved.track, speed: [1, 4, 8].includes(saved.speed) ? saved.speed : 1, // an analysis saved when the screen still offered slow motion keeps its speed
+        hand: HANDS.some(v => v[0] === saved.hand) ? saved.hand : 'auto', videoT0: Number(saved.videoT0) || 0, title: typeof saved.title === 'string' ? saved.title : '' }, sub);
       a.videoUrl = null; S.a = a; S.entered = null;
       try { S.review = saved.review ? sanitizeReview(saved.review, a.cmp.moments.length) : null; } catch { S.review = null; }
       loadSavedVideo(a); return true;

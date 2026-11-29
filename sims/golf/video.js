@@ -44,7 +44,7 @@ export function detectPhases(frames) {
   const argmax = (a, lo, hi) => { let b = Math.max(0, lo); for (let i = Math.max(0, lo); i <= Math.min(n - 1, hi); i++) if (a[i] > a[b]) b = i; return b; };
   const argmin = (a, lo, hi) => { let b = Math.max(0, lo); for (let i = Math.max(0, lo); i <= Math.min(n - 1, hi); i++) if (a[i] < a[b]) b = i; return b; };
   const iv = argmax(sp, 1, n - 2); // fastest hands: the downswing
-  if (sp[iv] < 2) throw new Error('No swing found: the hands never moved fast. Make sure the clip includes a full swing at real speed (or pick the right slow-motion setting).');
+  if (sp[iv] < 2) throw new Error('No swing found: the hands never moved fast. Make sure the clip includes a full swing, filmed at normal speed rather than slow motion.');
   // top: hands stop and reverse. They peak in height a little before that, so
   // take the slowest moment between the height peak and the downswing.
   const hTop = argmax(h, iv - idx(2.2), iv);

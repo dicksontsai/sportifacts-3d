@@ -13,7 +13,7 @@ const seen = new Set();
 const html = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
 const pre = new Set([...html.matchAll(/<link rel="modulepreload" href="([^"]+)">/g)].map(m => m[1]));
 const missing = [...seen].filter(f => !pre.has(f)), extra = [...pre].filter(f => !seen.has(f));
-const lazy = ['video-screen.js', 'motion-video.js', 'lib/motionmatch.js', 'lib/videoterms.js', 'lib/posevideo.js', 'lib/retarget.js', 'sims/golf/video.js'].filter(f => seen.has(f));
+const lazy = ['video-screen.js', 'motion-video.js', 'lib/motionmatch.js', 'lib/videoterms.js', 'lib/videopick.js', 'lib/posevideo.js', 'lib/retarget.js', 'sims/golf/video.js'].filter(f => seen.has(f));
 let bad = 0;
 if (missing.length) { bad++; console.error('index.html is missing <link rel="modulepreload"> for:', missing.join(', ')); }
 if (extra.length) { bad++; console.error('index.html preloads modules app.js does not import at startup:', extra.join(', ')); }
