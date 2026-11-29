@@ -1,5 +1,5 @@
 // Export / import of built sims, with a mocked Claude: node dev/io-test.mjs <out-dir>
-// Checks: a build records its request, prompt and model tier; the export holds the spec exactly as
+// Checks: a build records its request, prompt, and the model and effort that answered; the export holds the spec exactly as
 // Claude wrote it plus the current moment and camera; an export (or a bare spec) imports and opens
 // at the exported moment; a failed build keeps Claude's raw answer for copying; bad input is refused;
 // a stored sim can be built again, and says so up front when its build instructions are not today's.
@@ -17,11 +17,15 @@ const errs = []; pg.on('pageerror', e => { errs.push(e.message); console.log('pa
 await pg.addInitScript(([s]) => {
   window.__saved = [];
   window.__prompts = [];
-  const sample = async input => { window.__prompts.push(JSON.stringify(input)); return { text: 'ok', truncated: false }; };
-  sample.json = async (prompt, opts) => {
-    if (/BREAK ME/.test(prompt)) { opts.onText({ text: 'Sure! Here is the sim: {"title": "half', delta: '' }); throw Object.assign(new Error('no JSON'), { code: 'invalid_json', text: 'Sure! Here is the sim: {"title": "half' }); }
-    if (/ONE KEY/.test(prompt)) return { title: 'Too short', keyframes: [{ t: 0 }] };
-    opts.onText({ text: JSON.stringify(s), delta: '' }); return JSON.parse(JSON.stringify(s));
+  // the build makes a plain sample call that names its model; this mock answers as that model unless the request says FALLBACK
+  const sample = async (input, opts = {}) => {
+    window.__prompts.push(JSON.stringify(input)); window.__opts = { model: opts.model, modelTier: opts.modelTier, effort: opts.effort, cache: opts.cache };
+    if (typeof input !== 'string' || !/USER REQUEST/.test(input)) return { text: 'ok', truncated: false, modelTierApplied: 'default' };
+    if (/BREAK ME/.test(input)) { const text = 'Sure! Here is the sim: {"title": "half'; opts.onText({ text, delta: '' }); return { text, truncated: false, modelTierApplied: 'default' }; }
+    if (/CUT OFF/.test(input)) { const text = JSON.stringify(s).slice(0, 200); opts.onText({ text, delta: '' }); return { text, truncated: true, modelTierApplied: 'default' }; }
+    const text = /ONE KEY/.test(input) ? JSON.stringify({ title: 'Too short', keyframes: [{ t: 0 }] }) : '```json\n' + JSON.stringify(s) + '\n```';
+    opts.onText({ text, delta: '' });
+    return /FALLBACK/.test(input) ? { text, truncated: false, modelTierApplied: 'default' } : { text, truncated: false, modelTierApplied: 'default', modelApplied: opts.model };
   };
   const downloads = { save: async f => { window.__saved.push(f); return { status: 'saved' }; } };
   window.claude = { use: async name => name === 'sample' ? sample : name === 'downloads' ? downloads : null };
@@ -41,6 +45,9 @@ check('export kind', ex.kind === 'sportifacts-sim' && ex.version === 1);
 check('export has the request', ex.build.request === 'a jump shot');
 check('export has the full prompt', /USER REQUEST: a jump shot/.test(ex.build.prompt) && /JOINT ANGLES/.test(ex.build.prompt));
 check('export has the model tier and build time', ex.build.modelTier === 'default' && !!Date.parse(ex.build.builtAt));
+const asked = await pg.evaluate(() => window.__opts);
+check('the build names its model and effort and asks afresh', /^claude-/.test(asked.model) && ['low', 'medium', 'high'].includes(asked.effort) && asked.cache === false, JSON.stringify(asked));
+check('export records the model that answered and the effort', ex.build.model === asked.model && ex.build.modelRequested === asked.model && ex.build.effort === asked.effort && ex.build.modelTierApplied === 'default' && !('modelNote' in ex.build), JSON.stringify({ ...ex.build, prompt: undefined }));
 check('export spec is exactly what Claude wrote', JSON.stringify(ex.spec) === JSON.stringify(spec));
 check('export has the moment and camera', Math.abs(ex.view.time - 0.9) < 0.01 && ex.view.camera === 'front' && ex.view.cameraPos.length === 3, JSON.stringify(ex.view));
 await pg.click('#simPanel details.io button:has-text("Copy JSON")'); await pg.waitForTimeout(300);
@@ -85,7 +92,7 @@ for (const [name, text, re] of [['not JSON', 'hello', /not JSON/], ['no keyframe
 await pg.locator('[data-screen=build] .panel >> nth=0').screenshot({ path: out + '/import.png' });
 
 // failed builds keep the raw answer
-for (const [q, want] of [['BREAK ME', r => r.reply.includes('"half') && r.spec === null], ['ONE KEY', r => r.spec && r.spec.title === 'Too short']]) {
+for (const [q, want] of [['BREAK ME', r => r.reply.includes('"half') && r.spec === null], ['CUT OFF', r => r.reply.length === 200 && r.spec === null], ['ONE KEY', r => r.spec && r.spec.title === 'Too short' && /^claude-/.test(r.build.model) && !!r.build.effort]]) {
   await pg.fill('#ask', q); await pg.click('#askBtn'); await pg.waitForTimeout(500);
   check(`"${q}" offers the raw answer`, await pg.$eval('#askDebug', e => !e.hidden));
   await pg.click('#askRawBtn'); await pg.waitForTimeout(200);
@@ -109,5 +116,10 @@ await pg.evaluate(() => { const a = JSON.parse(localStorage.getItem('sf.sims'));
 await pg.reload(); await pg.waitForTimeout(1500);
 const old = await againAt(1);
 check('a sim built with older instructions is flagged', old && old.stale && /older build instructions/.test(old.text) && old.btn === 'Rebuild with the latest instructions', JSON.stringify(old));
+// a build the named model did not answer says so instead of claiming a model
+await pg.evaluate(() => { location.hash = 'build'; }); await pg.waitForTimeout(500);
+await pg.fill('#ask', 'FALLBACK jump shot'); await pg.click('#askBtn'); await pg.waitForTimeout(1500);
+const fb = (await pg.evaluate(() => JSON.parse(localStorage.getItem('sf.sims')))).at(-1)._meta;
+check('a fallback build records no model id, the tier that answered and a note', fb.model === null && /^claude-/.test(fb.modelRequested) && fb.modelTierApplied === 'default' && !!fb.effort && /did not answer/.test(fb.modelNote), JSON.stringify({ ...fb, prompt: undefined }));
 check('no page errors', errs.length === 0);
 await b.close(); srv.close(); process.exit(fail ? 1 : 0);
