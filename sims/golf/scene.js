@@ -77,9 +77,13 @@ export class GolfScene {
   }
   setPresets() {
     const z0 = -this.sw.dz;
+    // Face-on stands far enough back, and looks high enough, to keep the whole club in the picture at the top of a
+    // full swing; a chip or pitch keeps the closer view. 3.2 keeps the ball clear of the buttons along the bottom
+    // with the woods, which stand farther from the ball.
+    const back = Math.max(3.9, 1.9 * (this.clubTop || 0));
     const toW = (x, y, z) => V(x, y, z).applyMatrix4(this.rig.matrixWorld).toArray();
     this.stage.setPresets({
-      face: { label: 'Face-on', pos: toW(0.15, 1.2, Math.max(z0 + 3.9, 3.2)), target: toW(0, 0.85, z0 * 0.7) }, // a wood stands farther from the ball: step back so the ball stays clear of the buttons along the bottom
+      face: { label: 'Face-on', pos: toW(0.15, 1.2, Math.max(z0 + back, 3.2)), target: toW(0, 0.85 + 0.15 * Math.min(1, (back - 3.9) / 0.4), z0 * 0.7) },
       dtl: { label: 'Down the line', pos: toW(-4.6, 1.45, z0 * 0.55), target: toW(1.0, 0.85, z0 * 0.55) },
       target: { label: 'From the target', pos: toW(4.4, 1.35, z0), target: toW(0, 0.9, z0) },
       overhead: { label: 'Overhead', pos: toW(0.01, 5.4, z0 * 0.6), target: toW(0, 0, z0 * 0.6) },
@@ -89,9 +93,10 @@ export class GolfScene {
   buildOverlays() {
     const sw = this.sw;
     // club path trail: sample clubhead positions
-    const pts = [], times = [];
+    const pts = [], times = []; this.clubTop = 0;
     for (let t = sw.keys[1].t; t <= sw.swingEnd; t += 1 / 240) {
       const o = poseAt(sw, this.fig, t, null); pts.push(o.headR.clone().applyMatrix4(this.rig.matrixWorld)); times.push(t);
+      this.clubTop = Math.max(this.clubTop, o.headR.y); // how high the clubhead gets, for framing the face-on view
     }
     // clubhead speed at impact from the animation (for the readout)
     const k = Math.round((sw.impactT - sw.keys[1].t) * 240);
