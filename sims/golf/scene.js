@@ -3,7 +3,7 @@ import { THREE, mat, mesh } from '../../lib/stage.js';
 import { Figure } from '../../lib/figure.js';
 import { buildSwing, poseAt, ballLie, groundAt, BUTT } from './swing.js';
 import { makeClub, poseClub, makeBall, buildCourse, makeSpray } from './props.js';
-import { playShot, rng, layout } from './physics.js';
+import { playShot, layout } from './physics.js';
 import { clubById } from './data.js';
 
 const V = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z);
@@ -18,7 +18,7 @@ export class GolfScene {
     this.camMode = 'auto';
     stage.onUserOrbit = () => { this.camMode = 'free'; this.onCamMode && this.onCamMode('free'); };
   }
-  load(setup, seed = 1) {
+  load(setup) {
     this.setup = setup;
     // tear down
     this.root.clear();
@@ -55,9 +55,8 @@ export class GolfScene {
       const cupT = mesh(new THREE.CylinderGeometry(0.008, 0.0035, 0.01, 10), wood); cupT.position.y = h - 0.002; tee.add(cupT);
       this.rig.add(tee);
     }
-    // the shot itself (a chance roll)
-    const r = rng(seed);
-    this.shot = playShot({ ...setup, aim: P.aim }, r);
+    // the shot itself: the one ideal shot for this setup
+    this.shot = playShot({ ...setup, aim: P.aim });
     this.impactT = sw.impactT;
     const flightEnd = this.impactT + this.shot.restT;
     this.duration = Math.max(sw.swingEnd + 0.4, flightEnd + 0.8);
@@ -181,7 +180,7 @@ export class GolfScene {
   marks() {
     const sw = this.sw, ms = sw.marks.map(m => ({ t: m.t, label: m.label || m.name, short: m.id === 'top' ? 'Top' : (['P1', 'P4', 'P7', 'P10'].includes(m.id) && m.short) || m.id, kind: ['P1', 'P4', 'P7', 'P10', 'top'].includes(m.id) ? 'major' : 'minor', id: m.id, note: m.note }));
     ms.push({ t: this.impactT + this.shot.landT, label: 'Ball lands', short: 'Lands', kind: 'major', id: 'land' });
-    ms.push({ t: this.impactT + this.shot.restT, label: this.shot.holed ? 'In the hole' : 'Ball stops', short: this.shot.holed ? 'Holed' : 'Stops', kind: 'major', id: 'rest' });
+    ms.push({ t: this.impactT + this.shot.restT, label: 'Ball stops', short: 'Stops', kind: 'major', id: 'rest' });
     return ms;
   }
   warp() {

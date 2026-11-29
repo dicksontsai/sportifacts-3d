@@ -1,21 +1,17 @@
-// Golf ball physics and the chance model behind every shot.
+// Golf ball physics: the flight, bounce and roll of the one ideal shot each setup plays.
 //
 // Sources are listed in SOURCES in data.js; numbers in square brackets are its ids.
 // Flight: 3D integration with drag and Magnus lift that both rise with the spin ratio [3].
 // The coefficients are our own fit, chosen so the tour launch numbers (ball speed, launch,
 // spin) reproduce the tour carry for driver to pitching wedge within about 4 yards [1];
 // a per-club carry factor removes the rest.
-// Outcomes are calibrated chances, never scripts: each swing draws face, path, speed and
-// strike from distributions. Tour-level targets: driver offline sd about 15 yd so about 60%
-// of 32-yard fairways are hit, 7-iron about 70% of greens and about 30 ft average
-// proximity [7].
+// Nothing is drawn at random: every swing in the lab goes to plan, so a setup always plays the
+// same shot and a straight shot flies straight.
 import { CLUBS, clubById, terrainById, PLAYERS, SEVERITY, YD, SHAPES, trajFor, shapingAllowed, swingFor } from './data.js';
 
 const D2R = Math.PI / 180, MPH = 0.44704, R = 0.02134, M = 0.04593, RHO = 1.2, AREA = Math.PI * R * R, G = 9.81;
 const AERO = { cd0: 0.2, cd1: 0.15, cl: 0.5, cle: 0.5, tau: 30, cdl: 0.5, vc: 45 }; // cdl: extra drag below vc m/s (drag rises as the ball slows)
 
-export function rng(seed = 1) { let a = seed >>> 0; return () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
-export function gauss(r) { let u = 0, v = 0; while (u === 0) u = r(); while (v === 0) v = r(); return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * v); }
 
 /** launch: {ball mph, launch deg, spin rpm, dir deg (+ right), axis deg (+ curves right)}. x = target, y = up, z = right. */
 export function fly(L, opts = {}) {
@@ -147,7 +143,7 @@ export function sidehillFace(club, slopeId, deg) {
 
 function slopeDeg(setup) { const s = SEVERITY.find(s => s.id === setup.sev) || SEVERITY[0]; return setup.slope === 'flat' ? 0 : s.deg; }
 
-/** Mean (noise-free) launch for a setup, plus everything the chance model needs. */
+/** Launch numbers for a setup when the swing goes to plan. */
 export function baseLaunch(setup) {
   const club = clubById(setup.club), ter = terrainById(setup.terrain), pl = PLAYERS.find(p => p.id === setup.player) || PLAYERS[0];
   const fx = ter.fx || {}, deg = slopeDeg(setup);
@@ -187,12 +183,15 @@ export function baseLaunch(setup) {
   return { club, ter, pl, cs, ball, launch, spin, attack, dir, face, path, deg, shape, traj, sw };
 }
 
-/** The ideal aim (deg, + = aim right) that cancels the expected sidehill / slope curve. */
+/** The ideal aim (deg, + = aim right): the line that brings a curving shot (sidehill lie, draw, fade) to rest on
+ *  the target line. Turning the aim turns the whole flight and roll with it, so one pass is exact. */
 export function idealAim(setup) {
   const b = baseLaunch(setup);
   const sh = shapeFrom(b, b.face, b.path);
-  const f = fly({ ball: b.ball, launch: b.launch, spin: b.spin, dir: b.dir + sh.start, axis: sh.axis });
-  return -Math.atan2(f.pts[f.pts.length - 1].z, f.pts[f.pts.length - 1].x) / D2R;
+  const f = fly({ ball: b.ball, launch: b.launch, spin: b.spin, dir: b.dir + sh.start, axis: sh.axis }), k = fixFor(b.club), end = f.pts[f.pts.length - 1];
+  const surf = b.club.type === 'driver' || b.club.id === '3W' ? 'fairway' : 'green';
+  const br = bounceRoll({ t: f.t, x: end.x * k, y: 0, z: end.z * k, v: f.v, w: f.w }, () => surf, (b.ter.fx || {}).rollMul || 1);
+  return -Math.atan2(br.z, br.x) / D2R;
 }
 
 function shapeFrom(b, face, path) {
@@ -203,56 +202,18 @@ function shapeFrom(b, face, path) {
   return { start, axis };
 }
 
-const STRIKES = { pure: 'Pure strike', fat: 'Hit it fat', thin: 'Caught it thin', toe: 'Off the toe', heel: 'Off the heel', flyer: 'Flyer lie' };
-const SHORT_STRIKES = { pure: 'Clean strike', fat: 'Chunked it', thin: 'Caught it thin', flyer: 'Jumped out of the grass' };
-
-/** Draw one swing outcome. Returns launch numbers and a strike label. */
-// Spread of a tour-level full swing with an iron, hybrid or wedge: face and path (deg) and ball speed (share).
-// Set so average proximity matches the tour's approach stats [7]; see the checks in test/golf-physics.test.js.
-const IRON_FACE_SD = 1.1, IRON_PATH_SD = 1.3, IRON_SPEED_SD = 0.017;
-// A heavy strike off turf costs [base, extra at its worst] of the ball speed: well short of the green, not half way
-// there. Sand and thick grass take far more (TERRAINS fx.fat). Our own estimate.
-const FAT_TURF = [0.04, 0.1];
-
-export function drawShot(setup, r) {
-  const b = baseLaunch(setup);
-  const { club, ter, pl } = b; const fx = ter.fx || {};
-  const disp = pl.disp * (fx.dispMul || 1) * (b.shape.dispMul || 1) * ((b.traj && b.traj.dispMul) || 1) * (setup.slope === 'flat' ? 1 : 1 + 0.025 * b.deg);
-  const isD = club.type === 'driver' || club.type === 'wood';
-  const sw = b.sw, short = sw.id === 'pitch' || sw.id === 'chip';
-  // face and path are correlated in real swings (a closed face usually comes with an in-to-out path)
-  const faceSd = (isD ? 1.25 : short ? 0.8 : IRON_FACE_SD) * disp, pathSd = (isD ? 1.2 : short ? 0.95 : IRON_PATH_SD) * disp;
-  const fN = gauss(r) * faceSd;
-  let face = b.face + fN, path = b.path + 0.6 * fN + gauss(r) * pathSd;
-  // aim: the golfer lines up to cancel the expected lie curve
-  const aim = setup.aim || 0;
-  // a partial swing is judged by feel, so its speed varies far more from swing to swing than a full swing's does
-  const lieSd = short ? ({ rough: 1.4, divot: 1.3, hardpan: 1.15, firstcut: 1.1 }[setup.terrain] || 1) : 1; // touch is harder to judge when grass grabs the hosel or the lie is bare
-  let ball = b.ball * (1 + gauss(r) * (sw.speedSd || (isD ? 0.012 : IRON_SPEED_SD)) * lieSd * Math.sqrt(pl.disp)), launch = b.launch + gauss(r) * (sw.launchSd || 0.8) * Math.sqrt(pl.disp), spin = b.spin * (1 + gauss(r) * (short ? 0.1 : 0.07) * Math.sqrt(pl.disp));
-  let strike = 'pure';
-  const mh = { ...(fx.mishit || { fat: 0.02, thin: 0.02, toe: 0.04, heel: 0.03 }) };
-  if (sw.id !== 'full') { mh.fat = (mh.fat || 0) * sw.mis; mh.thin = (mh.thin || 0) * sw.mis; if (short) mh.toe = mh.heel = 0; } // a short swing has less to go wrong; the misses that remain are the chunk and the skull
-  const slopeBoost = 1 + 0.04 * b.deg;
-  if (setup.slope === 'below') { mh.thin = (mh.thin || 0) * 1.6; mh.toe = (mh.toe || 0) * 1.6; }
-  if (setup.slope === 'above') { mh.heel = (mh.heel || 0) * 1.5; mh.fat = (mh.fat || 0) * 1.4; }
-  if (setup.slope === 'down') { mh.thin = (mh.thin || 0) * 1.5; mh.fat = (mh.fat || 0) * 1.3; }
-  if (setup.slope === 'up') { mh.fat = (mh.fat || 0) * 1.5; }
-  let u = r(), acc = 0;
-  for (const k of ['fat', 'thin', 'toe', 'heel']) { acc += (mh[k] || 0) * pl.mishit * slopeBoost; if (u < acc) { strike = k; break; } }
-  if (strike === 'pure' && fx.flyer && r() < fx.flyer.p * (short ? 0.4 : 1)) { strike = 'flyer'; spin *= short ? 1 - (1 - fx.flyer.spinMul) * 0.6 : fx.flyer.spinMul; ball *= short ? 1 + (fx.flyer.speedMul - 1) * 0.6 : fx.flyer.speedMul; launch -= 0.5; } // grass between face and ball matters less at chipping speed
-  const sev = 0.5 + r() * 0.5;
-  if (strike === 'fat') { const [f0, f1] = short ? [0.25, 0.3] : fx.fat || FAT_TURF; ball *= 1 - (f0 + f1 * sev); spin *= 0.85; launch += 1.5; }
-  if (strike === 'thin' && short) { ball *= 1.08 + 0.22 * sev; launch = Math.max(3, launch * 0.5); spin *= 0.6; } // thin: the leading edge catches the ball low on its equator, so it comes out low and hot and runs past
-  else if (strike === 'thin') { ball *= 1 - (0.05 + 0.12 * sev); launch -= 3 + 4 * sev; spin *= 0.55; }
-  if (strike === 'toe') { ball *= 1 - (0.03 + 0.05 * sev); if (isD) face -= 1.5 * sev; spin *= isD ? 0.92 : 0.95; }
-  if (strike === 'heel') { ball *= 1 - (0.03 + 0.05 * sev); if (isD) face += 1.5 * sev; spin *= isD ? 1.1 : 1.02; }
-  const sh = shapeFrom({ ...b, launch }, face, path);
-  return { ball, launch: Math.max(1, launch), spin: Math.max(short ? 200 : 500, spin), dir: b.dir + sh.start + aim, axis: sh.axis, face, path, strike, strikeName: (short && SHORT_STRIKES[strike]) || STRIKES[strike], cs: b.cs * (1 + gauss(r) * 0.01),
-    // the club arrives within about half a degree of the plan; a fat or thin strike bottoms out early, so by the ball the club has begun to level off (our own estimate)
-    attack: b.attack + gauss(r) * 0.5 + (strike === 'fat' ? 1 + 1.5 * sev : strike === 'thin' ? 0.5 + sev : 0) };
+/** The one shot a setup plays: the swing goes to plan, so the launch is the setup's own numbers with nothing
+ *  drawn at random. A straight shot from a flat lie leaves on the target line with no sidespin. */
+function idealShot(setup) {
+  const b = baseLaunch(setup), sh = shapeFrom(b, b.face, b.path);
+  return { ball: b.ball, launch: b.launch, spin: b.spin, dir: b.dir + sh.start + (setup.aim || 0), axis: sh.axis, face: b.face, path: b.path, cs: b.cs, attack: b.attack };
 }
 
-/** Course layout for a setup: where the pin/green is, in metres from the ball. */
+// The target (lay.pin) is where the ideal shot stops. The hole, or the fairway marker, stands this far past it on the
+// same line, so the ball finishes a short tap-in away with the flag in view instead of sitting on top of the cup.
+export const HOLE_PAST = 0.45;
+
+/** Course layout for a setup: where the target is, in metres from the ball. */
 const layMemo = new Map();
 export function layout(setup) {
   const club = clubById(setup.club);
@@ -322,33 +283,19 @@ export function reference(setup) {
   return { cs: b.cs, ball: b.ball, launch: b.launch, spin: b.spin, attack: b.attack, face: b.face, path: b.path, dir: b.dir, carry: f.carry * k, total: Math.hypot(br.x, br.z), apex: f.apex, land: f.land };
 }
 
-/** Full shot: draws an outcome and returns everything needed to animate and score it. */
-export function playShot(setup, r) {
+/** Full shot: the ideal shot for the setup, with everything needed to animate it and report its numbers. */
+export function playShot(setup) {
   const lay = layout(setup);
-  if (lay.kind === 'bunker') return playExplosion(setup, lay, r);
-  const shot = drawShot(setup, r);
+  if (lay.kind === 'bunker') return playExplosion(setup, lay);
+  const shot = idealShot(setup);
   const club = clubById(setup.club), k = fixFor(club);
   const f = fly(shot);
   const pts = f.pts.map(p => ({ t: p.t, x: p.x * k, y: p.y, z: p.z * k }));
   const end = pts[pts.length - 1];
-  const land = { t: f.t, x: end.x, y: 0, z: end.z, v: f.v, w: f.w };
   const surfAt = surfFn(lay);
-  const br = bounceRoll(land, surfAt, (terrainById(setup.terrain).fx || {}).rollMul || 1);
-  let rollPts = br.pts, rest = { x: br.x, z: br.z }, restT = br.t, dropped = false;
-  const sw = swingFor(setup);
-  if (lay.kind === 'green' && (sw.id === 'chip' || sw.id === 'pitch')) {
-    // a chip or pitch rolling across the cup drops if it is on line and slow enough
-    for (let i = 1; i < rollPts.length; i++) {
-      const a = rollPts[i - 1], q = rollPts[i]; if (a.y > 0.001 || q.y > 0.001) continue;
-      const sp = Math.hypot(q.x - a.x, q.z - a.z) / Math.max(1e-3, q.t - a.t);
-      if (Math.hypot(q.x - lay.pin, q.z) < 0.046 && sp < 1.5) { rollPts = rollPts.slice(0, i).concat([{ t: q.t, x: lay.pin, y: 0, z: 0 }, { t: q.t + 0.12, x: lay.pin, y: -0.06, z: 0 }]); rest = { x: lay.pin, z: 0 }; restT = q.t + 0.12; dropped = true; break; }
-    }
-  }
-  const all = pts.concat(rollPts);
-  const carry = Math.hypot(end.x, end.z), total = Math.hypot(rest.x, rest.z);
-  const toPin = Math.hypot(rest.x - lay.pin, rest.z);
-  return { kind: lay.kind, lay, shot, pts: all, landT: f.t, restT, carry, total, apex: f.apex, offline: rest.z, landAngle: f.land,
-    surface: surfAt(rest.x, rest.z), toPin, holed: dropped || (lay.kind === 'green' && toPin < 0.06 && r() < 0.5) };
+  const br = bounceRoll({ t: f.t, x: end.x, y: 0, z: end.z, v: f.v, w: f.w }, surfAt, (terrainById(setup.terrain).fx || {}).rollMul || 1);
+  return { kind: lay.kind, lay, shot, pts: pts.concat(br.pts), landT: f.t, restT: br.t, carry: Math.hypot(end.x, end.z), total: Math.hypot(br.x, br.z), apex: f.apex, offline: br.z, landAngle: f.land,
+    curve: end.z - Math.tan(shot.dir * D2R) * end.x, surface: surfAt(br.x, br.z), toPin: Math.hypot(br.x - lay.pin - HOLE_PAST, br.z) };
 }
 
 // A greenside explosion: the sand throws the ball out, so launch depends on how much sand the club takes
@@ -365,37 +312,12 @@ function explosionLaunch(setup, depth) {
   const ts = terrainById(setup.terrain).setup || {}, open = ts.stanceOpen || 0;
   return { ball, launch, spin: Math.max(1500, spin), cs: club.tour[0] * pl.speed * 0.72, attack: -8, face: (ts.faceOpen || 0) - open, path: -open };
 }
-function playExplosion(setup, lay, r) {
-  const pl = PLAYERS.find(p => p.id === setup.player) || PLAYERS[0];
-  // sand taken (inches behind the ball). Ideal 1.5"; spread grows with handicap.
-  const dsd = 0.38 * pl.disp * (setup.slope === 'down' ? 1 + 0.04 * slopeDeg(setup) : 1);
-  const depth = 1.5 + gauss(r) * dsd;
-  const base = explosionLaunch(setup, depth);
-  let strike = 'pure', { ball, launch, spin } = base;
-  if (depth < 0.35) { strike = 'thin'; ball = 70 + r() * 15; launch = 7 + r() * 5; spin = 2500; }
-  else if (depth > 2.75) { strike = 'fat'; ball *= 0.55; launch += 6; }
-  const shot = { ...base, ball, launch, spin: Math.max(1500, spin), dir: gauss(r) * 2 * pl.disp, axis: gauss(r) * 3, strike, strikeName: strike === 'pure' ? `Splashed ${depth.toFixed(1)} in of sand` : STRIKES[strike], depth };
+function playExplosion(setup, lay) {
+  const shot = { ...explosionLaunch(setup, 1.5), dir: 0, axis: 0, depth: 1.5 }; // the clean splash: 1.5 in of sand
   const f = fly(shot, { y0: 0 });
   const pts = f.pts.map(p => ({ ...p }));
   const end = pts[pts.length - 1];
   const surfAt = surfFn(lay);
   const br = bounceRoll({ t: f.t, x: end.x, y: 0, z: end.z, v: f.v, w: f.w }, surfAt);
-  const rest = { x: br.x, z: br.z };
-  return { kind: 'bunker', lay, shot, pts: pts.concat(br.pts), landT: f.t, restT: br.t, carry: Math.hypot(end.x, end.z), total: Math.hypot(rest.x, rest.z), apex: f.apex, offline: rest.z, landAngle: f.land, surface: surfAt(rest.x, rest.z), toPin: Math.hypot(rest.x - lay.pin, rest.z) };
+  return { kind: 'bunker', lay, shot, pts: pts.concat(br.pts), landT: f.t, restT: br.t, carry: Math.hypot(end.x, end.z), total: Math.hypot(br.x, br.z), apex: f.apex, offline: br.z, landAngle: f.land, curve: 0, surface: surfAt(br.x, br.z), toPin: Math.hypot(br.x - lay.pin - HOLE_PAST, br.z) };
 }
-
-/** Run n shots and summarise the odds of this setup. */
-export function odds(setup, n = 400, seed = 7) {
-  const r = rng(seed); const res = [];
-  for (let i = 0; i < n; i++) res.push(playShot(setup, r));
-  const lay = res[0].lay;
-  const pct = f => Math.round(100 * res.filter(f).length / n);
-  const avg = f => res.reduce((s, x) => s + f(x), 0) / n;
-  const out = { n, lay, dots: res.map(x => ({ x: x.pts[x.pts.length - 1].x, z: x.pts[x.pts.length - 1].z, s: x.shot.strike })) };
-  if (lay.kind === 'fairway') { out.fairway = pct(x => x.surface === 'fairway'); out.avgTotal = avg(x => x.total); out.sdOff = Math.sqrt(avg(x => x.offline ** 2)); }
-  else { out.green = pct(x => x.surface === 'green'); out.avgProx = avg(x => x.toPin); out.holed = 100 * res.filter(x => x.holed).length / n; out.inside6 = pct(x => x.holed || x.toPin < 1.83); out.mishit = pct(x => x.shot.strike !== 'pure' && x.shot.strike !== 'flyer'); out.flyer = pct(x => x.shot.strike === 'flyer'); }
-  out.pure = pct(x => x.shot.strike === 'pure');
-  return out;
-}
-
-export { CLUBS };

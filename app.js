@@ -32,7 +32,7 @@ const bar = new PlaybackBar($('#barSlot'), clock, {
   format: (t, m) => (m ? (m.short || m.id || m.label) + ' · ' : '') + `${t.toFixed(2)}s` // fixed width: a changing label must never resize the scrubber mid-drag
 });
 let active = null; // 'golf' | 'spec'
-window.__sf = { seek: t => { clock.pause(); clock.seek(t); }, spec, stage, THREE, mvSubject: b => mvSubject(b), hit: seed => { S.seed = seed; swingEntered = null; showSwing(null); } }; // test hook (dev screenshots)
+window.__sf = { seek: t => { clock.pause(); clock.seek(t); }, spec, golf, clock, stage, THREE, mvSubject: b => mvSubject(b), hit: () => { swingEntered = null; showSwing(null); } }; // test hook (dev screenshots)
 let lastT = -1, posedT = -1, glide = 0;
 stage.onFrame(dt => {
   clock.tick(dt);
@@ -83,13 +83,13 @@ function savedSims() { // [raw, clean] pairs, so the two lists below always line
 }
 const _saved = savedSims();
 const S = {
-  setup: Object.assign(savedSetup(), { player: 'tour' }), // one player model: tour-level consistency
-  seed: 1, loadedKey: null, tab: 'setup', sims: [sanitizeSpec(EXAMPLE), ..._saved.map(x => x[1])],
+  setup: Object.assign(savedSetup(), { player: 'tour' }), // one player model
+  loadedKey: null, tab: 'setup', sims: [sanitizeSpec(EXAMPLE), ..._saved.map(x => x[1])],
   rawSims: _saved.map(x => x[0])
 };
 const PREMIER_SPECS = {}; // id -> sanitized spec (read-only: never stored)
 for (const p of PREMIER) if (p.spec) { try { PREMIER_SPECS[p.id] = sanitizeSpec(p.spec); } catch (e) { console.warn('premier spec', p.id, e.message); } }
-const setupKey = () => JSON.stringify(S.setup) + '#' + S.seed;
+const setupKey = () => JSON.stringify(S.setup);
 // The viewer's own full-swing carry per club (yd), kept on this device. setup.carry is the number for the club in hand.
 S.own = store.get('sf.carry', {}); if (!S.own || typeof S.own !== 'object') S.own = {};
 function syncCarry() { S.setup.carry = carryFor(clubById(S.setup.club), S.own); }
@@ -424,12 +424,12 @@ function buildSetupUI() {
     tf.opts.forEach(o => trc.append(chip(o.name, null, o.id === s.traj, () => { s.traj = o.id; changed(); })));
     const tr = tf.opts.find(o => o.id === s.traj); $('#trajNote').textContent = (tr && tr.how ? tr.how + ' ' : '') + tf.note;
   }
-  $('#watchBtn').onclick = () => { S.seed = Math.floor(Math.random() * 1e9); go('golf-swing'); };
+  $('#watchBtn').onclick = () => go('golf-swing');
 }
 function changed() { syncCarry(); store.set('sf.setup', S.setup); buildSetupUI(); loadGolf(false); golf.update(0); updateSetupHud(); render(); }
 function loadGolf(force) {
   const k = setupKey(); if (!force && S.loadedKey === k) return;
-  golf.load(S.setup, S.seed); S.loadedKey = k; vctx.onGolfLoad && vctx.onGolfLoad();
+  golf.load(S.setup); S.loadedKey = k; vctx.onGolfLoad && vctx.onGolfLoad();
   clock.setRange(0, golf.duration);
   updateSetupHud();
 }
@@ -502,9 +502,8 @@ function renderSwingPanel() {
   if (S.tab === 'shot') renderShotTab(body);
   if (S.tab === 'ask') { const c = golfChat(); c.setKey(setupKey()); body.append(c.el); }
   const row = el('div', 'btnrow');
-  const again = el('button', 'btn cta'); again.type = 'button'; again.innerHTML = icon('M12 5a7 7 0 1 1-6.6 4.7') + 'Hit another';
-  again.title = 'Same setup, another swing: contact and direction vary a little';
-  again.onclick = () => { S.seed = Math.floor(Math.random() * 1e9); swingEntered = null; showSwing(null); };
+  const again = el('button', 'btn cta'); again.type = 'button'; again.innerHTML = icon('M12 5a7 7 0 1 1-6.6 4.7') + 'Watch again';
+  again.onclick = () => { swingEntered = null; showSwing(null); };
   const change = el('button', 'btn'); change.type = 'button'; change.textContent = 'Change setup'; change.onclick = () => go('golf');
   row.append(again, change); p.append(row);
 }
@@ -551,7 +550,7 @@ function setupItems() {
   }
   const sl = SLOPE_SETUP[s.slope];
   if (sl) add('Expect', sl.flight, '');
-  else if (ter.fx && ter.fx.flyer) add('Expect', `Less spin than from the fairway, and about a ${Math.round(ter.fx.flyer.p * 100)}% chance of a flyer that comes out hot and runs.`, '');
+  else if (ter.id === 'firstcut' || ter.id === 'rough') add('Expect', 'Less spin than from the fairway, because grass gets between the face and the ball. It stops less quickly when it lands.', '');
   else if (ter.id === 'divot') add('Expect', 'Lower flight with less spin and more run.', '');
   return items;
 }
@@ -629,51 +628,36 @@ function positionExtra(id) {
 function fmtYd(m) { return `${Math.round(m / YD)}`; }
 function renderShotTab(body) {
   const sh = golf.shot, P = golf.sw.P, lay = golf.lay;
-  const done = clock.t >= golf.impactT + sh.restT - 0.05;
-  if (!done) {
-    const w = el('div', 'wait'); w.append(el('span', null, clock.t < golf.impactT ? 'Result appears when the ball stops. Watch the swing first.' : 'Ball in the air…'));
-    const skip = el('button', 'btn'); skip.type = 'button'; skip.textContent = 'Skip to result'; skip.onclick = () => { clock.pause(); clock.seek(golf.impactT + sh.restT); renderSwingPanel(); };
-    body.append(w, skip); return;
-  }
   const wrap = el('div', 'shot'); body.append(wrap);
   const sec = (...kids) => { const s = el('div', 'sec'); s.append(...kids); wrap.append(s); return s; };
   const short = ['pitch', 'chip'].includes(swingFor(S.setup).id);
-  // result of this one swing: where the ball finished and how the club met it, then the four headline numbers
-  const outcome = el('div', 'result');
-  const item = (lab, cls, txt) => { const d = el('div'); d.append(el('span', 'lab', lab), el('span', 'pill ' + cls, txt)); outcome.append(d); };
-  const good = lay.kind === 'fairway' ? sh.surface === 'fairway' : sh.surface === 'green';
-  const strike = sh.shot.strike;
-  item('Finished', good ? 'good' : strike === 'pure' ? 'warn' : 'bad', sh.holed ? 'In the hole' : good ? (lay.kind === 'fairway' ? 'In the fairway' : 'On the green') : sh.surface === 'rough' ? 'In the rough' : sh.surface === 'sand' ? 'Still in the bunker' : 'Missed the green');
-  item('Contact', strike === 'pure' ? 'good' : strike === 'flyer' ? 'warn' : 'bad', sh.shot.strikeName);
+  // the ideal shot for this setup: where it finishes, then the four headline numbers
+  const outcome = el('div', 'result'), fin = el('div');
+  fin.append(el('span', 'lab', 'Finishes'), el('span', 'pill good', lay.kind === 'fairway' ? 'In the fairway, at the marker' : 'On the green, beside the hole')); outcome.append(fin);
   const big = el('div', 'big');
   const cell = (v, l) => { const d = el('div'); d.append(el('b', null, v), el('span', 'lab', l)); return d; };
-  const off = sh.offline;
-  big.append(cell(fmtYd(sh.carry), 'carry yd'), cell(fmtYd(sh.total), 'total yd'), cell(`${Math.abs(Math.round(off / YD))}${Math.abs(off) > YD / 2 ? (off > 0 ? 'R' : 'L') : ''}`, 'yd offline'), cell(lay.kind === 'fairway' ? `${Math.round(sh.apex / YD)}` : `${Math.round(sh.toPin / 0.3048)}`, lay.kind === 'fairway' ? 'apex yd' : 'ft to pin'));
-  sec(outcome, big, el('p', 'note', 'One simulated swing with this setup. Hit again and the contact and direction change a little, the way they do on the course.'));
-  // strike: where on the face the ball should meet the club, and where this one did
-  const sand = sh.shot.depth != null, type = P.club.type, wood = type === 'driver' || type === 'wood';
+  const cv = sh.curve / YD;
+  big.append(cell(fmtYd(sh.carry), 'carry yd'), cell(fmtYd(sh.total), 'total yd'), cell(`${Math.round(sh.apex / 0.3048)}`, 'peak ft'), cell(Math.abs(cv) < 0.5 ? '0' : `${Math.round(Math.abs(cv))}${cv > 0 ? 'R' : 'L'}`, 'curve yd'));
+  sec(outcome, big, el('p', 'note', 'The ideal shot for this setup. Every swing in the lab goes to plan, so the same setup always plays the same shot.'));
+  // strike: where on the face the ball meets the club
+  const sand = lay.kind === 'bunker', type = P.club.type;
   const card = el('div', 'strike'), txt = el('div', 'txt'), keys = el('div', 'keys');
   const key = (cls, label) => { const k = el('span'); k.append(el('i', cls), document.createTextNode(label)); keys.append(k); };
-  key('k-sweet', 'Sweet spot');
-  if (!(sand && strike === 'pure')) key('k-hit', 'This shot');
-  if (sand && strike !== 'thin') key('k-sand', 'Sand'); else if (strike === 'fat') key('k-turf', 'Turf'); else if (strike === 'flyer') key('k-turf', 'Grass');
-  txt.append(el('span', 'lab', 'Strike on the clubface'), el('b', null, sh.shot.strikeName), el('p', null, strikeNote(strike, { wood, short, sand, special: specialShot(S.setup) })), keys);
-  card.append(clubface(type, strike, sand), txt);
+  key('k-sweet', 'Sweet spot'); if (sand) key('k-sand', 'Sand');
+  txt.append(el('span', 'lab', 'Strike on the clubface'), el('b', null, sand ? 'Sand first' : 'Middle of the face'), el('p', null, strikeNote(sand, specialShot(S.setup))), keys);
+  card.append(clubface(type, sand), txt);
   wrap.append(card);
-  const x = sh.shot, ref = plan(), aim = lineOff(); // face and path are reported from the target line, as a launch monitor does
+  const x = sh.shot, aim = lineOff(); // face and path are reported from the target line, as a launch monitor does
   const side = (v, pos = 'right', neg = 'left') => Math.abs(v) < 0.05 ? '0°' : `${Math.abs(v).toFixed(1)}° ${v > 0 ? pos : neg}`;
   // clubface at impact: where the face points, where the club travels, and what the ball does with the difference
   const face = x.face + aim, path = x.path + aim, ftp = x.face - x.path, start = x.dir;
   const dcard = el('div', 'strike'), dtxt = el('div', 'txt'), dkeys = el('div', 'keys');
   [['k-path', 'Club path'], ['k-face', 'Clubface'], ['k-flight', 'Ball flight']].forEach(([c, l]) => { const k = el('span'); k.append(el('i', c), document.createTextNode(l)); dkeys.append(k); });
   dtxt.append(el('span', 'lab', 'Clubface at impact'), el('b', null, Math.abs(ftp) < 0.75 ? 'Square to the swing path' : `${Math.abs(ftp).toFixed(1)}° ${ftp > 0 ? 'open' : 'closed'} to the swing path`),
-    el('p', null, sand ? 'The club swings left along the open stance with the face open to it. The sand throws the ball out between the two, close to the target line.' : `The ball starts ${Math.abs(start) < 0.5 ? 'at the target' : side(start) + ' of the target'}, ${Math.abs(ftp) < 0.75 ? 'where the face points, and flies nearly straight' : `between the face and the path but nearer the face, then curves ${ftp > 0 ? 'right' : 'left'}`}.`), dkeys);
+    el('p', null, sand ? 'The club swings left along the open stance with the face open to it. The sand throws the ball out between the two, close to the target line.' : `The ball starts ${Math.abs(start) < 0.5 ? 'at the target' : side(start) + ' of the target'}, ${Math.abs(ftp) < 0.05 ? 'where the face points, and flies straight' : Math.abs(ftp) < 0.75 ? 'where the face points, and flies nearly straight' : `between the face and the path but nearer the face, then curves ${ftp > 0 ? 'right' : 'left'}`}.`), dkeys);
   dcard.append(delivery(face, path, start, Math.atan2(sh.offline, Math.max(1, sh.total)) * 180 / Math.PI), dtxt);
-  const s1 = sec(dcard, cmpTable([
-    ['Face angle', side(ref.face + aim), side(face)], ['Club path', side(ref.path + aim), side(path)],
-    ['Face to path', side(ref.face - ref.path, 'open', 'closed'), side(ftp, 'open', 'closed')], ['Attack angle', side(ref.attack, 'up', 'down'), side(x.attack, 'up', 'down')],
-  ]));
-  s1.append(el('p', 'note', 'Right and left are measured from the target line, the way a launch monitor reports them. A path to the right is in-to-out.' + (!sand && (strike === 'fat' || strike === 'thin') ? ' On this strike the swing bottomed out before the ball, so the club had begun to level off by the time it got there and the attack angle reads shallower.' : '')));
+  const s1 = sec(dcard, cmpTable([['Face angle', side(face)], ['Club path', side(path)], ['Face to path', side(ftp, 'open', 'closed')], ['Attack angle', side(x.attack, 'up', 'down')]]));
+  s1.append(el('p', 'note', 'Right and left are measured from the target line, the way a launch monitor reports them. A path to the right is in-to-out.'));
   // hands: where they are when the club meets the ball, against where they started
   const a1 = clubAt('P1'), a7 = clubAt('P7');
   if (a1 && a7) {
@@ -685,21 +669,20 @@ function renderShotTab(body) {
   // launch and flight numbers to practise toward with a shot tracker
   const th = el('h3', null, 'Numbers for a shot tracker'), ft = m => `${Math.round(m / 0.3048)} ft`, rpm = v => `${(Math.round(v / 10) * 10).toLocaleString()} rpm`;
   const s2 = sec(th, cmpTable([
-    ['Club speed', `${Math.round(ref.cs)} mph`, `${Math.round(x.cs)} mph`], ['Ball speed', `${Math.round(ref.ball)} mph`, `${Math.round(x.ball)} mph`],
-    ...(sand ? [] : [['Smash factor', (ref.ball / ref.cs).toFixed(2), (x.ball / x.cs).toFixed(2)]]), ['Launch angle', `${ref.launch.toFixed(1)}°`, `${x.launch.toFixed(1)}°`],
-    ['Spin', rpm(ref.spin), rpm(x.spin)], ['Carry', `${fmtYd(ref.carry)} yd`, `${fmtYd(sh.carry)} yd`], ['Total', `${fmtYd(ref.total)} yd`, `${fmtYd(sh.total)} yd`],
-    ['Peak height', ft(ref.apex), ft(sh.apex)], ['Landing angle', `${Math.round(ref.land)}°`, `${Math.round(sh.landAngle)}°`],
+    ['Club speed', `${Math.round(x.cs)} mph`], ['Ball speed', `${Math.round(x.ball)} mph`], ...(sand ? [] : [['Smash factor', (x.ball / x.cs).toFixed(2)]]), ['Launch angle', `${x.launch.toFixed(1)}°`],
+    ['Spin', rpm(x.spin)], ['Carry', `${fmtYd(sh.carry)} yd`], ['Total', `${fmtYd(sh.total)} yd`], ['Peak height', ft(sh.apex)], ['Landing angle', `${Math.round(sh.landAngle)}°`],
   ]));
-  s2.append(el('p', 'note', `Clean strike is what this setup produces when the swing goes to plan${S.setup.carry && !short && !sand ? `, scaled to your ${S.setup.carry} yd ${P.club.name.toLowerCase()}` : ''}. Compare it with your own readings.` + (lay.carryRef && !short ? (() => { const diff = (ref.carry - lay.carryRef) / YD, dr = Math.round(diff) || 0; return Math.abs(dr) < 2 ? '' : ` From this lie it carries ${Math.abs(dr)} yd ${dr < 0 ? 'less' : 'more'} than from a flat fairway.${dr < -6 && S.setup.slope === 'up' ? ' That is why you take more club on an upslope.' : ''}`; })() : '')));
+  s2.append(el('p', 'note', `What this setup produces when the swing goes to plan${S.setup.carry && !short && !sand ? `, scaled to your ${S.setup.carry} yd ${P.club.name.toLowerCase()}` : ''}. Compare the numbers with your own readings.` + (lay.carryRef && !short ? (() => { const diff = (sh.carry - lay.carryRef) / YD, dr = Math.round(diff) || 0; return Math.abs(dr) < 2 ? '' : ` From this lie it carries ${Math.abs(dr)} yd ${dr < 0 ? 'less' : 'more'} than from a flat fairway.${dr < -6 && S.setup.slope === 'up' ? ' That is why you take more club on an upslope.' : ''}`; })() : '')));
 }
-// The clean strike for the loaded setup (sims/golf/physics.js reference), and how far the target line is from the
+// The launch numbers for the loaded setup (sims/golf/physics.js reference), and how far the target line is from the
 // line the launch model measures face and path from: the golfer's aim plus the turn an up or downslope gives both.
 function plan() { if (S.planKey !== S.loadedKey || !S.plan) { S.plan = reference({ ...S.setup, aim: golf.sw.P.aim }); S.planKey = S.loadedKey; } return S.plan; }
 function lineOff() { return golf.lay.kind === 'bunker' ? 0 : golf.sw.P.aim + (plan().dir || 0); }
-// Two columns of numbers side by side: the plan and what happened (or address and impact).
-function cmpTable(rows, heads = ['Clean strike', 'This swing']) {
-  const t = el('div', 'cmp'), h = el('div', 'head'); h.append(el('span'), el('span', 'lab', heads[0]), el('span', 'lab', heads[1])); t.append(h);
-  rows.forEach(([k, a, b]) => { const r = el('div'); r.append(el('span', null, k), el('b', null, a), el('b', null, b)); t.append(r); });
+// A table of numbers: one value a row, or two side by side under headings (address and impact).
+function cmpTable(rows, heads) {
+  const t = el('div', heads ? 'cmp' : 'cmp one');
+  if (heads) { const h = el('div', 'head'); h.append(el('span'), el('span', 'lab', heads[0]), el('span', 'lab', heads[1])); t.append(h); }
+  rows.forEach(([k, a, b]) => { const r = el('div'); r.append(el('span', null, k), el('b', null, a)); if (heads) r.append(el('b', null, b)); t.append(r); });
   return t;
 }
 // Hands, shaft and clubface of the 3D golfer at a named position, as plain numbers (inches and degrees).
@@ -732,7 +715,6 @@ function delivery(face, path, start, end) {
   fig.append(svg, el('figcaption', 'note', k > 1 ? `From above. Angles drawn ${k}× larger.` : 'From above.'));
   return fig;
 }
-// What each strike does to the ball, in the words of the launch model (sims/golf/physics.js).
 // A shaped or flighted shot is still struck in the middle of the face: what changes is how the face arrives.
 // Returns the sentences that replace the stock "spin its loft is built for" line, or '' for the stock shot.
 function specialShot(s) {
@@ -751,54 +733,36 @@ function specialShot(s) {
   }
   return out;
 }
-function strikeNote(strike, { wood, short, sand, special }) {
-  if (sand) return strike === 'thin' ? 'The leading edge caught the ball itself instead of the sand, so it comes out low and much too fast.' : strike === 'fat' ? 'Too much sand. The club went in too far behind the ball, the sand soaked up its speed, and the ball comes out short.' : 'Sand first, on purpose. The club enters the sand behind the ball and the sand throws the ball out, so the face never touches it.';
-  return ({
-    pure: 'Middle of the face, on the sweet spot.' + (special || ' The ball gets all of the speed the club has to give and the spin its loft is built for.'),
-    toe: 'Struck toward the toe. The ball loses a few percent of its speed' + (wood ? ', and on a wood the curved face adds draw spin, so it bends left.' : '.'),
-    heel: 'Struck toward the heel, near the shaft. The ball loses a few percent of its speed' + (wood ? ', and on a wood the curved face adds fade spin, so it bends right.' : '.'),
-    thin: short ? 'Struck low, with the leading edge near the middle of the ball. It comes out low and hot with little spin and runs past.' : 'Struck low on the face, near the leading edge. The ball launches lower, with about half the spin and less speed.',
-    fat: short ? 'Ground first. The club hit the turf behind the ball and lost its speed there, so the ball comes up well short.' : 'Ground first. The club hit the turf behind the ball and lost speed before reaching it, so the ball comes up short.',
-    flyer: 'A middle strike, but grass was trapped between the face and the ball. The grooves cannot grip it, so it leaves with less spin and a little more speed.',
-  })[strike] || '';
+function strikeNote(sand, special) {
+  return sand ? 'Sand first, on purpose. The club enters the sand behind the ball and the sand throws the ball out, so the face never touches it.'
+    : 'The ball meets the sweet spot.' + (special || ' It gets all of the speed the club has to give and the spin its loft is built for.');
 }
-// The clubface as the ball sees it (right-handed: toe on the left, heel and shaft on the right).
-// Dashed ring = sweet spot; filled mark = where this shot met the face. strike null draws the sweet spot only.
-function clubface(type, strike, sand) {
+// The clubface as the ball sees it (right-handed: toe on the left, heel and shaft on the right), with the sweet
+// spot ringed. From greenside sand the face is drawn with the sand that sits between it and the ball.
+function clubface(type, sand) {
   const NS = 'http://www.w3.org/2000/svg', svg = document.createElementNS(NS, 'svg');
   const add = (tag, attrs, parent = svg) => { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); parent.append(e); return e; };
   const kind = type === 'driver' || type === 'wood' || type === 'hybrid' ? 'wood' : 'iron';
   const G = {
-    iron: { face: 'M40 114C23 114 13 102 15 85L20 46C22 30 35 23 50 27L139 51C150 54 157 62 157 73L157 97C157 107 149 114 139 114Z', neck: 'M140 60L150 5L167 8L157 96Z', sweet: [88, 83], toe: [46, 74], heel: [135, 88], thin: [88, 108], fat: [88, 68], low: 96 },
-    wood: { face: 'M32 104C13 98 11 62 30 46C54 27 122 26 147 42C164 53 166 86 151 100C140 109 54 111 32 104Z', neck: 'M143 56L154 5L170 8L160 74Z', sweet: [88, 68], toe: [45, 68], heel: [133, 72], thin: [88, 96], fat: [88, 50], low: 86 },
+    iron: { face: 'M40 114C23 114 13 102 15 85L20 46C22 30 35 23 50 27L139 51C150 54 157 62 157 73L157 97C157 107 149 114 139 114Z', neck: 'M140 60L150 5L167 8L157 96Z', sweet: [88, 83] },
+    wood: { face: 'M32 104C13 98 11 62 30 46C54 27 122 26 147 42C164 53 166 86 151 100C140 109 54 111 32 104Z', neck: 'M143 56L154 5L170 8L160 74Z', sweet: [88, 68] },
   }[kind];
-  const names = { pure: 'on the sweet spot', toe: 'toward the toe', heel: 'toward the heel', thin: 'low, on the leading edge', fat: 'after the club hit the ground', flyer: 'on the sweet spot with grass in between' };
   svg.setAttribute('viewBox', '0 0 180 132'); svg.setAttribute('role', 'img');
-  svg.setAttribute('aria-label', `The clubface seen from the ball, toe on the left. The sweet spot is in the middle of the face.${strike ? sand && strike === 'pure' ? ' This shot: the club hit the sand, not the ball.' : ` This shot struck the ball ${names[strike] || ''}.` : ''}`);
+  svg.setAttribute('aria-label', `The clubface seen from the ball, toe on the left. The sweet spot is in the middle of the face.${sand ? ' From sand the club hits the sand, not the ball.' : ' The ball is struck there.'}`);
   add('path', { d: G.face }, add('clipPath', { id: 'cfClip' }));
   add('path', { d: G.neck, fill: 'var(--line)', stroke: 'var(--muted)', 'stroke-width': 1.5, 'stroke-linejoin': 'round' });
   add('path', { d: G.face, fill: 'var(--panel2)', stroke: 'var(--muted)', 'stroke-width': 1.5, 'stroke-linejoin': 'round' });
   const [sx, sy] = G.sweet;
   if (kind === 'iron') for (let y = 62; y <= 104; y += 7) add('line', { x1: 44, x2: 132, y1: y, y2: y, stroke: 'var(--line)', 'stroke-width': 1.5 });
   if (kind === 'wood') for (let y = 52; y <= 84; y += 8) { add('line', { x1: 34, x2: 62, y1: y, y2: y, stroke: 'var(--line)', 'stroke-width': 1.5 }); add('line', { x1: 114, x2: 142, y1: y, y2: y, stroke: 'var(--line)', 'stroke-width': 1.5 }); }
-  const clip = add('g', { 'clip-path': 'url(#cfClip)' });
-  if (sand && strike !== 'thin') { // sand between the face and the ball: a little for a splash, a lot for a fat one
-    const top = strike === 'fat' ? 30 : 58;
-    add('rect', { x: 0, y: top, width: 180, height: 132, fill: 'var(--warn)', opacity: 0.28 }, clip);
-    for (let i = 0; i < 46; i++) add('circle', { cx: 18 + (i * 37) % 140, cy: top + 6 + (i * 23) % (112 - top), r: 1.2, fill: 'var(--warn)', opacity: 0.75 }, clip);
-  } else if (strike === 'fat') { // turf packed along the bottom of the face
-    add('path', { d: `M0 ${G.low}q10 -7 20 -1t20 -2t20 2t20 -3t20 2t20 -2t20 3t20 -2t20 1V132H0Z`, fill: 'var(--turf)', opacity: 0.45 }, clip);
+  if (sand) { // sand between the face and the ball
+    const clip = add('g', { 'clip-path': 'url(#cfClip)' });
+    add('rect', { x: 0, y: 58, width: 180, height: 132, fill: 'var(--warn)', opacity: 0.28 }, clip);
+    for (let i = 0; i < 46; i++) add('circle', { cx: 18 + (i * 37) % 140, cy: 64 + (i * 23) % 54, r: 1.2, fill: 'var(--warn)', opacity: 0.75 }, clip);
   }
   add('circle', { cx: sx, cy: sy, r: 14, fill: 'none', stroke: 'var(--good)', 'stroke-width': 1.8, 'stroke-dasharray': '4 3' });
-  add('circle', { cx: sx, cy: sy, r: 1.8, fill: 'var(--good)' });
-  if (strike && !(sand && strike === 'pure')) {
-    const [hx, hy] = G[strike === 'flyer' ? 'sweet' : strike] || G.sweet;
-    add('circle', { cx: hx, cy: hy, r: 9.5, fill: 'var(--click)', opacity: 0.85, stroke: 'var(--panel)', 'stroke-width': 1.5 });
-  }
-  if (strike === 'flyer' && !sand) { // blades of grass over the mark: they sat between the face and the ball
-    const over = add('g', { 'clip-path': 'url(#cfClip)' });
-    for (let i = 0; i < 9; i++) { const x = sx - 34 + i * 8.5, lean = (i % 3 - 1) * 7; add('path', { d: `M${x} 132Q${x + lean} ${sy + 8} ${x + lean * 1.8} ${sy - 22 - (i % 2) * 8}`, fill: 'none', stroke: 'var(--turf)', 'stroke-width': 2, 'stroke-linecap': 'round', opacity: 0.7 }, over); }
-  }
+  if (sand) add('circle', { cx: sx, cy: sy, r: 1.8, fill: 'var(--good)' });
+  else add('circle', { cx: sx, cy: sy, r: 9.5, fill: 'var(--click)', opacity: 0.85, stroke: 'var(--panel)', 'stroke-width': 1.5 }); // the ball mark, on the sweet spot
   const tag = (x, anchor, t) => { const e = add('text', { x, y: 128, 'text-anchor': anchor, fill: 'var(--muted)', 'font-size': 10, 'font-weight': 600, 'letter-spacing': '.08em', style: 'font-family:var(--f-label)' }); e.textContent = t; };
   tag(14, 'start', 'TOE'); tag(166, 'end', 'HEEL');
   return svg;
@@ -811,7 +775,6 @@ function onTime(t) {
     h.textContent = ''; h.append(el('b', null, m ? m.label : 'Address'));
     const speeds = speedName();
     h.append(el('div', null, speeds + (t > golf.impactT ? ` · ball ${Math.round(golf.shot.shot.ball)} mph` : '')));
-    if (S.tab === 'shot' && route === 'golf-swing') { const done = t >= golf.impactT + golf.shot.restT - 0.05; if (done !== S.shotShown) { S.shotShown = done; renderSwingPanel(); } }
   }
   if (active === 'video') vid.onTime(t);
   if (active === 'mvideo' && mv) mv.onTime(t);
@@ -1090,9 +1053,9 @@ function golfNow() {
   return `${t.toFixed(2)} s, ${m ? m.label : 'address'}${t < golf.impactT ? '' : t < golf.impactT + golf.shot.restT ? ' (ball in flight)' : ' (ball has stopped)'}. Measurements here:\n${lines(measures(Math.min(t, golf.sw.swingEnd)))}`;
 }
 function golfContext() {
-  const sh = golf.shot, done = clock.t >= golf.impactT + sh.restT - 0.05;
-  const res = !done ? 'Shot result: not shown yet.' : `Shot result (one simulated swing; contact and direction vary like a real player's): ${sh.shot.strikeName}, face ${(sh.shot.face + lineOff()).toFixed(1)}° and path ${(sh.shot.path + lineOff()).toFixed(1)}° from the target line (+ right), carry ${fmtYd(sh.carry)} yd, total ${fmtYd(sh.total)} yd, ${Math.abs(Math.round(sh.offline / YD))} yd ${sh.offline > 0 ? 'right' : 'left'}, finished on ${sh.surface}, ${Math.round(sh.toPin / 0.3048)} ft from the pin.`;
-  return `Golf Swing Lab: the ideal swing for ${setupLabel()} (outcomes use tour-level consistency).
+  const sh = golf.shot;
+  const res = `Shot result (the ideal shot for this setup; nothing is random, so the same setup always plays the same shot): face ${(sh.shot.face + lineOff()).toFixed(1)}° and path ${(sh.shot.path + lineOff()).toFixed(1)}° from the target line (+ right), carry ${fmtYd(sh.carry)} yd, total ${fmtYd(sh.total)} yd, curves ${Math.abs(Math.round(sh.curve / YD))} yd ${sh.curve > 0 ? 'right' : 'left'} in the air, finishes on the target line on ${sh.surface}, ${Math.round(sh.toPin / 0.3048)} ft short of the ${golf.lay.kind === 'fairway' ? 'marker' : 'hole'}.`;
+  return `Golf Swing Lab: the ideal swing for ${setupLabel()}.
 ${S.setup.carry ? `Distances are the viewer's, not tour distances: a full swing with this club carries ${S.setup.carry} yd (${S.own[S.setup.club] > 0 ? 'the number they entered' : 'the lab\'s default for a typical club golfer; they can enter their own on the setup screen'}).\n` : ''}Setup checklist shown to the viewer:
 ${setupItems().map(it => `- ${it.k}: ${it.v}${it.why ? ' (' + it.why + ')' : ''}`).join('\n')}
 Timeline: ${golf.sw.P.part ? 'part swing, short-game tempo' : '3:1 backswing to downswing tempo'}, backswing ${golf.sw.Tb.toFixed(2)} s, downswing ${golf.sw.Td.toFixed(2)} s; impact at ${golf.impactT.toFixed(2)} s. Positions ${golf.sw.P.part ? 'address, top, impact and finish' : 'P1-P10'} are marked.
@@ -1103,11 +1066,11 @@ Model notes: swing-plane model with IK arms and legs, ball flight with drag and 
 Sources behind the numbers (cite these when asked where a number comes from, and say plainly when something is the lab's own estimate):
 ${SOURCES.map(x => `[${x.id}] ${x.cite} Used for: ${x.use}`).join('\n')}`;
 }
-// The planned delivery for this setup, for Claude's answers: the same numbers the Shot tab shows as the clean strike.
+// The planned delivery for this setup, for Claude's answers: the same numbers the Shot tab shows.
 function impactLine() {
   try {
     const r = plan(), aim = lineOff(), a1 = clubAt('P1'), a7 = clubAt('P7'), d = v => `${Math.abs(v).toFixed(1)}° ${v >= 0 ? 'right' : 'left'}`;
-    return `Planned impact (clean strike): face ${d(r.face + aim)} of the target line, club path ${d(r.path + aim)}, attack angle ${r.attack.toFixed(1)}°, club speed ${Math.round(r.cs)} mph, ball speed ${Math.round(r.ball)} mph, launch ${r.launch.toFixed(1)}°, spin ${Math.round(r.spin / 10) * 10} rpm, carry ${fmtYd(r.carry)} yd, total ${fmtYd(r.total)} yd.` + (a1 && a7 ? ` Hands on the 3D golfer: ${a1.ahead.toFixed(1)} in ahead of the ball at address and ${a7.ahead.toFixed(1)} in at impact (negative = behind); shaft lean ${Math.round(a1.lean)}° at address and ${Math.round(a7.lean)}° at impact (positive = toward the target). Away from impact the clubface stays flat to the back of the lead hand: toe up when the shaft is level, about 35-45° to the sky at the top.` : '');
+    return `Planned impact: face ${d(r.face + aim)} of the target line, club path ${d(r.path + aim)}, attack angle ${r.attack.toFixed(1)}°, club speed ${Math.round(r.cs)} mph, ball speed ${Math.round(r.ball)} mph, launch ${r.launch.toFixed(1)}°, spin ${Math.round(r.spin / 10) * 10} rpm, carry ${fmtYd(r.carry)} yd, total ${fmtYd(r.total)} yd.` + (a1 && a7 ? ` Hands on the 3D golfer: ${a1.ahead.toFixed(1)} in ahead of the ball at address and ${a7.ahead.toFixed(1)} in at impact (negative = behind); shaft lean ${Math.round(a1.lean)}° at address and ${Math.round(a7.lean)}° at impact (positive = toward the target). Away from impact the clubface stays flat to the back of the lead hand: toe up when the shaft is level, about 35-45° to the sky at the top.` : '');
   } catch { return ''; }
 }
 function golfChat() {

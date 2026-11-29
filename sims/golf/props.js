@@ -2,6 +2,7 @@
 import { THREE, mat, mesh, grassTexture } from '../../lib/stage.js';
 import { RoundedBox } from '../../lib/figure.js';
 import { YD } from './data.js';
+import { HOLE_PAST } from './physics.js';
 
 const V = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z);
 const D2R = Math.PI / 180;
@@ -105,12 +106,12 @@ export function buildCourse(setup, lay, plan) {
     const cup = layer(mesh(new THREE.CircleGeometry(0.054, 24), mat(0x111111), { cast: false }), -10); cup.rotation.x = -Math.PI / 2; cup.position.set(x, -0.002, 0); G.add(cup);
     flagPos = V(x, 0, 0);
   };
-  if (lay.kind === 'green') { addGreen(lay.pin, lay.greenR * 1.15, lay.greenR); addFlag(lay.pin);
+  if (lay.kind === 'green') { addGreen(lay.pin, lay.greenR * 1.15, lay.greenR); addFlag(lay.pin + HOLE_PAST);
     // greenside bunkers
     [[-1, 0.6], [1, -0.2]].forEach(([s, o]) => { const b = layer(mesh(new THREE.CircleGeometry(1, 40), mat(0xe3d3a5, { rough: 1 }), { cast: false, receive: true }), -20); b.scale.set(7, 4, 1); b.rotation.x = -Math.PI / 2; b.position.set(lay.pin + o * lay.greenR, -0.008, s * (lay.greenR + 4)); G.add(b); });
   }
-  if (lay.kind === 'fairway') { const tgt = mesh(new THREE.CylinderGeometry(0.05, 0.05, 3, 8), mat(0xe8b21e)); tgt.position.set(lay.pin, 1.5, 0); G.add(tgt); flagPos = V(lay.pin, 0, 0); }
-  if (lay.kind === 'bunker') { addGreen(lay.pin, lay.greenR * 1.2, lay.greenR); addFlag(lay.pin); }
+  if (lay.kind === 'fairway') { const tgt = mesh(new THREE.CylinderGeometry(0.05, 0.05, 3, 8), mat(0xe8b21e)); tgt.position.set(lay.pin + HOLE_PAST, 1.5, 0); G.add(tgt); flagPos = V(lay.pin + HOLE_PAST, 0, 0); }
+  if (lay.kind === 'bunker') { addGreen(lay.pin, lay.greenR * 1.2, lay.greenR); addFlag(lay.pin + HOLE_PAST); }
 
   // local patch under the golfer and ball (tilted for slopes)
   const local = new THREE.Group(); G.add(local);
