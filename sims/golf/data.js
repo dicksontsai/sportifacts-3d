@@ -122,6 +122,9 @@ const NO_DRIVER = FULL.filter(c => c !== 'D');
 
 // Terrain effects on launch (multipliers / adders) and on contact odds.
 // mishit: chance per swing for a Tour player from this terrain; scaled up for higher handicaps.
+// flyer: chance that grass is trapped between face and ball on a clean strike, and what it does to spin and speed.
+// Our own estimates, set so the first cut costs a little and deep rough costs a lot. A first-cut flyer is common
+// but mild (about 10 yd long); out of deep rough it is rarer and jumps further.
 export const TERRAINS = [
   { id: 'tee', name: 'Tee box', clubs: [...FULL], slopes: false,
     blurb: 'Ball on a tee: the cleanest strike in golf.',
@@ -132,7 +135,7 @@ export const TERRAINS = [
     fx: { mishit: { fat: 0.02, thin: 0.02, toe: 0.04, heel: 0.03 } }, setup: {} },
   { id: 'firstcut', name: 'First cut', clubs: [...NO_DRIVER],
     blurb: 'Slightly longer grass. A little grass gets between face and ball.',
-    fx: { spinMul: 0.85, speedMul: 0.99, flyer: { p: 0.25, spinMul: 0.6, speedMul: 1.03 }, mishit: { fat: 0.025, thin: 0.025, toe: 0.04, heel: 0.03 } },
+    fx: { spinMul: 0.85, speedMul: 0.99, flyer: { p: 0.15, spinMul: 0.75, speedMul: 1.02 }, mishit: { fat: 0.025, thin: 0.025, toe: 0.04, heel: 0.03 } },
     setup: { grip: 'Grip a touch firmer so the grass does not twist the face.' } },
   { id: 'rough', name: 'Deep rough', clubs: NO_DRIVER.filter(c => c !== '3W'),
     blurb: 'Ball sitting down in thick grass. Grass grabs the hosel and kills spin.',
