@@ -12,7 +12,7 @@
 // turned a little to the left so the shooting shoulder, elbow and ball line up
 // with the rim. Form: a one-motion shot, released on the way up.
 import fs from 'fs'; import path from 'path'; import url from 'url';
-import { bakePose, handOnBall, trunkPoints, playback, finishBake, angle, resetBake, V, LEG_FIX, HAND } from '../bake.mjs';
+import { bakePose, handOnBall, trunkPoints, playback, finishBake, angle, resetBake, V, LEG_FIX, HAND, FOOT_PIVOT } from '../bake.mjs';
 import { pchip } from '../../lib/timeline.js';
 import { jumpShotPanel, ref } from './jump-shot-panel.mjs';
 
@@ -70,11 +70,11 @@ function foot(sd, t) {
   if (t <= T.to) { const u = clamp01((t - RISE0) / (T.to - RISE0)); return { pos: p, y: 0, yaw: YAW, pitch: Math.asin(HEEL_TO * u * u / 0.2) * R2D }; }
   if (t < LAND) { // in the air: legs hang under the hips, toes down, feet sweeping forward
     const u = t - T.to, s = u / TAU;
-    const pitch = airPitch(u), pr = pitch * D2R, lift = 0.075 + 0.13 * Math.sin(pr), pos = [p[0], p[1] + pelvisZ(t) - pelvisZ(T.to) + sweep(s)];
+    const pitch = airPitch(u), pr = pitch * D2R, lift = 0.075 * Math.cos(pr) + FOOT_PIVOT * Math.sin(pr), fwd = FOOT_PIVOT * (1 - Math.cos(pr)) + 0.075 * Math.sin(pr), pos = [p[0], p[1] + pelvisZ(t) - pelvisZ(T.to) + sweep(s)];
     let y = rigY(t) - 0.04 - legV(s) - lift; // hip-to-ankle drop: legs stay long in the air
     // never ask the leg for more than its length: with the feet swept forward the ankle has to ride a little higher
-    const hip = trunkPoints(poseBase(t))['hip' + sd], h = Math.hypot(pos[0] + Math.sin(YAW * D2R) * 0.13 * (1 - Math.cos(pr)) - hip[0], pos[1] + Math.cos(YAW * D2R) * 0.13 * (1 - Math.cos(pr)) - hip[2]);
-    y = Math.max(y, hip[1] - Math.sqrt(0.878 ** 2 - h * h) - lift);
+    const hip = trunkPoints(poseBase(t))['hip' + sd], h = Math.hypot(pos[0] + Math.sin(YAW * D2R) * fwd - hip[0], pos[1] + Math.cos(YAW * D2R) * fwd - hip[2]);
+    y = Math.max(0, y, hip[1] - Math.sqrt(0.878 ** 2 - h * h) - lift); // and never below the floor: just after takeoff and just before landing the hips are still too low for a long leg
     return { pos, y, yaw: YAW, pitch };
   }
   const u = clamp01((t - LAND - RAMP) / SETTLE); // toes first, then the heels come down

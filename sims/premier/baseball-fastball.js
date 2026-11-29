@@ -94,9 +94,12 @@ const KEYFRAMES = [
   // just before foot strike: arms long and opposite, legs in a wide split
   kf(1.57, [-0.09, 0.80, 0.85], -82, { pelvis: [3, 0, 3], spine: [2, -10, 2], chest: [1, -14, 1], neck: [0, 43, 0], head: [0, 48, 0],
     shoulderR: [-25, 85, 35], elbowR: [45, 0, 0], wristR: [-5, 0, 0], shoulderL: [10, 85, -40], elbowL: [35, 0, 0] }),
+  // the last of the drop onto the front foot: hips only, so they slow into the landing and rise out of it without a jolt
+  kf(1.61, [-0.096, 0.755, 0.922], -72.6, {}),
   // foot strike: pelvis already opening, shoulders still closed, elbow at shoulder height
-  kf(STRIKE_T, [-0.10, 0.725, 0.99], -58, { pelvis: [2, 0, 3], spine: [1, -18, 2], chest: [0, -27, 1], neck: [0, 42, 0], head: [0, 48, 0],
+  kf(STRIKE_T, [-0.10, 0.735, 0.99], -58, { pelvis: [2, 0, 3], spine: [1, -18, 2], chest: [0, -27, 1], neck: [0, 42, 0], head: [0, 48, 0],
     shoulderR: [-22, 90, 50], elbowR: [85, 0, 0], wristR: [-10, 0, 0], shoulderL: [5, 85, -60], elbowL: [80, 0, 0] }),
+  kf(1.68, [-0.10, 0.745, 1.036], -40.5, {}),
   // arm cocking: the trunk turns, the forearm lays back
   kf(1.71, [-0.10, 0.775, 1.08], -22, { pelvis: [3, 0, -2], spine: [2, -10, -2], chest: [0, -13, -2], neck: [0, 25, 4], head: [0, 28, 4],
     shoulderR: [-13, 93, 110], elbowR: [95, 0, 0], wristR: [-25, 0, 0], shoulderL: [15, 55, -40], elbowL: [115, 0, 0] }),
@@ -134,8 +137,8 @@ const STEPS = [
   { foot: 'R', keys: path([ // drive leg: on the rubber, rolls onto the toe, drags off it through release, then swings up and around
     [0.00, RUBBER_FOOT[0], 0.254, RUBBER_FOOT[1], -90], [1.30, RUBBER_FOOT[0], 0.254, RUBBER_FOOT[1], -90],
     [1.50, RUBBER_FOOT[0], 0.254, RUBBER_FOOT[1], -100, 0.03, -90], [STRIKE_T, 0.03, H(0, 0.16) + 0.02, 0.16, -135, 0.09, -75],
-    [1.71, 0.02, H(0, 0.29) + 0.035, 0.29, -155, 0.13, -40], [MER_T, 0.01, H(0, 0.46) + 0.035, 0.46, -168, 0.15, -15], [RELEASE_T, 0.00, H(0, 0.56) + 0.035, 0.56, -175, 0.17, -5],
-    [1.90, -0.10, 0.55, 0.74, -180, 0.15, 10], [2.04, -0.22, 1.13, 0.90, -170, 0.12, 20], [2.24, -0.55, 0.50, 1.25, -100, 0.08, -30],
+    [1.71, 0.02, H(0, 0.34) + 0.035, 0.34, -155, 0.13, -40], [MER_T, 0.01, H(0, 0.53) + 0.035, 0.53, -168, 0.15, -15], [RELEASE_T, 0.00, H(0, 0.63) + 0.035, 0.63, -175, 0.17, -5],
+    [1.90, -0.10, 0.42, 0.82, -180, 0.15, 10], [2.04, -0.24, 0.66, 0.96, -170, 0.12, 0], [2.24, -0.55, 0.42, 1.28, -100, 0.08, -30],
     [2.46, FINISH[0], H(...FINISH), FINISH[1], -12, 0, -12], [DURATION, FINISH[0], H(...FINISH), FINISH[1], -12, 0, -12]]) }
 ];
 
@@ -172,7 +175,9 @@ export const PREMIER_BASEBALL_FASTBALL = {
     { t: +(RELEASE_T + F.time).toFixed(3), label: 'At the plate', note: `The ball reaches the front of the plate ${F.time.toFixed(2)} s after release, down to ${n0(F.plateMph)} mph from air drag. With no spin it would fall ${n0(F.dropIn + F.rideIn)} in below the line it was thrown on. Backspin cuts that to ${n0(F.dropIn)} in (${n0(F.rideIn)} in of "ride") and moves it ${n0(F.runIn)} in toward the arm side. A four-seamer never rises: it just drops less than the hitter expects.` },
     { t: 2.55, label: 'Fielding position', note: 'He lands balanced and square to the plate with the glove up. He is the closest fielder to the hitter, and a line drive back through the middle gets to him in under half a second.' }
   ],
-  camera: { target: [-0.1, 1.0, 1.0], distance: 4.8, view: 'right' },
+  // Opens from behind the pitcher on the throwing-arm side, looking at the plate, so the delivery and the ball's path to the
+  // strike zone are in one picture. From the side views the ball is out of the frame two metres after release.
+  camera: { target: [-0.1, 1.0, 1.0], distance: 4.8, view: 'right', best: [-3.0, 2.0, -4.2], bestTarget: [0, 1.2, 4] },
   sources: [ // short forms (the player keeps 6 lines of 140 characters); the full citations are in baseball-fastball-panel.js
     'Fleisig GS et al. (1999). Kinematic and kinetic comparison of baseball pitching among various levels of development. J Biomech 32(12).',
     'Diffendaffer AZ et al. (2023). The Clinician\'s Guide to Baseball Pitching Biomechanics. Sports Health 15(2):274-281.',

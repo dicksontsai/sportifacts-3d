@@ -8,6 +8,7 @@
 // deuce court (x < 0) and serves down the T.
 
 const G = 9.81;
+const path = rows => rows.map(([t, x, y, z, yaw, heel = 0, knee = yaw]) => ({ t, pos: [x, y, z], yaw, heel, knee }));
 export const RELEASE_T = 0.80, CONTACT_T = 1.57;
 // Measured from the rig with `node dev/shoot-premier.mjs <out> tennis-serve 0.8 right 0.799,1.57`
 // (re-measure after changing the arm or trunk keyframes around these times).
@@ -29,7 +30,7 @@ const K = 0.5 * 1.2 * 0.55 * Math.PI * 0.033 ** 2 / 0.057;
 export function serveFlight(down, contact = CONTACT, kmh = SPEED_KMH) {
   const V0 = kmh / 3.6, dx = LAND[0] - contact[0], dz = LAND[1] - contact[2], h = Math.hypot(dx, dz), c = Math.cos(down), pts = [], out = { pts };
   let p = [...contact], v = [V0 * c * dx / h, -V0 * Math.sin(down), V0 * c * dz / h], t = 0, bounced = false; const dt = 0.002;
-  while (t < 1.2 && p[2] < 26) {
+  while (t < 1.2 && p[2] < 34) { // past the far baseline and on to the back of the run-off, so the ball is still moving when the clip ends
     const s = Math.hypot(...v), q = p; v = v.map((u, i) => u - K * s * u * dt - (i === 1 ? G * dt : 0)); p = p.map((u, i) => u + v[i] * dt); t += dt;
     for (const [key, z] of [['net', COURT.netZ], ['base', COURT.baseZ]]) if (q[2] < z && p[2] >= z) { const f = (z - q[2]) / (p[2] - q[2]); out[key] = { t: t - dt + f * dt, x: q[0] + f * (p[0] - q[0]), y: q[1] + f * (p[1] - q[1]), kmh: Math.hypot(...v) * 3.6 }; }
     if (p[1] < 0.033 && v[1] < 0) { // hard court: keeps about 70% of its pace
@@ -85,8 +86,17 @@ export const PREMIER_TENNIS_SERVE = {
     { t: 1.57, root: [-0.47, 1.15, 0.04], yaw: -20, joints: { pelvis: [5, 0, -4], spine: [3, 0, -10], chest: [4, 8, -12], neck: [-35, 8, 0], shoulderL: [10, 6, -70], elbowL: [100, 0, 0], shoulderR: [4, 142, 40], elbowR: [15, 0, 0], wristR: [-10, 0, 0], hipL: [-4, 0, 0], hipR: [-10, 0, 0], kneeL: [14, 0, 0], kneeR: [26, 0, 0], ankleL: [-38, 0, 0], ankleR: [-38, 0, 0] } },
     // just after: shoulder internal rotation and forearm pronation carry the racket out and down
     { t: 1.62, root: [-0.46, 1.14, 0.115], yaw: -14, joints: { pelvis: [10, 4, -4], spine: [6, 2, -8], chest: [10, 10, -8], neck: [-18, 4, 0], shoulderL: [10, 6, -70], elbowL: [100, 0, 0], shoulderR: [45, 105, -25], elbowR: [12, 0, 0], wristR: [25, 0, -50], hipL: [14, 0, 0], hipR: [-12, 0, 0], kneeL: [14, 0, 0], kneeR: [40, 0, 0], ankleL: [-25, 0, 0], ankleR: [-38, 0, 0] } },
+    // falling from the peak of the jump: only the hips are keyed, every 0.03 s, so the drop speeds up steadily instead of easing between two keys
+    { t: 1.65, root: [-0.454, 1.119, 0.163], yaw: -12.0, joints: {} },
+    { t: 1.68, root: [-0.449, 1.087, 0.213], yaw: -10.5, joints: {} },
+    { t: 1.71, root: [-0.444, 1.042, 0.259], yaw: -9.2, joints: {} },
     // landing on the front foot inside the court, back leg kicks up for balance
-    { t: 1.74, root: [-0.44, 1.02, 0.295], yaw: -8, joints: { pelvis: [42, 8, -2], spine: [8, 4, 0], chest: [8, 12, 0], neck: [-30, 0, 0], shoulderL: [15, 10, -60], elbowL: [95, 0, 0], shoulderR: [50, 10, -30], elbowR: [20, 0, 0], wristR: [10, 0, -20], hipL: [56, 0, 0], hipR: [6, 0, 0], kneeL: [22, 0, 0], kneeR: [75, 0, 0], ankleL: [0, 0, 0], ankleR: [-30, 0, 0] } },
+    { t: 1.74, root: [-0.44, 0.985, 0.295], yaw: -8, joints: { pelvis: [42, 8, -2], spine: [8, 4, 0], chest: [8, 12, 0], neck: [-30, 0, 0], shoulderL: [15, 10, -60], elbowL: [95, 0, 0], shoulderR: [50, 10, -30], elbowR: [20, 0, 0], wristR: [10, 0, -20], hipL: [56, 0, 0], hipR: [6, 0, 0], kneeL: [22, 0, 0], kneeR: [75, 0, 0], ankleL: [0, 0, 0], ankleR: [-30, 0, 0] } },
+    // the front leg takes the landing: the hips slow to a stop over a tenth of a second, a little lower than they finish
+    { t: 1.77, root: [-0.437, 0.931, 0.323], yaw: -6.8, joints: {} },
+    { t: 1.80, root: [-0.433, 0.894, 0.348], yaw: -5.7, joints: {} },
+    { t: 1.83, root: [-0.430, 0.874, 0.370], yaw: -4.6, joints: {} },
+    { t: 1.86, root: [-0.427, 0.87, 0.391], yaw: -3.5, joints: {} },
     // follow-through across the body
     { t: 2.0, root: [-0.42, 0.89, 0.47], yaw: 0, joints: { pelvis: [32, 16, 0], spine: [8, 6, 0], chest: [8, 12, 0], neck: [-20, -5, 0], shoulderL: [20, 15, 0], elbowL: [90, 0, 0], shoulderR: [35, -25, 0], elbowR: [45, 0, 0], wristR: [10, 0, 0], hipL: [48, 0, 0], hipR: [24, 0, 0], kneeL: [40, 0, 0], kneeR: [62, 0, 0], ankleL: [8, 0, 0], ankleR: [-20, 0, 0] } },
     // recover: back foot comes through, ready for the return
@@ -96,11 +106,26 @@ export const PREMIER_TENNIS_SERVE = {
     // platform stance: front foot about 45 degrees to the baseline, back foot parallel to it
     { foot: 'L', pos: [-0.42, -0.22], yaw: -38, from: 0, to: 1.05 },
     { foot: 'R', pos: [-0.52, -0.67], yaw: -72, from: 0, to: 1.05 },
-    { foot: 'L', pos: [-0.42, -0.22], yaw: -38, from: 1.05, to: 1.44, heel: 0, heelTo: 0.16 },
-    { foot: 'R', pos: [-0.52, -0.67], yaw: -72, from: 1.05, to: 1.40, heel: 0, heelTo: 0.16 },
-    { foot: 'L', pos: [-0.38, 0.46], yaw: -10, from: 1.74, to: 1.86, heel: 0.10, heelTo: 0 },
-    { foot: 'L', pos: [-0.38, 0.46], yaw: -10, from: 1.86, to: 2.7 },
-    { foot: 'R', pos: [-0.66, 0.80], yaw: 4, from: 2.28, to: 2.7 }
+    // landings. The front foot's heel comes down on its keyed path below, so the hips are already low when this hold starts:
+    // a hold that starts while the hips are still falling pulls them down early, which shows as a hitch
+    { foot: 'L', pos: [-0.38, 0.43], yaw: -10, from: 1.86, to: 2.7 },
+    { foot: 'R', pos: [-0.66, 0.80], yaw: 4, from: 2.28, to: 2.38, heel: 0.05, heelTo: 0 },
+    { foot: 'R', pos: [-0.66, 0.80], yaw: 4, from: 2.38, to: 2.7 }
+  ],
+  // Between the plants each foot follows a path: [t, x, sole height, z, toe direction, heel lift, knee direction].
+  // Without one a foot off the ground hangs from the hip, which pulled the back foot 40 cm along the court as it left and
+  // swept it through the surface on the way to its last step.
+  steps: [
+    { foot: 'L', keys: path([ // front foot: up onto the toes, trails under the body at contact, reaches forward to land first
+      [1.05, -0.42, 0, -0.22, -38, 0], [1.18, -0.42, 0, -0.22, -38, 0.018], [1.31, -0.42, 0, -0.22, -38, 0.071], [1.44, -0.42, 0, -0.22, -38, 0.16],
+      [1.50, -0.42, 0.06, -0.20, -36, 0.17], [1.57, -0.41, 0.14, -0.14, -30, 0.17],
+      [1.64, -0.40, 0.13, 0.08, -20, 0.16], [1.70, -0.39, 0.05, 0.30, -13, 0.16], [1.74, -0.38, 0, 0.43, -10, 0.16],
+      [1.78, -0.38, 0, 0.43, -10, 0.13], [1.82, -0.38, 0, 0.43, -10, 0.06], [1.86, -0.38, 0, 0.43, -10, 0]]) },
+    { foot: 'R', keys: path([ // back foot: leaves last, kicks up behind as the trunk folds over the landing, then steps through into the court
+      [1.05, -0.52, 0, -0.67, -72, 0], [1.17, -0.52, 0, -0.67, -72, 0.019], [1.29, -0.52, 0, -0.67, -72, 0.075], [1.37, -0.52, 0, -0.67, -72, 0.15],
+      [1.40, -0.52, 0.035, -0.65, -70, 0.17, -66], [1.46, -0.51, 0.11, -0.58, -64, 0.18, -58], [1.52, -0.49, 0.18, -0.48, -56, 0.18, -45], [1.57, -0.47, 0.24, -0.40, -46, 0.18, -35],
+      [1.66, -0.52, 0.48, -0.46, -36, 0.18, -25], [1.74, -0.55, 0.60, -0.42, -30, 0.18, -20], [1.86, -0.60, 0.46, -0.22, -22, 0.17, -15],
+      [2.00, -0.64, 0.22, 0.10, -12, 0.14, -8], [2.12, -0.65, 0.08, 0.44, -4, 0.08, 0], [2.21, -0.66, 0.03, 0.70, 2, 0.06], [2.28, -0.66, 0, 0.80, 4, 0.05]]) }
   ],
   ball: { radius: 0.033, color: '#d8f03a', keys: [{ t: 0, held: 'handL' }, ...toss(), { t: CONTACT_T, contact: true }, ...flight().filter(k => k.t <= 2.7)] },
   moments: [
@@ -115,7 +140,9 @@ export const PREMIER_TENNIS_SERVE = {
     { t: 1.74, label: 'Landing', note: 'The server lands on the front foot about 0.45 m inside the baseline, trunk folded forward, back leg kicked up behind for balance. The ball crosses the net a moment later, 0.23 s after contact.' },
     { t: 1.94, label: 'Bounce', note: 'The ball lands near the T 0.37 s after contact. Air drag has slowed it from 200 to about 145 km/h: a served ball lands at about three quarters of its serve speed whatever the pace [4]. The bounce, modelled as keeping 70% of the forward speed, takes it to about 100 km/h, so the returner sees roughly half the speed it left the racket with.' }
   ],
-  camera: { target: [-0.45, 1.45, 0.0], distance: 4.8, view: 'right' },
+  // Opens from behind the server on the hitting side, looking down the court, so the toss, the contact and the bounce in the
+  // service box are all in one picture. The side views sit far enough back to keep the top of the toss in frame.
+  camera: { target: [-0.45, 1.7, 0.1], distance: 6.2, view: 'right', best: [-3.8, 2.3, -5.7], bestTarget: [-0.2, 1.5, 2.5] },
   sources: [
     'Kovacs & Ellenbecker (2011), An 8-stage model for evaluating the tennis serve, Sports Health 3(6): 504-513',
     'Fleisig et al. (2003), Kinematics used by world class tennis players to produce high-velocity serves, Sports Biomechanics 2(1): 51-64',
