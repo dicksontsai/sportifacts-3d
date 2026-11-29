@@ -7,7 +7,7 @@ import { PlaybackBar } from './lib/playback.js';
 import { SpecScene, sanitizeSpec, specPrompt, SPEC_FORMAT, openSide } from './lib/specplayer.js';
 import { SimChat, RESEARCH_CHIP } from './lib/chat.js';
 import { renderRows, renderPositions, renderBlocks, renderSources, panelText } from './lib/panel.js';
-import { buildMeta, bareSpec, packSim, packFailure, unpackSim, exportName, parseReply, modelRecord } from './lib/simio.js';
+import { buildMeta, bareSpec, packSim, packFailure, unpackSim, exportName, parseReply, modelRecord, versionsOf, withVersion, showVersion, simKey, groupSims, versionModel, HOW } from './lib/simio.js';
 import { MODELS, EFFORTS, DEFAULT_PREFS, claudePrefs, setClaudePrefs, claudeAsk, modelOptions, prefsLabel } from './lib/claudeprefs.js';
 import { GolfScene } from './sims/golf/scene.js';
 import { CLUBS, TERRAINS, SLOPES, SEVERITY, PLAYERS, POSITIONS, CLUB_SETUP, SLOPE_SETUP, SHAPES, SWINGS, PART_TERRAINS, SOURCES, swingFor, trajFor, shapingAllowed, carryFor, carryRange, clubById, terrainById, YD, IN } from './sims/golf/data.js';
@@ -77,10 +77,12 @@ function savedSetup() {
   return s;
 }
 function savedSims() { // [raw, clean] pairs, so the two lists below always line up
-  const v = store.get('sf.sims', []), out = [];
-  for (const raw of Array.isArray(v) ? v : []) { try { out.push([raw, sanitizeSpec(raw)]); } catch { /* no longer a valid sim */ } }
+  const g = groupSims(store.get('sf.sims', [])), out = []; // copies of one request made before versions existed become one sim with versions
+  for (const raw of g.sims) { try { out.push([raw, sanitizeSpec(raw)]); } catch { /* no longer a valid sim */ } }
+  if (g.merged) store.set('sf.sims', out.map(x => x[0]));
   return out;
 }
+const saveSims = () => store.set('sf.sims', S.rawSims.slice(-8));
 const _saved = savedSims();
 const S = {
   setup: Object.assign(savedSetup(), { player: 'tour' }), // one player model
@@ -803,11 +805,15 @@ function showBuild() {
 }
 function renderSimList() {
   const l = $('#simList'); l.textContent = '';
-  S.sims.forEach((s, i) => { const b = el('button'); b.type = 'button'; b.append(el('span', 'pid', s.sport || 'Sim'), el('span', 'pn', s.title), el('span', 'muted', i === 0 ? 'Example, built with Claude' : simMeta(i) && simMeta(i).importedAt ? 'Imported' : 'Built with Claude')); b.onclick = () => go('sim-' + i); const li = el('li'); li.append(b); l.append(li); });
+  S.sims.forEach((s, i) => { const b = el('button'); b.type = 'button'; b.append(el('span', 'pid', s.sport || 'Sim'), el('span', 'pn', s.title), el('span', 'muted', i === 0 ? 'Example, built with Claude' : (simMeta(i) && simMeta(i).importedAt ? 'Imported' : 'Built with Claude') + (versionsOf(rawSim(i)).length > 1 ? ` · ${versionsOf(rawSim(i)).length} versions` : ''))); b.onclick = () => go('sim-' + i); const li = el('li'); li.append(b); l.append(li); });
 }
 let lastFail = null; // the last build that gave no usable sim, kept so its raw answer can be copied for debugging
-/** Ask Claude for a sim and store it, reporting progress in `st`. Resolves to {index} of the new sim, or {fail} (a failed-build export, or null) when nothing usable came back. */
-async function buildSim(q, st) {
+/**
+ * Ask Claude for a sim and store it, reporting progress in `st`. Resolves to {index} of the sim, or {fail} (a failed-build
+ * export, or null) when nothing usable came back. A request that already has a sim gets a new version of that sim, not a
+ * second copy: `into` names the sim being rebuilt, otherwise the one with the same request is found.
+ */
+async function buildSim(q, st, { into = null, how = 'again' } = {}) {
   const sample = await sampler(); if (!sample) { st.className = 'status'; st.textContent = 'Claude is not reachable from this view.'; return { fail: null }; }
   abortCtl = new AbortController();
   st.className = 'status'; st.textContent = 'Thinking… Claude is working out the biomechanics.';
@@ -820,9 +826,11 @@ async function buildSim(q, st) {
     raw = parseReply(reply);
     const clean = sanitizeSpec(raw);
     raw._meta = buildMeta({ request: q, prompt, asked, result, replyChars: reply.length });
-    S.rawSims.push(raw); store.set('sf.sims', S.rawSims.slice(-8));
-    S.sims.push(clean); st.textContent = `Built "${clean.title}".`;
-    renderSimList(); return { index: S.sims.length - 1 };
+    const key = simKey(raw); let i = into != null && S.sims[into] ? into : S.rawSims.findIndex(r => key != null && simKey(r) === key) + 1;
+    if (i > 0) { S.rawSims[i - 1] = withVersion(S.rawSims[i - 1], raw, how); S.sims[i] = clean; }
+    else { raw._meta.v = 1; raw._meta.how = 'build'; S.rawSims.push(raw); S.sims.push(clean); i = S.sims.length - 1; }
+    saveSims(); const vs = versionsOf(rawSim(i)); st.textContent = `Built "${clean.title}"${vs.length > 1 ? `, version ${vs.find(x => x.current).v} of this sim` : ''}.`;
+    renderSimList(); return { index: i };
   } catch (e) {
     st.className = e && e.code === 'refused' ? 'status' : 'status err';
     st.textContent = e && e.code === 'not_granted' ? 'Claude was not allowed for this page, so nothing was built.' : e && e.code === 'cancelled' ? 'Stopped.' : e && e.code === 'rate_limited' ? 'Claude is busy. Wait a minute and try again.' : e && e.code === 'invalid_json' ? 'Claude\'s answer was not a usable sim. Try again, or describe the motion more simply.' : (e && e.message) || 'Something went wrong building the sim.';
@@ -948,8 +956,10 @@ function showSim(i) {
   p.append(videoBox('sim-' + i));
   const exp = exportBox(i); p.append(exp);
   const c = simChat(); c.setKey('sim-' + i); p.insertBefore(c.el, p.children[s.summary ? 2 : 1] || null);
-  const again = i > 0 ? againBox(i) : null; // the example is fixed; a stored sim built with older instructions can be built again
+  const vall = i > 0 ? versionsOf(rawSim(i)) : [], latest = !vall.length || vall[vall.length - 1].current;
+  const again = i > 0 && latest ? againBox(i) : null; // the example is fixed; a stored sim built with older instructions can be built again (offered on its latest version only)
   if (again) p.insertBefore(again, p.children[1] || null); // say so up front: what looks wrong may already be fixed
+  const vers = i > 0 ? versionBox(i) : null; if (vers) p.insertBefore(vers, p.children[1] || null);
   p.append(simActions(exp));
 }
 /**
@@ -975,7 +985,7 @@ function simActions(exp) {
 /**
  * A stored sim never picks up later improvements to the build instructions, so when it was built with
  * instructions that differ from today's (or has no record of them) offer to build its request again.
- * The new answer is added beside the old one, so the two can be compared. Returns null for an up-to-date sim.
+ * The new answer becomes the sim's next version and the old one stays in its version list. Returns null for an up-to-date sim.
  */
 function againBox(i) {
   const m = simMeta(i) || {}, q = (typeof m.request === 'string' && m.request.trim()) || S.sims[i].title;
@@ -987,16 +997,42 @@ function againBox(i) {
   const b = el('button', 'btn', 'Rebuild with the latest instructions'), stop = el('button', 'btn', 'Stop'); b.type = stop.type = 'button'; stop.hidden = true;
   const st = el('div', 'status'); st.setAttribute('aria-live', 'polite');
   const row = el('div', 'btnrow'); row.append(b, stop);
-  box.append(row, el('p', 'note', `Request: "${q}". This sim stays in your list.`), st);
+  box.append(row, el('p', 'note', `Request: "${q}". The rebuild becomes the next version of this sim, and this one stays under Versions so you can switch back.`), st);
   sampler().then(sm => { if (!sm) { b.disabled = true; st.textContent = 'Building needs Claude, which isn\'t reachable from this view.'; } });
   b.onclick = async () => {
     b.disabled = true; stop.hidden = false;
-    const r = await buildSim(q, st);
+    const r = await buildSim(q, st, { into: i, how: 'rebuild' });
     b.disabled = false; stop.hidden = true;
-    if (r.index != null && route === 'sim-' + i) go('sim-' + r.index); // if the viewer has moved on, the new sim just waits in the list
+    if (r.index != null && route === 'sim-' + i) showSim(i); // if the viewer has moved on, the new version just waits in the sim
   };
   stop.onclick = () => abortCtl && abortCtl.abort();
   return box;
+}
+/**
+ * The versions of a sim: every rebuild, enhancement and chat change is kept, newest first, with when and how it
+ * was made and which model wrote it. Any version can be shown again; none is lost by switching. Null for a sim
+ * that has only ever had one version.
+ */
+let _versOpen = null; // the sim whose version list the viewer opened, so it stays open while they flip between versions
+const whenText = at => { const d = new Date(at); return at && !isNaN(d) ? d.toLocaleString([], { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' }) : ''; };
+function versionBox(i) {
+  const all = versionsOf(rawSim(i)); if (all.length < 2) return null;
+  const cur = all.find(x => x.current), d = el('details', 'vers'); d.open = _versOpen === i;
+  d.addEventListener('toggle', () => { _versOpen = d.open ? i : _versOpen === i ? null : _versOpen; });
+  const sum = el('summary'); sum.append(el('span', 'vn', `Version ${cur.v}`), el('span', 'muted', ` of ${all.length}${cur.v === all[all.length - 1].v ? ', the latest' : ''}. ${HOW[cur.how]}${whenText(cur.at) ? ', ' + whenText(cur.at) : ''}.`)); d.append(sum);
+  const ul = el('ul', 'verlist');
+  for (const x of [...all].reverse()) {
+    const b = el('button'); b.type = 'button'; if (x.current) { b.className = 'on'; b.setAttribute('aria-current', 'true'); }
+    b.append(el('span', 'pid', 'v' + x.v), el('span', 'pn', HOW[x.how]), el('span', 'muted', [whenText(x.at), versionModel(x.meta), x.current ? 'showing' : ''].filter(Boolean).join(' · ')));
+    b.onclick = () => {
+      if (x.current) return; const next = showVersion(rawSim(i), x.v); if (!next) return;
+      let clean; try { clean = sanitizeSpec(next); } catch { b.lastChild.textContent = 'This version can no longer be played.'; return; }
+      S.rawSims[i - 1] = next; S.sims[i] = clean; saveSims(); _versOpen = i; renderSimList(); showSim(i);
+    };
+    const li = el('li'); li.append(b); ul.append(li);
+  }
+  d.append(ul, el('p', 'note', 'Each rebuild, enhancement or chat change adds a version here. Pick one to show it; the others stay.'));
+  return d;
 }
 
 // ---------- export / import (debugging a sim that looks wrong) ----------
@@ -1042,7 +1078,7 @@ function importSim(text) {
   const st = $('#impStatus');
   try {
     const { raw, view } = unpackSim(text); const clean = sanitizeSpec(raw);
-    S.rawSims.push(raw); store.set('sf.sims', S.rawSims.slice(-8)); S.sims.push(clean);
+    S.rawSims.push(raw); saveSims(); S.sims.push(clean);
     st.className = 'status'; st.textContent = `Loaded "${clean.title}".`; $('#impText').value = '';
     renderSimList(); S.openView = view; go('sim-' + (S.sims.length - 1));
   } catch (e) { st.className = 'status err'; st.textContent = e.code === 'refused' ? 'That file holds a declined request, not a sim.' : e.message; }
@@ -1098,7 +1134,7 @@ function setSim(i, raw) {
   const clean = sanitizeSpec(raw);
   if (i === 0) { S.rawSims.push(raw); S.sims.push(clean); i = S.sims.length - 1; }
   else { S.rawSims[i - 1] = raw; S.sims[i] = clean; }
-  store.set('sf.sims', S.rawSims.slice(-8));
+  saveSims(); renderSimList();
   return i;
 }
 function simChat() {
@@ -1109,10 +1145,12 @@ function simChat() {
       const i = curSim(); if (i == null) return { ok: false, error: 'no sim open' };
       const prev = rawSim(i), pm = simMeta(i);
       if (raw && typeof raw === 'object') raw._meta = { ...(pm || {}), chatEdits: ((pm && pm.chatEdits) || 0) + 1, editedAt: new Date().toISOString(), ...(how ? { lastEdit: modelRecord(how, how) } : {}) }; // keep how it was built, and say chat has changed it since
+      if (raw && typeof raw === 'object' && i > 0) raw = withVersion(prev, raw, how && how.deep ? 'enhance' : 'chat'); // a chat rebuild is the sim's next version; the one it replaced stays in the version list
+      else if (raw && typeof raw === 'object') Object.assign(raw._meta, { v: 1, how: how && how.deep ? 'enhance' : 'chat' }); // made from the built-in example: a sim of its own
       let ni; try { ni = setSim(i, raw); } catch (e) { return { ok: false, error: e.message }; }
       _simChat.key = 'sim-' + ni; // keep the conversation going on the rebuilt sim
       if (ni !== i) go('sim-' + ni); else showSim(i);
-      return { ok: true, undo: ni === i ? () => { setSim(i, prev); _simChat.key = 'sim-' + i; showSim(i); } : () => { S.rawSims.pop(); S.sims.pop(); store.set('sf.sims', S.rawSims.slice(-8)); _simChat.key = 'sim-0'; go('sim-0'); } };
+      return { ok: true, undo: ni === i ? () => { setSim(i, prev); _simChat.key = 'sim-' + i; showSim(i); } : () => { S.rawSims.pop(); S.sims.pop(); saveSims(); renderSimList(); _simChat.key = 'sim-0'; go('sim-0'); } };
     } });
   return _simChat;
 }

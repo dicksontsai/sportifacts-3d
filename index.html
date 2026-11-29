@@ -332,6 +332,18 @@ details.io>summary{cursor:pointer;font-weight:700;color:var(--click);width:fit-c
 .iobody{display:flex;flex-direction:column;gap:10px;padding-top:8px}
 details.io textarea{font:12px/1.4 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;min-height:0}
 details.io .btn{padding:9px 14px;font-size:15px}
+details.vers{border:1px solid var(--line);border-radius:12px;padding:8px 12px;background:var(--panel2)}
+details.vers>summary{cursor:pointer;font-size:14px;padding:2px 0}
+details.vers[open]>summary{margin-bottom:8px}
+details.vers .vn{font-weight:700;color:var(--click)}
+details.vers .note{margin:0}
+.verlist{list-style:none;margin:0 0 8px;padding:0;display:flex;flex-direction:column;gap:6px}
+.verlist button{width:100%;display:grid;grid-template-columns:34px 1fr;gap:2px 8px;align-items:baseline;text-align:left;border:1px solid var(--line);background:var(--panel);border-radius:10px;padding:8px 10px;cursor:pointer;font-size:15px;color:inherit}
+.verlist .pid{font-weight:700;grid-row:span 2}
+.verlist .pn{font-weight:600}
+.verlist .muted{grid-column:2;font-size:13px}
+.verlist button.on{border-color:var(--cta);box-shadow:inset 3px 0 0 var(--cta);cursor:default}
+.verlist button:not(.on):hover{border-color:var(--click)}
 .again{display:flex;flex-direction:column;gap:8px;border-top:1px solid var(--line);padding-top:12px}
 .again.stale{border:1px solid var(--warn);background:var(--warn-soft);border-radius:12px;padding:12px}
 .again.stale .note{color:var(--ink)}
