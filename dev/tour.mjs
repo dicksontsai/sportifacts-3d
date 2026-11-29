@@ -2,7 +2,7 @@
 // the setup screen from each camera, each tab of the swing screen, every position page, and each camera at the top
 // of the swing and at impact. Whole-screen pictures, so cut-off text, overlaps and odd first views show up.
 // usage: node dev/tour.mjs <outdir> ["label|setupJSON" ...]      (needs local.html: node dev/build-local.mjs)
-//   PHONE=1 tours on a phone-sized screen. Writes <label>-tour.png and lists page errors and sideways overflow.
+//   PHONE=1 tours on a phone-sized screen. DARK=1 tours with the dark colours. Writes <label>-tour.png and lists page errors and sideways overflow.
 import { createRequire } from 'module'; const { chromium, devices } = createRequire(import.meta.url)('playwright');
 import http from 'http'; import fs from 'fs'; import path from 'path'; import { execFileSync } from 'child_process';
 const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
@@ -17,7 +17,7 @@ const b = await chromium.launch({ args: ['--use-gl=angle', '--use-angle=swiftsha
 fs.mkdirSync(out, { recursive: true });
 for (const [label, over] of cases) {
   const setup = { club: '7i', terrain: 'fairway', slope: 'flat', sev: 2, player: 'tour', shape: 'straight', traj: 'normal', swing: 'full', ...over };
-  const ctx = await b.newContext(phone ? { ...devices['iPhone 13'], deviceScaleFactor: 1 } : { viewport: { width: 1280, height: 860 } });
+  const ctx = await b.newContext({ ...(phone ? { ...devices['iPhone 13'], deviceScaleFactor: 1 } : { viewport: { width: 1280, height: 860 } }), colorScheme: process.env.DARK ? 'dark' : 'light' });
   const pg = await ctx.newPage(); const errs = [], wide = [];
   pg.on('pageerror', e => errs.push(e.message)); pg.on('console', m => { if (m.type() === 'error') errs.push(m.text()); });
   await pg.addInitScript(s => { localStorage.setItem('sf.setup', s); }, JSON.stringify(setup));
