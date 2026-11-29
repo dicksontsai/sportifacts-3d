@@ -1,0 +1,321 @@
+{
+ "title": "Tool tip test (rake)",
+ "sport": "Engine test",
+ "summary": "Engine test: a rake whose head follows keyed ground positions while the hands follow it.",
+ "duration": 2,
+ "environment": {
+  "surface": "grass"
+ },
+ "figure": {
+  "shirt": "#2E7D32",
+  "pants": "#455A64",
+  "cap": false
+ },
+ "props": [
+  {
+   "type": "rake",
+   "attach": "handR",
+   "length": 1.6,
+   "color": "#8D6E63",
+   "grip": 0.5,
+   "tip": [
+    {
+     "t": 0,
+     "pos": [
+      0.15,
+      0.3,
+      1.0
+     ]
+    },
+    {
+     "t": 0.5,
+     "pos": [
+      0.15,
+      0.02,
+      1.1
+     ]
+    },
+    {
+     "t": 1.4,
+     "pos": [
+      0.15,
+      0.02,
+      0.45
+     ]
+    },
+    {
+     "t": 1.7,
+     "pos": [
+      0.15,
+      0.25,
+      0.6
+     ]
+    },
+    {
+     "t": 2,
+     "pos": [
+      0.15,
+      0.3,
+      1.0
+     ]
+    }
+   ]
+  }
+ ],
+ "contacts": [
+  {
+   "hand": "handL",
+   "on": "prop",
+   "from": 0,
+   "to": 2
+  }
+ ],
+ "plants": [
+  {
+   "foot": "L",
+   "pos": [
+    0.12,
+    0.3
+   ],
+   "from": 0,
+   "to": 2
+  },
+  {
+   "foot": "R",
+   "pos": [
+    -0.14,
+    -0.3
+   ],
+   "from": 0,
+   "to": 2
+  }
+ ],
+ "keyframes": [
+  {
+   "t": 0,
+   "root": [
+    0,
+    0.9,
+    0.05
+   ],
+   "yaw": 0,
+   "joints": {
+    "spine": [
+     12,
+     0,
+     0
+    ],
+    "chest": [
+     8,
+     0,
+     0
+    ],
+    "shoulderR": [
+     -10,
+     10,
+     0
+    ],
+    "elbowR": [
+     115,
+     0,
+     0
+    ],
+    "shoulderL": [
+     45,
+     0,
+     -20
+    ],
+    "elbowL": [
+     35,
+     0,
+     0
+    ],
+    "kneeL": [
+     25,
+     0,
+     0
+    ],
+    "kneeR": [
+     15,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "t": 0.5,
+   "root": [
+    0,
+    0.89,
+    0.1
+   ],
+   "yaw": 0,
+   "joints": {
+    "spine": [
+     16,
+     0,
+     0
+    ],
+    "chest": [
+     10,
+     0,
+     0
+    ],
+    "shoulderR": [
+     0,
+     10,
+     0
+    ],
+    "elbowR": [
+     110,
+     0,
+     0
+    ],
+    "shoulderL": [
+     55,
+     0,
+     -20
+    ],
+    "elbowL": [
+     25,
+     0,
+     0
+    ],
+    "kneeL": [
+     30,
+     0,
+     0
+    ],
+    "kneeR": [
+     15,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "t": 1.4,
+   "root": [
+    0,
+    0.9,
+    -0.08
+   ],
+   "yaw": 0,
+   "joints": {
+    "spine": [
+     8,
+     0,
+     0
+    ],
+    "chest": [
+     5,
+     0,
+     0
+    ],
+    "shoulderR": [
+     -35,
+     12,
+     0
+    ],
+    "elbowR": [
+     125,
+     0,
+     0
+    ],
+    "shoulderL": [
+     30,
+     0,
+     -25
+    ],
+    "elbowL": [
+     55,
+     0,
+     0
+    ],
+    "kneeL": [
+     18,
+     0,
+     0
+    ],
+    "kneeR": [
+     28,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "t": 2,
+   "root": [
+    0,
+    0.9,
+    0.05
+   ],
+   "yaw": 0,
+   "joints": {
+    "spine": [
+     12,
+     0,
+     0
+    ],
+    "chest": [
+     8,
+     0,
+     0
+    ],
+    "shoulderR": [
+     -10,
+     10,
+     0
+    ],
+    "elbowR": [
+     115,
+     0,
+     0
+    ],
+    "shoulderL": [
+     45,
+     0,
+     -20
+    ],
+    "elbowL": [
+     35,
+     0,
+     0
+    ],
+    "kneeL": [
+     25,
+     0,
+     0
+    ],
+    "kneeR": [
+     15,
+     0,
+     0
+    ]
+   }
+  }
+ ],
+ "moments": [
+  {
+   "t": 0.5,
+   "label": "Set",
+   "note": "Test"
+  },
+  {
+   "t": 1.4,
+   "label": "End of pull",
+   "note": "Test"
+  }
+ ],
+ "camera": {
+  "target": [
+   0,
+   1,
+   0.4
+  ],
+  "distance": 5,
+  "view": "right"
+ },
+ "sources": []
+}
