@@ -216,18 +216,19 @@ export function buildSwing(setup, fig) {
     const p8 = V(0.34, hA.y + 0.10, hA.z - 0.08), p9 = V(0.52, -0.02, -0.14);
     const g = Math.max(0, Math.min(1, (F - 0.45) / 0.5)); // 0 = held-off punch finish, 1 = full finish
     const p10 = V(0.42, -0.04, -0.22).lerp(V(-0.02, 0.12, -0.26), g), c10 = V(0, 0.95, -0.3).lerp(V(-0.5, -0.35, 0.8), g);
-    const fin = { ...hands(p10, -150 * g - 100), ...shaft(c10.x, c10.y, c10.z, -200 - 110 * g), hip: 95 * hq * (0.7 + 0.3 * F), chest: 125 * F, sway: 0.2 * hq * F, side: -4, lift: Math.max(-0.02, kneeDrop - 0.03) * g, tauK: 0.4 + 0.6 * (1 - F) * 0.5, look: 1, heel: 84 * F, footYaw: 72 * F, drag: 0.15 * F };
+    const fin = { ...hands(p10, -150 * g - 100), ...shaft(c10.x, c10.y, c10.z, -200 - 110 * g), hip: 95 * hq * (0.7 + 0.3 * F), chest: 125 * F, sway: 0.2 * hq * F, side: -4, lift: Math.max(-0.02, kneeDrop - 0.03) * g, tauK: 0.4 + 0.6 * (1 - F) * 0.5, look: 1, heel: 84 * F, footYaw: 72 * F, drag: 0 };
+    const settle = (0.016 + (P.ground === 'above' ? 0.0012 * P.deg : 0)) * L; // the hips settle a touch going back, which keeps some flex in the trail knee (more with the ball above the feet, where the stance is taller)
     keys = [
       { t: 0, phiA: A0.phiA, phiC: A0.phiC, beta: A0.beta, delta: delta0, a: A0.a, hip: 0, chest: 0, sway: 0, side: sA, lift: 0, tauK: 1, look: 0, heel: 0, footYaw: 0, drag: 0, rL: A0.rL, wL: 1, wB: 0 },
       { t: t1, phiA: A0.phiA, phiC: A0.phiC, beta: A0.beta, delta: delta0, a: A0.a, hip: 0, chest: 0, sway: 0, side: sA, lift: 0, tauK: 1, look: 0, heel: 0, footYaw: 0, rL: A0.rL },
       { t: t1 + Tb * 0.32, rL: REACH, ...hands(p2, 30), ...shaft(-1, 0.02 + P.steep * 0.01, 0.04, 90), hip: -12 * hq, chest: -36 * L, sway: -0.012 * hq, side: sA * 0.8 },
-      { t: t1 + Tb * 0.6, ...hands(p3, 80), ...shaft(-0.10, 0.85, -0.52 + P.steep * 0.01, 175), hip: -28 * hq * L, chest: -70 * L, sway: -0.022 * hq, side: sA * 0.55 },
-      { t: t4, ...hands(p4, 140), ...shaft(Math.cos(sig), Math.sin(sig), 0.02, 250), hip: -44 * hq * L, chest: -92 * L, sway: -0.025 * hq, side: sA * 0.45, lift: 0.0 },
+      { t: t1 + Tb * 0.6, ...hands(p3, 80), ...shaft(-0.10, 0.85, -0.52 + P.steep * 0.01, 175), hip: -28 * hq * L, chest: -70 * L, sway: -0.022 * hq, side: sA * 0.55, lift: -settle * 0.5 },
+      { t: t4, ...hands(p4, 140), ...shaft(Math.cos(sig), Math.sin(sig), 0.02, 250), hip: -44 * hq * L, chest: -92 * L, sway: -0.025 * hq, side: sA * 0.45, lift: -settle },
       { t: t4 + Td * 0.45, ...hands(p5, 100), ...shaft(0.35, 0.80, -0.48, 200), hip: -12 * hq, chest: -50 * L, sway: sway * 0.45 * hq, side: sA * 0.6, lift: -0.012 },
       { t: t4 + Td * 0.8, ...hands(p6, 40), ...shaft(-1, 0.0, -0.10, 95), hip: 16 * hq, chest: -16, sway: sway * 0.8 * hq, side: sI - 1, lift: -0.008, heel: 4 },
       { t: t7, phiA: I.phiA, phiC: I.phiC, beta: I.beta, delta: deltaI, a: I.a, hip: impactPose.hip, chest: impactPose.chest, sway: impactPose.sway, side: sI, lift: impactPose.lift, tauK: impactPose.tauK, look: 0, heel: 14, rL: I.rL },
-      { t: t7 + Td * 0.15, rL: REACH, wB: 1, ...hands(p8, -40), ...shaft(1, 0.02, -0.10, -92), hip: 54 * hq, chest: 52, sway: sway * 1.1 * hq, side: sI - 1, lift: 0.01, tauK: 0.96, look: 0, heel: 30, footYaw: 8 * F, drag: 0.03 * F },
-      { t: t7 + Td * 0.38, wL: 0, wB: 0, ...hands(p9, -95), ...shaft(0.15, 0.85, -0.5, -178), hip: 66 * hq, chest: 84 * F, sway: sway * 1.3 * hq, side: sA * 0.3, lift: 0.015, tauK: 0.8, look: 0.3, heel: 62 * F, footYaw: 40 * F, drag: 0.1 * F },
+      { t: t7 + Td * 0.15, rL: REACH, wB: 1, ...hands(p8, -40), ...shaft(1, 0.02, -0.10, -92), hip: 54 * hq, chest: 52, sway: sway * 1.1 * hq, side: sI - 1, lift: 0.01, tauK: 0.96, look: 0, heel: 30, footYaw: 8 * F, drag: 0 },
+      { t: t7 + Td * 0.38, wL: 0, wB: 0, ...hands(p9, -95), ...shaft(0.15, 0.85, -0.5, -178), hip: 66 * hq, chest: 84 * F, sway: sway * 1.3 * hq, side: sA * 0.3, lift: 0.015, tauK: 0.8, look: 0.3, heel: 62 * F, footYaw: 40 * F, drag: 0 },
       { t: t7 + Td + 0.75, ...fin },
       { t: t7 + Td + 3.2, ...fin },
     ];
@@ -277,7 +278,11 @@ export function buildSwing(setup, fig) {
 }
 
 /** Pose the body (no arms) for channel values s. Root is the rig-frame stance. */
-const _q = [0, 1, 2, 3].map(() => new THREE.Quaternion()), AX = V(1, 0, 0), AY = V(0, 1, 0), AZ = V(0, 0, 1);
+const _q = [0, 1, 2, 3].map(() => new THREE.Quaternion()), AX = V(1, 0, 0), AY = V(0, 1, 0), AZ = V(0, 0, 1), _ax = V();
+// The hips turn on a flatter plane than the shoulders: the pelvis is tipped forward about half as much as the spine,
+// so it turns about an axis part of the way from the spine to vertical. (Turned about the spine itself, the lead hip
+// dropped and the lead knee kicked far across going back, and the trail leg locked straight.) Our own estimate.
+const PELVIS_AXIS = 0.5;
 export function applyBody(fig, P, s, dz, k) {
   const j = fig.j;
   fig.root.position.set(-P.ballPos, groundAt(P, -dz), -dz);
@@ -286,12 +291,12 @@ export function applyBody(fig, P, s, dz, k) {
   const tk = s.tauK ?? 1, hip = (s.hip || 0) * D2R, chest = (s.chest || 0) * D2R, side = (s.side || 0) * D2R;
   j.torso.quaternion.setFromAxisAngle(AZ, side * 0.55).multiply(_q[0].setFromAxisAngle(AX, k.tauP * tk * D2R)); // lean away from the target, then hinge forward: the trail shoulder drops, it does not swing back
   j.shoulderR.position.set(-DIMS.shX, DIMS.shY, -0.01); j.shoulderL.position.set(DIMS.shX, DIMS.shY, -0.01); // undo last frame's protraction
-  j.pelvis.rotation.set(0, hip, 0);
+  j.pelvis.quaternion.setFromAxisAngle(_ax.copy(AY).applyAxisAngle(AX, -k.tauP * tk * D2R * PELVIS_AXIS), hip);
   // The spine keeps its bend toward the ball while the body turns around it: each segment's
   // forward and side bend is set in the stance frame, and only the twist rides on the turn. (Bending
   // each segment in its own turned frame would swing the head a hand's width off the ball.)
   const mid = hip + (chest - hip) * 0.4, bend = k.tauS * tk * 0.5 * D2R;
-  const seg = (g, before, sideK, after) => g.quaternion.copy(_q[0].setFromAxisAngle(AY, -before)).multiply(_q[2].setFromAxisAngle(AZ, side * sideK)).multiply(_q[1].setFromAxisAngle(AX, bend)).multiply(_q[3].setFromAxisAngle(AY, after));
+  const seg = (g, before, sideK, after) => g.quaternion.copy(before === hip ? _q[0].copy(j.pelvis.quaternion).invert() : _q[0].setFromAxisAngle(AY, -before)).multiply(_q[2].setFromAxisAngle(AZ, side * sideK)).multiply(_q[1].setFromAxisAngle(AX, bend)).multiply(_q[3].setFromAxisAngle(AY, after));
   seg(j.spine, hip, 0.2, mid); seg(j.chest, mid, 0.25, chest);
 }
 export function groundAt(P, z) {
@@ -359,13 +364,17 @@ export function poseAt(sw, fig, t, lookTarget) {
   const ankleL = footL.clone().add(V(0, ah, 0));
   const heel = (s.heel || 0) * D2R;
   const fwdR = V(Math.sin(-flareR), 0, Math.cos(flareR)); // trail foot forward dir (rig)
-  const toeBall = footR.clone().add(fwdR.clone().multiplyScalar(0.15));
+  // the trail foot turns about the ball of the foot: the toe stays where it stood at address and the heel lifts and swings round it
+  const flare0 = 8 * D2R - fo, toeBall = footR.clone().add(V(Math.sin(-flare0), 0, Math.cos(flare0)).multiplyScalar(0.15));
   const ankleR = toeBall.clone().add(V(0, ah, 0).sub(fwdR.clone().multiplyScalar(0.15)).applyAxisAngle(V().crossVectors(V(0, 1, 0), fwdR).normalize(), heel));
   const pelvisQ = fig.j.pelvis.getWorldQuaternion(new THREE.Quaternion());
   const fwdPelvis = V(0, 0, 1).applyQuaternion(pelvisQ);
-  fig.ik('leg', 'L', W(ankleL), fwdPelvis.clone().add(V(0.25, 0, 0).applyMatrix4(new THREE.Matrix4().extractRotation(toWorld))));
-  fig.ik('leg', 'R', W(ankleR), fwdPelvis.clone().add(V(0.35, 0, 0).applyMatrix4(new THREE.Matrix4().extractRotation(toWorld))));
   const rotW = new THREE.Matrix4().extractRotation(toWorld);
+  // A knee is a hinge, so it points mostly where its foot points and only partly follows the turning hips. (Pointing it
+  // with the hips swung the lead knee a hand's width across toward the trail leg going back.)
+  const KNEE_FOOT = 0.6, pole = fwdFoot => fwdPelvis.clone().multiplyScalar(1 - KNEE_FOOT).add(fwdFoot.clone().applyMatrix4(rotW).multiplyScalar(KNEE_FOOT));
+  fig.ik('leg', 'L', W(ankleL), pole(V(Math.sin(flareL), 0, Math.cos(flareL))));
+  fig.ik('leg', 'R', W(ankleR), pole(fwdR));
   const footBasis = (grp, fwd, tilt) => {
     let z = fwd.clone().applyMatrix4(rotW).normalize();
     let up = V(0, 1, 0).applyMatrix4(rotW);
