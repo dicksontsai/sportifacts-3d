@@ -57,8 +57,7 @@ export class GolfScene {
     }
     // the shot itself (a chance roll)
     const r = rng(seed);
-    this.shot = playShot({ ...setup, aim: P.putt ? 0 : P.aim - P.stanceOpen * 0 }, r);
-    if (P.putt) this.shot = playShot(setup, r);
+    this.shot = playShot({ ...setup, aim: P.aim }, r);
     this.impactT = sw.impactT;
     const flightEnd = this.impactT + this.shot.restT;
     this.duration = Math.max(sw.swingEnd + 0.4, flightEnd + 0.8);
@@ -66,7 +65,7 @@ export class GolfScene {
     this.buildOverlays();
     // impact effects
     const brush = P.part && P.part.id !== 'half'; // a chip or pitch brushes the grass; it does not take a divot
-    const kind = brush ? null : setup.terrain === 'gsbunker' || setup.terrain === 'fwbunker' ? 'sand' : (club.type === 'iron' || club.type === 'wedge' || club.type === 'hybrid') && !['tee', 'green', 'hardpan'].includes(setup.terrain) ? 'turf' : null;
+    const kind = brush ? null : setup.terrain === 'gsbunker' || setup.terrain === 'fwbunker' ? 'sand' : (club.type === 'iron' || club.type === 'wedge' || club.type === 'hybrid') && !['tee', 'hardpan'].includes(setup.terrain) ? 'turf' : null;
     this.spray = kind ? makeSpray(kind) : null;
     if (this.spray) { this.spray.position.copy(this.ballStart).setY(this.ballStart.y - sw.lieY + 0.002); this.spray.rotation.y = this.rig.rotation.y; this.root.add(this.spray); }
     if (kind === 'turf') {
@@ -80,12 +79,11 @@ export class GolfScene {
   setPresets() {
     const z0 = -this.sw.dz;
     const toW = (x, y, z) => V(x, y, z).applyMatrix4(this.rig.matrixWorld).toArray();
-    const putt = this.sw.P.putt;
     this.stage.setPresets({
       face: { label: 'Face-on', pos: toW(0.15, 1.2, z0 + 3.9), target: toW(0, 0.85, z0 * 0.7) },
       dtl: { label: 'Down the line', pos: toW(-4.6, 1.45, z0 * 0.55), target: toW(1.0, 0.85, z0 * 0.55) },
       target: { label: 'From the target', pos: toW(4.4, 1.35, z0), target: toW(0, 0.9, z0) },
-      overhead: { label: 'Overhead', pos: toW(0.01, putt ? 4.2 : 5.4, z0 * 0.6), target: toW(0, 0, z0 * 0.6) },
+      overhead: { label: 'Overhead', pos: toW(0.01, 5.4, z0 * 0.6), target: toW(0, 0, z0 * 0.6) },
       impact: { label: 'Impact cam', pos: toW(0.55, 0.16, 0.9), target: toW(-0.05, 0.06, -0.1) },
     });
   }
@@ -125,7 +123,7 @@ export class GolfScene {
     const bp = mesh(new THREE.CylinderGeometry(0.005, 0.005, 0.5, 8), mat(0xf4f4f4, { rough: 0.6 }), { cast: false }); bp.rotation.x = Math.PI / 2; bp.position.set(0, 0.012, -sw.dz + 0.42); body.add(bp);
     this.rig.add(body); this.bodyLine = body;
   }
-  flightToWorld(p) { return V(this.ballStart.x + p.x, (this.sw.P.putt ? this.ballStart.y : 0.0213) + p.y + (this.sw.P.putt ? 0 : Math.max(0, (this.ballStart.y - 0.0213) * (1 - Math.min(1, p.t * 4)))), this.ballStart.z + p.z); }
+  flightToWorld(p) { return V(this.ballStart.x + p.x, 0.0213 + p.y + Math.max(0, (this.ballStart.y - 0.0213) * (1 - Math.min(1, p.t * 4))), this.ballStart.z + p.z); }
   ballAt(t) {
     if (t < this.impactT) return this.ballStart.clone();
     const tt = t - this.impactT, pts = this.shot.pts;
@@ -162,26 +160,24 @@ export class GolfScene {
     const now = performance.now(), dt = Math.min(0.1, (now - (this._camT || now)) / 1000); this._camT = now;
     const k = this.snapCam ? 1 : 1 - Math.exp(-dt * 9); this.snapCam = false;
     if (s <= 0) { this.stage.place(fp, ft, k); return; }
-    const putt = this.sw.P.putt;
     // Follow from behind, sitting on the line from the tee through the ball, so a straight
     // shot draws a straight tracer. A camera off that line sees the near part of the tracer
     // sweep across the screen, which reads as the ball curving.
     const cx = -6 + ball.x * 0.72, onLine = Math.abs(ball.x) > 0.5 ? ball.z * cx / ball.x : 0;
-    const fol = putt ? V(ball.x - 2.8, 1.3, ball.z - 1.2) : V(cx, 2.2 + ball.y * 0.35, onLine);
-    const ftar = putt ? ball.clone() : V(ball.x, ball.y * 0.8, ball.z);
+    const fol = V(cx, 2.2 + ball.y * 0.35, onLine);
+    const ftar = V(ball.x, ball.y * 0.8, ball.z);
     const p = fp.clone().lerp(fol, s);
-    if (!putt) p.z = fp.z + (fol.z - fp.z) * smooth(this.impactT + 0.2, this.impactT + 0.75, t); // get behind the line first, then pull back
+    p.z = fp.z + (fol.z - fp.z) * smooth(this.impactT + 0.2, this.impactT + 0.75, t); // get behind the line first, then pull back
     this.stage.place(p, ft.lerp(ftar, s), k);
   }
   marks() {
     const sw = this.sw, ms = sw.marks.map(m => ({ t: m.t, label: m.label || m.name, short: m.id === 'top' ? 'Top' : (['P1', 'P4', 'P7', 'P10'].includes(m.id) && m.short) || m.id, kind: ['P1', 'P4', 'P7', 'P10', 'top'].includes(m.id) ? 'major' : 'minor', id: m.id, note: m.note }));
-    if (!sw.P.putt) ms.push({ t: this.impactT + this.shot.landT, label: 'Ball lands', short: 'Lands', kind: 'major', id: 'land' });
+    ms.push({ t: this.impactT + this.shot.landT, label: 'Ball lands', short: 'Lands', kind: 'major', id: 'land' });
     ms.push({ t: this.impactT + this.shot.restT, label: this.shot.holed ? 'In the hole' : 'Ball stops', short: this.shot.holed ? 'Holed' : 'Stops', kind: 'major', id: 'rest' });
     return ms;
   }
   warp() {
     const sw = this.sw, t1 = sw.keys[1].t, ti = this.impactT, fin = sw.swingEnd, end = this.duration;
-    if (sw.P.putt) return [[0, 0], [t1, 0.08], [ti, 0.45], [end, 1]];
     const land = ti + this.shot.landT;
     return [[0, 0], [t1, 0.06], [ti, 0.5], [fin, 0.68], [Math.max(fin + 0.1, land), 0.84], [Math.max(fin + 0.2, end), 1]];
   }

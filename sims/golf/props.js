@@ -32,10 +32,6 @@ export function makeClub(club) {
   } else if (club.type === 'hybrid') {
     const body = mesh(new THREE.SphereGeometry(1, 24, 16), black); body.scale.set(0.05, 0.024, 0.04); body.position.set(-0.048, 0.024, -0.035); head.add(body);
     const fp = mesh(new RoundedBox(0.085, 0.04, 0.006), face); fp.position.set(-0.048, 0.024, 0); lofted.add(fp);
-  } else if (club.type === 'putter') {
-    const blade = mesh(new RoundedBox(0.11, 0.026, 0.028, 0.006), chrome); blade.position.set(-0.06, 0.014, -0.014); head.add(blade);
-    const line = mesh(new THREE.BoxGeometry(0.002, 0.001, 0.02), mat(0xffffff)); line.position.set(-0.06, 0.0275, -0.015); head.add(line);
-    const neck = mesh(new THREE.CylinderGeometry(0.004, 0.004, 0.05, 8), chrome); neck.position.set(-0.004, 0.035, -0.01); head.add(neck);
   } else {
     const wedge = club.type === 'wedge';
     const w = wedge ? 0.078 : 0.074, h = wedge ? 0.05 : 0.042;
@@ -79,7 +75,7 @@ export function buildCourse(setup, lay, plan) {
   // painting over the last whatever the depth buffer says; everything else still depth-tests against them.
   const layer = (m, order) => { m.material = m.material.clone(); m.material.depthFunc = THREE.AlwaysDepth; m.renderOrder = order; return m; };
   const base = layer(mesh(new THREE.PlaneGeometry(1400, 1400), roughM, { cast: false, receive: true }), -60); base.rotation.x = -Math.PI / 2; base.position.set(200, -0.03, 0); G.add(base);
-  const fwW = lay.kind === 'putt' ? 60 : (lay.fairwayHalf || 16 * YD) * 2;
+  const fwW = (lay.fairwayHalf || 16 * YD) * 2;
   const fwTex = grassTexture('#69a845', '#5c9a3b', 14, 0.04); fwTex.wrapS = fwTex.wrapT = THREE.RepeatWrapping; fwTex.repeat.set(far / 12, 1);
   const fw = layer(mesh(new THREE.PlaneGeometry(far, fwW), new THREE.MeshStandardMaterial({ map: fwTex, roughness: 0.95 }), { cast: false, receive: true }), -50);
   fw.rotation.x = -Math.PI / 2; fw.position.set(far / 2 - 30, -0.02, 0); G.add(fw);
@@ -115,7 +111,6 @@ export function buildCourse(setup, lay, plan) {
   }
   if (lay.kind === 'fairway') { const tgt = mesh(new THREE.CylinderGeometry(0.05, 0.05, 3, 8), mat(0xe8b21e)); tgt.position.set(lay.pin, 1.5, 0); G.add(tgt); flagPos = V(lay.pin, 0, 0); }
   if (lay.kind === 'bunker') { addGreen(lay.pin, lay.greenR * 1.2, lay.greenR); addFlag(lay.pin); }
-  if (lay.kind === 'putt') { addGreen(Math.max(lay.pin * 0.6, 3), Math.max(16, lay.pin + 6), 14); addFlag(lay.pin); }
 
   // local patch under the golfer and ball (tilted for slopes)
   const local = new THREE.Group(); G.add(local);
@@ -128,9 +123,8 @@ export function buildCourse(setup, lay, plan) {
     fwbunker: mat(0xe3d3a5, { rough: 1 }), gsbunker: mat(0xe6d6a8, { rough: 1 }),
     divot: new THREE.MeshStandardMaterial({ map: grassTexture('#69a845', '#5c9a3b', 6, 0.04), roughness: 0.95 }),
     hardpan: new THREE.MeshStandardMaterial({ map: dirtTexture(), roughness: 1 }),
-    green: greenM,
   }[t];
-  const patch = mesh(new THREE.CircleGeometry(lay.patchR || (t === 'green' ? 9 : 4.5), 64), patchM, { cast: false, receive: true });
+  const patch = mesh(new THREE.CircleGeometry(lay.patchR || 4.5, 64), patchM, { cast: false, receive: true });
   patch.rotation.x = -Math.PI / 2; patch.position.y = 0.0; local.add(patch);
   if (t === 'fwbunker' || t === 'gsbunker') {
     const lip = mesh(new THREE.TorusGeometry(4.5, 0.25, 8, 60), mat(0x4f8a35, { rough: 1 }), { cast: false, receive: true }); lip.rotation.x = -Math.PI / 2; lip.position.y = 0.05; local.add(lip);

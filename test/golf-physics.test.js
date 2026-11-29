@@ -17,13 +17,6 @@ check('Driver fairways %', odds({ club: 'D', terrain: 'tee', slope: 'flat', sev:
 check('7i proximity ft', odds({ club: '7i', terrain: 'fairway', slope: 'flat', sev: 1, player: 'tour' }, 300).avgProx / 0.3048, 18, 36);
 check('Uphill 7i carry loss yd', (expected({ club: '7i', terrain: 'fairway', slope: 'flat', sev: 2, player: 'tour' }).carry - expected({ club: '7i', terrain: 'fairway', slope: 'up', sev: 2, player: 'tour' }).carry) / YD, 4, 25);
 check('Deep rough flyer %', odds({ club: '7i', terrain: 'rough', slope: 'flat', sev: 1, player: 'tour' }, 300).flyer, 10, 40);
-for (const [ft, lo, hi] of [[5, 68, 86], [10, 32, 48], [20, 9, 21], [40, 1, 8]]) check(`${ft} ft putts made %`, odds({ club: 'P', terrain: 'green', slope: 'flat', sev: 1, player: 'tour', puttFt: ft }, 250).made, lo, hi);
-for (const [ft, lo, hi] of [[5, 40, 60], [10, 12, 27]]) check(`15 handicap ${ft} ft putts made %`, odds({ club: 'P', terrain: 'green', slope: 'flat', sev: 1, player: 'mid', puttFt: ft }, 250).made, lo, hi);
-{ // sloped putts: uphill stays near the flat rate, downhill drops a little less often than uphill
-  const made = (slope, sev) => odds({ club: 'P', terrain: 'green', slope, sev, player: 'tour', puttFt: 5 }, 800).made;
-  check('Uphill 5 ft putts made %', made('up', 2), 68, 84); check('Downhill 5 ft putts made %', made('down', 2), 62, 80);
-  check('Uphill minus downhill 5 ft, steep', made('up', 3) - made('down', 3), 0, 16);
-}
 check('Bunker proximity ft', odds({ club: 'SW', terrain: 'gsbunker', slope: 'flat', sev: 1, player: 'tour' }, 300).avgProx / 0.3048, 5, 16);
 // Half swing, pitch, chip. Anchors: a 9-to-3 wedge carries about 70% of full (clock system, SOURCES [5]); a 30 yd pitch
 // finishes about 10 ft away and a 15 yd chip about 6-7 ft on Tour, with a few percent holed; an 8-iron chip
@@ -58,7 +51,7 @@ check('Bunker proximity ft', odds({ club: 'SW', terrain: 'gsbunker', slope: 'fla
   check('Deep rough proximity vs fairway (x)', rg.avgProx / fw.avgProx, 1.35, 2);
   check('First cut greens hit sit between fairway and rough (points above rough)', fc.green - rg.green, 4, fw.green - rg.green - 2);
 }
-// approach proximity against the tour averages [8]: 24 ft 4 in from 125-150 yd and 34 ft 9 in from 175-200 yd over every lie
+// approach proximity against the tour averages [7]: 24 ft 4 in from 125-150 yd and 34 ft 9 in from 175-200 yd over every lie
 // (so the fairway sits a little under), 36 ft 0 in and 52 ft 3 in from the rough
 {
   const o = (club, terrain) => odds({ club, terrain, slope: 'flat', sev: 1, player: 'tour' }, 1500, 11), ft = (...os) => os.reduce((a, x) => a + x.avgProx, 0) / os.length / 0.3048;

@@ -168,7 +168,7 @@ export function initVideo(ctx) {
     const idealMetrics = measure(ideal.frames, ideal.ph, { view: 'ideal', club: a.club });
     return { ...a, scene, ph, metrics, ideal, idealMetrics };
   }
-  function idealSetup(club) { return { club, terrain: club === 'D' ? 'tee' : 'fairway', slope: 'flat', sev: 2, player: 'tour', puttFt: 10, shape: 'straight', traj: 'normal' }; }
+  function idealSetup(club) { return { club, terrain: club === 'D' ? 'tee' : 'fairway', slope: 'flat', sev: 2, player: 'tour', shape: 'straight', traj: 'normal' }; }
   let idealKey = null;
   function loadIdeal(club) {
     const k = 'video:' + club;

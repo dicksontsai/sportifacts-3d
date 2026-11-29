@@ -9,11 +9,10 @@
 // for driver to pitching wedge: tour averages measured by launch monitor [1]. The gap, sand
 // and lob wedge rows are our own extrapolation of the same trend (the table stops at the
 // pitching wedge).
-// Setup and lie guidance: uphill, downhill and sidehill lies [9][10][11]; greenside sand [12],
-// deep rough [13] and divots [14]. Fairway bunker, hardpan and flyer-lie guidance and every
+// Setup and lie guidance: uphill, downhill and sidehill lies [8][9][10]; greenside sand [11],
+// deep rough [12] and divots [13]. Fairway bunker, hardpan and flyer-lie guidance and every
 // launch multiplier in TERRAINS are our own summary and estimates.
 // Tempo: a 3:1 backswing to downswing ratio, about 0.80 s : 0.27 s (24 and 8 video frames) [4].
-// Putting tempo of about 2:1 is our own estimate.
 
 // id: the number used in comments. cite: the full reference. url: where to read it. use: what
 // the lab takes from it.
@@ -36,36 +35,30 @@ export const SOURCES = [
   { id: 6, cite: 'S. Lanoue, "What Is the Rule of 12 in Golf Chipping?", Caddie, 2 November 2025.',
     url: 'https://www.caddiehq.com/resources/what-is-the-rule-of-12-in-golf-chipping',
     use: 'Chip carry and roll: one part carry to (12 minus the club number) parts roll, counting the pitching wedge as 10 and the gap wedge as 11.' },
-  { id: 7, cite: 'M. Broadie, "Every Shot Counts: Using the Revolutionary Strokes Gained Approach to Improve Your Golf Performance and Strategy", Gotham Books, 2014. ISBN 9781592407507.',
-    url: 'https://www.penguinrandomhouse.com/books/309737/every-shot-counts-by-mark-broadie/9781592407507/',
-    use: 'Tour putting make rates by distance (about 77% from 5 ft, 50% from 8 ft, 40% from 10 ft, 15% from 20 ft) and the idea of judging each shot against a tour baseline.' },
-  { id: 8, cite: 'PGA TOUR, "Stats" (ShotLink data): Driving Accuracy Percentage (stat 102), Proximity to Hole from 10-20 yards (stat 381), Approaches from 50-125 yards (stat 340), from 125-150 yards (stat 339) and from 175-200 yards (stat 337), the same from the rough at 125-150 yards (stat 02366) and 175-200 yards (stat 02368), Putting from 6\' (stat 344) and Putting from 10\' (stat 348).',
+  { id: 7, cite: 'PGA TOUR, "Stats" (ShotLink data): Driving Accuracy Percentage (stat 102), Proximity to Hole from 10-20 yards (stat 381), Approaches from 50-125 yards (stat 340), from 125-150 yards (stat 339) and from 175-200 yards (stat 337), the same from the rough at 125-150 yards (stat 02366) and 175-200 yards (stat 02368).',
     url: 'https://www.pgatour.com/stats',
     use: 'Outcome calibration: about 60% of fairways hit, 6 to 7 ft from 10 to 20 yd off the green, and the tour average proximity of approach shots as shown in November 2026: 18 ft 10 in from 50 to 125 yd, 24 ft 4 in from 125 to 150 yd, 34 ft 9 in from 175 to 200 yd, and from the rough 36 ft 0 in (125 to 150 yd) and 52 ft 3 in (175 to 200 yd). Those averages cover every lie, so the fairway figures in the lab sit a little under them (our own estimate).' },
-  { id: 9, cite: 'K. Stewart, "All You Need to Know to Handle Uphill & Downhill Lies on the Golf Course", PGA of America (pga.com).',
+  { id: 8, cite: 'K. Stewart, "All You Need to Know to Handle Uphill & Downhill Lies on the Golf Course", PGA of America (pga.com).',
     url: 'https://www.pga.com/story/all-you-need-to-know-to-handle-uphill-and-downhill-lies-on-the-golf-course',
     use: 'Uphill and downhill lies: shoulders parallel to the slope, weight on the lower leg, ball toward the higher foot.' },
-  { id: 10, cite: 'S. A. Fletcher, "Balance is Key When Hitting Shots from Uneven Lies", PGA of America (pga.com).',
+  { id: 9, cite: 'S. A. Fletcher, "Balance is Key When Hitting Shots from Uneven Lies", PGA of America (pga.com).',
     url: 'https://www.pga.com/story/balance-is-key-when-hitting-from-uneven-lies',
     use: 'Ball above and below the feet: balance, posture and where the ball tends to go.' },
-  { id: 11, cite: 'G. Weir, "Hit the slopes! Master any lie with our comprehensive guide", GOLF.com, 22 October 2018.',
+  { id: 10, cite: 'G. Weir, "Hit the slopes! Master any lie with our comprehensive guide", GOLF.com, 22 October 2018.',
     url: 'https://golf.com/instruction/master-any-lie-with-our-comprehensive-guide/',
     use: 'All four slopes: grip down and aim right with the ball above the feet, aim left with it below, lower flight downhill.' },
-  { id: 12, cite: 'B. Elliott, "These 5 Bunker Tips Will Instantly Improve Your Sand Shots", PGA of America (pga.com).',
+  { id: 11, cite: 'B. Elliott, "These 5 Bunker Tips Will Instantly Improve Your Sand Shots", PGA of America (pga.com).',
     url: 'https://www.pga.com/story/these-5-bunker-tips-will-instantly-improve-your-sand-shots',
     use: 'Greenside sand: open the face before gripping, dig the feet in, weight forward, enter the sand about two inches behind the ball.' },
-  { id: 13, cite: 'B. Elliott, "How to Hit Out of Heavy Rough: 10 Keys to Escape Every Time", PGA of America (pga.com), 15 February 2025.',
+  { id: 12, cite: 'B. Elliott, "How to Hit Out of Heavy Rough: 10 Keys to Escape Every Time", PGA of America (pga.com), 15 February 2025.',
     url: 'https://www.pga.com/story/how-to-hit-out-of-heavy-rough-10-keys-to-escape-every-time',
     use: 'Deep rough: a steeper swing, a firmer grip, more loft and a slightly open face.' },
-  { id: 14, cite: 'J. Plecker, "Hitting Out of Divots", PGA of America (pga.com).',
+  { id: 13, cite: 'J. Plecker, "Hitting Out of Divots", PGA of America (pga.com).',
     url: 'https://www.pga.com/story/hitting-out-of-divots',
     use: 'Divots: ball a little back, hands and weight forward, a descending strike and a lower flight that runs out.' },
-  { id: 15, cite: 'D. W. Meister, A. L. Ladd, E. E. Butler, B. Zhao, A. P. Rogers, C. J. Ray and J. Rose, "Rotational Biomechanics of the Elite Golf Swing: Benchmarks for Amateurs", Journal of Applied Biomechanics, vol. 27, pp. 242-251, 2011.',
+  { id: 14, cite: 'D. W. Meister, A. L. Ladd, E. E. Butler, B. Zhao, A. P. Rogers, C. J. Ray and J. Rose, "Rotational Biomechanics of the Elite Golf Swing: Benchmarks for Amateurs", Journal of Applied Biomechanics, vol. 27, pp. 242-251, 2011.',
     url: null,
     use: 'Body turn of skilled players: peak upper-torso rotation near 99 degrees and peak pelvis rotation near 46 degrees (the ranges Fix my swing checks a swing against).' },
-  { id: 16, cite: 'D. Dethier, "Just how often do Tour pros miss short putts? Here\'s some context", GOLF.com, 31 July 2019.',
-    url: 'https://golf.com/instruction/putting/pga-tour-putting-make-percentages-distance/',
-    use: 'A second check on tour putting make rates by distance.' },
 ];
 
 export const IN = 0.0254, YD = 0.9144;
@@ -88,7 +81,6 @@ export const CLUBS = [
   { id: 'GW', name: 'Gap wedge (50°)', type: 'wedge', len: 35.5 * IN, loft: 50, lie: 64, tour: [80, 95, 27.0, 9700, -5.2, 122], ballPos: 0.0, stance: 0.37, tau: 43, side: 2, topClub: 236, topArm: 113 },
   { id: 'SW', name: 'Sand wedge (56°)', type: 'wedge', len: 35.25 * IN, loft: 56, lie: 64, tour: [77, 88, 30.5, 10000, -5.4, 108], ballPos: 0.0, stance: 0.36, tau: 44, side: 2, topClub: 232, topArm: 111 },
   { id: 'LW', name: 'Lob wedge (60°)', type: 'wedge', len: 35 * IN, loft: 60, lie: 64, tour: [74, 81, 33.5, 10200, -5.5, 92], ballPos: 0.0, stance: 0.35, tau: 44, side: 2, topClub: 228, topArm: 110 },
-  { id: 'P', name: 'Putter', type: 'putter', len: 34 * IN, loft: 3, lie: 70, tour: null, ballPos: 0.04, stance: 0.34, tau: 46, side: 0, topClub: 0, topArm: 0 },
 ];
 export const clubById = id => CLUBS.find(c => c.id === id);
 
@@ -101,15 +93,14 @@ export const clubById = id => CLUBS.find(c => c.id === id);
 export const DEFAULT_POWER = 0.8, POWER_RANGE = [0.45, 1.1];
 const round5 = v => Math.round(v / 5) * 5;
 /** Lowest and highest carry (yd) the lab accepts for a club. */
-export const carryRange = club => club.tour ? [round5(club.tour[5] * POWER_RANGE[0]), round5(club.tour[5] * POWER_RANGE[1])] : null;
+export const carryRange = club => [round5(club.tour[5] * POWER_RANGE[0]), round5(club.tour[5] * POWER_RANGE[1])];
 /** Full-swing carry (yd) for a club. own = { clubId: yd } holds the numbers the viewer entered. A club they
  *  have not set takes its share of the tour carry from the nearest clubs they have set (blended between
  *  the one above and the one below it in the bag), or DEFAULT_POWER when none is set. */
 export function carryFor(club, own = {}) {
-  if (!club.tour) return null;
   const [lo, hi] = carryRange(club), fit = v => Math.min(hi, Math.max(lo, v));
   if (own[club.id] > 0) return fit(Math.round(own[club.id]));
-  const bag = CLUBS.filter(c => c.tour), i = bag.indexOf(club), ratio = j => own[bag[j].id] / bag[j].tour[5];
+  const bag = CLUBS, i = bag.indexOf(club), ratio = j => own[bag[j].id] / bag[j].tour[5];
   let up = i - 1, down = i + 1;
   while (up >= 0 && !(own[bag[up].id] > 0)) up--;
   while (down < bag.length && !(own[bag[down].id] > 0)) down++;
@@ -123,7 +114,7 @@ const NO_DRIVER = FULL.filter(c => c !== 'D');
 // Terrain effects on launch (multipliers / adders) and on contact odds.
 // mishit: chance per swing for a Tour player from this terrain; scaled up for higher handicaps.
 // fat: share of ball speed a heavy strike costs, [base, extra at its worst]; turf default is FAT_TURF in physics.js.
-// dispMul: how much wider face and path spread from this lie. Deep rough is set against the tour's rough proximity [8].
+// dispMul: how much wider face and path spread from this lie. Deep rough is set against the tour's rough proximity [7].
 // flyer: chance that grass is trapped between face and ball on a clean strike, and what it does to spin and speed.
 // Our own estimates, set so the first cut costs a little and deep rough costs a lot. A first-cut flyer is common
 // but mild (about 10 yd long); out of deep rough it is rarer and jumps further.
@@ -159,7 +150,6 @@ export const TERRAINS = [
     blurb: 'Bare, firm dirt. No cushion under the ball; the sole can bounce.',
     fx: { speedMul: 0.99, spinMul: 0.95, launchAdd: -1, mishit: { fat: 0.04, thin: 0.07, toe: 0.04, heel: 0.03 }, rollMul: 1.2 },
     setup: { ballPosAdd: -0.02, handsAhead: 2, swing: 'Pick it clean with a shallow sweep. A high-bounce wedge can skip off the ground into the ball.' } },
-  { id: 'green', name: 'Green', clubs: ['P'], slopes: true, blurb: 'Putting surface rolling at a Stimp of 11.', fx: {}, setup: {} },
 ];
 export const terrainById = id => TERRAINS.find(t => t.id === id);
 
@@ -170,17 +160,13 @@ export const SLOPES = [
   { id: 'above', name: 'Ball above feet' },
   { id: 'below', name: 'Ball below feet' },
 ];
-export const SEVERITY = [{ id: 1, name: 'Gentle', deg: 4, pct: 1 }, { id: 2, name: 'Moderate', deg: 8, pct: 2 }, { id: 3, name: 'Steep', deg: 13, pct: 3 }];
+export const SEVERITY = [{ id: 1, name: 'Gentle', deg: 4 }, { id: 2, name: 'Moderate', deg: 8 }, { id: 3, name: 'Steep', deg: 13 }];
 
-// putt.ang: start-line spread (deg), putt.spd: pace spread. Tour values reproduce the tour make rates [7];
-// the amateur values are our own estimate (a 15 handicap holes about half from 5 ft and a fifth from 10 ft).
 export const PLAYERS = [
-  { id: 'tour', name: 'Tour pro', speed: 1, disp: 1, mishit: 1, putt: { ang: 1.1, spd: 0.045 } },
-  { id: 'scratch', name: 'Scratch', speed: 0.93, disp: 1.9, mishit: 2, putt: { ang: 1.4, spd: 0.065 } },
-  { id: 'mid', name: '15 handicap', speed: 0.8, disp: 3.6, mishit: 4.5, putt: { ang: 1.8, spd: 0.1 } },
+  { id: 'tour', name: 'Tour pro', speed: 1, disp: 1, mishit: 1 },
+  { id: 'scratch', name: 'Scratch', speed: 0.93, disp: 1.9, mishit: 2 },
+  { id: 'mid', name: '15 handicap', speed: 0.8, disp: 3.6, mishit: 4.5 },
 ];
-
-export const PUTT_FT = [5, 10, 20, 40];
 
 // The ten swing positions (P-system used by most teaching pros).
 export const POSITIONS = [
@@ -203,7 +189,6 @@ export const CLUB_SETUP = {
   hybrid: { ball: 'A ball or two forward of centre', stance: 'Shoulder width', weight: '50/50', posture: 'Tilt from the hips, arms hanging', thought: 'Hit slightly down like an iron, not up like a wood' },
   iron: { ball: 'Just forward of centre (long irons further forward)', stance: 'Shoulder width', weight: '50/50, moving to 80% lead at impact', posture: 'Tilt from the hips, hands under the shoulders', thought: 'Ball first, then turf: the divot starts in front of the ball' },
   wedge: { ball: 'Centre of the stance', stance: 'A little narrower than the shoulders', weight: '55% lead', posture: 'A touch more bend, closer to the ball', thought: 'Turn through with quiet hands and a steeper strike' },
-  putter: { ball: 'Just forward of centre, under the lead eye', stance: 'Hip width', weight: '50/50, no shift', posture: 'Eyes over the ball, arms hanging, elbows soft', thought: 'Rock the shoulders, keep the wrists quiet, 2:1 tempo' },
 };
 
 export const SLOPE_SETUP = {
@@ -249,7 +234,7 @@ export const TRAJ = {
     { id: 'spin', name: 'Low checker (max spin)', launch: -4, spin: 1.12, ball: 0.95, ballPos: -0.02, swingLen: 0.8, finishLen: 0.6, handsAhead: 1.5, how: 'Ball slightly back, hands ahead, a crisp ball-first strike with a short, held finish. Comes in low, takes two hops and checks. Needs a clean lie and clean grooves.' }] },
 };
 export function trajFor(club) { return club.type === 'driver' ? TRAJ.driver : club.type === 'wedge' ? TRAJ.wedge : club.type === 'wood' || club.type === 'hybrid' || club.id === '4i' || club.id === '5i' ? TRAJ.long : club.type === 'iron' ? TRAJ.mid : null; }
-export function shapingAllowed(setup) { const c = clubById(setup.club); return c.type !== 'putter' && setup.terrain !== 'gsbunker' && setup.terrain !== 'green' && swingFor(setup).id === 'full'; }
+export function shapingAllowed(setup) { return setup.terrain !== 'gsbunker' && swingFor(setup).id === 'full'; }
 
 // ---- partial swings: half swing, pitch, chip ----
 // Half swing: the lead arm stops at 9 o'clock on a clock face; in the clock system for wedge
@@ -259,7 +244,7 @@ export function shapingAllowed(setup) { const c = clubById(setup.club); return c
 // and two [6]; the sand and lob wedge shares (about half and 0.6 carry) are our own estimates.
 // Pitch launch and spin (a 30-40 yd pitch with a 56 degree wedge launching near 30 degrees
 // with 5,000-6,500 rpm) and the short-game tempo of about 2:1 are our own estimates.
-// Outcome spread is calibrated to tour proximity [8]: about 6-7 ft from 10-20 yd off the green,
+// Outcome spread is calibrated to tour proximity [7]: about 6-7 ft from 10-20 yd off the green,
 // 9-10 ft from 20-30 yd, 15-17 ft from 50-100 yd in the fairway.
 //
 // back / hinge: how far the hands travel and the wrists set, on a path address (0) -> shaft parallel
@@ -290,7 +275,7 @@ export const SWINGS = [
     notes: { top: 'A short backswing: hands just past the trail thigh, clubhead below the hands and barely any wrist set. Arms and shoulders move as one triangle.', P7: 'Hands ahead of the clubhead and the lead wrist flat, so the ball comes off low. Weight is still on the lead foot, where it started.', P10: 'The club finishes low and pointing at the target with the lead wrist still flat. No flick of the wrists, and the chest has turned a little toward the hole.' },
     setup: { ball: 'Back of centre, off the inside of the trail foot', stance: 'Feet almost together, lead foot flared toward the target', weight: '65-70% on the lead foot, and it stays there', posture: 'Stand closer to the ball, grip down toward the steel, hands ahead so the shaft leans toward the target', thought: 'A putting-like rock of the shoulders with quiet wrists. Lead wrist stays flat and the hands stay ahead of the clubhead through the strike' } },
 ];
-// Partial swings are fairway-and-around-the-green shots; tee shots, sand and putts have their own technique.
+// Partial swings are fairway-and-around-the-green shots; tee shots and sand have their own technique.
 export const PART_TERRAINS = ['fairway', 'firstcut', 'rough', 'divot', 'hardpan'];
 export function swingOptions(setup) { return SWINGS.filter(w => w.id === 'full' || (PART_TERRAINS.includes(setup.terrain) && w.clubs.includes(setup.club))); }
 /** The swing type actually in play for a setup (falls back to the full swing where a partial one does not apply). */

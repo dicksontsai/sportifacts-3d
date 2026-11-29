@@ -15,7 +15,7 @@ await pg.goto(`http://localhost:${srv.address().port}/dev/golf-dev.html?${proces
 await pg.waitForFunction(() => document.title === 'ready', null, { timeout: 30000 });
 const tmp = fs.mkdtempSync(path.join(path.dirname(out), '.sheet-')); const files = []; let ncol = 0;
 for (const row of rows) {
-  const [label, qs = ''] = row.split('|'); const o = Object.fromEntries(new URLSearchParams(qs)); if (o.ter) { o.terrain = o.ter; delete o.ter; } for (const k of ['sev', 'puttFt']) if (o[k]) o[k] = +o[k];
+  const [label, qs = ''] = row.split('|'); const o = Object.fromEntries(new URLSearchParams(qs)); if (o.ter) { o.terrain = o.ter; delete o.ter; } if (o.sev) o.sev = +o.sev;
   let marks; try { marks = await pg.evaluate(o => window.load(o), o); } catch (e) { console.log('LOAD FAIL', label, e.message.split('\n')[0]); continue; }
   const want = marksArg === 'all' ? marks : marksArg.split(',').map(id => /^[-+.\d]+$/.test(id) ? ['t' + id, marks.find(m => m[0] === 'P7')[1] + +id] : marks.find(m => m[0] === id) || marks.find(m => m[0] === ({ P4: 'top' })[id])).filter(Boolean);
   ncol = want.length;

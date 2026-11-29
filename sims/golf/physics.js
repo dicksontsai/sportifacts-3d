@@ -8,8 +8,7 @@
 // Outcomes are calibrated chances, never scripts: each swing draws face, path, speed and
 // strike from distributions. Tour-level targets: driver offline sd about 15 yd so about 60%
 // of 32-yard fairways are hit, 7-iron about 70% of greens and about 30 ft average
-// proximity [8]; putts holed about 77% from 5 ft, 40% from 10 ft, 15% from 20 ft and
-// 4% from 40 ft [7][16].
+// proximity [7].
 import { CLUBS, clubById, terrainById, PLAYERS, SEVERITY, YD, SHAPES, trajFor, shapingAllowed, swingFor } from './data.js';
 
 const D2R = Math.PI / 180, MPH = 0.44704, R = 0.02134, M = 0.04593, RHO = 1.2, AREA = Math.PI * R * R, G = 9.81;
@@ -109,7 +108,7 @@ function fixFor(club) {
 const powerMemo = new Map();
 const softer = (club, f) => ({ launchAdd: (1 - f) * 12, spinMul: Math.pow(f, club.type === 'driver' ? 0 : club.type === 'wood' || club.type === 'hybrid' ? 0.25 : 0.5) });
 export function powerFor(club, carryYd) {
-  if (!club.tour || !(carryYd > 0)) return 1;
+  if (!(carryYd > 0)) return 1;
   const key = club.id + '|' + carryYd; if (powerMemo.has(key)) return powerMemo.get(key);
   const k = fixFor(club), [, ball0, launch0, spin0] = club.tour;
   let lo = 0.3, hi = 1.3;
@@ -179,7 +178,7 @@ export function baseLaunch(setup) {
   }
   let face = sidehillFace(club, setup.slope, deg), path = 0;
   // intended shape and trajectory (only on full swings)
-  const shaping = club.tour && shapingAllowed(setup);
+  const shaping = shapingAllowed(setup);
   const shape = shaping ? SHAPES.find(x => x.id === setup.shape) || SHAPES[0] : SHAPES[0];
   face += shape.face; path += shape.path;
   if (shape.id === 'hook') { launch -= 1.5; spin *= 0.9; } if (shape.id === 'slice') { launch += 1.5; spin *= 1.1; ball *= 0.97; }
@@ -191,7 +190,6 @@ export function baseLaunch(setup) {
 /** The ideal aim (deg, + = aim right) that cancels the expected sidehill / slope curve. */
 export function idealAim(setup) {
   const b = baseLaunch(setup);
-  if (!b.club.tour) return 0;
   const sh = shapeFrom(b, b.face, b.path);
   const f = fly({ ball: b.ball, launch: b.launch, spin: b.spin, dir: b.dir + sh.start, axis: sh.axis });
   return -Math.atan2(f.pts[f.pts.length - 1].z, f.pts[f.pts.length - 1].x) / D2R;
@@ -210,7 +208,7 @@ const SHORT_STRIKES = { pure: 'Clean strike', fat: 'Chunked it', thin: 'Caught i
 
 /** Draw one swing outcome. Returns launch numbers and a strike label. */
 // Spread of a tour-level full swing with an iron, hybrid or wedge: face and path (deg) and ball speed (share).
-// Set so average proximity matches the tour's approach stats [8]; see the checks in test/golf-physics.test.js.
+// Set so average proximity matches the tour's approach stats [7]; see the checks in test/golf-physics.test.js.
 const IRON_FACE_SD = 1.1, IRON_PATH_SD = 1.3, IRON_SPEED_SD = 0.017;
 // A heavy strike off turf costs [base, extra at its worst] of the ball speed: well short of the green, not half way
 // there. Sand and thick grass take far more (TERRAINS fx.fat). Our own estimate.
@@ -256,7 +254,6 @@ export function drawShot(setup, r) {
 const layMemo = new Map();
 export function layout(setup) {
   const club = clubById(setup.club);
-  if (setup.terrain === 'green') return { kind: 'putt', pin: (setup.puttFt || 10) * 0.3048, greenR: 14 };
   if (setup.terrain === 'gsbunker') return { kind: 'bunker', pin: 15 * YD, greenStart: 6 * YD, greenR: 12 * YD };
   const key = JSON.stringify({ ...setup, aim: 0 }); if (layMemo.has(key)) return layMemo.get(key);
   // reference: this club, this player, from a flat fairway (or tee for the driver)
@@ -308,7 +305,6 @@ export function expected(setup) {
 /** Full shot: draws an outcome and returns everything needed to animate and score it. */
 export function playShot(setup, r) {
   const lay = layout(setup);
-  if (lay.kind === 'putt') return playPutt(setup, lay, r);
   if (lay.kind === 'bunker') return playExplosion(setup, lay, r);
   const shot = drawShot(setup, r);
   const club = clubById(setup.club), k = fixFor(club);
@@ -321,7 +317,7 @@ export function playShot(setup, r) {
   let rollPts = br.pts, rest = { x: br.x, z: br.z }, restT = br.t, dropped = false;
   const sw = swingFor(setup);
   if (lay.kind === 'green' && (sw.id === 'chip' || sw.id === 'pitch')) {
-    // a chip or pitch rolling across the cup drops if it is on line and slow enough (same capture speed as a putt)
+    // a chip or pitch rolling across the cup drops if it is on line and slow enough
     for (let i = 1; i < rollPts.length; i++) {
       const a = rollPts[i - 1], q = rollPts[i]; if (a.y > 0.001 || q.y > 0.001) continue;
       const sp = Math.hypot(q.x - a.x, q.z - a.z) / Math.max(1e-3, q.t - a.t);
@@ -358,73 +354,6 @@ function playExplosion(setup, lay, r) {
   return { kind: 'bunker', lay, shot, pts: pts.concat(br.pts), landT: f.t, restT: br.t, carry: Math.hypot(end.x, end.z), total: Math.hypot(rest.x, rest.z), apex: f.apex, offline: rest.z, landAngle: f.land, surface: surfAt(rest.x, rest.z), toPin: Math.hypot(rest.x - lay.pin, rest.z) };
 }
 
-// ---- putting ---------------------------------------------------------------
-const STIMP_DECEL = 0.52; // m/s^2, Stimp 11 (1.83 m/s ball rolls 11 ft)
-function greenGrad(setup) {
-  if (setup.slope === 'flat') return [0, 0];
-  const s = SEVERITY.find(s => s.id === setup.sev) || SEVERITY[0]; const g = s.pct / 100 * G * 5 / 7;
-  return { up: [-g, 0], down: [g, 0], above: [0, -g], below: [0, g] }[setup.slope] || [0, 0];
-}
-/** Roll a putt. Returns path points and whether it dropped. */
-export function rollPutt(v0, aimDeg, hole, grad, bumps = null, capture = true) {
-  let x = 0, z = 0, vx = v0 * Math.cos(aimDeg * D2R), vz = v0 * Math.sin(aimDeg * D2R), t = 0; const dt = 1 / 120;
-  const pts = [{ t: 0, x: 0, y: 0, z: 0 }]; let best = { d: 1e9, v: 0, side: 0 }; let holed = false;
-  for (let i = 0; i < 120 * 30; i++) {
-    const v = Math.hypot(vx, vz); if (v < 0.015) break;
-    let ax = -STIMP_DECEL * vx / v + grad[0], az = -STIMP_DECEL * vz / v + grad[1];
-    if (bumps) { const b = bumps(t); az += b; }
-    vx += ax * dt; vz += az * dt; x += vx * dt; z += vz * dt; t += dt;
-    if (i % 2) pts.push({ t, x, y: 0, z });
-    const d = Math.hypot(x - hole, z);
-    if (d < best.d) best = { d, v: Math.hypot(vx, vz), side: Math.sign((x - hole) * 0 + z * Math.sign(vx || 1)) };
-    if (capture && d < 0.054 * Math.max(0.15, 1 - (Math.hypot(vx, vz) / 1.65) ** 2) ) { holed = true; pts.push({ t: t + 0.08, x: hole, y: -0.04, z: 0 }); break; }
-  }
-  return { pts, x, z, t, holed, best };
-}
-/** The ideal read: aim and pace so a perfect stroke dies about 17 in past the hole. */
-const puttMemo = new Map();
-export function idealPutt(D, grad) {
-  const key = D.toFixed(3) + '|' + grad.map(g => g.toFixed(4)).join(',');
-  if (!puttMemo.has(key)) puttMemo.set(key, idealPuttSolve(D, grad));
-  return puttMemo.get(key);
-}
-function idealPuttSolve(D, grad) {
-  // pace: the speed at the hole that would roll 17 in (0.43 m) past it on this slope, so a downhill putt arrives softer and an uphill one firmer
-  const target = Math.sqrt(2 * Math.max(0.12, STIMP_DECEL - grad[0]) * 0.43);
-  let lo = 0.3, hi = 9, v0 = 2, aim = 0;
-  for (let k = 0; k < 28; k++) {
-    v0 = (lo + hi) / 2;
-    let a0 = -25, a1 = 25;
-    for (let j = 0; j < 30; j++) { aim = (a0 + a1) / 2; const rp = rollPutt(v0, aim, D, grad, null, false); const sgn = signedMiss(rp.pts, D); if (sgn > 0) a1 = aim; else a0 = aim; }
-    const rp = rollPutt(v0, aim, D, grad, null, false);
-    if (rp.best.v < target || rp.best.d > 0.05 && Math.hypot(rp.x, rp.z) < D) lo = v0; else hi = v0;
-  }
-  return { v0, aim };
-}
-function signedMiss(pts, D) { // + = passes right (positive z) of the hole at its closest approach
-  let best = 1e9, s = 0; for (const p of pts) { const d = Math.hypot(p.x - D, p.z); if (d < best) { best = d; s = p.z; } } return s;
-}
-function playPutt(setup, lay, r) {
-  const pl = PLAYERS.find(p => p.id === setup.player) || PLAYERS[0];
-  const grad = greenGrad(setup), D = lay.pin;
-  const ideal = idealPutt(D, grad);
-  const readErr = gauss(r) * (0.12 + 0.05 * pl.disp) * ideal.aim; // misjudged break
-  // Start-line spread in degrees, fitted so flat tour-level putts drop about 77% from 5 ft, 40% from 10 ft,
-  // 15% from 20 ft and 4% from 40 ft (SOURCES [7] in data.js).
-  // Slope along the line: a downhill putt arrives slower, so the hole plays bigger, but a slow, dying ball is also
-  // pushed off line more by the green and by any misread. On tour, downhill putts are holed a little less often
-  // than uphill ones; the two factors below are our own estimate, fitted to keep uphill near the flat rate and
-  // downhill a few points under it.
-  const along = grad[0], lineMul = along > 0 ? 1 + 2.5 * along : 1 + 0.6 * along;
-  const aim = ideal.aim + readErr + gauss(r) * pl.putt.ang * Math.max(0.9, 1.36 - 0.3 / (D * D)) * lineMul;
-  const v0 = ideal.v0 * (1 + gauss(r) * pl.putt.spd * (0.8 + D / 25));
-  const bumpSd = 0.01 + 0.006 * pl.disp; const phase = r() * 6.28, f2 = 1 + r();
-  const bumps = t => bumpSd * Math.sin(phase + t * 3.1 * f2) * 0.6 + bumpSd * Math.sin(phase * 1.7 + t * 7.3) * 0.4;
-  const rp = rollPutt(v0, aim, D, grad, bumps, true);
-  const rest = rp.holed ? { x: D, z: 0 } : { x: rp.x, z: rp.z };
-  return { kind: 'putt', lay, ideal, shot: { v0, aim, strike: rp.holed ? 'holed' : 'miss', strikeName: rp.holed ? 'Holed it' : 'Missed', grad }, pts: rp.pts.map(p => ({ ...p, y: p.y || 0 })), landT: 0, restT: rp.t + 0.1, carry: 0, total: Math.hypot(rest.x, rest.z), offline: rest.z, toPin: rp.holed ? 0 : Math.hypot(rest.x - D, rest.z), holed: rp.holed };
-}
-
 /** Run n shots and summarise the odds of this setup. */
 export function odds(setup, n = 400, seed = 7) {
   const r = rng(seed); const res = [];
@@ -433,8 +362,7 @@ export function odds(setup, n = 400, seed = 7) {
   const pct = f => Math.round(100 * res.filter(f).length / n);
   const avg = f => res.reduce((s, x) => s + f(x), 0) / n;
   const out = { n, lay, dots: res.map(x => ({ x: x.pts[x.pts.length - 1].x, z: x.pts[x.pts.length - 1].z, s: x.shot.strike })) };
-  if (lay.kind === 'putt') { out.made = pct(x => x.holed); out.inside3 = pct(x => x.holed || x.toPin < 0.9144); out.long6 = pct(x => !x.holed && x.toPin > 1.83); out.avgLeft = avg(x => x.toPin); }
-  else if (lay.kind === 'fairway') { out.fairway = pct(x => x.surface === 'fairway'); out.avgTotal = avg(x => x.total); out.sdOff = Math.sqrt(avg(x => x.offline ** 2)); }
+  if (lay.kind === 'fairway') { out.fairway = pct(x => x.surface === 'fairway'); out.avgTotal = avg(x => x.total); out.sdOff = Math.sqrt(avg(x => x.offline ** 2)); }
   else { out.green = pct(x => x.surface === 'green'); out.avgProx = avg(x => x.toPin); out.holed = 100 * res.filter(x => x.holed).length / n; out.inside6 = pct(x => x.holed || x.toPin < 1.83); out.mishit = pct(x => x.shot.strike !== 'pure' && x.shot.strike !== 'flyer'); out.flyer = pct(x => x.shot.strike === 'flyer'); }
   out.pure = pct(x => x.shot.strike === 'pure');
   return out;
