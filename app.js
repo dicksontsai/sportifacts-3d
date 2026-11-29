@@ -907,6 +907,7 @@ function showSim(i) {
   clock.seek(0); clock.setSpeed(1); clock.play();
   if (S.openView) { applyView(S.openView); S.openView = null; }
   const p = $('#simPanel'); p.textContent = '';
+  const here = $('#crumbs .here'); if (here && route === 'sim-' + i) here.textContent = s.title; // a chat rebuild or its undo re-renders in place, so the breadcrumb follows the new title
   const head = el('div'); head.append(el('span', 'eyebrow', s.sport || 'Sim'), el('h2', null, s.title)); p.append(head);
   if (s.summary) p.append(el('p', null, s.summary));
   const ul = el('ul', 'pos');

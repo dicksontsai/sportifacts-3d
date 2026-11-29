@@ -49,10 +49,11 @@ P('sim prompt has JSON:', await pg.evaluate(() => JSON.stringify(window.__prompt
 await pg.locator('#simPanel').screenshot({ path: out + '/sim-offer.png' });
 await pg.click('#simPanel .chat .chips button.offer'); await pg.waitForTimeout(1500);
 P('title after rebuild:', await pg.$eval('#simPanel h2', e => e.textContent), '| hash', await pg.evaluate(() => location.hash));
+P('breadcrumb after rebuild:', await pg.$eval('#crumbs .here', e => e.textContent));
 P('chat kept:', await pg.$$eval('#simPanel .chat .msg', m => m.length), 'messages');
 await pg.locator('#simPanel').screenshot({ path: out + '/sim-rebuilt.png' });
 await pg.click('#simPanel .chat a.undo'); await pg.waitForTimeout(800);
-P('title after undo:', await pg.$eval('#simPanel h2', e => e.textContent));
+P('title after undo:', await pg.$eval('#simPanel h2', e => e.textContent), '| breadcrumb:', await pg.$eval('#crumbs .here', e => e.textContent));
 // research chip: a fresh conversation on the same sim
 await pg.reload(); await pg.waitForTimeout(1500);
 const chips = await pg.$$eval('#simPanel .chat .chips button', bs => bs.map(x => x.textContent));
