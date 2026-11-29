@@ -13,7 +13,7 @@ const n0 = v => String(Math.round(v)), n1 = v => v.toFixed(1);
 const SETUP = [
   { k: 'Rubber', v: 'Back foot parallel to the rubber and touching its front edge, front foot ahead of it toward the plate.', why: 'The rules require the pivot foot to stay in contact with the rubber until the pitch is delivered [8].' },
   { k: 'Stance', v: 'The stretch: side-on to the plate, front shoulder pointing at the target, feet about shoulder width apart, knees soft.' },
-  { k: 'Hands', v: 'Together at the chest with the ball hidden in the glove.', why: 'With runners on base he must come to a complete stop here before starting, or it is a balk [8].' },
+  { k: 'Hands', v: 'Together at the chest, the ball held at the glove.', why: 'With runners on base he must come to a complete stop here before starting, or it is a balk [8].' },
   { k: 'Grip', v: 'Four-seam: index and middle fingers across the horseshoe, pads on the seam, thumb directly underneath [9]. The Pitch tab shows it.' },
   { k: 'Eyes', v: 'Head turned over the front shoulder, eyes on the target from the set until the ball is gone.' },
   { k: 'Target', v: 'Upper middle of the strike zone, where this pitch is drawn to cross.' },

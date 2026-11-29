@@ -165,7 +165,7 @@ export const PREMIER_BASKETBALL_PANEL = {
     ],
     [
      "Knees",
-     "158°: nearly straight, heels up"
+     "145°: nearly straight, heels up"
     ],
     [
      "Ball",

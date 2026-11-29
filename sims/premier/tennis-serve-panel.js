@@ -60,7 +60,7 @@ const EXTRA = {
   'Acceleration': { cam: 'behind', measures: [['To contact', `${f2(CONTACT_T - 1.53)} s`], ['Hitting elbow', '50° bend and straightening fast'], ['Order', 'Elbow extends, then the upper arm rotates inward, then the wrist']] },
   'Contact': { cam: 'right', measures: [['Height', `${f2(CONTACT[1])} m`], ['Reach', `${cm(CONTACT[2])} cm inside the baseline`], ['Hitting elbow', '15° short of straight'], ['Feet', 'About 20 cm off the ground'], ['Ball', `Falling at ${f1(fallSpeed)} m/s, leaves at ${SPEED_KMH} km/h aimed ${f1(deg(AIM_DOWN))}° below level`]] },
   'Deceleration': { cam: 'front', measures: [['After contact', '0.05 s'], ['Ball', `Already ${f1(ballAt(0.05)[2] - CONTACT[2])} m away`], ['Racket', 'Swinging out and down to the hitting side, strings turned outward'], ['Back knee', '40° bend, leg starting to kick up']] },
-  'Landing': { cam: 'right', measures: [['Air time', '0.30 s'], ['Front foot', '46 cm inside the baseline'], ['Back leg', 'Knee bent 75°, kicked up behind for balance'], ['Ball', `${f1(COURT.netZ - ballAt(0.17)[2])} m short of the net`]] },
+  'Landing': { cam: 'right', measures: [['Air time', '0.30 s'], ['Front foot', '43 cm inside the baseline'], ['Back leg', 'Knee bent 75°, kicked up behind for balance'], ['Ball', `${f1(COURT.netZ - ballAt(0.17)[2])} m short of the net`]] },
   'Bounce': { cam: { pos: [2.6, 1.3, 14.4], target: [0.3, 0.25, 17.9] }, measures: [['After contact', `${f2(fl.bounce.t)} s`], ['Lands', `${cm(inside)} cm inside the service line, ${cm(Math.abs(fl.bounce.x))} cm from the centre line`], ['Speed in', `About ${round5(fl.bounce.kmhIn)} km/h`], ['Speed out', `About ${round5(fl.bounce.kmhOut)} km/h`]] }
 };
 

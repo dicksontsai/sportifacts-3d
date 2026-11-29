@@ -10,7 +10,8 @@
 // Run with node. Nothing here is loaded by the page.
 import { Figure, DIMS } from '../lib/figure.js';
 import { THREE } from '../lib/stage.js';
-import { sanitizeSpec, SpecScene } from '../lib/specplayer.js';
+import { sanitizeSpec, SpecScene, FOOT_PIVOT, ankleAt } from '../lib/specplayer.js';
+export { FOOT_PIVOT };
 
 const R2D = 180 / Math.PI, D2R = Math.PI / 180;
 export const V = (x = 0, y = 0, z = 0) => Array.isArray(x) ? new THREE.Vector3(x[0], x[1], x[2]) : new THREE.Vector3(x, y, z);
@@ -70,9 +71,9 @@ export function bakePose(pose) {
   for (const sd of ['L', 'R']) {
     const s = sd === 'L' ? 1 : -1;
     const f = pose.feet && pose.feet[sd];
-    if (f) { // same foot model as the player's `plants`: the heel lifts about the ball of the foot, 0.13 m ahead of the ankle
+    if (f) { // same foot model as the player's `plants`: the heel lifts about a point on the ground near the tip of the foot
       const a = (f.yaw || 0) * D2R, dir = V(Math.sin(a), 0, Math.cos(a)), pitch = (f.pitch || 0) * D2R;
-      const tgt = V(f.pos[0], (f.y || 0) + DIMS.ankleH, f.pos[1]).add(dir.clone().multiplyScalar(0.13 * (1 - Math.cos(pitch)))); tgt.y += 0.13 * Math.sin(pitch);
+      const tgt = ankleAt(V(f.pos[0], f.y || 0, f.pos[1]), dir, pitch);
       const ratio = fig.ik('leg', sd, tgt, fwd.clone().multiplyScalar(0.6).add(dir).normalize());
       if (ratio > 0.992) warn.push(`leg ${sd} reach ${ratio.toFixed(3)}`);
       const an = j['ankle' + sd], z = dir.clone().multiplyScalar(Math.cos(pitch)).add(V(0, -Math.sin(pitch), 0)), x = V().crossVectors(V(0, 1, 0), z).normalize(), y = V().crossVectors(z, x);
