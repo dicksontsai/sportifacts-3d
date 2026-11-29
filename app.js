@@ -29,10 +29,10 @@ const golf = new GolfScene(stage);
 const spec = new SpecScene(stage);
 const clock = new Clock();
 const bar = new PlaybackBar($('#barSlot'), clock, {
-  format: (t, m) => (inFlight(t, m) ? 'In flight · ' : m ? (m.short || m.id || m.label) + ' · ' : '') + `${t.toFixed(2)}s` // fixed width: a changing label must never resize the scrubber mid-drag
+  format: (t, m) => (inFlight(t, m) ? 'In flight · ' : m ? (m.short || m.id || m.label) + ' · ' : '') + `${t.toFixed(2)}s` // "Name · time": the bar shows the name whole, in a fixed width
 });
 let active = null; // 'golf' | 'spec'
-window.__sf = { seek: t => { clock.pause(); clock.seek(t); }, spec, golf, clock, stage, THREE, mvSubject: b => mvSubject(b), hit: () => { swingEntered = null; showSwing(null); } }; // test hook (dev screenshots)
+window.__sf = { seek: t => { clock.pause(); clock.seek(t); }, spec, golf, clock, bar, stage, THREE, mvSubject: b => mvSubject(b), hit: () => { swingEntered = null; showSwing(null); } }; // test hook (dev screenshots)
 let lastT = -1, posedT = -1, glide = 0;
 stage.onFrame(dt => {
   clock.tick(dt);
@@ -861,7 +861,7 @@ function showPremier(id, pos) {
   useScene('spec'); mountStage('sim'); $('#barSlot2').append(bar.el);
   if (spec.spec !== s) spec.load(s);
   clock.setRange(0, s.duration); bar.setWarp(spec.warp());
-  bar.setMarks(premierPositions(id).map(p => ({ t: p.t, label: p.name, short: p.name.length > 12 ? p.name.slice(0, 11) + '…' : p.name, kind: 'major', note: p.note })));
+  bar.setMarks(premierPositions(id).map(p => ({ t: p.t, label: p.name, kind: 'major', note: p.note, key: spec.keyMoment(p.t) })));
   camRow($('#simCams'), [...(stage.presets.best ? ['best'] : []), 'side', 'right', 'front', 'behind', 'overhead'], false);
   if (premierEntered !== id) { // first time in: play from the top at real speed. Tabs and positions keep the clock where it is.
     premierEntered = id; S.ptab = 'setup';

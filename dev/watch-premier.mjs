@@ -60,6 +60,8 @@ for (const p of list) {
   await pg.clock.runFor(1500); await pg.waitForTimeout(100); // past the last frame: what is left on screen when it is over
   const endT = await now(); await pg.screenshot({ path: `${out}/${p.id}-end.png` });
   const sizes = await pg.evaluate(() => ({ sw: document.documentElement.scrollWidth, cw: document.documentElement.clientWidth }));
+  // no name on the bar may be cut short: on the timeline a name either shows whole or is left off, and the readout wraps
+  const cut = await pg.evaluate(() => [...document.querySelectorAll('#barSlot2 .marks b, #barSlot2 .tl .nm')].filter(x => x.offsetWidth && (/…|\.\.\.$/.test(x.textContent) || x.scrollWidth > x.clientWidth + 1 || x.scrollHeight > x.clientHeight + 1)).map(x => x.textContent));
   // one level down and back up again
   const trail = []; const where = async tag => trail.push(`${tag}: ${await pg.evaluate(() => location.hash)}`);
   await where('sim');
@@ -69,7 +71,7 @@ for (const p of list) {
   await pg.keyboard.press('Escape'); await pg.clock.runFor(600); await where('after Esc');
   await pg.keyboard.press('Escape'); await pg.clock.runFor(600); await where('after Esc again');
   fs.writeFileSync(`${out}/${p.id}-back.txt`, trail.join('\n') + '\n');
-  console.log(p.id, `${info.dur} s, ${files.length} frames, clock after the end ${endT.toFixed(2)} s`, sizes.sw > sizes.cw ? 'PAGE WIDER THAN SCREEN' : '', trail.join(' | '), errs.length ? 'ERRORS: ' + errs.join(' | ') : '');
+  console.log(p.id, `${info.dur} s, ${files.length} frames, clock after the end ${endT.toFixed(2)} s`, sizes.sw > sizes.cw ? 'PAGE WIDER THAN SCREEN' : '', cut.length ? 'NAMES CUT ON THE BAR: ' + cut.join(', ') : '', trail.join(' | '), errs.length ? 'ERRORS: ' + errs.join(' | ') : '');
   fs.rmSync(tmp, { recursive: true }); await ctx.close();
 }
 await b.close(); srv.close();
