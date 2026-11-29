@@ -65,7 +65,7 @@ export class GolfScene {
     // impact effects
     const brush = P.part && P.part.id !== 'half'; // a chip or pitch brushes the grass; it does not take a divot
     const kind = brush ? null : setup.terrain === 'gsbunker' || setup.terrain === 'fwbunker' ? 'sand' : (club.type === 'iron' || club.type === 'wedge' || club.type === 'hybrid') && !['tee', 'hardpan'].includes(setup.terrain) ? 'turf' : null;
-    this.spray = kind ? makeSpray(kind) : null;
+    this.spray = kind ? makeSpray(kind, P.part ? 0.6 : setup.terrain === 'fwbunker' ? 0.45 : 1) : null;
     if (this.spray) { this.spray.position.copy(this.ballStart).setY(this.ballStart.y - sw.lieY + 0.002); this.spray.rotation.y = this.rig.rotation.y; this.root.add(this.spray); }
     if (kind === 'turf') {
       this.divot = mesh(new THREE.PlaneGeometry(0.14, 0.05), mat(0x6b5236, { rough: 1 }), { cast: false, receive: true });
@@ -79,7 +79,7 @@ export class GolfScene {
     const z0 = -this.sw.dz;
     const toW = (x, y, z) => V(x, y, z).applyMatrix4(this.rig.matrixWorld).toArray();
     this.stage.setPresets({
-      face: { label: 'Face-on', pos: toW(0.15, 1.2, z0 + 3.9), target: toW(0, 0.85, z0 * 0.7) },
+      face: { label: 'Face-on', pos: toW(0.15, 1.2, Math.max(z0 + 3.9, 3.2)), target: toW(0, 0.85, z0 * 0.7) }, // a wood stands farther from the ball: step back so the ball stays clear of the buttons along the bottom
       dtl: { label: 'Down the line', pos: toW(-4.6, 1.45, z0 * 0.55), target: toW(1.0, 0.85, z0 * 0.55) },
       target: { label: 'From the target', pos: toW(4.4, 1.35, z0), target: toW(0, 0.9, z0) },
       overhead: { label: 'Overhead', pos: toW(0.01, 5.4, z0 * 0.6), target: toW(0, 0, z0 * 0.6) },
@@ -175,7 +175,9 @@ export class GolfScene {
     // viewer sees it stop beside the hole instead of a dot on a far green.
     const near = smooth(this.impactT + this.shot.landT, this.impactT + this.shot.restT + 0.5, t), far = 6 + ball.x * 0.28;
     const cx = ball.x - (far + (Math.min(far, 6) - far) * near), onLine = Math.abs(ball.x) > 0.5 ? ball.z * cx / ball.x : 0;
-    const fol = V(cx, 2.2 - 0.5 * near + ball.y * 0.35, onLine);
+    // On a chip or pitch the spot behind the ball is where the golfer is standing: step out to the ball's side of
+    // the line there, so the camera goes round the golfer instead of through the club.
+    const fol = V(cx, 2.2 - 0.5 * near + ball.y * 0.35, onLine + 1.6 * (1 - smooth(1.5, 4.5, Math.abs(cx))));
     const ftar = V(ball.x, ball.y * 0.8 + 0.5 * near, ball.z); // look a little above the ball at the end, so the flag stays in the picture
     const p = fp.clone().lerp(fol, s);
     p.z = fp.z + (fol.z - fp.z) * smooth(this.impactT + go, this.impactT + go + 0.55, t); // get behind the line first, then pull back

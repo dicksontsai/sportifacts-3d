@@ -301,7 +301,7 @@ function retime(sw, fig, uTop, uFin, setup) {
   let cs = 0; try { cs = (sw.P.ter.id === 'gsbunker' ? reference(setup) : baseLaunch(setup)).cs * 0.44704; } catch { cs = 0; }
   const p = Math.max(0.6, Math.min(2.5, (cs || 0) * Td / down.len - 1)), vImp = down.len * (p + 1) / Td; // speed rises as time^p; the clamp keeps a sane shape when the path is too long or short for the club speed
   const T2 = Math.max(0.3, Math.min(0.9, thru.len * (EASE + 1) / (AFTER * vImp)));
-  sw.warp = t => t <= uTop ? t : t <= u7 ? look(down.ss, down.us, down.len * Math.pow((t - uTop) / Td, p + 1)) : t <= u7 + T2 ? look(thru.ss, thru.us, thru.len * (1 - Math.pow(1 - (t - u7) / T2, EASE + 1))) : uFin + (t - u7 - T2);
+  sw.warp = t => t <= uTop ? t : t <= u7 ? look(down.ss, down.us, down.len * Math.pow(Math.max(0, (t - uTop) / Td), p + 1)) : t <= u7 + T2 ? look(thru.ss, thru.us, thru.len * (1 - Math.pow(Math.max(0, 1 - (t - u7) / T2), EASE + 1))) : uFin + (t - u7 - T2);
   const unwarp = u => u <= uTop ? u : u <= u7 ? uTop + Td * Math.pow(look(down.us, down.ss, u) / down.len, 1 / (p + 1)) : u <= uFin ? u7 + T2 * (1 - Math.pow(Math.max(0, 1 - look(thru.us, thru.ss, u) / thru.len), 1 / (EASE + 1))) : u7 + T2 + (u - uFin);
   sw.sample = t => sw.raw(sw.warp(t));
   sw.marks.forEach(m => { m.t = unwarp(m.t); });

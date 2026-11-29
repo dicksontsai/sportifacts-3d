@@ -29,6 +29,12 @@ for (let si = 0; si < setups.length; si += 3) { // every third setup keeps the r
     const o = poseAt(sw, fig, t, null); rig.updateMatrixWorld(true);
     const f = { t, club: o.headR.clone() }; for (const j of JOINTS) f[j] = wp(j); frames.push(f);
   }
+  // the exact time of every marked position, where the position pages and a click on the bar land (frames step past them)
+  for (const t of [...sw.marks.map(m => m.t), sw.swingEnd, sw.swingEnd + 0.5]) {
+    const o = poseAt(sw, fig, t, null); rig.updateMatrixWorld(true);
+    const bad = [o.headR, ...JOINTS.map(wp)].some(v => !Number.isFinite(v.x + v.y + v.z)) || !Number.isFinite(t);
+    note('a marked position where the golfer cannot be drawn, 1 if any', bad ? 1 : 0, s, Number.isFinite(t) ? t : -1);
+  }
   const f0 = frames[0], step = (j, k) => frames[k + 1][j].distanceTo(frames[k][j]);
   // a pop: one frame's move far above the moves on both sides of it
   for (const j of JOINTS) for (let i = 1; i < frames.length - 2; i++) note('a joint jumps in one frame, cm', (step(j, i) - 1.5 * Math.max(step(j, i - 1), step(j, i + 1))) * 100, s, frames[i].t);
@@ -51,4 +57,5 @@ check('impact to the finish, s', 0.75);
 check('clubhead under the ground, cm', 5);
 check('hips outside the feet, cm', 2);
 check('head moves sideways before impact, cm', 9);
+check('a marked position where the golfer cannot be drawn, 1 if any', 0);
 if (fails) { console.log(`${fails} motion check(s) failed`); process.exit(1); }

@@ -4,6 +4,7 @@
 //   e.g. node dev/watch.mjs /tmp/watch '9i-tee|{"club":"9i","terrain":"tee"}'
 //   no setups: the standard round below. PHONE=1 watches on a phone-sized screen. CAM=face|dtl|target|overhead picks a fixed camera.
 //   START=-0.2 skips ahead to that many seconds from impact, for a quick look at the ball flight alone.
+//   AT=-0.3,0,0.25,1.5 saves only those moments (seconds from impact) into <label>-swing.png, to re-check one fix quickly.
 // Per setup: <label>-swing.png (every 0.1 s, and every 1/30 s around impact), <label>-flight.png (impact until the ball
 // stops), <label>-setup.png and <label>-end.png (the whole screen before and after, with the Shot tab open).
 // Time is stepped by the page clock, so the frames are the same on every run and match 60 frames a second playback.
@@ -57,6 +58,7 @@ for (const [label, over] of cases) {
   for (let t = info.impact + 0.2; t <= finish + 0.05; t += 0.1) times.swing.push(t);
   for (let i = 0; i <= 12; i++) times.flight.push(info.impact + (info.end - info.impact) * i / 12);
   times.flight.push(info.end + 1.5, info.end + 3); // the camera settling after the ball stops
+  if (process.env.AT) { times.swing = process.env.AT.split(',').map(x => info.impact + +x); times.flight = []; process.env.START = process.env.START || String(Math.min(...process.env.AT.split(',').map(Number)) - 0.1); await pg.evaluate(t => window.__sf.clock.seek(t), info.impact + +process.env.START); }
   const clip = await pg.evaluate(() => { const r = [document.querySelector('.stageslot'), document.querySelector('#barSlot')].filter(Boolean).map(e => e.getBoundingClientRect()); const x = Math.min(...r.map(q => q.left)), y = Math.min(...r.map(q => q.top)); return { x, y, width: Math.max(...r.map(q => q.right)) - x, height: Math.max(...r.map(q => q.bottom)) - y }; });
   const tmp = fs.mkdtempSync(path.join(out, '.watch-'));
   // one pass through the swing and the ball flight at real speed; both sheets are cut from the same playthrough
