@@ -10,7 +10,7 @@ import { renderRows, renderPositions, renderBlocks, renderSources, panelText } f
 import { buildMeta, bareSpec, packSim, packFailure, unpackSim, exportName, BUILD_MODEL, modelOptions, parseReply } from './lib/simio.js';
 import { GolfScene } from './sims/golf/scene.js';
 import { CLUBS, TERRAINS, SLOPES, SEVERITY, PLAYERS, POSITIONS, CLUB_SETUP, SLOPE_SETUP, SHAPES, SWINGS, PART_TERRAINS, SOURCES, swingFor, trajFor, shapingAllowed, carryFor, carryRange, clubById, terrainById, YD, IN } from './sims/golf/data.js';
-import { odds, baseLaunch, expected, layout } from './sims/golf/physics.js';
+import { baseLaunch, expected, layout, reference } from './sims/golf/physics.js';
 import { EXAMPLE, EXAMPLE_REQUEST } from './sims/custom/examples.js';
 import { PREMIER } from './sims/premier/index.js';
 
@@ -160,8 +160,8 @@ function routeInfo(r) {
   if (VID_ROUTE.test(r)) return vid ? vid.routes(r) : { title: 'Fix my swing', parent: 'golf', screen: 'vidwait' };
   const mm = MV_ROUTE.exec(r);
   if (mm) { const sub = mvSubject(mm[1]); return !sub ? null : mv ? mv.routes(sub, mm[2]) : { title: `Fix my ${sub.name}`, parent: mm[1], screen: 'vidwait', mv: { base: mm[1] } }; }
-  const pm = /^golf-pos-(P\d+)$/.exec(r);
-  if (pm) { const p = POSITIONS.find(x => x.id === pm[1]); return p ? { title: `${p.id} ${p.name}`, parent: 'golf-swing', screen: 'swing', pos: pm[1] } : null; }
+  const pm = /^golf-pos-(P\d+|top)$/.exec(r); // "top" is the top of a half swing, pitch or chip
+  if (pm) { const p = pm[1] === 'top' ? { name: 'Top of the backswing' } : POSITIONS.find(x => x.id === pm[1]); return p ? { title: p.id ? `${p.id} ${p.name}` : p.name, parent: 'golf-swing', screen: 'swing', pos: pm[1] } : null; }
   const pp = /^premier-([\w-]+)-pos-(\d+)$/.exec(r);
   if (pp && PREMIER_SPECS[pp[1]] && premierPositions(pp[1])[+pp[2] - 1]) return { title: premierPositions(pp[1])[+pp[2] - 1].name, parent: 'premier-' + pp[1], screen: 'sim', premier: pp[1], pos: +pp[2] - 1 };
   const pr = /^premier-([\w-]+)$/.exec(r);
@@ -420,15 +420,15 @@ function buildSetupUI() {
 function changed() { syncCarry(); store.set('sf.setup', S.setup); buildSetupUI(); loadGolf(false); golf.update(0); updateSetupHud(); render(); }
 function loadGolf(force) {
   const k = setupKey(); if (!force && S.loadedKey === k) return;
-  golf.load(S.setup, S.seed); S.loadedKey = k; S.odds = null; vctx.onGolfLoad && vctx.onGolfLoad();
+  golf.load(S.setup, S.seed); S.loadedKey = k; vctx.onGolfLoad && vctx.onGolfLoad();
   clock.setRange(0, golf.duration);
   updateSetupHud();
 }
 function updateSetupHud() {
   const lay = golf.lay, h = $('#setupHud'); if (!lay) return;
   const P = golf.sw.P;
-  const dist = lay.kind === 'bunker' ? 'Pin 15 yd' : swingFor(S.setup).id === 'chip' ? `Pin ${Math.round(lay.pin / YD)} yd, green starts 2 yd away` : lay.kind === 'fairway' ? `Fairway target ${Math.round(lay.pin / YD)} yd` : `Pin ${Math.round(lay.pin / YD)} yd`;
-  h.innerHTML = ''; h.append(el('b', null, setupLabel())); h.append(el('div', null, dist + (Math.abs(P.bodyAim) > 0.4 ? ` · body aimed ${Math.abs(Math.round(Math.tan(P.bodyAim * Math.PI / 180) * lay.pin / YD))} yd ${P.bodyAim > 0 ? 'right' : 'left'}` : '')));
+  const dist = swingFor(S.setup).id === 'chip' ? `Pin ${Math.round(lay.pin / YD)} yd, green starts 2 yd away` : lay.kind === 'fairway' ? `Fairway target ${Math.round(lay.pin / YD)} yd` : `Pin ${Math.round(lay.pin / YD)} yd`;
+  h.innerHTML = ''; h.append(el('b', null, setupLabel())); h.append(el('div', null, dist + (Math.abs(Math.tan(P.bodyAim * Math.PI / 180) * lay.pin / YD) >= 0.5 ? ` · body aimed ${Math.abs(Math.round(Math.tan(P.bodyAim * Math.PI / 180) * lay.pin / YD))} yd ${P.bodyAim > 0 ? 'right' : 'left'}` : '')));
 }
 
 // ---------- camera + overlay buttons ----------
@@ -466,9 +466,9 @@ function showSwing(pos) {
   bar.setWarp(golf.warp()); bar.setMarks(golf.marks());
   camRow($('#swingCams'), ['face', 'dtl', 'target', 'overhead', 'impact'], true);
   overlayRow();
-  if (pos) {
-    const m = golf.marks().find(x => x.id === pos);
-    clock.pause(); if (m) clock.seek(m.t);
+  const m = pos && golf.marks().find(x => x.id === pos); // a position this swing does not have (P3 of a chip) shows the swing instead
+  if (m) {
+    clock.pause(); clock.seek(m.t);
     golf.camMode = 'fixed'; curCam = POS_CAM[pos] || 'face'; stage.goTo(curCam);
     $('#swingCams')._sync();
     renderPosition(pos);
@@ -494,7 +494,7 @@ function renderSwingPanel() {
   if (S.tab === 'ask') { const c = golfChat(); c.setKey(setupKey()); body.append(c.el); }
   const row = el('div', 'btnrow');
   const again = el('button', 'btn cta'); again.type = 'button'; again.innerHTML = icon('M12 5a7 7 0 1 1-6.6 4.7') + 'Hit another';
-  again.title = 'Same setup, a new chance roll for the outcome';
+  again.title = 'Same setup, another swing: contact and direction vary a little';
   again.onclick = () => { S.seed = Math.floor(Math.random() * 1e9); swingEntered = null; showSwing(null); };
   const change = el('button', 'btn'); change.type = 'button'; change.textContent = 'Change setup'; change.onclick = () => go('golf');
   row.append(again, change); p.append(row);
@@ -505,19 +505,20 @@ function setupItems() {
   const add = (k, v, why) => items.push({ k, v, why });
   const bp = P.ballPos * 39.37;
   const bpTxt = Math.abs(bp) < 0.4 ? 'Centre of the stance' : `${Math.abs(bp).toFixed(1)} in ${bp > 0 ? 'forward of' : 'behind'} centre`;
-  const bpWhy = [ts.ballPosAdd ? (ts.ballPosAdd > 0 ? 'Moved forward for this lie.' : 'Moved back for a cleaner, descending strike.') : '', s.slope === 'up' ? 'Slightly forward on an upslope.' : s.slope === 'down' ? 'Back on a downslope so you catch the ball first.' : ''].filter(Boolean).join(' ');
+  const bpWhy = [ts.ballPosAdd ? (ts.ballPosAdd > 0 ? 'Moved forward for this lie.' : 'Moved back for a cleaner, descending strike.') : '', s.slope === 'up' ? 'Slightly forward on an upslope.' : s.slope === 'down' ? (s.terrain === 'gsbunker' ? 'A little less so on a downslope, so the club still enters the sand behind the ball.' : 'Back on a downslope so you catch the ball first.') : ''].filter(Boolean).join(' ');
   add('Ball', `${fam.ball}. Here: ${bpTxt}.`, bpWhy);
   add('Stance', `${fam.stance} (${Math.round(P.stance * 39.37)} in between the heels)${P.stanceOpen ? `, open about ${P.stanceOpen}° to the target` : ''}.`, s.slope === 'below' ? 'Wider for balance with the ball below your feet.' : ts.dig ? 'Wiggle the feet into the sand for a stable base.' : '');
   add('Weight', ts.weightLead ? `${Math.round(ts.weightLead * 100)}% on the lead foot, and keep it there.` : part && s.slope !== 'up' ? fam.weight + '.' : s.slope === 'up' ? 'More on the trail (downhill) foot, matching the slope.' : s.slope === 'down' ? 'More on the lead (downhill) foot.' : fam.weight, ts.weightLead || s.slope === 'up' || s.slope === 'down' ? 'Changed for this lie.' : '');
   add('Posture', `${fam.posture}. Spine tilted about ${Math.round(P.tau)}° forward.`, s.slope === 'above' ? 'Stand taller: the ball is closer to your hands.' : s.slope === 'below' ? 'Bend more from the hips and knees to get down to the ball.' : s.slope === 'up' || s.slope === 'down' ? 'Shoulders tilted to match the slope.' : '');
   const choke = P.gripDown > 0.004;
   add('Grip', choke ? `Choke down about ${(P.gripDown / IN).toFixed(1)} in.${ts.grip ? ' ' + ts.grip : ''}` : ts.grip || 'Neutral grip, light-to-medium pressure.', choke ? (part && !ter.setup?.gripDown ? 'A shorter club is easier to control on a short swing.' : 'Shortens the club to match the lie.') : '');
+  { const a = clubAt('P1'); if (a) add('Hands', `${Math.abs(a.ahead) < 0.3 ? 'Level with the ball' : `${Math.abs(a.ahead).toFixed(1)} in ${a.ahead > 0 ? 'ahead of' : 'behind'} the ball`}, ${a.high < a.hip - 3.5 ? 'in front of the thighs' : 'in front of the belt'}. ${Math.abs(a.lean) < 0.8 ? 'The shaft does not lean either way.' : `The shaft leans ${Math.round(Math.abs(a.lean))}° ${a.lean > 0 ? 'toward' : 'away from'} the target.`}`, ''); }
   const ydAt = d => Math.abs(Math.tan(d * Math.PI / 180) * golf.lay.pin / YD).toFixed(0), sideOf = d => d > 0 ? 'right' : 'left';
   const slopeWhy = s.slope === 'flat' ? '' : `The ${s.slope === 'above' ? 'face points left with the ball above your feet' : s.slope === 'below' ? 'face points right with the ball below your feet' : 'slope pushes the ball off line'}.`;
   if (shapingAllowed(s) && s.shape !== 'straight') { // body along the swing path, face between the body line and the pin
     const between = P.faceAim * P.bodyAim > 0 && Math.abs(P.faceAim) < Math.abs(P.bodyAim), pin = golf.lay.kind === 'fairway' ? 'target' : 'pin';
     add('Aim', `Feet, hips and shoulders about ${ydAt(P.bodyAim)} yd ${sideOf(P.bodyAim)} of the ${pin} (the white stick shows your body line). Clubface about ${ydAt(P.faceAim)} yd ${sideOf(P.faceAim)} of the ${pin}${between ? `, between your body line and the ${pin}` : ''}.`, (`The ball starts close to where the face points and curves back toward the ${pin}. ` + slopeWhy).trim());
-  } else if (Math.abs(P.aim) > 0.4) add('Aim', `About ${ydAt(P.aim)} yd ${sideOf(P.aim)} of the pin (the white stick shows your body line).`, slopeWhy);
+  } else if (+ydAt(P.aim) >= 1) add('Aim', `About ${ydAt(P.aim)} yd ${sideOf(P.aim)} of the pin (the white stick shows your body line).`, slopeWhy);
   else add('Aim', part && P.stanceOpen ? 'Feet a little open to the target line, clubface square to it. The open stance makes room for the arms to swing through.' : P.stanceOpen ? 'Body open to the left, clubface open to the right. The face sends the ball at the pin.' : 'Feet, hips and shoulders parallel to the target line (yellow stick).', '');
   add('Swing', part ? fam.thought + '.' + (ts.swing ? ' From this lie: ' + ts.swing : '') : ts.swing || fam.thought + '.', [ts.steep ? 'Steeper swing.' : '', P.swingLen < 0.97 ? `About ${Math.round(P.swingLen * 100)}% length for balance.` : ''].filter(Boolean).join(' '));
   add('Tempo', part ? `Shorter and smoother than a full swing: back ${golf.sw.Tb.toFixed(2)} s, down ${golf.sw.Td.toFixed(2)} s (${(golf.sw.Tb / golf.sw.Td).toFixed(1)}:1). Never slow down into the ball.` : `3:1 tempo, back to down. Backswing ${golf.sw.Tb.toFixed(2)} s, downswing ${golf.sw.Td.toFixed(2)} s.`, part ? 'Short-game tempo is nearer 2:1 than the 3:1 of a full swing.' : '');
@@ -561,11 +562,30 @@ function renderPositionsTab(body) {
   body.append(ul);
   body.append(el('p', 'note', 'Open a position to freeze it and see the numbers. Shift + arrow keys also jump between positions.'));
 }
-function measures(t) {
-  const s = golf.sw.sample(t); const o = [];
+function measures(t, id) {
+  const s = golf.sw.sample(t); const o = [], c = clubAt(id), P = golf.sw.P;
+  if (c) {
+    const top = id === 'P4' || id === 'top', near = id === 'P1' || id === 'P7', ball = ['P1', 'P6', 'P7', 'P8'].includes(id) || (id === 'top' && Math.abs(c.ahead) < 9);
+    o.push(['Hands', handsHigh(c) + (ball ? `, ${Math.abs(c.ahead) < 0.3 ? 'level with the ball' : `${Math.abs(c.ahead).toFixed(1)} in ${c.ahead > 0 ? 'ahead of' : 'behind'} the ball`}` : top && c.overTrail > 2 ? `, about ${Math.round(c.overTrail)} in above the trail shoulder` : '')]);
+    const toward = Math.abs(c.point) < 90;
+    o.push(['Shaft', near ? (Math.abs(c.lean) < 0.8 ? 'Upright seen from the front: no lean' : `Leans ${Math.round(Math.abs(c.lean))}° ${c.lean > 0 ? 'toward' : 'away from'} the target`)
+      : Math.abs(c.up) <= 7 ? `Parallel to the ground, pointing ${toward ? 'toward' : 'away from'} the target`
+      : c.up > 0 ? (top && toward ? `${Math.round(c.up)}° short of parallel` : `Points up, ${Math.round(c.up)}° above level`) : `Points down, ${Math.round(-c.up)}° below level`]);
+    if (id !== 'P9' && id !== 'P10') o.push(['Wrists', `${Math.round(c.armShaft / 5) * 5}° between the lead arm and the shaft${c.armShaft > 150 ? ' (nearly in line)' : c.armShaft < 100 ? ' (fully hinged)' : ''}`]);
+    const fo = `${Math.abs(P.faceOpen).toFixed(1).replace('.0', '')}° ${P.faceOpen > 0 ? 'open' : 'closed'}`, set = !P.faceOpen ? '' : P.part ? ` It is held ${fo} to the open stance, which keeps it square to the target at impact.` : ` Set ${fo} for this shot.`;
+    let face;
+    if (near) { const r = id === 'P7' ? plan() : null, aim = lineOff(), f = r ? r.face + aim : P.bodyAim - P.stanceOpen + P.faceOpen, pth = r ? r.path + aim : P.bodyAim - P.stanceOpen;
+      const ftp = f - pth, to = id === 'P7' ? 'the swing path' : 'your body line';
+      face = (Math.abs(f) < 0.5 ? 'Square to the target line' : `Points ${Math.abs(f).toFixed(1)}° ${f > 0 ? 'right' : 'left'} of the target`) + (Math.abs(ftp) < 0.5 ? '' : `, ${Math.abs(ftp).toFixed(1)}° ${ftp > 0 ? 'open' : 'closed'} to ${to}`) + '.'
+        + (id === 'P1' && P.ter.id === 'rough' && P.faceOpen > 0 ? ' Opened a touch because the grass will shut it on the way through.' : ''); }
+    else if (id === 'P10') face = '';
+    else if (!top && Math.abs(c.up) <= 12) face = `Toe ${c.toeUp > 0 ? 'up' : 'down'}${Math.abs(c.toeUp) < 75 ? `, tipped about ${Math.round((90 - Math.abs(c.toeUp)) / 5) * 5}° from vertical` : ''}: flat to the back of the lead hand.` + set;
+    else face = `Tilted about ${Math.round(Math.abs(c.faceUp) / 5) * 5}° toward the ${c.faceUp > 0 ? 'sky' : 'ground'}, flat to the back of the lead hand and forearm.` + set;
+    if (face) o.push(['Clubface', face]);
+  }
   o.push(['Shoulder turn', `${Math.round(Math.abs(s.chest))}° ${s.chest < -1 ? 'away from' : s.chest > 1 ? 'toward' : 'square to'} target`]); o.push(['Hip turn', `${Math.round(Math.abs(s.hip))}° ${s.hip < -1 ? 'closed' : s.hip > 1 ? 'open' : 'square'}`]); o.push(['Weight shift', Math.abs(s.sway) < 0.005 ? 'Centred' : `${Math.round(Math.abs(s.sway) * 100)} cm ${s.sway > 0 ? 'toward' : 'away from'} the target`]);
-  const ti = golf.trailTimes; const i = ti.findIndex(x => x >= t);
-  if (i > 1 && i < ti.length - 1) { const pts = golf.trail.geometry.attributes.position; const a = new THREE.Vector3().fromBufferAttribute(pts, i - 1), b = new THREE.Vector3().fromBufferAttribute(pts, i + 1); const mph = a.distanceTo(b) / (ti[i + 1] - ti[i - 1]) / 0.44704; o.push(['Clubhead speed', mph < 5 ? 'Nearly still (changing direction)' : `${Math.round(mph)} mph (animated)`]); }
+  const ti = golf.trailTimes; const i = Math.round((t - ti[0]) * 240); // the trail is sampled 240 times a second
+  if (i > 1 && i < ti.length - 1) { const pts = golf.trail.geometry.attributes.position; const a = new THREE.Vector3().fromBufferAttribute(pts, i - 1), b = new THREE.Vector3().fromBufferAttribute(pts, i + 1); const mph = a.distanceTo(b) / (ti[i + 1] - ti[i - 1]) / 0.44704; const k = golf.animSpeed > 1 ? plan().cs / golf.animSpeed : 1; o.push(['Clubhead speed', mph * k < 5 ? 'Nearly still (changing direction)' : `${Math.round(mph * k)} mph`]); } // the animation's speed profile, scaled so impact reads the club speed of a clean strike
   return o;
 }
 function renderPosition(id) {
@@ -575,7 +595,7 @@ function renderPosition(id) {
   const head = el('div'); head.append(el('span', 'eyebrow', setupLabel()), el('h2', null, `${id === 'top' ? '' : id + ' '}${m.label}`)); p.append(head);
   p.append(el('p', null, m.note || ''));
   const extra = positionExtra(id); if (extra) p.append(el('p', 'note', extra));
-  const ul = el('ul', 'check'); measures(m.t).forEach(([k, v]) => { const li = el('li'); li.append(el('b', null, k), el('div', null, v)); ul.append(li); }); p.append(ul);
+  const ul = el('ul', 'check'); measures(m.t, id).forEach(([k, v]) => { const li = el('li'); li.append(el('b', null, k), el('div', null, v)); ul.append(li); }); p.append(ul);
   const row = el('div', 'btnrow');
   const prev = el('button', 'btn'); prev.type = 'button'; prev.innerHTML = icon('M15 18l-6-6 6-6') + 'Previous'; prev.disabled = i <= 0; prev.onclick = () => go('golf-pos-' + ms[i - 1].id);
   const next = el('button', 'btn'); next.type = 'button'; next.innerHTML = 'Next' + icon('M9 6l6 6-6 6'); next.disabled = i >= ms.length - 1; next.onclick = () => go('golf-pos-' + ms[i + 1].id);
@@ -588,8 +608,11 @@ function positionExtra(id) {
   const P = golf.sw.P, c = P.club;
   if (id === 'P1') return `With the ${c.name.toLowerCase()}, the golfer stands ${Math.round(golf.sw.dz * 100)} cm from the ball line with the spine tilted ${Math.round(P.tau)}°.`;
   if (id === 'P4') return c.type === 'driver' ? 'With the driver the shaft reaches about parallel to the ground and points at the target.' : c.type === 'wedge' ? 'Wedges stop short of parallel: control matters more than speed.' : 'Irons stop a little short of parallel.';
+  if (id === 'P7' && S.setup.terrain === 'gsbunker') return 'The club enters the sand an inch or two behind the ball and keeps moving under it. The low point is under the ball, not in front of it, and the face never touches the ball.';
   if (id === 'P7' && P.part) return `The club is still travelling down at about ${Math.abs(P.part.attack)}° when it meets the ball, so the low point is just in front of it.`;
-  if (id === 'P7') return c.type === 'driver' ? `The driver sweeps the ball off the tee with a nearly level strike; tour players average about ${c.tour[4]}° (very slightly down).` : `Average Tour attack angle with this club is about ${c.tour[4]}° (hitting down), so the low point is in front of the ball.`;
+  if (id === 'P7') { const a = plan().attack, dn = `${Math.abs(a).toFixed(1)}° ${a < 0 ? 'down' : 'up'}`, stock = Math.abs(a - c.tour[4]) < 0.05;
+    return c.type === 'driver' ? (a > 0.3 ? `Teed forward, the driver meets the ball just after the low point, travelling ${dn}.` : `The driver sweeps the ball off the tee with a nearly level strike, ${dn} here.`) + (stock ? ' That is the Tour average.' : ` The Tour average for a stock drive is ${Math.abs(c.tour[4])}° down.`)
+      : `The club is still travelling ${dn} when it meets the ball, so the low point is in front of it.` + (stock ? ' That is the Tour average with this club.' : ` The Tour average for a stock shot with this club is ${Math.abs(c.tour[4])}° down.`); }
   return '';
 }
 function fmtYd(m) { return `${Math.round(m / YD)}`; }
@@ -603,18 +626,19 @@ function renderShotTab(body) {
   }
   const wrap = el('div', 'shot'); body.append(wrap);
   const sec = (...kids) => { const s = el('div', 'sec'); s.append(...kids); wrap.append(s); return s; };
-  const res = el('div', 'odds'), short = ['pitch', 'chip'].includes(swingFor(S.setup).id);
-  // result: what happened, then the four headline numbers
-  const outcome = el('div', 'btnrow');
+  const short = ['pitch', 'chip'].includes(swingFor(S.setup).id);
+  // result of this one swing: where the ball finished and how the club met it, then the four headline numbers
+  const outcome = el('div', 'result');
+  const item = (lab, cls, txt) => { const d = el('div'); d.append(el('span', 'lab', lab), el('span', 'pill ' + cls, txt)); outcome.append(d); };
   const good = lay.kind === 'fairway' ? sh.surface === 'fairway' : sh.surface === 'green';
   const strike = sh.shot.strike;
-  outcome.append(el('span', `pill ${good ? 'good' : strike === 'pure' ? 'warn' : 'bad'}`, sh.holed ? 'Holed it' : good ? (lay.kind === 'fairway' ? 'Fairway' : 'Green') : sh.surface === 'rough' ? 'In the rough' : sh.surface === 'sand' ? 'Still in the bunker' : 'Missed the green'));
-  outcome.append(el('span', 'pill ' + (strike === 'pure' ? 'good' : strike === 'flyer' ? 'warn' : 'bad'), sh.shot.strikeName));
+  item('Finished', good ? 'good' : strike === 'pure' ? 'warn' : 'bad', sh.holed ? 'In the hole' : good ? (lay.kind === 'fairway' ? 'In the fairway' : 'On the green') : sh.surface === 'rough' ? 'In the rough' : sh.surface === 'sand' ? 'Still in the bunker' : 'Missed the green');
+  item('Contact', strike === 'pure' ? 'good' : strike === 'flyer' ? 'warn' : 'bad', sh.shot.strikeName);
   const big = el('div', 'big');
   const cell = (v, l) => { const d = el('div'); d.append(el('b', null, v), el('span', 'lab', l)); return d; };
   const off = sh.offline;
   big.append(cell(fmtYd(sh.carry), 'carry yd'), cell(fmtYd(sh.total), 'total yd'), cell(`${Math.abs(Math.round(off / YD))}${Math.abs(off) > YD / 2 ? (off > 0 ? 'R' : 'L') : ''}`, 'yd offline'), cell(lay.kind === 'fairway' ? `${Math.round(sh.apex / YD)}` : `${Math.round(sh.toPin / 0.3048)}`, lay.kind === 'fairway' ? 'apex yd' : 'ft to pin'));
-  sec(outcome, big);
+  sec(outcome, big, el('p', 'note', 'One simulated swing with this setup. Hit again and the contact and direction change a little, the way they do on the course.'));
   // strike: where on the face the ball should meet the club, and where this one did
   const sand = sh.shot.depth != null, type = P.club.type, wood = type === 'driver' || type === 'wood';
   const card = el('div', 'strike'), txt = el('div', 'txt'), keys = el('div', 'keys');
@@ -625,21 +649,77 @@ function renderShotTab(body) {
   txt.append(el('span', 'lab', 'Strike on the clubface'), el('b', null, sh.shot.strikeName), el('p', null, strikeNote(strike, { wood, short, sand, special: specialShot(S.setup) })), keys);
   card.append(clubface(type, strike, sand), txt);
   wrap.append(card);
-  const L = el('div', 'launch'); const x = sh.shot;
-  [['Club speed', `${Math.round(x.cs)} mph`], ['Ball speed', `${Math.round(x.ball)} mph`], ['Launch', `${x.launch.toFixed(1)}°`], ['Spin', `${Math.round(x.spin).toLocaleString()} rpm`], ['Face to path', `${(x.face - x.path).toFixed(1)}°`], ['Land angle', `${Math.round(sh.landAngle)}°`]].forEach(([k, v]) => { const d = el('div'); d.append(el('span', 'lab', k), el('b', null, v)); L.append(d); });
-  const s = sec(L);
-  if (golf.lay.carryRef && !short) { const diff = (sh.carry - golf.lay.carryRef) / YD, dr = Math.round(diff) || 0; s.append(el('p', 'note', `Carry vs. the same club from a flat fairway: ${dr >= 0 ? '+' : ''}${dr} yd.${Math.abs(diff) > 6 && S.setup.slope === 'up' ? ' That is why you take more club on an upslope.' : ''}`)); }
-  // odds
-  if (!S.odds) S.odds = odds({ ...S.setup, aim: P.aim }, 400, 99);
-  const o = S.odds;
-  const oh = el('h3', null, 'Odds for this setup'); oh.append(el('small', null, `${o.n} simulated swings`));
-  const row = (label, v, pct) => { const r = el('div', 'oddrow'); r.append(el('span', null, label), el('b', null, v)); if (pct != null) { const b = el('div', 'bar'); const i = el('i'); i.style.width = pct + '%'; b.append(i); r.append(b); } res.append(r); };
-  if (lay.kind === 'fairway') { row('Fairway hit', `${o.fairway}%`, o.fairway); row('Pure strike', `${o.pure}%`, o.pure); row('Average total', `${Math.round(o.avgTotal / YD)} yd`); row('Typical miss (sd)', `${Math.round(o.sdOff / YD)} yd`); }
-  else if (short) { row('Left inside 6 ft (or holed)', `${o.inside6}%`, o.inside6); row('Holed', `${o.holed < 10 ? o.holed.toFixed(1) : Math.round(o.holed)}%`, o.holed); row('Mishits (chunked or thin)', `${o.mishit}%`, o.mishit); if (o.flyer) row('Jumped out of the grass', `${o.flyer}%`, o.flyer); row('Average proximity', `${(o.avgProx / 0.3048).toFixed(1)} ft`); }
-  else { row('On the green', `${o.green}%`, o.green); row('Mishits (fat, thin, toe, heel)', `${o.mishit}%`, o.mishit); if (o.flyer) row('Flyers', `${o.flyer}%`, o.flyer); row('Average proximity', `${Math.round(o.avgProx / 0.3048)} ft`); }
-  const verdict = good && strike !== 'pure' ? 'You got away with one: not a pure strike, but a good result.' : !good && strike === 'pure' ? 'Right swing, wrong result. Even ideal mechanics spread like the dots above.' : good ? 'Good swing, good result.' : 'A mishit and a miss. It happens to everyone a few percent of the time.';
-  sec(oh, res);
-  sec(dispersion(o, sh), el('p', 'note', verdict + (short ? ' Tour reference: chips from just off the green finish about 6 to 7 ft away on average, 30 yd pitches about 10 ft, and a few percent drop.' : ' Tour reference: approaches finish about 24 ft away on average from 125-150 yd and 35 ft from 175-200 yd (36 ft and 52 ft from the rough), and 60% of fairways hit.')));
+  const x = sh.shot, ref = plan(), aim = lineOff(); // face and path are reported from the target line, as a launch monitor does
+  const side = (v, pos = 'right', neg = 'left') => Math.abs(v) < 0.05 ? '0°' : `${Math.abs(v).toFixed(1)}° ${v > 0 ? pos : neg}`;
+  // clubface at impact: where the face points, where the club travels, and what the ball does with the difference
+  const face = x.face + aim, path = x.path + aim, ftp = x.face - x.path, start = x.dir;
+  const dcard = el('div', 'strike'), dtxt = el('div', 'txt'), dkeys = el('div', 'keys');
+  [['k-path', 'Club path'], ['k-face', 'Clubface'], ['k-flight', 'Ball flight']].forEach(([c, l]) => { const k = el('span'); k.append(el('i', c), document.createTextNode(l)); dkeys.append(k); });
+  dtxt.append(el('span', 'lab', 'Clubface at impact'), el('b', null, Math.abs(ftp) < 0.75 ? 'Square to the swing path' : `${Math.abs(ftp).toFixed(1)}° ${ftp > 0 ? 'open' : 'closed'} to the swing path`),
+    el('p', null, sand ? 'The club swings left along the open stance with the face open to it. The sand throws the ball out between the two, close to the target line.' : `The ball starts ${Math.abs(start) < 0.5 ? 'at the target' : side(start) + ' of the target'}, ${Math.abs(ftp) < 0.75 ? 'where the face points, and flies nearly straight' : `between the face and the path but nearer the face, then curves ${ftp > 0 ? 'right' : 'left'}`}.`), dkeys);
+  dcard.append(delivery(face, path, start, Math.atan2(sh.offline, Math.max(1, sh.total)) * 180 / Math.PI), dtxt);
+  const s1 = sec(dcard, cmpTable([
+    ['Face angle', side(ref.face + aim), side(face)], ['Club path', side(ref.path + aim), side(path)],
+    ['Face to path', side(ref.face - ref.path, 'open', 'closed'), side(ftp, 'open', 'closed')], ['Attack angle', side(ref.attack, 'up', 'down'), side(x.attack, 'up', 'down')],
+  ]));
+  s1.append(el('p', 'note', 'Right and left are measured from the target line, the way a launch monitor reports them. A path to the right is in-to-out.'));
+  // hands: where they are when the club meets the ball, against where they started
+  const a1 = clubAt('P1'), a7 = clubAt('P7');
+  if (a1 && a7) {
+    const ahead = v => Math.abs(v) < 0.3 ? 'Level with it' : `${Math.abs(v).toFixed(1)} in ${v > 0 ? 'ahead' : 'behind'}`, lean = v => Math.abs(v) < 0.8 ? 'None' : `${Math.round(Math.abs(v))}° ${v > 0 ? 'toward' : 'away from'} target`, dh = a7.high - a1.high;
+    const hh = el('h3', null, 'Hands at impact');
+    sec(hh, cmpTable([['Hands to the ball', ahead(a1.ahead), ahead(a7.ahead)], ['Shaft lean', lean(a1.lean), lean(a7.lean)], ['Hands height', handsHigh(a1), Math.abs(dh) < 0.4 ? 'Same' : `${Math.abs(dh).toFixed(1)} in ${dh > 0 ? 'higher' : 'lower'}`]], ['Address', 'Impact']),
+      el('p', 'note', sand ? 'Less forward lean than the same wedge from grass, so the club keeps its loft and bounce and slides through the sand under the ball.' : a7.lean > 5 ? 'The hands lead the clubhead into the ball. That takes loft off the face and puts the low point of the swing in front of the ball.' : 'The hands are only just ahead of the clubhead, so the club sweeps the ball away with its full loft.'));
+  }
+  // launch and flight numbers to practise toward with a shot tracker
+  const th = el('h3', null, 'Numbers for a shot tracker'), ft = m => `${Math.round(m / 0.3048)} ft`, rpm = v => `${(Math.round(v / 10) * 10).toLocaleString()} rpm`;
+  const s2 = sec(th, cmpTable([
+    ['Club speed', `${Math.round(ref.cs)} mph`, `${Math.round(x.cs)} mph`], ['Ball speed', `${Math.round(ref.ball)} mph`, `${Math.round(x.ball)} mph`],
+    ...(sand ? [] : [['Smash factor', (ref.ball / ref.cs).toFixed(2), (x.ball / x.cs).toFixed(2)]]), ['Launch angle', `${ref.launch.toFixed(1)}°`, `${x.launch.toFixed(1)}°`],
+    ['Spin', rpm(ref.spin), rpm(x.spin)], ['Carry', `${fmtYd(ref.carry)} yd`, `${fmtYd(sh.carry)} yd`], ['Total', `${fmtYd(ref.total)} yd`, `${fmtYd(sh.total)} yd`],
+    ['Peak height', ft(ref.apex), ft(sh.apex)], ['Landing angle', `${Math.round(ref.land)}°`, `${Math.round(sh.landAngle)}°`],
+  ]));
+  s2.append(el('p', 'note', `Clean strike is what this setup produces when the swing goes to plan${S.setup.carry && !short && !sand ? `, scaled to your ${S.setup.carry} yd ${P.club.name.toLowerCase()}` : ''}. Compare it with your own readings.` + (lay.carryRef && !short ? (() => { const diff = (ref.carry - lay.carryRef) / YD, dr = Math.round(diff) || 0; return Math.abs(dr) < 2 ? '' : ` From this lie it carries ${Math.abs(dr)} yd ${dr < 0 ? 'less' : 'more'} than from a flat fairway.${dr < -6 && S.setup.slope === 'up' ? ' That is why you take more club on an upslope.' : ''}`; })() : '')));
+}
+// The clean strike for the loaded setup (sims/golf/physics.js reference), and how far the target line is from the
+// line the launch model measures face and path from: the golfer's aim plus the turn an up or downslope gives both.
+function plan() { if (S.planKey !== S.loadedKey || !S.plan) { S.plan = reference({ ...S.setup, aim: golf.sw.P.aim }); S.planKey = S.loadedKey; } return S.plan; }
+function lineOff() { return golf.lay.kind === 'bunker' ? 0 : golf.sw.P.aim + (plan().dir || 0); }
+// Two columns of numbers side by side: the plan and what happened (or address and impact).
+function cmpTable(rows, heads = ['Clean strike', 'This swing']) {
+  const t = el('div', 'cmp'), h = el('div', 'head'); h.append(el('span'), el('span', 'lab', heads[0]), el('span', 'lab', heads[1])); t.append(h);
+  rows.forEach(([k, a, b]) => { const r = el('div'); r.append(el('span', null, k), el('b', null, a), el('b', null, b)); t.append(r); });
+  return t;
+}
+// Hands, shaft and clubface of the 3D golfer at a named position, as plain numbers (inches and degrees).
+// ahead: hands toward the target from the ball. lean: shaft toward the target seen face-on. up: clubhead above the hands.
+// point: where the shaft points seen from above (0 = at the target). faceUp / toeUp: tilt of the face and of the toe.
+function clubAt(id) {
+  const c = golf.posData && golf.posData[id]; if (!c) return null;
+  const D = 180 / Math.PI, arm = c.hands.clone().sub(c.shL).normalize(), toe = c.cd.clone().cross(c.f);
+  return { ahead: c.hands.x / IN, high: c.hands.y / IN, hip: c.hip.y / IN, sho: (c.shL.y + c.shR.y) / 2 / IN, top: c.top.y / IN, overTrail: (c.hands.y - c.shR.y) / IN,
+    lean: Math.atan2(-c.cd.x, -c.cd.y) * D, up: Math.asin(c.cd.y) * D, point: Math.atan2(c.cd.z, c.cd.x) * D, armShaft: 180 - Math.acos(arm.dot(c.cd)) * D, faceUp: Math.asin(c.f.y) * D, toeUp: Math.asin(toe.y) * D };
+}
+function handsHigh(c) { const y = c.high; return y > c.top + 11 ? 'Above the head' : y >= c.top + 1 ? 'Head high' : y >= c.sho - 2 ? 'Shoulder high' : y >= c.hip + 5 ? 'Chest high' : y >= c.hip - 3.5 ? 'Hip high' : y >= c.hip - 10 ? 'Thigh high' : 'Knee high'; }
+// Club delivery seen from above, target at the top: the club's path through the ball, the face, and the ball's flight.
+// Real angles are a few degrees, so they are drawn larger (the caption says by how much).
+function delivery(face, path, start, end) {
+  const NS = 'http://www.w3.org/2000/svg', svg = document.createElementNS(NS, 'svg'), fig = el('figure', 'deliv');
+  const add = (tag, attrs) => { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); svg.append(e); return e; };
+  const k = Math.max(1, Math.min(5, Math.floor(36 / Math.max(1, Math.abs(face), Math.abs(path), Math.abs(start), Math.abs(end))))), bx = 90, by = 118;
+  const at = (deg, len) => { const a = deg * k * Math.PI / 180; return [bx + Math.sin(a) * len, by - Math.cos(a) * len]; }, pt = p => `${p[0].toFixed(1)} ${p[1].toFixed(1)}`;
+  svg.setAttribute('viewBox', '0 0 180 150'); svg.setAttribute('role', 'img');
+  svg.setAttribute('aria-label', `Seen from above with the target at the top: the club travels ${Math.abs(path).toFixed(1)}° ${path >= 0 ? 'right' : 'left'} of the target line, the face points ${Math.abs(face).toFixed(1)}° ${face >= 0 ? 'right' : 'left'} of it.`);
+  add('line', { x1: bx, y1: 146, x2: bx, y2: 16, stroke: 'var(--muted)', 'stroke-width': 1.2, 'stroke-dasharray': '3 4' });
+  const tg = add('text', { x: bx, y: 10, 'text-anchor': 'middle', fill: 'var(--muted)', 'font-size': 10, 'font-weight': 600, 'letter-spacing': '.08em', style: 'font-family:var(--f-label)' }); tg.textContent = 'TARGET';
+  const p0 = at(path + 180 / k, 30), p1 = at(path, 34);
+  add('line', { x1: p0[0], y1: p0[1], x2: p1[0], y2: p1[1], stroke: 'var(--click)', 'stroke-width': 2.5, 'stroke-linecap': 'round' });
+  { const a = path * k * Math.PI / 180, w = 5.5, l = 9, tx = Math.sin(a), ty = -Math.cos(a); add('path', { d: `M${pt(p1)}L${(p1[0] - tx * l - ty * w).toFixed(1)} ${(p1[1] - ty * l + tx * w).toFixed(1)}M${pt(p1)}L${(p1[0] - tx * l + ty * w).toFixed(1)} ${(p1[1] - ty * l - tx * w).toFixed(1)}`, stroke: 'var(--click)', 'stroke-width': 2.5, 'stroke-linecap': 'round', fill: 'none' }); }
+  add('path', { d: `M${bx} ${by}Q${pt(at(start, 62))} ${pt(at(end, 100))}`, stroke: 'var(--cta)', 'stroke-width': 2.5, 'stroke-linecap': 'round', fill: 'none' });
+  { const a = face * k * Math.PI / 180, nx = Math.sin(a), ny = -Math.cos(a), cx = bx - nx * 9, cy = by - ny * 9; add('line', { x1: cx - ny * 17, y1: cy + nx * 17, x2: cx + ny * 17, y2: cy - nx * 17, stroke: 'var(--ink)', 'stroke-width': 4.5, 'stroke-linecap': 'round' }); }
+  add('circle', { cx: bx, cy: by, r: 5, fill: '#fff', stroke: 'var(--muted)', 'stroke-width': 1.2 });
+  fig.append(svg, el('figcaption', 'note', k > 1 ? `From above. Angles drawn ${k}× larger.` : 'From above.'));
+  return fig;
 }
 // What each strike does to the ball, in the words of the launch model (sims/golf/physics.js).
 // A shaped or flighted shot is still struck in the middle of the face: what changes is how the face arrives.
@@ -711,35 +791,6 @@ function clubface(type, strike, sand) {
   const tag = (x, anchor, t) => { const e = add('text', { x, y: 128, 'text-anchor': anchor, fill: 'var(--muted)', 'font-size': 10, 'font-weight': 600, 'letter-spacing': '.08em', style: 'font-family:var(--f-label)' }); e.textContent = t; };
   tag(14, 'start', 'TOE'); tag(166, 'end', 'HEEL');
   return svg;
-}
-function dispersion(o, sh) {
-  const lay = o.lay; const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); svg.setAttribute('class', 'disp');
-  const pin = lay.pin; const pts = o.dots;
-  const xs = pts.map(p => p.x), zs = pts.map(p => Math.abs(p.z));
-  const p95 = a => { const v = [...a].sort((x, y) => x - y); return v[Math.floor(v.length * 0.95)] || 0; }; // scale to the main cluster; outliers pin to the edge
-  const clampv = (v, a, b) => Math.max(a, Math.min(b, v));
-  const halfX = Math.max(p95(xs.map(x => Math.abs(x - pin))), 8) * 1.15, halfZ = Math.max(p95(zs), lay.greenR || 10) * 1.15;
-  const W = 320, H = Math.round(clampv(2 * (halfX / halfZ * (W / 2 - 10) + 12), 180, 270)); // taller when the spread is mostly long and short
-  const need = Math.max(halfX / (H / 2 - 12), halfZ / (W / 2 - 10));
-  const spanX = need * (H / 2 - 12), spanZ = need * (W / 2 - 10); svg.setAttribute('viewBox', `0 0 ${W} ${H}`); svg.setAttribute('role', 'img'); svg.setAttribute('aria-label', `Where ${o.n} simulated shots finished, seen from above`);
-  const sx = z => clampv(W / 2 + z / spanZ * (W / 2 - 10), 4, W - 4), sy = x => clampv(H / 2 - (x - pin) / spanX * (H / 2 - 12), 4, H - 4);
-  const NS = 'http://www.w3.org/2000/svg';
-  const add = (tag, attrs) => { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); svg.append(e); return e; };
-  if (lay.kind === 'fairway') add('rect', { x: sx(-lay.fairwayHalf), y: 0, width: sx(lay.fairwayHalf) - sx(-lay.fairwayHalf), height: H, fill: 'var(--turf)', opacity: 0.18 });
-  else add('ellipse', { cx: sx(0), cy: sy(pin), rx: Math.abs(sx(lay.greenR || 6) - sx(0)), ry: Math.abs(sy(pin + (lay.greenR || 6) * 1.15) - sy(pin)), fill: 'var(--turf)', opacity: 0.22 });
-  const clean = p => p.s === 'pure';
-  pts.forEach(p => add('circle', { cx: sx(p.z), cy: sy(p.x), r: 2.2, fill: clean(p) ? 'var(--muted)' : 'var(--bad)', opacity: 0.55 }));
-  add('circle', { cx: sx(0), cy: sy(pin), r: 4, fill: 'var(--cta)', stroke: 'var(--ink)', 'stroke-width': 1 });
-  const end = sh.pts[sh.pts.length - 1];
-  add('circle', { cx: clampv(sx(end.z), 9, W - 9), cy: clampv(sy(end.x), 9, H - 9), r: 6, fill: 'none', stroke: 'var(--click)', 'stroke-width': 2.5 }); // the ring stays whole at the edge
-  // the key sits under the chart, where no dot can land on it
-  const fig = el('figure', 'dispfig'), keys = el('figcaption', 'keys');
-  const key = (cls, label) => { const k = el('span'); k.append(el('i', cls), document.createTextNode(label)); keys.append(k); };
-  key('k-shot', 'This shot'); key('k-pin', lay.kind === 'fairway' ? 'Target' : 'Pin');
-  key('k-clean', 'Clean strikes'); if (pts.some(p => !clean(p))) key('k-mis', pts.some(p => p.s === 'flyer') ? 'Mishits and flyers' : 'Mishits');
-  keys.append(el('span', null, 'Seen from above: up is long, down is short'));
-  fig.append(svg, keys);
-  return fig;
 }
 function speedName() { return clock.speed === 1 ? 'Real speed' : ({ 0.5: '½×', 0.25: '¼×', 0.1: '⅒×' }[clock.speed] || clock.speed + '×') + ' speed'; }
 clock.on(() => onTime(clock.t)); // speed changes while paused still update the HUD
@@ -1029,16 +1080,24 @@ function golfNow() {
 }
 function golfContext() {
   const sh = golf.shot, done = clock.t >= golf.impactT + sh.restT - 0.05;
-  const res = !done ? 'Shot result: not shown yet.' : `Shot result (one chance roll, calibrated to real players): ${sh.shot.strikeName}, carry ${fmtYd(sh.carry)} yd, total ${fmtYd(sh.total)} yd, ${Math.abs(Math.round(sh.offline / YD))} yd ${sh.offline > 0 ? 'right' : 'left'}, finished on ${sh.surface}, ${Math.round(sh.toPin / 0.3048)} ft from the pin.`;
+  const res = !done ? 'Shot result: not shown yet.' : `Shot result (one simulated swing; contact and direction vary like a real player's): ${sh.shot.strikeName}, face ${(sh.shot.face + lineOff()).toFixed(1)}° and path ${(sh.shot.path + lineOff()).toFixed(1)}° from the target line (+ right), carry ${fmtYd(sh.carry)} yd, total ${fmtYd(sh.total)} yd, ${Math.abs(Math.round(sh.offline / YD))} yd ${sh.offline > 0 ? 'right' : 'left'}, finished on ${sh.surface}, ${Math.round(sh.toPin / 0.3048)} ft from the pin.`;
   return `Golf Swing Lab: the ideal swing for ${setupLabel()} (outcomes use tour-level consistency).
 ${S.setup.carry ? `Distances are the viewer's, not tour distances: a full swing with this club carries ${S.setup.carry} yd (${S.own[S.setup.club] > 0 ? 'the number they entered' : 'the lab\'s default for a typical club golfer; they can enter their own on the setup screen'}).\n` : ''}Setup checklist shown to the viewer:
 ${setupItems().map(it => `- ${it.k}: ${it.v}${it.why ? ' (' + it.why + ')' : ''}`).join('\n')}
 Timeline: ${golf.sw.P.part ? 'part swing, short-game tempo' : '3:1 backswing to downswing tempo'}, backswing ${golf.sw.Tb.toFixed(2)} s, downswing ${golf.sw.Td.toFixed(2)} s; impact at ${golf.impactT.toFixed(2)} s. Positions ${golf.sw.P.part ? 'address, top, impact and finish' : 'P1-P10'} are marked.
+${impactLine()}
 ${res}
 Current moment: ${golfNow()}
 Model notes: swing-plane model with IK arms and legs, ball flight with drag and lift fitted to tour launch monitor averages; the figure has no fingers.
 Sources behind the numbers (cite these when asked where a number comes from, and say plainly when something is the lab's own estimate):
 ${SOURCES.map(x => `[${x.id}] ${x.cite} Used for: ${x.use}`).join('\n')}`;
+}
+// The planned delivery for this setup, for Claude's answers: the same numbers the Shot tab shows as the clean strike.
+function impactLine() {
+  try {
+    const r = plan(), aim = lineOff(), a1 = clubAt('P1'), a7 = clubAt('P7'), d = v => `${Math.abs(v).toFixed(1)}° ${v >= 0 ? 'right' : 'left'}`;
+    return `Planned impact (clean strike): face ${d(r.face + aim)} of the target line, club path ${d(r.path + aim)}, attack angle ${r.attack.toFixed(1)}°, club speed ${Math.round(r.cs)} mph, ball speed ${Math.round(r.ball)} mph, launch ${r.launch.toFixed(1)}°, spin ${Math.round(r.spin / 10) * 10} rpm, carry ${fmtYd(r.carry)} yd, total ${fmtYd(r.total)} yd.` + (a1 && a7 ? ` Hands on the 3D golfer: ${a1.ahead.toFixed(1)} in ahead of the ball at address and ${a7.ahead.toFixed(1)} in at impact (negative = behind); shaft lean ${Math.round(a1.lean)}° at address and ${Math.round(a7.lean)}° at impact (positive = toward the target). Away from impact the clubface stays flat to the back of the lead hand: toe up when the shaft is level, about 35-45° to the sky at the top.` : '');
+  } catch { return ''; }
 }
 function golfChat() {
   if (!_golfChat) _golfChat = new SimChat({ sampler, canEdit: () => false, context: golfContext, now: golfNow,

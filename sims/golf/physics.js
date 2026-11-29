@@ -254,8 +254,12 @@ export function drawShot(setup, r) {
 const layMemo = new Map();
 export function layout(setup) {
   const club = clubById(setup.club);
-  if (setup.terrain === 'gsbunker') return { kind: 'bunker', pin: 15 * YD, greenStart: 6 * YD, greenR: 12 * YD };
   const key = JSON.stringify({ ...setup, aim: 0 }); if (layMemo.has(key)) return layMemo.get(key);
+  if (setup.terrain === 'gsbunker') { // the golfer picked this wedge for this pin: it sits where a clean splash finishes (about 15 yd with a sand wedge)
+    const f = fly({ ...explosionLaunch(setup, 1.5), dir: 0, axis: 0 }, { y0: 0 }), end = f.pts[f.pts.length - 1];
+    const lay = { kind: 'bunker', pin: bounceRoll({ t: f.t, x: end.x, y: 0, z: 0, v: f.v, w: f.w }, () => 'green').x, greenStart: 6 * YD, greenR: 12 * YD };
+    layMemo.set(key, lay); return lay;
+  }
   // reference: this club, this player, from a flat fairway (or tee for the driver)
   const ref = expected({ ...setup, terrain: club.type === 'driver' ? 'tee' : 'fairway', slope: 'flat', aim: 0 });
   const tf = trajFor(club), runner = tf && tf.label === 'Trajectory' && tf !== null && setup.traj === 'low' && (club.type !== 'iron' || club.id === '4i' || club.id === '5i'); // a stinger is a fairway shot that runs
@@ -302,6 +306,20 @@ export function expected(setup) {
   return { carry: f.carry * k, total: Math.hypot(br.x, br.z), apex: f.apex, launch: L };
 }
 
+/** What a clean strike with this setup reads on a shot tracker: the delivery and flight numbers to practise toward.
+ *  Face and path are measured from the line the golfer aims along; dir is how far an uphill or downhill lie turns
+ *  both (add setup.aim and dir for the target line). */
+export function reference(setup) {
+  const lay = layout(setup);
+  if (lay.kind === 'bunker') {
+    const L = explosionLaunch(setup, 1.5), f = fly({ ...L, dir: 0, axis: 0 }, { y0: 0 }), end = f.pts[f.pts.length - 1];
+    const br = bounceRoll({ t: f.t, x: end.x, y: 0, z: end.z, v: f.v, w: f.w }, surfFn(lay));
+    return { ...L, dir: 0, carry: Math.hypot(end.x, end.z), total: Math.hypot(br.x, br.z), apex: f.apex, land: f.land };
+  }
+  const { b, f, k, land } = meanLanding(setup), br = bounceRoll(land, surfFn(lay), b.ter.fx.rollMul || 1);
+  return { cs: b.cs, ball: b.ball, launch: b.launch, spin: b.spin, attack: b.attack, face: b.face, path: b.path, dir: b.dir, carry: f.carry * k, total: Math.hypot(br.x, br.z), apex: f.apex, land: f.land };
+}
+
 /** Full shot: draws an outcome and returns everything needed to animate and score it. */
 export function playShot(setup, r) {
   const lay = layout(setup);
@@ -331,20 +349,30 @@ export function playShot(setup, r) {
     surface: surfAt(rest.x, rest.z), toPin, holed: dropped || (lay.kind === 'green' && toPin < 0.06 && r() < 0.5) };
 }
 
-function playExplosion(setup, lay, r) {
+// A greenside explosion: the sand throws the ball out, so launch depends on how much sand the club takes
+// (inches behind the ball; 1.5 is the clean splash). The stance and path are open to the target, the face more so.
+function explosionLaunch(setup, depth) {
   const club = clubById(setup.club), pl = PLAYERS.find(p => p.id === setup.player) || PLAYERS[0];
-  // sand taken (inches behind the ball). Ideal 1.5"; spread grows with handicap.
-  const dsd = 0.38 * pl.disp * (setup.slope === 'down' ? 1 + 0.04 * slopeDeg(setup) : 1);
-  const depth = 1.5 + gauss(r) * dsd;
-  let strike = 'pure', ball = 26.8, launch = 35, spin = 5600;
+  let ball = 26.8, launch = 35, spin = 5600;
   if (club.id === 'LW') { launch += 4; ball *= 0.94; spin += 400; }
   if (club.id === 'GW') { launch -= 6; ball *= 1.08; spin -= 900; }
   const deg = slopeDeg(setup);
   if (setup.slope === 'up') launch += 0.8 * deg; if (setup.slope === 'down') launch -= 0.5 * deg;
   ball *= 1 - 0.32 * (depth - 1.5); spin *= 1 - 0.25 * (depth - 1.5);
+  // the club swings along the open foot line and the face is opened from there, so it points just right of the target
+  const ts = terrainById(setup.terrain).setup || {}, open = ts.stanceOpen || 0;
+  return { ball, launch, spin: Math.max(1500, spin), cs: club.tour[0] * pl.speed * 0.72, attack: -8, face: (ts.faceOpen || 0) - open, path: -open };
+}
+function playExplosion(setup, lay, r) {
+  const pl = PLAYERS.find(p => p.id === setup.player) || PLAYERS[0];
+  // sand taken (inches behind the ball). Ideal 1.5"; spread grows with handicap.
+  const dsd = 0.38 * pl.disp * (setup.slope === 'down' ? 1 + 0.04 * slopeDeg(setup) : 1);
+  const depth = 1.5 + gauss(r) * dsd;
+  const base = explosionLaunch(setup, depth);
+  let strike = 'pure', { ball, launch, spin } = base;
   if (depth < 0.35) { strike = 'thin'; ball = 70 + r() * 15; launch = 7 + r() * 5; spin = 2500; }
   else if (depth > 2.75) { strike = 'fat'; ball *= 0.55; launch += 6; }
-  const shot = { ball, launch, spin: Math.max(1500, spin), dir: gauss(r) * 2 * pl.disp, axis: gauss(r) * 3, strike, strikeName: strike === 'pure' ? `Splashed ${depth.toFixed(1)} in of sand` : STRIKES[strike], cs: club.tour[0] * pl.speed * 0.72, attack: -8, face: 22, path: -14, depth };
+  const shot = { ...base, ball, launch, spin: Math.max(1500, spin), dir: gauss(r) * 2 * pl.disp, axis: gauss(r) * 3, strike, strikeName: strike === 'pure' ? `Splashed ${depth.toFixed(1)} in of sand` : STRIKES[strike], depth };
   const f = fly(shot, { y0: 0 });
   const pts = f.pts.map(p => ({ ...p }));
   const end = pts[pts.length - 1];

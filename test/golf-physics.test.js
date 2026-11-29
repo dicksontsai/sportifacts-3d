@@ -1,6 +1,6 @@
 // Checks the golf model against the real-world anchors it was calibrated to.
 // Run: npm test
-import { expected, odds, baseLaunch, layout, idealAim } from '../sims/golf/physics.js';
+import { expected, odds, baseLaunch, layout, idealAim, reference } from '../sims/golf/physics.js';
 import { carryFor, clubById } from '../sims/golf/data.js';
 const YD = 0.9144; let fails = 0;
 const check = (name, v, lo, hi) => { const ok = v >= lo && v <= hi; if (!ok) fails++; console.log(`${ok ? 'ok  ' : 'FAIL'} ${name}: ${v.toFixed(1)} (want ${lo}-${hi})`); };
@@ -61,5 +61,18 @@ check('Bunker proximity ft', odds({ club: 'SW', terrain: 'gsbunker', slope: 'fla
   check('Rough proximity 175-200 yd ft', ft(o('6i', 'rough')), 45, 60);
   const s7 = { club: '7i', terrain: 'fairway', slope: 'flat', sev: 1, player: 'tour' }, far = Math.min(...odds(s7, 1500, 11).dots.map(d => d.x)) / YD;
   check('A heavy 7i off the fairway still gets most of the way (shortest of 1,500, yd)', far, 110, 165);
+}
+// the clean-strike numbers shown next to each swing: a clean strike finishes at the pin, and its delivery matches the setup
+{
+  const base = { terrain: 'fairway', slope: 'flat', sev: 2, player: 'tour', shape: 'straight', traj: 'normal', swing: 'full' };
+  for (const o of [{ club: '7i' }, { club: '5i', terrain: 'rough', slope: 'up', sev: 3 }, { club: 'D', terrain: 'tee' }, { club: 'PW', swing: 'half' }]) {
+    const s = { ...base, ...o }, a = { ...s, aim: idealAim(s) }, r = reference(a);
+    check(`Clean ${o.club} ${o.terrain || 'fairway'} ${o.slope || ''} finishes at the target (yd off)`, Math.abs(r.total - layout(s).pin) / YD, 0, 1.5);
+  }
+  const d = { ...base, club: '7i', shape: 'draw' }, rd = reference({ ...d, aim: idealAim(d) });
+  check('Clean draw: face to path, degrees closed', rd.path - rd.face, 2, 3);
+  const b = reference({ ...base, club: 'SW', terrain: 'gsbunker' });
+  check('Bunker splash: face open to the path, degrees', b.face - b.path, 15, 30); check('Bunker splash: face a little right of the target', b.face, 0, 8);
+  check('Bunker splash carry yd', b.carry / YD, 11, 16);
 }
 if (fails) { console.log(`${fails} check(s) failed`); process.exit(1); } else console.log('all checks passed');
