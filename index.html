@@ -250,6 +250,9 @@ html[data-boot] .premarrow,html[data-boot] .premctl{visibility:hidden}
   .ovrow{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;pointer-events:auto}
   .camrow button,.ovrow button{min-height:40px;flex:none}
   .stageslot .hud{display:none} /* the playback bar already names the moment */
+  /* golf swing: the overlay switches get their own strip under the picture, where they no longer hide the ball and the feet */
+  .stageslot[data-slot="swing"]{aspect-ratio:auto;padding:82.5% 0 56px;background:var(--panel)}
+  .stageslot[data-slot="swing"] #stageHost{bottom:56px}
   .pb .spd button{min-height:40px}
 }
 .btnrow{display:flex;gap:8px;flex-wrap:wrap}
