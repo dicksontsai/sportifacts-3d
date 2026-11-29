@@ -13,11 +13,12 @@ const pg = await b.newPage({ viewport: { width: 1280, height: 900 } });
 const errs = []; pg.on('pageerror', e => { errs.push(e.message); console.log('pageerror:', e.message); });
 await pg.addInitScript(([s]) => {
   window.__prompts = [];
-  const sample = async () => ({ text: 'ok', truncated: false });
-  sample.json = async prompt => {
+  // a build is a plain sample call whose answer is the sim as JSON text
+  const sample = async prompt => {
+    if (typeof prompt !== 'string' || !/USER REQUEST/.test(prompt)) return { text: 'ok', truncated: false };
     window.__prompts.push(prompt);
-    if (/REFUSE ME/.test(prompt)) return { refusal: true };
-    const o = JSON.parse(JSON.stringify(s)); o.title = 'Shapes'; o.props = [{ type: 'hammer', attach: 'handR', length: 0.4 }, { type: 'shovel', attach: 'handL', length: 1.2 }]; o.ball.shape = /box/.test(prompt) ? 'box' : 'football'; return o;
+    if (/REFUSE ME/.test(prompt)) return { text: '{"refusal": true}', truncated: false };
+    const o = JSON.parse(JSON.stringify(s)); o.title = 'Shapes'; o.props = [{ type: 'hammer', attach: 'handR', length: 0.4 }, { type: 'shovel', attach: 'handL', length: 1.2 }]; o.ball.shape = /box/.test(prompt) ? 'box' : 'football'; return { text: JSON.stringify(o), truncated: false };
   };
   window.claude = { use: async name => name === 'sample' ? sample : null };
 }, [spec]);
