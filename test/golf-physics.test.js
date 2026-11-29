@@ -70,4 +70,11 @@ check('Uphill 7i carry loss yd', (expected({ club: '7i', terrain: 'fairway', slo
   const d = play({ shape: 'draw' }); check('Draw starts right and curves left (start °, curve yd)', d.shot.dir > 0 && d.curve < 0 ? 1 : 0, 1, 1);
   check('The hole stands a tap-in past the target (m)', HOLE_PAST, 0.3, 0.6);
 }
+// The landing angle shown is the angle the ball comes down at in the picture.
+for (const [club, terrain] of [['D', 'tee'], ['7i', 'fairway'], ['PW', 'fairway'], ['LW', 'fairway']]) {
+  const c = clubById(club), sh = playShot({ club, terrain, slope: 'flat', sev: 1, player: 'tour', shape: 'straight', traj: 'normal', swing: 'full', carry: carryFor(c) });
+  const n = sh.pts.findIndex(p => p.t >= sh.landT), a = sh.pts[n - 2], b = sh.pts[n];
+  const drawn = Math.atan2(a.y - b.y, Math.hypot(b.x - a.x, b.z - a.z)) * 180 / Math.PI;
+  check(`${c.name} landing angle shown minus the drawn flight, deg`, sh.landAngle - drawn, -0.6, 0.6);
+}
 if (fails) { console.log(`${fails} check(s) failed`); process.exit(1); } else console.log('all checks passed');
