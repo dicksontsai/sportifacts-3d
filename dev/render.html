@@ -7,7 +7,7 @@ import { GolfScene } from '../sims/golf/scene.js';
 const q = new URLSearchParams(location.search);
 const st = new Stage(document.getElementById('v'), { preserve: true });
 const gs = new GolfScene(st);
-gs.load({ club: q.get('club') || '7i', terrain: 'fairway', slope: 'flat', sev: 2, player: 'tour', puttFt: 10, shape: 'straight', traj: 'normal' }, 3);
+gs.load({ club: q.get('club') || '7i', terrain: 'fairway', slope: 'flat', sev: 2, player: 'tour', shape: 'straight', traj: 'normal' }, 3);
 Object.keys(gs.overlays).forEach(k => gs.overlays[k] = false);
 gs.camMode = 'fixed';
 const fault = q.get('fault') || 'none';
