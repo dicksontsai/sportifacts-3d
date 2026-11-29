@@ -129,7 +129,7 @@ const DETAIL = {
 
 // ---- Sources: numbered in this order; the copy above cites them as [1], [2] ... ----------------------
 const SOURCES = [
-  { cite: 'Blum, R. (2025, September 30). Flamethrowers rule mound as right-hander average 4-seam fastball reaches 95 mph. Associated Press.', url: 'https://www.news4jax.com/sports/2025/09/30/flamethrowers-rule-mound-as-right-hander-average-4-seam-fastball-reaches-95-mph/',
+  { cite: 'Blum, R. (2025, September 30). Flamethrowers rule mound as right-hander average 4-seam fastball reaches 95 mph. Associated Press.',
     used: 'league tracking averages for four-seam fastballs in the 2025 season: 94.5 mph and 2,322 rpm.' },
   { cite: 'Major League Baseball (2024). Induced Vertical Break (IVB). MLB.com Glossary.', url: 'https://www.mlb.com/glossary/statcast/induced-vertical-break',
     used: 'ride: four-seam fastballs averaged +16 in of induced vertical break in the 2024 season.' },

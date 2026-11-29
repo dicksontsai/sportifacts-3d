@@ -17,11 +17,11 @@ const LIFT_T = 1.00, STRIKE_T = 1.65, MER_T = 1.765, RELEASE_T = 1.795, DURATION
 // (the `handR` point; re-measure after changing the trunk or arm keyframes near release).
 const RELEASE = [-0.351, 1.747, 2.013];
 const MPH = 0.44704, G = 9.81;
-// 2025 MLB four-seam averages (Statcast, via AP): 94.5 mph and 2,322 rpm.
+// 2025 league-wide four-seam averages (panel source [1]): 94.5 mph and 2,322 rpm.
 const V0 = 94.5 * MPH;
-// Air: drag and Magnus lift on a 145 g, 9 1/8 in ball in 1.2 kg/m3 air. Cd 0.34 is the mean Statcast measures for
-// pitched balls (Nathan & Young 2020). CL is set so the spin moves the ball as far as the average major-league
-// four-seamer: +16 in of "ride" (MLB glossary, 2024) and 7.5 in of arm-side run (Driveline). Lab values for this
+// Air: drag and Magnus lift on a 145 g, 9 1/8 in ball in 1.2 kg/m3 air. Cd 0.34 is the mean that league ball tracking
+// measures for pitched balls (Nathan & Young 2020). CL is set so the spin moves the ball as far as the average
+// major-league four-seamer: +16 in of "ride" (panel source [2]) and 7.5 in of arm-side run (panel source [3]). Lab values for this
 // spin are about 0.2. The ball does not rise, it just drops less.
 const K = 0.5 * 1.2 * Math.PI * 0.0369 ** 2 / 0.145, CD = 0.34, CL = 0.194, TILT = 25 * Math.PI / 180;
 const PLATE_FRONT = 18.44 - 0.432, TARGET = [0.05, 0.86]; // crosses the front of the plate upper-middle
