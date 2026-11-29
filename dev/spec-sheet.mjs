@@ -1,5 +1,6 @@
 // Contact sheet of any sim spec, for checking poses by eye from several cameras.
-// usage: node dev/spec-sheet.mjs <out.png> <module-path-from-repo-root>[#exportName] <times> <cams> [probe]
+// usage: node dev/spec-sheet.mjs <out.png> <module-path-from-repo-root>[#exportName] | <file.json> <times> <cams> [probe]
+//   a .json file may be a bare spec or a sim export (its "spec" is used)
 //   times: 0.5,1.2,...  or "moments"     cams: side,front,behind,overhead or "x,y,z>tx,ty,tz" separated by ';'
 //   TILE=420 sets the tile size. A last argument "probe" prints joint positions at each time instead.
 import { createRequire } from 'module'; const { chromium } = createRequire(import.meta.url)('playwright');
@@ -14,7 +15,8 @@ pg.on('pageerror', e => console.log('pageerror:', e.message)); pg.on('console', 
 await pg.goto(`http://localhost:${srv.address().port}/dev/spec-dev.html`);
 await pg.waitForFunction(() => document.title === 'ready', null, { timeout: 30000 });
 const [mpath, name] = mod.split('#');
-const info = await pg.evaluate(([p, n]) => window.loadModule('/' + p, n), [mpath, name]);
+const json = mpath.endsWith('.json') ? (o => (o && o.spec && o.spec.keyframes ? o.spec : o))(JSON.parse(fs.readFileSync(mpath, 'utf8'))) : null;
+const info = json ? await pg.evaluate(raw => window.load(raw), json) : await pg.evaluate(([p, n]) => window.loadModule('/' + p, n), [mpath, name]);
 const times = mode === 'eval' ? [] : timesArg === 'moments' ? info.moments.map(m => m[1]) : timesArg.split(',').map(Number);
 if (mode === 'eval') { console.log(JSON.stringify(await pg.evaluate(timesArg))); }
 else if (mode === 'probe') { for (const t of times) console.log(t, JSON.stringify(await pg.evaluate(t => window.probe(t), t))); }
