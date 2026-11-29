@@ -77,4 +77,9 @@ for (const [club, terrain] of [['D', 'tee'], ['7i', 'fairway'], ['PW', 'fairway'
   const drawn = Math.atan2(a.y - b.y, Math.hypot(b.x - a.x, b.z - a.z)) * 180 / Math.PI;
   check(`${c.name} landing angle shown minus the drawn flight, deg`, sh.landAngle - drawn, -0.6, 0.6);
 }
+// A trajectory option named for a high flight peaks higher than the stock shot with every kind of club.
+for (const [club, terrain] of [['D', 'tee'], ['4i', 'fairway'], ['7i', 'fairway'], ['PW', 'fairway'], ['LW', 'fairway']]) {
+  const c = clubById(club), s = { club, terrain, slope: 'flat', sev: 1, player: 'tour', shape: 'straight', swing: 'full', carry: carryFor(c) };
+  check(`${c.name} high option peak height over stock, ft`, (playShot({ ...s, traj: 'high' }).apex - playShot({ ...s, traj: 'normal' }).apex) / 0.3048, 2, 25);
+}
 if (fails) { console.log(`${fails} check(s) failed`); process.exit(1); } else console.log('all checks passed');
