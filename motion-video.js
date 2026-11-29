@@ -15,6 +15,7 @@ import { LM, trackVideo, cleanTrack, videoReady, loadPoseModel } from './lib/pos
 import { framesAt, Retargeter } from './lib/retarget.js';
 import { claudeAsk, modelOptions } from './lib/claudeprefs.js';
 import { figureLandmarks, fixSwaps, buildIdeal, matchMotion, checkMotion, compare, cameraSide, fmt, atMoment, claudeBrief, claudePrompt, sanitizeReview } from './lib/motionmatch.js';
+import { termsAgreed, agreeTerms, withTerms, showTerms } from './lib/videoterms.js';
 
 const V = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z);
 const STORE_KEY = 'sf.mvideo.v1', PREFS_KEY = 'sf.mvideo.prefs';
@@ -54,15 +55,10 @@ const SCREENS = `
       <p class="note" id="mvModelNote"></p>
       <div class="group"><h3>Which hand</h3><div class="chips" id="mvHandChips" role="group" aria-label="Which hand"></div><p class="note" id="mvHandNote"></p></div>
       <div class="group"><h3>Video speed</h3><div class="chips" id="mvSpeedChips" role="group" aria-label="Video speed"></div></div>
-      <div class="terms">
-        <h3>Before you start</h3>
-        <ul class="tips" id="mvTerms"></ul>
-        <label class="agree"><input type="checkbox" id="mvAgree"> I agree to these terms</label>
-      </div>
-      <div class="btnrow"><button class="btn cta" id="mvGo" type="button" disabled>Rebuild in 3D</button><button class="btn ghost" id="mvStop" type="button" hidden>Stop</button><button class="btn" id="mvLast" type="button" hidden></button></div>
+      <div class="btnrow"><button class="btn cta" id="mvGo" type="button" aria-disabled="true" title="Choose a video first">Rebuild in 3D</button><button class="btn ghost" id="mvStop" type="button" hidden>Stop</button><button class="btn" id="mvLast" type="button" hidden></button></div>
       <progress id="mvProg" max="1" value="0" hidden></progress>
       <div class="status" id="mvStatus" aria-live="polite"></div>
-      <p class="note">Tracking takes about 10 to 60 seconds depending on your device.</p>
+      <p class="note">Tracking takes about 10 to 60 seconds depending on your device. <button class="linkbtn" id="mvTerms" type="button">Video terms</button></p>
       <p class="kbd">Pose tracking by <a href="https://github.com/google-ai-edge/mediapipe" target="_blank" rel="noopener">MediaPipe Pose Landmarker</a> © Google LLC, used under the <a href="lib/vendor/MEDIAPIPE-LICENSE.txt" target="_blank" rel="noopener">Apache License 2.0</a> (<a href="lib/vendor/MEDIAPIPE-NOTICE.txt" target="_blank" rel="noopener">notice</a>).</p>
     </div>
   </div>
@@ -82,15 +78,16 @@ export function initMotionVideo(ctx) {
   const { $, el, chip, go, stage, spec, clock, bar, camRow, mountStage, store, sampler } = ctx;
   document.querySelector('main').insertAdjacentHTML('beforeend', SCREENS);
 
-  const S = { speed: 1, hand: 'auto', agreed: false, layout: 'side', paths: true, pip: true, file: null, url: null, a: null, sub: null, tab: 'diffs', busy: null, review: null, reviewBusy: null, askMsg: '' };
+  const S = { speed: 1, hand: 'auto', layout: 'side', paths: true, pip: true, file: null, url: null, a: null, sub: null, tab: 'diffs', busy: null, review: null, reviewBusy: null, askMsg: '' };
   { // saved choices may come from an older version of the page: anything that no longer exists falls back to its default
     const p = store.get(PREFS_KEY, {}) || {};
     if (SPEEDS.some(v => v[0] === p.speed)) S.speed = p.speed;
     if (HANDS.some(v => v[0] === p.hand)) S.hand = p.hand;
-    S.agreed = p.agreed === true; if (p.layout === 'overlay') S.layout = 'overlay';
+    if (p.agreed === true) agreeTerms(); // agreed in an older version of the page: carried over, not asked again
+    if (p.layout === 'overlay') S.layout = 'overlay';
     S.paths = p.paths !== false; S.pip = p.pip !== false;
   }
-  const savePrefs = () => store.set(PREFS_KEY, { speed: S.speed, hand: S.hand, agreed: !!S.agreed, layout: S.layout, paths: S.paths, pip: S.pip });
+  const savePrefs = () => store.set(PREFS_KEY, { speed: S.speed, hand: S.hand, layout: S.layout, paths: S.paths, pip: S.pip });
   const vfig = new Figure({ cap: false, colors: { shirt: 0xd8692e, pants: 0x2b2f38 } });
   const rt = new Retargeter(vfig);
   let mode = false, ghostOn = false, paths = null, basePresets = null, loadedFor = null;
@@ -127,11 +124,13 @@ export function initMotionVideo(ctx) {
     S.file = null; S.url = null; $('#mvFile').value = '';
     setFile(null, null); preview.load();
   }
+  // the terms come up on the first press of "Choose a video"; agreeing carries straight on to the file picker
+  $('#mvFile').addEventListener('click', e => { if (!termsAgreed()) { e.preventDefault(); withTerms(() => $('#mvFile').click()); } });
   $('#mvFile').addEventListener('change', e => { const f = e.target.files[0]; if (f) setFile(f, URL.createObjectURL(f)); });
   const drop = $('#mvDrop');
   drop.addEventListener('dragover', e => { e.preventDefault(); drop.classList.add('over'); });
   drop.addEventListener('dragleave', () => drop.classList.remove('over'));
-  drop.addEventListener('drop', e => { e.preventDefault(); drop.classList.remove('over'); const f = e.dataTransfer.files[0]; if (f && f.type.startsWith('video/')) setFile(f, URL.createObjectURL(f)); });
+  drop.addEventListener('drop', e => { e.preventDefault(); drop.classList.remove('over'); const f = e.dataTransfer.files[0]; if (f && f.type.startsWith('video/')) withTerms(() => setFile(f, URL.createObjectURL(f))); });
 
   function buildUploadUI() {
     const sub = S.sub; if (!sub) return;
@@ -146,20 +145,14 @@ export function initMotionVideo(ctx) {
       `Best filmed ${bestSide(sub)}, the angle this sim opens on. Other angles work too: the page works out where the camera stood.`,
       'Phone slow-motion works: pick the slow-motion setting so the timing comes out right.',
     ]);
-    list($('#mvTerms'), [
-      `Only use a video of ${a_(name())} that you have the right to use: yourself, or someone who agreed to be filmed and analysed. You are responsible for what you choose.`,
-      `Clips that do not show ${a_(name())} are turned away: nothing is built and the video is cleared from the page.`,
-      'The video stays on your device. It is never uploaded; only measurements go to Claude, and only when you ask.',
-      'The 3D figure, numbers and notes are estimates from one camera, for practice only, not professional coaching or medical advice. Stop if anything hurts.',
-      'Screenshots or recordings you make of this page, and where you share them, are your responsibility.',
-    ]);
     const hc = $('#mvHandChips'); hc.textContent = '';
     HANDS.forEach(([v, l]) => hc.append(chip(l, null, S.hand === v, () => { S.hand = v; savePrefs(); buildUploadUI(); })));
     $('#mvHandNote').textContent = S.hand === 'auto' ? 'The page tries both and keeps the better fit. Pick one if it gets it wrong.' : S.hand === 'opp' ? 'Your video is mirrored so it reads like the model.' : '';
     const sc = $('#mvSpeedChips'); sc.textContent = '';
     SPEEDS.forEach(([v, l]) => sc.append(chip(l, v === 1 ? 'normal video' : `${v * 30} fps played at 30`, S.speed === v, () => { S.speed = v; savePrefs(); buildUploadUI(); })));
-    $('#mvAgree').checked = !!S.agreed;
-    $('#mvGo').disabled = !S.url || !!S.busy || !S.agreed;
+    // always on the page: dimmed with a hint until a video is chosen, never hidden behind the terms
+    const gb = $('#mvGo'), why = !S.url && !S.busy ? 'Choose a video first' : '';
+    gb.disabled = !!S.busy; gb.setAttribute('aria-disabled', why ? 'true' : 'false'); gb.title = why;
     $('#mvLast').textContent = `Open my last ${name()}`;
     $('#mvLast').hidden = !restore(true);
   }
@@ -172,14 +165,16 @@ export function initMotionVideo(ctx) {
     return cameraSide(Math.atan2(to.dot(left), to.dot(fwd)) * 180 / Math.PI, false);
   }
   const a_ = n => (/^[aeiou]/i.test(n) ? 'an ' : 'a ') + n;
-  $('#mvAgree').addEventListener('change', e => { S.agreed = e.target.checked; savePrefs(); buildUploadUI(); });
+  $('#mvTerms').onclick = showTerms;
   $('#mvLast').onclick = () => { if (restore()) go(S.sub.base + '-video-play'); };
 
   // ---------- analysis ----------
   $('#mvStop').onclick = () => S.busy && S.busy.abort();
   $('#mvGo').onclick = async () => {
-    if (!S.url || S.busy || !S.agreed) return;
+    if (S.busy) return;
     const sub = S.sub, st = $('#mvStatus'), prog = $('#mvProg');
+    if (!S.url) { st.className = 'status'; st.textContent = 'Choose a video first.'; return; }
+    if (!termsAgreed()) { withTerms(() => $('#mvGo').click()); return; }
     const ctl = S.busy = new AbortController();
     $('#mvGo').disabled = true; $('#mvStop').hidden = false; prog.hidden = false; prog.value = 0; st.className = 'status';
     const say = (msg, p) => { st.textContent = msg; if (p != null) prog.value = p; };

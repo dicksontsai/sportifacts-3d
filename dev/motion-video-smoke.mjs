@@ -1,6 +1,6 @@
 // The shared "fix my motion" screens, end to end in the real app (slow in headless: a minute or two per clip).
 // usage: node dev/motion-video-smoke.mjs outdir <sim route, e.g. premier-tennis-serve or sim-0> clip.webm|saved-track.json [track.json] [hand: auto|same|opp]
-// Uploads the clip, agrees to the terms, runs the tracker and the fit, then screenshots every screen. The cleaned
+// Uploads the clip, agrees to the terms in the popup, runs the tracker and the fit, then screenshots every screen. The cleaned
 // track is written to track.json (also when the clip is turned away), for dev/motion-match.mjs.
 // Needs local.html (node dev/build-local.mjs) and the pose files in lib/vendor/mediapipe/ (see README).
 import { createRequire } from 'module'; const { chromium } = createRequire(import.meta.url)('playwright');
@@ -22,10 +22,12 @@ if (clip.endsWith('.json')) { // a saved track (from dev/motion-track.mjs): open
   await pg.evaluate(b => { location.hash = b; }, base); await pg.waitForTimeout(300); await pg.evaluate(b => { location.hash = b + '-video'; }, base); await pg.waitForTimeout(500);
   await pg.click('#mvLast');
 } else {
-  await pg.setInputFiles('#mvFile', clip); await pg.check('#mvAgree');
+  await pg.setInputFiles('#mvFile', clip);
   if (hand !== 'auto') await pg.click(`#mvHandChips button:has-text("${hand === 'opp' ? 'Opposite' : 'Same'}")`);
   await shot('m03-chosen', 400);
-  await pg.click('#mvGo'); await shot('m04-tracking', 8000);
+  await pg.click('#mvGo'); // the first press brings up the terms; agreeing carries on
+  if (await pg.isVisible('#termsAgree')) { await shot('m03-terms', 300); await pg.click('#termsAgree'); }
+  await shot('m04-tracking', 8000);
   const t0 = Date.now();
   await pg.waitForFunction(b => location.hash === `#${b}-video-play` || /err/.test(document.getElementById('mvStatus').className), base, { timeout: 600000 });
   console.log('tracked in', Math.round((Date.now() - t0) / 1000) + 8, 's');
