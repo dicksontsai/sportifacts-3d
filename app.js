@@ -436,7 +436,7 @@ function updateSetupHud() {
   const lay = golf.lay, h = $('#setupHud'); if (!lay) return;
   const P = golf.sw.P;
   const dist = lay.kind === 'putt' ? `${S.setup.puttFt} ft to the hole` : lay.kind === 'bunker' ? 'Pin 15 yd' : swingFor(S.setup).id === 'chip' ? `Pin ${Math.round(lay.pin / YD)} yd, green starts 2 yd away` : lay.kind === 'fairway' ? `Fairway target ${Math.round(lay.pin / YD)} yd` : `Pin ${Math.round(lay.pin / YD)} yd`;
-  h.innerHTML = ''; h.append(el('b', null, setupLabel())); h.append(el('div', null, dist + (Math.abs(P.aim) > 0.4 && !P.putt ? ` · aim ${Math.abs(Math.round(Math.tan(P.aim * Math.PI / 180) * lay.pin / YD))} yd ${P.aim > 0 ? 'right' : 'left'}` : '')));
+  h.innerHTML = ''; h.append(el('b', null, setupLabel())); h.append(el('div', null, dist + (Math.abs(P.bodyAim) > 0.4 && !P.putt ? ` · body aimed ${Math.abs(Math.round(Math.tan(P.bodyAim * Math.PI / 180) * lay.pin / YD))} yd ${P.bodyAim > 0 ? 'right' : 'left'}` : '')));
 }
 
 // ---------- camera + overlay buttons ----------
@@ -526,7 +526,12 @@ function setupItems() {
     add('Pace', 'Roll it to finish about 17 in past the hole: the speed that holes the most putts.', '');
     add('Stroke', `Shoulders rock, wrists quiet. Back ${(0.6).toFixed(1)} s, through ${(0.3).toFixed(1)} s (2:1).`, '');
   } else {
-    if (Math.abs(P.aim) > 0.4) { const yd = Math.abs(Math.tan(P.aim * Math.PI / 180) * golf.lay.pin / YD); add('Aim', `About ${yd.toFixed(0)} yd ${P.aim > 0 ? 'right' : 'left'} of the pin (the white stick shows your body line).`, (shapingAllowed(s) && s.shape !== 'straight' ? 'Start it out there so the curve brings it back to the pin. ' : '') + (s.slope === 'flat' ? '' : `The ${s.slope === 'above' ? 'face points left with the ball above your feet' : s.slope === 'below' ? 'face points right with the ball below your feet' : 'slope pushes the ball off line'}.`)); }
+    const ydAt = d => Math.abs(Math.tan(d * Math.PI / 180) * golf.lay.pin / YD).toFixed(0), sideOf = d => d > 0 ? 'right' : 'left';
+    const slopeWhy = s.slope === 'flat' ? '' : `The ${s.slope === 'above' ? 'face points left with the ball above your feet' : s.slope === 'below' ? 'face points right with the ball below your feet' : 'slope pushes the ball off line'}.`;
+    if (shapingAllowed(s) && s.shape !== 'straight') { // body along the swing path, face between the body line and the pin
+      const between = P.faceAim * P.bodyAim > 0 && Math.abs(P.faceAim) < Math.abs(P.bodyAim), pin = golf.lay.kind === 'fairway' ? 'target' : 'pin';
+      add('Aim', `Feet, hips and shoulders about ${ydAt(P.bodyAim)} yd ${sideOf(P.bodyAim)} of the ${pin} (the white stick shows your body line). Clubface about ${ydAt(P.faceAim)} yd ${sideOf(P.faceAim)} of the ${pin}${between ? `, between your body line and the ${pin}` : ''}.`, (`The ball starts close to where the face points and curves back toward the ${pin}. ` + slopeWhy).trim());
+    } else if (Math.abs(P.aim) > 0.4) add('Aim', `About ${ydAt(P.aim)} yd ${sideOf(P.aim)} of the pin (the white stick shows your body line).`, slopeWhy);
     else add('Aim', part && P.stanceOpen ? 'Feet a little open to the target line, clubface square to it. The open stance makes room for the arms to swing through.' : P.stanceOpen ? 'Body open to the left, clubface open to the right. The face sends the ball at the pin.' : 'Feet, hips and shoulders parallel to the target line (yellow stick).', '');
     add('Swing', part ? fam.thought + '.' + (ts.swing ? ' From this lie: ' + ts.swing : '') : ts.swing || fam.thought + '.', [ts.steep ? 'Steeper swing.' : '', P.swingLen < 0.97 ? `About ${Math.round(P.swingLen * 100)}% length for balance.` : ''].filter(Boolean).join(' '));
     add('Tempo', part ? `Shorter and smoother than a full swing: back ${golf.sw.Tb.toFixed(2)} s, down ${golf.sw.Td.toFixed(2)} s (${(golf.sw.Tb / golf.sw.Td).toFixed(1)}:1). Never slow down into the ball.` : `3:1 tempo, back to down. Backswing ${golf.sw.Tb.toFixed(2)} s, downswing ${golf.sw.Td.toFixed(2)} s.`, part ? 'Short-game tempo is nearer 2:1 than the 3:1 of a full swing.' : '');
@@ -637,7 +642,7 @@ function renderShotTab(body) {
   key('k-sweet', 'Sweet spot');
   if (lay.kind !== 'putt' && !(sand && strike === 'pure')) key('k-hit', 'This shot');
   if (sand && strike !== 'thin') key('k-sand', 'Sand'); else if (strike === 'fat') key('k-turf', 'Turf'); else if (strike === 'flyer') key('k-turf', 'Grass');
-  txt.append(el('span', 'lab', lay.kind === 'putt' ? 'Where to strike it' : 'Strike on the clubface'), el('b', null, lay.kind === 'putt' ? 'Middle of the putter face' : sh.shot.strikeName), el('p', null, strikeNote(lay.kind === 'putt' ? 'putt' : strike, { wood, short, sand })), keys);
+  txt.append(el('span', 'lab', lay.kind === 'putt' ? 'Where to strike it' : 'Strike on the clubface'), el('b', null, lay.kind === 'putt' ? 'Middle of the putter face' : sh.shot.strikeName), el('p', null, strikeNote(lay.kind === 'putt' ? 'putt' : strike, { wood, short, sand, special: specialShot(S.setup) })), keys);
   card.append(clubface(type, lay.kind === 'putt' ? null : strike, sand), txt);
   wrap.append(card);
   if (lay.kind !== 'putt') {
@@ -660,11 +665,29 @@ function renderShotTab(body) {
   sec(dispersion(o, sh), el('p', 'note', verdict + (short ? ' Tour reference: chips from just off the green finish about 6 to 7 ft away on average, 30 yd pitches about 10 ft, and a few percent drop.' : ' Tour reference: approaches finish about 24 ft away on average from 125-150 yd and 35 ft from 175-200 yd (36 ft and 52 ft from the rough), 60% of fairways hit, 50% of 8-footers holed.')));
 }
 // What each strike does to the ball, in the words of the launch model (sims/golf/physics.js).
-function strikeNote(strike, { wood, short, sand }) {
+// A shaped or flighted shot is still struck in the middle of the face: what changes is how the face arrives.
+// Returns the sentences that replace the stock "spin its loft is built for" line, or '' for the stock shot.
+function specialShot(s) {
+  if (!shapingAllowed(s)) return '';
+  const shp = SHAPES.find(x => x.id === s.shape), tf = trajFor(clubById(s.club)), tr = tf && s.traj !== 'normal' && tf.opts.find(o => o.id === s.traj);
+  let out = '';
+  if (shp && shp.id !== 'straight') {
+    const left = shp.face < shp.path, side = left ? 'left' : 'right', d = Math.abs(shp.face - shp.path);
+    out += ` A ${shp.name.toLowerCase()} is not struck off-centre. The curve comes from the face pointing about ${d % 1 ? d.toFixed(1) : d}° ${side} of the swing path at impact, which tilts the ball's spin so it bends ${side}.`;
+    if (shp.id === 'hook' && !tr) out += ' The closed face also takes loft off, so it flies lower with less backspin.';
+    if (shp.id === 'slice' && !tr) out += ' The open face also adds loft, so it flies higher with more backspin and a little less speed.';
+  }
+  if (tr) {
+    const up = (tr.launch || 0) > 0, sp = tr.spin || 1, spin = sp > 1.02 ? 'more spin' : sp < 0.98 ? 'less spin' : 'about the same spin';
+    out += ` ${out ? 'The' : 'The middle is still the target for this shot: the'} ${up ? 'higher' : 'lower'} flight comes from how the club arrives (ball position, hands and angle of attack deliver ${up ? 'more' : 'less'} loft), so it launches ${up ? 'higher' : 'lower'} with ${spin}${(tr.ball || 1) < 0.99 ? ' and a little less speed' : ''}.`;
+  }
+  return out;
+}
+function strikeNote(strike, { wood, short, sand, special }) {
   if (strike === 'putt') return 'Meet the ball with the middle of the face, under the sight line. This model rolls each putt from its start line and speed, so it does not track where on the face it was struck.';
   if (sand) return strike === 'thin' ? 'The leading edge caught the ball itself instead of the sand, so it comes out low and much too fast.' : strike === 'fat' ? 'Too much sand. The club went in too far behind the ball, the sand soaked up its speed, and the ball comes out short.' : 'Sand first, on purpose. The club enters the sand behind the ball and the sand throws the ball out, so the face never touches it.';
   return ({
-    pure: 'Middle of the face, on the sweet spot. The ball gets all of the speed the club has to give and the spin its loft is built for.',
+    pure: 'Middle of the face, on the sweet spot.' + (special || ' The ball gets all of the speed the club has to give and the spin its loft is built for.'),
     toe: 'Struck toward the toe. The ball loses a few percent of its speed' + (wood ? ', and on a wood the curved face adds draw spin, so it bends left.' : '.'),
     heel: 'Struck toward the heel, near the shaft. The ball loses a few percent of its speed' + (wood ? ', and on a wood the curved face adds fade spin, so it bends right.' : '.'),
     thin: short ? 'Struck low, with the leading edge near the middle of the ball. It comes out low and hot with little spin and runs past.' : 'Struck low on the face, near the leading edge. The ball launches lower, with about half the spin and less speed.',

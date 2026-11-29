@@ -32,7 +32,7 @@ export class GolfScene {
     // on a slope, lift the tilted patch (and everything standing on it) clear of the flat course planes
     this.lift = P.deg ? 1.4 * Math.sin(P.deg * D2R) + 0.03 : 0;
     this.rig.position.y = this.lift;
-    this.rig.rotation.set(0, (-P.aim + P.stanceOpen) * D2R, P.rigTilt * D2R); // aim right = negative yaw; open stance = positive
+    this.rig.rotation.set(0, (-P.bodyAim + P.stanceOpen) * D2R, P.rigTilt * D2R); // body aimed right = negative yaw; open stance = positive
     this.rig.updateMatrixWorld(true);
     // course
     this.lay = layout(setup);

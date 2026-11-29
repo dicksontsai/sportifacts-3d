@@ -20,7 +20,7 @@
 // Rig frame: ball at the origin, target along +X, golfer on the -Z side facing +Z.
 import { THREE } from '../../lib/stage.js';
 import { channels } from '../../lib/timeline.js';
-import { clubById, terrainById, SEVERITY, IN, POSITIONS, trajFor, shapingAllowed, swingFor } from './data.js';
+import { clubById, terrainById, SEVERITY, IN, POSITIONS, SHAPES, trajFor, shapingAllowed, swingFor } from './data.js';
 import { sidehillFace, idealAim, idealPutt } from './physics.js';
 import { DIMS } from '../../lib/figure.js';
 const LEG_Y = DIMS.thigh + DIMS.shin + DIMS.ankleH - DIMS.hipY; // hips over straight legs
@@ -85,6 +85,11 @@ export function setupPlan(setup) {
     p.puttIdeal = idealPutt(D, greenGradForAim(setup));
     p.aim = p.puttIdeal.aim; // + = start right (toward +z)
   }
+  // A shaped shot is set up, not manipulated: feet, hips and shoulders line up along the swing path, and the
+  // clubface is set between that body line and the target. bodyAim and faceAim are degrees right of the pin.
+  const shp = !putt && club.tour && shapingAllowed(setup) && SHAPES.find(x => x.id === setup.shape);
+  p.bodyAim = p.aim + (shp ? shp.path : 0); p.faceAim = p.aim + (shp ? shp.face : 0);
+  if (shp) p.faceOpen += shp.face - shp.path;
   return p;
 }
 function greenGradForAim(setup) {
