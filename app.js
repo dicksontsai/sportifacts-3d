@@ -7,7 +7,8 @@ import { PlaybackBar } from './lib/playback.js';
 import { SpecScene, sanitizeSpec, specPrompt, SPEC_FORMAT, openSide } from './lib/specplayer.js';
 import { SimChat, RESEARCH_CHIP } from './lib/chat.js';
 import { renderRows, renderPositions, renderBlocks, renderSources, panelText } from './lib/panel.js';
-import { buildMeta, bareSpec, packSim, packFailure, unpackSim, exportName, BUILD_MODEL, modelOptions, parseReply } from './lib/simio.js';
+import { buildMeta, bareSpec, packSim, packFailure, unpackSim, exportName, parseReply, modelRecord } from './lib/simio.js';
+import { MODELS, EFFORTS, DEFAULT_PREFS, claudePrefs, setClaudePrefs, claudeAsk, modelOptions, prefsLabel } from './lib/claudeprefs.js';
 import { GolfScene } from './sims/golf/scene.js';
 import { CLUBS, TERRAINS, SLOPES, SEVERITY, PLAYERS, POSITIONS, CLUB_SETUP, SLOPE_SETUP, SHAPES, SWINGS, PART_TERRAINS, SOURCES, swingFor, trajFor, shapingAllowed, carryFor, carryRange, clubById, terrainById, YD, IN } from './sims/golf/data.js';
 import { baseLaunch, expected, layout, reference } from './sims/golf/physics.js';
@@ -316,6 +317,14 @@ $('#creditsMore').onclick = async () => {
   const texts = await Promise.all(files.map(f => fetch(f).then(r => r.ok ? r.text() : Promise.reject(new Error(r.status))).catch(() => '(this file could not be loaded)')));
   pre.textContent = texts.map((t, i) => `===== ${files[i]} =====\n\n${t.trim()}`).join('\n\n\n'); pre.hidden = false; b.hidden = true;
 };
+// Claude settings (footer): one model and effort for every Claude call on the page.
+function claudeSettings() {
+  const p = claudePrefs(), set = q => { setClaudePrefs(q); claudeSettings(); };
+  $('#claudeSetNow').textContent = prefsLabel(p) + (p.model === DEFAULT_PREFS.model && p.effort === DEFAULT_PREFS.effort ? ' (recommended)' : '');
+  const fill = (id, list, cur, key) => { const box = $(id); box.textContent = ''; list.forEach(o => box.append(chip(o.name, o.id === DEFAULT_PREFS[key] ? 'recommended' : o.note || '', o.id === cur, () => set({ [key]: o.id })))); };
+  fill('#claudeModels', MODELS, p.model, 'model'); fill('#claudeEfforts', EFFORTS, p.effort, 'effort');
+}
+claudeSettings();
 $('#setupVideo').onclick = () => go('golf-video');
 
 // ---------- golf setup ----------
@@ -820,7 +829,7 @@ function showBuild() {
   const ex = $('#askEx'); ex.textContent = '';
   EXAMPLES.forEach(([icon, t]) => { const b = chip('', null, false, () => { $('#ask').value = t; $('#ask').focus(); }); b.classList.add('ex'); const i = el('span', 'ico', icon); i.setAttribute('aria-hidden', 'true'); b.append(i, t); ex.append(b); });
   renderSimList();
-  sampler().then(s => { $('#askAvail').textContent = s ? 'Claude is available here. Building uses your own Claude usage.' : 'Claude is not reachable from this view (it needs the page open in claude.ai). You can still play the built-in sims.'; $('#askBtn').disabled = !s; if (!s) $('#askStatus').textContent = 'Building needs Claude, which isn\'t reachable from this view. Open the page in claude.ai to build new sims.'; });
+  sampler().then(s => { $('#askAvail').textContent = s ? `Claude is available here. Building uses your own Claude usage, with ${prefsLabel()}. Change that under Claude settings at the foot of the home page.` : 'Claude is not reachable from this view (it needs the page open in claude.ai). You can still play the built-in sims.'; $('#askBtn').disabled = !s; if (!s) $('#askStatus').textContent = 'Building needs Claude, which isn\'t reachable from this view. Open the page in claude.ai to build new sims.'; });
 }
 function renderSimList() {
   const l = $('#simList'); l.textContent = '';
@@ -832,7 +841,7 @@ async function buildSim(q, st) {
   const sample = await sampler(); if (!sample) { st.className = 'status'; st.textContent = 'Claude is not reachable from this view.'; return { fail: null }; }
   abortCtl = new AbortController();
   st.className = 'status'; st.textContent = 'Thinking… Claude is working out the biomechanics.';
-  const prompt = specPrompt(q), asked = BUILD_MODEL; let reply = '', raw, result = null;
+  const prompt = specPrompt(q), asked = claudeAsk(); let reply = '', raw, result = null;
   try {
     // a plain sample call, not sample.json: only its result says which model answered
     result = await sample(prompt, { ...modelOptions(asked), cache: false, signal: abortCtl.signal, onText: ({ text }) => { reply = text; st.textContent = `Writing the keyframes… ${text.length.toLocaleString()} characters so far.`; } });
@@ -1126,10 +1135,10 @@ function simChat() {
   if (!_simChat) _simChat = new SimChat({ sampler, canEdit: () => true, context: simContext, now: simNow, format: () => SPEC_FORMAT,
     suggestions: () => ['What should I notice at this moment?', RESEARCH_CHIP, 'Show it in slower, more detailed steps'],
     onBusy: () => syncEnhance(),
-    onSim: raw => {
+    onSim: (raw, how) => {
       const i = curSim(); if (i == null) return { ok: false, error: 'no sim open' };
       const prev = rawSim(i), pm = simMeta(i);
-      if (raw && typeof raw === 'object') raw._meta = { ...(pm || {}), chatEdits: ((pm && pm.chatEdits) || 0) + 1, editedAt: new Date().toISOString() }; // keep how it was built, and say chat has changed it since
+      if (raw && typeof raw === 'object') raw._meta = { ...(pm || {}), chatEdits: ((pm && pm.chatEdits) || 0) + 1, editedAt: new Date().toISOString(), ...(how ? { lastEdit: modelRecord(how, how) } : {}) }; // keep how it was built, and say chat has changed it since
       let ni; try { ni = setSim(i, raw); } catch (e) { return { ok: false, error: e.message }; }
       _simChat.key = 'sim-' + ni; // keep the conversation going on the rebuilt sim
       if (ni !== i) go('sim-' + ni); else showSim(i);

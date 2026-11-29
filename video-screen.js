@@ -6,6 +6,7 @@ import { THREE, mat } from './lib/stage.js';
 import { Figure } from './lib/figure.js';
 import { trackVideo, cleanTrack, videoReady, loadPoseModel } from './lib/posevideo.js';
 import { toScene, framesAt, Retargeter } from './lib/retarget.js';
+import { claudeAsk, modelOptions } from './lib/claudeprefs.js';
 import { VIEWS, VIDEO_SPEEDS, COMPARE_CLUBS, KEY_POSITIONS, detectPhases, checkGolfSwing, measure, fmtMetric, fmtRange, poseNumbers, figureLandmarks, claudeBrief, keyFrameNumbers, claudePrompt, sanitizeReview } from './sims/golf/video.js';
 
 const V = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z);
@@ -469,7 +470,7 @@ export function initVideo(ctx) {
       const A = a.scene.frames[a.ph.i.address].P;
       const keyFrames = {}; KEY_POSITIONS.forEach(k => { keyFrames[k.id] = keyFrameNumbers(a.scene.frames[a.ph.i[k.id]].P, A); });
       const brief = claudeBrief({ metrics: a.metrics, ideal: a.idealMetrics, ph: a.ph, keyFrames, view: a.view, club: a.club, lefty: a.lefty, speed: a.speed, found: a.track.found, total: a.track.frames.length });
-      const raw = await sample.json(claudePrompt(brief), { modelTier: 'default', signal: ctl.signal, onText: ({ text }) => { const s = document.getElementById('vidAskStatus'); if (s) s.textContent = `Claude is writing… ${text.length.toLocaleString()} characters`; } });
+      const raw = await sample.json(claudePrompt(brief), { ...modelOptions(claudeAsk()), signal: ctl.signal, onText: ({ text }) => { const s = document.getElementById('vidAskStatus'); if (s) s.textContent = `Claude is writing… ${text.length.toLocaleString()} characters`; } });
       S.review = sanitizeReview(raw); S.askMsg = ''; persist(a);
       const ms = bar.marks; setMarks(); void ms;
     } catch (e) {
