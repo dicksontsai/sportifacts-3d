@@ -111,7 +111,7 @@ export function buildCourse(setup, lay, plan) {
     // greenside bunkers
     [[-1, 0.6], [1, -0.2]].forEach(([s, o]) => { const b = layer(mesh(new THREE.CircleGeometry(1, 40), mat(0xe3d3a5, { rough: 1 }), { cast: false, receive: true }), -20); b.scale.set(7, 4, 1); b.rotation.x = -Math.PI / 2; b.position.set(lay.pin + o * lay.greenR, -0.008, s * (lay.greenR + 4)); G.add(b); });
   }
-  if (lay.kind === 'fairway') { const tgt = mesh(new THREE.CylinderGeometry(0.05, 0.05, 3, 8), mat(0xe8b21e)); tgt.position.set(lay.pin + HOLE_PAST, 1.5, 0); G.add(tgt); flagPos = V(lay.pin + HOLE_PAST, 0, 0); }
+  if (lay.kind === 'fairway') { const tgt = mesh(new THREE.CylinderGeometry(0.02, 0.02, 2.3, 8), mat(0xe8b21e)); tgt.position.set(lay.pin + HOLE_PAST, 1.15, 0); G.add(tgt); flagPos = V(lay.pin + HOLE_PAST, 0, 0); }
   if (lay.kind === 'bunker') { addGreen(lay.pin, lay.greenR * 1.2, lay.greenR); addFlag(lay.pin + HOLE_PAST); }
 
   // local patch under the golfer and ball (tilted for slopes)
@@ -163,12 +163,12 @@ function dirtTexture() {
 export function mulberry(seed) { let a = seed; return () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
 
 /** Sand spray / turf divot particles, deterministic so scrubbing replays them. */
-export function makeSpray(kind) {
-  const n = kind === 'sand' ? 260 : 26, r = mulberry(kind === 'sand' ? 3 : 9);
+export function makeSpray(kind, power = 1) { // power: 1 for a full swing from turf or a greenside splash; less for a shorter swing or a ball picked clean off fairway sand
+  const n = Math.round((kind === 'sand' ? 260 : 16) * power), r = mulberry(kind === 'sand' ? 3 : 9);
   const geo = kind === 'sand' ? new THREE.SphereGeometry(0.006, 5, 4) : new THREE.BoxGeometry(0.05, 0.012, 0.03);
   const m = new THREE.InstancedMesh(geo, mat(kind === 'sand' ? 0xe3cf9a : 0x4c7d2e, { rough: 1 }), n);
   m.castShadow = true;
-  const parts = Array.from({ length: n }, () => ({ vx: 1 + r() * (kind === 'sand' ? 5 : 6), vy: 1 + r() * (kind === 'sand' ? 4.5 : 2.2), vz: (r() - 0.5) * (kind === 'sand' ? 3 : 1), x0: -0.05 + r() * 0.12, z0: (r() - 0.5) * 0.06, spin: r() * 10 }));
+  const parts = Array.from({ length: n }, () => ({ size: kind === 'sand' ? 1 : 0.5 + r() * 0.8, vx: (1 + r() * (kind === 'sand' ? 5 : 4.5)) * power, vy: (1 + r() * (kind === 'sand' ? 3 : 2.2)) * (kind === 'sand' ? power : 1), vz: (r() - 0.5) * (kind === 'sand' ? 3 : 1), x0: -0.05 + r() * 0.12, z0: (r() - 0.5) * 0.06, spin: r() * 10 }));
   const m4 = new THREE.Matrix4(), q = new THREE.Quaternion();
   m.update = (dt) => {
     for (let i = 0; i < n; i++) {
@@ -178,7 +178,7 @@ export function makeSpray(kind) {
       let y = p.vy * tt - 4.9 * tt * tt; const land = y < 0;
       const tl = land ? (p.vy / 4.9) : tt; y = Math.max(0, y);
       q.setFromEuler(new THREE.Euler(p.spin * tl, p.spin * tl * 0.5, 0));
-      m4.compose(V(p.x0 + p.vx * tl * (kind === 'sand' ? 0.35 : 0.8), y + 0.005, p.z0 + p.vz * tl * 0.3), q, V(1, 1, 1));
+      m4.compose(V(p.x0 + p.vx * tl * (kind === 'sand' ? 0.6 : 0.8), y + 0.005, p.z0 + p.vz * tl * 0.3), q, V(p.size, p.size, p.size));
       const fade = kind === 'sand' && dt > 1.6 ? 0 : 1; if (!fade) m4.makeScale(0, 0, 0);
       m.setMatrixAt(i, m4);
     }

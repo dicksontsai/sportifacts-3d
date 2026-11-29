@@ -29,7 +29,7 @@ const golf = new GolfScene(stage);
 const spec = new SpecScene(stage);
 const clock = new Clock();
 const bar = new PlaybackBar($('#barSlot'), clock, {
-  format: (t, m) => (inFlight(t, m) ? 'In flight · ' : m ? (m.short || m.id || m.label) + ' · ' : '') + `${t.toFixed(2)}s` // "Name · time": the bar shows the name whole, in a fixed width
+  format: (t, m) => (between(t, m) ? between(t, m)[1] + ' · ' : m ? (m.short || m.id || m.label) + ' · ' : '') + `${t.toFixed(2)}s` // "Name · time": the bar shows the name whole, in a fixed width
 });
 let active = null; // 'golf' | 'spec'
 window.__sf = { seek: t => { clock.pause(); clock.seek(t); }, spec, golf, clock, bar, stage, THREE, mvSubject: b => mvSubject(b), hit: () => { swingEntered = null; showSwing(null); } }; // test hook (dev screenshots)
@@ -352,14 +352,14 @@ function fixSetup(changed) {
   }
   return note;
 }
-let setupNote = '', swingMoved = null;
+let setupNote = '', swingMoved = null, hinted = false;
 function showSetup() {
   useScene('golf'); mountStage('golf'); clock.pause();
   buildSetupUI();
   loadGolf(false);
   golf.camMode = 'fixed'; clock.seek(0);
   stage.goTo(stage.userMoved ? null : 'face', { instant: true });
-  if (!stage.userMoved) stage.goTo({ pos: threeQuarter(), target: stage.presets.face.target }, { instant: true });
+  if (!stage.userMoved) { const tq = threeQuarter(), tg = stage.presets.face.target.map((v, i) => v + (golf.ball.position.getComponent(i) - v) * 0.2); stage.goTo({ pos: tq.map((v, i) => tg[i] + (v - tg[i]) * 1.06), target: tg }, { instant: true }); } // look a little toward the ball, so the clubhead and ball sit clear of the label in the corner
   golf.update(0);
   camRow($('#setupCams'), ['face', 'dtl', 'target', 'overhead'], false);
 }
@@ -485,7 +485,7 @@ function showSwing(pos) {
     if (fresh || swingEntered !== S.loadedKey) { golf.camMode = 'auto'; golf.snapCam = true; clock.seek(0); clock.setSpeed(1); clock.play(); swingEntered = S.loadedKey; $('#swingCams')._sync(); }
     renderSwingPanel();
   }
-  const hint = $('#dragHint'); hint.style.opacity = 1; setTimeout(() => hint.style.opacity = 0, 2600);
+  const hint = $('#dragHint'); hint.style.opacity = hinted ? 0 : 1; if (!hinted) setTimeout(() => hint.style.opacity = 0, 1200); hinted = true; // shown once, and gone before the club moves far: on a phone it sits over the golfer
 }
 function renderSwingPanel() {
   const p = $('#swingPanel'); p.textContent = '';
@@ -767,14 +767,17 @@ function clubface(type, sand) {
   tag(14, 'start', 'TOE'); tag(166, 'end', 'HEEL');
   return svg;
 }
-// Once the golfer has finished and until the ball lands, the moment on screen is the ball in the air.
-function inFlight(t, m) { return !!m && m.id === 'P10' && active === 'golf' && t > m.t + 0.2; }
+// A marked position is a single instant. Once the motion has left address, the top or impact (which can be a long
+// stretch on a chip, which marks only those), and once the golfer has finished and the ball is still in the air or rolling,
+// the label names what is happening instead of the position already passed.
+const BETWEEN = { P1: ['Backswing', 'Back', 0.04], P4: ['Downswing', 'Down', 0.04], top: ['Downswing', 'Down', 0.04], P7: ['Follow-through', 'Through', 0.04], P10: ['Ball in flight', 'In flight', 0.2], land: ['Ball rolling', 'Rolling', 0.3] };
+function between(t, m) { const b = m && BETWEEN[m.id]; return b && active === 'golf' && t > m.t + b[2] ? b : null; }
 function speedName() { return clock.speed === 1 ? 'Real speed' : ({ 0.5: '½×', 0.25: '¼×', 0.1: '⅒×' }[clock.speed] || clock.speed + '×') + ' speed'; }
 clock.on(() => onTime(clock.t)); // speed changes while paused still update the HUD
 function onTime(t) {
   if (active === 'golf' && golf.setup && route.startsWith('golf-')) {
     const h = $('#swingHud'); const m = bar.currentMark();
-    h.textContent = ''; h.append(el('b', null, inFlight(t, m) ? 'Ball in flight' : m ? m.label : 'Address'));
+    h.textContent = ''; h.append(el('b', null, between(t, m) ? between(t, m)[0] : m ? m.label : 'Address'));
     const speeds = speedName();
     h.append(el('div', null, speeds + (t > golf.impactT ? ` · ball ${Math.round(golf.shot.shot.ball)} mph` : '')));
   }
