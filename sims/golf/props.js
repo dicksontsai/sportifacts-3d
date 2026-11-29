@@ -102,7 +102,8 @@ export function buildCourse(setup, lay, plan) {
   };
   const addFlag = (x) => {
     const pole = mesh(new THREE.CylinderGeometry(0.012, 0.012, 2.3, 8), mat(0xf5f5f5)); pole.position.set(x, 1.15, 0); G.add(pole);
-    const flag = mesh(new THREE.PlaneGeometry(0.5, 0.34), new THREE.MeshStandardMaterial({ color: 0xe8b21e, side: THREE.DoubleSide })); flag.position.set(x + 0.25, 2.1, 0); G.add(flag);
+    // the flag flies at an angle to the target line, so it shows from behind the ball and from face-on alike
+    const flag = mesh(new THREE.PlaneGeometry(0.5, 0.34), new THREE.MeshBasicMaterial({ color: 0xe8b21e, side: THREE.DoubleSide })); flag.rotation.y = Math.PI / 3; flag.position.set(x + 0.125, 2.1, -0.2165); G.add(flag);
     const cup = layer(mesh(new THREE.CircleGeometry(0.054, 24), mat(0x111111), { cast: false }), -10); cup.rotation.x = -Math.PI / 2; cup.position.set(x, -0.002, 0); G.add(cup);
     flagPos = V(x, 0, 0);
   };

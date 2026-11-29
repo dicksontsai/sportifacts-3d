@@ -161,7 +161,8 @@ export class GolfScene {
     if (this.camMode !== 'auto') return;
     const face = this.stage.presets.face; if (!face) return;
     const fp = V(...face.pos), ft = V(...face.target);
-    const s = smooth(this.impactT + 0.35, this.impactT + 1.4, t);
+    // stay face-on until the golfer has reached the finish, then go after the ball
+    const go = Math.max(0.35, this.sw.swingEnd - this.impactT - 0.1), s = smooth(this.impactT + go, this.impactT + go + 1.05, t);
     // Glide toward the shot camera instead of jumping: scrubbing the timeline moves
     // the ball (and so the follow cam) by tens of metres per drag step.
     const now = performance.now(), dt = Math.min(0.1, (now - (this._camT || now)) / 1000); this._camT = now;
@@ -170,12 +171,16 @@ export class GolfScene {
     // Follow from behind, sitting on the line from the tee through the ball, so a straight
     // shot draws a straight tracer. A camera off that line sees the near part of the tracer
     // sweep across the screen, which reads as the ball curving.
-    const cx = -6 + ball.x * 0.72, onLine = Math.abs(ball.x) > 0.5 ? ball.z * cx / ball.x : 0;
-    const fol = V(cx, 2.2 + ball.y * 0.35, onLine);
-    const ftar = V(ball.x, ball.y * 0.8, ball.z);
+    // It trails the ball by more the further the ball has gone, then closes in once the ball is down, so the
+    // viewer sees it stop beside the hole instead of a dot on a far green.
+    const near = smooth(this.impactT + this.shot.landT, this.impactT + this.shot.restT + 0.5, t), far = 6 + ball.x * 0.28;
+    const cx = ball.x - (far + (Math.min(far, 6) - far) * near), onLine = Math.abs(ball.x) > 0.5 ? ball.z * cx / ball.x : 0;
+    const fol = V(cx, 2.2 - 0.5 * near + ball.y * 0.35, onLine);
+    const ftar = V(ball.x, ball.y * 0.8 + 0.5 * near, ball.z); // look a little above the ball at the end, so the flag stays in the picture
     const p = fp.clone().lerp(fol, s);
-    p.z = fp.z + (fol.z - fp.z) * smooth(this.impactT + 0.2, this.impactT + 0.75, t); // get behind the line first, then pull back
-    this.stage.place(p, ft.lerp(ftar, s), k);
+    p.z = fp.z + (fol.z - fp.z) * smooth(this.impactT + go, this.impactT + go + 0.55, t); // get behind the line first, then pull back
+    // the view turns to the ball before the camera crosses the line, so it never looks back past the golfer at the trees
+    this.stage.place(p, ft.lerp(ftar, smooth(this.impactT + go, this.impactT + go + 0.5, t)), k);
   }
   marks() {
     const sw = this.sw, ms = sw.marks.map(m => ({ t: m.t, label: m.label || m.name, short: m.id === 'top' ? 'Top' : (['P1', 'P4', 'P7', 'P10'].includes(m.id) && m.short) || m.id, kind: ['P1', 'P4', 'P7', 'P10', 'top'].includes(m.id) ? 'major' : 'minor', id: m.id, note: m.note }));

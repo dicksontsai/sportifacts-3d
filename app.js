@@ -29,7 +29,7 @@ const golf = new GolfScene(stage);
 const spec = new SpecScene(stage);
 const clock = new Clock();
 const bar = new PlaybackBar($('#barSlot'), clock, {
-  format: (t, m) => (m ? (m.short || m.id || m.label) + ' · ' : '') + `${t.toFixed(2)}s` // fixed width: a changing label must never resize the scrubber mid-drag
+  format: (t, m) => (inFlight(t, m) ? 'In flight · ' : m ? (m.short || m.id || m.label) + ' · ' : '') + `${t.toFixed(2)}s` // fixed width: a changing label must never resize the scrubber mid-drag
 });
 let active = null; // 'golf' | 'spec'
 window.__sf = { seek: t => { clock.pause(); clock.seek(t); }, spec, golf, clock, stage, THREE, mvSubject: b => mvSubject(b), hit: () => { swingEntered = null; showSwing(null); } }; // test hook (dev screenshots)
@@ -767,12 +767,14 @@ function clubface(type, sand) {
   tag(14, 'start', 'TOE'); tag(166, 'end', 'HEEL');
   return svg;
 }
+// Once the golfer has finished and until the ball lands, the moment on screen is the ball in the air.
+function inFlight(t, m) { return !!m && m.id === 'P10' && active === 'golf' && t > m.t + 0.2; }
 function speedName() { return clock.speed === 1 ? 'Real speed' : ({ 0.5: '½×', 0.25: '¼×', 0.1: '⅒×' }[clock.speed] || clock.speed + '×') + ' speed'; }
 clock.on(() => onTime(clock.t)); // speed changes while paused still update the HUD
 function onTime(t) {
   if (active === 'golf' && golf.setup && route.startsWith('golf-')) {
     const h = $('#swingHud'); const m = bar.currentMark();
-    h.textContent = ''; h.append(el('b', null, m ? m.label : 'Address'));
+    h.textContent = ''; h.append(el('b', null, inFlight(t, m) ? 'Ball in flight' : m ? m.label : 'Address'));
     const speeds = speedName();
     h.append(el('div', null, speeds + (t > golf.impactT ? ` · ball ${Math.round(golf.shot.shot.ball)} mph` : '')));
   }

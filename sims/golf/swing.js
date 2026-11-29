@@ -21,7 +21,7 @@
 import { THREE } from '../../lib/stage.js';
 import { channels } from '../../lib/timeline.js';
 import { clubById, terrainById, SEVERITY, IN, POSITIONS, SHAPES, trajFor, shapingAllowed, swingFor } from './data.js';
-import { sidehillFace, idealAim } from './physics.js';
+import { sidehillFace, idealAim, baseLaunch, reference } from './physics.js';
 import { DIMS } from '../../lib/figure.js';
 const LEG_Y = DIMS.thigh + DIMS.shin + DIMS.ankleH - DIMS.hipY; // hips over straight legs
 const ARM = DIMS.upper + DIMS.fore; // shoulder to wrist, straight
@@ -218,6 +218,10 @@ export function buildSwing(setup, fig) {
     const p10 = V(0.42, -0.04, -0.22).lerp(V(-0.02, 0.12, -0.26), g), c10 = V(0, 0.95, -0.3).lerp(V(-0.5, -0.35, 0.8), g);
     const fin = { ...hands(p10, -150 * g - 100), ...shaft(c10.x, c10.y, c10.z, -200 - 110 * g), hip: 95 * hq * (0.7 + 0.3 * F), chest: 125 * F, sway: 0.2 * hq * F, side: -4, lift: Math.max(-0.02, kneeDrop - 0.03) * g, tauK: 0.4 + 0.6 * (1 - F) * 0.5, look: 1, heel: 84 * F, footYaw: 72 * F, drag: 0 };
     const settle = (0.016 + (P.ground === 'above' ? 0.0012 * P.deg : 0)) * L; // the hips settle a touch going back, which keeps some flex in the trail knee (more with the ball above the feet, where the stance is taller)
+    // When the positions after impact arrive, as fractions of the downswing time, and how long the finish takes.
+    // Set so the hands and clubhead slow down steadily from impact: sooner than this the club leaves the ball
+    // faster than it arrived, and a longer finish makes the swing stall at chest height and drift up. Our own estimate.
+    const T8 = 0.25, T9 = 0.62, TFIN = 0.4;
     keys = [
       { t: 0, phiA: A0.phiA, phiC: A0.phiC, beta: A0.beta, delta: delta0, a: A0.a, hip: 0, chest: 0, sway: 0, side: sA, lift: 0, tauK: 1, look: 0, heel: 0, footYaw: 0, drag: 0, rL: A0.rL, wL: 1, wB: 0 },
       { t: t1, phiA: A0.phiA, phiC: A0.phiC, beta: A0.beta, delta: delta0, a: A0.a, hip: 0, chest: 0, sway: 0, side: sA, lift: 0, tauK: 1, look: 0, heel: 0, footYaw: 0, rL: A0.rL },
@@ -227,12 +231,12 @@ export function buildSwing(setup, fig) {
       { t: t4 + Td * 0.45, ...hands(p5, 100), ...shaft(0.35, 0.80, -0.48, 200), hip: -12 * hq, chest: -50 * L, sway: sway * 0.45 * hq, side: sA * 0.6, lift: -0.012 },
       { t: t4 + Td * 0.8, ...hands(p6, 40), ...shaft(-1, 0.0, -0.10, 95), hip: 16 * hq, chest: -16, sway: sway * 0.8 * hq, side: sI - 1, lift: -0.008, heel: 4 },
       { t: t7, phiA: I.phiA, phiC: I.phiC, beta: I.beta, delta: deltaI, a: I.a, hip: impactPose.hip, chest: impactPose.chest, sway: impactPose.sway, side: sI, lift: impactPose.lift, tauK: impactPose.tauK, look: 0, heel: 14, rL: I.rL },
-      { t: t7 + Td * 0.15, rL: REACH, wB: 1, ...hands(p8, -40), ...shaft(1, 0.02, -0.10, -92), hip: 54 * hq, chest: 52, sway: sway * 1.1 * hq, side: sI - 1, lift: 0.01, tauK: 0.96, look: 0, heel: 30, footYaw: 8 * F, drag: 0 },
-      { t: t7 + Td * 0.38, wL: 0, wB: 0, ...hands(p9, -95), ...shaft(0.15, 0.85, -0.5, -178), hip: 66 * hq, chest: 84 * F, sway: sway * 1.3 * hq, side: sA * 0.3, lift: 0.015, tauK: 0.8, look: 0.3, heel: 62 * F, footYaw: 40 * F, drag: 0 },
-      { t: t7 + Td + 0.75, ...fin },
+      { t: t7 + Td * T8, rL: REACH, wB: 1, ...hands(p8, -40), ...shaft(1, 0.02, -0.10, -92), hip: 54 * hq, chest: 52, sway: sway * 1.1 * hq, side: sI - 1, lift: 0.01, tauK: 0.96, look: 0, heel: 30, footYaw: 8 * F, drag: 0 },
+      { t: t7 + Td * T9, wL: 0, wB: 0, ...hands(p9, -95), ...shaft(0.15, 0.85, -0.5, -178), hip: 66 * hq, chest: 84 * F, sway: sway * 1.3 * hq, side: sA * 0.3, lift: 0.015, tauK: 0.8, look: 0.3, heel: 62 * F, footYaw: 40 * F, drag: 0 },
+      { t: t7 + Td * T9 + TFIN, ...fin },
       { t: t7 + Td + 3.2, ...fin },
     ];
-    var impactT = t7;
+    var impactT = t7, uTop = t4, uFin = keys[keys.length - 2].t;
     var marks = [
       { t: t1, id: 'P1' }, { t: keys[2].t, id: 'P2' }, { t: keys[3].t, id: 'P3' }, { t: t4, id: 'P4' }, { t: keys[5].t, id: 'P5' },
       { t: keys[6].t, id: 'P6' }, { t: t7, id: 'P7' }, { t: keys[8].t, id: 'P8' }, { t: keys[9].t, id: 'P9' }, { t: keys[10].t, id: 'P10' }];
@@ -265,16 +269,43 @@ export function buildSwing(setup, fig) {
         { t: tf + 0.6, ...fin, look: 1 },
         { t: tf + 3.0, ...fin, look: 1 },
       ];
+      uFin = tf;
       marks = [{ t: t1, id: 'P1', note: pt.setup.posture + '. ' + pt.setup.weight + '.' }, { t: t4, id: 'top', label: 'Top of the backswing', note: pt.notes.top }, { t: t7, id: 'P7', note: pt.notes.P7 }, { t: tf, id: 'P10', label: 'Finish', note: pt.notes.P10 }];
     }
   }
   // carry hold values forward for channels missing on a key
   const names = ['phiA', 'phiC', 'beta', 'delta', 'a', 'hip', 'chest', 'sway', 'side', 'lift', 'tauK', 'look', 'heel', 'footYaw', 'drag', 'rL', 'wL', 'wB'];
   for (let i = 1; i < keys.length; i++) for (const n of names) if (keys[i][n] == null) keys[i][n] = keys[i - 1][n];
-  const sample = channels(keys);
+  const raw = channels(keys);
   marks = marks.map(m => ({ ...(POSITIONS.find(p => p.id === m.id) || {}), ...m, label: m.label || (POSITIONS.find(p => p.id === m.id) || {}).name }));
 
-  return { P, keys, sample, marks, impactT, Tb, Td, dz, B, Lg, Lfull, HTa, HTi, A0, I, lieY, tauP, tauS, kneeDrop, hipBack, addr, imp, lamA, lamI, sideA: addressPose.side, liftI: impactPose.lift, tauKI: impactPose.tauK, sideI: impactPose.side, reachA, swingEnd: keys[keys.length - 2].t };
+  const sw = { P, keys, raw, warp: null, sample: raw, marks, impactT, Tb, Td, dz, B, Lg, Lfull, HTa, HTi, A0, I, lieY, tauP, tauS, kneeDrop, hipBack, addr, imp, lamA, lamI, sideA: addressPose.side, liftI: impactPose.lift, tauKI: impactPose.tauK, sideI: impactPose.side, reachA, swingEnd: keys[keys.length - 2].t };
+  retime(sw, fig, uTop, uFin, setup);
+  return sw;
+}
+
+/** Sets the pace of the downswing and follow-through from the clubhead, not from the keys.
+ *  The keys say where the body and club are at each position; spaced by hand in time they made the clubhead surge
+ *  and stall between positions (a monotone curve through unevenly spaced keys), and its speed had nothing to do
+ *  with the club speed the lab reports. Here the clubhead's path from the top to the finish is measured, then
+ *  travelled at a set pace: it gathers speed all the way down and meets the ball at the setup's club speed
+ *  (where the downswing time allows), loses a little to the ball, and slows steadily into the finish.
+ *  sw.warp maps clock time to key time; the backswing keeps its own timing. Shape exponents are our own estimate. */
+const AFTER = 0.85, EASE = 1.5; // clubhead speed kept through the ball; how sharply it slows into the finish
+function retime(sw, fig, uTop, uFin, setup) {
+  if (!fig) return;
+  const u7 = sw.impactT, Td = u7 - uTop;
+  const arc = (u0, u1, n) => { const us = [u0], ss = [0], prev = poseAt(sw, fig, u0, null).headR.clone(); for (let i = 1; i <= n; i++) { const u = u0 + (u1 - u0) * i / n, p = poseAt(sw, fig, u, null).headR; ss.push(ss[i - 1] + p.distanceTo(prev)); prev.copy(p); us.push(u); } return { us, ss, len: ss[n] }; };
+  const look = (xs, ys, x) => { let lo = 0, hi = xs.length - 1; if (x <= xs[0]) return ys[0]; if (x >= xs[hi]) return ys[hi]; while (hi - lo > 1) { const m = (lo + hi) >> 1; if (xs[m] <= x) lo = m; else hi = m; } const d = xs[hi] - xs[lo]; return d > 0 ? ys[lo] + (ys[hi] - ys[lo]) * (x - xs[lo]) / d : ys[lo]; };
+  const down = arc(uTop, u7, 48), thru = arc(u7, uFin, 64);
+  let cs = 0; try { cs = (sw.P.ter.id === 'gsbunker' ? reference(setup) : baseLaunch(setup)).cs * 0.44704; } catch { cs = 0; }
+  const p = Math.max(0.6, Math.min(2.5, (cs || 0) * Td / down.len - 1)), vImp = down.len * (p + 1) / Td; // speed rises as time^p; the clamp keeps a sane shape when the path is too long or short for the club speed
+  const T2 = Math.max(0.3, Math.min(0.9, thru.len * (EASE + 1) / (AFTER * vImp)));
+  sw.warp = t => t <= uTop ? t : t <= u7 ? look(down.ss, down.us, down.len * Math.pow((t - uTop) / Td, p + 1)) : t <= u7 + T2 ? look(thru.ss, thru.us, thru.len * (1 - Math.pow(1 - (t - u7) / T2, EASE + 1))) : uFin + (t - u7 - T2);
+  const unwarp = u => u <= uTop ? u : u <= u7 ? uTop + Td * Math.pow(look(down.us, down.ss, u) / down.len, 1 / (p + 1)) : u <= uFin ? u7 + T2 * (1 - Math.pow(Math.max(0, 1 - look(thru.us, thru.ss, u) / thru.len), 1 / (EASE + 1))) : u7 + T2 + (u - uFin);
+  sw.sample = t => sw.raw(sw.warp(t));
+  sw.marks.forEach(m => { m.t = unwarp(m.t); });
+  sw.swingEnd = unwarp(sw.swingEnd); sw.clubSpeed = vImp; sw.finishT = u7 + T2;
 }
 
 /** Pose the body (no arms) for channel values s. Root is the rig-frame stance. */
@@ -307,8 +338,8 @@ export function groundAt(P, z) {
 }
 
 /** Full pose at time t: body, legs, arms, head; returns club transform data. */
-export function poseAt(sw, fig, t, lookTarget) {
-  const s = sw.sample(t), P = sw.P, B = sw.B;
+export function poseAt(sw, fig, clockT, lookTarget) {
+  const t = sw.warp ? sw.warp(clockT) : clockT, s = sw.raw(t), P = sw.P, B = sw.B; // t is key time from here on
   applyBody(fig, P, s, sw.dz, sw);
   fig.root.updateMatrixWorld(true);
   const C = fig.j.neck.getWorldPosition(V());
