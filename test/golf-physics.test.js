@@ -74,5 +74,9 @@ check('Bunker proximity ft', odds({ club: 'SW', terrain: 'gsbunker', slope: 'fla
   const b = reference({ ...base, club: 'SW', terrain: 'gsbunker' });
   check('Bunker splash: face open to the path, degrees', b.face - b.path, 15, 30); check('Bunker splash: face a little right of the target', b.face, 0, 8);
   check('Bunker splash carry yd', b.carry / YD, 11, 16);
+  // the lie changes how steeply the club arrives: steeper out of deep rough and a divot, shallower off hardpan and fairway sand
+  const atk = terrain => reference({ ...base, club: '7i', terrain }).attack, fw = atk('fairway');
+  check('7i attack angle: deep rough is steeper than the fairway, degrees', fw - atk('rough'), 1, 3); check('7i attack angle: a divot is steeper still, degrees', fw - atk('divot'), 2, 4);
+  check('7i attack angle: hardpan is shallower, degrees', atk('hardpan') - fw, 0.5, 2); check('7i attack angle: fairway sand is shallower, degrees', atk('fwbunker') - fw, 0.5, 2.5);
 }
 if (fails) { console.log(`${fails} check(s) failed`); process.exit(1); } else console.log('all checks passed');

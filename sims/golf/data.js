@@ -115,6 +115,8 @@ const NO_DRIVER = FULL.filter(c => c !== 'D');
 // mishit: chance per swing for a Tour player from this terrain; scaled up for higher handicaps.
 // fat: share of ball speed a heavy strike costs, [base, extra at its worst]; turf default is FAT_TURF in physics.js.
 // dispMul: how much wider face and path spread from this lie. Deep rough is set against the tour's rough proximity [7].
+// attackAdd: degrees the lie's technique adds to the club's stock attack angle (negative = steeper). Our own estimates:
+// about 2° steeper to dig the ball out of deep rough, 3° for a punch out of a divot, 1 to 1.5° shallower to pick it off hardpan or sand.
 // flyer: chance that grass is trapped between face and ball on a clean strike, and what it does to spin and speed.
 // Our own estimates, set so the first cut costs a little and deep rough costs a lot. A first-cut flyer is common
 // but mild (about 10 yd long); out of deep rough it is rarer and jumps further.
@@ -132,11 +134,11 @@ export const TERRAINS = [
     setup: { grip: 'Grip a touch firmer so the grass does not twist the face.' } },
   { id: 'rough', name: 'Deep rough', clubs: NO_DRIVER.filter(c => c !== '3W'),
     blurb: 'Ball sitting down in thick grass. Grass grabs the hosel and kills spin.',
-    fx: { spinMul: 0.62, speedMul: 0.93, launchAdd: 1.2, flyer: { p: 0.12, spinMul: 0.45, speedMul: 1.03 }, mishit: { fat: 0.06, thin: 0.03, toe: 0.05, heel: 0.05 }, fat: [0.08, 0.2], dispMul: 2.2 },
+    fx: { spinMul: 0.62, speedMul: 0.93, launchAdd: 1.2, attackAdd: -2, flyer: { p: 0.12, spinMul: 0.45, speedMul: 1.03 }, mishit: { fat: 0.06, thin: 0.03, toe: 0.05, heel: 0.05 }, fat: [0.08, 0.2], dispMul: 2.2 },
     setup: { ballPosAdd: -0.02, steep: 12, faceOpen: 4, grip: 'Grip firmer; the grass grabs the hosel and shuts the face.', swing: 'Hinge the wrists earlier for a steeper, V-shaped swing so less grass gets between face and ball.' } },
   { id: 'fwbunker', name: 'Fairway bunker', clubs: NO_DRIVER.filter(c => c !== '3W'),
     blurb: 'Ball sitting on sand 100+ yards out. Ball first, then a little sand.',
-    fx: { speedMul: 0.97, spinMul: 0.9, mishit: { fat: 0.08, thin: 0.06, toe: 0.04, heel: 0.03 }, fat: [0.12, 0.3] },
+    fx: { speedMul: 0.97, spinMul: 0.9, attackAdd: 1.5, mishit: { fat: 0.08, thin: 0.06, toe: 0.04, heel: 0.03 }, fat: [0.12, 0.3] },
     setup: { ballPosAdd: -0.015, gripDown: 1, dig: true, hipQuiet: 0.7, grip: 'Choke down an inch to match feet dug into the sand.', swing: 'Quiet lower body and pick the ball clean. Hit the ball before the sand.' } },
   { id: 'gsbunker', name: 'Greenside bunker', clubs: ['GW', 'SW', 'LW'], slopes: true,
     blurb: 'Explosion shot to a pin 15 yards away. The club never touches the ball.',
@@ -144,11 +146,11 @@ export const TERRAINS = [
     setup: { ballPosAdd: 0.06, dig: true, faceOpen: 22, stanceOpen: 18, weightLead: 0.62, swingLen: 0.88, grip: 'Open the face first, then take your grip.', swing: 'Swing along your open foot line, splash the sand 1 to 2 inches behind the ball, and finish full.' } },
   { id: 'divot', name: 'In a divot', clubs: ['H', '4i', '5i', '6i', '7i', '8i', '9i', 'PW', 'GW', 'SW', 'LW'],
     blurb: 'Ball sitting in an old divot hole, below the turf line.',
-    fx: { speedMul: 0.97, spinMul: 0.8, launchAdd: -2.5, mishit: { fat: 0.06, thin: 0.06, toe: 0.04, heel: 0.04 }, dispMul: 1.25, rollMul: 1.4 },
+    fx: { speedMul: 0.97, spinMul: 0.8, launchAdd: -2.5, attackAdd: -3, mishit: { fat: 0.06, thin: 0.06, toe: 0.04, heel: 0.04 }, dispMul: 1.25, rollMul: 1.4 },
     setup: { ballPosAdd: -0.035, handsAhead: 4, steep: 10, swingLen: 0.9, finishLen: 0.75, swing: 'Ball back, hands ahead, steep descending blow. Punch it with a shorter finish.' } },
   { id: 'hardpan', name: 'Hardpan', clubs: ['H', '4i', '5i', '6i', '7i', '8i', '9i', 'PW', 'GW', 'SW', 'LW'],
     blurb: 'Bare, firm dirt. No cushion under the ball; the sole can bounce.',
-    fx: { speedMul: 0.99, spinMul: 0.95, launchAdd: -1, mishit: { fat: 0.04, thin: 0.07, toe: 0.04, heel: 0.03 }, rollMul: 1.2 },
+    fx: { speedMul: 0.99, spinMul: 0.95, launchAdd: -1, attackAdd: 1, mishit: { fat: 0.04, thin: 0.07, toe: 0.04, heel: 0.03 }, rollMul: 1.2 },
     setup: { ballPosAdd: -0.02, handsAhead: 2, swing: 'Pick it clean with a shallow sweep. A high-bounce wedge can skip off the ground into the ball.' } },
 ];
 export const terrainById = id => TERRAINS.find(t => t.id === id);

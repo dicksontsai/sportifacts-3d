@@ -162,7 +162,7 @@ export function baseLaunch(setup) {
   if (setup.terrain === 'tee' && club.type !== 'driver' && club.type !== 'wood') { spin *= 0.97; }
   if (club.type === 'driver' && setup.terrain !== 'tee') { launch -= 2.5; spin += 400; ball *= 0.96; } // driver off the deck
   if (club.type === 'wood' && setup.terrain === 'tee') { launch += 0.6; }
-  ball *= fx.speedMul || 1; spin *= fx.spinMul || 1; launch += fx.launchAdd || 0;
+  ball *= fx.speedMul || 1; spin *= fx.spinMul || 1; launch += fx.launchAdd || 0; attack += fx.attackAdd || 0;
   let dir = 0;
   if (setup.slope === 'up') { launch += 0.85 * deg; spin *= 1 + 0.012 * deg; ball *= 1 - 0.004 * deg; dir -= 0.12 * deg; }
   if (setup.slope === 'down') { launch = Math.max(3, launch - 0.5 * deg); spin *= 1 - 0.01 * deg; ball *= 1 + 0.001 * deg; dir += 0.12 * deg; }
@@ -247,7 +247,9 @@ export function drawShot(setup, r) {
   if (strike === 'toe') { ball *= 1 - (0.03 + 0.05 * sev); if (isD) face -= 1.5 * sev; spin *= isD ? 0.92 : 0.95; }
   if (strike === 'heel') { ball *= 1 - (0.03 + 0.05 * sev); if (isD) face += 1.5 * sev; spin *= isD ? 1.1 : 1.02; }
   const sh = shapeFrom({ ...b, launch }, face, path);
-  return { ball, launch: Math.max(1, launch), spin: Math.max(short ? 200 : 500, spin), dir: b.dir + sh.start + aim, axis: sh.axis, face, path, strike, strikeName: (short && SHORT_STRIKES[strike]) || STRIKES[strike], cs: b.cs * (1 + gauss(r) * 0.01), attack: b.attack };
+  return { ball, launch: Math.max(1, launch), spin: Math.max(short ? 200 : 500, spin), dir: b.dir + sh.start + aim, axis: sh.axis, face, path, strike, strikeName: (short && SHORT_STRIKES[strike]) || STRIKES[strike], cs: b.cs * (1 + gauss(r) * 0.01),
+    // the club arrives within about half a degree of the plan; a fat or thin strike bottoms out early, so by the ball the club has begun to level off (our own estimate)
+    attack: b.attack + gauss(r) * 0.5 + (strike === 'fat' ? 1 + 1.5 * sev : strike === 'thin' ? 0.5 + sev : 0) };
 }
 
 /** Course layout for a setup: where the pin/green is, in metres from the ball. */
