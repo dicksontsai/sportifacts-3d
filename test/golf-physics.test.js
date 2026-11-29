@@ -51,4 +51,11 @@ check('Bunker proximity ft', odds({ club: 'SW', terrain: 'gsbunker', slope: 'fla
   check('Flat 7i beats the uphill bunker (points)', odds(s({}), 400).green - odds(s({ terrain: 'fwbunker', slope: 'up' }), 400).green, 3, 35);
   const low = expected(s({ club: '4i', traj: 'low', carry: undefined })); check('Low 4i runner roll yd', (low.total - low.carry) / YD, 20, 60);
 }
+// lies rank the way they play: the first cut costs a little, deep rough costs a lot
+{
+  const o = t => odds({ club: '8i', terrain: t, slope: 'flat', sev: 1, player: 'tour' }, 1200, 9), fw = o('fairway'), fc = o('firstcut'), rg = o('rough');
+  check('First cut proximity vs fairway (x)', fc.avgProx / fw.avgProx, 1.03, 1.35);
+  check('Deep rough proximity vs fairway (x)', rg.avgProx / fw.avgProx, 1.35, 2);
+  check('First cut greens hit sit between fairway and rough (points above rough)', fc.green - rg.green, 4, fw.green - rg.green - 2);
+}
 if (fails) { console.log(`${fails} check(s) failed`); process.exit(1); } else console.log('all checks passed');
