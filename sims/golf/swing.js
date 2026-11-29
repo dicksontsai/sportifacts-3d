@@ -68,7 +68,7 @@ export function setupPlan(setup) {
     if (part.id !== 'full') {
       p.part = part; p.stance = part.stance || p.stance * part.stanceMul;
       p.ballPos = (part.ball != null ? part.ball : club.ballPos + part.ballAdd) + (ts.ballPosAdd || 0);
-      p.handsAhead += part.handsAhead; p.gripDown += part.gripDown * IN; p.hipQuiet *= part.turn; p.stanceOpen += part.open || 0; p.faceOpen += part.open || 0; /* feet open, face still at the target */ p.lead = part.lead;
+      p.handsAhead += part.handsAhead; p.gripDown += part.gripDown * IN; p.hipQuiet *= part.turn; p.feetOpen = part.open || 0; /* only the feet open: shoulders, swing and clubface stay on the target line */ p.lead = part.lead;
     }
   }
   if (setup.slope === 'up') { p.rigTilt = deg; p.ballPos += 0.02; p.swingLen *= 0.94; p.finishLen *= 0.85; }
@@ -351,9 +351,11 @@ export function poseAt(sw, fig, t, lookTarget) {
   const W = p => p.clone().applyMatrix4(toWorld);
   const rootR = fig.root.position.clone();
   const half = P.stance / 2;
-  const footL = V(rootR.x + half, groundAt(P, rootR.z), rootR.z), footR = V(rootR.x - half + (s.drag || 0), groundAt(P, rootR.z), rootR.z); // drag: trail toe pulled toward the lead foot in the finish
+  // feetOpen (chips and pitches): the lead foot drops back from the ball line, the trail foot moves up to it, and both turn toward the target
+  const fo = (P.feetOpen || 0) * D2R, fz = half * Math.tan(fo);
+  const footL = V(rootR.x + half, groundAt(P, rootR.z), rootR.z - fz), footR = V(rootR.x - half + (s.drag || 0), groundAt(P, rootR.z), rootR.z + fz); // drag: trail toe pulled toward the lead foot in the finish
   const ah = 0.075;
-  const flareL = 22 * D2R, flareR = (8 - (s.footYaw || 0)) * D2R; // + toward target for the lead foot
+  const flareL = 22 * D2R + fo, flareR = (8 - (s.footYaw || 0)) * D2R - fo; // + toward target for the lead foot
   const ankleL = footL.clone().add(V(0, ah, 0));
   const heel = (s.heel || 0) * D2R;
   const fwdR = V(Math.sin(-flareR), 0, Math.cos(flareR)); // trail foot forward dir (rig)

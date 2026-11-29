@@ -127,7 +127,7 @@ export class GolfScene {
     { const P = this.sw.P; this.aim.rotation.order = 'YZX'; this.aim.position.y = this.lift || 0; if (P.ground === 'above') this.aim.rotation.x = -P.deg * D2R; else if (P.ground === 'below') this.aim.rotation.x = P.deg * D2R; else this.aim.rotation.z = P.rigTilt * D2R; }
     const stick = (len, color) => { const m = mesh(new THREE.CylinderGeometry(0.006, 0.006, len, 8), mat(color, { rough: 0.6 }), { cast: false }); m.rotation.z = Math.PI / 2; return m; };
     const tl = stick(2.2, 0xffd23f); tl.position.set(0.9, 0.01, 0.12); this.aim.add(tl);
-    const body = new THREE.Group(); const bl = stick(2.0, 0xf4f4f4); bl.position.set(-this.sw.P.ballPos, 0.012, -sw.dz + 0.17); body.add(bl);
+    const body = new THREE.Group(); const bl = stick(2.0, 0xf4f4f4), feet = new THREE.Group(); feet.position.set(-this.sw.P.ballPos, 0.012, -sw.dz + 0.17); feet.rotation.y = (this.sw.P.feetOpen || 0) * D2R; feet.add(bl); body.add(feet); // the white stick follows the feet line, open for chips and pitches
     const bp = mesh(new THREE.CylinderGeometry(0.005, 0.005, 0.5, 8), mat(0xf4f4f4, { rough: 0.6 }), { cast: false }); bp.rotation.x = Math.PI / 2; bp.position.set(0, 0.012, -sw.dz + 0.42); body.add(bp);
     this.rig.add(body); this.bodyLine = body;
   }
