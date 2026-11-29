@@ -26,8 +26,7 @@ for (const setup of setups) {
     e.positions[id] = ((await text('#swingPanel')) || '').split('Previous')[0];
   }
   await pg.evaluate(() => { location.hash = '#golf-swing'; }); await pg.waitForTimeout(90);
-  await pg.evaluate(seed => window.__sf.hit(seed), +(process.env.SEED || 1)); await pg.waitForTimeout(150);
-  await tab('Shot'); await pg.click('text=Skip to result').catch(() => {}); await pg.waitForTimeout(250); e.shot = await text('#swingPanel');
+  await tab('Shot'); await pg.waitForTimeout(250); e.shot = await text('#swingPanel');
   if (errs.length) e.errors = errs;
   res.push(e); await ctx.close();
   if (res.length % 10 === 0) console.log(res.length, 'of', setups.length);

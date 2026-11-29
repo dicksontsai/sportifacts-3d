@@ -9,8 +9,8 @@
 // for driver to pitching wedge: tour averages measured by launch monitor [1]. The gap, sand
 // and lob wedge rows are our own extrapolation of the same trend (the table stops at the
 // pitching wedge).
-// Setup and lie guidance: uphill, downhill and sidehill lies [8][9][10]; greenside sand [11],
-// deep rough [12] and divots [13]. Fairway bunker, hardpan and flyer-lie guidance and every
+// Setup and lie guidance: uphill, downhill and sidehill lies [7][8][9]; greenside sand [10],
+// deep rough [11] and divots [12]. Fairway bunker and hardpan guidance and every
 // launch multiplier in TERRAINS are our own summary and estimates.
 // Tempo: a 3:1 backswing to downswing ratio, about 0.80 s : 0.27 s (24 and 8 video frames) [4].
 
@@ -35,28 +35,25 @@ export const SOURCES = [
   { id: 6, cite: 'S. Lanoue, "What Is the Rule of 12 in Golf Chipping?", Caddie, 2 November 2025.',
     url: 'https://www.caddiehq.com/resources/what-is-the-rule-of-12-in-golf-chipping',
     use: 'Chip carry and roll: one part carry to (12 minus the club number) parts roll, counting the pitching wedge as 10 and the gap wedge as 11.' },
-  { id: 7, cite: 'PGA TOUR, "Stats" (ShotLink data): Driving Accuracy Percentage (stat 102), Proximity to Hole from 10-20 yards (stat 381), Approaches from 50-125 yards (stat 340), from 125-150 yards (stat 339) and from 175-200 yards (stat 337), the same from the rough at 125-150 yards (stat 02366) and 175-200 yards (stat 02368).',
-    url: 'https://www.pgatour.com/stats',
-    use: 'Outcome calibration: about 60% of fairways hit, 6 to 7 ft from 10 to 20 yd off the green, and the tour average proximity of approach shots as shown in November 2026: 18 ft 10 in from 50 to 125 yd, 24 ft 4 in from 125 to 150 yd, 34 ft 9 in from 175 to 200 yd, and from the rough 36 ft 0 in (125 to 150 yd) and 52 ft 3 in (175 to 200 yd). Those averages cover every lie, so the fairway figures in the lab sit a little under them (our own estimate).' },
-  { id: 8, cite: 'K. Stewart, "All You Need to Know to Handle Uphill & Downhill Lies on the Golf Course", PGA of America (pga.com).',
+  { id: 7, cite: 'K. Stewart, "All You Need to Know to Handle Uphill & Downhill Lies on the Golf Course", PGA of America (pga.com).',
     url: 'https://www.pga.com/story/all-you-need-to-know-to-handle-uphill-and-downhill-lies-on-the-golf-course',
     use: 'Uphill and downhill lies: shoulders parallel to the slope, weight on the lower leg, ball toward the higher foot.' },
-  { id: 9, cite: 'S. A. Fletcher, "Balance is Key When Hitting Shots from Uneven Lies", PGA of America (pga.com).',
+  { id: 8, cite: 'S. A. Fletcher, "Balance is Key When Hitting Shots from Uneven Lies", PGA of America (pga.com).',
     url: 'https://www.pga.com/story/balance-is-key-when-hitting-from-uneven-lies',
     use: 'Ball above and below the feet: balance, posture and where the ball tends to go.' },
-  { id: 10, cite: 'G. Weir, "Hit the slopes! Master any lie with our comprehensive guide", GOLF.com, 22 October 2018.',
+  { id: 9, cite: 'G. Weir, "Hit the slopes! Master any lie with our comprehensive guide", GOLF.com, 22 October 2018.',
     url: 'https://golf.com/instruction/master-any-lie-with-our-comprehensive-guide/',
     use: 'All four slopes: grip down and aim right with the ball above the feet, aim left with it below, lower flight downhill.' },
-  { id: 11, cite: 'B. Elliott, "These 5 Bunker Tips Will Instantly Improve Your Sand Shots", PGA of America (pga.com).',
+  { id: 10, cite: 'B. Elliott, "These 5 Bunker Tips Will Instantly Improve Your Sand Shots", PGA of America (pga.com).',
     url: 'https://www.pga.com/story/these-5-bunker-tips-will-instantly-improve-your-sand-shots',
     use: 'Greenside sand: open the face before gripping, dig the feet in, weight forward, enter the sand about two inches behind the ball.' },
-  { id: 12, cite: 'B. Elliott, "How to Hit Out of Heavy Rough: 10 Keys to Escape Every Time", PGA of America (pga.com), 15 February 2025.',
+  { id: 11, cite: 'B. Elliott, "How to Hit Out of Heavy Rough: 10 Keys to Escape Every Time", PGA of America (pga.com), 15 February 2025.',
     url: 'https://www.pga.com/story/how-to-hit-out-of-heavy-rough-10-keys-to-escape-every-time',
     use: 'Deep rough: a steeper swing, a firmer grip, more loft and a slightly open face.' },
-  { id: 13, cite: 'J. Plecker, "Hitting Out of Divots", PGA of America (pga.com).',
+  { id: 12, cite: 'J. Plecker, "Hitting Out of Divots", PGA of America (pga.com).',
     url: 'https://www.pga.com/story/hitting-out-of-divots',
     use: 'Divots: ball a little back, hands and weight forward, a descending strike and a lower flight that runs out.' },
-  { id: 14, cite: 'D. W. Meister, A. L. Ladd, E. E. Butler, B. Zhao, A. P. Rogers, C. J. Ray and J. Rose, "Rotational Biomechanics of the Elite Golf Swing: Benchmarks for Amateurs", Journal of Applied Biomechanics, vol. 27, pp. 242-251, 2011.',
+  { id: 13, cite: 'D. W. Meister, A. L. Ladd, E. E. Butler, B. Zhao, A. P. Rogers, C. J. Ray and J. Rose, "Rotational Biomechanics of the Elite Golf Swing: Benchmarks for Amateurs", Journal of Applied Biomechanics, vol. 27, pp. 242-251, 2011.',
     url: null,
     use: 'Body turn of skilled players: peak upper-torso rotation near 99 degrees and peak pelvis rotation near 46 degrees (the ranges Fix my swing checks a swing against).' },
 ];
@@ -111,46 +108,41 @@ export function carryFor(club, own = {}) {
 const FULL = ['D', '3W', '5W', 'H', '4i', '5i', '6i', '7i', '8i', '9i', 'PW', 'GW', 'SW', 'LW'];
 const NO_DRIVER = FULL.filter(c => c !== 'D');
 
-// Terrain effects on launch (multipliers / adders) and on contact odds.
-// mishit: chance per swing for a Tour player from this terrain; scaled up for higher handicaps.
-// fat: share of ball speed a heavy strike costs, [base, extra at its worst]; turf default is FAT_TURF in physics.js.
-// dispMul: how much wider face and path spread from this lie. Deep rough is set against the tour's rough proximity [7].
+// Terrain effects on the launch of the ideal shot from each lie (multipliers / adders): speedMul, spinMul, launchAdd,
+// rollMul. Our own estimates, set so the first cut costs a little and deep rough costs a lot.
 // attackAdd: degrees the lie's technique adds to the club's stock attack angle (negative = steeper). Our own estimates:
 // about 2° steeper to dig the ball out of deep rough, 3° for a punch out of a divot, 1 to 1.5° shallower to pick it off hardpan or sand.
-// flyer: chance that grass is trapped between face and ball on a clean strike, and what it does to spin and speed.
-// Our own estimates, set so the first cut costs a little and deep rough costs a lot. A first-cut flyer is common
-// but mild (about 10 yd long); out of deep rough it is rarer and jumps further.
 export const TERRAINS = [
   { id: 'tee', name: 'Tee box', clubs: [...FULL], slopes: false,
     blurb: 'Ball on a tee: the cleanest strike in golf.',
-    fx: { mishit: { fat: 0.005, thin: 0.01, toe: 0.04, heel: 0.03 } },
+    fx: {},
     setup: {} },
   { id: 'fairway', name: 'Fairway', clubs: [...NO_DRIVER],
     blurb: 'Tight, mown grass. The baseline every number is measured from.',
-    fx: { mishit: { fat: 0.02, thin: 0.02, toe: 0.04, heel: 0.03 } }, setup: {} },
+    fx: {}, setup: {} },
   { id: 'firstcut', name: 'First cut', clubs: [...NO_DRIVER],
     blurb: 'Slightly longer grass. A little grass gets between face and ball.',
-    fx: { spinMul: 0.85, speedMul: 0.99, flyer: { p: 0.15, spinMul: 0.75, speedMul: 1.02 }, mishit: { fat: 0.025, thin: 0.025, toe: 0.04, heel: 0.03 } },
+    fx: { spinMul: 0.85, speedMul: 0.99 },
     setup: { grip: 'Grip a touch firmer so the grass does not twist the face.' } },
   { id: 'rough', name: 'Deep rough', clubs: NO_DRIVER.filter(c => c !== '3W'),
     blurb: 'Ball sitting down in thick grass. Grass grabs the hosel and kills spin.',
-    fx: { spinMul: 0.62, speedMul: 0.93, launchAdd: 1.2, attackAdd: -2, flyer: { p: 0.12, spinMul: 0.45, speedMul: 1.03 }, mishit: { fat: 0.06, thin: 0.03, toe: 0.05, heel: 0.05 }, fat: [0.08, 0.2], dispMul: 2.2 },
+    fx: { spinMul: 0.62, speedMul: 0.93, launchAdd: 1.2, attackAdd: -2 },
     setup: { ballPosAdd: -0.02, steep: 12, faceOpen: 4, grip: 'Grip firmer; the grass grabs the hosel and shuts the face.', swing: 'Hinge the wrists earlier for a steeper, V-shaped swing so less grass gets between face and ball.' } },
   { id: 'fwbunker', name: 'Fairway bunker', clubs: NO_DRIVER.filter(c => c !== '3W'),
     blurb: 'Ball sitting on sand 100+ yards out. Ball first, then a little sand.',
-    fx: { speedMul: 0.97, spinMul: 0.9, attackAdd: 1.5, mishit: { fat: 0.08, thin: 0.06, toe: 0.04, heel: 0.03 }, fat: [0.12, 0.3] },
+    fx: { speedMul: 0.97, spinMul: 0.9, attackAdd: 1.5 },
     setup: { ballPosAdd: -0.015, gripDown: 1, dig: true, hipQuiet: 0.7, grip: 'Choke down an inch to match feet dug into the sand.', swing: 'Quiet lower body and pick the ball clean. Hit the ball before the sand.' } },
   { id: 'gsbunker', name: 'Greenside bunker', clubs: ['GW', 'SW', 'LW'], slopes: true,
     blurb: 'Explosion shot to a pin 15 yards away. The club never touches the ball.',
-    fx: { explosion: true, mishit: { fat: 0.07, thin: 0.04 } },
+    fx: { explosion: true },
     setup: { ballPosAdd: 0.06, dig: true, faceOpen: 22, stanceOpen: 18, weightLead: 0.62, swingLen: 0.88, grip: 'Open the face first, then take your grip.', swing: 'Swing along your open foot line, splash the sand 1 to 2 inches behind the ball, and finish full.' } },
   { id: 'divot', name: 'In a divot', clubs: ['H', '4i', '5i', '6i', '7i', '8i', '9i', 'PW', 'GW', 'SW', 'LW'],
     blurb: 'Ball sitting in an old divot hole, below the turf line.',
-    fx: { speedMul: 0.97, spinMul: 0.8, launchAdd: -2.5, attackAdd: -3, mishit: { fat: 0.06, thin: 0.06, toe: 0.04, heel: 0.04 }, dispMul: 1.25, rollMul: 1.4 },
+    fx: { speedMul: 0.97, spinMul: 0.8, launchAdd: -2.5, attackAdd: -3, rollMul: 1.4 },
     setup: { ballPosAdd: -0.035, handsAhead: 4, steep: 10, swingLen: 0.9, finishLen: 0.75, swing: 'Ball back, hands ahead, steep descending blow. Punch it with a shorter finish.' } },
   { id: 'hardpan', name: 'Hardpan', clubs: ['H', '4i', '5i', '6i', '7i', '8i', '9i', 'PW', 'GW', 'SW', 'LW'],
     blurb: 'Bare, firm dirt. No cushion under the ball; the sole can bounce.',
-    fx: { speedMul: 0.99, spinMul: 0.95, launchAdd: -1, attackAdd: 1, mishit: { fat: 0.04, thin: 0.07, toe: 0.04, heel: 0.03 }, rollMul: 1.2 },
+    fx: { speedMul: 0.99, spinMul: 0.95, launchAdd: -1, attackAdd: 1, rollMul: 1.2 },
     setup: { ballPosAdd: -0.02, handsAhead: 2, swing: 'Pick it clean with a shallow sweep. A high-bounce wedge can skip off the ground into the ball.' } },
 ];
 export const terrainById = id => TERRAINS.find(t => t.id === id);
@@ -165,9 +157,9 @@ export const SLOPES = [
 export const SEVERITY = [{ id: 1, name: 'Gentle', deg: 4 }, { id: 2, name: 'Moderate', deg: 8 }, { id: 3, name: 'Steep', deg: 13 }];
 
 export const PLAYERS = [
-  { id: 'tour', name: 'Tour pro', speed: 1, disp: 1, mishit: 1 },
-  { id: 'scratch', name: 'Scratch', speed: 0.93, disp: 1.9, mishit: 2 },
-  { id: 'mid', name: '15 handicap', speed: 0.8, disp: 3.6, mishit: 4.5 },
+  { id: 'tour', name: 'Tour pro', speed: 1 },
+  { id: 'scratch', name: 'Scratch', speed: 0.93 },
+  { id: 'mid', name: '15 handicap', speed: 0.8 },
 ];
 
 // The ten swing positions (P-system used by most teaching pros).
@@ -205,14 +197,14 @@ export const SLOPE_SETUP = {
 // (D-plane) and curves away from the path: face closed to path = draw, open to path = fade.
 // Aim is solved so the finished shot ends at the target, so a draw aims right and curves back.
 export const SHAPES = [
-  { id: 'straight', name: 'Straight', face: 0, path: 0, dispMul: 1, how: '' },
-  { id: 'draw', name: 'Draw', face: 1.5, path: 4, dispMul: 1.05,
+  { id: 'straight', name: 'Straight', face: 0, path: 0, how: '' },
+  { id: 'draw', name: 'Draw', face: 1.5, path: 4,
     how: 'Align feet, hips and shoulders right of the target along the path you want; set the clubface between that line and the target (closed to your body line). Swing out along your body line: the ball starts right and curves back.' },
-  { id: 'fade', name: 'Fade', face: -1.5, path: -4, dispMul: 1.05,
+  { id: 'fade', name: 'Fade', face: -1.5, path: -4,
     how: 'Align your body left of the target; set the clubface between that line and the target (open to your body line). Swing along your body line, holding the face a touch open through impact: the ball starts left and drifts back.' },
-  { id: 'hook', name: 'Hook', face: 2.5, path: 8, dispMul: 1.3,
+  { id: 'hook', name: 'Hook', face: 2.5, path: 8,
     how: 'For bending it around trouble: aim well right, close the face more, swing hard from the inside and let the forearms roll. Expect a lower flight and more run, and a wider spread.' },
-  { id: 'slice', name: 'Slice', face: -2.5, path: -8, dispMul: 1.3,
+  { id: 'slice', name: 'Slice', face: -2.5, path: -8,
     how: 'For bending it around trouble: aim well left, open the face, swing out-to-in along your feet and hold the face off through the finish. Expect a higher, weaker flight that lands softer and shorter.' },
 ];
 // Height / spin options depend on the club. Long clubs can only change trajectory (spin follows);
@@ -220,7 +212,7 @@ export const SHAPES = [
 export const TRAJ = {
   driver: { label: 'Trajectory', note: 'With the driver you trade height and spin through tee height and ball position, not by trying to spin it.', opts: [
     { id: 'normal', name: 'Stock' },
-    { id: 'high', name: 'High launch, low spin', launch: 2.5, spin: 0.86, ball: 1.0, attack: 3, dispMul: 1.15, ballPos: 0.012, how: 'Tee it so half the ball sits above the crown, ball off the lead heel, tilt the spine away from the target and hit up on it (a degree or two upward). The longest drive in calm air.' },
+    { id: 'high', name: 'High launch, low spin', launch: 2.5, spin: 0.86, ball: 1.0, attack: 3, ballPos: 0.012, how: 'Tee it so half the ball sits above the crown, ball off the lead heel, tilt the spine away from the target and hit up on it (a degree or two upward). The longest drive in calm air.' },
     { id: 'low', name: 'Low (into the wind)', launch: -3, spin: 0.95, ball: 0.97, attack: -2, ballPos: -0.03, swingLen: 0.9, finishLen: 0.7, how: 'Tee it lower, ball an inch back, a three-quarter finish with the chest over the ball. Less height so the wind has less to work on.' }] },
   long: { label: 'Trajectory', note: 'With long clubs you cannot dial spin directly. You change height, and spin follows from the launch.', opts: [
     { id: 'normal', name: 'Stock' },
@@ -246,8 +238,6 @@ export function shapingAllowed(setup) { return setup.terrain !== 'gsbunker' && s
 // and two [6]; the sand and lob wedge shares (about half and 0.6 carry) are our own estimates.
 // Pitch launch and spin (a 30-40 yd pitch with a 56 degree wedge launching near 30 degrees
 // with 5,000-6,500 rpm) and the short-game tempo of about 2:1 are our own estimates.
-// Outcome spread is calibrated to tour proximity [7]: about 6-7 ft from 10-20 yd off the green,
-// 9-10 ft from 20-30 yd, 15-17 ft from 50-100 yd in the fairway.
 //
 // back / hinge: how far the hands travel and the wrists set, on a path address (0) -> shaft parallel
 // to the ground (1) -> lead arm parallel (2). thru / release: the same after impact.
@@ -257,21 +247,21 @@ export const SWINGS = [
   { id: 'full', name: 'Full swing' },
   { id: 'half', name: 'Half swing', sub: '9 to 3', clubs: ['7i', '8i', '9i', ...WEDGES],
     blurb: 'Lead arm back to parallel (9 o\'clock), through to trail arm parallel (3 o\'clock). About 70% of your full carry, flatter and with less spin, so it is the stock shot for an in-between yardage or into wind.',
-    carryFrac: 0.7, launchAdd: -1, spinMul: 0.85, attack: -4, speedSd: 0.038, launchSd: 0.9, mis: 0.9,
+    carryFrac: 0.7, launchAdd: -1, spinMul: 0.85, attack: -4,
     back: 2, hinge: 2, thru: 2, release: 2, Tb: 0.66, Td: 0.25, chestTop: 68, hipTop: 28, chestFin: 88, hipFin: 62, heelFin: 50, yawFin: 30, turn: 0.9,
     stanceMul: 0.9, ballAdd: -0.01, handsAhead: 1, gripDown: 0.5, lead: 0.015,
     notes: { top: 'Lead arm parallel to the ground, wrists fully set so the shaft points straight up: the 9 o\'clock position. The chest has turned about 70 degrees; the weight has not drifted back.', P7: 'Same impact as the full swing, just slower: hands ahead, hips open, weight on the lead side. Ball first, then turf.', P10: 'Trail arm parallel to the ground with the shaft pointing up: 3 o\'clock. Chest faces the target and the finish is held, which is what takes the spin and height off.' },
     setup: { ball: 'Centre of the stance, or a ball back for a lower flight', stance: 'A little narrower than the full swing', weight: '55% on the lead foot, and it stays there', posture: 'Same posture as the full swing, gripped down half an inch', thought: 'Arms and chest turn back and through together; the length of the backswing sets the distance, not the effort' } },
   { id: 'pitch', name: 'Pitch', sub: '25-40 yd', clubs: [...WEDGES],
     blurb: 'A high, soft shot that flies most of the way and stops quickly. Hands swing back to about hip height with the wrists set, and the chest turns through to face the target.',
-    carry: { PW: 40, GW: 35, SW: 30, LW: 25 }, launch: { PW: 28, GW: 30, SW: 31, LW: 34 }, spin: { PW: 5400, GW: 5600, SW: 5800, LW: 6200 }, attack: -5, speedSd: 0.046, launchSd: 1.3, mis: 0.7,
+    carry: { PW: 40, GW: 35, SW: 30, LW: 25 }, launch: { PW: 28, GW: 30, SW: 31, LW: 34 }, spin: { PW: 5400, GW: 5600, SW: 5800, LW: 6200 }, attack: -5,
     back: 1.55, hinge: 1.7, thru: 1.5, release: 1.35, Tb: 0.6, Td: 0.29, chestTop: 42, hipTop: 14, chestFin: 70, hipFin: 45, heelFin: 28, yawFin: 12, turn: 0.75,
     stance: 0.26, ball: 0.0, handsAhead: 0.5, gripDown: 1, lead: 0.03, open: 10, upright: 1.5, hangAdd: -0.02,
     notes: { top: 'Hands about hip high with the wrists set, so the shaft is above parallel while the lead arm is well short of it. The lower body has barely moved and the weight is still on the lead foot.', P7: 'The chest is turning through and the hands are only just ahead of the ball, so the club keeps its loft and its bounce can skim the turf.', P10: 'Chest facing the target, hands about hip high, clubface still looking at the sky. The length of the finish matches the length of the backswing.' },
     setup: { ball: 'Centre of a narrow stance', stance: 'Narrow, heels under a foot apart, lead foot flared and pulled back a little', weight: '60% on the lead foot, and it stays there', posture: 'Stand a little closer, grip down an inch, hands just ahead of the ball', thought: 'Let the wrists set on the way back, then turn the chest through and let the loft do the work. Never help the ball up' } },
   { id: 'chip', name: 'Chip', sub: 'just off the green', clubs: ['7i', '8i', '9i', ...WEDGES],
     blurb: 'A low shot from just off the green that lands a few steps on and rolls like a putt. Less loft means less air and more roll: an 8-iron flies about a fifth of the way to the hole, a sand wedge about half.',
-    total: 15, carryFrac: { '7i': 1 / 6, '8i': 1 / 5, '9i': 1 / 4, PW: 1 / 3, GW: 0.4, SW: 0.5, LW: 0.6 }, spin: { '7i': 1500, '8i': 1800, '9i': 2100, PW: 2500, GW: 2900, SW: 3300, LW: 3700 }, attack: -4, speedSd: 0.06, launchSd: 1.4, mis: 0.5,
+    total: 15, carryFrac: { '7i': 1 / 6, '8i': 1 / 5, '9i': 1 / 4, PW: 1 / 3, GW: 0.4, SW: 0.5, LW: 0.6 }, spin: { '7i': 1500, '8i': 1800, '9i': 2100, PW: 2500, GW: 2900, SW: 3300, LW: 3700 }, attack: -4,
     back: 0.8, hinge: 0.5, thru: 0.75, release: 0.45, Tb: 0.5, Td: 0.25, chestTop: 16, hipTop: 4, chestFin: 30, hipFin: 16, heelFin: 6, yawFin: 0, turn: 0.35,
     stance: 0.17, ball: -0.05, handsAhead: 2, gripDown: 1.5, lead: 0.04, open: 12, upright: 4, hangAdd: -0.05,
     notes: { top: 'A short backswing: hands just past the trail thigh, clubhead below the hands and barely any wrist set. Arms and shoulders move as one triangle.', P7: 'Hands ahead of the clubhead and the lead wrist flat, so the ball comes off low. Weight is still on the lead foot, where it started.', P10: 'The club finishes low and pointing at the target with the lead wrist still flat. No flick of the wrists, and the chest has turned a little toward the hole.' },
