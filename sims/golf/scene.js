@@ -84,11 +84,14 @@ export class GolfScene {
     // In grass the impact camera looks down over the blades, or they hide the ball and the clubhead: fully in deep rough, a little in the first cut.
     const terId = this.sw.P.ter.id, lift = terId === 'rough' ? 1 : terId === 'firstcut' ? 0.3 : 0;
     const toW = (x, y, z) => V(x, y, z).applyMatrix4(this.rig.matrixWorld).toArray();
+    // Overhead hangs plumb above the golfer with the target toward the bottom of the picture. Hung square to the
+    // ground instead, an uphill lie swung the camera back past the golfer and turned the picture upside down.
+    const ot = toW(0, 0, z0 * 0.6), o1 = toW(1, 0, z0 * 0.6), oh = Math.hypot(o1[0] - ot[0], o1[2] - ot[2]) || 1, ox = [(o1[0] - ot[0]) / oh, 0, (o1[2] - ot[2]) / oh];
     this.stage.setPresets({
       face: { label: 'Face-on', pos: toW(0.15, 1.2, Math.max(z0 + back, 3.2)), target: toW(0, 0.85 + 0.15 * Math.min(1, (back - 3.9) / 0.4), z0 * 0.7) },
       dtl: { label: 'Down the line', pos: toW(-4.6, 1.45, z0 * 0.55), target: toW(1.0, 0.85, z0 * 0.55) },
       target: { label: 'From the target', pos: toW(4.4, 1.35, z0), target: toW(0, 0.9, z0) },
-      overhead: { label: 'Overhead', pos: toW(0.01, 5.4, z0 * 0.6), target: toW(0, 0, z0 * 0.6) },
+      overhead: { label: 'Overhead', pos: [ot[0] + 0.01 * ox[0], ot[1] + 5.4, ot[2] + 0.01 * ox[2]], target: ot },
       impact: { label: 'Impact cam', pos: toW(0.55 - 0.1 * lift, 0.16 + 0.5 * lift, 0.9 - 0.2 * lift), target: toW(-0.05, 0.06 - 0.04 * lift, -0.1) },
     });
   }
