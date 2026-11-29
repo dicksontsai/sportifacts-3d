@@ -291,7 +291,7 @@ html[data-boot] .premarrow,html[data-boot] .premctl{visibility:hidden}
 .keys{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:13px;color:var(--muted)}
 .keys span{display:inline-flex;align-items:center;gap:6px}
 .keys i{width:10px;height:10px;border-radius:50%;flex:none;box-sizing:border-box}
-.k-clean{background:var(--muted);opacity:.7}.k-mis{background:var(--bad);opacity:.8}.k-shot{border:2.5px solid var(--click)}.k-hit{background:var(--click)}.k-pin{background:var(--cta);border:1px solid var(--ink)}.k-sweet{border:1.5px dashed var(--good)}.k-turf{background:var(--turf);opacity:.6}.k-sand{background:var(--warn);opacity:.55}
+.k-hit{background:var(--click)}.k-path{background:var(--click)}.k-face{background:var(--ink)}.k-flight{background:var(--cta)}.k-sweet{border:1.5px dashed var(--good)}.k-turf{background:var(--turf);opacity:.6}.k-sand{background:var(--warn);opacity:.55}
 .launch{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:1px solid var(--line);border-radius:12px;overflow:hidden;font-variant-numeric:tabular-nums}
 .launch div{display:flex;flex-direction:column;gap:3px;padding:9px 12px;border-top:1px solid var(--line);border-left:1px solid var(--line);margin:-1px 0 0 -1px;min-width:0}
 .launch b{font-size:16px;font-weight:600;line-height:1.2}
@@ -300,8 +300,14 @@ html[data-boot] .premarrow,html[data-boot] .premctl{visibility:hidden}
 .oddrow b{font-variant-numeric:tabular-nums}
 .bar{height:8px;border-radius:4px;background:var(--line);overflow:hidden;grid-column:1/-1}
 .bar i{display:block;height:100%;background:var(--turf);border-radius:4px}
-.dispfig{margin:0;display:flex;flex-direction:column;gap:8px}
-.disp{width:100%;height:auto;border-radius:10px;background:var(--panel2);display:block}
+.result{display:flex;flex-wrap:wrap;gap:10px 26px}
+.result div{display:flex;flex-direction:column;gap:6px;align-items:flex-start}
+.cmp{display:grid;border:1px solid var(--line);border-radius:12px;overflow:hidden;font-variant-numeric:tabular-nums}
+.cmp div{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr) minmax(0,1fr);gap:10px;padding:8px 12px;border-top:1px solid var(--line);font-size:15px;align-items:baseline}
+.cmp div.head{border-top:0;background:var(--panel2)}
+.cmp b{font-weight:600}
+.deliv{margin:0;display:flex;flex-direction:column;gap:2px}
+.deliv .note{font-size:12px;text-align:center}
 .wait{display:flex;align-items:center;gap:8px;color:var(--muted)}
 /* build */
 textarea{width:100%;min-height:96px;border:1.5px solid var(--line);border-radius:12px;padding:12px;font:inherit;background:var(--panel);color:var(--ink);resize:vertical}
@@ -419,7 +425,7 @@ table.nums tr.rough td{color:var(--muted)}
         <div class="art"><img src="sims/premier/art/golf.jpg" alt="" width="1200" height="600" loading="lazy"></div>
         <span class="tag">Fully researched</span>
         <h2>Golf Swing Lab</h2>
-        <p>Choose any club, lie and terrain and watch the ideal swing for it, then see where a calibrated chance roll sends the ball.</p>
+        <p>Choose any club, lie and terrain and watch the ideal swing for it, with the hands, the clubface and the numbers a shot tracker would show.</p>
         <span class="go">Open the lab <svg class="i" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></span>
       </button>
       <a class="card" id="goVideo" href="#golf-video">

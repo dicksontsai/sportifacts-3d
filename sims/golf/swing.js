@@ -68,7 +68,7 @@ export function setupPlan(setup) {
     if (part.id !== 'full') {
       p.part = part; p.stance = part.stance || p.stance * part.stanceMul;
       p.ballPos = (part.ball != null ? part.ball : club.ballPos + part.ballAdd) + (ts.ballPosAdd || 0);
-      p.handsAhead += part.handsAhead; p.gripDown += part.gripDown * IN; p.hipQuiet *= part.turn; p.stanceOpen += part.open || 0; p.lead = part.lead;
+      p.handsAhead += part.handsAhead; p.gripDown += part.gripDown * IN; p.hipQuiet *= part.turn; p.stanceOpen += part.open || 0; p.faceOpen += part.open || 0; /* feet open, face still at the target */ p.lead = part.lead;
     }
   }
   if (setup.slope === 'up') { p.rigTilt = deg; p.ballPos += 0.02; p.swingLen *= 0.94; p.finishLen *= 0.85; }
@@ -336,6 +336,16 @@ export function poseAt(sw, fig, t, lookTarget) {
   // face: square to the arc, then opened by the setup
   const tan = B.e1.clone().multiplyScalar(Math.cos(s.phiC * D2R)).sub(B.e2.clone().multiplyScalar(Math.sin(s.phiC * D2R)));
   let f = tan.sub(cd.clone().multiplyScalar(tan.dot(cd))).normalize();
+  // Away from the ball the forearms have rotated: a square face stays flat to the back of the lead hand, so it
+  // lies in the plane of the lead arm and the shaft (toe up when the shaft is level, about 45° to the sky at the
+  // top). At address and impact the arm and shaft are almost in line and the face is square to the arc; it turns
+  // from one to the other through the takeaway, the last part of the downswing and the release.
+  {
+    const ss = (a, b, x) => { const u = Math.max(0, Math.min(1, (x - a) / (b - a))); return u * u * (3 - 2 * u); };
+    const t1 = sw.keys[1].t, t7 = sw.impactT, arm = handsR.clone().sub(shL).normalize(), n = V().crossVectors(cd, arm), sn = n.length();
+    const w = (t < t7 ? Math.min(ss(t1, t1 + 0.33 * sw.Tb, t), 1 - ss(t7 - 0.25 * sw.Td, t7, t)) : ss(t7, t7 + 0.18 * sw.Td, t)) * Math.min(1, sn / 0.25);
+    if (w > 0) f.lerp(n.multiplyScalar(1 / sn), w).sub(cd.clone().multiplyScalar(f.dot(cd))).normalize();
+  }
   if (P.faceOpen) f.applyAxisAngle(cd, P.faceOpen * D2R);
   // legs: feet planted (trail heel lifts and pivots in the finish)
   const W = p => p.clone().applyMatrix4(toWorld);

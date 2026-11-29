@@ -98,6 +98,14 @@ export class GolfScene {
     const k = Math.round((sw.impactT - sw.keys[1].t) * 240);
     this.animSpeed = pts[k + 1] && pts[k - 1] ? pts[k + 1].distanceTo(pts[k - 1]) * 120 / 0.44704 : 0;
     this.trailTimes = times;
+    // hands, shaft and clubface at each named position, in the golfer's frame (ball at the origin, x toward the target,
+    // y up, z away from the golfer) with the body landmarks the hands are read against
+    const inv = this.rig.matrixWorld.clone().invert(), at = j => this.fig.j[j].getWorldPosition(V()).applyMatrix4(inv);
+    this.posData = {};
+    for (const m of sw.marks) {
+      const o = poseAt(sw, this.fig, m.t, null);
+      this.posData[m.id] = { hands: o.handsR.clone(), cd: o.cd.clone(), f: o.f.clone(), head: o.headR.clone(), hip: at('pelvis'), shL: at('shoulderL'), shR: at('shoulderR'), top: at('head') };
+    }
     const tg = new THREE.BufferGeometry().setFromPoints(pts);
     const cols = new Float32Array(pts.length * 3);
     times.forEach((t, i) => { const c = new THREE.Color(t < sw.impactT - sw.Td ? 0x40a9ff : t < sw.impactT ? 0xff8a3d : 0xf5f5f5); c.toArray(cols, i * 3); });
