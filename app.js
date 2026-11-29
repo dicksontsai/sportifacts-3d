@@ -623,13 +623,20 @@ function positionExtra(id) {
   if (id === 'P1') return `With the ${c.name.toLowerCase()}, the golfer stands ${Math.round(golf.sw.dz * 39.37)} in from the ball line with the spine tilted ${Math.round(P.tau)}°.`;
   if (id === 'P4') return c.type === 'driver' ? 'With the driver the shaft reaches about parallel to the ground and points at the target.' : c.type === 'wedge' ? 'Wedges stop short of parallel: control matters more than speed.' : 'Irons stop a little short of parallel.';
   if (id === 'P7' && S.setup.terrain === 'gsbunker') return 'The club enters the sand an inch or two behind the ball and keeps moving under it. The low point is under the ball, not in front of it, and the face never touches the ball.';
-  if (id === 'P7' && P.part) return `The club is still travelling down at about ${Math.round(Math.abs(plan().attack))}° when it meets the ball, so the low point is just in front of it.`;
+  if (id === 'P7' && P.part) return `The club is still travelling down at about ${Math.round(Math.abs(plan().attack))}° when it meets the ball, so the low point is just in front of it.` + slopeAttackNote(' Here the angle is measured along the %s.');
   if (id === 'P7') { const a = plan().attack, dn = `${Math.abs(a).toFixed(1)}° ${a < 0 ? 'down' : 'up'}`, stock = Math.abs(a - c.tour[4]) < 0.05, lie = (terrainById(S.setup.terrain).fx || {}).attackAdd || 0;
     return c.type === 'driver' ? (a > 0.3 ? `Teed forward, the driver meets the ball just after the low point, travelling ${dn}.` : `The driver sweeps the ball off the tee with a nearly level strike, ${dn} here.`) + (stock ? ' That is the Tour average.' : ` The Tour average for a stock drive is ${Math.abs(c.tour[4])}° down.`)
       : `The club is still travelling ${dn} when it meets the ball, so the low point is in front of it.` + (stock ? ' That is the Tour average with this club.'
         : lie ? ` That is about ${Math.abs(lie)}° ${lie < 0 ? 'steeper' : 'shallower'} than the Tour average for a stock shot with this club (${Math.abs(c.tour[4])}° down): from this lie ${lie < 0 ? 'the club has to get down to the ball before the ground or the grass gets in the way' : 'the ball is picked clean off the surface'}.`
-          : ` The Tour average for a stock shot with this club is ${Math.abs(c.tour[4])}° down.`); }
+          : ` The Tour average for a stock shot with this club is ${Math.abs(c.tour[4])}° down.`) + slopeAttackNote(' Here the angle is measured along the %s.'); }
   return '';
+}
+// On an uphill or downhill lie the swing follows the ground, so the attack angle is given along the slope. A launch
+// monitor measures from level, so its reading differs by up to the angle of the slope.
+function slopeAttackNote(lead) {
+  const sl = S.setup.slope, up = sl === 'up'; if (!up && sl !== 'down') return '';
+  const deg = (SEVERITY.find(v => v.id === S.setup.sev) || SEVERITY[1]).deg;
+  return lead.replace('%s', `${deg}° ${up ? 'upslope' : 'downslope'}`) + ` A launch monitor measures from level, so on this lie it reads more ${up ? 'upward' : 'downward'}, by up to ${deg}°.`;
 }
 function fmtYd(m) { return `${Math.round(m / YD)}`; }
 function renderShotTab(body) {
@@ -663,7 +670,7 @@ function renderShotTab(body) {
     el('p', null, sand ? 'The club swings left along the open stance with the face open to it. The sand throws the ball out between the two, close to the target line.' : `The ball starts ${Math.abs(start) < 0.5 ? 'at the target' : side(start) + ' of the target'}, ${Math.abs(ftp) < 0.05 ? 'where the face points, and flies straight' : Math.abs(ftp) < 0.75 ? 'where the face points, and flies nearly straight' : `between the face and the path but nearer the face, then curves ${ftp > 0 ? 'right' : 'left'}`}.`), dkeys);
   dcard.append(delivery(face, path, start, Math.atan2(sh.offline, Math.max(1, sh.total)) * 180 / Math.PI), dtxt);
   const s1 = sec(dcard, cmpTable([['Face angle', side(face)], ['Club path', side(path)], ['Face to path', side(ftp, 'open', 'closed')], ['Attack angle', side(x.attack, 'up', 'down')]]));
-  s1.append(el('p', 'note', 'Right and left are measured from the target line, the way a launch monitor reports them. A path to the right is in-to-out.'));
+  s1.append(el('p', 'note', 'Right and left are measured from the target line, the way a launch monitor reports them. A path to the right is in-to-out.' + slopeAttackNote(' The attack angle here is measured along the %s.')));
   // hands: where they are when the club meets the ball, against where they started
   const a1 = clubAt('P1'), a7 = clubAt('P7');
   if (a1 && a7) {
