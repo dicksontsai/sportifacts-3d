@@ -249,6 +249,11 @@ html[data-boot] .premarrow,html[data-boot] .premctl{visibility:hidden}
 .setup-actions{position:sticky;bottom:0;z-index:3;display:flex;flex-direction:column;gap:8px;margin:auto -16px -16px;padding:12px 16px calc(12px + env(safe-area-inset-bottom));background:var(--panel);border-top:1px solid var(--line);border-radius:0 0 14px 14px;box-shadow:0 -6px 14px -10px rgba(0,0,0,.35)}
 .setup-actions .btn{width:100%}
 @media (min-width:1000px){.setup-actions{padding-bottom:12px;bottom:-16px}} /* the panel scrolls itself here; cover its bottom padding */
+.setup-actions.row{flex-direction:row}
+.setup-actions.row .btn{width:auto;flex:1;min-width:0}
+.setup-actions.row .btn.cta{flex:2.2}
+details.io.pinned:not([open]),details.io.pinned>summary{display:none} /* opened by the pinned Export button */
+details.io.pinned .iobody{padding-top:0}
 /* checklist */
 .check{display:grid;gap:0;margin:0;padding:0;list-style:none}
 .check li{display:grid;grid-template-columns:104px 1fr;gap:10px;padding:9px 0;border-top:1px solid var(--line);font-size:15px}

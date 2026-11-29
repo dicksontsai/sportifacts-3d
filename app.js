@@ -5,7 +5,7 @@ import { Stage, THREE } from './lib/stage.js';
 import { Clock } from './lib/timeline.js';
 import { PlaybackBar } from './lib/playback.js';
 import { SpecScene, sanitizeSpec, specPrompt, SPEC_FORMAT, openSide } from './lib/specplayer.js';
-import { SimChat } from './lib/chat.js';
+import { SimChat, RESEARCH_CHIP } from './lib/chat.js';
 import { renderRows, renderPositions, renderBlocks, renderSources, panelText } from './lib/panel.js';
 import { buildMeta, bareSpec, packSim, packFailure, unpackSim, exportName } from './lib/simio.js';
 import { GolfScene } from './sims/golf/scene.js';
@@ -936,28 +936,48 @@ function showSim(i) {
   const ul = el('ul', 'pos');
   s.moments.forEach(m => { const li = el('li'); const b = el('button'); b.type = 'button'; b.append(el('span', 'pid', `${m.t.toFixed(2)}s`), el('span', 'pn', m.label), el('span')); const note = el('p', 'note', m.note); b.onclick = () => { clock.pause(); clock.seek(m.t); }; li.append(b, note); ul.append(li); });
   if (s.moments.length) { p.append(el('h3', null, 'Key moments')); p.append(ul); }
-  if (s.sources.length) p.append(el('p', 'note', 'Based on: ' + s.sources.join('; ')));
-  p.append(el('p', 'note', (i === 0 ? 'This example is one unedited Build with Claude answer, so it shows what you can expect. ' : '') + 'Built by Claude from its own knowledge. Treat the numbers as a well-informed sketch, not measured data.'));
-  const again = i > 0 ? againBox(i) : null; // the example is fixed; stored sims can be built again
-  if (again && !again.stale) p.append(again.el);
+  if (s.sources.length) p.append(s.sources.some(x => x.length > 80) ? renderSources(s.sources.map(cite => ({ cite }))) : el('p', 'note', 'Based on: ' + s.sources.join('; '))); // full references (after a research rebuild) get the numbered list
+  p.append(el('p', 'note', (i === 0 ? 'This example is one unedited Build with Claude answer, so it shows what you can expect. ' : '') + 'Built by Claude from its own knowledge. Treat the numbers as a well-informed sketch, not measured data. Enhance this sim has Claude research how the motion is really performed, fix what is off and rebuild it.'));
   p.append(videoBox('sim-' + i));
-  p.append(exportBox(i));
+  const exp = exportBox(i); p.append(exp);
   const c = simChat(); c.setKey('sim-' + i); p.insertBefore(c.el, p.children[s.summary ? 2 : 1] || null);
-  if (again && again.stale) p.insertBefore(again.el, p.children[1] || null); // say so up front: what looks wrong may already be fixed
+  const again = i > 0 ? againBox(i) : null; // the example is fixed; a stored sim built with older instructions can be built again
+  if (again) p.insertBefore(again, p.children[1] || null); // say so up front: what looks wrong may already be fixed
+  p.append(simActions(exp));
 }
 /**
- * A stored sim never picks up later improvements to the build instructions, so offer to build its
- * request again. `stale` = it was built with instructions that differ from today's (or has no record).
- * The new answer is added beside the old one, so the two can be compared.
+ * The two things to do with a Claude-built sim stay pinned under its panel while the rest scrolls, like the
+ * golf setup's actions. Enhance runs the Ask Claude research rebuild; Export opens the export section.
+ */
+let _enhanceBtn = null, _noClaude = false;
+function syncEnhance() {
+  const b = _enhanceBtn; if (!b) return; const busy = !!(_simChat && _simChat.busy);
+  b.disabled = busy || _noClaude; b.lastChild.textContent = busy ? 'Claude is working…' : 'Enhance this sim';
+  b.title = _noClaude ? 'Needs Claude, which isn\'t reachable from this view' : 'Claude researches how this motion is really performed, fixes what is off and rebuilds the sim';
+}
+function simActions(exp) {
+  const row = el('div', 'setup-actions row');
+  const enh = _enhanceBtn = el('button', 'btn cta'); enh.type = 'button'; enh.innerHTML = icon('M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z'); enh.append('Enhance this sim');
+  enh.onclick = () => { const c = simChat(); c.research(); c.el.scrollIntoView({ block: 'start', behavior: 'smooth' }); };
+  const ex = el('button', 'btn', 'Export'); ex.type = 'button'; ex.setAttribute('aria-expanded', 'false');
+  ex.onclick = () => { exp.open = !exp.open; ex.setAttribute('aria-expanded', String(exp.open)); if (exp.open) exp.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); };
+  sampler().then(sm => { _noClaude = !sm; syncEnhance(); });
+  row.append(enh, ex); syncEnhance();
+  return row;
+}
+/**
+ * A stored sim never picks up later improvements to the build instructions, so when it was built with
+ * instructions that differ from today's (or has no record of them) offer to build its request again.
+ * The new answer is added beside the old one, so the two can be compared. Returns null for an up-to-date sim.
  */
 function againBox(i) {
   const m = simMeta(i) || {}, q = (typeof m.request === 'string' && m.request.trim()) || S.sims[i].title;
   const stale = typeof m.prompt !== 'string' ? 'none' : m.prompt !== specPrompt(q) ? 'old' : null;
-  const box = el('div', 'again' + (stale ? ' stale' : ''));
+  if (!stale) return null;
+  const box = el('div', 'again stale');
   box.append(el('p', 'note', stale === 'old' ? 'This sim was built with older build instructions. They have been improved since, so building it again may fix what looks wrong.'
-    : stale ? 'There is no record of the build instructions behind this sim, so it may predate improvements. Building it again uses the latest ones.'
-      : 'Not quite right? Claude\'s answers vary, so building it again can come out better.'));
-  const b = el('button', 'btn', stale ? 'Rebuild with the latest instructions' : 'Build it again'), stop = el('button', 'btn', 'Stop'); b.type = stop.type = 'button'; stop.hidden = true;
+    : 'There is no record of the build instructions behind this sim, so it may predate improvements. Building it again uses the latest ones.'));
+  const b = el('button', 'btn', 'Rebuild with the latest instructions'), stop = el('button', 'btn', 'Stop'); b.type = stop.type = 'button'; stop.hidden = true;
   const st = el('div', 'status'); st.setAttribute('aria-live', 'polite');
   const row = el('div', 'btnrow'); row.append(b, stop);
   box.append(row, el('p', 'note', `Request: "${q}". This sim stays in your list.`), st);
@@ -969,7 +989,7 @@ function againBox(i) {
     if (r.index != null && route === 'sim-' + i) go('sim-' + r.index); // if the viewer has moved on, the new sim just waits in the list
   };
   stop.onclick = () => abortCtl && abortCtl.abort();
-  return { el: box, stale };
+  return box;
 }
 
 // ---------- export / import (debugging a sim that looks wrong) ----------
@@ -997,7 +1017,7 @@ function applyView(v) {
   if (ok(v.cameraPos) && ok(v.cameraTarget)) { stage.goTo({ pos: v.cameraPos, target: v.cameraTarget }, { instant: true }); curCam = typeof v.camera === 'string' && stage.presets[v.camera] && String(v.cameraPos) === String(stage.presets[v.camera].pos.map(n => +n.toFixed(3))) ? v.camera : null; $('#simCams')._sync(); }
 }
 function exportBox(i) {
-  const d = el('details', 'io'); d.append(el('summary', null, 'Export this sim'));
+  const d = el('details', 'io pinned'); d.append(el('summary', null, 'Export this sim')); // opened by the pinned Export button; the summary is hidden
   const note = el('p', 'note', 'For debugging a sim that looks wrong. The export is the JSON Claude wrote, unedited, with the request and the full prompt that produced it, plus the moment and camera angle you are on now. The exact model is not shown to this page, so the export records the model tier that was asked for.');
   const ta = el('textarea'); ta.readOnly = true; ta.rows = 7; ta.spellcheck = false; ta.setAttribute('aria-label', 'Sim export, JSON');
   const st = el('div', 'status'); st.setAttribute('aria-live', 'polite');
@@ -1008,7 +1028,7 @@ function exportBox(i) {
   save.onclick = async () => { const t = fill(); try { await saveFile(exportName(S.sims[i].title), t); st.textContent = 'Saved.'; } catch (e) { st.textContent = e && e.code === 'declined' ? 'Not saved.' : 'Saving a file is not available in this view. Use Copy JSON instead.'; } };
   d.addEventListener('toggle', () => { if (d.open) fill(); });
   const row = el('div', 'btnrow'); row.append(copy, save);
-  const body = el('div', 'iobody'); body.append(note, row, st, ta); d.append(body);
+  const body = el('div', 'iobody'); body.append(el('h3', null, 'Export this sim'), note, row, st, ta); d.append(body);
   return d;
 }
 function importSim(text) {
@@ -1068,7 +1088,8 @@ function setSim(i, raw) {
 }
 function simChat() {
   if (!_simChat) _simChat = new SimChat({ sampler, canEdit: () => true, context: simContext, now: simNow, format: () => SPEC_FORMAT,
-    suggestions: () => ['What should I notice at this moment?', 'Which part of this is least realistic?', 'Show it in slower, more detailed steps'],
+    suggestions: () => ['What should I notice at this moment?', RESEARCH_CHIP, 'Show it in slower, more detailed steps'],
+    onBusy: () => syncEnhance(),
     onSim: raw => {
       const i = curSim(); if (i == null) return { ok: false, error: 'no sim open' };
       const prev = rawSim(i), pm = simMeta(i);

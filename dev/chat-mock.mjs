@@ -1,6 +1,7 @@
 // Drive the Ask Claude chat with a mocked Claude: node dev/chat-mock.mjs <out-dir>
 // Checks: golf Ask tab answers with context, a built sim gets an OFFER chip, and
-// accepting it applies a returned ```sim block (then Undo restores the old one).
+// accepting it applies a returned ```sim block (then Undo restores the old one), and the
+// opening research chip asks the most capable model, rebuilds the sim and lists its references.
 import { createRequire } from 'module'; const { chromium } = createRequire(import.meta.url)('playwright');
 import http from 'http'; import fs from 'fs'; import path from 'path'; import url from 'url';
 const root = path.resolve(path.dirname(url.fileURLToPath(import.meta.url)), '..');
@@ -19,9 +20,12 @@ await pg.addInitScript(([s]) => {
     'At the set point the guide hand sits on the side of the ball, fingers up, and only steadies it. In this sim the left hand drifts off early, which is a model error, not technique.\n\nOFFER: Research the guide hand placement',
     'I kept the hand on the side of the ball from the gather to release.\n```sim\n' + JSON.stringify(fixed) + '\n```',
   ];
-  let n = 0;
+  const studied = JSON.parse(JSON.stringify(s)); studied.title = 'Jump shot (researched)';
+  studied.sources = ['First Author A, Second Author B (2000). A placeholder study title long enough to count as a full reference. Journal of Placeholders 1(2), 10-20.', 'Third Author C (2001). Another placeholder reference for the list. Placeholder Press.'];
+  const research = 'This rests on what I already know; I cannot look anything up from here.\n\n1. Release came after the peak of the jump. Good shooters let go just before the top, so the release key moved 0.05 s earlier (First Author and Second Author 2000).\n2. The elbow sat outside the shoulder at the set point. It now stays under the ball (Third Author 2001).\n```sim\n' + JSON.stringify(studied) + '\n```';
+  let n = 0; window.__tiers = [];
   const sample = async (input, opts) => {
-    window.__prompts.push(input); const txt = /golf/i.test(JSON.stringify(input).slice(0, 4000)) && /Golf Swing Lab/.test(JSON.stringify(input)) ? 'Your ball is forward of centre because the 7-iron bottoms out just after the ball.' : replies[Math.min(n++, replies.length - 1)];
+    window.__prompts.push(input); window.__tiers.push(opts.modelTier); const txt = /Research how this motion is really performed/.test(input.at(-1).content) ? research : /golf/i.test(JSON.stringify(input).slice(0, 4000)) && /Golf Swing Lab/.test(JSON.stringify(input)) ? 'Your ball is forward of centre because the 7-iron bottoms out just after the ball.' : replies[Math.min(n++, replies.length - 1)];
     for (let i = 40; i < txt.length; i += 400) { opts.onText && opts.onText({ text: txt.slice(0, i), delta: '' }); await new Promise(r => setTimeout(r, 10)); }
     return { text: txt, truncated: false };
   };
@@ -49,4 +53,27 @@ P('chat kept:', await pg.$$eval('#simPanel .chat .msg', m => m.length), 'message
 await pg.locator('#simPanel').screenshot({ path: out + '/sim-rebuilt.png' });
 await pg.click('#simPanel .chat a.undo'); await pg.waitForTimeout(800);
 P('title after undo:', await pg.$eval('#simPanel h2', e => e.textContent));
+// research chip: a fresh conversation on the same sim
+await pg.reload(); await pg.waitForTimeout(1500);
+const chips = await pg.$$eval('#simPanel .chat .chips button', bs => bs.map(x => x.textContent));
+P('opening chips:', JSON.stringify(chips));
+await pg.locator('#simPanel .chat').screenshot({ path: out + '/sim-chips.png' });
+await pg.click('#simPanel .chat .chips button:has-text("Research this")'); await pg.waitForTimeout(1500);
+P('research tier:', await pg.evaluate(() => window.__tiers.at(-1)), '| prompt has steps:', await pg.evaluate(() => window.__prompts.at(-1)[0].content.includes('RESEARCH REQUESTS')));
+P('title after research:', await pg.$eval('#simPanel h2', e => e.textContent));
+P('reply:', (await pg.$eval('#simPanel .chat .msg.cl', e => e.textContent)).slice(0, 160));
+P('references listed:', await pg.$$eval('#simPanel ol.srcs li', l => l.length));
+await pg.locator('#simPanel').screenshot({ path: out + '/sim-researched.png' });
+await pg.evaluate(() => document.querySelector('#simPanel ol.srcs').scrollIntoView()); await pg.screenshot({ path: out + '/sim-researched-sources.png' });
+// the pinned Enhance button sends the same research request, and waits while Claude works
+await pg.reload(); await pg.waitForTimeout(1500);
+await pg.click('#simPanel .setup-actions button:has-text("Enhance this sim")');
+P('enhance while working:', await pg.$eval('#simPanel .setup-actions button', e => e.textContent + (e.disabled ? ' (disabled)' : '')));
+await pg.waitForTimeout(1500);
+P('enhance tier:', await pg.evaluate(() => window.__tiers.at(-1)), '| title:', await pg.$eval('#simPanel h2', e => e.textContent), '| button:', await pg.$eval('#simPanel .setup-actions button', e => e.textContent + (e.disabled ? ' (disabled)' : '')));
+await pg.screenshot({ path: out + '/sim-enhanced.png' });
+await pg.click('#simPanel .setup-actions button:has-text("Export")'); await pg.waitForTimeout(600);
+await pg.screenshot({ path: out + '/sim-export-open.png' });
+await pg.setViewportSize({ width: 390, height: 780 }); await pg.waitForTimeout(400); await pg.evaluate(() => document.querySelector('#simPanel').scrollIntoView()); await pg.waitForTimeout(400);
+await pg.screenshot({ path: out + '/sim-phone.png' });
 await b.close(); srv.close();
