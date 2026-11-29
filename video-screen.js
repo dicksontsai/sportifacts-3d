@@ -6,6 +6,7 @@ import { THREE, mat } from './lib/stage.js';
 import { Figure } from './lib/figure.js';
 import { trackVideo, cleanTrack, videoReady, loadPoseModel } from './lib/posevideo.js';
 import { toScene, framesAt, Retargeter } from './lib/retarget.js';
+import { termsAgreed, agreeTerms, withTerms, showTerms } from './lib/videoterms.js';
 import { claudeAsk, modelOptions } from './lib/claudeprefs.js';
 import { VIEWS, VIDEO_SPEEDS, COMPARE_CLUBS, KEY_POSITIONS, detectPhases, checkGolfSwing, measure, fmtMetric, fmtRange, poseNumbers, figureLandmarks, claudeBrief, keyFrameNumbers, claudePrompt, sanitizeReview } from './sims/golf/video.js';
 
@@ -49,7 +50,9 @@ export function initVideo(ctx) {
   if (!VIEWS[S.view]) S.view = 'face';
   if (!COMPARE_CLUBS.some(c => c[0] === S.club)) S.club = '7i';
   if (!VIDEO_SPEEDS.some(v => v[0] === S.speed)) S.speed = 1;
-  S.lefty = S.lefty === true; S.agreed = S.agreed === true;
+  S.lefty = S.lefty === true;
+  if (S.agreed === true) agreeTerms(); // agreed in an older version of the page: carried over, not asked again
+  delete S.agreed;
   const vfig = new Figure({ glove: 'L', colors: { shirt: 0xd8692e, pants: 0x2b2f38, cap: 0x15211a } });
   const rt = new Retargeter(vfig);
   let mode = false, savedOverlays = null, ghostOn = false;
@@ -57,7 +60,7 @@ export function initVideo(ctx) {
 
   // ---------- upload screen ----------
   const preview = $('#vidPreview');
-  function savePrefs() { store.set('sf.video.prefs', { view: S.view, lefty: S.lefty, club: S.club, speed: S.speed, agreed: !!S.agreed, layout: S.layout, paths: S.paths, pip: S.pip }); }
+  function savePrefs() { store.set('sf.video.prefs', { view: S.view, lefty: S.lefty, club: S.club, speed: S.speed, layout: S.layout, paths: S.paths, pip: S.pip }); }
   function setFile(file, url) {
     if (S.url && S.url.startsWith('blob:') && S.url !== url) URL.revokeObjectURL(S.url);
     S.file = file; S.url = url;
@@ -75,11 +78,13 @@ export function initVideo(ctx) {
     S.file = null; S.url = null; $('#vidFile').value = '';
     setFile(null, null); preview.load();
   }
+  // the terms come up on the first press of "Choose a video"; agreeing carries straight on to the file picker
+  $('#vidFile').addEventListener('click', e => { if (!termsAgreed()) { e.preventDefault(); withTerms(() => $('#vidFile').click()); } });
   $('#vidFile').addEventListener('change', e => { const f = e.target.files[0]; if (f) setFile(f, URL.createObjectURL(f)); });
   const drop = $('#vidDrop');
   drop.addEventListener('dragover', e => { e.preventDefault(); drop.classList.add('over'); });
   drop.addEventListener('dragleave', () => drop.classList.remove('over'));
-  drop.addEventListener('drop', e => { e.preventDefault(); drop.classList.remove('over'); const f = e.dataTransfer.files[0]; if (f && f.type.startsWith('video/')) setFile(f, URL.createObjectURL(f)); });
+  drop.addEventListener('drop', e => { e.preventDefault(); drop.classList.remove('over'); const f = e.dataTransfer.files[0]; if (f && f.type.startsWith('video/')) withTerms(() => setFile(f, URL.createObjectURL(f))); });
 
   function buildUploadUI() {
     const vc = $('#vidViewChips'); vc.textContent = '';
@@ -91,18 +96,21 @@ export function initVideo(ctx) {
     COMPARE_CLUBS.forEach(([id, l]) => cc.append(chip(l, null, S.club === id, () => { S.club = id; savePrefs(); buildUploadUI(); })));
     const sc = $('#vidSpeedChips'); sc.textContent = '';
     VIDEO_SPEEDS.forEach(([v, l]) => sc.append(chip(l, v === 1 ? 'normal video' : `${v * 30} fps played at 30`, S.speed === v, () => { S.speed = v; savePrefs(); buildUploadUI(); })));
-    $('#vidAgree').checked = !!S.agreed;
-    $('#vidGo').disabled = !S.url || !!S.busy || !S.agreed;
+    // always on the page: dimmed with a hint until a video is chosen, never hidden behind the terms
+    const gb = $('#vidGo'), why = !S.url && !S.busy ? 'Choose a video first' : '';
+    gb.disabled = !!S.busy; gb.setAttribute('aria-disabled', why ? 'true' : 'false'); gb.title = why;
     $('#vidLast').hidden = !restore(true);
   }
-  $('#vidAgree').addEventListener('change', e => { S.agreed = e.target.checked; savePrefs(); buildUploadUI(); });
+  $('#vidTerms').onclick = showTerms;
   $('#vidLast').onclick = () => { if (restore()) go('golf-video-play'); };
 
   // ---------- analysis ----------
   $('#vidStop').onclick = () => S.busy && S.busy.abort();
   $('#vidGo').onclick = async () => {
-    if (!S.url || S.busy || !S.agreed) return;
+    if (S.busy) return;
     const st = $('#vidStatus'), prog = $('#vidProg');
+    if (!S.url) { st.className = 'status'; st.textContent = 'Choose a video first.'; return; }
+    if (!termsAgreed()) { withTerms(() => $('#vidGo').click()); return; }
     const ctl = S.busy = new AbortController();
     $('#vidGo').disabled = true; $('#vidStop').hidden = false; prog.hidden = false; prog.value = 0; st.className = 'status';
     const say = (msg, p) => { st.textContent = msg; if (p != null) prog.value = p; };

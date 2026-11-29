@@ -21,6 +21,7 @@
 | `sims/custom/examples.js` | The built-in Build with Claude example: one unedited answer from Claude to the build prompt (a volleyball spike, a motion that is not in the premier lineup), kept as written |
 | `sims/golf/video.js` | Fix my swing: key positions from the hands' path, fault metrics with typical ranges and which camera angle each needs, the ideal swing as the same landmarks, and the brief Claude explains |
 | `lib/motionmatch.js` | Fix my motion for any sim: lines a tracked clip up in time with a sim's model motion, solves where the camera stood and which hand the athlete uses, turns away clips that are not that motion, and measures both at the sim's key moments. Knows no sport by name |
+| `lib/videoterms.js` | The video terms popup shared by every Fix my ... flow: the action buttons stay on the page, the first press that needs a video asks for agreement, and the answer is remembered on the device. |
 | `motion-video.js` | The shared Fix my motion screens (upload, 3D comparison, positions) for every sim the spec player shows: the premier sims and sims built with Claude |
 | `index.html`, `app.js`, `video-screen.js` | The page: hub, Golf Swing Lab (with Fix my swing), Build with Claude |
 | `art/hub/` | The landing page's pictures, rendered from the real sims by `node dev/hub-art.mjs` (hero stills from six cameras and the two card pictures) |
@@ -47,7 +48,7 @@ Every borrowed number and piece of setup guidance is traced to a full reference 
 
 ## Fix my motion with a video
 
-Every sim played by the spec player gets it with no extra work: its panel carries a "Fix my ... with a video" link to `#<sim>-video`. The viewer agrees to the terms, picks a clip, and the page tracks the body on the device, checks that the clip shows this sim's motion, rebuilds it on a second figure beside the model on the shared playback bar and lists where the two differ at the sim's own key moments. Claude gets those measurements (never the video) when asked to explain them.
+Every sim played by the spec player gets it with no extra work: its panel carries a "Fix my ... with a video" link to `#<sim>-video`. The viewer picks a clip (the first press of "Choose a video" brings up three short terms in a popup, `lib/videoterms.js`, shared with the golf lab and remembered on the device), and the page tracks the body on the device, checks that the clip shows this sim's motion, rebuilds it on a second figure beside the model on the shared playback bar and lists where the two differ at the sim's own key moments. Claude gets those measurements (never the video) when asked to explain them.
 
 What a sim can add, all optional, on its entry in `sims/premier/index.js`: `video: { name: 'serve', sides: { arm: { R: 'Hitting', L: 'Tossing' }, leg: { R: 'Back', L: 'Front' } }, cam: 'right', core: [t0, t1], limits: { angle: 40 } }`. `name` is the word in "Fix my serve"; `sides` names the model's arms and legs so a measure reads "Hitting elbow bend"; `core` is the stretch of the sim a clip must show (found automatically from where the body moves); `limits` loosens or tightens the acceptance check in `checkMotion`.
 
