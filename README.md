@@ -20,6 +20,8 @@
 | `sims/premier/` | The premier lineup shown in the hub carousel: `index.js` is the registry, one file per hand-researched spec. Premier sims are read-only (chat answers questions, nothing is rebuilt or saved); `draft: true` keeps one out of the carousel while it is built |
 | `sims/custom/examples.js` | The built-in Build with Claude example: one unedited answer from Claude to the build prompt (a volleyball spike, a motion that is not in the premier lineup), kept as written |
 | `sims/golf/video.js` | Fix my swing: key positions from the hands' path, fault metrics with typical ranges and which camera angle each needs, the ideal swing as the same landmarks, and the brief Claude explains |
+| `lib/motionmatch.js` | Fix my motion for any sim: lines a tracked clip up in time with a sim's model motion, solves where the camera stood and which hand the athlete uses, turns away clips that are not that motion, and measures both at the sim's key moments. Knows no sport by name |
+| `motion-video.js` | The shared Fix my motion screens (upload, 3D comparison, positions) for every sim the spec player shows: the premier sims and sims built with Claude |
 | `index.html`, `app.js`, `video-screen.js` | The page: hub, Golf Swing Lab (with Fix my swing), Build with Claude |
 | `art/hub/` | The landing page's pictures, rendered from the real sims by `node dev/hub-art.mjs` (hero stills from six cameras and the two card pictures) |
 | `test/` | `npm test` checks the golf model against its real-world anchors |
@@ -31,7 +33,7 @@ Three.js r160 is vendored in `lib/vendor/` (MIT, see `THREE-LICENSE.txt`) so the
 
 ## Startup
 
-The hub is plain HTML in `index.html`, so it paints before any script has arrived; an inline script shows a loading line for any other address until `app.js` takes over. `index.html` lists every module `app.js` imports at startup as `<link rel="modulepreload">`, so they download in parallel rather than one import level at a time. Fix my swing (`video-screen.js` and the pose code behind it) is imported the first time one of its screens is opened, and the pose model (about 15 MB over the network) only when a clip is analysed. `npm test` fails if the preload list and the import graph drift apart, or if the pose code becomes a startup import (`test/preloads.test.js`). When you add a module that `app.js` imports at startup, add its preload line.
+The hub is plain HTML in `index.html`, so it paints before any script has arrived; an inline script shows a loading line for any other address until `app.js` takes over. `index.html` lists every module `app.js` imports at startup as `<link rel="modulepreload">`, so they download in parallel rather than one import level at a time. Fix my swing and the shared Fix my motion screens (`video-screen.js`, `motion-video.js` and the pose code behind them) are imported the first time one of their screens is opened, and the pose model (about 15 MB over the network) only when a clip is analysed. `npm test` fails if the preload list and the import graph drift apart, or if the pose code becomes a startup import (`test/preloads.test.js`). When you add a module that `app.js` imports at startup, add its preload line.
 
 ## Credits
 
@@ -42,6 +44,18 @@ Sportifacts is MIT licensed (`LICENSE`). It is built on three.js (MIT), MediaPip
 Hands and club ride a tilted swing plane through the target line and the golfer's hub. At address and impact the hands are solved so the clubhead meets the ball from the body pose at that moment, so posture, ball position and lie all change the motion consistently. Timing follows a 3:1 backswing to downswing ratio (about 0.80 s back and 0.27 s down). Ball flight integrates drag and Magnus lift fitted to tour launch monitor averages; every shot is a chance roll on face, path, speed and strike, calibrated to tour stats (about 60% fairways, about 27 ft from 150-175 yd, 5 ft putts about 77%). Distances are the viewer's own, not tour distances: the setup screen takes a carry per club (kept on the device, `carryFor` in `sims/golf/data.js`), unset clubs scale from the ones that are set or from a typical club golfer, and `powerFor` in `sims/golf/physics.js` solves the swing speed that produces that carry.
 
 Every borrowed number and piece of setup guidance is traced to a full reference in `SOURCES` in `sims/golf/data.js` (author, title, publisher, date, link). The page shows the same list under Sources on the golf setup screen, and Ask Claude is given it. When you add or change a number, add or update its entry; say so in the comment when a value is our own estimate.
+
+## Fix my motion with a video
+
+Every sim played by the spec player gets it with no extra work: its panel carries a "Fix my ... with a video" link to `#<sim>-video`. The viewer agrees to the terms, picks a clip, and the page tracks the body on the device, checks that the clip shows this sim's motion, rebuilds it on a second figure beside the model on the shared playback bar and lists where the two differ at the sim's own key moments. Claude gets those measurements (never the video) when asked to explain them.
+
+What a sim can add, all optional, on its entry in `sims/premier/index.js`: `video: { name: 'serve', sides: { arm: { R: 'Hitting', L: 'Tossing' }, leg: { R: 'Back', L: 'Front' } }, cam: 'right', core: [t0, t1], limits: { angle: 40 } }`. `name` is the word in "Fix my serve"; `sides` names the model's arms and legs so a measure reads "Hitting elbow bend"; `core` is the stretch of the sim a clip must show (found automatically from where the body moves); `limits` loosens or tightens the acceptance check in `checkMotion`.
+
+How a clip is judged (`lib/motionmatch.js`): the pose model sometimes names left and right the wrong way round for a few frames on side-on, turning motions, so `fixSwaps` repairs the raw track first (always before `cleanTrack`). The clip is then fitted to the model over both hands and every camera side, and accepted when the poses are close (`shape`, mean bone error, 38 degrees at most), the limbs move when the model's move (`follow`, at least 0.6, or 0.7 when the poses are more than 30 degrees off), the range of movement is at least 0.55 of the model's and the tempo is believable. On rendered test clips genuine attempts read shape 14 to 29 and follow 0.72 to 0.94; other motions read shape 32 and up and follow under 0.68. A measure is left out of the differences when the camera cannot judge it: a segment pointing at the lens, an angle opening along the lens, or a landmark the tracker was unsure of.
+
+The golf lab keeps its own version (`video-screen.js`, `sims/golf/video.js`) because golf has named faults with known ranges. Both share `lib/posevideo.js` and `lib/retarget.js`.
+
+To try it without filming anything: `node dev/render-motion.mjs clip.webm sims/premier/tennis-serve.js -90` renders a sim as a video (variants: `stiff`, `lowarm`, `still`, a slower `rate`, `flip` for a left-hander), `node dev/motion-video-smoke.mjs <outdir> premier-tennis-serve clip.webm` runs it through the real screens, and `node dev/motion-track.mjs` plus `node dev/motion-match.mjs <sim> track.json ...` show which clips each sim accepts and why.
 
 ## Adding a sport
 

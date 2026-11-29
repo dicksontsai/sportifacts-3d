@@ -31,7 +31,7 @@ const bar = new PlaybackBar($('#barSlot'), clock, {
   format: (t, m) => (m ? (m.short || m.id || m.label) + ' · ' : '') + `${t.toFixed(2)}s` // fixed width: a changing label must never resize the scrubber mid-drag
 });
 let active = null; // 'golf' | 'spec'
-window.__sf = { seek: t => { clock.pause(); clock.seek(t); }, spec, stage, THREE, hit: seed => { S.seed = seed; swingEntered = null; showSwing(null); } }; // test hook (dev screenshots)
+window.__sf = { seek: t => { clock.pause(); clock.seek(t); }, spec, stage, THREE, mvSubject: b => mvSubject(b), hit: seed => { S.seed = seed; swingEntered = null; showSwing(null); } }; // test hook (dev screenshots)
 let lastT = -1, posedT = -1, glide = 0;
 stage.onFrame(dt => {
   clock.tick(dt);
@@ -44,6 +44,7 @@ stage.onFrame(dt => {
     if (active === 'golf' && golf.setup) golf.update(t);
     if (active === 'spec' && spec.spec) spec.update(t);
     if (active === 'video') vctx.updateVideo(t);
+    if (active === 'mvideo' && mv) mv.update(t);
     if (moved) stage.invalidate();
     posedT = t; glide--;
   }
@@ -53,7 +54,7 @@ function useScene(which) {
   stage.invalidate(); posedT = -1;
   if (which === 'golf' && active !== 'golf' && golf.setup) golf.setPresets();
   if (which === 'spec' && active !== 'spec' && spec.spec) spec.load(spec.spec);
-  active = which; golf.root.visible = which === 'golf' || which === 'video'; spec.root.visible = which === 'spec';
+  active = which; golf.root.visible = which === 'golf' || which === 'video'; spec.root.visible = which === 'spec' || which === 'mvideo';
 }
 function mountStage(slotName) {
   const slot = document.querySelector(`[data-slot="${slotName}"]`); if (slot && stageHost.parentElement !== slot) slot.prepend(stageHost);
@@ -118,15 +119,49 @@ function loadVideo() {
   if (!vidLoad) vidLoad = import('./video-screen.js').then(m => { vid = m.initVideo(vctx); }, e => { vidLoad = null; throw e; });
   return vidLoad;
 }
-function showVideoWait() {
-  const st = $('#vidWaitStatus'), retry = $('#vidWaitRetry');
-  clock.pause(); st.className = 'status'; st.textContent = 'Loading Fix my swing…'; retry.hidden = true; retry.onclick = showVideoWait;
-  loadVideo().then(() => { if (VID_ROUTE.test(route)) render(); },
-    e => { console.error(e); st.className = 'status err'; st.textContent = 'Fix my swing did not load. Check your connection and try again.'; retry.hidden = false; });
+function showVideoWait(info) {
+  const st = $('#vidWaitStatus'), retry = $('#vidWaitRetry'), name = info.title, here = info.mv ? MV_ROUTE : VID_ROUTE;
+  $('#vidWaitTitle').textContent = name;
+  clock.pause(); st.className = 'status'; st.textContent = `Loading ${name}…`; retry.hidden = true; retry.onclick = () => showVideoWait(info);
+  (info.mv ? loadMotionVideo() : loadVideo()).then(() => { if (here.test(route)) render(); },
+    e => { console.error(e); st.className = 'status err'; st.textContent = `${name} did not load. Check your connection and try again.`; retry.hidden = false; });
+}
+// The same for every sim the spec player shows (premier sims and sims built with Claude): one shared screen,
+// loaded on demand like the golf one. The sim hands over what it is called and its key moments (mvSubject).
+const MV_ROUTE = /^(premier-[\w-]+?|sim-\d+)-video(|-play|-pos-\d+)$/;
+let mv = null, mvLoad = null;
+function loadMotionVideo() {
+  if (!mvLoad) mvLoad = import('./motion-video.js').then(m => { mv = m.initMotionVideo(mvctx); window.__sf.mv = mv; }, e => { mvLoad = null; throw e; });
+  return mvLoad;
+}
+const hash = str => { let h = 5381; for (let i = 0; i < str.length; i++) h = (h * 33 ^ str.charCodeAt(i)) >>> 0; return h.toString(36); };
+/** What the shared video screen needs to know about a sim. base: 'premier-<id>' or 'sim-<n>'. Null when there is no such sim. */
+function mvSubject(base) {
+  const pm = /^premier-([\w-]+)$/.exec(base), sm = /^sim-(\d+)$/.exec(base);
+  if (pm && PREMIER_SPECS[pm[1]]) {
+    const e = premierEntry(pm[1]), s = PREMIER_SPECS[pm[1]], v = e.video || {};
+    return { base, key: 'premier:' + pm[1], spec: s, title: s.title, sport: s.sport, name: v.name || 'motion', sides: v.sides, core: v.core, limits: v.limits, cam: v.cam || (s.camera.best ? 'best' : s.camera.view),
+      positions: premierPositions(pm[1]).map(p => ({ t: p.t, name: p.name, note: p.note || '' })) };
+  }
+  if (sm && S.sims[+sm[1]]) {
+    const s = S.sims[+sm[1]];
+    return { base, key: 'sim:' + hash(s.title + JSON.stringify(s.keyframes)), spec: s, title: s.title, sport: s.sport, name: 'motion', builtByClaude: true, cam: s.camera.best ? 'best' : openSide(s),
+      positions: s.moments.map(m => ({ t: m.t, name: m.label, note: m.note || '' })) };
+  }
+  return null;
+}
+/** The "have a video of your own?" box on a sim's panel. */
+function videoBox(base) {
+  const sub = mvSubject(base), box = el('div', 'again');
+  box.append(el('p', 'note', `Have a video of your own ${sub.name}? It is rebuilt in 3D beside this one, lined up at each key moment, and Claude explains the differences. The video stays on your device.`));
+  const b = el('a', 'btn', `Fix my ${sub.name} with a video`); b.href = `#${base}-video`;
+  box.append(b); return box;
 }
 function routeInfo(r) {
   if (ROUTES[r]) return ROUTES[r];
   if (VID_ROUTE.test(r)) return vid ? vid.routes(r) : { title: 'Fix my swing', parent: 'golf', screen: 'vidwait' };
+  const mm = MV_ROUTE.exec(r);
+  if (mm) { const sub = mvSubject(mm[1]); return !sub ? null : mv ? mv.routes(sub, mm[2]) : { title: `Fix my ${sub.name}`, parent: mm[1], screen: 'vidwait', mv: { base: mm[1] } }; }
   const pm = /^golf-pos-(P\d+)$/.exec(r);
   if (pm) { const p = POSITIONS.find(x => x.id === pm[1]); return p ? { title: `${p.id} ${p.name}`, parent: 'golf-swing', screen: 'swing', pos: pm[1] } : null; }
   const pp = /^premier-([\w-]+)-pos-(\d+)$/.exec(r);
@@ -165,9 +200,11 @@ function render() {
   $('#backBtn').hidden = !parent;
   if (parent) { const t = parent.title, name = typeof t === 'function' ? t() : t; $('#backBtn').setAttribute('aria-label', 'Back to ' + name); $('#backBtn').title = 'Back to ' + name; }
   if (!info.screen.startsWith('vid')) vctx.leaveVideo();
+  if (mv && !info.screen.startsWith('mv')) mv.leave();
   if (!info.premier) premierEntered = null; // coming back to a premier sim later plays it from the top again
   if (info.screen === 'vidup' || info.screen === 'vidplay') vid.show(info);
-  else if (info.screen === 'vidwait') showVideoWait();
+  else if (info.screen === 'vidwait') showVideoWait(info);
+  else if (info.screen === 'mvup' || info.screen === 'mvplay') mv.show(info, mvSubject(info.mv.base));
   else if (info.screen === 'golf') showSetup();
   else if (info.screen === 'swing') showSwing(info.pos);
   else if (info.screen === 'build') showBuild();
@@ -720,6 +757,7 @@ function onTime(t) {
     if (S.tab === 'shot' && route === 'golf-swing') { const done = t >= golf.impactT + golf.shot.restT - 0.05; if (done !== S.shotShown) { S.shotShown = done; renderSwingPanel(); } }
   }
   if (active === 'video') vid.onTime(t);
+  if (active === 'mvideo' && mv) mv.onTime(t);
   if (active === 'spec' && (route.startsWith('sim-') || route.startsWith('premier-'))) {
     const h = $('#simHud'); const m = bar.currentMark(); h.textContent = ''; h.append(el('b', null, m ? m.label : spec.spec.title)); h.append(el('div', null, speedName()));
   }
@@ -843,6 +881,7 @@ function renderPremierPanel(id) {
   again.onclick = () => { curCam = premierCam(s); stage.goTo(curCam); $('#simCams')._sync(); clock.seek(0); clock.setSpeed(1); clock.play(); };
   const slow = el('button', 'btn'); slow.type = 'button'; slow.textContent = 'Watch at ¼ speed'; slow.onclick = () => { clock.seek(0); clock.setSpeed(0.25); clock.play(); };
   row.append(again, slow); p.append(row);
+  p.append(videoBox('premier-' + id));
 }
 function renderPremierPosition(id, i) {
   const s = PREMIER_SPECS[id], ps = premierPositions(id), m = ps[i];
@@ -878,6 +917,7 @@ function showSim(i) {
   p.append(el('p', 'note', (i === 0 ? 'This example is one unedited Build with Claude answer, so it shows what you can expect. ' : '') + 'Built by Claude from its own knowledge. Treat the numbers as a well-informed sketch, not measured data.'));
   const again = i > 0 ? againBox(i) : null; // the example is fixed; stored sims can be built again
   if (again && !again.stale) p.append(again.el);
+  p.append(videoBox('sim-' + i));
   p.append(exportBox(i));
   const c = simChat(); c.setKey('sim-' + i); p.insertBefore(c.el, p.children[s.summary ? 2 : 1] || null);
   if (again && again.stale) p.insertBefore(again.el, p.children[1] || null); // say so up front: what looks wrong may already be fixed
@@ -1036,6 +1076,12 @@ const vctx = {
   invalidate: () => { S.loadedKey = null; },
   curCam: () => curCam, setCam: n => { curCam = n; document.querySelectorAll('.camrow').forEach(h => h._sync && h._sync()); },
   route: () => route, leaveVideo: () => {},
+};
+// ---------- fix my motion (video -> 3D) for premier sims and sims built with Claude ----------
+const mvctx = {
+  $, el, chip, go, stage, spec, clock, bar, camRow, mountStage, store, sampler, useScene,
+  curCam: () => curCam, setCam: n => { curCam = n; document.querySelectorAll('.camrow').forEach(h => h._sync && h._sync()); },
+  route: () => route,
 };
 
 render();
