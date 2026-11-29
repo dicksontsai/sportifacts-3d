@@ -369,7 +369,7 @@ export function initMotionVideo(ctx) {
   }
   function setMarks() {
     const a = S.a, ms = a.cmp.moments;
-    bar.setMarks(ms.map(m => ({ t: m.t, label: m.name, short: m.name.length > 12 ? m.name.slice(0, 11) + '…' : m.name, kind: 'major', note: m.note })));
+    bar.setMarks(ms.map(m => ({ t: m.t, label: m.name, kind: 'major', note: m.note })));
     // moments that crowd together get room on the bar: half their real share, half an equal share
     const t0 = clock.t0, t1 = clock.t1, D = t1 - t0;
     const ts = [t0, ...ms.map(m => m.t).filter(t => t > t0 && t < t1), t1].filter((t, i, arr) => !i || t > arr[i - 1] + 1e-6), n = ts.length - 1;
