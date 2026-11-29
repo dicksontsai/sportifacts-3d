@@ -13,7 +13,7 @@ const b = await chromium.launch({ args: ['--use-gl=angle', '--use-angle=swiftsha
 const pg = await b.newPage({ viewport: { width: 640, height: 480 } });
 pg.on('pageerror', e => console.log('pageerror:', e.message));
 let worst = 0;
-for (const qs of setups.length ? setups : ['club=7i&ter=fairway', 'club=D&ter=tee', 'club=SW&ter=gsbunker', 'club=P&ter=green&ft=40']) {
+for (const qs of setups.length ? setups : ['club=7i&ter=fairway', 'club=D&ter=tee', 'club=SW&ter=gsbunker']) {
   await pg.goto(`http://localhost:${srv.address().port}/dev/golf-dev.html?plain=1&${qs}`);
   await pg.waitForFunction(() => document.title !== '', null, { timeout: 30000 });
   const r = await pg.evaluate(() => {

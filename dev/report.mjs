@@ -2,7 +2,7 @@
 import fs from 'fs';
 const [,, f, mode = 'brief', ...sel] = process.argv;
 const L = fs.readFileSync(f, 'utf8').trim().split('\n').map(JSON.parse);
-const id = s => `${s.club} ${s.terrain}${s.slope !== 'flat' ? ' ' + s.slope + s.sev : ''}${s.traj && s.traj !== 'normal' ? ' ' + s.traj : ''}${s.puttFt ? ' ' + s.puttFt + 'ft' : ''}`;
+const id = s => `${s.club} ${s.terrain}${s.slope !== 'flat' ? ' ' + s.slope + s.sev : ''}${s.traj && s.traj !== 'normal' ? ' ' + s.traj : ''}`;
 for (const r of L) {
   if (sel.length && !sel.every(x => id(r.setup).split(' ').includes(x))) continue;
   if (r.error) { console.log(id(r.setup), 'ERR', r.error); continue; }

@@ -21,7 +21,7 @@
 import { THREE } from '../../lib/stage.js';
 import { channels } from '../../lib/timeline.js';
 import { clubById, terrainById, SEVERITY, IN, POSITIONS, SHAPES, trajFor, shapingAllowed, swingFor } from './data.js';
-import { sidehillFace, idealAim, idealPutt } from './physics.js';
+import { sidehillFace, idealAim } from './physics.js';
 import { DIMS } from '../../lib/figure.js';
 const LEG_Y = DIMS.thigh + DIMS.shin + DIMS.ankleH - DIMS.hipY; // hips over straight legs
 const ARM = DIMS.upper + DIMS.fore; // shoulder to wrist, straight
@@ -46,21 +46,21 @@ export function ballLie(setup) {
   return { rough: 0.012, divot: 0.006, firstcut: 0.024, gsbunker: 0.017, fwbunker: 0.02 }[t] ?? 0.0214;
 }
 
-export function slopeDeg(setup) { const s = SEVERITY.find(s => s.id === setup.sev) || SEVERITY[0]; return setup.slope === 'flat' ? 0 : setup.terrain === 'green' ? s.pct * 0.57 : s.deg; }
+export function slopeDeg(setup) { const s = SEVERITY.find(s => s.id === setup.sev) || SEVERITY[0]; return setup.slope === 'flat' ? 0 : s.deg; }
 
 /** Everything about the setup that changes the motion, with the reason for each change. */
 export function setupPlan(setup) {
   const club = clubById(setup.club), ter = terrainById(setup.terrain), ts = ter.setup || {};
-  const deg = slopeDeg(setup), putt = club.type === 'putter';
+  const deg = slopeDeg(setup);
   const p = {
-    club, ter, deg, putt,
+    club, ter, deg,
     ballPos: club.ballPos + (ts.ballPosAdd || 0), stance: club.stance, tau: club.tau, side: club.side,
     gripDown: (ts.gripDown || 0) * IN, swingLen: ts.swingLen || 1, finishLen: ts.finishLen || 1, steep: ts.steep || 0,
     hipQuiet: ts.hipQuiet || 1, faceOpen: ts.faceOpen || 0, stanceOpen: ts.stanceOpen || 0, handsAhead: ts.handsAhead || 0,
     knee: 0, aim: 0, rigTilt: 0, ground: 'flat'
   };
   { // intended trajectory changes the setup (ball position, swing and finish length, hands)
-    const tf = club.tour && shapingAllowed(setup) && trajFor(club), tr = tf && tf.opts.find(o => o.id === setup.traj);
+    const tf = shapingAllowed(setup) && trajFor(club), tr = tf && tf.opts.find(o => o.id === setup.traj);
     if (tr && tr.id !== 'normal') { p.ballPos += tr.ballPos || 0; p.swingLen *= tr.swingLen || 1; p.finishLen *= tr.finishLen || 1; p.handsAhead += tr.handsAhead || 0; p.faceOpen += tr.faceOpen || 0; }
   }
   { // a half swing, pitch or chip has its own narrower, weight-forward setup
@@ -76,26 +76,13 @@ export function setupPlan(setup) {
   if (setup.slope === 'above') { p.ground = 'above'; p.tau -= deg * 0.45; p.gripDown += Math.min(2, deg / 5) * IN; p.swingLen *= 0.92; p.hipQuiet *= 0.85; }
   if (setup.slope === 'below') { p.ground = 'below'; p.tau += deg * 0.4; p.knee += deg * 0.006; p.stance += 0.06; p.swingLen *= 0.88; p.hipQuiet *= 0.7; p.finishLen *= 0.85; }
   if (ts.dig) { p.knee += 0.015; p.sink = 0.015; }
-  if (!putt && club.tour) {
-    const a = idealAim({ ...setup, aim: 0 });
-    p.aim = setup.terrain === 'gsbunker' ? 0 : a; // + = aim right
-  }
-  if (putt) {
-    const D = (setup.puttFt || 10) * 0.3048;
-    p.puttIdeal = idealPutt(D, greenGradForAim(setup));
-    p.aim = p.puttIdeal.aim; // + = start right (toward +z)
-  }
+  p.aim = setup.terrain === 'gsbunker' ? 0 : idealAim({ ...setup, aim: 0 }); // + = aim right
   // A shaped shot is set up, not manipulated: feet, hips and shoulders line up along the swing path, and the
   // clubface is set between that body line and the target. bodyAim and faceAim are degrees right of the pin.
-  const shp = !putt && club.tour && shapingAllowed(setup) && SHAPES.find(x => x.id === setup.shape);
+  const shp = shapingAllowed(setup) && SHAPES.find(x => x.id === setup.shape);
   p.bodyAim = p.aim + (shp ? shp.path : 0); p.faceAim = p.aim + (shp ? shp.face : 0);
   if (shp) p.faceOpen += shp.face - shp.path;
   return p;
-}
-function greenGradForAim(setup) {
-  if (setup.slope === 'flat') return [0, 0];
-  const s = SEVERITY.find(s => s.id === setup.sev) || SEVERITY[0]; const g = s.pct / 100 * 9.81 * 5 / 7;
-  return { up: [-g, 0], down: [g, 0], above: [0, -g], below: [0, g] }[setup.slope];
 }
 
 /** Swing plane basis from hub C and clubhead target HT. */
@@ -113,23 +100,22 @@ export function buildSwing(setup, fig) {
   const isD = club.type === 'driver', isW = club.type === 'wood' || club.type === 'hybrid', wedge = club.type === 'wedge';
   const bunker = setup.terrain === 'gsbunker';
   // clubhead (hosel) targets at address and impact
-  const heel = isD ? 0.062 : isW ? 0.05 : P.putt ? 0.045 : 0.036;
+  const heel = isD ? 0.062 : isW ? 0.05 : 0.036;
   const HTa = V(-0.032, bunker ? 0.025 : setup.terrain === 'fwbunker' ? 0.018 : isD ? Math.max(0, lieY - 0.035) : 0.0, -heel); // hover in sand (Rule 12.2b); a teed driver hovers level with the bottom of the ball
-  const HTi = P.putt ? V(-0.03, 0.006, -heel)
-    : bunker ? V(-0.04, -0.028, -heel)
+  const HTi = bunker ? V(-0.04, -0.028, -heel)
     : isD ? V(-0.018, lieY - 0.028, -heel)
     : setup.terrain === 'tee' ? V(-0.012, lieY - 0.022, -heel)
     : V(-0.012, Math.min(0.004, lieY - 0.017), -heel);
   // hands target x (toward target) at address and impact: shaft lean
   // at address the hands sit in front of the lead thigh whatever the club, so the shaft leans toward the
   // target with the ball back (wedges) and slightly away from it with the ball forward (driver)
-  const hxA = Math.min(0.095, (P.putt ? 0.02 : Math.max(-0.11, Math.min(0.06, 0.085 - P.ballPos))) + P.handsAhead * 0.01) - (bunker ? 0.04 : 0);
-  const hxI = (isD ? 0.03 : isW ? 0.07 : wedge ? 0.12 : P.putt ? 0.025 : 0.12) + P.handsAhead * 0.012 - (bunker ? 0.05 : 0);
+  const hxA = Math.min(0.095, Math.max(-0.11, Math.min(0.06, 0.085 - P.ballPos)) + P.handsAhead * 0.01) - (bunker ? 0.04 : 0);
+  const hxI = (isD ? 0.03 : isW ? 0.07 : 0.12) + P.handsAhead * 0.012 - (bunker ? 0.05 : 0);
 
   let tauP = P.tau * 0.85, tauS = P.tau * 0.25; // mostly a hip hinge with a fairly straight back
-  let kneeDrop = (P.putt ? 0.04 : 0.06) + P.knee + Math.max(0, P.stance - 0.4) * 0.12; // a wider stance sits lower
+  let kneeDrop = 0.06 + P.knee + Math.max(0, P.stance - 0.4) * 0.12; // a wider stance sits lower
   const hipBack = 0.11 + P.tau * 0.0015;
-  const sway = isD ? 0.05 : P.putt ? 0 : 0.05;
+  const sway = 0.05;
 
   // Body pose -> hub (neck base) in rig frame for given stance distance dz
   const inv = () => fig.root.parent ? new THREE.Matrix4().copy(fig.root.parent.matrixWorld).invert() : new THREE.Matrix4();
@@ -141,7 +127,7 @@ export function buildSwing(setup, fig) {
   const shoulder = side => fig.j['shoulder' + side].getWorldPosition(V()).applyMatrix4(inv());
   const lead = P.lead || 0; // weight set on the lead side (partial swings): the pelvis starts toward the target and stays there
   const addressPose = { hip: 0, chest: 0, sway: lead, side: P.side, lift: 0, tauK: 1 };
-  const impactPose = P.putt ? addressPose : { hip: 40 * P.hipQuiet, chest: (isD ? 20 : 26) * P.hipQuiet, sway: lead + sway * P.hipQuiet * (P.part ? P.part.turn : 1), side: P.side + (isD ? 8 : 11) * (P.part ? P.part.turn : 1), lift: 0.015, tauK: 1 };
+  const impactPose = { hip: 40 * P.hipQuiet, chest: (isD ? 20 : 26) * P.hipQuiet, sway: lead + sway * P.hipQuiet * (P.part ? P.part.turn : 1), side: P.side + (isD ? 8 : 11) * (P.part ? P.part.turn : 1), lift: 0.015, tauK: 1 };
   if (bunker) Object.assign(impactPose, { hip: 32, chest: 22, sway: 0.06 });
 
   // ---- address: the club decides where the hands are, the body then stands where the arms reach ----
@@ -149,27 +135,27 @@ export function buildSwing(setup, fig) {
   // club's lie angle (woods sit a little flatter than their stamped lie), leaning toward the
   // target by the hands-ahead amount. On a sidehill the sole follows the ground, so the shaft is
   // flatter with the ball above the feet and more upright with it below.
-  const lieDrop = isD ? 13 : club.type === 'wood' ? 11 : club.type === 'hybrid' ? 7 : P.putt ? 0 : 5;
+  const lieDrop = isD ? 13 : club.type === 'wood' ? 11 : club.type === 'hybrid' ? 7 : 5;
   const lamA = (club.lie - lieDrop + ((P.part && P.part.upright) || 0) + (P.ground === 'above' ? -P.deg : P.ground === 'below' ? P.deg : 0)) * D2R; // chipping, you stand closer with the shaft more upright
   const gripOn = (HT, hx, lam) => { const dx = hx - HT.x, r = Math.sqrt(Lg * Lg - dx * dx); return V(hx, HT.y + r * Math.sin(lam), HT.z - r * Math.cos(lam)); };
   const GA = gripOn(HTa, hxA, lamA), cdA = HTa.clone().sub(GA).normalize();
   // Posture is solved, not assumed: the lead arm hangs straight to the grip with the hands a set
   // distance outside the shoulders (more with longer clubs), and the spine bends from the hips by
   // whatever that takes. Longer club, higher hands, taller posture; wedge, more bend.
-  const hang = (P.putt ? 0.03 : isD ? 0.27 : club.type === 'wood' ? 0.23 : club.type === 'hybrid' ? 0.19 : wedge ? 0.15 : 0.17) + ((P.part && P.part.hangAdd) || 0);
-  let reachA = P.putt ? ARM * 0.88 + HAND : bunker ? REACH - 0.03 : REACH, dz = 0.8; // in sand the club hovers, so the arms hold it up a little short of straight
+  const hang = (isD ? 0.27 : club.type === 'wood' ? 0.23 : club.type === 'hybrid' ? 0.19 : wedge ? 0.15 : 0.17) + ((P.part && P.part.hangAdd) || 0);
+  let reachA = bunker ? REACH - 0.03 : REACH, dz = 0.8; // in sand the club hovers, so the arms hold it up a little short of straight
   const stand = tau => { // place the body for a spine bend; returns how far the lead shoulder is from a straight-arm reach
     tauP = tau * 0.85; tauS = tau * 0.25; bodyAt(addressPose, 1); dz = shoulder('L').z + 1 - GA.z + hang;
     bodyAt(addressPose, dz); return shoulder('L').distanceTo(GA) - reachA;
   };
   const solveTau = () => { let lo = 10, hi = 64; for (let i = 0; i < 26; i++) { const m = (lo + hi) / 2; if (stand(m) > 0) lo = m; else hi = m; } P.tau = (lo + hi) / 2; return stand(P.tau); };
-  const trailGap = () => shoulder('R').distanceTo(GA.clone().add(cdA.clone().multiplyScalar(GAP))) - (P.putt ? RMAX : RMAX_T); // putting arms are bent, so the trail arm only has to be able to reach
+  const trailGap = () => shoulder('R').distanceTo(GA.clone().add(cdA.clone().multiplyScalar(GAP))) - RMAX_T;
   for (let k = 0; k < 60; k++) {
     solveTau();
     // knees are the second lever: if even standing tall leaves the arms cramped (ball well below the
     // feet with the sole on the slope) come up out of the knees; if no amount of bend gets down to the grip, sit lower
-    if (!P.putt && P.tau < 22 && kneeDrop > 0.035) { kneeDrop -= 0.01; continue; }
-    if (!P.putt && P.tau > 50 && kneeDrop < 0.17) { kneeDrop += 0.01; continue; }
+    if (P.tau < 22 && kneeDrop > 0.035) { kneeDrop -= 0.01; continue; }
+    if (P.tau > 50 && kneeDrop < 0.17) { kneeDrop += 0.01; continue; }
     // the trail hand is lower on the grip: the trail shoulder drops (spine tilts away from the target) to reach it
     const eT = trailGap(); if (eT <= 0.0005) break;
     if (addressPose.side < Math.min(P.side + 7, isD ? 13 : 11) + Math.max(0, hxA - 0.05) * 80) addressPose.side += Math.min(2, Math.max(0.3, eT * 150));
@@ -186,9 +172,8 @@ export function buildSwing(setup, fig) {
   const delta0 = A0.delta;
   // ---- impact: hands a touch higher than address (the shaft is steeper at impact), ahead of the
   // ball by the shaft lean; the body's height settles so the lead arm is straight to the grip ----
-  let I, Ci, lamI = lamA + (P.putt ? 0 : 5 * D2R), GI = gripOn(HTi, hxI, lamI);
-  if (P.putt) { Ci = C0; I = decomp(GI, Ci, HTi); I.rL = shoulder('L').distanceTo(GI); }
-  else {
+  let I, Ci, lamI = lamA + 5 * D2R, GI = gripOn(HTi, hxI, lamI);
+  {
     // The straight lead arm has to reach hands that are now higher and further forward. The chest
     // stays down over the ball first (a touch more forward bend than address, which is what good
     // players do while the lead leg posts up), and only then does the body sit lower.
@@ -212,18 +197,7 @@ export function buildSwing(setup, fig) {
   // ---- timing: 3:1 backswing to downswing (SOURCES [4] in data.js) ----
   const L = P.swingLen, F = P.finishLen;
   let keys, Tb, Td;
-  if (P.putt) {
-    // Stroke length follows the pace: the head has to reach v0 / 1.7 (ball speed over putter speed) in the 0.3 s
-    // forward stroke, which on a 1.2 m pendulum is about 5.4 degrees of arc per m/s of ball speed. The arc is
-    // measured from address, with the follow-through a little longer than the backstroke.
-    const v0 = P.puttIdeal.v0; const back = Math.min(24, v0 * 5.4), top = A0.phiA + back, fin = I.phiA - back * 1.15;
-    Tb = 0.6; Td = 0.3;
-    const t1 = PRE, t4 = t1 + Tb, t7 = t4 + Td;
-    const k = (t, phiA, ext = {}) => ({ t, phiA, phiC: phiA + (A0.phiC - A0.phiA), beta: A0.beta, delta: delta0, a: A0.a, hip: 0, chest: -(phiA - A0.phiA) * 0.95, sway: 0, side: addressPose.side, lift: 0, tauK: 1, look: 0, heel: 0, footYaw: 0, drag: 0, rL: A0.rL, wL: 0, wB: 0, ...ext });
-    keys = [k(0, A0.phiA), k(t1, A0.phiA), k(t1 + Tb * 0.5, A0.phiA + back * 0.55), k(t4, top), k(t4 + Td * 0.5, A0.phiA + back * 0.45), { ...k(t7, I.phiA), phiC: I.phiC, beta: I.beta }, k(t7 + Td * 0.9, fin), k(t7 + Td * 0.9 + 1.2, fin, { look: 1 })];
-    var marks = [{ t: t1, id: 'P1' }, { t: t4, id: 'top', label: 'Top of stroke' }, { t: t7, id: 'P7' }, { t: t7 + Td * 0.9, id: 'P10', label: 'Finish of stroke' }];
-    var impactT = t7;
-  } else {
+  {
     Tb = P.part ? P.part.Tb : 0.8; Td = P.part ? P.part.Td : Tb / 3; // short-game tempo is nearer 2:1
     const t1 = PRE, t4 = t1 + Tb, t7 = t4 + Td;
     const hq = P.hipQuiet;
