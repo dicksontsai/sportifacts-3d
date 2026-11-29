@@ -113,7 +113,7 @@ export function buildSwing(setup, fig) {
   const hxI = (isD ? 0.03 : isW ? 0.07 : 0.12) + P.handsAhead * 0.012 - (bunker ? 0.05 : 0);
 
   let tauP = P.tau * 0.85, tauS = P.tau * 0.25; // mostly a hip hinge with a fairly straight back
-  let kneeDrop = 0.06 + P.knee + Math.max(0, P.stance - 0.4) * 0.12; // a wider stance sits lower
+  let kneeDrop = 0.06 + P.knee + Math.max(0, P.stance - 0.4) * 0.12 + ((P.part && P.part.knee) || 0); // a wider stance sits lower; a chip or pitch sits on softer knees, so the back stays taller
   const hipBack = 0.11 + P.tau * 0.0015;
   const sway = 0.05;
 
