@@ -945,7 +945,7 @@ function simActions(exp) {
 function againBox(i) {
   const m = simMeta(i) || {}, q = (typeof m.request === 'string' && m.request.trim()) || S.sims[i].title;
   const stale = typeof m.prompt !== 'string' ? 'none' : m.prompt !== specPrompt(q) ? 'old' : null;
-  if (!stale) return null;
+  if (!stale || m.chatEdits) return null; // a sim Claude has since rebuilt from chat was rewritten under today's format
   const box = el('div', 'again stale');
   box.append(el('p', 'note', stale === 'old' ? 'This sim was built with older build instructions. They have been improved since, so building it again may fix what looks wrong.'
     : 'There is no record of the build instructions behind this sim, so it may predate improvements. Building it again uses the latest ones.'));
