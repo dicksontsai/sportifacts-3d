@@ -170,10 +170,10 @@ export const POSITIONS = [
   { id: 'P4', name: 'Top', short: 'Top', note: 'Shoulders turned about 90 degrees, hips about 45. Lead arm across the chest.' },
   { id: 'P5', name: 'Lead arm parallel down', short: 'P5', note: 'Hips have started to open while the wrists keep their hinge (lag). Weight moving to the lead foot.' },
   { id: 'P6', name: 'Shaft parallel down', short: 'P6', note: 'Shaft parallel to the ground, hands in front of the trail thigh, trail elbow tucked.' },
-  { id: 'P7', name: 'Impact', short: 'Impact', note: 'Hips open about 40 degrees, shoulders about 25. Hands ahead of the ball with an iron, weight mostly on the lead foot.' },
+  { id: 'P7', name: 'Impact', short: 'Impact', note: 'Hips open about 40 degrees, shoulders about 25. Hands ahead of the ball, weight mostly on the lead foot.' },
   { id: 'P8', name: 'Shaft parallel through', short: 'P8', note: 'Both arms extended, toe up again, chest still rotating toward the target.' },
   { id: 'P9', name: 'Trail arm parallel', short: 'P9', note: 'Trail arm parallel to the ground, wrists re-hinging, head starting to rotate up with the chest.' },
-  { id: 'P10', name: 'Finish', short: 'Finish', note: 'Balanced on the lead foot, chest facing the target, trail heel up and trail toe for balance.' },
+  { id: 'P10', name: 'Finish', short: 'Finish', note: 'Balanced on the lead foot, chest facing the target, trail heel up, trail toe on the ground for balance.' },
 ];
 
 // Setup checklist text per club family.

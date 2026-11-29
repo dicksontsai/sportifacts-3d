@@ -516,7 +516,7 @@ function setupItems() {
   const bp = P.ballPos * 39.37;
   const bpTxt = Math.abs(bp) < 0.4 ? 'Centre of the stance' : `${Math.abs(bp).toFixed(1)} in ${bp > 0 ? 'forward of' : 'behind'} centre`;
   const bpWhy = [ts.ballPosAdd ? (ts.ballPosAdd > 0 ? 'Moved forward for this lie.' : 'Moved back for a cleaner, descending strike.') : '', s.slope === 'up' ? 'Slightly forward on an upslope.' : s.slope === 'down' ? (s.terrain === 'gsbunker' ? 'A little less so on a downslope, so the club still enters the sand behind the ball.' : 'Back on a downslope so you catch the ball first.') : ''].filter(Boolean).join(' ');
-  add('Ball', `${fam.ball}. Here: ${bpTxt}.`, bpWhy);
+  add('Ball', Math.abs(bp) < 0.4 && /^Centre of the stance/.test(fam.ball) ? `${fam.ball}.` : `${fam.ball}. Here: ${bpTxt[0].toLowerCase() + bpTxt.slice(1)}.`, bpWhy); // do not say centre twice
   add('Stance', `${fam.stance} (${Math.round(P.stance * 39.37)} in between the heels)${P.stanceOpen + (P.feetOpen || 0) ? `, ${P.feetOpen ? 'feet ' : ''}open about ${P.stanceOpen + (P.feetOpen || 0)}° to the target` : ''}.`, s.slope === 'below' ? 'Wider for balance with the ball below your feet.' : ts.dig ? 'Wiggle the feet into the sand for a stable base.' : '');
   add('Weight', ts.weightLead ? `${Math.round(ts.weightLead * 100)}% on the lead foot, and keep it there.` : part && s.slope !== 'up' ? fam.weight + '.' : s.slope === 'up' ? 'More on the trail (downhill) foot, matching the slope.' : s.slope === 'down' ? 'More on the lead (downhill) foot.' : fam.weight, ts.weightLead || s.slope === 'up' || s.slope === 'down' ? 'Changed for this lie.' : '');
   add('Posture', `${fam.posture}. Spine tilted about ${Math.round(P.tau)}° forward.`, s.slope === 'above' ? 'Stand taller: the ball is closer to your hands.' : s.slope === 'below' ? 'Bend more from the hips and knees to get down to the ball.' : s.slope === 'up' || s.slope === 'down' ? 'Shoulders tilted to match the slope.' : '');
@@ -558,9 +558,10 @@ function setupItems() {
 }
 function renderSetupTab(body) {
   const ul = el('ul', 'check');
-  setupItems().forEach(it => { const li = el('li', it.why ? 'adj' : ''); li.append(el('b', null, it.k)); const d = el('div', null, it.v); if (it.why) d.append(el('span', 'why', it.why)); li.append(d); ul.append(li); });
+  const items = setupItems();
+  items.forEach(it => { const li = el('li', it.why ? 'adj' : ''); li.append(el('b', null, it.k)); const d = el('div', null, it.v); if (it.why) d.append(el('span', 'why', it.why)); li.append(d); ul.append(li); });
   body.append(ul);
-  body.append(el('p', 'note', 'Highlighted rows change because of this lie or terrain.'));
+  if (items.some(it => it.why)) body.append(el('p', 'note', 'Highlighted rows change because of the lie or the shot you picked.'));
 }
 function renderPositionsTab(body) {
   const ul = el('ul', 'pos');
