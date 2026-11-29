@@ -620,7 +620,7 @@ function renderShotTab(body) {
   else { row('On the green', `${o.green}%`, o.green); row('Mishits (fat, thin, toe, heel)', `${o.mishit}%`, o.mishit); if (o.flyer) row('Flyers', `${o.flyer}%`, o.flyer); row('Average proximity', `${Math.round(o.avgProx / 0.3048)} ft`); }
   const verdict = good && strike !== 'pure' && strike !== 'holed' ? 'You got away with one: not a pure strike, but a good result.' : !good && (strike === 'pure' || strike === 'miss') ? 'Right swing, wrong result. Even ideal mechanics spread like the dots above.' : good ? 'Good swing, good result.' : 'A mishit and a miss. It happens to everyone a few percent of the time.';
   sec(oh, res);
-  sec(dispersion(o, sh), el('p', 'note', verdict + (short ? ' Tour reference: chips from just off the green finish about 6 to 7 ft away on average, 30 yd pitches about 10 ft, and a few percent drop.' : ' Tour reference: about 27 ft average proximity from 150-175 yd, 60% of fairways, 50% of 8-footers holed.')));
+  sec(dispersion(o, sh), el('p', 'note', verdict + (short ? ' Tour reference: chips from just off the green finish about 6 to 7 ft away on average, 30 yd pitches about 10 ft, and a few percent drop.' : ' Tour reference: approaches finish about 24 ft away on average from 125-150 yd and 35 ft from 175-200 yd (36 ft and 52 ft from the rough), 60% of fairways hit, 50% of 8-footers holed.')));
 }
 // What each strike does to the ball, in the words of the launch model (sims/golf/physics.js).
 function strikeNote(strike, { wood, short, sand }) {

@@ -209,21 +209,28 @@ const STRIKES = { pure: 'Pure strike', fat: 'Hit it fat', thin: 'Caught it thin'
 const SHORT_STRIKES = { pure: 'Clean strike', fat: 'Chunked it', thin: 'Caught it thin', flyer: 'Jumped out of the grass' };
 
 /** Draw one swing outcome. Returns launch numbers and a strike label. */
+// Spread of a tour-level full swing with an iron, hybrid or wedge: face and path (deg) and ball speed (share).
+// Set so average proximity matches the tour's approach stats [8]; see the checks in test/golf-physics.test.js.
+const IRON_FACE_SD = 1.1, IRON_PATH_SD = 1.3, IRON_SPEED_SD = 0.017;
+// A heavy strike off turf costs [base, extra at its worst] of the ball speed: well short of the green, not half way
+// there. Sand and thick grass take far more (TERRAINS fx.fat). Our own estimate.
+const FAT_TURF = [0.04, 0.1];
+
 export function drawShot(setup, r) {
   const b = baseLaunch(setup);
   const { club, ter, pl } = b; const fx = ter.fx || {};
   const disp = pl.disp * (fx.dispMul || 1) * (b.shape.dispMul || 1) * ((b.traj && b.traj.dispMul) || 1) * (setup.slope === 'flat' ? 1 : 1 + 0.025 * b.deg);
   const isD = club.type === 'driver' || club.type === 'wood';
+  const sw = b.sw, short = sw.id === 'pitch' || sw.id === 'chip';
   // face and path are correlated in real swings (a closed face usually comes with an in-to-out path)
-  const faceSd = (isD ? 1.25 : 0.8) * disp, pathSd = (isD ? 1.2 : 0.95) * disp;
+  const faceSd = (isD ? 1.25 : short ? 0.8 : IRON_FACE_SD) * disp, pathSd = (isD ? 1.2 : short ? 0.95 : IRON_PATH_SD) * disp;
   const fN = gauss(r) * faceSd;
   let face = b.face + fN, path = b.path + 0.6 * fN + gauss(r) * pathSd;
   // aim: the golfer lines up to cancel the expected lie curve
   const aim = setup.aim || 0;
   // a partial swing is judged by feel, so its speed varies far more from swing to swing than a full swing's does
-  const sw = b.sw, short = sw.id === 'pitch' || sw.id === 'chip';
   const lieSd = short ? ({ rough: 1.4, divot: 1.3, hardpan: 1.15, firstcut: 1.1 }[setup.terrain] || 1) : 1; // touch is harder to judge when grass grabs the hosel or the lie is bare
-  let ball = b.ball * (1 + gauss(r) * (sw.speedSd || 0.012) * lieSd * Math.sqrt(pl.disp)), launch = b.launch + gauss(r) * (sw.launchSd || 0.8) * Math.sqrt(pl.disp), spin = b.spin * (1 + gauss(r) * (short ? 0.1 : 0.07) * Math.sqrt(pl.disp));
+  let ball = b.ball * (1 + gauss(r) * (sw.speedSd || (isD ? 0.012 : IRON_SPEED_SD)) * lieSd * Math.sqrt(pl.disp)), launch = b.launch + gauss(r) * (sw.launchSd || 0.8) * Math.sqrt(pl.disp), spin = b.spin * (1 + gauss(r) * (short ? 0.1 : 0.07) * Math.sqrt(pl.disp));
   let strike = 'pure';
   const mh = { ...(fx.mishit || { fat: 0.02, thin: 0.02, toe: 0.04, heel: 0.03 }) };
   if (sw.id !== 'full') { mh.fat = (mh.fat || 0) * sw.mis; mh.thin = (mh.thin || 0) * sw.mis; if (short) mh.toe = mh.heel = 0; } // a short swing has less to go wrong; the misses that remain are the chunk and the skull
@@ -236,7 +243,7 @@ export function drawShot(setup, r) {
   for (const k of ['fat', 'thin', 'toe', 'heel']) { acc += (mh[k] || 0) * pl.mishit * slopeBoost; if (u < acc) { strike = k; break; } }
   if (strike === 'pure' && fx.flyer && r() < fx.flyer.p * (short ? 0.4 : 1)) { strike = 'flyer'; spin *= short ? 1 - (1 - fx.flyer.spinMul) * 0.6 : fx.flyer.spinMul; ball *= short ? 1 + (fx.flyer.speedMul - 1) * 0.6 : fx.flyer.speedMul; launch -= 0.5; } // grass between face and ball matters less at chipping speed
   const sev = 0.5 + r() * 0.5;
-  if (strike === 'fat') { ball *= 1 - ((short ? 0.25 : 0.12) + 0.3 * sev); spin *= 0.85; launch += 1.5; }
+  if (strike === 'fat') { const [f0, f1] = short ? [0.25, 0.3] : fx.fat || FAT_TURF; ball *= 1 - (f0 + f1 * sev); spin *= 0.85; launch += 1.5; }
   if (strike === 'thin' && short) { ball *= 1.08 + 0.22 * sev; launch = Math.max(3, launch * 0.5); spin *= 0.6; } // thin: the leading edge catches the ball low on its equator, so it comes out low and hot and runs past
   else if (strike === 'thin') { ball *= 1 - (0.05 + 0.12 * sev); launch -= 3 + 4 * sev; spin *= 0.55; }
   if (strike === 'toe') { ball *= 1 - (0.03 + 0.05 * sev); if (isD) face -= 1.5 * sev; spin *= isD ? 0.92 : 0.95; }
