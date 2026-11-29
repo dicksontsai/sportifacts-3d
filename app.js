@@ -530,18 +530,21 @@ function setupItems() {
     add('Aim', `Feet, hips and shoulders about ${ydAt(P.bodyAim)} yd ${sideOf(P.bodyAim)} of the ${pin} (the white stick shows your body line). Clubface about ${ydAt(P.faceAim)} yd ${sideOf(P.faceAim)} of the ${pin}${between ? `, between your body line and the ${pin}` : ''}.`, (`The ball starts close to where the face points and curves back toward the ${pin}. ` + slopeWhy).trim());
   } else if (+ydAt(P.aim) >= 1) add('Aim', `About ${ydAt(P.aim)} yd ${sideOf(P.aim)} of the pin (the white stick shows your body line).`, slopeWhy);
   else add('Aim', part && P.feetOpen ? 'Feet a little open to the target line (white stick). Shoulders, swing and clubface stay square to it (yellow stick). The open feet make room for the arms to swing through.' : P.stanceOpen ? 'Body open to the left, clubface open to the right. The face sends the ball at the pin.' : 'Feet, hips and shoulders parallel to the target line (yellow stick).', '');
-  add('Swing', part ? fam.thought + '.' + (ts.swing ? ' From this lie: ' + ts.swing : '') : ts.swing || fam.thought + '.', [ts.steep ? 'Steeper swing.' : '', P.swingLen < 0.97 ? `About ${Math.round(P.swingLen * 100)}% length for balance.` : ''].filter(Boolean).join(' '));
+  const lowTraj = shapingAllowed(s) && ((trajFor(club) || { opts: [] }).opts.find(o => o.id === s.traj) || {}).swingLen < 1, lenLie = (ts.swingLen || 1) < 1 || s.slope !== 'flat'; // why the swing is shorter: the lie, the low shot, or both
+  add('Swing', part ? fam.thought + '.' + (ts.swing ? ' From this lie: ' + ts.swing : '') : ts.swing || fam.thought + '.', [ts.steep ? 'Steeper swing.' : '', P.swingLen < 0.97 ? `About ${Math.round(P.swingLen * 100)}% length ${lowTraj ? (lenLie ? 'for balance and to keep the flight down' : 'to keep the flight down') : 'for balance'}.` : ''].filter(Boolean).join(' '));
   add('Tempo', part ? `Shorter and smoother than a full swing: back ${golf.sw.Tb.toFixed(2)} s, down ${golf.sw.Td.toFixed(2)} s (${(golf.sw.Tb / golf.sw.Td).toFixed(1)}:1). Never slow down into the ball.` : `3:1 tempo, back to down. Backswing ${golf.sw.Tb.toFixed(2)} s, downswing ${golf.sw.Td.toFixed(2)} s.`, part ? 'Short-game tempo is nearer 2:1 than the 3:1 of a full swing.' : '');
   if (part) { try { const e = expected(s); add('Distance', part.id === 'chip' ? `Lands about ${Math.max(1, Math.round(e.carry / YD))} yd on and rolls the rest of the ${Math.round(e.total / YD)} yd to the hole. Less loft means less air and more roll.` : `Carries about ${Math.round(e.carry / YD)} yd and finishes about ${Math.round(e.total / YD)} yd away${part.id === 'half' ? `, roughly ${Math.round(100 * part.carryFrac)}% of the full ${club.name.toLowerCase()}` : ''}.`, 'From the launch model for this club and swing length.'); } catch {} }
   if (s.terrain === 'gsbunker' || s.terrain === 'fwbunker') add('Rule', 'Hover the club above the sand at address: touching the sand in a bunker before the stroke is a penalty (Rule 12.2b).', '');
   if (club.type === 'driver' && fam.tee) add('Tee', fam.tee + '.', '');
   if (shapingAllowed(s)) {
     const shp = SHAPES.find(x => x.id === s.shape) || SHAPES[0], tf = trajFor(club), tr = tf && tf.opts.find(o => o.id === s.traj);
-    const stock = (() => { try { return expected({ ...s, shape: 'straight', traj: 'normal' }); } catch { return null; } })();
     const mine = (() => { try { return expected({ ...s, aim: P.aim }); } catch { return null; } })();
-    const dTot = stock && mine ? (mine.total - stock.total) / YD : 0;
     if (shp.id !== 'straight') add('Shape', shp.how + (mine ? ` Starts about ${Math.abs(Math.round(Math.tan(mine.launch.dir * Math.PI / 180) * mine.carry / YD))} yd ${mine.launch.dir > 0 ? 'right' : 'left'} of the target line and curves back.` : ''), 'Changed for the shape you picked.');
-    if (tr && tr.id !== 'normal') add(tf.label, tr.how + (Math.abs(dTot) >= 3 ? ` Goes about ${Math.round(Math.abs(dTot))} yd ${dTot < 0 ? 'shorter' : 'longer'} than the stock shot.` : ''), 'Changed for the trajectory you picked.');
+    // say what the carry does and what the total does: a low shot carries shorter but can finish level or longer
+    const refOf = st => { try { return reference(st); } catch { return null; } }, rm = refOf(s), rs = refOf({ ...s, shape: 'straight', traj: 'normal' }); // the same numbers the Shot tab shows
+    const dCar = rm && rs ? (rm.carry - rs.carry) / YD : 0, dRun = rm && rs ? (rm.total - rs.total) / YD : 0, far = d => `${Math.round(Math.abs(d))} yd ${d < 0 ? 'shorter' : 'longer'}`;
+    const dist = Math.abs(dCar) >= 3 ? ` Carries about ${far(dCar)} than the stock shot` + (Math.abs(dRun - dCar) < 3 ? '.' : Math.abs(dRun) < 3 ? ', then runs out to about the same total.' : `, then runs out to finish about ${far(dRun)}.`) : Math.abs(dRun) >= 3 ? ` Finishes about ${far(dRun)} than the stock shot.` : '';
+    if (tr && tr.id !== 'normal') add(tf.label, tr.how + dist, 'Changed for the trajectory you picked.');
   }
   if (s.terrain !== 'gsbunker' && (s.slope === 'up' || s.slope === 'down' || ter.fx?.speedMul < 0.98 || ter.fx?.launchAdd)) {
     try {
