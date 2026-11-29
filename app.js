@@ -593,7 +593,7 @@ function measures(t, id) {
     else face = `Tilted about ${Math.round(Math.abs(c.faceUp) / 5) * 5}° toward the ${c.faceUp > 0 ? 'sky' : 'ground'}, flat to the back of the lead hand and forearm.` + set;
     if (face) o.push(['Clubface', face]);
   }
-  o.push(['Shoulder turn', `${Math.round(Math.abs(s.chest))}° ${s.chest < -1 ? 'away from' : s.chest > 1 ? 'toward' : 'square to'} target`]); o.push(['Hip turn', `${Math.round(Math.abs(s.hip))}° ${s.hip < -1 ? 'closed' : s.hip > 1 ? 'open' : 'square'}`]); o.push(['Weight shift', Math.abs(s.sway) < 0.005 ? 'Centred' : `${Math.round(Math.abs(s.sway) * 100)} cm ${s.sway > 0 ? 'toward' : 'away from'} the target`]);
+  o.push(['Shoulder turn', `${Math.round(Math.abs(s.chest))}° ${s.chest < -1 ? 'away from' : s.chest > 1 ? 'toward' : 'square to'} target`]); o.push(['Hip turn', `${Math.round(Math.abs(s.hip))}° ${s.hip < -1 ? 'closed' : s.hip > 1 ? 'open' : 'square'}`]); o.push(['Weight shift', Math.abs(s.sway) < 0.005 ? 'Centred' : `${(Math.abs(s.sway) * 39.37).toFixed(1)} in ${s.sway > 0 ? 'toward' : 'away from'} the target`]);
   const ti = golf.trailTimes; const i = Math.round((t - ti[0]) * 240); // the trail is sampled 240 times a second
   if (i > 1 && i < ti.length - 1) { const pts = golf.trail.geometry.attributes.position; const a = new THREE.Vector3().fromBufferAttribute(pts, i - 1), b = new THREE.Vector3().fromBufferAttribute(pts, i + 1); const mph = a.distanceTo(b) / (ti[i + 1] - ti[i - 1]) / 0.44704; const k = golf.animSpeed > 1 ? plan().cs / golf.animSpeed : 1; o.push(['Clubhead speed', mph * k < 5 ? 'Nearly still (changing direction)' : `${Math.round(mph * k)} mph`]); } // the animation's speed profile, scaled so impact reads the club speed of a clean strike
   return o;
@@ -616,7 +616,7 @@ function renderPosition(id) {
 }
 function positionExtra(id) {
   const P = golf.sw.P, c = P.club;
-  if (id === 'P1') return `With the ${c.name.toLowerCase()}, the golfer stands ${Math.round(golf.sw.dz * 100)} cm from the ball line with the spine tilted ${Math.round(P.tau)}°.`;
+  if (id === 'P1') return `With the ${c.name.toLowerCase()}, the golfer stands ${Math.round(golf.sw.dz * 39.37)} in from the ball line with the spine tilted ${Math.round(P.tau)}°.`;
   if (id === 'P4') return c.type === 'driver' ? 'With the driver the shaft reaches about parallel to the ground and points at the target.' : c.type === 'wedge' ? 'Wedges stop short of parallel: control matters more than speed.' : 'Irons stop a little short of parallel.';
   if (id === 'P7' && S.setup.terrain === 'gsbunker') return 'The club enters the sand an inch or two behind the ball and keeps moving under it. The low point is under the ball, not in front of it, and the face never touches the ball.';
   if (id === 'P7' && P.part) return `The club is still travelling down at about ${Math.round(Math.abs(plan().attack))}° when it meets the ball, so the low point is just in front of it.`;
