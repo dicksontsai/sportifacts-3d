@@ -253,6 +253,10 @@ function surfFn(lay) {
 }
 
 /** Deterministic mean result (used for layout and for "what this setup should do"). */
+// The flight is drawn with its length scaled by the club's carry factor k, so the angle the ball comes down at is
+// the model's own angle scaled the same way. This is the landing angle the lab shows.
+const landDrawn = (f, k) => Math.atan(Math.tan(f.land * D2R) / k) / D2R;
+
 function meanLanding(setup) {
   const b = baseLaunch(setup);
   const sh = shapeFrom(b, b.face, b.path);
@@ -280,7 +284,7 @@ export function reference(setup) {
     return { ...L, dir: 0, carry: Math.hypot(end.x, end.z), total: Math.hypot(br.x, br.z), apex: f.apex, land: f.land };
   }
   const { b, f, k, land } = meanLanding(setup), br = bounceRoll(land, surfFn(lay), b.ter.fx.rollMul || 1);
-  return { cs: b.cs, ball: b.ball, launch: b.launch, spin: b.spin, attack: b.attack, face: b.face, path: b.path, dir: b.dir, carry: f.carry * k, total: Math.hypot(br.x, br.z), apex: f.apex, land: f.land };
+  return { cs: b.cs, ball: b.ball, launch: b.launch, spin: b.spin, attack: b.attack, face: b.face, path: b.path, dir: b.dir, carry: f.carry * k, total: Math.hypot(br.x, br.z), apex: f.apex, land: landDrawn(f, k) };
 }
 
 /** Full shot: the ideal shot for the setup, with everything needed to animate it and report its numbers. */
@@ -294,7 +298,7 @@ export function playShot(setup) {
   const end = pts[pts.length - 1];
   const surfAt = surfFn(lay);
   const br = bounceRoll({ t: f.t, x: end.x, y: 0, z: end.z, v: f.v, w: f.w }, surfAt, (terrainById(setup.terrain).fx || {}).rollMul || 1);
-  return { kind: lay.kind, lay, shot, pts: pts.concat(br.pts), landT: f.t, restT: br.t, carry: Math.hypot(end.x, end.z), total: Math.hypot(br.x, br.z), apex: f.apex, offline: br.z, landAngle: f.land,
+  return { kind: lay.kind, lay, shot, pts: pts.concat(br.pts), landT: f.t, restT: br.t, carry: Math.hypot(end.x, end.z), total: Math.hypot(br.x, br.z), apex: f.apex, offline: br.z, landAngle: landDrawn(f, k),
     curve: end.z - Math.tan(shot.dir * D2R) * end.x, surface: surfAt(br.x, br.z), toPin: Math.hypot(br.x - lay.pin - HOLE_PAST, br.z) };
 }
 
