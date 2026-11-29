@@ -18,6 +18,7 @@
 <link rel="modulepreload" href="lib/chat.js">
 <link rel="modulepreload" href="lib/panel.js">
 <link rel="modulepreload" href="lib/simio.js">
+<link rel="modulepreload" href="lib/claudeprefs.js">
 <link rel="modulepreload" href="sims/golf/data.js">
 <link rel="modulepreload" href="sims/golf/physics.js">
 <link rel="modulepreload" href="sims/golf/swing.js">
@@ -154,6 +155,10 @@ html[data-boot] .premarrow,html[data-boot] .premctl{visibility:hidden}
 .foot .credits p{margin:6px 0 10px;max-width:60em}
 .foot .credits pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:12px;line-height:1.4;max-height:60vh;overflow:auto;margin:10px 0 0;padding:12px;background:var(--panel);border:1px solid var(--line);border-radius:10px;color:var(--ink)}
 .foot a:hover{text-decoration:underline}
+.foot .setrow{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin:8px 0}
+.foot .setlbl{min-width:4.5em;font-weight:600;color:var(--ink)}
+.foot .setrow .chips{display:flex;flex-wrap:wrap;gap:8px}
+.foot .setrow .chip:not([aria-pressed="true"]){color:var(--ink)}
 /* premier carousel: one slide in the centre, its neighbours peeking in from the sides */
 .prem{--w:min(84cqw,960px);display:grid;gap:14px;min-width:0;container-type:inline-size}
 .premhead{display:flex;align-items:end;justify-content:space-between;gap:8px 12px;flex-wrap:wrap;margin-bottom:10px}
@@ -446,6 +451,12 @@ table.nums tr.rough td{color:var(--muted)}
       </a>
     </div>
     <footer class="foot"><span>Built by Dickson Tsai with Claude Fable 5.2 High</span><a href="https://github.com/dicksontsai/sportifacts-3d" target="_blank" rel="noopener">Source on GitHub</a>
+      <details class="credits" id="claudeSet"><summary>Claude settings: <span id="claudeSetNow"></span></summary>
+        <p>One setting for everything Claude does on this page: building a sim, answering in Ask Claude and reviewing a video. More effort means Claude thinks longer before it answers, so the wait is longer. In-depth research always uses Opus 5.5 at high effort. Claude runs on your own usage, and if your plan does not include a model, the nearest one answers instead.</p>
+        <div class="setrow"><span class="setlbl" id="claudeModelLbl">Model</span><div class="chips" id="claudeModels" role="group" aria-labelledby="claudeModelLbl"></div></div>
+        <div class="setrow"><span class="setlbl" id="claudeEffortLbl">Effort</span><div class="chips" id="claudeEfforts" role="group" aria-labelledby="claudeEffortLbl"></div></div>
+        <p id="claudeSetNote">Why this one is recommended: in test builds of eleven different motions, Opus 5.5 at low effort took about 45 seconds a sim and its sims moved as well as those from the slower settings. Opus took 1.5 to 4 minutes at medium effort and 3.5 to 7.5 at high. Sonnet 5.5 took 1 to 5 minutes at low or medium effort and up to 8 at high. Haiku 5.5 took about 2 minutes and made more mistakes in the motion. Times on your plan may differ.</p>
+      </details>
       <details class="credits"><summary>Credits and licenses</summary>
         <p>The 3D view is drawn with <a href="https://github.com/mrdoob/three.js" target="_blank" rel="noopener">three.js</a> (MIT License, © three.js authors). Fix my swing tracks the body with <a href="https://github.com/google-ai-edge/mediapipe" target="_blank" rel="noopener">MediaPipe Tasks Vision</a> and its Pose Landmarker model (Apache License 2.0, © Google LLC). The typefaces are Newsreader, Barlow and Barlow Condensed (SIL Open Font License 1.1).</p>
         <button class="btn" id="creditsMore" type="button">Show the full notices and license texts</button>

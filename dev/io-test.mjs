@@ -45,7 +45,7 @@ const ex = JSON.parse(await pg.$eval('#simPanel details.io textarea', e => e.val
 check('export kind', ex.kind === 'sportifacts-sim' && ex.version === 1);
 check('export has the request', ex.build.request === 'a jump shot');
 check('export has the full prompt', /USER REQUEST: a jump shot/.test(ex.build.prompt) && /JOINT ANGLES/.test(ex.build.prompt));
-check('export has the model tier and build time', ex.build.modelTier === 'default' && !!Date.parse(ex.build.builtAt));
+check('export has the model tier and build time', ['quick', 'default', 'complex'].includes(ex.build.modelTier) && !!Date.parse(ex.build.builtAt));
 const asked = await pg.evaluate(() => window.__opts);
 check('the build names its model and effort and asks afresh', /^claude-/.test(asked.model) && ['low', 'medium', 'high'].includes(asked.effort) && asked.cache === false, JSON.stringify(asked));
 check('export records the model that answered and the effort', ex.build.model === asked.model && ex.build.modelRequested === asked.model && ex.build.effort === asked.effort && ex.build.modelTierApplied === 'default' && !('modelNote' in ex.build), JSON.stringify({ ...ex.build, prompt: undefined }));

@@ -13,6 +13,7 @@ import { THREE } from './lib/stage.js';
 import { Figure } from './lib/figure.js';
 import { LM, trackVideo, cleanTrack, videoReady, loadPoseModel } from './lib/posevideo.js';
 import { framesAt, Retargeter } from './lib/retarget.js';
+import { claudeAsk, modelOptions } from './lib/claudeprefs.js';
 import { figureLandmarks, fixSwaps, buildIdeal, matchMotion, checkMotion, compare, cameraSide, fmt, atMoment, claudeBrief, claudePrompt, sanitizeReview } from './lib/motionmatch.js';
 
 const V = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z);
@@ -508,7 +509,7 @@ export function initMotionVideo(ctx) {
     const ctl = S.reviewBusy = new AbortController(); S.askMsg = 'Claude is reading your key moments and numbers…'; renderSide();
     try {
       const brief = claudeBrief({ title: sub.title, sport: sub.sport, summary: sub.spec.summary, cmp: a.cmp, match: a.match, builtByClaude: sub.builtByClaude });
-      const raw = await sample.json(claudePrompt(brief), { modelTier: 'default', signal: ctl.signal, onText: ({ text }) => { const s = document.getElementById('mvAskStatus'); if (s) s.textContent = `Claude is writing… ${text.length.toLocaleString()} characters`; } });
+      const raw = await sample.json(claudePrompt(brief), { ...modelOptions(claudeAsk()), signal: ctl.signal, onText: ({ text }) => { const s = document.getElementById('mvAskStatus'); if (s) s.textContent = `Claude is writing… ${text.length.toLocaleString()} characters`; } });
       S.review = sanitizeReview(raw, a.cmp.moments.length); S.askMsg = ''; persist(a);
     } catch (e) {
       S.askMsg = e && e.code === 'not_granted' ? 'Claude was not allowed for this page.' : e && e.code === 'cancelled' ? 'Stopped.' : e && e.code === 'rate_limited' ? 'Claude is busy. Wait a minute and try again.' : e && e.code === 'invalid_json' ? 'Claude\'s answer could not be read. Try again.' : (e && e.message) || 'Something went wrong asking Claude.';

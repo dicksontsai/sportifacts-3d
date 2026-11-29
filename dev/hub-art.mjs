@@ -53,7 +53,7 @@ if (want('hero')) {
 if (want('build')) {
   const pg = await open('sim-0', 600, '2/1');
   // the built-in example is a volleyball spike: T and CAM pick the moment and the angle
-  const T = +(process.env.T || 1.42), CAM = JSON.parse(process.env.CAM || '[[4.0,1.9,-1.3],[-0.95,1.95,-1.2]]');
+  const T = +(process.env.T || 1.25), CAM = JSON.parse(process.env.CAM || '[[4.6,1.7,-3.4],[-0.3,1.75,-0.9]]');
   await pg.evaluate(t => window.__sf.seek(t), T);
   await snap(pg, process.env.NAME || 'build-with-claude', CAM, 78);
   await pg.close();
