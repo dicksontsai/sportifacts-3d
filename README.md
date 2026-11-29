@@ -22,6 +22,7 @@
 | `sims/golf/video.js` | Fix my swing: key positions from the hands' path, fault metrics with typical ranges and which camera angle each needs, the ideal swing as the same landmarks, and the brief Claude explains |
 | `lib/motionmatch.js` | Fix my motion for any sim: lines a tracked clip up in time with a sim's model motion, solves where the camera stood and which hand the athlete uses, turns away clips that are not that motion, and measures both at the sim's key moments. Knows no sport by name |
 | `lib/videoterms.js` | The video terms popup shared by every Fix my ... flow: the action buttons stay on the page, the first press that needs a video asks for agreement, and the answer is remembered on the device. |
+| `lib/videopick.js` | What the upload box shows once a clip is chosen, shared by every Fix my ... flow: a tick, "Video ready" and the next step, so it is clear the clip is in and Rebuild in 3D is what comes next. |
 | `motion-video.js` | The shared Fix my motion screens (upload, 3D comparison, positions) for every sim the spec player shows: the premier sims and sims built with Claude |
 | `index.html`, `app.js`, `video-screen.js` | The page: hub, Golf Swing Lab (with Fix my swing), Build with Claude |
 | `art/hub/` | The landing page's pictures, rendered from the real sims by `node dev/hub-art.mjs` (hero stills from six cameras and the two card pictures) |

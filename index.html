@@ -354,6 +354,8 @@ details.srcs a{color:var(--click);overflow-wrap:anywhere}
 .filebtn{position:relative;overflow:hidden}
 .filebtn input{position:absolute;inset:0;opacity:0;cursor:pointer}
 .filename{font-size:13px;color:var(--muted);overflow-wrap:anywhere}
+.drop.ready{border-style:solid;border-color:var(--good)}.drop.ready .btnrow{order:1}.picked{display:grid;gap:4px;justify-items:center}.ready-head{display:flex;align-items:center;gap:8px;font-size:18px}.ready-head .tick{display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--good);color:#fff;font-size:15px;font-weight:700}.ready-next{font-size:14px;color:var(--ink)}.status.ready{color:var(--ink);font-weight:600}
+.btnrow.sep{border-top:1px solid var(--line);padding-top:14px;margin-top:4px}
 progress{width:100%;height:10px;accent-color:var(--click)}
 .tips{margin:0;padding-left:18px;color:var(--muted);font-size:14px;display:grid;gap:4px}
 .pip{position:absolute;right:8px;top:48px;width:min(24%,190px);border-radius:10px;border:2px solid rgba(255,255,255,.85);background:#000;z-index:2;box-shadow:0 4px 14px rgba(0,0,0,.3)}
@@ -521,9 +523,9 @@ table.nums tr.rough td{color:var(--muted)}
           <video id="vidPreview" controls muted playsinline hidden></video>
           <div class="hint" id="vidDropHint">Drop a swing video here, or choose one below. It stays on your device: the pose model runs in this page, and the clip is kept only in this browser so you can watch it beside the 3D swing later.</div>
           <div class="btnrow" style="justify-content:center">
-            <label class="btn cta filebtn"><svg class="i" viewBox="0 0 24 24"><path d="M12 16V4m-5 5 5-5 5 5M5 20h14"/></svg>Choose a video<input type="file" id="vidFile" accept="video/*"></label>
+            <label class="btn cta filebtn" id="vidChoose"><svg class="i" viewBox="0 0 24 24"><path d="M12 16V4m-5 5 5-5 5 5M5 20h14"/></svg><span class="lbl">Choose a video</span><input type="file" id="vidFile" accept="video/*"></label>
           </div>
-          <div class="filename" id="vidFileName"></div>
+          <div class="picked" id="vidFileName" aria-live="polite"></div>
         </div>
         <div class="panel">
           <h3>Filming tips</h3>
@@ -531,7 +533,7 @@ table.nums tr.rough td{color:var(--muted)}
             <li>Whole body and club in frame, phone held still (lean it on something), about 3 m away at hip height.</li>
             <li>One swing per clip is best. Trim long clips to the swing if you can.</li>
             <li>Face-on: the camera faces your chest. Down the line: behind your hands, pointing at the target.</li>
-            <li>Phone slow-motion works: pick the slow-motion setting so the timing comes out right.</li>
+            <li>Film at normal speed. A slow-motion clip throws the timing off.</li>
           </ul>
         </div>
       </div>
@@ -540,8 +542,7 @@ table.nums tr.rough td{color:var(--muted)}
         <div class="group"><h3>Camera angle</h3><div class="chips" id="vidViewChips" role="group" aria-label="Camera angle"></div><p class="note" id="vidViewNote"></p></div>
         <div class="group"><h3>Golfer</h3><div class="chips" id="vidHandChips" role="group" aria-label="Golfer"></div></div>
         <div class="group"><h3>Compare with the ideal</h3><div class="chips" id="vidClubChips" role="group" aria-label="Club"></div></div>
-        <div class="group"><h3>Video speed</h3><div class="chips" id="vidSpeedChips" role="group" aria-label="Video speed"></div></div>
-        <div class="btnrow"><button class="btn cta" id="vidGo" type="button" aria-disabled="true" title="Choose a video first">Rebuild in 3D</button><button class="btn ghost" id="vidStop" type="button" hidden>Stop</button><button class="btn" id="vidLast" type="button" hidden>Open my last swing</button></div>
+        <div class="btnrow sep"><button class="btn cta" id="vidGo" type="button" aria-disabled="true" title="Choose a video first">Rebuild in 3D</button><button class="btn ghost" id="vidStop" type="button" hidden>Stop</button><button class="btn" id="vidLast" type="button" hidden>Open my last swing</button></div>
         <progress id="vidProg" max="1" value="0" hidden></progress>
         <div class="status" id="vidStatus" aria-live="polite"></div>
         <p class="note">Tracking takes about 10 to 60 seconds depending on your device. <button class="linkbtn" id="vidTerms" type="button">Video terms</button></p>
