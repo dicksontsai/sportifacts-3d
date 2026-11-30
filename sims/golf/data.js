@@ -212,7 +212,7 @@ export const SHAPES = [
 export const TRAJ = {
   driver: { label: 'Trajectory', note: 'With the driver you trade height and spin through tee height and ball position, not by trying to spin it.', opts: [
     { id: 'normal', name: 'Stock' },
-    { id: 'high', name: 'High launch, low spin', launch: 2.5, spin: 0.86, ball: 1.0, attack: 3, ballPos: 0.012, how: 'Tee it so half the ball sits above the crown, ball off the lead heel, tilt the spine away from the target and hit up on it (a degree or two upward). The longest drive in calm air.' },
+    { id: 'high', name: 'High launch, low spin', launch: 2.5, spin: 0.86, ball: 1.01, attack: 3, ballPos: 0.012, how: 'Tee it so half the ball sits above the crown, ball off the lead heel, tilt the spine away from the target and hit up on it (a degree or two upward). The longest carry in calm air.' }, // ball 1.01: hitting up delivers less spin loft, which passes on a little more speed (our own estimate)
     { id: 'low', name: 'Low (into the wind)', launch: -3, spin: 0.95, ball: 0.97, attack: -2, ballPos: -0.03, swingLen: 0.9, finishLen: 0.7, how: 'Tee it lower, ball an inch back, a three-quarter finish with the chest over the ball. Less height so the wind has less to work on.' }] },
   long: { label: 'Trajectory', note: 'With long clubs you cannot dial spin directly. You change height, and spin follows from the launch.', opts: [
     { id: 'normal', name: 'Stock' },
