@@ -16,6 +16,8 @@ function pointAt(pts, L, f){
   return [pts[i-1][0]+(pts[i][0]-pts[i-1][0])*u, pts[i-1][1]+(pts[i][1]-pts[i-1][1])*u];
 }
 const ease = u => u<0.5 ? 2*u*u : 1-Math.pow(-2*u+2,2)/2;
+/* up to speed over the first 30% of the way, then steady: the pace at the far end is within a fifth of the average, so a run carries on smoothly */
+const rampIn = v => v < 0.3 ? v*v/0.51 : (v - 0.15)/0.85;
 function timeline(steps){ const starts=[]; let t=0; steps.forEach(s => { starts.push(t); t += s.dur; }); return {starts, total:t}; }
 function stepAt(t){
   const n = V.steps.length; if (!n) return {i:0,u:0};
@@ -53,7 +55,13 @@ function posOf(id, i, u){
   if (!B.steps.length) return comp.bounds[0][id];
   const m = B.steps[i].moves.find(mm => mm.id === id);
   if (!m) return comp.bounds[i][id];
-  return pointAt(m.pts, m.L, ease(clamp((u - m.delay)/(1 - m.delay), 0, 1)));
+  /* a player who keeps running from one step into the next does not stop at the step line: ease in only from a standstill, ease out only to one */
+  if (m.roll === undefined) {
+    const moves = (k, now) => k >= 0 && k < B.steps.length && B.steps[k].moves.some(mm => mm.id === id && (!now || !mm.delay));
+    m.roll = (moves(i-1) && !m.delay ? 1 : 0) + (moves(i+1, true) ? 2 : 0);
+  }
+  const v = clamp((u - m.delay)/(1 - m.delay), 0, 1);
+  return pointAt(m.pts, m.L, m.roll === 3 ? v : m.roll === 1 ? 1 - rampIn(1-v) : m.roll === 2 ? rampIn(v) : ease(v));
 }
 function ballOffset(){ return [F.r*0.72, F.flip ? F.r*0.72 : -F.r*0.72]; }
 function ballStatePos(state, i, u){
