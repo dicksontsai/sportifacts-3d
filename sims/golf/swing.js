@@ -42,7 +42,7 @@ const PRE = 1.0; // seconds at address before the takeaway
 export function ballLie(setup) {
   // centre height of the ball above the ground plane at the ball
   const t = setup.terrain;
-  if (t === 'tee') return clubById(setup.club).type === 'driver' ? 0.056 : 0.03;
+  if (t === 'tee') return clubById(setup.club).type === 'driver' ? (shapingAllowed(setup) && setup.traj === 'low' ? 0.044 : 0.056) : 0.03; // a low drive is teed about half an inch lower
   return { rough: 0.012, divot: 0.006, firstcut: 0.024, gsbunker: 0.017, fwbunker: 0.02 }[t] ?? 0.0214;
 }
 
@@ -61,7 +61,7 @@ export function setupPlan(setup) {
   };
   { // intended trajectory changes the setup (ball position, swing and finish length, hands)
     const tf = shapingAllowed(setup) && trajFor(club), tr = tf && tf.opts.find(o => o.id === setup.traj);
-    if (tr && tr.id !== 'normal') { p.ballPos += tr.ballPos || 0; p.swingLen *= tr.swingLen || 1; p.finishLen *= tr.finishLen || 1; p.handsAhead += tr.handsAhead || 0; p.faceOpen += tr.faceOpen || 0; }
+    if (tr && tr.id !== 'normal') { p.ballPos += tr.ballPos || 0; p.swingLen *= tr.swingLen || 1; p.finishLen *= tr.finishLen || 1; p.handsAhead += tr.handsAhead || 0; p.faceOpen += tr.faceOpen || 0; p.gripDown += (tr.gripDown || 0) * IN; }
   }
   { // a half swing, pitch or chip has its own narrower, weight-forward setup
     const part = swingFor(setup);
@@ -237,8 +237,10 @@ export function buildSwing(setup, fig) {
       { t: t7 + Td + 3.2, ...fin },
     ];
     var impactT = t7, uTop = t4, uFin = keys[keys.length - 2].t;
+    // a shortened swing or a quiet lower body turns less than the stock note says: give the turn this setup makes
+    const sh4 = Math.round(92 * L / 5) * 5, hp4 = Math.round(44 * hq * L / 5) * 5, top4 = sh4 === 90 && hp4 === 45 ? {} : { note: `Shoulders turned about ${sh4} degrees, hips about ${hp4}. Lead arm across the chest.` };
     var marks = [
-      { t: t1, id: 'P1' }, { t: keys[2].t, id: 'P2' }, { t: keys[3].t, id: 'P3' }, { t: t4, id: 'P4' }, { t: keys[5].t, id: 'P5' },
+      { t: t1, id: 'P1' }, { t: keys[2].t, id: 'P2' }, { t: keys[3].t, id: 'P3' }, { t: t4, id: 'P4', ...top4 }, { t: keys[5].t, id: 'P5' },
       { t: keys[6].t, id: 'P6' }, { t: t7, id: 'P7' }, { t: keys[8].t, id: 'P8' }, { t: keys[9].t, id: 'P9' }, { t: keys[10].t, id: 'P10' }];
     if (P.part) {
       // Half swing, pitch, chip: the same path as the full swing, travelled only part of the way.
