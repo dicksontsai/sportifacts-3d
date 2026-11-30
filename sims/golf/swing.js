@@ -270,7 +270,7 @@ export function buildSwing(setup, fig) {
         { t: tf + 3.0, ...fin, look: 1 },
       ];
       uFin = tf;
-      marks = [{ t: t1, id: 'P1', note: pt.setup.posture + '. ' + pt.setup.weight + '.' }, { t: t4, id: 'top', label: 'Top of the backswing', note: pt.notes.top }, { t: t7, id: 'P7', note: pt.notes.P7 }, { t: tf, id: 'P10', label: 'Finish', note: pt.notes.P10 }];
+      marks = [{ t: t1, id: 'P1', note: pt.setup.posture + '. ' + (P.rigTilt > 0 ? 'The upslope puts more of the weight on the trail (downhill) foot. Lean toward the target as far as it allows' : pt.setup.weight) + '.' }, { t: t4, id: 'top', label: 'Top of the backswing', note: pt.notes.top }, { t: t7, id: 'P7', note: pt.notes.P7 }, { t: tf, id: 'P10', label: 'Finish', note: pt.notes.P10 }];
     }
   }
   // carry hold values forward for channels missing on a key
