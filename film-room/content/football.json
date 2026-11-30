@@ -1,0 +1,8918 @@
+{
+ "sport": "football",
+ "topics": {
+  "basics": [
+   {
+    "id": "downs",
+    "title": "Four downs to gain 10 yards",
+    "desc": "Every drive is a race: 10 yards in four tries, or give the ball away.",
+    "lesson": {
+     "text": "The offense gets four plays, called **downs**, to move the ball 10 yards. Make it and it earns a fresh set of four: a **first down**.\n\nOn TV, the **blue line** is where the play starts (the **line of scrimmage**) and the **yellow line** is the first-down line. The graphic \"3rd & 3\" means it's the third try and 3 yards are still needed.\n\nHere the slot receiver [[H]] runs a short out route past the yellow line and the quarterback [[QB]] hits him. That's a first down, and the count starts over.\n\nIf the offense is still short after third down, it usually **punts** (kicks the ball away) or tries a **field goal**. Going for it on fourth down and failing hands the ball to the other team right there.",
+     "board": {
+      "title": "3rd and 3: moving the chains",
+      "a": "shotgun_2x2",
+      "b": "nickel_1high",
+      "los": 45,
+      "ltg": 3,
+      "view": [
+       -10,
+       14
+      ],
+      "focus": [
+       "H"
+      ],
+      "ball": {
+       "holder": "QB"
+      },
+      "steps": [
+       {
+        "caption": "3rd and 3. The yellow line is only 3 yards away, so the defense plays tight.",
+        "dur": 1.8,
+        "moves": [
+         {
+          "id": "CBL",
+          "path": [
+           [
+            5,
+            4.5
+           ]
+          ],
+          "kind": "drop"
+         },
+         {
+          "id": "NB",
+          "path": [
+           [
+            13,
+            3.5
+           ]
+          ],
+          "kind": "drop"
+         },
+         {
+          "id": "CBR",
+          "path": [
+           [
+            46,
+            4.5
+           ]
+          ],
+          "kind": "drop"
+         }
+        ]
+       },
+       {
+        "caption": "Snap: the line blocks, the QB takes a quick drop, the slot runs a 5-yard out.",
+        "dur": 2.2,
+        "moves": [
+         {
+          "id": "LT",
+          "path": [
+           [
+            22.6,
+            -2.5
+           ]
+          ],
+          "kind": "block"
+         },
+         {
+          "id": "LG",
+          "path": [
+           [
+            24.8,
+            -2
+           ]
+          ],
+          "kind": "block"
+         },
+         {
+          "id": "C",
+          "path": [
+           [
+            26.7,
+            -1.9
+           ]
+          ],
+          "kind": "block"
+         },
+         {
+          "id": "RG",
+          "path": [
+           [
+            28.6,
+            -2
+           ]
+          ],
+          "kind": "block"
+         },
+         {
+          "id": "RT",
+          "path": [
+           [
+            30.8,
+            -2.5
+           ]
+          ],
+          "kind": "block"
+         },
+         {
+          "id": "DEL",
+          "path": [
+           [
+            21.9,
+            -1.2
+           ]
+          ],
+          "kind": "rush"
+         },
+         {
+          "id": "DTL",
+          "path": [
+           [
+            25.7,
+            -0.4
+           ]
+          ],
+          "kind": "rush"
+         },
+         {
+          "id": "DTR",
+          "path": [
+           [
+            29.2,
+            -0.4
+           ]
+          ],
+          "kind": "rush"
+         },
+         {
+          "id": "DER",
+          "path": [
+           [
+            31.7,
+            -1.2
+           ]
+          ],
+          "kind": "rush"
+         },
+         {
+          "id": "QB",
+          "path": [
+           [
+            26.7,
+            -6.5
+           ]
+          ],
+          "kind": "drop"
+         },
+         {
+          "id": "H",
+          "path": [
+           [
+            12.5,
+            3
+           ],
+           [
+            12.5,
+            5.5
+           ],
+           [
+            9,
+            5.5
+           ]
+          ],
+          "kind": "route"
+         },
+         {
+          "id": "NB",
+          "path": [
+           [
+            12.8,
+            5
+           ],
+           [
+            11,
+            6.5
+           ]
+          ],
+          "kind": "drop"
+         },
+         {
+          "id": "X",
+          "path": [
+           [
+            5,
+            12
+           ]
+          ],
+          "kind": "route"
+         },
+         {
+          "id": "CBL",
+          "path": [
+           [
+            5.5,
+            13
+           ]
+          ],
+          "kind": "drop"
+         },
+         {
+          "id": "Z",
+          "path": [
+           [
+            46,
+            6
+           ],
+           [
+            48,
+            4
+           ]
+          ],
+          "kind": "route"
+         },
+         {
+          "id": "CBR",
+          "path": [
+           [
+            47,
+            5
+           ]
+          ],
+          "kind": "drop"
+         },
+         {
+          "id": "TE",
+          "path": [
+           [
+            33,
+            5
+           ],
+           [
+            29,
+            6
+           ]
+          ],
+          "kind": "route"
+         },
+         {
+          "id": "RB",
+          "path": [
+           [
+            29.5,
+            -4
+           ]
+          ],
+          "kind": "block"
+         },
+         {
+          "id": "MIKE",
+          "path": [
+           [
+            25,
+            7
+           ]
+          ],
+          "kind": "drop"
+         },
+         {
+          "id": "WILL",
+          "path": [
+           [
+            30,
+            7
+           ]
+          ],
+          "kind": "drop"
+         }
+        ]
+       },
+       {
+        "caption": "Caught past the yellow line: first down, and a new set of four downs.",
+        "dur": 1.8,
+        "moves": [
+         {
+          "id": "H",
+          "path": [
+           [
+            6.5,
+            6.5
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "NB",
+          "path": [
+           [
+            7.5,
+            6.8
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "ball": {
+         "to": "H",
+         "at": 0.1
+        }
+       }
+      ]
+     },
+     "followups": [
+      "Why do teams punt instead of going for it?",
+      "What does a holding penalty do to the down?",
+      "Why is 3rd and long so hard?"
+     ]
+    }
+   },
+   {
+    "id": "scoring",
+    "title": "How teams score: 6, 3, 2 and 1",
+    "desc": "Touchdowns, field goals, the extra point and the two-point try.",
+    "lesson": {
+     "text": "- **Touchdown, 6 points:** carry the ball into the **end zone**, or catch it there. A runner only has to get the ball over the front edge of the goal line (the **plane**), even for an instant.\n- **The try after a touchdown:** kick it through the uprights for **1 point**, or run or pass it in again for **2**. The NFL snaps two-point tries from the 2-yard line and kicks from the 15; college and high school snap both from the 3.\n- **Field goal, 3 points:** kick it through the uprights on any down, usually fourth.\n- **Safety, 2 points:** the defense tackles the ball carrier in his own end zone, and also gets the ball back by kick.\n\nHere the running back [[RB]] follows his fullback [[FB]] and stretches the ball across the line before [[MIKE]] can stop him.",
+     "board": {
+      "title": "Goal line: breaking the plane",
+      "a": "i_form",
+      "b": "base_43",
+      "los": 97,
+      "ltg": 3,
+      "players": [
+       {
+        "id": "CBL",
+        "x": 7,
+        "y": 2.5
+       },
+       {
+        "id": "CBR",
+        "x": 46,
+        "y": 2.5
+       },
+       {
+        "id": "FS",
+        "x": 20,
+        "y": 5.5
+       },
+       {
+        "id": "SS",
+        "x": 33.5,
+        "y": 5
+       },
+       {
+        "id": "SAM",
+        "x": 33.5,
+        "y": 2.8
+       },
+       {
+        "id": "MIKE",
+        "x": 27.2,
+        "y": 3
+       },
+       {
+        "id": "WILL",
+        "x": 22.5,
+        "y": 3
+       }
+      ],
+      "view": [
+       -10,
+       12
+      ],
+      "focus": [
+       "RB"
+      ],
+      "ball": {
+       "holder": "QB"
+      },
+      "steps": [
+       {
+        "caption": "Ball on the 3. Ten yards of end zone are behind the defense, and it's packed tight.",
+        "dur": 1.8,
+        "moves": [
+         {
+          "id": "X",
+          "path": [
+           [
+            9,
+            -1
+           ]
+          ],
+          "kind": "motion"
+         }
+        ]
+       },
+       {
+        "caption": "Handoff. The line fires forward; the fullback leads into the hole.",
+        "dur": 2.0,
+        "moves": [
+         {
+          "id": "LT",
+          "path": [
+           [
+            23,
+            0.3
+           ]
+          ],
+          "kind": "block"
+         },
+         {
+          "id": "LG",
+          "path": [
+           [
+            24.9,
+            0.4
+           ]
+          ],
+          "kind": "block"
+         },
+         {
+          "id": "C",
+          "path": [
+           [
+            26.7,
+            0.4
+           ]
+          ],
+          "kind": "block"
+         },
+         {
+          "id": "RG",
+          "path": [
+           [
+            28.6,
+            0.4
+           ]
+          ],
+          "kind": "block"
+         },
+         {
+          "id": "RT",
+          "path": [
+           [
+            30.4,
+            0.3
+           ]
+          ],
+          "kind": "block"
+         },
+         {
+          "id": "TE",
+          "path": [
+           [
+            32.6,
+            0.6
+           ]
+          ],
+          "kind": "block"
+         },
+         {
+          "id": "DEL",
+          "path": [
+           [
+            22.6,
+            0.6
+           ]
+          ],
+          "kind": "rush"
+         },
+         {
+          "id": "DTL",
+          "path": [
+           [
+            25.8,
+            1
+           ]
+          ],
+          "kind": "rush"
+         },
+         {
+          "id": "DTR",
+          "path": [
+           [
+            29.3,
+            1
+           ]
+          ],
+          "kind": "rush"
+         },
+         {
+          "id": "DER",
+          "path": [
+           [
+            31.6,
+            0.9
+           ]
+          ],
+          "kind": "rush"
+         },
+         {
+          "id": "QB",
+          "path": [
+           [
+            27.5,
+            -3.5
+           ]
+          ],
+          "kind": "drop"
+         },
+         {
+          "id": "FB",
+          "path": [
+           [
+            27.6,
+            -1.5
+           ],
+           [
+            27.8,
+            1.2
+           ]
+          ],
+          "kind": "block"
+         },
+         {
+          "id": "RB",
+          "path": [
+           [
+            27.3,
+            -4
+           ],
+           [
+            27.6,
+            -2
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "MIKE",
+          "path": [
+           [
+            27.7,
+            2.4
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "WILL",
+          "path": [
+           [
+            24.5,
+            2.4
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "ball": {
+         "to": "RB",
+         "at": 0.35
+        }
+       },
+       {
+        "caption": "The back hits the gap and pushes the ball over the goal line: touchdown, 6 points.",
+        "dur": 1.8,
+        "moves": [
+         {
+          "id": "RB",
+          "path": [
+           [
+            28.6,
+            1.5
+           ],
+           [
+            29,
+            4.2
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "MIKE",
+          "path": [
+           [
+            27.2,
+            3.6
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "SAM",
+          "path": [
+           [
+            31.2,
+            3.8
+           ]
+          ],
+          "kind": "run"
+         }
+        ]
+       }
+      ]
+     },
+     "followups": [
+      "When should a team go for two?",
+      "Why is the NFL extra point kicked from the 15?",
+      "How does a safety happen?"
+     ]
+    }
+   },
+   {
+    "id": "one_play",
+    "title": "What happens on one play, snap to whistle",
+    "desc": "The huddle, the snap, the three seconds that decide it, and the whistle.",
+    "lesson": {
+     "text": "Football is a string of short plays with breaks between them.\n\n1. **Between plays** the offense picks a play and lines up before the **play clock** runs out (40 seconds in the NFL and college; often 25 in high school).\n2. **The snap:** the center [[C]] hands or tosses the ball back to the quarterback [[QB]]. Everyone moves at once.\n3. **The middle:** the linemen block, the receivers run their routes, and the QB has about **three seconds** to throw before rushers arrive.\n4. **The whistle:** the play ends when the ball carrier is tackled to the ground, runs out of bounds, scores, or a pass hits the ground.\n\nHere [[QB]] throws to [[Z]] on a curl, and [[CBR]] makes the tackle. The ball is placed where he went down, and the next play starts from there.",
+     "board": {
+      "title": "One pass play, start to finish",
+      "a": "shotgun_2x2",
+      "b": "nickel_2high",
+      "view": [
+       -12,
+       18
+      ],
+      "focus": [
+       "QB",
+       "Z"
+      ],
+      "ball": {
+       "holder": "QB"
+      },
+      "steps": [
+       {
+        "caption": "Lined up. The play clock is running; nobody may move until the snap.",
+        "dur": 1.6,
+        "moves": []
+       },
+       {
+        "caption": "Snap: the line blocks, the rushers attack, the receivers run their routes.",
+        "dur": 2.4,
+        "moves": [
+         {
+          "id": "LT",
+          "path": [
+           [
+            22.6,
+            -2.5
+           ]
+          ],
+          "kind": "block"
+         },
+         {
+          "id": "LG",
+          "path": [
+           [
+            24.8,
+            -2
+           ]
+          ],
+          "kind": "block"
+         },
+         {
+          "id": "C",
+          "path": [
+           [
+            26.7,
+            -1.9
+           ]
+          ],
+          "kind": "block"
+         },
+         {
+          "id": "RG",
+          "path": [
+           [
+            28.6,
+            -2
+           ]
+          ],
+          "kind": "block"
+         },
+         {
+          "id": "RT",
+          "path": [
+           [
+            30.8,
+            -2.5
+           ]
+          ],
+          "kind": "block"
+         },
+         {
+          "id": "DEL",
+          "path": [
+           [
+            21.9,
+            -1.2
+           ]
+          ],
+          "kind": "rush"
+         },
+         {
+          "id": "DTL",
+          "path": [
+           [
+            25.7,
+            -0.4
+           ]
+          ],
+          "kind": "rush"
+         },
+         {
+          "id": "DTR",
+          "path": [
+           [
+            29.2,
+            -0.4
+           ]
+          ],
+          "kind": "rush"
+         },
+         {
+          "id": "DER",
+          "path": [
+           [
+            31.7,
+            -1.2
+           ]
+          ],
+          "kind": "rush"
+         },
+         {
+          "id": "QB",
+          "path": [
+           [
+            26.7,
+            -7.5
+           ]
+          ],
+          "kind": "drop"
+         },
+         {
+          "id": "RB",
+          "path": [
+           [
+            29.4,
+            -4
+           ]
+          ],
+          "kind": "block"
+         },
+         {
+          "id": "Z",
+          "path": [
+           [
+            46,
+            6
+           ],
+           [
+            46.2,
+            11
+           ],
+           [
+            45,
+            10
+           ]
+          ],
+          "kind": "route"
+         },
+         {
+          "id": "CBR",
+          "path": [
+           [
+            46.5,
+            9.5
+           ]
+          ],
+          "kind": "drop"
+         },
+         {
+          "id": "X",
+          "path": [
+           [
+            5,
+            10
+           ]
+          ],
+          "kind": "route"
+         },
+         {
+          "id": "CBL",
+          "path": [
+           [
+            5.5,
+            12
+           ]
+          ],
+          "kind": "drop"
+         },
+         {
+          "id": "H",
+          "path": [
+           [
+            13,
+            6
+           ],
+           [
+            18,
+            10
+           ]
+          ],
+          "kind": "route"
+         },
+         {
+          "id": "NB",
+          "path": [
+           [
+            15,
+            8
+           ]
+          ],
+          "kind": "drop"
+         },
+         {
+          "id": "TE",
+          "path": [
+           [
+            33,
+            4
+           ],
+           [
+            37,
+            7
+           ]
+          ],
+          "kind": "route"
+         },
+         {
+          "id": "WILL",
+          "path": [
+           [
+            34,
+            8
+           ]
+          ],
+          "kind": "drop"
+         },
+         {
+          "id": "MIKE",
+          "path": [
+           [
+            24,
+            9
+           ]
+          ],
+          "kind": "drop"
+         },
+         {
+          "id": "FS",
+          "path": [
+           [
+            17,
+            16
+           ]
+          ],
+          "kind": "drop"
+         },
+         {
+          "id": "SS",
+          "path": [
+           [
+            37,
+            16
+           ]
+          ],
+          "kind": "drop"
+         }
+        ]
+       },
+       {
+        "caption": "The ball is out in under three seconds. The receiver catches it and turns upfield.",
+        "dur": 1.6,
+        "moves": [
+         {
+          "id": "Z",
+          "path": [
+           [
+            44,
+            12
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "CBR",
+          "path": [
+           [
+            45.3,
+            11.5
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "SS",
+          "path": [
+           [
+            41,
+            14
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "ball": {
+         "to": "Z",
+         "at": 0.05
+        }
+       },
+       {
+        "caption": "Tackled at the 47. Whistle. The ball is spotted there for the next play.",
+        "dur": 1.4,
+        "moves": [
+         {
+          "id": "Z",
+          "path": [
+           [
+            43.5,
+            12.5
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "CBR",
+          "path": [
+           [
+            44.2,
+            12.5
+           ]
+          ],
+          "kind": "run"
+         }
+        ]
+       }
+      ]
+     },
+     "followups": [
+      "Why do the linemen matter so much?",
+      "What does the referee's signal mean?",
+      "Why does the clock stop sometimes?"
+     ]
+    }
+   },
+   {
+    "id": "punt",
+    "title": "Fourth down: punt, kick or go for it",
+    "desc": "Why teams give the ball away on purpose, and when they don't.",
+    "lesson": {
+     "text": "On **fourth down** the offense has three choices:\n\n- **Go for it.** Gain the yards and keep the ball; fail and the other team takes over right there.\n- **Field goal.** If close enough (roughly inside the opponent's 35 in the NFL, closer in high school), kick for 3 points.\n- **Punt.** Kick the ball far downfield so the other team starts deep in its own territory. This is the safe choice when the offense is far from the goal.\n\nOn a punt, the **punter** [[P]] stands about 14 yards behind the line. The **gunners** [[X]] and [[Z]] sprint downfield to tackle the **returner** [[PR]], who can run it back or wave for a **fair catch** (no return, nobody may hit him).\n\nTeams go for it more often than they used to, because the math says a short fourth down is often worth the risk.",
+     "board": {
+      "title": "4th and 7: the punt",
+      "a": "shotgun_2x2",
+      "b": "nickel_2high",
+      "los": 30,
+      "ltg": 7,
+      "players": [
+       {
+        "id": "P",
+        "label": "P",
+        "team": "a",
+        "x": 26.7,
+        "y": -14
+       },
+       {
+        "id": "PP",
+        "label": "PP",
+        "team": "a",
+        "x": 27.5,
+        "y": -6
+       },
+       {
+        "id": "X",
+        "x": 3,
+        "y": -1
+       },
+       {
+        "id": "Z",
+        "x": 50,
+        "y": -1
+       },
+       {
+        "id": "TE",
+        "x": 32.4,
+        "y": -1.5
+       },
+       {
+        "id": "WG",
+        "label": "WG",
+        "team": "a",
+        "x": 21,
+        "y": -1.5
+       },
+       {
+        "id": "PR",
+        "label": "PR",
+        "team": "b",
+        "x": 26.7,
+        "y": 40
+       },
+       {
+        "id": "CBL",
+        "x": 4,
+        "y": 1.5
+       },
+       {
+        "id": "CBR",
+        "x": 49.3,
+        "y": 1.5
+       },
+       {
+        "id": "NB",
+        "x": 1.5,
+        "y": 2
+       },
+       {
+        "id": "FS",
+        "x": 51.5,
+        "y": 2.2
+       },
+       {
+        "id": "MIKE",
+        "x": 26.7,
+        "y": 5
+       },
+       {
+        "id": "WILL",
+        "x": 22,
+        "y": 2.5
+       }
+      ],
+      "remove": [
+       "QB",
+       "RB",
+       "H",
+       "SS"
+      ],
+      "view": [
+       -16,
+       44
+      ],
+      "focus": [
+       "P",
+       "PR"
+      ],
+      "steps": [
+       {
+        "caption": "4th and 7 at their own 30. The punter is 14 yards deep; gunners split wide.",
+        "dur": 1.8,
+        "moves": []
+       },
+       {
+        "caption": "Long snap. The line blocks briefly while the gunners fight past their blockers.",
+        "dur": 2.0,
+        "moves": [
+         {
+          "id": "P",
+          "path": [
+           [
+            26.7,
+            -13
+           ]
+          ],
+          "kind": "drop"
+         },
+         {
+          "id": "X",
+          "path": [
+           [
+            4,
+            8
+           ],
+           [
+            6,
+            16
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "Z",
+          "path": [
+           [
+            49,
+            8
+           ],
+           [
+            47,
+            16
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "CBL",
+          "path": [
+           [
+            4.5,
+            7
+           ],
+           [
+            5.5,
+            14
+           ]
+          ],
+          "kind": "block"
+         },
+         {
+          "id": "CBR",
+          "path": [
+           [
+            49,
+            7
+           ],
+           [
+            47.8,
+            14
+           ]
+          ],
+          "kind": "block"
+         },
+         {
+          "id": "NB",
+          "path": [
+           [
+            2.5,
+            8
+           ],
+           [
+            3.5,
+            13
+           ]
+          ],
+          "kind": "block"
+         },
+         {
+          "id": "FS",
+          "path": [
+           [
+            51,
+            8
+           ],
+           [
+            50,
+            13
+           ]
+          ],
+          "kind": "block"
+         },
+         {
+          "id": "DEL",
+          "path": [
+           [
+            22,
+            -0.5
+           ]
+          ],
+          "kind": "rush"
+         },
+         {
+          "id": "DTL",
+          "path": [
+           [
+            25.7,
+            -0.3
+           ]
+          ],
+          "kind": "rush"
+         },
+         {
+          "id": "DTR",
+          "path": [
+           [
+            29.3,
+            -0.3
+           ]
+          ],
+          "kind": "rush"
+         },
+         {
+          "id": "DER",
+          "path": [
+           [
+            31.6,
+            -0.5
+           ]
+          ],
+          "kind": "rush"
+         },
+         {
+          "id": "LT",
+          "path": [
+           [
+            23,
+            -2
+           ]
+          ],
+          "kind": "block"
+         },
+         {
+          "id": "RT",
+          "path": [
+           [
+            30.4,
+            -2
+           ]
+          ],
+          "kind": "block"
+         },
+         {
+          "id": "PP",
+          "path": [
+           [
+            27.5,
+            -6.5
+           ]
+          ],
+          "kind": "block"
+         }
+        ],
+        "ball": {
+         "to": "P",
+         "at": 0.2
+        }
+       },
+       {
+        "caption": "The ball flies about 45 yards. The gunners race to the returner.",
+        "dur": 2.6,
+        "moves": [
+         {
+          "id": "X",
+          "path": [
+           [
+            12,
+            28
+           ],
+           [
+            21,
+            37
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "Z",
+          "path": [
+           [
+            42,
+            28
+           ],
+           [
+            32,
+            37
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "CBL",
+          "path": [
+           [
+            11,
+            26
+           ],
+           [
+            19,
+            34
+           ]
+          ],
+          "kind": "block"
+         },
+         {
+          "id": "CBR",
+          "path": [
+           [
+            43,
+            26
+           ],
+           [
+            33.5,
+            34
+           ]
+          ],
+          "kind": "block"
+         },
+         {
+          "id": "LG",
+          "path": [
+           [
+            24,
+            14
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "C",
+          "path": [
+           [
+            27,
+            14
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "RG",
+          "path": [
+           [
+            30,
+            14
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "TE",
+          "path": [
+           [
+            35,
+            12
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "WG",
+          "path": [
+           [
+            18,
+            12
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "NB",
+          "path": [
+           [
+            10,
+            24
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "FS",
+          "path": [
+           [
+            44,
+            24
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "ball": {
+         "to": "PR",
+         "at": 0.15
+        }
+       },
+       {
+        "caption": "The returner sees the gunners closing and waves for a fair catch. Ball at their 30.",
+        "dur": 1.6,
+        "moves": [
+         {
+          "id": "X",
+          "path": [
+           [
+            24.2,
+            38.6
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "Z",
+          "path": [
+           [
+            29.6,
+            38.6
+           ]
+          ],
+          "kind": "run"
+         }
+        ]
+       }
+      ]
+     },
+     "followups": [
+      "When should a team go for it on fourth down?",
+      "What is a fair catch, exactly?",
+      "How far can a field goal be?"
+     ]
+    }
+   }
+  ],
+  "read": [
+   {
+    "id": "motion",
+    "title": "Motion: the tell for man or zone",
+    "desc": "Watch who follows the moving receiver before the snap.",
+    "lesson": {
+     "text": "Before the snap, offenses often send a receiver across the formation in **motion**. It isn't just for show. It's a question to the defense: *who's covering this guy?*\n\n- If one defender runs across with him, here the nickel [[NB]] trailing [[H]], that's a strong hint of **man coverage**.\n- If the defenders just shuffle over a step and hand him off to whoever is on that side, it's likely **zone**.\n\nThe quarterback [[QB]] reads that and picks his throw. Against man, routes that cross or run away from a trailing defender win, like the flat route [[H]] runs here.\n\nGood defenses know this and disguise it: in college and the NFL they often **bump** (pass him off) even in man coverage, so the tell isn't perfect. Only one player may be in motion at the snap, and he can't be moving toward the line.",
+     "board": {
+      "title": "Motion reveals man coverage",
+      "a": "shotgun_2x2",
+      "b": "nickel_1high",
+      "view": [
+       -10,
+       16
+      ],
+      "focus": [
+       "NB",
+       "H"
+      ],
+      "ball": {
+       "holder": "QB"
+      },
+      "steps": [
+       {
+        "caption": "The slot receiver goes in motion across the formation. Watch the nickel.",
+        "dur": 3.0,
+        "moves": [
+         {
+          "id": "H",
+          "path": [
+           [
+            18,
+            -3.2
+           ],
+           [
+            30,
+            -3.2
+           ],
+           [
+            38,
+            -2.5
+           ]
+          ],
+          "kind": "motion"
+         },
+         {
+          "id": "NB",
+          "path": [
+           [
+            20,
+            5.5
+           ],
+           [
+            31,
+            5.5
+           ],
+           [
+            37.5,
+            4.5
+           ]
+          ],
+          "kind": "run"
+         }
+        ]
+       },
+       {
+        "caption": "The nickel ran all the way across with him: that's man coverage.",
+        "dur": 1.4,
+        "moves": [
+         {
+          "id": "QB",
+          "path": [
+           [
+            26.7,
+            -5.2
+           ]
+          ],
+          "kind": "drop"
+         }
+        ]
+       },
+       {
+        "caption": "Snap: the receiver runs to the flat, and the trailing defender can't catch up.",
+        "dur": 2.3,
+        "moves": [
+         {
+          "id": "LT",
+          "path": [
+           [
+            22.6,
+            -2.5
+           ]
+          ],
+          "kind": "block"
+         },
+         {
+          "id": "LG",
+          "path": [
+           [
+            24.8,
+            -2
+           ]
+          ],
+          "kind": "block"
+         },
+         {
+          "id": "C",
+          "path": [
+           [
+            26.7,
+            -1.9
+           ]
+          ],
+          "kind": "block"
+         },
+         {
+          "id": "RG",
+          "path": [
+           [
+            28.6,
+            -2
+           ]
+          ],
+          "kind": "block"
+         },
+         {
+          "id": "RT",
+          "path": [
+           [
+            30.8,
+            -2.5
+           ]
+          ],
+          "kind": "block"
+         },
+         {
+          "id": "DEL",
+          "path": [
+           [
+            21.9,
+            -1.2
+           ]
+          ],
+          "kind": "rush"
+         },
+         {
+          "id": "DTL",
+          "path": [
+           [
+            25.7,
+            -0.4
+           ]
+          ],
+          "kind": "rush"
+         },
+         {
+          "id": "DTR",
+          "path": [
+           [
+            29.2,
+            -0.4
+           ]
+          ],
+          "kind": "rush"
+         },
+         {
+          "id": "DER",
+          "path": [
+           [
+            31.7,
+            -1.2
+           ]
+          ],
+          "kind": "rush"
+         },
+         {
+          "id": "QB",
+          "path": [
+           [
+            26.7,
+            -6.5
+           ]
+          ],
+          "kind": "drop"
+         },
+         {
+          "id": "H",
+          "path": [
+           [
+            42,
+            0
+           ],
+           [
+            49,
+            2.5
+           ]
+          ],
+          "kind": "route"
+         },
+         {
+          "id": "NB",
+          "path": [
+           [
+            40.5,
+            3
+           ],
+           [
+            46,
+            3.6
+           ]
+          ],
+          "kind": "run",
+          "delay": 0.2
+         },
+         {
+          "id": "Z",
+          "path": [
+           [
+            46.5,
+            5
+           ],
+           [
+            42,
+            9
+           ]
+          ],
+          "kind": "route"
+         },
+         {
+          "id": "CBR",
+          "path": [
+           [
+            45.5,
+            7.5
+           ],
+           [
+            42.5,
+            10.5
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "X",
+          "path": [
+           [
+            5,
+            10
+           ]
+          ],
+          "kind": "route"
+         },
+         {
+          "id": "CBL",
+          "path": [
+           [
+            5.5,
+            12
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "RB",
+          "path": [
+           [
+            24.6,
+            -4
+           ]
+          ],
+          "kind": "block"
+         },
+         {
+          "id": "TE",
+          "path": [
+           [
+            33,
+            5
+           ],
+           [
+            30,
+            9
+           ]
+          ],
+          "kind": "route"
+         },
+         {
+          "id": "SS",
+          "path": [
+           [
+            32,
+            10
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "ball": {
+         "to": "H",
+         "at": 0.6
+        }
+       }
+      ]
+     },
+     "followups": [
+      "How do defenses disguise man coverage?",
+      "What is jet motion?",
+      "Why do NFL teams use so much motion?"
+     ]
+    }
+   },
+   {
+    "id": "play_action",
+    "title": "Play-action: watch the linebackers' feet",
+    "desc": "One fake handoff pulls defenders forward and opens the space behind them.",
+    "lesson": {
+     "text": "On **play-action** the quarterback [[QB]] fakes a handoff to the running back [[RB]] before throwing. The goal is to freeze or pull forward the **linebackers**, [[MIKE]] and [[WILL]], whose job is to stop the run.\n\nThe tell is their **first two steps**. If they come forward toward the line (\"**bite**\"), the zone behind them, 10 to 18 yards downfield in the middle, is suddenly empty. That's where the **dig** or crossing route lands, like [[Z]] here.\n\nWhy it works: the offense ran that same handoff for real earlier, so linebackers who sit back get gashed. It works best for teams that run the ball well and in **second-and-short**, when the defense expects a run.\n\nWatch the linemen too: they can't drift far downfield on a pass (1 yard in the NFL, 2 in high school, 3 in college), so the fake has to sell fast.",
+     "board": {
+      "title": "Play-action: the linebackers bite",
+      "a": "singleback_12",
+      "b": "base_43",
+      "view": [
+       -11,
+       22
+      ],
+      "focus": [
+       "MIKE",
+       "WILL"
+      ],
+      "ball": {
+       "holder": "QB"
+      },
+      "steps": [
+       {
+        "caption": "The QB fakes the handoff. The line fires out like it's a run.",
+        "dur": 1.8,
+        "moves": [
+         {
+          "id": "QB",
+          "path": [
+           [
+            26.7,
+            -4.5
+           ]
+          ],
+          "kind": "drop"
+         },
+         {
+          "id": "RB",
+          "path": [
+           [
+            27.8,
+            -4.3
+           ],
+           [
+            27.8,
+            -2.8
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "LT",
+          "path": [
+           [
+            23.4,
+            -0.3
+           ]
+          ],
+          "kind": "block"
+         },
+         {
+          "id": "LG",
+          "path": [
+           [
+            25.1,
+            -0.2
+           ]
+          ],
+          "kind": "block"
+         },
+         {
+          "id": "C",
+          "path": [
+           [
+            26.7,
+            -0.3
+           ]
+          ],
+          "kind": "block"
+         },
+         {
+          "id": "RG",
+          "path": [
+           [
+            28.4,
+            -0.2
+           ]
+          ],
+          "kind": "block"
+         },
+         {
+          "id": "RT",
+          "path": [
+           [
+            30,
+            -0.3
+           ]
+          ],
+          "kind": "block"
+         },
+         {
+          "id": "TE",
+          "path": [
+           [
+            32.4,
+            -0.3
+           ]
+          ],
+          "kind": "block"
+         },
+         {
+          "id": "DEL",
+          "path": [
+           [
+            22.6,
+            0.6
+           ]
+          ],
+          "kind": "rush"
+         },
+         {
+          "id": "DTL",
+          "path": [
+           [
+            25.7,
+            0.6
+           ]
+          ],
+          "kind": "rush"
+         },
+         {
+          "id": "DTR",
+          "path": [
+           [
+            29.1,
+            0.6
+           ]
+          ],
+          "kind": "rush"
+         },
+         {
+          "id": "DER",
+          "path": [
+           [
+            31.2,
+            0.6
+           ]
+          ],
+          "kind": "rush"
+         },
+         {
+          "id": "Z",
+          "path": [
+           [
+            46.5,
+            6
+           ],
+           [
+            45.5,
+            11
+           ]
+          ],
+          "kind": "route"
+         },
+         {
+          "id": "CBR",
+          "path": [
+           [
+            46,
+            9.5
+           ]
+          ],
+          "kind": "drop"
+         },
+         {
+          "id": "X",
+          "path": [
+           [
+            6,
+            10
+           ]
+          ],
+          "kind": "route"
+         },
+         {
+          "id": "CBL",
+          "path": [
+           [
+            6.5,
+            13
+           ]
+          ],
+          "kind": "drop"
+         },
+         {
+          "id": "TE2",
+          "path": [
+           [
+            20,
+            3
+           ]
+          ],
+          "kind": "route"
+         }
+        ]
+       },
+       {
+        "caption": "The linebackers bite and step up. The space behind them empties.",
+        "dur": 2.2,
+        "moves": [
+         {
+          "id": "MIKE",
+          "path": [
+           [
+            26.4,
+            3
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "WILL",
+          "path": [
+           [
+            22.8,
+            3
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "SAM",
+          "path": [
+           [
+            32.5,
+            3.2
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "QB",
+          "path": [
+           [
+            26.7,
+            -8
+           ]
+          ],
+          "kind": "drop"
+         },
+         {
+          "id": "Z",
+          "path": [
+           [
+            41,
+            14
+           ],
+           [
+            33,
+            15
+           ]
+          ],
+          "kind": "route"
+         },
+         {
+          "id": "CBR",
+          "path": [
+           [
+            43.5,
+            13
+           ],
+           [
+            37,
+            14.5
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "FS",
+          "path": [
+           [
+            17,
+            15
+           ]
+          ],
+          "kind": "drop"
+         },
+         {
+          "id": "SS",
+          "path": [
+           [
+            36,
+            15
+           ]
+          ],
+          "kind": "drop"
+         },
+         {
+          "id": "X",
+          "path": [
+           [
+            6.5,
+            20
+           ]
+          ],
+          "kind": "route"
+         },
+         {
+          "id": "CBL",
+          "path": [
+           [
+            7,
+            21
+           ]
+          ],
+          "kind": "drop"
+         },
+         {
+          "id": "TE2",
+          "path": [
+           [
+            18,
+            4.5
+           ]
+          ],
+          "kind": "route"
+         }
+        ]
+       },
+       {
+        "caption": "The dig lands in the hole behind the linebackers for a big gain.",
+        "dur": 1.8,
+        "moves": [
+         {
+          "id": "Z",
+          "path": [
+           [
+            27,
+            15.5
+           ],
+           [
+            24,
+            16
+           ]
+          ],
+          "kind": "route"
+         },
+         {
+          "id": "CBR",
+          "path": [
+           [
+            30,
+            15.2
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "MIKE",
+          "path": [
+           [
+            26,
+            6
+           ]
+          ],
+          "kind": "drop"
+         },
+         {
+          "id": "FS",
+          "path": [
+           [
+            21,
+            17
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "ball": {
+         "to": "Z",
+         "at": 0.25
+        }
+       }
+      ]
+     },
+     "followups": [
+      "Why does play-action work even if the team can't run?",
+      "What is a bootleg?",
+      "What makes a linebacker hard to fool?"
+     ]
+    }
+   },
+   {
+    "id": "pulling_guard",
+    "title": "Follow the pulling guard to find the run",
+    "desc": "On power runs, one lineman runs sideways and shows you where the ball goes.",
+    "levels": [
+     0,
+     1
+    ],
+    "lesson": {
+     "text": "Most viewers watch the running back. Try watching the **guards** instead.\n\nOn a **power** run, the left guard [[LG]] doesn't block the man in front of him. At the snap he **pulls**: steps back and runs sideways behind his own line, then turns upfield through the hole. Wherever he turns is where the run is going, and the back [[RB]] follows right behind him.\n\nMeanwhile the other linemen block **down** (toward the middle), the fullback [[FB]] knocks the defensive end [[DER]] outward (a **kick-out** block), and the pulling guard leads up onto the linebacker [[MIKE]].\n\nDefenders read guards for the same reason: a good linebacker sees the guard pull and races to the hole. That's why offenses also run **counter**, which pulls two linemen, and fakes that pull a guard one way and run the other.",
+     "board": {
+      "title": "Power right: the guard pulls",
+      "a": "i_form",
+      "b": "base_43",
+      "view": [
+       -11,
+       14
+      ],
+      "focus": [
+       "LG",
+       "RB"
+      ],
+      "ball": {
+       "holder": "QB"
+      },
+      "steps": [
+       {
+        "caption": "Snap: the right side blocks down; the left guard pulls behind the line.",
+        "dur": 1.8,
+        "moves": [
+         {
+          "id": "LG",
+          "path": [
+           [
+            25.5,
+            -2.6
+           ],
+           [
+            29.5,
+            -2.4
+           ]
+          ],
+          "kind": "block"
+         },
+         {
+          "id": "C",
+          "path": [
+           [
+            25.6,
+            -0.4
+           ]
+          ],
+          "kind": "block"
+         },
+         {
+          "id": "RG",
+          "path": [
+           [
+            28.8,
+            0
+           ]
+          ],
+          "kind": "block"
+         },
+         {
+          "id": "RT",
+          "path": [
+           [
+            29.8,
+            0.2
+           ]
+          ],
+          "kind": "block"
+         },
+         {
+          "id": "TE",
+          "path": [
+           [
+            32.4,
+            1.6
+           ],
+           [
+            32.6,
+            3.2
+           ]
+          ],
+          "kind": "block"
+         },
+         {
+          "id": "LT",
+          "path": [
+           [
+            23.3,
+            0
+           ]
+          ],
+          "kind": "block"
+         },
+         {
+          "id": "FB",
+          "path": [
+           [
+            29.5,
+            -3
+           ],
+           [
+            31.2,
+            -0.4
+           ]
+          ],
+          "kind": "block"
+         },
+         {
+          "id": "QB",
+          "path": [
+           [
+            26.7,
+            -4
+           ]
+          ],
+          "kind": "drop"
+         },
+         {
+          "id": "RB",
+          "path": [
+           [
+            27.8,
+            -6.5
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "DTL",
+          "path": [
+           [
+            25.4,
+            1.4
+           ]
+          ],
+          "kind": "rush"
+         },
+         {
+          "id": "DTR",
+          "path": [
+           [
+            29.4,
+            1.6
+           ]
+          ],
+          "kind": "rush"
+         },
+         {
+          "id": "DER",
+          "path": [
+           [
+            31.6,
+            0.8
+           ]
+          ],
+          "kind": "rush"
+         },
+         {
+          "id": "MIKE",
+          "path": [
+           [
+            27.8,
+            4.4
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "SAM",
+          "path": [
+           [
+            33,
+            4
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "ball": {
+         "to": "RB",
+         "at": 0.7
+        }
+       },
+       {
+        "caption": "The fullback kicks the end out. The guard turns up through the hole.",
+        "dur": 1.8,
+        "moves": [
+         {
+          "id": "LG",
+          "path": [
+           [
+            31,
+            -1.2
+           ],
+           [
+            30.6,
+            1.8
+           ]
+          ],
+          "kind": "block"
+         },
+         {
+          "id": "FB",
+          "path": [
+           [
+            32.4,
+            0.2
+           ]
+          ],
+          "kind": "block"
+         },
+         {
+          "id": "DER",
+          "path": [
+           [
+            32.6,
+            0.6
+           ]
+          ],
+          "kind": "rush"
+         },
+         {
+          "id": "RB",
+          "path": [
+           [
+            29.8,
+            -3.5
+           ],
+           [
+            30.4,
+            -1
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "MIKE",
+          "path": [
+           [
+            29.4,
+            3.8
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "WILL",
+          "path": [
+           [
+            25.5,
+            4.5
+           ]
+          ],
+          "kind": "run"
+         }
+        ]
+       },
+       {
+        "caption": "The guard walls off the linebacker and the back bursts through behind him.",
+        "dur": 2.0,
+        "moves": [
+         {
+          "id": "LG",
+          "path": [
+           [
+            29.8,
+            3.4
+           ]
+          ],
+          "kind": "block"
+         },
+         {
+          "id": "MIKE",
+          "path": [
+           [
+            29.4,
+            4.4
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "RB",
+          "path": [
+           [
+            30.8,
+            2.5
+           ],
+           [
+            31,
+            8
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "SS",
+          "path": [
+           [
+            32.5,
+            9
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "FS",
+          "path": [
+           [
+            27,
+            10
+           ]
+          ],
+          "kind": "run"
+         }
+        ]
+       }
+      ]
+     },
+     "followups": [
+      "What's the difference between power and counter?",
+      "How do linebackers read guards?",
+      "Why don't all teams run power?"
+     ]
+    }
+   },
+   {
+    "id": "read_option",
+    "title": "The read option: one defender left unblocked",
+    "desc": "The offense skips blocking an end on purpose, and the QB decides off him.",
+    "levels": [
+     0
+    ],
+    "lesson": {
+     "text": "On the **read option** (or **zone read**), the offense leaves one defender **unblocked on purpose**, usually the defensive end on the back side, [[DER]].\n\nThe quarterback [[QB]] puts the ball in the running back's belly (the **mesh**) and watches that end:\n\n- If the end chases the running back [[RB]], the QB **pulls** the ball and runs where the end used to be.\n- If the end stays home to wait for the QB, he hands off and the back runs inside.\n\nEither way the end is wrong. Leaving one man unblocked frees a blocker to go up to a linebacker, so the offense wins the numbers game.\n\nIt's a staple of high school and college football, where quarterbacks run a lot. NFL teams use it less often, mainly to protect their QB from hits.",
+     "board": {
+      "title": "Zone read: the end crashes",
+      "a": "shotgun_2x2",
+      "b": "base_43",
+      "ball": {
+       "holder": "QB"
+      },
+      "view": [
+       -10,
+       14
+      ],
+      "focus": [
+       "DER",
+       "QB"
+      ],
+      "steps": [
+       {
+        "caption": "Snap: the line blocks to the left and leaves the right defensive end alone.",
+        "dur": 1.6,
+        "moves": [
+         {
+          "id": "LT",
+          "path": [
+           [
+            22.5,
+            0
+           ]
+          ],
+          "kind": "block"
+         },
+         {
+          "id": "LG",
+          "path": [
+           [
+            24.5,
+            0.2
+           ]
+          ],
+          "kind": "block"
+         },
+         {
+          "id": "C",
+          "path": [
+           [
+            25.6,
+            0.2
+           ]
+          ],
+          "kind": "block"
+         },
+         {
+          "id": "RG",
+          "path": [
+           [
+            28,
+            0.4
+           ]
+          ],
+          "kind": "block"
+         },
+         {
+          "id": "RT",
+          "path": [
+           [
+            29.4,
+            0.6
+           ]
+          ],
+          "kind": "block"
+         },
+         {
+          "id": "TE",
+          "path": [
+           [
+            32.8,
+            2.6
+           ]
+          ],
+          "kind": "block"
+         },
+         {
+          "id": "DEL",
+          "path": [
+           [
+            22,
+            1.2
+           ]
+          ],
+          "kind": "rush"
+         },
+         {
+          "id": "DTL",
+          "path": [
+           [
+            25.3,
+            1.3
+           ]
+          ],
+          "kind": "rush"
+         },
+         {
+          "id": "DTR",
+          "path": [
+           [
+            28.9,
+            1.6
+           ]
+          ],
+          "kind": "rush"
+         },
+         {
+          "id": "RB",
+          "path": [
+           [
+            27,
+            -4.6
+           ],
+           [
+            25,
+            -4
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "SAM",
+          "path": [
+           [
+            33,
+            3.5
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "MIKE",
+          "path": [
+           [
+            25.5,
+            4.5
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "WILL",
+          "path": [
+           [
+            22,
+            4
+           ]
+          ],
+          "kind": "run"
+         }
+        ]
+       },
+       {
+        "caption": "The mesh. The unblocked end crashes down hard at the running back.",
+        "dur": 1.6,
+        "moves": [
+         {
+          "id": "DER",
+          "path": [
+           [
+            29.5,
+            -1.5
+           ],
+           [
+            27.8,
+            -2.6
+           ]
+          ],
+          "kind": "rush"
+         },
+         {
+          "id": "RB",
+          "path": [
+           [
+            24,
+            -2.4
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "QB",
+          "path": [
+           [
+            26.5,
+            -4.8
+           ]
+          ],
+          "kind": "drop"
+         },
+         {
+          "id": "RG",
+          "path": [
+           [
+            27.2,
+            2.6
+           ]
+          ],
+          "kind": "block"
+         },
+         {
+          "id": "MIKE",
+          "path": [
+           [
+            26.2,
+            3.2
+           ]
+          ],
+          "kind": "run"
+         }
+        ]
+       },
+       {
+        "caption": "The QB pulls it and runs into the space the end just left.",
+        "dur": 2.1,
+        "moves": [
+         {
+          "id": "QB",
+          "path": [
+           [
+            30.5,
+            -3
+           ],
+           [
+            33,
+            1
+           ],
+           [
+            35.5,
+            8
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "RB",
+          "path": [
+           [
+            23.6,
+            1
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "DER",
+          "path": [
+           [
+            27.5,
+            -3
+           ]
+          ],
+          "kind": "rush"
+         },
+         {
+          "id": "SS",
+          "path": [
+           [
+            35.5,
+            10
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "TE",
+          "path": [
+           [
+            33.8,
+            4
+           ]
+          ],
+          "kind": "block"
+         },
+         {
+          "id": "SAM",
+          "path": [
+           [
+            33.8,
+            5
+           ]
+          ],
+          "kind": "run"
+         }
+        ]
+       }
+      ]
+     },
+     "followups": [
+      "How does a defense stop the read option?",
+      "What's the difference between read option and RPO?",
+      "Why don't NFL teams run it more?"
+     ]
+    }
+   },
+   {
+    "id": "shell",
+    "title": "Reading the shell: one safety deep or two",
+    "desc": "What the safeties show before the snap, and how they lie about it.",
+    "levels": [
+     1,
+     2
+    ],
+    "lesson": {
+     "text": "The **shell** is what the safeties show before the snap. **Two-high** (both safeties 12 to 15 yards deep) usually means Cover 2, Cover 4 (quarters) or Cover 6. **One-high** (a single safety in the middle) usually means Cover 1 or Cover 3, with an extra defender near the line for the run.\n\nQuarterbacks read this, so defenses **rotate late**: show two-high, then at the snap the [[SS]] drops down toward the line and the [[FS]] spins to the middle. A throw the QB picked against Cover 2 now goes into Cover 3. That's why analysts talk about a QB's **post-snap** read.\n\nNFL defenses disguise more than anyone and rotate on most passing downs; in college, watch for it on third down.",
+     "board": {
+      "title": "Two-high shell rotates to one-high",
+      "a": "shotgun_2x2",
+      "b": "nickel_2high",
+      "focus": [
+       "FS",
+       "SS"
+      ],
+      "notes": [
+       {
+        "x": 26.67,
+        "y": 18,
+        "text": "Two high",
+        "until": 1
+       },
+       {
+        "x": 26.67,
+        "y": 11.6,
+        "text": "One high",
+        "step": 3
+       }
+      ],
+      "zones": [
+       {
+        "shape": "rect",
+        "x": 8.9,
+        "y": 19,
+        "w": 17.4,
+        "h": 12,
+        "label": "Deep third",
+        "team": "b",
+        "step": 3
+       },
+       {
+        "shape": "rect",
+        "x": 26.67,
+        "y": 20,
+        "w": 17.4,
+        "h": 12,
+        "label": "Deep third",
+        "team": "b",
+        "step": 3
+       },
+       {
+        "shape": "rect",
+        "x": 44.4,
+        "y": 19,
+        "w": 17.4,
+        "h": 12,
+        "label": "Deep third",
+        "team": "b",
+        "step": 3
+       }
+      ],
+      "steps": [
+       {
+        "caption": "Pre-snap: both safeties deep. The QB expects Cover 2 or Cover 4.",
+        "dur": 2.2,
+        "moves": []
+       },
+       {
+        "caption": "At the snap the strong safety drops into the box and the free safety spins to the middle.",
+        "dur": 2.6,
+        "moves": [
+         {
+          "id": "SS",
+          "path": [
+           [
+            33,
+            9
+           ],
+           [
+            32,
+            7.5
+           ]
+          ],
+          "kind": "drop"
+         },
+         {
+          "id": "FS",
+          "path": [
+           [
+            22.5,
+            15
+           ],
+           [
+            26.67,
+            16
+           ]
+          ],
+          "kind": "drop"
+         },
+         {
+          "id": "CBL",
+          "path": [
+           [
+            4.6,
+            8
+           ],
+           [
+            5,
+            11
+           ]
+          ],
+          "kind": "drop"
+         },
+         {
+          "id": "CBR",
+          "path": [
+           [
+            46.4,
+            8
+           ],
+           [
+            46,
+            11
+           ]
+          ],
+          "kind": "drop"
+         },
+         {
+          "id": "QB",
+          "path": [
+           [
+            26.67,
+            -7
+           ]
+          ],
+          "kind": "drop"
+         }
+        ]
+       },
+       {
+        "caption": "Now it's one-high Cover 3. The QB has to re-read after the snap.",
+        "dur": 1.8,
+        "moves": []
+       }
+      ],
+      "ball": {
+       "holder": "QB"
+      }
+     },
+     "followups": [
+      "How do QBs spot a late rotation?",
+      "What is Cover 4 (quarters)?",
+      "Why do NFL teams play so much two-high?"
+     ]
+    }
+   },
+   {
+    "id": "sim_pressure",
+    "title": "Sim pressure: show a blitz, rush only four",
+    "desc": "Defenses show a blitz, rush only four, and drop an end into coverage.",
+    "levels": [
+     2
+    ],
+    "lesson": {
+     "text": "NFL defenses love **simulated pressure**: they crowd six defenders at the line like an all-out blitz, then rush only **four**. The twist is *which* four.\n\nHere the linebacker [[MIKE]] blitzes up the middle while the defensive end [[DER]] drops back into coverage. The offensive line set its protection for the end, so the center is left guessing and [[MIKE]] comes in free.\n\nIt gives the defense the surprise of a blitz while still keeping **seven in coverage**. The quarterback's quick **hot** throw to [[TE]] runs right into the dropping end.\n\nWhat to watch: before the snap, count bodies at the line. After the snap, look for a big defensive lineman backpedaling into coverage. That's sim pressure, and it's why NFL offensive lines and QBs spend so much time calling protections before the snap.",
+     "board": {
+      "title": "Sim pressure: the end drops",
+      "a": "shotgun_2x2",
+      "b": "nickel_2high",
+      "view": [
+       -10,
+       14
+      ],
+      "focus": [
+       "MIKE",
+       "DER"
+      ],
+      "ball": {
+       "holder": "QB"
+      },
+      "steps": [
+       {
+        "caption": "Six defenders crowd the line. The offense expects a big blitz.",
+        "dur": 1.8,
+        "moves": [
+         {
+          "id": "MIKE",
+          "path": [
+           [
+            25.8,
+            2.2
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "WILL",
+          "path": [
+           [
+            28.6,
+            2.2
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "QB",
+          "path": [
+           [
+            26.7,
+            -5.1
+           ]
+          ],
+          "kind": "drop"
+         }
+        ]
+       },
+       {
+        "caption": "Snap: Mike blitzes the middle, Will backs off, and the right end drops into coverage.",
+        "dur": 2.0,
+        "moves": [
+         {
+          "id": "LT",
+          "path": [
+           [
+            22.6,
+            -2.4
+           ]
+          ],
+          "kind": "block"
+         },
+         {
+          "id": "LG",
+          "path": [
+           [
+            24.6,
+            -2
+           ]
+          ],
+          "kind": "block"
+         },
+         {
+          "id": "C",
+          "path": [
+           [
+            27.5,
+            -2
+           ]
+          ],
+          "kind": "block"
+         },
+         {
+          "id": "RG",
+          "path": [
+           [
+            28.8,
+            -2
+           ]
+          ],
+          "kind": "block"
+         },
+         {
+          "id": "RT",
+          "path": [
+           [
+            31.6,
+            -2.5
+           ]
+          ],
+          "kind": "block"
+         },
+         {
+          "id": "RB",
+          "path": [
+           [
+            29.8,
+            -4.4
+           ]
+          ],
+          "kind": "block"
+         },
+         {
+          "id": "DEL",
+          "path": [
+           [
+            21.9,
+            -1.4
+           ]
+          ],
+          "kind": "rush"
+         },
+         {
+          "id": "DTL",
+          "path": [
+           [
+            25,
+            -0.6
+           ]
+          ],
+          "kind": "rush"
+         },
+         {
+          "id": "DTR",
+          "path": [
+           [
+            29.1,
+            -0.6
+           ]
+          ],
+          "kind": "rush"
+         },
+         {
+          "id": "MIKE",
+          "path": [
+           [
+            26,
+            -1
+           ],
+           [
+            26,
+            -2.8
+           ]
+          ],
+          "kind": "rush"
+         },
+         {
+          "id": "WILL",
+          "path": [
+           [
+            28.5,
+            5.5
+           ],
+           [
+            29.5,
+            8
+           ]
+          ],
+          "kind": "drop"
+         },
+         {
+          "id": "DER",
+          "path": [
+           [
+            33,
+            3
+           ],
+           [
+            35.5,
+            5
+           ]
+          ],
+          "kind": "drop"
+         },
+         {
+          "id": "QB",
+          "path": [
+           [
+            26.7,
+            -6.5
+           ]
+          ],
+          "kind": "drop"
+         },
+         {
+          "id": "TE",
+          "path": [
+           [
+            34,
+            2
+           ],
+           [
+            37,
+            4.5
+           ]
+          ],
+          "kind": "route"
+         },
+         {
+          "id": "H",
+          "path": [
+           [
+            13,
+            6
+           ],
+           [
+            16,
+            10
+           ]
+          ],
+          "kind": "route"
+         },
+         {
+          "id": "NB",
+          "path": [
+           [
+            14.5,
+            9
+           ]
+          ],
+          "kind": "drop"
+         },
+         {
+          "id": "X",
+          "path": [
+           [
+            5,
+            9
+           ]
+          ],
+          "kind": "route"
+         },
+         {
+          "id": "Z",
+          "path": [
+           [
+            46,
+            9
+           ]
+          ],
+          "kind": "route"
+         },
+         {
+          "id": "CBL",
+          "path": [
+           [
+            5.5,
+            11
+           ]
+          ],
+          "kind": "drop"
+         },
+         {
+          "id": "CBR",
+          "path": [
+           [
+            46.5,
+            11
+           ]
+          ],
+          "kind": "drop"
+         }
+        ]
+       },
+       {
+        "caption": "Mike is free up the middle. The hot throw to the tight end is covered by the end.",
+        "dur": 1.8,
+        "moves": [
+         {
+          "id": "MIKE",
+          "path": [
+           [
+            26.4,
+            -5.6
+           ]
+          ],
+          "kind": "rush"
+         },
+         {
+          "id": "QB",
+          "path": [
+           [
+            26.7,
+            -7
+           ]
+          ],
+          "kind": "drop"
+         },
+         {
+          "id": "DER",
+          "path": [
+           [
+            37,
+            6.2
+           ]
+          ],
+          "kind": "drop"
+         },
+         {
+          "id": "TE",
+          "path": [
+           [
+            39,
+            4
+           ]
+          ],
+          "kind": "route"
+         }
+        ]
+       }
+      ]
+     },
+     "followups": [
+      "How does a QB beat simulated pressure?",
+      "What's a creeper blitz?",
+      "Why not just blitz six?"
+     ]
+    }
+   }
+  ],
+  "roles": [
+   {
+    "id": "tackle",
+    "title": "Left tackle: guarding the quarterback's back",
+    "desc": "The kick slide, the speed rush, and the pocket.",
+    "lesson": {
+     "text": "The **left tackle** [[LT]] protects a right-handed quarterback's **blind side**, the side he can't see while throwing, so he usually faces the defense's best edge rusher [[DEL]].\n\n**His jobs:**\n- **Pass protection:** kick-slide back and out to meet the rusher, keep his hands inside on the chest, and push the rusher past the spot where the QB sets up (the **launch point**).\n- **Run blocking:** step and seal the defender in front of him, or cut off the back side on runs away.\n- **Communication:** pass off stunts with the left guard, and know when a back or tight end is helping.\n\nIf he wins, the QB can step up into a clean pocket. In the NFL left tackles are among the highest-paid players; in high school, it's usually where coaches put their best lineman.",
+     "board": {
+      "title": "Left tackle vs. speed rush",
+      "a": "shotgun_2x2",
+      "b": "nickel_2high",
+      "focus": [
+       "LT"
+      ],
+      "view": [
+       -14,
+       16
+      ],
+      "players": [
+       {
+        "id": "DEL",
+        "x": 20.8,
+        "y": 1.1
+       }
+      ],
+      "notes": [
+       {
+        "x": 31.5,
+        "y": -9.6,
+        "text": "Launch point",
+        "step": 2
+       }
+      ],
+      "steps": [
+       {
+        "caption": "Snap: the LT kick-slides back and out to meet the speed rush.",
+        "dur": 2.1,
+        "moves": [
+         {
+          "id": "DEL",
+          "path": [
+           [
+            20.4,
+            -1.2
+           ],
+           [
+            20.3,
+            -3.4
+           ]
+          ],
+          "kind": "rush"
+         },
+         {
+          "id": "LT",
+          "path": [
+           [
+            22.3,
+            -2.3
+           ],
+           [
+            21.9,
+            -3.4
+           ]
+          ],
+          "kind": "block"
+         },
+         {
+          "id": "LG",
+          "path": [
+           [
+            24.6,
+            -2
+           ]
+          ],
+          "kind": "block"
+         },
+         {
+          "id": "C",
+          "path": [
+           [
+            26.67,
+            -1.9
+           ]
+          ],
+          "kind": "block"
+         },
+         {
+          "id": "RG",
+          "path": [
+           [
+            28.7,
+            -2
+           ]
+          ],
+          "kind": "block"
+         },
+         {
+          "id": "RT",
+          "path": [
+           [
+            31,
+            -2.5
+           ]
+          ],
+          "kind": "block"
+         },
+         {
+          "id": "DTL",
+          "path": [
+           [
+            25.6,
+            -0.6
+           ]
+          ],
+          "kind": "rush"
+         },
+         {
+          "id": "DTR",
+          "path": [
+           [
+            29,
+            -0.5
+           ]
+          ],
+          "kind": "rush"
+         },
+         {
+          "id": "DER",
+          "path": [
+           [
+            31.9,
+            -0.9
+           ]
+          ],
+          "kind": "rush"
+         },
+         {
+          "id": "QB",
+          "path": [
+           [
+            26.67,
+            -7.5
+           ]
+          ],
+          "kind": "drop"
+         },
+         {
+          "id": "RB",
+          "path": [
+           [
+            29.5,
+            -4
+           ]
+          ],
+          "kind": "block"
+         },
+         {
+          "id": "TE",
+          "path": [
+           [
+            32.4,
+            -1.7
+           ]
+          ],
+          "kind": "block"
+         },
+         {
+          "id": "X",
+          "path": [
+           [
+            5,
+            7
+           ]
+          ],
+          "kind": "route"
+         },
+         {
+          "id": "CBL",
+          "path": [
+           [
+            5.5,
+            9
+           ]
+          ],
+          "kind": "drop"
+         },
+         {
+          "id": "H",
+          "path": [
+           [
+            12.5,
+            6
+           ],
+           [
+            16,
+            10
+           ]
+          ],
+          "kind": "route"
+         },
+         {
+          "id": "Z",
+          "path": [
+           [
+            46,
+            9
+           ]
+          ],
+          "kind": "route"
+         }
+        ]
+       },
+       {
+        "caption": "The rusher bends the corner; the LT rides him past the QB's launch point.",
+        "dur": 2.2,
+        "moves": [
+         {
+          "id": "DEL",
+          "path": [
+           [
+            21.2,
+            -6.2
+           ],
+           [
+            23.6,
+            -9
+           ]
+          ],
+          "kind": "rush"
+         },
+         {
+          "id": "LT",
+          "path": [
+           [
+            22.6,
+            -5.6
+           ],
+           [
+            24.7,
+            -7.9
+           ]
+          ],
+          "kind": "block"
+         },
+         {
+          "id": "QB",
+          "path": [
+           [
+            26.67,
+            -6.2
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "X",
+          "path": [
+           [
+            3.8,
+            5.6
+           ]
+          ],
+          "kind": "route"
+         },
+         {
+          "id": "CBL",
+          "path": [
+           [
+            4.6,
+            7.8
+           ]
+          ],
+          "kind": "drop"
+         }
+        ]
+       },
+       {
+        "caption": "Clean pocket: the QB steps up and throws the comeback.",
+        "dur": 1.6,
+        "moves": [],
+        "ball": {
+         "to": "X",
+         "at": 0.15
+        }
+       }
+      ],
+      "ball": {
+       "holder": "QB"
+      }
+     },
+     "followups": [
+      "Why is the left side the blind side?",
+      "What's a speed-to-power rush?",
+      "What does a right tackle do differently?"
+     ]
+    }
+   },
+   {
+    "id": "safeties_corners",
+    "title": "Safeties vs. corners: who covers what",
+    "desc": "Corners shadow the receivers; safeties protect the deep field.",
+    "levels": [
+     0,
+     1
+    ],
+    "lesson": {
+     "text": "The four players in the back of the defense are the **secondary**.\n\n- **Cornerbacks** ([[CBL]], [[CBR]]) line up across from the wide receivers near the sidelines and stay with them. They need the fastest feet on the team.\n- **Safeties** start deeper, 10 to 15 yards off the ball. They are the last line of defense: they help on deep passes and come forward to tackle on runs.\n- The **strong safety** [[SS]] lines up on the tight end's side (the \"strong\" side) and plays closer to the run. The **free safety** [[FS]] roams the deep middle.\n\nOn this deep pass, [[CBR]] runs step for step with [[Z]], and [[FS]] slides over to help over the top. When a deep ball is completed, look at the safety first: he's usually the one who was late.",
+     "board": {
+      "title": "Deep ball: corner and safety",
+      "a": "i_form",
+      "b": "base_43",
+      "view": [
+       -12,
+       30
+      ],
+      "focus": [
+       "CBR",
+       "SS"
+      ],
+      "ball": {
+       "holder": "QB"
+      },
+      "steps": [
+       {
+        "caption": "Corners on the receivers; safeties deep. The strong safety is on the tight end's side.",
+        "dur": 1.6,
+        "moves": []
+       },
+       {
+        "caption": "Play-action, then both receivers run deep. The corners turn and run with them.",
+        "dur": 2.6,
+        "moves": [
+         {
+          "id": "LT",
+          "path": [
+           [
+            22.6,
+            -2.5
+           ]
+          ],
+          "kind": "block"
+         },
+         {
+          "id": "LG",
+          "path": [
+           [
+            24.8,
+            -2
+           ]
+          ],
+          "kind": "block"
+         },
+         {
+          "id": "C",
+          "path": [
+           [
+            26.7,
+            -1.9
+           ]
+          ],
+          "kind": "block"
+         },
+         {
+          "id": "RG",
+          "path": [
+           [
+            28.6,
+            -2
+           ]
+          ],
+          "kind": "block"
+         },
+         {
+          "id": "RT",
+          "path": [
+           [
+            30.8,
+            -2.5
+           ]
+          ],
+          "kind": "block"
+         },
+         {
+          "id": "DEL",
+          "path": [
+           [
+            21.9,
+            -1.2
+           ]
+          ],
+          "kind": "rush"
+         },
+         {
+          "id": "DTL",
+          "path": [
+           [
+            25.7,
+            -0.4
+           ]
+          ],
+          "kind": "rush"
+         },
+         {
+          "id": "DTR",
+          "path": [
+           [
+            29.2,
+            -0.4
+           ]
+          ],
+          "kind": "rush"
+         },
+         {
+          "id": "DER",
+          "path": [
+           [
+            31.7,
+            -1.2
+           ]
+          ],
+          "kind": "rush"
+         },
+         {
+          "id": "QB",
+          "path": [
+           [
+            26.7,
+            -9
+           ]
+          ],
+          "kind": "drop"
+         },
+         {
+          "id": "FB",
+          "path": [
+           [
+            27.5,
+            -3.5
+           ]
+          ],
+          "kind": "block"
+         },
+         {
+          "id": "RB",
+          "path": [
+           [
+            25.5,
+            -5
+           ]
+          ],
+          "kind": "block"
+         },
+         {
+          "id": "TE",
+          "path": [
+           [
+            32.5,
+            -1.8
+           ]
+          ],
+          "kind": "block"
+         },
+         {
+          "id": "X",
+          "path": [
+           [
+            6.5,
+            8
+           ],
+           [
+            7,
+            18
+           ]
+          ],
+          "kind": "route"
+         },
+         {
+          "id": "CBL",
+          "path": [
+           [
+            7,
+            10
+           ],
+           [
+            8,
+            18
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "Z",
+          "path": [
+           [
+            46,
+            8
+           ],
+           [
+            45.5,
+            18
+           ]
+          ],
+          "kind": "route"
+         },
+         {
+          "id": "CBR",
+          "path": [
+           [
+            46.5,
+            10
+           ],
+           [
+            45,
+            17.5
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "FS",
+          "path": [
+           [
+            24,
+            15
+           ],
+           [
+            32,
+            18
+           ]
+          ],
+          "kind": "drop"
+         },
+         {
+          "id": "SS",
+          "path": [
+           [
+            35,
+            13
+           ],
+           [
+            38,
+            17
+           ]
+          ],
+          "kind": "drop"
+         },
+         {
+          "id": "MIKE",
+          "path": [
+           [
+            26.7,
+            7
+           ]
+          ],
+          "kind": "drop"
+         },
+         {
+          "id": "WILL",
+          "path": [
+           [
+            19,
+            7
+           ]
+          ],
+          "kind": "drop"
+         },
+         {
+          "id": "SAM",
+          "path": [
+           [
+            33,
+            7
+           ]
+          ],
+          "kind": "drop"
+         }
+        ]
+       },
+       {
+        "caption": "The QB throws deep. The corner stays on his hip; the safety arrives to break it up.",
+        "dur": 2.0,
+        "moves": [
+         {
+          "id": "Z",
+          "path": [
+           [
+            44,
+            27
+           ]
+          ],
+          "kind": "route"
+         },
+         {
+          "id": "CBR",
+          "path": [
+           [
+            44.5,
+            26
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "SS",
+          "path": [
+           [
+            42.5,
+            26.5
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "FS",
+          "path": [
+           [
+            37,
+            23
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "X",
+          "path": [
+           [
+            7.5,
+            25
+           ]
+          ],
+          "kind": "route"
+         },
+         {
+          "id": "CBL",
+          "path": [
+           [
+            8.5,
+            24
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "ball": {
+         "x": 43.5,
+         "y": 28,
+         "at": 0.1
+        }
+       }
+      ]
+     },
+     "followups": [
+      "What's the difference between man and zone?",
+      "What is a nickel back?",
+      "Why do safeties play so deep?"
+     ]
+    }
+   },
+   {
+    "id": "linebackers",
+    "title": "Mike, Will, Sam: the three linebackers",
+    "desc": "What each linebacker's name means, and who makes the tackle.",
+    "levels": [
+     0,
+     1
+    ],
+    "lesson": {
+     "text": "In a **4-3** defense (four linemen, three linebackers), the linebackers stand about 5 yards off the ball and are named for where they line up:\n\n- **Sam** [[SAM]]: the **strong side** linebacker, across from the tight end. Bigger, takes on blocks.\n- **Mike** [[MIKE]]: the **middle** linebacker. Calls the defense in the huddle and fills runs up the middle.\n- **Will** [[WILL]]: the **weak side** linebacker, away from the tight end. Usually the fastest, chasing runs to the sideline and covering backs.\n\nOn a run, they **read the blockers** in front of them and attack their gap. Here the toss goes away from the tight end: [[WILL]] races to the outside, [[MIKE]] flows right behind him, and [[SAM]] chases from the back side in case the runner cuts back.\n\nA **3-4** defense uses four linebackers: two inside, two outside who rush the passer.",
+     "board": {
+      "title": "Toss weak: the linebackers flow",
+      "a": "i_form",
+      "b": "base_43",
+      "view": [
+       -11,
+       13
+      ],
+      "focus": [
+       "MIKE",
+       "WILL",
+       "SAM"
+      ],
+      "ball": {
+       "holder": "QB"
+      },
+      "steps": [
+       {
+        "caption": "The Sam is on the tight end side, Mike in the middle, Will on the weak side.",
+        "dur": 1.6,
+        "moves": []
+       },
+       {
+        "caption": "Toss to the left. The line reaches left; the linebackers start to flow.",
+        "dur": 2.0,
+        "moves": [
+         {
+          "id": "QB",
+          "path": [
+           [
+            25.5,
+            -3
+           ]
+          ],
+          "kind": "drop"
+         },
+         {
+          "id": "RB",
+          "path": [
+           [
+            22,
+            -7.5
+           ],
+           [
+            17,
+            -6
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "FB",
+          "path": [
+           [
+            22,
+            -4
+           ],
+           [
+            18,
+            -1.5
+           ]
+          ],
+          "kind": "block"
+         },
+         {
+          "id": "LT",
+          "path": [
+           [
+            21.6,
+            0
+           ]
+          ],
+          "kind": "block"
+         },
+         {
+          "id": "LG",
+          "path": [
+           [
+            23.8,
+            0.2
+           ]
+          ],
+          "kind": "block"
+         },
+         {
+          "id": "C",
+          "path": [
+           [
+            25.6,
+            0.2
+           ]
+          ],
+          "kind": "block"
+         },
+         {
+          "id": "RG",
+          "path": [
+           [
+            27.6,
+            0
+           ]
+          ],
+          "kind": "block"
+         },
+         {
+          "id": "RT",
+          "path": [
+           [
+            29.4,
+            0
+           ]
+          ],
+          "kind": "block"
+         },
+         {
+          "id": "TE",
+          "path": [
+           [
+            31,
+            0.4
+           ]
+          ],
+          "kind": "block"
+         },
+         {
+          "id": "X",
+          "path": [
+           [
+            7,
+            3
+           ]
+          ],
+          "kind": "block"
+         },
+         {
+          "id": "CBL",
+          "path": [
+           [
+            8,
+            4.5
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "DEL",
+          "path": [
+           [
+            20.2,
+            0.8
+           ]
+          ],
+          "kind": "rush"
+         },
+         {
+          "id": "DTL",
+          "path": [
+           [
+            24.2,
+            1.3
+           ]
+          ],
+          "kind": "rush"
+         },
+         {
+          "id": "DTR",
+          "path": [
+           [
+            28,
+            1.3
+           ]
+          ],
+          "kind": "rush"
+         },
+         {
+          "id": "DER",
+          "path": [
+           [
+            30,
+            1
+           ]
+          ],
+          "kind": "rush"
+         },
+         {
+          "id": "WILL",
+          "path": [
+           [
+            17.5,
+            3.5
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "MIKE",
+          "path": [
+           [
+            23,
+            4
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "SAM",
+          "path": [
+           [
+            30,
+            4
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "FS",
+          "path": [
+           [
+            15,
+            9
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "ball": {
+         "to": "RB",
+         "at": 0.3
+        }
+       },
+       {
+        "caption": "Will beats the fullback to the edge and makes the tackle; Mike and Sam close in.",
+        "dur": 1.9,
+        "moves": [
+         {
+          "id": "RB",
+          "path": [
+           [
+            13.5,
+            -2.5
+           ],
+           [
+            12.5,
+            0.5
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "FB",
+          "path": [
+           [
+            15.5,
+            0.5
+           ]
+          ],
+          "kind": "block"
+         },
+         {
+          "id": "WILL",
+          "path": [
+           [
+            13.5,
+            1.2
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "MIKE",
+          "path": [
+           [
+            16,
+            2.4
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "SAM",
+          "path": [
+           [
+            23,
+            4
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "FS",
+          "path": [
+           [
+            13,
+            4
+           ]
+          ],
+          "kind": "run"
+         }
+        ]
+       }
+      ]
+     },
+     "followups": [
+      "What's the difference between a 4-3 and a 3-4?",
+      "Why does the Mike call the defense?",
+      "How do linebackers cover passes?"
+     ]
+    }
+   },
+   {
+    "id": "qb_presnap",
+    "title": "The quarterback's job before the snap",
+    "desc": "Point out the Mike, count the box, and change the play if it's wrong.",
+    "levels": [
+     1,
+     2
+    ],
+    "lesson": {
+     "text": "Much of a quarterback's work is done before the ball is snapped.\n\n1. **Get the play.** In the NFL and now big-time college, the play call comes through a speaker in his helmet, which cuts off with 15 seconds left on the play clock.\n2. **Set the protection.** He (or the center) points out the **Mike**, the linebacker the blocking scheme counts from. That tells every lineman and the back [[RB]] who to block.\n3. **Count the box.** Many plays are called as a run with a pass option. If the defense has more men near the line than he has blockers, like when [[SS]] creeps down here, he **checks** out of the run.\n4. **Read the shell.** One safety or two tells him where the throw should go.\n\nHere [[QB]] sees seven in the box against six blockers, checks to a quick slant, and hits [[X]] where [[SS]] just left.",
+     "board": {
+      "title": "Seven in the box: checking to a pass",
+      "a": "shotgun_2x2",
+      "b": "nickel_1high",
+      "view": [
+       -10,
+       16
+      ],
+      "focus": [
+       "QB",
+       "SS"
+      ],
+      "ball": {
+       "holder": "QB"
+      },
+      "steps": [
+       {
+        "caption": "Called run. The QB points out the Mike to set the blocking.",
+        "dur": 1.6,
+        "moves": [
+         {
+          "id": "QB",
+          "path": [
+           [
+            26.7,
+            -4.6
+           ]
+          ],
+          "kind": "drop"
+         }
+        ]
+       },
+       {
+        "caption": "The strong safety creeps into the box: seven defenders for six blockers.",
+        "dur": 2.0,
+        "moves": [
+         {
+          "id": "SS",
+          "path": [
+           [
+            33.5,
+            6
+           ],
+           [
+            33,
+            4.5
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "RB",
+          "path": [
+           [
+            24.8,
+            -5
+           ]
+          ],
+          "kind": "motion"
+         },
+         {
+          "id": "CBL",
+          "path": [
+           [
+            5.5,
+            8
+           ]
+          ],
+          "kind": "drop"
+         }
+        ]
+       },
+       {
+        "caption": "He checks to a quick slant. Snap, three steps, and the ball is out.",
+        "dur": 2.0,
+        "moves": [
+         {
+          "id": "LT",
+          "path": [
+           [
+            22.6,
+            -2.5
+           ]
+          ],
+          "kind": "block"
+         },
+         {
+          "id": "LG",
+          "path": [
+           [
+            24.8,
+            -2
+           ]
+          ],
+          "kind": "block"
+         },
+         {
+          "id": "C",
+          "path": [
+           [
+            26.7,
+            -1.9
+           ]
+          ],
+          "kind": "block"
+         },
+         {
+          "id": "RG",
+          "path": [
+           [
+            28.6,
+            -2
+           ]
+          ],
+          "kind": "block"
+         },
+         {
+          "id": "RT",
+          "path": [
+           [
+            30.8,
+            -2.5
+           ]
+          ],
+          "kind": "block"
+         },
+         {
+          "id": "DEL",
+          "path": [
+           [
+            21.9,
+            -1.2
+           ]
+          ],
+          "kind": "rush"
+         },
+         {
+          "id": "DTL",
+          "path": [
+           [
+            25.7,
+            -0.4
+           ]
+          ],
+          "kind": "rush"
+         },
+         {
+          "id": "DTR",
+          "path": [
+           [
+            29.2,
+            -0.4
+           ]
+          ],
+          "kind": "rush"
+         },
+         {
+          "id": "DER",
+          "path": [
+           [
+            31.7,
+            -1.2
+           ]
+          ],
+          "kind": "rush"
+         },
+         {
+          "id": "QB",
+          "path": [
+           [
+            26.7,
+            -6.5
+           ]
+          ],
+          "kind": "drop"
+         },
+         {
+          "id": "X",
+          "path": [
+           [
+            5.5,
+            2.5
+           ],
+           [
+            10,
+            6
+           ]
+          ],
+          "kind": "route"
+         },
+         {
+          "id": "CBL",
+          "path": [
+           [
+            6.5,
+            7.5
+           ],
+           [
+            8.5,
+            8
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "H",
+          "path": [
+           [
+            12.5,
+            4
+           ],
+           [
+            15,
+            8
+           ]
+          ],
+          "kind": "route"
+         },
+         {
+          "id": "NB",
+          "path": [
+           [
+            14,
+            7
+           ]
+          ],
+          "kind": "drop"
+         },
+         {
+          "id": "SS",
+          "path": [
+           [
+            33,
+            3
+           ]
+          ],
+          "kind": "rush"
+         },
+         {
+          "id": "RB",
+          "path": [
+           [
+            25,
+            -3.5
+           ]
+          ],
+          "kind": "block"
+         },
+         {
+          "id": "MIKE",
+          "path": [
+           [
+            25,
+            6
+           ]
+          ],
+          "kind": "drop"
+         },
+         {
+          "id": "Z",
+          "path": [
+           [
+            46,
+            5
+           ]
+          ],
+          "kind": "route"
+         },
+         {
+          "id": "TE",
+          "path": [
+           [
+            32.5,
+            -1.8
+           ]
+          ],
+          "kind": "block"
+         }
+        ],
+        "ball": {
+         "to": "X",
+         "at": 0.55
+        }
+       }
+      ]
+     },
+     "followups": [
+      "What does 'Mike point' mean?",
+      "How does helmet communication work?",
+      "When should a QB audible?"
+     ]
+    }
+   },
+   {
+    "id": "nickel",
+    "title": "The nickel back: a starter in all but name",
+    "desc": "NFL defenses use a fifth defensive back on most snaps. Here's his job.",
+    "levels": [
+     2
+    ],
+    "lesson": {
+     "text": "Most NFL plays use three wide receivers, so defenses answer by swapping a linebacker for a fifth defensive back: the **nickel** [[NB]] (five DBs, like five cents).\n\nNickel is now the NFL's most common defense, so he plays more snaps than the \"base\" linebacker he replaced. His job is a hybrid:\n\n- **Cover the slot receiver** [[H]], who is quicker than outside receivers and has room to cut either way.\n- **Play the run like a linebacker.** Runs and screens come right at him, and he has to beat blocks from bigger players.\n- **Blitz** from the slot, where the offense often has no one assigned to him.\n\nHere the offense runs outside to his side. [[H]] tries to block him, but [[NB]] slips inside the block and tackles [[RB]] for a short gain. A nickel who can't tackle gets picked on all game.",
+     "board": {
+      "title": "Nickel vs. the outside run",
+      "a": "shotgun_2x2",
+      "b": "nickel_2high",
+      "view": [
+       -10,
+       13
+      ],
+      "focus": [
+       "NB"
+      ],
+      "ball": {
+       "holder": "QB"
+      },
+      "steps": [
+       {
+        "caption": "Three receivers, so the defense plays nickel. He's lined up over the slot.",
+        "dur": 1.6,
+        "moves": []
+       },
+       {
+        "caption": "Snap: an outside run to his side. The slot receiver turns to block him.",
+        "dur": 1.8,
+        "moves": [
+         {
+          "id": "RB",
+          "path": [
+           [
+            25,
+            -4.8
+           ],
+           [
+            20,
+            -3.5
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "QB",
+          "path": [
+           [
+            27,
+            -5
+           ]
+          ],
+          "kind": "drop"
+         },
+         {
+          "id": "LT",
+          "path": [
+           [
+            21.5,
+            -0.3
+           ]
+          ],
+          "kind": "block"
+         },
+         {
+          "id": "LG",
+          "path": [
+           [
+            23.5,
+            0
+           ]
+          ],
+          "kind": "block"
+         },
+         {
+          "id": "C",
+          "path": [
+           [
+            25.2,
+            0
+           ]
+          ],
+          "kind": "block"
+         },
+         {
+          "id": "RG",
+          "path": [
+           [
+            27.2,
+            0
+           ]
+          ],
+          "kind": "block"
+         },
+         {
+          "id": "RT",
+          "path": [
+           [
+            29,
+            0
+           ]
+          ],
+          "kind": "block"
+         },
+         {
+          "id": "TE",
+          "path": [
+           [
+            31,
+            0.5
+           ]
+          ],
+          "kind": "block"
+         },
+         {
+          "id": "H",
+          "path": [
+           [
+            13.5,
+            2.5
+           ]
+          ],
+          "kind": "block"
+         },
+         {
+          "id": "X",
+          "path": [
+           [
+            5.5,
+            4
+           ]
+          ],
+          "kind": "block"
+         },
+         {
+          "id": "CBL",
+          "path": [
+           [
+            5.5,
+            5
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "NB",
+          "path": [
+           [
+            14,
+            3.8
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "DEL",
+          "path": [
+           [
+            20.5,
+            1
+           ]
+          ],
+          "kind": "rush"
+         },
+         {
+          "id": "DTL",
+          "path": [
+           [
+            24.2,
+            1.3
+           ]
+          ],
+          "kind": "rush"
+         },
+         {
+          "id": "DTR",
+          "path": [
+           [
+            28,
+            1.2
+           ]
+          ],
+          "kind": "rush"
+         },
+         {
+          "id": "DER",
+          "path": [
+           [
+            30,
+            1
+           ]
+          ],
+          "kind": "rush"
+         },
+         {
+          "id": "MIKE",
+          "path": [
+           [
+            22,
+            4.5
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "WILL",
+          "path": [
+           [
+            26,
+            5
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "FS",
+          "path": [
+           [
+            16,
+            10
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "ball": {
+         "to": "RB",
+         "at": 0.25
+        }
+       },
+       {
+        "caption": "He slips inside the block and tackles the back for a 2-yard gain.",
+        "dur": 1.8,
+        "moves": [
+         {
+          "id": "RB",
+          "path": [
+           [
+            17,
+            -1
+           ],
+           [
+            16.5,
+            1.5
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "NB",
+          "path": [
+           [
+            16.5,
+            3
+           ],
+           [
+            16.6,
+            2.6
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "H",
+          "path": [
+           [
+            14.5,
+            3.4
+           ]
+          ],
+          "kind": "block"
+         },
+         {
+          "id": "MIKE",
+          "path": [
+           [
+            18.5,
+            3.5
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "FS",
+          "path": [
+           [
+            16,
+            6
+           ]
+          ],
+          "kind": "run"
+         }
+        ]
+       }
+      ]
+     },
+     "followups": [
+      "What's the difference between nickel and dime?",
+      "Why do slot receivers get so open?",
+      "What is 11 personnel?"
+     ]
+    }
+   },
+   {
+    "id": "rb_protect",
+    "title": "The running back's hidden job: blitz pickup",
+    "desc": "When a linebacker blitzes, the back has to stop him or the QB gets hit.",
+    "levels": [
+     0,
+     2
+    ],
+    "lesson": {
+     "text": "On many pass plays the running back [[RB]] doesn't run a route. He stays in to **block**, and it's one of the hardest jobs on the field.\n\nThe five linemen can block five rushers. If the defense sends a sixth, like the linebacker [[WILL]] here, someone has to pick him up. The back checks his assignment at the snap, finds the blitzer, and steps up into the gap to meet him **square**: low pads, hands inside, feet wide.\n\nMiss him and the quarterback [[QB]] gets sacked. Stop him and the QB has a clean pocket with a blitzing defense short on coverage, which is how big plays happen.\n\nWatch who's on the field on third down: many backs who run well get benched on passing downs because coaches don't trust their **pass protection**. It's the first thing young backs have to learn, in high school and the NFL alike.",
+     "board": {
+      "title": "Blitz pickup",
+      "a": "shotgun_2x2",
+      "b": "nickel_1high",
+      "view": [
+       -11,
+       15
+      ],
+      "focus": [
+       "RB",
+       "WILL"
+      ],
+      "ball": {
+       "holder": "QB"
+      },
+      "steps": [
+       {
+        "caption": "The Will linebacker creeps toward the line. A blitz is coming.",
+        "dur": 1.6,
+        "moves": [
+         {
+          "id": "WILL",
+          "path": [
+           [
+            28.6,
+            3.4
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "QB",
+          "path": [
+           [
+            26.7,
+            -5.1
+           ]
+          ],
+          "kind": "drop"
+         }
+        ]
+       },
+       {
+        "caption": "Snap: the line takes the four linemen. The back steps up into the blitzer's path.",
+        "dur": 2.0,
+        "moves": [
+         {
+          "id": "LT",
+          "path": [
+           [
+            22.6,
+            -2.5
+           ]
+          ],
+          "kind": "block"
+         },
+         {
+          "id": "LG",
+          "path": [
+           [
+            24.8,
+            -2
+           ]
+          ],
+          "kind": "block"
+         },
+         {
+          "id": "C",
+          "path": [
+           [
+            26.7,
+            -1.9
+           ]
+          ],
+          "kind": "block"
+         },
+         {
+          "id": "RG",
+          "path": [
+           [
+            28.6,
+            -2
+           ]
+          ],
+          "kind": "block"
+         },
+         {
+          "id": "RT",
+          "path": [
+           [
+            30.8,
+            -2.5
+           ]
+          ],
+          "kind": "block"
+         },
+         {
+          "id": "DEL",
+          "path": [
+           [
+            21.9,
+            -1.2
+           ]
+          ],
+          "kind": "rush"
+         },
+         {
+          "id": "DTL",
+          "path": [
+           [
+            25.7,
+            -0.4
+           ]
+          ],
+          "kind": "rush"
+         },
+         {
+          "id": "DTR",
+          "path": [
+           [
+            29.2,
+            -0.4
+           ]
+          ],
+          "kind": "rush"
+         },
+         {
+          "id": "DER",
+          "path": [
+           [
+            31.7,
+            -1.2
+           ]
+          ],
+          "kind": "rush"
+         },
+         {
+          "id": "WILL",
+          "path": [
+           [
+            28.2,
+            0.5
+           ],
+           [
+            27.8,
+            -2.4
+           ]
+          ],
+          "kind": "rush"
+         },
+         {
+          "id": "RB",
+          "path": [
+           [
+            28,
+            -4.2
+           ]
+          ],
+          "kind": "block"
+         },
+         {
+          "id": "QB",
+          "path": [
+           [
+            26.7,
+            -7.5
+           ]
+          ],
+          "kind": "drop"
+         },
+         {
+          "id": "X",
+          "path": [
+           [
+            5,
+            10
+           ]
+          ],
+          "kind": "route"
+         },
+         {
+          "id": "CBL",
+          "path": [
+           [
+            5.5,
+            11
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "Z",
+          "path": [
+           [
+            46,
+            10
+           ]
+          ],
+          "kind": "route"
+         },
+         {
+          "id": "CBR",
+          "path": [
+           [
+            46.5,
+            11
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "H",
+          "path": [
+           [
+            13,
+            6
+           ],
+           [
+            17,
+            10
+           ]
+          ],
+          "kind": "route"
+         },
+         {
+          "id": "NB",
+          "path": [
+           [
+            15.5,
+            9
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "TE",
+          "path": [
+           [
+            33.5,
+            6
+           ],
+           [
+            36,
+            10
+           ]
+          ],
+          "kind": "route"
+         },
+         {
+          "id": "SS",
+          "path": [
+           [
+            36,
+            11
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "MIKE",
+          "path": [
+           [
+            25,
+            8
+           ]
+          ],
+          "kind": "drop"
+         }
+        ]
+       },
+       {
+        "caption": "He meets the blitzer square and stops him. Clean pocket; the QB throws.",
+        "dur": 1.8,
+        "moves": [
+         {
+          "id": "WILL",
+          "path": [
+           [
+            27.9,
+            -3.2
+           ]
+          ],
+          "kind": "rush"
+         },
+         {
+          "id": "RB",
+          "path": [
+           [
+            27.9,
+            -4.7
+           ]
+          ],
+          "kind": "block"
+         },
+         {
+          "id": "H",
+          "path": [
+           [
+            22,
+            13
+           ]
+          ],
+          "kind": "route"
+         },
+         {
+          "id": "NB",
+          "path": [
+           [
+            19.5,
+            12
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "ball": {
+         "to": "H",
+         "at": 0.4
+        }
+       }
+      ]
+     },
+     "followups": [
+      "What happens if the back reads the wrong blitzer?",
+      "What is a hot route?",
+      "Why do some backs only play on third down?"
+     ]
+    }
+   }
+  ],
+  "strategy": [
+   {
+    "id": "zone",
+    "title": "Inside zone: the line moves as one",
+    "desc": "The whole line steps together; the back finds the crease.",
+    "lesson": {
+     "text": "**Inside zone** is the most common run in football, from high school to the NFL. Every lineman takes the same **zone step** to the play side and blocks whoever shows up in his area, so the line moves as one unit.\n\n**Double teams** (combos) are the engine: two linemen hit a defensive tackle together, then one climbs to a linebacker. Here [[RG]] climbs to the [[MIKE]] and [[LG]] climbs to the [[WILL]].\n\nThe running back [[RB]] aims at the play-side guard and reads the first defensive lineman past the center. If it stays clean he hits it front-side; if the defense flows hard, he **cuts back** against the grain.\n\nWatch the back's patience: the good ones press the line and wait a beat for the combos to open the lane.",
+     "board": {
+      "title": "Inside zone right",
+      "a": "singleback_12",
+      "b": "base_43",
+      "focus": [
+       "RB"
+      ],
+      "view": [
+       -12,
+       16
+      ],
+      "notes": [
+       {
+        "x": 22,
+        "y": 8.6,
+        "text": "Cutback",
+        "step": 3
+       }
+      ],
+      "steps": [
+       {
+        "caption": "Snap: the whole line takes the same zone step to the right.",
+        "dur": 1.8,
+        "moves": [
+         {
+          "id": "LT",
+          "path": [
+           [
+            23.9,
+            -0.4
+           ]
+          ],
+          "kind": "block"
+         },
+         {
+          "id": "LG",
+          "path": [
+           [
+            25.3,
+            -0.3
+           ]
+          ],
+          "kind": "block"
+         },
+         {
+          "id": "C",
+          "path": [
+           [
+            26.2,
+            -0.2
+           ]
+          ],
+          "kind": "block"
+         },
+         {
+          "id": "RG",
+          "path": [
+           [
+            28.8,
+            -0.4
+           ]
+          ],
+          "kind": "block"
+         },
+         {
+          "id": "RT",
+          "path": [
+           [
+            29.9,
+            -0.3
+           ]
+          ],
+          "kind": "block"
+         },
+         {
+          "id": "TE",
+          "path": [
+           [
+            32,
+            0
+           ]
+          ],
+          "kind": "block"
+         },
+         {
+          "id": "TE2",
+          "path": [
+           [
+            22,
+            -0.3
+           ]
+          ],
+          "kind": "block"
+         },
+         {
+          "id": "DTL",
+          "path": [
+           [
+            25.8,
+            1.4
+           ]
+          ],
+          "kind": "rush"
+         },
+         {
+          "id": "DTR",
+          "path": [
+           [
+            29.4,
+            1.5
+           ]
+          ],
+          "kind": "rush"
+         },
+         {
+          "id": "DER",
+          "path": [
+           [
+            31.6,
+            1.6
+           ]
+          ],
+          "kind": "rush"
+         },
+         {
+          "id": "DEL",
+          "path": [
+           [
+            23,
+            1.3
+           ]
+          ],
+          "kind": "rush"
+         },
+         {
+          "id": "QB",
+          "path": [
+           [
+            27.6,
+            -3.6
+           ]
+          ],
+          "kind": "drop"
+         },
+         {
+          "id": "RB",
+          "path": [
+           [
+            28.2,
+            -4.6
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "MIKE",
+          "path": [
+           [
+            27.4,
+            4.2
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "WILL",
+          "path": [
+           [
+            23.6,
+            4.4
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "SAM",
+          "path": [
+           [
+            32.6,
+            3.8
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "ball": {
+         "to": "RB",
+         "at": 0.75
+        }
+       },
+       {
+        "caption": "Combos: the guards come off the double teams and climb to the linebackers.",
+        "dur": 1.9,
+        "moves": [
+         {
+          "id": "RG",
+          "path": [
+           [
+            28.6,
+            2.2
+           ],
+           [
+            28.4,
+            3.4
+           ]
+          ],
+          "kind": "block"
+         },
+         {
+          "id": "RT",
+          "path": [
+           [
+            29.6,
+            0.3
+           ]
+          ],
+          "kind": "block"
+         },
+         {
+          "id": "DTR",
+          "path": [
+           [
+            29.8,
+            1.9
+           ]
+          ],
+          "kind": "rush"
+         },
+         {
+          "id": "LG",
+          "path": [
+           [
+            24.6,
+            2.4
+           ],
+           [
+            24.2,
+            3.2
+           ]
+          ],
+          "kind": "block"
+         },
+         {
+          "id": "C",
+          "path": [
+           [
+            25.9,
+            -0.3
+           ]
+          ],
+          "kind": "block"
+         },
+         {
+          "id": "MIKE",
+          "path": [
+           [
+            28,
+            5
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "WILL",
+          "path": [
+           [
+            23.8,
+            4.8
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "RB",
+          "path": [
+           [
+            28.4,
+            -2.4
+           ]
+          ],
+          "kind": "run"
+         }
+        ]
+       },
+       {
+        "caption": "Read: the back presses the line, then cuts into the crease between the blocks.",
+        "dur": 2.2,
+        "moves": [
+         {
+          "id": "RB",
+          "path": [
+           [
+            27.2,
+            0.8
+           ],
+           [
+            26.9,
+            5
+           ],
+           [
+            26.6,
+            9
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "FS",
+          "path": [
+           [
+            23.5,
+            9
+           ],
+           [
+            25,
+            10
+           ]
+          ],
+          "kind": "drop"
+         },
+         {
+          "id": "SS",
+          "path": [
+           [
+            31,
+            8
+           ]
+          ],
+          "kind": "drop"
+         }
+        ]
+       }
+      ],
+      "ball": {
+       "holder": "QB"
+      }
+     },
+     "followups": [
+      "What's the difference between inside and outside zone?",
+      "How do defenses stop zone runs?",
+      "What is a cutback lane?"
+     ]
+    }
+   },
+   {
+    "id": "cover2",
+    "title": "Cover 2: two deep halves and the hole",
+    "desc": "Two deep safeties, corners in the flats, and the route that beats it.",
+    "lesson": {
+     "text": "**Cover 2** splits the deep field in half: each safety ([[FS]], [[SS]]) owns one **deep half**. The corners ([[CBL]], [[CBR]]) jam the outside receiver and sink into the **flat**, and the linebackers and nickel drop to hook and curl zones underneath.\n\nIt's strong against quick outside throws and keeps everything in front. The soft spots are the **hole** along the sideline between the corner and the safety, and the deep middle between the two safeties.\n\n**Smash** attacks the hole: the outside receiver runs a short hitch to hold the corner down, and the slot ([[H]]) runs a corner route over the top of him, landing before the safety can get width.\n\nYou'll see it at every level, often with a twist: the middle linebacker sprints deep down the middle to close the gap between the safeties.",
+     "board": {
+      "title": "Cover 2 vs. Smash",
+      "a": "shotgun_2x2",
+      "b": "nickel_2high",
+      "focus": [
+       "FS",
+       "SS"
+      ],
+      "zones": [
+       {
+        "shape": "rect",
+        "x": 13.3,
+        "y": 21,
+        "w": 25.5,
+        "h": 9,
+        "label": "Deep half",
+        "team": "b",
+        "step": 2
+       },
+       {
+        "shape": "rect",
+        "x": 40,
+        "y": 21,
+        "w": 25.5,
+        "h": 9,
+        "label": "Deep half",
+        "team": "b",
+        "step": 2
+       },
+       {
+        "shape": "rect",
+        "x": 6,
+        "y": 5.5,
+        "w": 11,
+        "h": 6,
+        "label": "Flat",
+        "team": "b",
+        "step": 2
+       },
+       {
+        "shape": "rect",
+        "x": 47.3,
+        "y": 5.5,
+        "w": 11,
+        "h": 6,
+        "label": "Flat",
+        "team": "b",
+        "step": 2
+       }
+      ],
+      "notes": [
+       {
+        "x": 13,
+        "y": 14.2,
+        "text": "The hole",
+        "step": 3
+       }
+      ],
+      "steps": [
+       {
+        "caption": "Pre-snap: two safeties deep, corners rolled up near the line.",
+        "dur": 1.8,
+        "moves": []
+       },
+       {
+        "caption": "Snap: corners sink to the flats, safeties split the deep field in halves.",
+        "dur": 2.4,
+        "moves": [
+         {
+          "id": "FS",
+          "path": [
+           [
+            15,
+            17
+           ],
+           [
+            13.3,
+            20
+           ]
+          ],
+          "kind": "drop"
+         },
+         {
+          "id": "SS",
+          "path": [
+           [
+            38,
+            17
+           ],
+           [
+            40,
+            20
+           ]
+          ],
+          "kind": "drop"
+         },
+         {
+          "id": "CBL",
+          "path": [
+           [
+            5.6,
+            4.6
+           ],
+           [
+            7.5,
+            5.5
+           ]
+          ],
+          "kind": "drop"
+         },
+         {
+          "id": "CBR",
+          "path": [
+           [
+            45.6,
+            4.6
+           ],
+           [
+            44.5,
+            5.5
+           ]
+          ],
+          "kind": "drop"
+         },
+         {
+          "id": "NB",
+          "path": [
+           [
+            14,
+            8
+           ],
+           [
+            15.5,
+            10
+           ]
+          ],
+          "kind": "drop"
+         },
+         {
+          "id": "MIKE",
+          "path": [
+           [
+            26.67,
+            10
+           ],
+           [
+            26.67,
+            13
+           ]
+          ],
+          "kind": "drop"
+         },
+         {
+          "id": "WILL",
+          "path": [
+           [
+            32,
+            8.5
+           ],
+           [
+            35,
+            10
+           ]
+          ],
+          "kind": "drop"
+         },
+         {
+          "id": "DEL",
+          "path": [
+           [
+            21.8,
+            -1
+           ]
+          ],
+          "kind": "rush"
+         },
+         {
+          "id": "DTL",
+          "path": [
+           [
+            25.7,
+            -0.3
+           ]
+          ],
+          "kind": "rush"
+         },
+         {
+          "id": "DTR",
+          "path": [
+           [
+            29.2,
+            -0.2
+           ]
+          ],
+          "kind": "rush"
+         },
+         {
+          "id": "DER",
+          "path": [
+           [
+            31.9,
+            -0.9
+           ]
+          ],
+          "kind": "rush"
+         },
+         {
+          "id": "LT",
+          "path": [
+           [
+            22.7,
+            -2.6
+           ]
+          ],
+          "kind": "block"
+         },
+         {
+          "id": "LG",
+          "path": [
+           [
+            24.8,
+            -1.9
+           ]
+          ],
+          "kind": "block"
+         },
+         {
+          "id": "C",
+          "path": [
+           [
+            26.67,
+            -1.8
+           ]
+          ],
+          "kind": "block"
+         },
+         {
+          "id": "RG",
+          "path": [
+           [
+            28.5,
+            -1.9
+           ]
+          ],
+          "kind": "block"
+         },
+         {
+          "id": "RT",
+          "path": [
+           [
+            30.8,
+            -2.4
+           ]
+          ],
+          "kind": "block"
+         },
+         {
+          "id": "QB",
+          "path": [
+           [
+            26.67,
+            -7
+           ]
+          ],
+          "kind": "drop"
+         },
+         {
+          "id": "RB",
+          "path": [
+           [
+            29,
+            -4.2
+           ]
+          ],
+          "kind": "block"
+         },
+         {
+          "id": "TE",
+          "path": [
+           [
+            34,
+            0.8
+           ],
+           [
+            39,
+            2.5
+           ]
+          ],
+          "kind": "route"
+         },
+         {
+          "id": "X",
+          "path": [
+           [
+            5,
+            5
+           ],
+           [
+            5.3,
+            4.2
+           ]
+          ],
+          "kind": "route"
+         },
+         {
+          "id": "H",
+          "path": [
+           [
+            12.5,
+            4
+           ],
+           [
+            11.5,
+            7
+           ]
+          ],
+          "kind": "route"
+         },
+         {
+          "id": "Z",
+          "path": [
+           [
+            46,
+            5
+           ],
+           [
+            45.6,
+            4.2
+           ]
+          ],
+          "kind": "route"
+         }
+        ]
+       },
+       {
+        "caption": "Smash: the hitch holds the corner; the corner route lands in the hole behind him.",
+        "dur": 2.4,
+        "moves": [
+         {
+          "id": "H",
+          "path": [
+           [
+            9.5,
+            12
+           ],
+           [
+            5,
+            17
+           ]
+          ],
+          "kind": "route"
+         },
+         {
+          "id": "CBL",
+          "path": [
+           [
+            7.2,
+            5.2
+           ]
+          ],
+          "kind": "drop"
+         },
+         {
+          "id": "FS",
+          "path": [
+           [
+            11.8,
+            20.6
+           ]
+          ],
+          "kind": "drop"
+         }
+        ],
+        "ball": {
+         "to": "H",
+         "at": 0.45
+        }
+       }
+      ],
+      "ball": {
+       "holder": "QB"
+      }
+     },
+     "followups": [
+      "Why would the middle linebacker run deep?",
+      "How does Cover 2 stop the run?",
+      "What beats Cover 2 down the middle?"
+     ]
+    }
+   },
+   {
+    "id": "cover3",
+    "title": "Cover 3: three deep, and four verticals vs. it",
+    "desc": "Three defenders split the deep field; four receivers going deep stress them.",
+    "levels": [
+     0,
+     1
+    ],
+    "lesson": {
+     "text": "**Cover 3** is the coverage high school and many college defenses lean on most. The two corners [[CBL]], [[CBR]] and the free safety [[FS]] each take a **deep third** of the field. Four defenders play underneath: the strong safety [[SS]] and the nickel [[NB]] take the curl and flat areas, and the linebackers take the middle.\n\nWhy defenses like it: only three players are deep, so there's an extra defender near the line to stop the run, and nothing gets thrown over their heads.\n\nThe weak spots are the **seams**, the lanes between a deep third and the middle. **Four verticals** attacks them: four receivers run deep, so three deep defenders have to cover four. The free safety can't take both inside receivers, so the QB throws to whichever seam he leaves, here [[H]].",
+     "board": {
+      "title": "Cover 3 vs. four verticals",
+      "a": "shotgun_2x2",
+      "b": "nickel_1high",
+      "zones": [
+       {
+        "shape": "rect",
+        "x": 8.9,
+        "y": 21,
+        "w": 17.4,
+        "h": 10,
+        "label": "Deep third",
+        "team": "b",
+        "step": 1,
+        "until": 2
+       },
+       {
+        "shape": "rect",
+        "x": 26.7,
+        "y": 21,
+        "w": 17.4,
+        "h": 10,
+        "label": "Deep third",
+        "team": "b",
+        "step": 1,
+        "until": 2
+       },
+       {
+        "shape": "rect",
+        "x": 44.4,
+        "y": 21,
+        "w": 17.4,
+        "h": 10,
+        "label": "Deep third",
+        "team": "b",
+        "step": 1,
+        "until": 2
+       }
+      ],
+      "notes": [
+       {
+        "x": 17,
+        "y": 29,
+        "text": "Seam",
+        "step": 3
+       }
+      ],
+      "view": [
+       -10,
+       30
+      ],
+      "focus": [
+       "FS",
+       "H"
+      ],
+      "ball": {
+       "holder": "QB"
+      },
+      "steps": [
+       {
+        "caption": "One safety deep in the middle. At the snap the corners bail into deep thirds.",
+        "dur": 2.2,
+        "moves": [
+         {
+          "id": "LT",
+          "path": [
+           [
+            22.6,
+            -2.5
+           ]
+          ],
+          "kind": "block"
+         },
+         {
+          "id": "LG",
+          "path": [
+           [
+            24.8,
+            -2
+           ]
+          ],
+          "kind": "block"
+         },
+         {
+          "id": "C",
+          "path": [
+           [
+            26.7,
+            -1.9
+           ]
+          ],
+          "kind": "block"
+         },
+         {
+          "id": "RG",
+          "path": [
+           [
+            28.6,
+            -2
+           ]
+          ],
+          "kind": "block"
+         },
+         {
+          "id": "RT",
+          "path": [
+           [
+            30.8,
+            -2.5
+           ]
+          ],
+          "kind": "block"
+         },
+         {
+          "id": "DEL",
+          "path": [
+           [
+            21.9,
+            -1.2
+           ]
+          ],
+          "kind": "rush"
+         },
+         {
+          "id": "DTL",
+          "path": [
+           [
+            25.7,
+            -0.4
+           ]
+          ],
+          "kind": "rush"
+         },
+         {
+          "id": "DTR",
+          "path": [
+           [
+            29.2,
+            -0.4
+           ]
+          ],
+          "kind": "rush"
+         },
+         {
+          "id": "DER",
+          "path": [
+           [
+            31.7,
+            -1.2
+           ]
+          ],
+          "kind": "rush"
+         },
+         {
+          "id": "CBL",
+          "path": [
+           [
+            5,
+            11
+           ],
+           [
+            8.5,
+            15
+           ]
+          ],
+          "kind": "drop"
+         },
+         {
+          "id": "CBR",
+          "path": [
+           [
+            46,
+            11
+           ],
+           [
+            44.5,
+            15
+           ]
+          ],
+          "kind": "drop"
+         },
+         {
+          "id": "FS",
+          "path": [
+           [
+            26.7,
+            17
+           ]
+          ],
+          "kind": "drop"
+         },
+         {
+          "id": "SS",
+          "path": [
+           [
+            38,
+            8
+           ],
+           [
+            41,
+            9
+           ]
+          ],
+          "kind": "drop"
+         },
+         {
+          "id": "NB",
+          "path": [
+           [
+            11.5,
+            7
+           ],
+           [
+            11,
+            8.5
+           ]
+          ],
+          "kind": "drop"
+         },
+         {
+          "id": "MIKE",
+          "path": [
+           [
+            22,
+            8.5
+           ]
+          ],
+          "kind": "drop"
+         },
+         {
+          "id": "WILL",
+          "path": [
+           [
+            31,
+            8.5
+           ]
+          ],
+          "kind": "drop"
+         },
+         {
+          "id": "QB",
+          "path": [
+           [
+            26.7,
+            -7
+           ]
+          ],
+          "kind": "drop"
+         },
+         {
+          "id": "RB",
+          "path": [
+           [
+            29.4,
+            -4
+           ]
+          ],
+          "kind": "block"
+         },
+         {
+          "id": "X",
+          "path": [
+           [
+            5,
+            8
+           ]
+          ],
+          "kind": "route"
+         },
+         {
+          "id": "H",
+          "path": [
+           [
+            13.5,
+            8
+           ]
+          ],
+          "kind": "route"
+         },
+         {
+          "id": "TE",
+          "path": [
+           [
+            33.5,
+            8
+           ]
+          ],
+          "kind": "route"
+         },
+         {
+          "id": "Z",
+          "path": [
+           [
+            46,
+            8
+           ]
+          ],
+          "kind": "route"
+         }
+        ]
+       },
+       {
+        "caption": "Four receivers go deep. Three defenders have to cover four.",
+        "dur": 2.0,
+        "moves": [
+         {
+          "id": "X",
+          "path": [
+           [
+            5.5,
+            20
+           ]
+          ],
+          "kind": "route"
+         },
+         {
+          "id": "H",
+          "path": [
+           [
+            16,
+            19
+           ]
+          ],
+          "kind": "route"
+         },
+         {
+          "id": "TE",
+          "path": [
+           [
+            36,
+            19
+           ]
+          ],
+          "kind": "route"
+         },
+         {
+          "id": "Z",
+          "path": [
+           [
+            46,
+            20
+           ]
+          ],
+          "kind": "route"
+         },
+         {
+          "id": "CBL",
+          "path": [
+           [
+            7,
+            20
+           ]
+          ],
+          "kind": "drop"
+         },
+         {
+          "id": "CBR",
+          "path": [
+           [
+            45,
+            20
+           ]
+          ],
+          "kind": "drop"
+         },
+         {
+          "id": "FS",
+          "path": [
+           [
+            29.5,
+            19.5
+           ]
+          ],
+          "kind": "drop"
+         },
+         {
+          "id": "MIKE",
+          "path": [
+           [
+            20,
+            11
+           ]
+          ],
+          "kind": "drop"
+         },
+         {
+          "id": "WILL",
+          "path": [
+           [
+            33,
+            11
+           ]
+          ],
+          "kind": "drop"
+         }
+        ]
+       },
+       {
+        "caption": "The safety leans to the tight end, so the QB hits the slot in the open seam.",
+        "dur": 1.8,
+        "moves": [
+         {
+          "id": "H",
+          "path": [
+           [
+            17,
+            25
+           ]
+          ],
+          "kind": "route"
+         },
+         {
+          "id": "FS",
+          "path": [
+           [
+            25,
+            23
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "CBL",
+          "path": [
+           [
+            9.5,
+            24
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "TE",
+          "path": [
+           [
+            37,
+            25
+           ]
+          ],
+          "kind": "route"
+         }
+        ],
+        "ball": {
+         "to": "H",
+         "at": 0.15
+        }
+       }
+      ]
+     },
+     "followups": [
+      "Why do high schools play so much Cover 3?",
+      "What's the difference between Cover 1 and Cover 3?",
+      "What other routes beat Cover 3?"
+     ]
+    }
+   },
+   {
+    "id": "rpo",
+    "title": "The RPO: one defender decides run or pass",
+    "desc": "The line blocks a run, but the QB can still throw. One read decides.",
+    "lesson": {
+     "text": "On a **run-pass option (RPO)**, the line blocks a run and the back [[RB]] takes a handoff path, but the quarterback [[QB]] watches one defender, here the nickel [[NB]], before he lets go of the ball.\n\n- If [[NB]] steps in to stop the run, he's left the space behind him. The QB pulls the ball and throws a quick slant to [[H]] in that space.\n- If [[NB]] stays back in coverage, the QB hands off and the run has one fewer defender to beat.\n\nThe defender is wrong either way. The catch: linemen are run blocking and moving forward, and on a pass they can't be far downfield. The limit is 1 yard in the NFL, 2 in high school and 3 in college. That extra room is a big reason RPOs took over college and high school offenses first.",
+     "board": {
+      "title": "RPO: reading the nickel",
+      "a": "shotgun_2x2",
+      "b": "nickel_1high",
+      "ball": {
+       "holder": "QB"
+      },
+      "notes": [
+       {
+        "x": 12.5,
+        "y": 8.4,
+        "text": "Read",
+        "until": 1
+       }
+      ],
+      "view": [
+       -9,
+       15
+      ],
+      "focus": [
+       "NB",
+       "QB"
+      ],
+      "steps": [
+       {
+        "caption": "Snap: the line run-blocks, the back takes his path, the QB eyes the nickel.",
+        "dur": 1.6,
+        "moves": [
+         {
+          "id": "LT",
+          "path": [
+           [
+            23.6,
+            0.3
+           ]
+          ],
+          "kind": "block"
+         },
+         {
+          "id": "LG",
+          "path": [
+           [
+            25.4,
+            0.4
+           ]
+          ],
+          "kind": "block"
+         },
+         {
+          "id": "C",
+          "path": [
+           [
+            27,
+            0.4
+           ]
+          ],
+          "kind": "block"
+         },
+         {
+          "id": "RG",
+          "path": [
+           [
+            28.8,
+            0.4
+           ]
+          ],
+          "kind": "block"
+         },
+         {
+          "id": "RT",
+          "path": [
+           [
+            30.6,
+            0.3
+           ]
+          ],
+          "kind": "block"
+         },
+         {
+          "id": "TE",
+          "path": [
+           [
+            33,
+            1.2
+           ]
+          ],
+          "kind": "block"
+         },
+         {
+          "id": "DEL",
+          "path": [
+           [
+            22.6,
+            1.4
+           ]
+          ],
+          "kind": "rush"
+         },
+         {
+          "id": "DTL",
+          "path": [
+           [
+            26,
+            1.5
+           ]
+          ],
+          "kind": "rush"
+         },
+         {
+          "id": "DTR",
+          "path": [
+           [
+            29.4,
+            1.5
+           ]
+          ],
+          "kind": "rush"
+         },
+         {
+          "id": "DER",
+          "path": [
+           [
+            31.8,
+            1.6
+           ]
+          ],
+          "kind": "rush"
+         },
+         {
+          "id": "RB",
+          "path": [
+           [
+            26.5,
+            -4.6
+           ],
+           [
+            25,
+            -4
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "QB",
+          "path": [
+           [
+            26.7,
+            -5.2
+           ]
+          ],
+          "kind": "drop"
+         },
+         {
+          "id": "H",
+          "path": [
+           [
+            13.5,
+            1
+           ],
+           [
+            15,
+            4
+           ]
+          ],
+          "kind": "route"
+         },
+         {
+          "id": "X",
+          "path": [
+           [
+            5,
+            4
+           ]
+          ],
+          "kind": "route"
+         },
+         {
+          "id": "CBL",
+          "path": [
+           [
+            5.5,
+            6.5
+           ]
+          ],
+          "kind": "run"
+         }
+        ]
+       },
+       {
+        "caption": "The nickel bites on the run. The QB pulls the ball and throws behind him.",
+        "dur": 1.6,
+        "moves": [
+         {
+          "id": "NB",
+          "path": [
+           [
+            16,
+            3.6
+           ],
+           [
+            19,
+            3
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "MIKE",
+          "path": [
+           [
+            25,
+            3.4
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "WILL",
+          "path": [
+           [
+            29,
+            3.6
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "H",
+          "path": [
+           [
+            17,
+            6.5
+           ]
+          ],
+          "kind": "route"
+         },
+         {
+          "id": "RB",
+          "path": [
+           [
+            24.5,
+            -1.5
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "ball": {
+         "to": "H",
+         "at": 0.6
+        }
+       },
+       {
+        "caption": "Caught in the space the nickel left. Easy 9 yards.",
+        "dur": 1.8,
+        "moves": [
+         {
+          "id": "H",
+          "path": [
+           [
+            18,
+            9.5
+           ],
+           [
+            18.5,
+            11
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "NB",
+          "path": [
+           [
+            18.5,
+            6
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "FS",
+          "path": [
+           [
+            22,
+            12.5
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "CBL",
+          "path": [
+           [
+            9,
+            9
+           ]
+          ],
+          "kind": "run"
+         }
+        ]
+       }
+      ]
+     },
+     "followups": [
+      "How do defenses stop RPOs?",
+      "Why can linemen go 3 yards downfield in college?",
+      "What's the difference between RPO and play-action?"
+     ]
+    }
+   },
+   {
+    "id": "boot",
+    "title": "Outside zone, then the bootleg off it",
+    "desc": "The whole defense flows one way; the quarterback rolls out the other way.",
+    "levels": [
+     2
+    ],
+    "lesson": {
+     "text": "Many NFL offenses build around two plays that look the same for the first second.\n\n**Outside zone:** the whole line runs sideways together and the back [[RB]] aims wide, looking for a lane to cut up. Run it enough and the linebackers [[MIKE]] and [[WILL]] learn to sprint to the side the line moves.\n\n**The bootleg:** same start, but the QB [[QB]] fakes the handoff and rolls out the **other** way, often with nobody blocking for him. The tight end [[TE2]] slips across the field on a crossing route, and the linebackers who flowed with the fake are running the wrong way.\n\nThe bootleg also moves the launch point, so the pass rush has to chase, and it gives the QB an easy run-or-throw read on the move.",
+     "board": {
+      "title": "Outside zone left, bootleg right",
+      "a": "singleback_12",
+      "b": "base_43",
+      "view": [
+       -10,
+       18
+      ],
+      "focus": [
+       "QB",
+       "TE2"
+      ],
+      "ball": {
+       "holder": "QB"
+      },
+      "steps": [
+       {
+        "caption": "Snap: the line and the back run left like outside zone. The linebackers flow.",
+        "dur": 1.8,
+        "moves": [
+         {
+          "id": "LT",
+          "path": [
+           [
+            21.5,
+            -0.5
+           ]
+          ],
+          "kind": "block"
+         },
+         {
+          "id": "LG",
+          "path": [
+           [
+            23.3,
+            -0.4
+           ]
+          ],
+          "kind": "block"
+         },
+         {
+          "id": "C",
+          "path": [
+           [
+            25.1,
+            -0.4
+           ]
+          ],
+          "kind": "block"
+         },
+         {
+          "id": "RG",
+          "path": [
+           [
+            27,
+            -0.4
+           ]
+          ],
+          "kind": "block"
+         },
+         {
+          "id": "RT",
+          "path": [
+           [
+            28.8,
+            -0.4
+           ]
+          ],
+          "kind": "block"
+         },
+         {
+          "id": "TE",
+          "path": [
+           [
+            31,
+            -0.3
+           ]
+          ],
+          "kind": "block"
+         },
+         {
+          "id": "TE2",
+          "path": [
+           [
+            22,
+            1
+           ],
+           [
+            26,
+            2.5
+           ]
+          ],
+          "kind": "route"
+         },
+         {
+          "id": "QB",
+          "path": [
+           [
+            25,
+            -4
+           ]
+          ],
+          "kind": "drop"
+         },
+         {
+          "id": "RB",
+          "path": [
+           [
+            23,
+            -6.5
+           ],
+           [
+            20.5,
+            -4
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "DEL",
+          "path": [
+           [
+            20.6,
+            0.8
+           ]
+          ],
+          "kind": "rush"
+         },
+         {
+          "id": "DTL",
+          "path": [
+           [
+            24.2,
+            1
+           ]
+          ],
+          "kind": "rush"
+         },
+         {
+          "id": "DTR",
+          "path": [
+           [
+            27.6,
+            1
+           ]
+          ],
+          "kind": "rush"
+         },
+         {
+          "id": "DER",
+          "path": [
+           [
+            30.5,
+            1
+           ]
+          ],
+          "kind": "rush"
+         },
+         {
+          "id": "MIKE",
+          "path": [
+           [
+            23,
+            4.2
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "WILL",
+          "path": [
+           [
+            19,
+            4
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "SAM",
+          "path": [
+           [
+            29.5,
+            4.2
+           ]
+          ],
+          "kind": "run"
+         }
+        ]
+       },
+       {
+        "caption": "Fake handoff. The QB keeps it and rolls right; the tight end crosses the field.",
+        "dur": 2.2,
+        "moves": [
+         {
+          "id": "QB",
+          "path": [
+           [
+            29,
+            -6
+           ],
+           [
+            35,
+            -6
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "RB",
+          "path": [
+           [
+            20,
+            -1
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "TE2",
+          "path": [
+           [
+            32,
+            4.5
+           ],
+           [
+            37,
+            6
+           ]
+          ],
+          "kind": "route"
+         },
+         {
+          "id": "Z",
+          "path": [
+           [
+            47,
+            10
+           ],
+           [
+            44,
+            15
+           ]
+          ],
+          "kind": "route"
+         },
+         {
+          "id": "CBR",
+          "path": [
+           [
+            46.5,
+            12
+           ],
+           [
+            44.5,
+            16.5
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "X",
+          "path": [
+           [
+            6,
+            14
+           ]
+          ],
+          "kind": "route"
+         },
+         {
+          "id": "CBL",
+          "path": [
+           [
+            6.5,
+            16
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "DER",
+          "path": [
+           [
+            31.5,
+            -2.5
+           ]
+          ],
+          "kind": "rush"
+         },
+         {
+          "id": "MIKE",
+          "path": [
+           [
+            21,
+            3
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "WILL",
+          "path": [
+           [
+            17.5,
+            2.5
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "SAM",
+          "path": [
+           [
+            33,
+            4
+           ]
+          ],
+          "kind": "drop"
+         },
+         {
+          "id": "SS",
+          "path": [
+           [
+            38,
+            13
+           ]
+          ],
+          "kind": "drop"
+         }
+        ]
+       },
+       {
+        "caption": "The linebackers flowed the wrong way. Easy throw to the crosser on the move.",
+        "dur": 1.8,
+        "moves": [
+         {
+          "id": "QB",
+          "path": [
+           [
+            38,
+            -5
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "TE2",
+          "path": [
+           [
+            42,
+            7
+           ]
+          ],
+          "kind": "route"
+         },
+         {
+          "id": "SAM",
+          "path": [
+           [
+            38,
+            6
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "DER",
+          "path": [
+           [
+            34.5,
+            -4.5
+           ]
+          ],
+          "kind": "rush"
+         }
+        ],
+        "ball": {
+         "to": "TE2",
+         "at": 0.35
+        }
+       }
+      ]
+     },
+     "followups": [
+      "Why do some teams run so much outside zone?",
+      "How does a defense stop the bootleg?",
+      "What is a naked bootleg?"
+     ]
+    }
+   }
+  ],
+  "rules": [
+   {
+    "id": "refs",
+    "title": "Where the NFL's seven officials stand",
+    "desc": "Seven officials, each with a key at the snap. What the field judge does.",
+    "levels": [
+     2
+    ],
+    "lesson": {
+     "text": "An NFL crew has seven officials, and each one has a **key** at the snap.\n\n- **Referee** ([[R]]): behind the backfield, watches the QB and roughing calls.\n- **Umpire** ([[U]]): in the NFL he stands in the offensive backfield; he watches the interior line for holding.\n- **Down judge** and **line judge** ([[DJ]], [[LJ]]): on the line of scrimmage at each sideline. Offside, false starts, the spot of the ball.\n- **Side judge** and **field judge** ([[SJ]], [[FJ]]): about 20 yards deep on each sideline. They take the receivers on their side: catches, pass interference, sideline calls.\n- **Back judge** ([[BJ]]): the deepest, in the middle, for deep passes and the tight end and backs.\n\nThe **field judge** also stands under the goal posts with the back judge to rule on field goals and extra points.",
+     "board": {
+      "title": "Officials on a deep pass",
+      "a": "i_form",
+      "b": "base_43",
+      "refs": true,
+      "focus": [
+       "FJ"
+      ],
+      "view": [
+       -16,
+       30
+      ],
+      "steps": [
+       {
+        "caption": "Pre-snap: seven officials, each assigned a key.",
+        "dur": 2.2,
+        "moves": []
+       },
+       {
+        "caption": "Snap: the deep officials drift back with the receivers on their side.",
+        "dur": 2.6,
+        "moves": [
+         {
+          "id": "X",
+          "path": [
+           [
+            6,
+            10
+           ],
+           [
+            6.5,
+            22
+           ]
+          ],
+          "kind": "route"
+         },
+         {
+          "id": "Z",
+          "path": [
+           [
+            46,
+            10
+           ],
+           [
+            46.5,
+            22
+           ]
+          ],
+          "kind": "route"
+         },
+         {
+          "id": "CBL",
+          "path": [
+           [
+            6.5,
+            12
+           ],
+           [
+            7.2,
+            21
+           ]
+          ],
+          "kind": "drop"
+         },
+         {
+          "id": "CBR",
+          "path": [
+           [
+            45.5,
+            12
+           ],
+           [
+            45.6,
+            21
+           ]
+          ],
+          "kind": "drop"
+         },
+         {
+          "id": "FS",
+          "path": [
+           [
+            17,
+            16
+           ]
+          ],
+          "kind": "drop"
+         },
+         {
+          "id": "SS",
+          "path": [
+           [
+            36,
+            17
+           ],
+           [
+            40,
+            20
+           ]
+          ],
+          "kind": "drop"
+         },
+         {
+          "id": "FJ",
+          "path": [
+           [
+            54.9,
+            25.5
+           ]
+          ],
+          "kind": "drop"
+         },
+         {
+          "id": "SJ",
+          "path": [
+           [
+            -1.6,
+            25.5
+           ]
+          ],
+          "kind": "drop"
+         },
+         {
+          "id": "BJ",
+          "path": [
+           [
+            26.67,
+            28.4
+           ]
+          ],
+          "kind": "drop"
+         },
+         {
+          "id": "QB",
+          "path": [
+           [
+            26.67,
+            -8
+           ]
+          ],
+          "kind": "drop"
+         },
+         {
+          "id": "FB",
+          "path": [
+           [
+            24.5,
+            -4
+           ]
+          ],
+          "kind": "block"
+         },
+         {
+          "id": "R",
+          "path": [
+           [
+            32,
+            -13
+           ]
+          ],
+          "kind": "motion"
+         }
+        ]
+       },
+       {
+        "caption": "Deep ball to his side: the field judge rules on the catch, the sideline, and interference.",
+        "dur": 2.1,
+        "moves": [
+         {
+          "id": "Z",
+          "path": [
+           [
+            47.5,
+            26.5
+           ]
+          ],
+          "kind": "route"
+         },
+         {
+          "id": "CBR",
+          "path": [
+           [
+            46.6,
+            25
+           ]
+          ],
+          "kind": "drop"
+         },
+         {
+          "id": "FJ",
+          "path": [
+           [
+            54.9,
+            26.8
+           ]
+          ],
+          "kind": "drop"
+         }
+        ],
+        "ball": {
+         "to": "Z",
+         "at": 0.1
+        }
+       }
+      ],
+      "ball": {
+       "holder": "QB"
+      }
+     },
+     "followups": [
+      "Who throws the holding flags?",
+      "How does replay review work in the NFL?",
+      "Who decides where the ball is spotted?"
+     ]
+    }
+   },
+   {
+    "id": "refs_college",
+    "title": "Eight college officials and the center judge",
+    "desc": "College adds an eighth official in the backfield. Here's who watches what.",
+    "levels": [
+     1
+    ],
+    "lesson": {
+     "text": "Major college games use **eight officials**, one more than the NFL.\n\n- **Referee** [[R]] and **center judge** [[CJ]]: both in the offensive backfield. The referee is the crew chief and watches the quarterback; the center judge, the eighth official, helps with the line, spots the ball and keeps an eye on the play clock between snaps.\n- **Umpire** [[U]]: unlike the NFL, he usually stands on the **defensive** side, about 5 to 7 yards behind the line among the linebackers, watching the interior line for holding.\n- **Linesman** [[DJ]] and **line judge** [[LJ]]: on the sidelines at the line of scrimmage, for offside and the spot.\n- **Side judge** [[SJ]], **field judge** [[FJ]] and **back judge** [[BJ]]: deep, covering receivers and long passes.\n\nWith the umpire so close to the action, watch him dodge players on runs up the middle.",
+     "board": {
+      "title": "A college crew on a pass play",
+      "a": "i_form",
+      "b": "base_43",
+      "refs": true,
+      "players": [
+       {
+        "id": "U",
+        "x": 23.6,
+        "y": 8.5
+       },
+       {
+        "id": "CJ",
+        "label": "CJ",
+        "team": "ref",
+        "x": 21.5,
+        "y": -11
+       }
+      ],
+      "view": [
+       -15,
+       30
+      ],
+      "focus": [
+       "CJ",
+       "U"
+      ],
+      "ball": {
+       "holder": "QB"
+      },
+      "steps": [
+       {
+        "caption": "Eight officials. The umpire sits behind the linebackers on the defense's side.",
+        "dur": 1.8,
+        "moves": []
+       },
+       {
+        "caption": "Snap: the umpire steps back to watch the line; the deep officials drift with receivers.",
+        "dur": 2.4,
+        "moves": [
+         {
+          "id": "LT",
+          "path": [
+           [
+            22.6,
+            -2.5
+           ]
+          ],
+          "kind": "block"
+         },
+         {
+          "id": "LG",
+          "path": [
+           [
+            24.8,
+            -2
+           ]
+          ],
+          "kind": "block"
+         },
+         {
+          "id": "C",
+          "path": [
+           [
+            26.7,
+            -1.9
+           ]
+          ],
+          "kind": "block"
+         },
+         {
+          "id": "RG",
+          "path": [
+           [
+            28.6,
+            -2
+           ]
+          ],
+          "kind": "block"
+         },
+         {
+          "id": "RT",
+          "path": [
+           [
+            30.8,
+            -2.5
+           ]
+          ],
+          "kind": "block"
+         },
+         {
+          "id": "DEL",
+          "path": [
+           [
+            21.9,
+            -1.2
+           ]
+          ],
+          "kind": "rush"
+         },
+         {
+          "id": "DTL",
+          "path": [
+           [
+            25.7,
+            -0.4
+           ]
+          ],
+          "kind": "rush"
+         },
+         {
+          "id": "DTR",
+          "path": [
+           [
+            29.2,
+            -0.4
+           ]
+          ],
+          "kind": "rush"
+         },
+         {
+          "id": "DER",
+          "path": [
+           [
+            31.7,
+            -1.2
+           ]
+          ],
+          "kind": "rush"
+         },
+         {
+          "id": "U",
+          "path": [
+           [
+            23.6,
+            9.8
+           ]
+          ],
+          "kind": "drop"
+         },
+         {
+          "id": "QB",
+          "path": [
+           [
+            26.7,
+            -8
+           ]
+          ],
+          "kind": "drop"
+         },
+         {
+          "id": "FB",
+          "path": [
+           [
+            24.5,
+            -4
+           ]
+          ],
+          "kind": "block"
+         },
+         {
+          "id": "RB",
+          "path": [
+           [
+            29,
+            -5
+           ]
+          ],
+          "kind": "block"
+         },
+         {
+          "id": "TE",
+          "path": [
+           [
+            34,
+            6
+           ],
+           [
+            30,
+            10
+           ]
+          ],
+          "kind": "route"
+         },
+         {
+          "id": "MIKE",
+          "path": [
+           [
+            27.5,
+            8
+           ]
+          ],
+          "kind": "drop"
+         },
+         {
+          "id": "X",
+          "path": [
+           [
+            6,
+            10
+           ],
+           [
+            6,
+            18
+           ]
+          ],
+          "kind": "route"
+         },
+         {
+          "id": "CBL",
+          "path": [
+           [
+            6.5,
+            12
+           ],
+           [
+            8,
+            17
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "Z",
+          "path": [
+           [
+            46,
+            8
+           ],
+           [
+            44,
+            12
+           ]
+          ],
+          "kind": "route"
+         },
+         {
+          "id": "CBR",
+          "path": [
+           [
+            45.5,
+            10
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "SJ",
+          "path": [
+           [
+            -1.6,
+            22
+           ]
+          ],
+          "kind": "drop"
+         },
+         {
+          "id": "FJ",
+          "path": [
+           [
+            54.9,
+            22
+           ]
+          ],
+          "kind": "drop"
+         },
+         {
+          "id": "BJ",
+          "path": [
+           [
+            26.7,
+            27
+           ]
+          ],
+          "kind": "drop"
+         },
+         {
+          "id": "R",
+          "path": [
+           [
+            32,
+            -13
+           ]
+          ],
+          "kind": "motion"
+         },
+         {
+          "id": "CJ",
+          "path": [
+           [
+            21,
+            -12.5
+           ]
+          ],
+          "kind": "motion"
+         }
+        ]
+       },
+       {
+        "caption": "Pass to the tight end in the middle: the umpire and back judge rule on the catch.",
+        "dur": 1.8,
+        "moves": [
+         {
+          "id": "TE",
+          "path": [
+           [
+            27,
+            12
+           ]
+          ],
+          "kind": "route"
+         },
+         {
+          "id": "MIKE",
+          "path": [
+           [
+            27.5,
+            10.3
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "U",
+          "path": [
+           [
+            23.5,
+            8.5
+           ]
+          ],
+          "kind": "drop"
+         }
+        ],
+        "ball": {
+         "to": "TE",
+         "at": 0.2
+        }
+       }
+      ]
+     },
+     "followups": [
+      "Why does college use an extra official?",
+      "How is college replay different?",
+      "What does the umpire watch?"
+     ]
+    }
+   },
+   {
+    "id": "refs_hs",
+    "title": "High school crews: usually five officials",
+    "desc": "Five officials cover the whole field. Who watches what.",
+    "levels": [
+     0
+    ],
+    "lesson": {
+     "text": "Most varsity high school games use a **five-official crew** (some states use six or seven).\n\n- **Referee** [[R]]: behind the offensive backfield, the crew chief. He watches the quarterback and announces penalties.\n- **Umpire** [[U]]: on the defensive side, about 5 to 7 yards off the ball, watching the linemen for holding and illegal blocks.\n- **Linesman** [[HL]] and **line judge** [[LJ]]: one on each sideline, on the line of scrimmage. They watch for offside and false starts, mark the spot, and run downfield with receivers on their side. The linesman also runs the **chain crew**.\n- **Back judge** [[BJ]]: deep in the middle, for long passes and the play clock.\n\nWith no side or field judges, the sideline officials cover a lot of ground. On this deep pass, [[HL]] has to sprint downfield to rule on the catch.",
+     "board": {
+      "title": "A five-person crew on a deep pass",
+      "a": "i_form",
+      "b": "base_43",
+      "refs": true,
+      "players": [
+       {
+        "id": "U",
+        "x": 23.6,
+        "y": 7.5
+       },
+       {
+        "id": "R",
+        "x": 31,
+        "y": -10
+       },
+       {
+        "id": "HL",
+        "label": "H",
+        "team": "ref",
+        "x": -1.6,
+        "y": 0
+       },
+       {
+        "id": "BJ",
+        "x": 26.7,
+        "y": 20
+       }
+      ],
+      "remove": [
+       "DJ",
+       "SJ",
+       "FJ"
+      ],
+      "view": [
+       -14,
+       30
+      ],
+      "focus": [
+       "HL"
+      ],
+      "ball": {
+       "holder": "QB"
+      },
+      "steps": [
+       {
+        "caption": "Five officials: two on the line, the referee behind, umpire and back judge on defense.",
+        "dur": 1.8,
+        "moves": []
+       },
+       {
+        "caption": "Snap: deep pass to the left. The linesman leaves the line and runs with the play.",
+        "dur": 2.4,
+        "moves": [
+         {
+          "id": "LT",
+          "path": [
+           [
+            22.6,
+            -2.5
+           ]
+          ],
+          "kind": "block"
+         },
+         {
+          "id": "LG",
+          "path": [
+           [
+            24.8,
+            -2
+           ]
+          ],
+          "kind": "block"
+         },
+         {
+          "id": "C",
+          "path": [
+           [
+            26.7,
+            -1.9
+           ]
+          ],
+          "kind": "block"
+         },
+         {
+          "id": "RG",
+          "path": [
+           [
+            28.6,
+            -2
+           ]
+          ],
+          "kind": "block"
+         },
+         {
+          "id": "RT",
+          "path": [
+           [
+            30.8,
+            -2.5
+           ]
+          ],
+          "kind": "block"
+         },
+         {
+          "id": "DEL",
+          "path": [
+           [
+            21.9,
+            -1.2
+           ]
+          ],
+          "kind": "rush"
+         },
+         {
+          "id": "DTL",
+          "path": [
+           [
+            25.7,
+            -0.4
+           ]
+          ],
+          "kind": "rush"
+         },
+         {
+          "id": "DTR",
+          "path": [
+           [
+            29.2,
+            -0.4
+           ]
+          ],
+          "kind": "rush"
+         },
+         {
+          "id": "DER",
+          "path": [
+           [
+            31.7,
+            -1.2
+           ]
+          ],
+          "kind": "rush"
+         },
+         {
+          "id": "QB",
+          "path": [
+           [
+            26.7,
+            -8
+           ]
+          ],
+          "kind": "drop"
+         },
+         {
+          "id": "FB",
+          "path": [
+           [
+            24.5,
+            -4
+           ]
+          ],
+          "kind": "block"
+         },
+         {
+          "id": "RB",
+          "path": [
+           [
+            29,
+            -5
+           ]
+          ],
+          "kind": "block"
+         },
+         {
+          "id": "X",
+          "path": [
+           [
+            6,
+            10
+           ],
+           [
+            6.5,
+            20
+           ]
+          ],
+          "kind": "route"
+         },
+         {
+          "id": "CBL",
+          "path": [
+           [
+            6.5,
+            12
+           ],
+           [
+            7.3,
+            20
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "Z",
+          "path": [
+           [
+            46,
+            10
+           ]
+          ],
+          "kind": "route"
+         },
+         {
+          "id": "CBR",
+          "path": [
+           [
+            46,
+            12
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "FS",
+          "path": [
+           [
+            15,
+            16
+           ]
+          ],
+          "kind": "drop"
+         },
+         {
+          "id": "HL",
+          "path": [
+           [
+            -1.6,
+            8
+           ],
+           [
+            -1.6,
+            16
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "BJ",
+          "path": [
+           [
+            22,
+            24
+           ]
+          ],
+          "kind": "drop"
+         },
+         {
+          "id": "U",
+          "path": [
+           [
+            23,
+            9
+           ]
+          ],
+          "kind": "drop"
+         },
+         {
+          "id": "R",
+          "path": [
+           [
+            32,
+            -12
+           ]
+          ],
+          "kind": "motion"
+         }
+        ]
+       },
+       {
+        "caption": "The catch at the sideline: the linesman rules on the feet; the back judge helps.",
+        "dur": 2.0,
+        "moves": [
+         {
+          "id": "X",
+          "path": [
+           [
+            4.5,
+            27
+           ]
+          ],
+          "kind": "route"
+         },
+         {
+          "id": "CBL",
+          "path": [
+           [
+            5.5,
+            26
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "FS",
+          "path": [
+           [
+            9,
+            24
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "HL",
+          "path": [
+           [
+            -1.6,
+            26
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "BJ",
+          "path": [
+           [
+            15,
+            27
+           ]
+          ],
+          "kind": "drop"
+         }
+        ],
+        "ball": {
+         "to": "X",
+         "at": 0.15
+        }
+       }
+      ]
+     },
+     "followups": [
+      "Why do high school crews have only five?",
+      "Who keeps the play clock in high school?",
+      "What does the linesman do with the chains?"
+     ]
+    }
+   },
+   {
+    "id": "catch",
+    "title": "One foot or two: what counts as a catch",
+    "desc": "Two feet in the NFL, one foot in college and high school.",
+    "lesson": {
+     "text": "A catch needs three things: **control** of the ball, **inbounds**, and holding it long enough.\n\n- **NFL:** the receiver must get **two feet** (or a knee or other body part) down inbounds with control, and keep control long enough to make a **football move**, like a third step or reaching the ball forward. If he's going to the ground, he must hold it through contact with the ground.\n- **College and high school:** **one foot** inbounds with control is enough.\n\nThat's why sideline catches look so different on Saturday and Sunday. Here [[Z]] catches the out route at the sideline and gets one foot down before his momentum carries him out. In college or high school, that's a catch. In the NFL it's **incomplete** unless he drags the second foot in too, which is why NFL receivers practice the **toe-tap**.",
+     "board": {
+      "title": "Sideline catch: one foot or two?",
+      "a": "shotgun_2x2",
+      "b": "nickel_2high",
+      "notes": [
+       {
+        "x": 49.5,
+        "y": 15.5,
+        "text": "Sideline",
+        "step": 3
+       }
+      ],
+      "view": [
+       -10,
+       18
+      ],
+      "focus": [
+       "Z"
+      ],
+      "ball": {
+       "holder": "QB"
+      },
+      "steps": [
+       {
+        "caption": "Snap: the receiver runs a deep out toward the sideline.",
+        "dur": 2.2,
+        "moves": [
+         {
+          "id": "LT",
+          "path": [
+           [
+            22.6,
+            -2.5
+           ]
+          ],
+          "kind": "block"
+         },
+         {
+          "id": "LG",
+          "path": [
+           [
+            24.8,
+            -2
+           ]
+          ],
+          "kind": "block"
+         },
+         {
+          "id": "C",
+          "path": [
+           [
+            26.7,
+            -1.9
+           ]
+          ],
+          "kind": "block"
+         },
+         {
+          "id": "RG",
+          "path": [
+           [
+            28.6,
+            -2
+           ]
+          ],
+          "kind": "block"
+         },
+         {
+          "id": "RT",
+          "path": [
+           [
+            30.8,
+            -2.5
+           ]
+          ],
+          "kind": "block"
+         },
+         {
+          "id": "DEL",
+          "path": [
+           [
+            21.9,
+            -1.2
+           ]
+          ],
+          "kind": "rush"
+         },
+         {
+          "id": "DTL",
+          "path": [
+           [
+            25.7,
+            -0.4
+           ]
+          ],
+          "kind": "rush"
+         },
+         {
+          "id": "DTR",
+          "path": [
+           [
+            29.2,
+            -0.4
+           ]
+          ],
+          "kind": "rush"
+         },
+         {
+          "id": "DER",
+          "path": [
+           [
+            31.7,
+            -1.2
+           ]
+          ],
+          "kind": "rush"
+         },
+         {
+          "id": "QB",
+          "path": [
+           [
+            26.7,
+            -7.5
+           ]
+          ],
+          "kind": "drop"
+         },
+         {
+          "id": "RB",
+          "path": [
+           [
+            29.4,
+            -4
+           ]
+          ],
+          "kind": "block"
+         },
+         {
+          "id": "Z",
+          "path": [
+           [
+            46,
+            8
+           ],
+           [
+            46.2,
+            12
+           ]
+          ],
+          "kind": "route"
+         },
+         {
+          "id": "CBR",
+          "path": [
+           [
+            46.6,
+            9
+           ],
+           [
+            46.5,
+            11.5
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "SS",
+          "path": [
+           [
+            39,
+            15
+           ]
+          ],
+          "kind": "drop"
+         },
+         {
+          "id": "X",
+          "path": [
+           [
+            5,
+            10
+           ]
+          ],
+          "kind": "route"
+         },
+         {
+          "id": "CBL",
+          "path": [
+           [
+            5.5,
+            11
+           ]
+          ],
+          "kind": "run"
+         }
+        ]
+       },
+       {
+        "caption": "He breaks to the sideline. The QB throws before the cut is finished.",
+        "dur": 1.5,
+        "moves": [
+         {
+          "id": "Z",
+          "path": [
+           [
+            50,
+            12.6
+           ],
+           [
+            51.8,
+            12.8
+           ]
+          ],
+          "kind": "route"
+         },
+         {
+          "id": "CBR",
+          "path": [
+           [
+            49.4,
+            12.2
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "SS",
+          "path": [
+           [
+            45,
+            15
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "ball": {
+         "to": "Z",
+         "at": 0.45
+        }
+       },
+       {
+        "caption": "One foot lands in, then he drifts out: catch in college and HS, incomplete in the NFL.",
+        "dur": 1.6,
+        "moves": [
+         {
+          "id": "Z",
+          "path": [
+           [
+            53,
+            13
+           ],
+           [
+            54.6,
+            13.2
+           ]
+          ],
+          "kind": "route"
+         },
+         {
+          "id": "CBR",
+          "path": [
+           [
+            51.5,
+            12.8
+           ]
+          ],
+          "kind": "run"
+         }
+        ]
+       }
+      ]
+     },
+     "followups": [
+      "Why did the NFL keep the two-feet rule?",
+      "What is a football move?",
+      "Can a receiver be forced out?"
+     ]
+    }
+   },
+   {
+    "id": "pi",
+    "title": "Pass interference: when contact becomes a flag",
+    "desc": "Both players can play the ball. Grabbing an arm before it arrives is a foul.",
+    "lesson": {
+     "text": "Once the pass is in the air, neither the receiver nor the defender may **hinder** the other's chance to catch it. Both can play the ball, and incidental contact is fine. A flag comes for grabbing an arm, pulling the jersey, cutting the receiver off without looking for the ball, or arm-barring before it arrives.\n\nHere [[CBL]] is beaten, so he grabs [[X]]'s arm before the ball comes down. That's **defensive pass interference**.\n\nThe penalty is where the levels differ most:\n- **NFL:** a **spot foul**, so the ball goes where the foul happened, plus a first down. A 40-yard penalty is possible.\n- **College:** 15 yards from the previous spot (or the spot, if closer), plus a first down.\n- **High school:** 15 yards, with **no** automatic first down.",
+     "board": {
+      "title": "Deep ball: the arm grab",
+      "a": "shotgun_2x2",
+      "b": "nickel_1high",
+      "players": [
+       {
+        "id": "SJ",
+        "label": "SJ",
+        "team": "ref",
+        "x": -1.6,
+        "y": 20
+       }
+      ],
+      "notes": [
+       {
+        "x": 13,
+        "y": 27,
+        "text": "Flag",
+        "step": 3
+       }
+      ],
+      "view": [
+       -10,
+       34
+      ],
+      "focus": [
+       "CBL",
+       "X"
+      ],
+      "ball": {
+       "holder": "QB"
+      },
+      "steps": [
+       {
+        "caption": "Snap: the receiver runs a go route and gets a step on the corner.",
+        "dur": 2.4,
+        "moves": [
+         {
+          "id": "LT",
+          "path": [
+           [
+            22.6,
+            -2.5
+           ]
+          ],
+          "kind": "block"
+         },
+         {
+          "id": "LG",
+          "path": [
+           [
+            24.8,
+            -2
+           ]
+          ],
+          "kind": "block"
+         },
+         {
+          "id": "C",
+          "path": [
+           [
+            26.7,
+            -1.9
+           ]
+          ],
+          "kind": "block"
+         },
+         {
+          "id": "RG",
+          "path": [
+           [
+            28.6,
+            -2
+           ]
+          ],
+          "kind": "block"
+         },
+         {
+          "id": "RT",
+          "path": [
+           [
+            30.8,
+            -2.5
+           ]
+          ],
+          "kind": "block"
+         },
+         {
+          "id": "DEL",
+          "path": [
+           [
+            21.9,
+            -1.2
+           ]
+          ],
+          "kind": "rush"
+         },
+         {
+          "id": "DTL",
+          "path": [
+           [
+            25.7,
+            -0.4
+           ]
+          ],
+          "kind": "rush"
+         },
+         {
+          "id": "DTR",
+          "path": [
+           [
+            29.2,
+            -0.4
+           ]
+          ],
+          "kind": "rush"
+         },
+         {
+          "id": "DER",
+          "path": [
+           [
+            31.7,
+            -1.2
+           ]
+          ],
+          "kind": "rush"
+         },
+         {
+          "id": "QB",
+          "path": [
+           [
+            26.7,
+            -8
+           ]
+          ],
+          "kind": "drop"
+         },
+         {
+          "id": "RB",
+          "path": [
+           [
+            29.4,
+            -4
+           ]
+          ],
+          "kind": "block"
+         },
+         {
+          "id": "X",
+          "path": [
+           [
+            5.5,
+            8
+           ],
+           [
+            6.5,
+            18
+           ]
+          ],
+          "kind": "route"
+         },
+         {
+          "id": "CBL",
+          "path": [
+           [
+            5.5,
+            9
+           ],
+           [
+            6.8,
+            16.5
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "FS",
+          "path": [
+           [
+            22,
+            18
+           ]
+          ],
+          "kind": "drop"
+         },
+         {
+          "id": "SJ",
+          "path": [
+           [
+            -1.6,
+            22
+           ]
+          ],
+          "kind": "drop"
+         }
+        ]
+       },
+       {
+        "caption": "The ball is in the air. Beaten, the corner reaches out and grabs his arm.",
+        "dur": 2.0,
+        "moves": [
+         {
+          "id": "X",
+          "path": [
+           [
+            7,
+            27
+           ]
+          ],
+          "kind": "route"
+         },
+         {
+          "id": "CBL",
+          "path": [
+           [
+            7.9,
+            26
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "FS",
+          "path": [
+           [
+            14,
+            24
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "SJ",
+          "path": [
+           [
+            -1.6,
+            27
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "ball": {
+         "x": 6.5,
+         "y": 32,
+         "at": 0.1
+        }
+       },
+       {
+        "caption": "The pass falls incomplete, but the flag flies: defensive pass interference.",
+        "dur": 1.6,
+        "moves": [
+         {
+          "id": "X",
+          "path": [
+           [
+            7.2,
+            30
+           ]
+          ],
+          "kind": "route"
+         },
+         {
+          "id": "CBL",
+          "path": [
+           [
+            7.8,
+            29
+           ]
+          ],
+          "kind": "run"
+         }
+        ]
+       }
+      ]
+     },
+     "followups": [
+      "What's the difference between holding and PI?",
+      "Can the offense be called for PI?",
+      "Can pass interference be reviewed?"
+     ]
+    }
+   },
+   {
+    "id": "holding",
+    "title": "Holding: why it isn't called on every play",
+    "desc": "Hands inside are legal. Grabbing outside and pulling him down is a flag.",
+    "lesson": {
+     "text": "Offensive linemen can use their hands, as long as they stay **inside** the defender's frame, on the chest. Grabbing and twisting is legal-looking chaos; officials flag holding when the blocker **restricts** the defender in a way that changes the play.\n\n**Usually a flag:** the hands slide outside the shoulders, the defender is turned or yanked to the ground, the jersey stretches, or a hold stops a sack. Here [[DEL]] beats [[LT]] around the edge, so the tackle hooks his shoulder and pulls him down.\n\n**Usually not:** tight hands inside, even if a rusher can't get free.\n\nOffensive holding is **10 yards** at every level. **Defensive** holding differs: 5 yards and an automatic first down in the NFL, 10 yards and a first down in college, 10 yards with no automatic first down in high school.",
+     "board": {
+      "title": "Beaten around the edge",
+      "a": "shotgun_2x2",
+      "b": "nickel_2high",
+      "players": [
+       {
+        "id": "R",
+        "label": "R",
+        "team": "ref",
+        "x": 31,
+        "y": -12
+       }
+      ],
+      "notes": [
+       {
+        "x": 18,
+        "y": -8.5,
+        "text": "Hold",
+        "step": 3
+       }
+      ],
+      "view": [
+       -14,
+       8
+      ],
+      "focus": [
+       "LT",
+       "DEL"
+      ],
+      "ball": {
+       "holder": "QB"
+      },
+      "steps": [
+       {
+        "caption": "Snap: the end fires around the edge and the tackle kick-slides to meet him.",
+        "dur": 2.0,
+        "moves": [
+         {
+          "id": "LG",
+          "path": [
+           [
+            24.8,
+            -2
+           ]
+          ],
+          "kind": "block"
+         },
+         {
+          "id": "C",
+          "path": [
+           [
+            26.7,
+            -1.9
+           ]
+          ],
+          "kind": "block"
+         },
+         {
+          "id": "RG",
+          "path": [
+           [
+            28.6,
+            -2
+           ]
+          ],
+          "kind": "block"
+         },
+         {
+          "id": "RT",
+          "path": [
+           [
+            30.8,
+            -2.5
+           ]
+          ],
+          "kind": "block"
+         },
+         {
+          "id": "DTL",
+          "path": [
+           [
+            25.7,
+            -0.4
+           ]
+          ],
+          "kind": "rush"
+         },
+         {
+          "id": "DTR",
+          "path": [
+           [
+            29.2,
+            -0.4
+           ]
+          ],
+          "kind": "rush"
+         },
+         {
+          "id": "DER",
+          "path": [
+           [
+            31.7,
+            -1.2
+           ]
+          ],
+          "kind": "rush"
+         },
+         {
+          "id": "LT",
+          "path": [
+           [
+            22.4,
+            -2.5
+           ],
+           [
+            22,
+            -3.4
+           ]
+          ],
+          "kind": "block"
+         },
+         {
+          "id": "DEL",
+          "path": [
+           [
+            20.6,
+            -1.4
+           ],
+           [
+            20.4,
+            -3.4
+           ]
+          ],
+          "kind": "rush"
+         },
+         {
+          "id": "QB",
+          "path": [
+           [
+            26.7,
+            -7.5
+           ]
+          ],
+          "kind": "drop"
+         },
+         {
+          "id": "RB",
+          "path": [
+           [
+            29.4,
+            -4
+           ]
+          ],
+          "kind": "block"
+         },
+         {
+          "id": "X",
+          "path": [
+           [
+            5,
+            8
+           ]
+          ],
+          "kind": "route"
+         },
+         {
+          "id": "H",
+          "path": [
+           [
+            13,
+            6
+           ]
+          ],
+          "kind": "route"
+         },
+         {
+          "id": "Z",
+          "path": [
+           [
+            46,
+            8
+           ]
+          ],
+          "kind": "route"
+         },
+         {
+          "id": "R",
+          "path": [
+           [
+            30.5,
+            -11
+           ]
+          ],
+          "kind": "motion"
+         }
+        ]
+       },
+       {
+        "caption": "The end wins around the corner. The tackle reaches outside and hooks his shoulder.",
+        "dur": 1.8,
+        "moves": [
+         {
+          "id": "DEL",
+          "path": [
+           [
+            21,
+            -6.2
+           ],
+           [
+            22.6,
+            -7.6
+           ]
+          ],
+          "kind": "rush"
+         },
+         {
+          "id": "LT",
+          "path": [
+           [
+            21.8,
+            -5.4
+           ],
+           [
+            22.6,
+            -6.2
+           ]
+          ],
+          "kind": "block"
+         }
+        ]
+       },
+       {
+        "caption": "He's pulled down before he reaches the QB. Flag: holding, 10 yards.",
+        "dur": 1.6,
+        "moves": [
+         {
+          "id": "DEL",
+          "path": [
+           [
+            23.4,
+            -6.6
+           ]
+          ],
+          "kind": "rush"
+         },
+         {
+          "id": "LT",
+          "path": [
+           [
+            23.6,
+            -5.5
+           ]
+          ],
+          "kind": "block"
+         },
+         {
+          "id": "QB",
+          "path": [
+           [
+            26.7,
+            -6.5
+           ]
+          ],
+          "kind": "drop"
+         }
+        ]
+       }
+      ]
+     },
+     "followups": [
+      "Why do refs miss so many holds?",
+      "What is a hands-to-the-face penalty?",
+      "Who calls holding on the line?"
+     ]
+    }
+   }
+  ]
+ }
+}

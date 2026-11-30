@@ -1,0 +1,3539 @@
+{
+ "sport": "track",
+ "topics": {
+  "basics": [
+   {
+    "id": "b_start",
+    "title": "On your marks, set, go: the sprint start",
+    "desc": "Blocks, two commands and a gun. Leave early and you are out.",
+    "lesson": {
+     "text": "Every race up to 400 meters, including the hurdles and the first leg of the sprint relays, starts from **starting blocks**: two angled footplates the sprinter pushes against.\n\nThe starter gives two commands. On **\"On your marks\"**, [[sprinter]] backs into the blocks, puts one knee down and sets the hands just behind the line. On **\"Set\"**, the hips rise above the shoulders and everyone must freeze. Then the gun.\n\nThe first push sends the body out low, leaning like a falling plank, and the sprinter rises gradually over the next 20 to 30 meters.\n\nOne rule to know: **one false start and you're disqualified**, in high school, college and the Olympics alike. In the 200 and 400 the starting spots are **staggered** (spread around the curve) so every lane covers the same distance. Races of 800 m and longer start standing, with no blocks.",
+     "board": {
+      "visual": "body",
+      "title": "Sprint start, side view",
+      "backdrop": "track",
+      "figures": [
+       {
+        "id": "sprinter",
+        "view": "side",
+        "facing": 1,
+        "tool": "none",
+        "x": 0,
+        "pose": {
+         "torso": 74,
+         "head": 110,
+         "arm1": [
+          180,
+          180
+         ],
+         "arm2": [
+          180,
+          180
+         ],
+         "leg1": [
+          100,
+          218
+         ],
+         "leg2": [
+          175,
+          268
+         ]
+        }
+       }
+      ],
+      "steps": [
+       {
+        "caption": "\"On your marks\": back knee down, hands just behind the line, eyes down.",
+        "dur": 1.4,
+        "pose": {
+         "torso": 74,
+         "head": 110,
+         "arm1": [
+          180,
+          180
+         ],
+         "arm2": [
+          180,
+          180
+         ],
+         "leg1": [
+          100,
+          218
+         ],
+         "leg2": [
+          175,
+          268
+         ]
+        }
+       },
+       {
+        "caption": "\"Set\": hips rise above the shoulders. Everyone must freeze.",
+        "dur": 1.3,
+        "pose": "sprint_set"
+       },
+       {
+        "caption": "Gun: both legs push, and the back knee punches forward first.",
+        "dur": 0.6,
+        "pose": {
+         "preset": "sprint_drive",
+         "torso": 52,
+         "head": 62,
+         "arm1": [
+          110,
+          30
+         ],
+         "arm2": [
+          240,
+          180
+         ],
+         "leg1": [
+          228,
+          230
+         ],
+         "leg2": [
+          100,
+          190
+         ],
+         "x": 0.35
+        }
+       },
+       {
+        "caption": "Drive: body low and straight, pushing back into the track, not up.",
+        "dur": 0.8,
+        "pose": {
+         "torso": 45,
+         "head": 50,
+         "arm1": [
+          235,
+          175
+         ],
+         "arm2": [
+          100,
+          25
+         ],
+         "leg1": [
+          100,
+          185
+         ],
+         "leg2": [
+          225,
+          228
+         ],
+         "x": 1.2
+        }
+       },
+       {
+        "caption": "By about 30 m: fully upright and running tall.",
+        "dur": 1.2,
+        "pose": {
+         "torso": 10,
+         "head": 10,
+         "arm1": [
+          220,
+          150
+         ],
+         "arm2": [
+          140,
+          50
+         ],
+         "leg1": [
+          112,
+          190
+         ],
+         "leg2": [
+          205,
+          218
+         ],
+         "x": 2.4
+        }
+       }
+      ]
+     },
+     "followups": [
+      "Why do sprinters push with both legs out of the blocks?",
+      "How fast is a legal reaction time?",
+      "Why does the 400 have a staggered start?"
+     ]
+    }
+   },
+   {
+    "id": "b_finish",
+    "title": "The torso decides who wins at the line",
+    "desc": "Not the head, not a foot: why sprinters dip at the finish.",
+    "lesson": {
+     "text": "A race is won by the first **torso** to reach the finish line: the chest and trunk, not the head, arms, hands, legs or feet. The rule is the same in high school, college and the Olympics.\n\nThat's why [[runner]] **dips** in the last stride: the shoulders snap forward and the arms swing back, pushing the chest across a few hundredths of a second sooner. Reaching with an arm or thrusting the head does nothing.\n\nThe **photo-finish** camera looks only at the line itself, so the picture is a strip of time rather than a snapshot. Judges read the moment each torso touches the line. Times are measured to the thousandth and shown rounded up to the hundredth, which is why two runners can share a time but not a place.\n\nDip too early, though, and you slow down before you get there.",
+     "board": {
+      "visual": "body",
+      "title": "The finish-line dip",
+      "backdrop": "track",
+      "figures": [
+       {
+        "id": "runner",
+        "view": "side",
+        "facing": 1,
+        "tool": "none",
+        "x": 0,
+        "pose": {
+         "torso": 10,
+         "head": 10,
+         "arm1": [
+          220,
+          150
+         ],
+         "arm2": [
+          140,
+          50
+         ],
+         "leg1": [
+          112,
+          190
+         ],
+         "leg2": [
+          205,
+          218
+         ],
+         "x": -0.6
+        }
+       }
+      ],
+      "steps": [
+       {
+        "caption": "Ten meters out: still sprinting tall and relaxed.",
+        "dur": 1,
+        "pose": {
+         "torso": 10,
+         "head": 10,
+         "arm1": [
+          220,
+          150
+         ],
+         "arm2": [
+          140,
+          50
+         ],
+         "leg1": [
+          112,
+          190
+         ],
+         "leg2": [
+          205,
+          218
+         ],
+         "x": 0
+        }
+       },
+       {
+        "caption": "Last stride: the arms start to swing back.",
+        "dur": 0.7,
+        "pose": {
+         "torso": 10,
+         "head": 10,
+         "arm1": [
+          140,
+          50
+         ],
+         "arm2": [
+          220,
+          150
+         ],
+         "leg1": [
+          205,
+          218
+         ],
+         "leg2": [
+          112,
+          190
+         ],
+         "x": 0.7
+        }
+       },
+       {
+        "caption": "The dip: shoulders snap forward so the chest reaches the line first.",
+        "dur": 0.7,
+        "pose": {
+         "torso": 38,
+         "head": 55,
+         "arm1": [
+          238,
+          215
+         ],
+         "arm2": [
+          222,
+          200
+         ],
+         "leg1": [
+          150,
+          178
+         ],
+         "leg2": [
+          222,
+          240
+         ],
+         "x": 1.4
+        }
+       }
+      ],
+      "notes": [
+       {
+        "x": 1.8,
+        "y": 1.9,
+        "text": "Finish line",
+        "step": 3
+       }
+      ]
+     },
+     "followups": [
+      "How does a photo finish camera work?",
+      "What happens if two runners tie exactly?",
+      "Is it ever smart not to dip?"
+     ]
+    }
+   },
+   {
+    "id": "b_relay",
+    "title": "Relays: four runners, one baton",
+    "desc": "The baton has to change hands at full speed, inside a marked zone.",
+    "lesson": {
+     "text": "In a relay, four teammates each run one **leg**, and a **baton** (a hollow tube about 30 cm long) must be carried the whole way.\n\nThe handoff has to happen inside a marked **exchange zone**. In the **4x100**, [[outgoing]] starts running before [[incoming]] arrives, so the baton changes hands with both at full speed. The pass is **blind**: the outgoing runner never looks back, and puts a hand back when the incoming runner shouts \"Hand!\"\n\nIn the **4x400**, everyone is tired after a full lap, so the outgoing runner watches the baton come in and takes it while jogging into stride.\n\nA dropped baton is not an automatic disqualification; the runner who dropped it may pick it up. But the race is usually lost right there. Passing the baton outside the zone does mean disqualification.",
+     "board": {
+      "visual": "body",
+      "title": "4x100 baton exchange",
+      "backdrop": "track",
+      "figures": [
+       {
+        "id": "incoming",
+        "view": "side",
+        "facing": 1,
+        "tool": "baton",
+        "x": 0,
+        "pose": {
+         "torso": 10,
+         "head": 10,
+         "arm1": [
+          220,
+          150
+         ],
+         "arm2": [
+          140,
+          50
+         ],
+         "leg1": [
+          112,
+          190
+         ],
+         "leg2": [
+          205,
+          218
+         ],
+         "tool": 75
+        }
+       },
+       {
+        "id": "outgoing",
+        "view": "side",
+        "facing": 1,
+        "tool": "none",
+        "x": 1.8,
+        "pose": {
+         "torso": 38,
+         "head": 20,
+         "arm1": [
+          200,
+          170
+         ],
+         "arm2": [
+          165,
+          150
+         ],
+         "leg1": [
+          160,
+          190
+         ],
+         "leg2": [
+          205,
+          215
+         ],
+         "x": 0
+        }
+       }
+      ],
+      "steps": [
+       {
+        "caption": "Outgoing runner waits in the zone, watching the incoming runner approach.",
+        "dur": 1.2,
+        "poses": {
+         "incoming": {
+          "torso": 10,
+          "head": 10,
+          "arm1": [
+           140,
+           50
+          ],
+          "arm2": [
+           220,
+           150
+          ],
+          "leg1": [
+           205,
+           218
+          ],
+          "leg2": [
+           112,
+           190
+          ],
+          "x": 0.9,
+          "tool": 75
+         },
+         "outgoing": {
+          "torso": 38,
+          "head": 20,
+          "arm1": [
+           200,
+           170
+          ],
+          "arm2": [
+           165,
+           150
+          ],
+          "leg1": [
+           160,
+           190
+          ],
+          "leg2": [
+           205,
+           215
+          ],
+          "x": 0
+         }
+        }
+       },
+       {
+        "caption": "Incoming runner hits the check mark: outgoing sprints away without looking back.",
+        "dur": 1,
+        "poses": {
+         "incoming": {
+          "torso": 10,
+          "head": 10,
+          "arm1": [
+           220,
+           150
+          ],
+          "arm2": [
+           140,
+           50
+          ],
+          "leg1": [
+           112,
+           190
+          ],
+          "leg2": [
+           205,
+           218
+          ],
+          "x": 1.8,
+          "tool": 75
+         },
+         "outgoing": {
+          "torso": 22,
+          "head": 20,
+          "arm1": [
+           220,
+           150
+          ],
+          "arm2": [
+           140,
+           50
+          ],
+          "leg1": [
+           112,
+           190
+          ],
+          "leg2": [
+           205,
+           218
+          ],
+          "x": 1.72
+         }
+        }
+       },
+       {
+        "caption": "\"Hand!\": the arm goes back, palm open, and the baton is pushed into it.",
+        "dur": 1,
+        "poses": {
+         "incoming": {
+          "torso": 10,
+          "head": 10,
+          "arm1": [
+           96,
+           94
+          ],
+          "arm2": [
+           215,
+           150
+          ],
+          "leg1": [
+           200,
+           215
+          ],
+          "leg2": [
+           120,
+           190
+          ],
+          "tool": 90,
+          "x": 2.6
+         },
+         "outgoing": {
+          "torso": 12,
+          "head": 10,
+          "arm1": [
+           242,
+           262
+          ],
+          "arm2": [
+           140,
+           50
+          ],
+          "leg1": [
+           118,
+           190
+          ],
+          "leg2": [
+           205,
+           218
+          ],
+          "x": 2.22
+         }
+        }
+       }
+      ]
+     },
+     "followups": [
+      "Why do relay teams drop the baton so often?",
+      "What is a check mark in a relay?",
+      "Why is the 4x400 passed differently?"
+     ]
+    }
+   },
+   {
+    "id": "b_field",
+    "title": "Jumps and throws: your best attempt counts",
+    "desc": "Field events keep only your single best mark, and a foul counts for nothing.",
+    "lesson": {
+     "text": "In field events, athletes take turns making **attempts**, and only each athlete's **best** legal mark counts. In most finals everyone gets three attempts, then the leaders (usually the top eight or nine) get three more.\n\nTake the **shot put**. [[thrower]] starts and finishes inside a 7-foot (2.135 m) circle. It's a **foul** if the thrower touches the top of the **toeboard** at the front or the ground outside the circle, or walks out before the shot lands, or leaves through the front half. A foul is recorded but not measured.\n\nThe implement gets heavier with level: 12 lb (5.44 kg) for high school boys, 16 lb (7.26 kg) for college and Olympic men, and 4 kg for women and girls.\n\nThe **high jump** and **pole vault** work differently: the bar goes up, and three misses in a row ends your day.",
+     "board": {
+      "visual": "body",
+      "title": "Shot put, side view",
+      "backdrop": "track",
+      "figures": [
+       {
+        "id": "thrower",
+        "view": "side",
+        "facing": 1,
+        "tool": "none",
+        "x": 0,
+        "pose": {
+         "torso": -28,
+         "head": -10,
+         "arm1": [
+          250,
+          75
+         ],
+         "arm2": [
+          262,
+          262
+         ],
+         "leg1": [
+          150,
+          210
+         ],
+         "leg2": [
+          145,
+          152
+         ]
+        }
+       }
+      ],
+      "steps": [
+       {
+        "caption": "Power position: weight on the bent back leg, shot tucked against the neck.",
+        "dur": 1.3,
+        "pose": {
+         "torso": -28,
+         "head": -10,
+         "arm1": [
+          250,
+          75
+         ],
+         "arm2": [
+          262,
+          262
+         ],
+         "leg1": [
+          150,
+          210
+         ],
+         "leg2": [
+          145,
+          152
+         ]
+        }
+       },
+       {
+        "caption": "Drive: legs and hips turn toward the throw before the arm moves.",
+        "dur": 0.6,
+        "pose": {
+         "torso": -2,
+         "head": 5,
+         "arm1": [
+          276,
+          95
+         ],
+         "arm2": [
+          300,
+          330
+         ],
+         "leg1": [
+          195,
+          195
+         ],
+         "leg2": [
+          160,
+          170
+         ],
+         "x": 0.25
+        },
+        "ball": {
+         "x": 0.22,
+         "y": 1.41,
+         "at": 0
+        }
+       },
+       {
+        "caption": "Release: the arm punches up and out at about 35 to 40 degrees.",
+        "dur": 0.4,
+        "pose": {
+         "torso": 18,
+         "head": 25,
+         "arm1": [
+          42,
+          42
+         ],
+         "arm2": [
+          150,
+          200
+         ],
+         "leg1": [
+          210,
+          205
+         ],
+         "leg2": [
+          175,
+          178
+         ],
+         "x": 0.4
+        },
+        "ball": {
+         "x": 1.02,
+         "y": 1.89,
+         "at": 0.2
+        }
+       },
+       {
+        "caption": "Reverse: the feet switch so the thrower stays inside the circle.",
+        "dur": 0.9,
+        "pose": {
+         "torso": 15,
+         "head": 25,
+         "arm1": [
+          70,
+          80
+         ],
+         "arm2": [
+          200,
+          220
+         ],
+         "leg1": [
+          160,
+          195
+         ],
+         "leg2": [
+          265,
+          250
+         ],
+         "x": 0.65
+        },
+        "ball": {
+         "x": 2.86,
+         "y": 2.85,
+         "at": 0.05
+        }
+       }
+      ],
+      "ball": {
+       "x": -0.21,
+       "y": 1.23
+      },
+      "notes": [
+       {
+        "x": 0.73,
+        "y": 0.2,
+        "text": "Toeboard"
+       }
+      ]
+     },
+     "followups": [
+      "Why do some throwers spin and others glide?",
+      "How is a throw measured?",
+      "How does the high jump decide a winner?"
+     ]
+    }
+   }
+  ],
+  "read": [
+   {
+    "id": "r_drive",
+    "title": "Watch the first 30 m: who stays low longest",
+    "desc": "Popping up early costs more than a slow reaction. Watch the body angle.",
+    "lesson": {
+     "text": "Reaction times get the graphics, but the first 30 meters are decided by **body angle**. Good starters stay in a **drive phase**: the body leans forward in a straight line from head to pushing foot, and every step pushes back into the track.\n\nWatch [[sprinter]]'s back. In the first steps it's at about 45 degrees, and it rises a little with each stride, reaching upright around 20 to 30 meters. The feet keep landing under or behind the hips.\n\nThe common mistake is **popping up**: standing tall after two or three steps. It feels fast, but the feet start landing in front of the body and act like brakes. You see it most in high school races, where a runner leads at 10 m and is passed by 40 m.\n\nElite sprinters keep gaining speed until roughly 50 to 70 meters, so a good drive pays off late.",
+     "board": {
+      "visual": "body",
+      "title": "Drive phase, side view",
+      "backdrop": "track",
+      "figures": [
+       {
+        "id": "sprinter",
+        "view": "side",
+        "facing": 1,
+        "tool": "none",
+        "x": 0,
+        "pose": "sprint_set"
+       }
+      ],
+      "steps": [
+       {
+        "caption": "Set: hips high, shoulders over the hands.",
+        "dur": 1,
+        "pose": "sprint_set"
+       },
+       {
+        "caption": "First steps: about 45 degrees, one straight line from head to push foot.",
+        "dur": 0.8,
+        "pose": {
+         "torso": 47,
+         "head": 50,
+         "arm1": [
+          235,
+          175
+         ],
+         "arm2": [
+          100,
+          25
+         ],
+         "leg1": [
+          100,
+          185
+         ],
+         "leg2": [
+          225,
+          228
+         ],
+         "x": 0.6
+        }
+       },
+       {
+        "caption": "Around 10 m: a few degrees taller each step, feet still landing behind the hips.",
+        "dur": 0.9,
+        "pose": {
+         "torso": 30,
+         "head": 32,
+         "arm1": [
+          120,
+          40
+         ],
+         "arm2": [
+          235,
+          170
+         ],
+         "leg1": [
+          218,
+          224
+         ],
+         "leg2": [
+          105,
+          188
+         ],
+         "x": 1.6
+        }
+       },
+       {
+        "caption": "Around 20-30 m: upright, and the steps lengthen into full stride.",
+        "dur": 1,
+        "pose": {
+         "torso": 10,
+         "head": 10,
+         "arm1": [
+          220,
+          150
+         ],
+         "arm2": [
+          140,
+          50
+         ],
+         "leg1": [
+          112,
+          190
+         ],
+         "leg2": [
+          205,
+          218
+         ],
+         "x": 2.6
+        }
+       }
+      ]
+     },
+     "followups": [
+      "What does a great start look like?",
+      "Why do tall sprinters often start slowly?",
+      "Does reaction time decide the 100?"
+     ]
+    }
+   },
+   {
+    "id": "r_decel",
+    "title": "Nobody speeds up at the end of a 100",
+    "desc": "The winner is usually the one who slows down least. Watch the shoulders.",
+    "lesson": {
+     "text": "It looks like the winner \"pulls away\" in the last 30 meters, but almost nobody accelerates there. Even elite sprinters reach **top speed** around 50 to 70 meters, then everyone slows down. The winner is usually the one who **slows down least**.\n\nWhat breaks first is relaxation. Watch [[sprinter]]'s shoulders and face. At top speed they're loose, the knees come up high in front, and each foot lands under the hips.\n\nWhen a runner **tightens up**, the shoulders rise, the torso leans back, the knee lift drops and the foot reaches out in front of the body, which brakes every step. That's what commentators mean by \"tying up\" or \"pressing\".\n\nWind matters too: a tailwind over +2.0 m/s still counts for the race result, but the time can't count as a record, at the high school, college and Olympic level alike.",
+     "board": {
+      "visual": "body",
+      "title": "Top speed vs. tying up",
+      "backdrop": "track",
+      "figures": [
+       {
+        "id": "sprinter",
+        "view": "side",
+        "facing": 1,
+        "tool": "none",
+        "x": 0,
+        "pose": {
+         "torso": 10,
+         "head": 10,
+         "arm1": [
+          220,
+          150
+         ],
+         "arm2": [
+          140,
+          50
+         ],
+         "leg1": [
+          112,
+          190
+         ],
+         "leg2": [
+          205,
+          218
+         ],
+         "x": 0
+        }
+       }
+      ],
+      "steps": [
+       {
+        "caption": "60 m: top speed. Loose shoulders, high knees, feet landing under the hips.",
+        "dur": 0.9,
+        "pose": {
+         "torso": 10,
+         "head": 10,
+         "arm1": [
+          220,
+          150
+         ],
+         "arm2": [
+          140,
+          50
+         ],
+         "leg1": [
+          112,
+          190
+         ],
+         "leg2": [
+          205,
+          218
+         ],
+         "x": 0
+        }
+       },
+       {
+        "caption": "Still relaxed: the arm swing is long, the face is calm.",
+        "dur": 0.8,
+        "pose": {
+         "torso": 10,
+         "head": 10,
+         "arm1": [
+          140,
+          50
+         ],
+         "arm2": [
+          220,
+          150
+         ],
+         "leg1": [
+          205,
+          218
+         ],
+         "leg2": [
+          112,
+          190
+         ],
+         "x": 0.9
+        }
+       },
+       {
+        "caption": "90 m: tightening. The shoulders rise and the torso leans back.",
+        "dur": 0.9,
+        "pose": {
+         "torso": -4,
+         "head": -8,
+         "arm1": [
+          215,
+          140
+         ],
+         "arm2": [
+          150,
+          25
+         ],
+         "leg1": [
+          150,
+          165
+         ],
+         "leg2": [
+          200,
+          215
+         ],
+         "x": 1.8
+        }
+       },
+       {
+        "caption": "The foot lands ahead of the hips and brakes every step.",
+        "dur": 0.9,
+        "pose": {
+         "torso": -5,
+         "head": -8,
+         "arm1": [
+          150,
+          25
+         ],
+         "arm2": [
+          215,
+          140
+         ],
+         "leg1": [
+          200,
+          215
+         ],
+         "leg2": [
+          150,
+          165
+         ],
+         "x": 2.6
+        }
+       }
+      ]
+     },
+     "followups": [
+      "How fast do elite sprinters actually run?",
+      "Why does a tailwind void a record?",
+      "How do coaches train speed endurance?"
+     ]
+    }
+   },
+   {
+    "id": "r_curve",
+    "title": "Why the 200 is won on the bend",
+    "desc": "Lane draw, lean and the curve: where a 200 m race is really decided.",
+    "lesson": {
+     "text": "The 200 starts on a **curve**, and sprinting around a bend is its own skill. To turn left at full speed, [[runner]] has to **lean into the curve**, and the right arm swings across the body to help steer.\n\n**Lane draw matters.** Lane 1 has the tightest bend, which is hardest at top speed, so in later rounds the fastest qualifiers are placed in the middle lanes. The **staggered start** makes every lane the same distance, but the outer lanes run a gentler curve, and their runners can't see anyone behind them.\n\nWhat to watch: who comes **off the bend** with speed. Around 100 m the track straightens and the lean comes out. A runner who fought the curve, leaning late or drifting to the outside of the lane, has used extra energy and often tightens up in the final 50 m. A runner who stayed relaxed on the bend can open the stride for the straight.",
+     "board": {
+      "visual": "body",
+      "title": "Running the bend, front view",
+      "backdrop": "track",
+      "figures": [
+       {
+        "id": "runner",
+        "view": "front",
+        "tool": "none",
+        "x": 0,
+        "pose": {
+         "torso": 0,
+         "head": 0,
+         "arm1": [
+          165,
+          195
+         ],
+         "arm2": [
+          195,
+          165
+         ],
+         "leg1": [
+          174,
+          184
+         ],
+         "leg2": [
+          186,
+          178
+         ]
+        }
+       }
+      ],
+      "steps": [
+       {
+        "caption": "On a straight: upright, no lean.",
+        "dur": 1,
+        "pose": {
+         "torso": 0,
+         "head": 0,
+         "arm1": [
+          165,
+          195
+         ],
+         "arm2": [
+          195,
+          165
+         ],
+         "leg1": [
+          174,
+          184
+         ],
+         "leg2": [
+          186,
+          178
+         ]
+        }
+       },
+       {
+        "caption": "Into the bend: the whole body tilts toward the inside of the lane.",
+        "dur": 1,
+        "pose": {
+         "torso": 10,
+         "head": 8,
+         "arm1": [
+          175,
+          205
+         ],
+         "arm2": [
+          150,
+          105
+         ],
+         "leg1": [
+          184,
+          192
+         ],
+         "leg2": [
+          196,
+          188
+         ]
+        }
+       },
+       {
+        "caption": "Full speed on the curve: more lean, right arm swings across to steer.",
+        "dur": 1,
+        "pose": {
+         "torso": 12,
+         "head": 10,
+         "arm1": [
+          185,
+          215
+         ],
+         "arm2": [
+          140,
+          95
+         ],
+         "leg1": [
+          188,
+          194
+         ],
+         "leg2": [
+          198,
+          192
+         ]
+        }
+       },
+       {
+        "caption": "Off the bend: stand back up and open the stride for the straight.",
+        "dur": 1,
+        "pose": {
+         "torso": 0,
+         "head": 0,
+         "arm1": [
+          165,
+          195
+         ],
+         "arm2": [
+          195,
+          165
+         ],
+         "leg1": [
+          174,
+          184
+         ],
+         "leg2": [
+          186,
+          178
+         ]
+        }
+       }
+      ],
+      "notes": [
+       {
+        "x": 0.85,
+        "y": 1.1,
+        "text": "Inside of bend",
+        "step": 2
+       }
+      ]
+     },
+     "followups": [
+      "Why is lane 1 bad in the 200?",
+      "How are lanes assigned in a final?",
+      "Is the 200 faster than two 100s?"
+     ]
+    }
+   },
+   {
+    "id": "r_board",
+    "title": "Long jump: watch the last two steps",
+    "desc": "The penultimate step and the board decide the jump before takeoff.",
+    "lesson": {
+     "text": "Long jumps are measured from the front edge of the **takeoff board** (the foul line), not from where the toe actually leaves the ground. Any gap between the toe and the line is distance thrown away, and a toe over it is a **foul**: the red flag.\n\nSo jumpers run a fixed approach, often 16 to 22 strides for elites, and fine-tune their starting mark between attempts as the wind and their legs change.\n\nThe move most viewers miss is the **penultimate step**, the second-to-last stride. [[jumper]] makes it slightly longer and lower, dropping the hips so the last step can push up as well as forward. The takeoff foot lands flat and quick, the free knee drives up and the arms swing.\n\nIn the air, many elites **hitch-kick** (cycle the legs) to stay balanced, then shoot both feet forward for the landing. Falling back into the sand costs distance, since the mark is the nearest dent. Like the sprints, a tailwind over +2.0 m/s means no record.",
+     "board": {
+      "visual": "body",
+      "title": "Long jump, side view",
+      "backdrop": "track",
+      "figures": [
+       {
+        "id": "jumper",
+        "view": "side",
+        "facing": 1,
+        "tool": "none",
+        "x": 0,
+        "pose": {
+         "torso": 10,
+         "head": 10,
+         "arm1": [
+          220,
+          150
+         ],
+         "arm2": [
+          140,
+          50
+         ],
+         "leg1": [
+          112,
+          190
+         ],
+         "leg2": [
+          205,
+          218
+         ],
+         "x": 0
+        }
+       }
+      ],
+      "steps": [
+       {
+        "caption": "Approach: full speed, hitting the same steps every time.",
+        "dur": 1,
+        "pose": {
+         "torso": 10,
+         "head": 10,
+         "arm1": [
+          220,
+          150
+         ],
+         "arm2": [
+          140,
+          50
+         ],
+         "leg1": [
+          112,
+          190
+         ],
+         "leg2": [
+          205,
+          218
+         ],
+         "x": 0
+        }
+       },
+       {
+        "caption": "Penultimate step: a little longer and lower; the hips drop.",
+        "dur": 0.6,
+        "pose": {
+         "torso": 4,
+         "head": 6,
+         "arm1": [
+          140,
+          60
+         ],
+         "arm2": [
+          215,
+          160
+         ],
+         "leg1": [
+          205,
+          215
+         ],
+         "leg2": [
+          145,
+          172
+         ],
+         "x": 0.8
+        }
+       },
+       {
+        "caption": "Takeoff on the board: free knee and arms drive up.",
+        "dur": 0.5,
+        "pose": {
+         "torso": 2,
+         "head": 5,
+         "arm1": [
+          220,
+          200
+         ],
+         "arm2": [
+          30,
+          20
+         ],
+         "leg1": [
+          198,
+          200
+         ],
+         "leg2": [
+          92,
+          182
+         ],
+         "x": 1.6
+        }
+       },
+       {
+        "caption": "Flight: the jumper stays upright and balanced.",
+        "dur": 0.7,
+        "pose": {
+         "torso": 5,
+         "head": 5,
+         "arm1": [
+          30,
+          40
+         ],
+         "arm2": [
+          20,
+          10
+         ],
+         "leg1": [
+          200,
+          230
+         ],
+         "leg2": [
+          110,
+          170
+         ],
+         "x": 2.6,
+         "air": true,
+         "y": 1.65
+        }
+       },
+       {
+        "caption": "Landing: both feet shoot forward. The mark is the nearest dent in the sand.",
+        "dur": 0.7,
+        "pose": {
+         "torso": 32,
+         "head": 40,
+         "arm1": [
+          120,
+          130
+         ],
+         "arm2": [
+          110,
+          125
+         ],
+         "leg1": [
+          96,
+          98
+         ],
+         "leg2": [
+          100,
+          102
+         ],
+         "x": 3.4,
+         "air": true,
+         "y": 0.5
+        }
+       }
+      ],
+      "notes": [
+       {
+        "x": 1.5,
+        "y": 0.25,
+        "text": "Board",
+        "step": 2
+       }
+      ]
+     },
+     "followups": [
+      "What is a hitch-kick?",
+      "How does the triple jump differ?",
+      "Why do long jumpers foul so often?"
+     ]
+    }
+   }
+  ],
+  "technique": [
+   {
+    "id": "t_maxv",
+    "title": "Top-speed sprinting, one stride at a time",
+    "desc": "Knee up, foot down under the hips, and off the ground fast.",
+    "lesson": {
+     "text": "At top speed an elite sprinter's foot is on the ground for only about a tenth of a second, so the stride is about hitting the track hard and getting off it.\n\n- **Touchdown:** the foot lands just ahead of the hips while already moving backward (coaches call it \"pawing\"), never reaching far out in front.\n- **Stance:** the leg stays stiff like a spring and the hips stay tall instead of sinking.\n- **Toe-off:** the push finishes behind the body, and the heel folds up quickly toward the butt.\n- **Recovery:** the knee drives forward and high, keeping the work on the **front side** of the body, ready to strike down again.\n\nThe arms balance the legs: elbows near 90 degrees, hands swinging from cheek to hip. Elite men cover about 2.5 meters per step at more than four steps a second. Watch [[sprinter]]'s knee height and how still the head stays.",
+     "board": {
+      "visual": "body",
+      "title": "Top-speed stride, side view",
+      "backdrop": "track",
+      "figures": [
+       {
+        "id": "sprinter",
+        "view": "side",
+        "facing": 1,
+        "tool": "none",
+        "x": 0,
+        "pose": {
+         "torso": 8,
+         "head": 8,
+         "arm1": [
+          222,
+          150
+         ],
+         "arm2": [
+          138,
+          48
+         ],
+         "leg1": [
+          152,
+          182
+         ],
+         "leg2": [
+          212,
+          295
+         ]
+        }
+       }
+      ],
+      "steps": [
+       {
+        "caption": "Touchdown: the foot lands just ahead of the hips, moving backward.",
+        "dur": 0.9,
+        "pose": {
+         "torso": 8,
+         "head": 8,
+         "arm1": [
+          222,
+          150
+         ],
+         "arm2": [
+          138,
+          48
+         ],
+         "leg1": [
+          152,
+          182
+         ],
+         "leg2": [
+          212,
+          295
+         ]
+        }
+       },
+       {
+        "caption": "Stance: a stiff leg under tall hips; the other heel tucks under the butt.",
+        "dur": 0.8,
+        "pose": {
+         "torso": 8,
+         "head": 8,
+         "arm1": [
+          185,
+          110
+         ],
+         "arm2": [
+          175,
+          100
+         ],
+         "leg1": [
+          178,
+          186
+         ],
+         "leg2": [
+          150,
+          300
+         ],
+         "x": 0.35
+        }
+       },
+       {
+        "caption": "Toe-off: the push finishes behind; the free knee drives high.",
+        "dur": 0.8,
+        "pose": {
+         "torso": 9,
+         "head": 8,
+         "arm1": [
+          140,
+          50
+         ],
+         "arm2": [
+          220,
+          150
+         ],
+         "leg1": [
+          208,
+          222
+         ],
+         "leg2": [
+          100,
+          188
+         ],
+         "x": 0.9
+        }
+       },
+       {
+        "caption": "Next touchdown: the other foot strikes down under the hips.",
+        "dur": 0.8,
+        "pose": {
+         "torso": 8,
+         "head": 8,
+         "arm1": [
+          138,
+          48
+         ],
+         "arm2": [
+          222,
+          150
+         ],
+         "leg1": [
+          212,
+          295
+         ],
+         "leg2": [
+          152,
+          182
+         ],
+         "x": 1.55
+        }
+       }
+      ]
+     },
+     "followups": [
+      "How long is an elite sprinter on the ground?",
+      "Why do sprinters run on their toes?",
+      "Is stride length or frequency more important?"
+     ]
+    }
+   },
+   {
+    "id": "t_hurdle",
+    "title": "Clearing a hurdle: attack, snap, touchdown",
+    "desc": "Sprint hurdlers run over the barriers. Lead leg, trail leg, three steps.",
+    "lesson": {
+     "text": "In the sprint hurdles (110 m for men, 100 m for women, ten barriers), elites take seven or eight steps to the first hurdle and **three steps** between each one after that. The goal is to *run* over the hurdle while keeping the hips as level as possible.\n\n- **Attack:** [[hurdler]] takes off about 2 meters before the barrier, driving the knee up rather than kicking a straight leg.\n- **Lead leg:** the knee leads, then the foot extends just over the bar as the chest dips forward.\n- **Trail leg:** the other leg folds out to the side, knee high and foot flat, and whips through.\n- **Touchdown:** the lead foot snaps down a little over a meter past the hurdle, right under the hips, and sprinting resumes.\n\nHeights differ by level: 42 in (1.067 m) for college and Olympic men, 39 in for high school boys, 33 in for women and girls. High schoolers run the 300 m hurdles instead of the 400. Hitting a hurdle is legal; it just costs time.",
+     "board": {
+      "visual": "body",
+      "title": "Sprint hurdle clearance",
+      "backdrop": "track",
+      "figures": [
+       {
+        "id": "hurdler",
+        "view": "side",
+        "facing": 1,
+        "tool": "none",
+        "x": 0,
+        "pose": {
+         "torso": 18,
+         "head": 15,
+         "arm1": [
+          230,
+          170
+         ],
+         "arm2": [
+          110,
+          60
+         ],
+         "leg1": [
+          98,
+          175
+         ],
+         "leg2": [
+          205,
+          212
+         ],
+         "x": 0
+        }
+       }
+      ],
+      "steps": [
+       {
+        "caption": "Attack: takeoff about 2 m before the hurdle, knee driving up.",
+        "dur": 0.6,
+        "pose": {
+         "torso": 18,
+         "head": 15,
+         "arm1": [
+          230,
+          170
+         ],
+         "arm2": [
+          110,
+          60
+         ],
+         "leg1": [
+          98,
+          175
+         ],
+         "leg2": [
+          205,
+          212
+         ],
+         "x": 0
+        }
+       },
+       {
+        "caption": "Lead leg: knee first, then the foot extends just over the bar.",
+        "dur": 0.5,
+        "pose": {
+         "torso": 42,
+         "head": 50,
+         "arm1": [
+          215,
+          180
+         ],
+         "arm2": [
+          80,
+          85
+         ],
+         "leg1": [
+          84,
+          92
+         ],
+         "leg2": [
+          215,
+          250
+         ],
+         "x": 0.65,
+         "air": true,
+         "y": 1.3
+        }
+       },
+       {
+        "caption": "Clearance: chest down, trail leg folds flat and pulls through.",
+        "dur": 0.5,
+        "pose": {
+         "torso": 35,
+         "head": 45,
+         "arm1": [
+          200,
+          140
+         ],
+         "arm2": [
+          120,
+          150
+         ],
+         "leg1": [
+          160,
+          180
+         ],
+         "leg2": [
+          92,
+          265
+         ],
+         "x": 1.1,
+         "air": true,
+         "y": 1.35
+        }
+       },
+       {
+        "caption": "Touchdown: lead foot lands under the hips; back to three quick steps.",
+        "dur": 0.6,
+        "pose": {
+         "torso": 18,
+         "head": 15,
+         "arm1": [
+          140,
+          60
+         ],
+         "arm2": [
+          220,
+          160
+         ],
+         "leg1": [
+          178,
+          182
+         ],
+         "leg2": [
+          110,
+          200
+         ],
+         "x": 1.85
+        }
+       }
+      ],
+      "ball": {
+       "x": 1.15,
+       "y": 1.067
+      },
+      "notes": [
+       {
+        "x": 1.15,
+        "y": 0.85,
+        "text": "Hurdle top"
+       }
+      ]
+     },
+     "followups": [
+      "Why do hurdlers take exactly three steps?",
+      "Is knocking a hurdle over legal?",
+      "How is the 400 m hurdles different?"
+     ]
+    }
+   },
+   {
+    "id": "t_flop",
+    "title": "The flop: curve, plant, arch, kick",
+    "desc": "Why high jumpers run a curve and go over the bar backward.",
+    "lesson": {
+     "text": "Every top high jumper uses the **flop**: over the bar backward and head first, the technique that took over the event in the late 1960s. This view looks along the bar from one end.\n\n- **Approach:** a J-shaped run, straight at first, then a curve for the last four or five steps. Running the curve makes the jumper lean away from the bar, which sets up the rotation.\n- **Takeoff:** [[jumper]] plants the foot farther from the bar and drives the other knee and both arms up. The body turns its back to the bar as it rises.\n- **Arch:** the head and shoulders cross first and drop, the hips lift highest, and the back arches over the bar.\n- **Kick out:** the chin tucks and the legs flick up so the heels clear.\n\nThe arch lets the body's center of mass pass very close to the bar, sometimes even below it, while every part of the body goes over. Elite men clear about 2.30 to 2.40 m; a strong high school boy clears around 2.00 m.",
+     "board": {
+      "visual": "body",
+      "title": "High jump flop, looking along the bar",
+      "backdrop": "track",
+      "figures": [
+       {
+        "id": "jumper",
+        "view": "side",
+        "facing": 1,
+        "tool": "none",
+        "x": 0,
+        "pose": {
+         "torso": -6,
+         "head": -2,
+         "arm1": [
+          215,
+          165
+         ],
+         "arm2": [
+          140,
+          60
+         ],
+         "leg1": [
+          150,
+          170
+         ],
+         "leg2": [
+          210,
+          230
+         ],
+         "x": 0
+        }
+       }
+      ],
+      "steps": [
+       {
+        "caption": "Last step of the curve: hips low, leaning away from the bar.",
+        "dur": 0.7,
+        "pose": {
+         "torso": -6,
+         "head": -2,
+         "arm1": [
+          215,
+          165
+         ],
+         "arm2": [
+          140,
+          60
+         ],
+         "leg1": [
+          150,
+          170
+         ],
+         "leg2": [
+          210,
+          230
+         ],
+         "x": 0
+        }
+       },
+       {
+        "caption": "Takeoff: plant foot, drive the knee and both arms up.",
+        "dur": 0.4,
+        "pose": {
+         "torso": -4,
+         "head": 0,
+         "arm1": [
+          15,
+          10
+         ],
+         "arm2": [
+          25,
+          15
+         ],
+         "leg1": [
+          168,
+          168
+         ],
+         "leg2": [
+          92,
+          182
+         ],
+         "x": 0.45
+        }
+       },
+       {
+        "caption": "Rise: the back turns to the bar as the body lifts.",
+        "dur": 0.5,
+        "pose": {
+         "torso": 15,
+         "head": 20,
+         "arm1": [
+          60,
+          80
+         ],
+         "arm2": [
+          70,
+          90
+         ],
+         "leg1": [
+          205,
+          200
+         ],
+         "leg2": [
+          150,
+          185
+         ],
+         "x": 0.85,
+         "air": true,
+         "y": 1.75
+        }
+       },
+       {
+        "caption": "Arch: head and shoulders over and down, hips highest.",
+        "dur": 0.6,
+        "pose": {
+         "torso": 112,
+         "head": 145,
+         "arm1": [
+          160,
+          170
+         ],
+         "arm2": [
+          170,
+          180
+         ],
+         "leg1": [
+          245,
+          195
+         ],
+         "leg2": [
+          240,
+          190
+         ],
+         "x": 1.25,
+         "air": true,
+         "y": 2.22
+        }
+       },
+       {
+        "caption": "Kick out: chin to chest, legs flick up to clear the heels.",
+        "dur": 0.6,
+        "pose": {
+         "torso": 155,
+         "head": 175,
+         "arm1": [
+          190,
+          200
+         ],
+         "arm2": [
+          200,
+          210
+         ],
+         "leg1": [
+          330,
+          10
+         ],
+         "leg2": [
+          320,
+          0
+         ],
+         "x": 1.6,
+         "air": true,
+         "y": 2.05
+        }
+       }
+      ],
+      "ball": {
+       "x": 1.3,
+       "y": 2
+      },
+      "notes": [
+       {
+        "x": 1.3,
+        "y": 1.82,
+        "text": "Bar (end view)"
+       }
+      ]
+     },
+     "followups": [
+      "Why did the flop replace the straddle?",
+      "How can the center of mass go under the bar?",
+      "What makes a high jump approach curve?"
+     ]
+    }
+   },
+   {
+    "id": "t_vault",
+    "title": "Pole vault: plant, swing, invert, push",
+    "desc": "How a vaulter turns sprint speed into height with a bending pole.",
+    "lesson": {
+     "text": "Pole vault turns sprint speed into height: the faster the run and the higher the grip, the longer and stiffer the pole a vaulter can use.\n\n- **Plant:** in the last steps [[vaulter]] lifts the pole so the top hand is straight overhead as the tip slides into the **box**, a sunken trough under the bar.\n- **Takeoff and swing:** the takeoff foot leaves the ground roughly under the top hand. The pole bends, and the vaulter hangs from it, swinging the trail leg up like a pendulum.\n- **Invert:** the hips rise above the head and the body lines up with the pole as it straightens and flings the vaulter upward.\n- **Turn and push:** the vaulter rolls to face the bar, pushes off the top of the pole and clears belly-down.\n\nKnocking the bar off is a miss; three misses in a row ends the competition. The diagram draws the pole short and straight; a real elite pole is around 5 meters long and bends deeply.",
+     "board": {
+      "visual": "body",
+      "title": "Pole vault, side view",
+      "backdrop": "track",
+      "figures": [
+       {
+        "id": "vaulter",
+        "view": "side",
+        "facing": 1,
+        "tool": "pole",
+        "x": 0,
+        "pose": {
+         "torso": 8,
+         "head": 8,
+         "arm1": [
+          150,
+          60
+         ],
+         "arm2": [
+          150,
+          60
+         ],
+         "leg1": [
+          112,
+          190
+         ],
+         "leg2": [
+          205,
+          218
+         ],
+         "x": 0,
+         "tool": 75
+        }
+       }
+      ],
+      "steps": [
+       {
+        "caption": "Run-up: pole carried high, tip dropping as the box gets close.",
+        "dur": 1,
+        "pose": {
+         "torso": 8,
+         "head": 8,
+         "arm1": [
+          150,
+          60
+         ],
+         "arm2": [
+          150,
+          60
+         ],
+         "leg1": [
+          112,
+          190
+         ],
+         "leg2": [
+          205,
+          218
+         ],
+         "x": 0,
+         "tool": 75
+        }
+       },
+       {
+        "caption": "Plant: top hand straight overhead as the pole tip hits the box.",
+        "dur": 0.6,
+        "pose": {
+         "torso": 4,
+         "head": 6,
+         "arm1": [
+          8,
+          2
+         ],
+         "arm2": [
+          12,
+          6
+         ],
+         "leg1": [
+          198,
+          200
+         ],
+         "leg2": [
+          95,
+          182
+         ],
+         "x": 0.6,
+         "tool": 137
+        }
+       },
+       {
+        "caption": "Swing: hanging from the pole, the trail leg sweeps up like a pendulum.",
+        "dur": 0.7,
+        "pose": {
+         "torso": 300,
+         "head": 310,
+         "arm1": [
+          40,
+          40
+         ],
+         "arm2": [
+          45,
+          45
+         ],
+         "leg1": [
+          60,
+          70
+         ],
+         "leg2": [
+          75,
+          90
+         ],
+         "x": 1.25,
+         "air": true,
+         "y": 1.45,
+         "tool": 148
+        }
+       },
+       {
+        "caption": "Invert: hips above the head, body lined up along the pole.",
+        "dur": 0.7,
+        "pose": {
+         "torso": 185,
+         "head": 185,
+         "arm1": [
+          5,
+          5
+         ],
+         "arm2": [
+          8,
+          8
+         ],
+         "leg1": [
+          358,
+          358
+         ],
+         "leg2": [
+          2,
+          2
+         ],
+         "x": 2,
+         "air": true,
+         "y": 2,
+         "tool": 166
+        }
+       },
+       {
+        "caption": "Turn and push: face the bar, push off the top, clear it belly-down.",
+        "dur": 0.8,
+        "pose": {
+         "torso": 135,
+         "head": 120,
+         "arm1": [
+          200,
+          190
+         ],
+         "arm2": [
+          210,
+          200
+         ],
+         "leg1": [
+          300,
+          320
+         ],
+         "leg2": [
+          310,
+          330
+         ],
+         "x": 2.8,
+         "air": true,
+         "y": 2.75,
+         "tool": 193
+        }
+       }
+      ],
+      "notes": [
+       {
+        "x": 2.55,
+        "y": 0.18,
+        "text": "Box"
+       },
+       {
+        "x": 0.4,
+        "y": 3.2,
+        "text": "Pole drawn short"
+       }
+      ]
+     },
+     "followups": [
+      "Why does the pole bend so much?",
+      "How high do high school vaulters go?",
+      "What happens if the pole breaks?"
+     ]
+    }
+   }
+  ],
+  "strategy": [
+   {
+    "id": "s_400",
+    "title": "Running the 400: who fades least wins",
+    "desc": "Nobody sprints a full lap. How 400 m runners spend their speed.",
+    "lesson": {
+     "text": "The 400 is too long to sprint flat out, so every runner decides how to spend their speed. Even the best run the second 200 meters about 2 seconds slower than the first. The race is about **fading least**.\n\nA typical race plan:\n- **First 100:** hard out of the blocks to get up to speed.\n- **Back straight:** **float**, near top speed but relaxed, saving energy.\n- **Third 100, the final curve:** runners start pressing again; this is where races are set up.\n- **Home straight:** everyone is slowing. [[runner]] fights to hold form as the legs fill with fatigue.\n\nThanks to the **stagger**, the runner in lane 8 sees nobody until the last bend, while lane 2 sees everyone. In high school, plenty of runners go out too fast and \"die\" with 80 meters left. Watch who is still lifting the knees and swinging the arms at the finish.",
+     "board": {
+      "visual": "body",
+      "title": "Four phases of a 400",
+      "backdrop": "track",
+      "figures": [
+       {
+        "id": "runner",
+        "view": "side",
+        "facing": 1,
+        "tool": "none",
+        "x": 0,
+        "pose": {
+         "torso": 45,
+         "head": 50,
+         "arm1": [
+          235,
+          175
+         ],
+         "arm2": [
+          100,
+          25
+         ],
+         "leg1": [
+          100,
+          185
+         ],
+         "leg2": [
+          225,
+          228
+         ],
+         "x": 1.2
+        }
+       }
+      ],
+      "steps": [
+       {
+        "caption": "First 100: hard drive out of the blocks to reach speed.",
+        "dur": 1,
+        "pose": {
+         "torso": 45,
+         "head": 50,
+         "arm1": [
+          235,
+          175
+         ],
+         "arm2": [
+          100,
+          25
+         ],
+         "leg1": [
+          100,
+          185
+         ],
+         "leg2": [
+          225,
+          228
+         ],
+         "x": 0
+        }
+       },
+       {
+        "caption": "Back straight: float. Near top speed but loose.",
+        "dur": 1.2,
+        "pose": {
+         "torso": 6,
+         "head": 6,
+         "arm1": [
+          220,
+          150
+         ],
+         "arm2": [
+          140,
+          50
+         ],
+         "leg1": [
+          112,
+          190
+         ],
+         "leg2": [
+          205,
+          218
+         ],
+         "x": 1
+        }
+       },
+       {
+        "caption": "Final curve: pressing again; the arms work harder.",
+        "dur": 1,
+        "pose": {
+         "torso": 11,
+         "head": 10,
+         "arm1": [
+          130,
+          40
+         ],
+         "arm2": [
+          228,
+          160
+         ],
+         "leg1": [
+          205,
+          218
+         ],
+         "leg2": [
+          112,
+          190
+         ],
+         "x": 1.9
+        }
+       },
+       {
+        "caption": "Home straight: legs heavy, torso tilts back, knee lift drops.",
+        "dur": 1.2,
+        "pose": {
+         "torso": -4,
+         "head": -8,
+         "arm1": [
+          215,
+          140
+         ],
+         "arm2": [
+          150,
+          25
+         ],
+         "leg1": [
+          150,
+          165
+         ],
+         "leg2": [
+          200,
+          215
+         ],
+         "x": 2.8
+        }
+       }
+      ]
+     },
+     "followups": [
+      "What is a good 400 time in high school?",
+      "Why does the 400 hurt so much?",
+      "How do 400 runners split the race?"
+     ]
+    }
+   },
+   {
+    "id": "s_1500",
+    "title": "Sit and kick, or run from the front?",
+    "desc": "How milers win: positioning, the bell lap and the final 200.",
+    "lesson": {
+     "text": "Championship 1500 m races (in high school it's usually the 1600, four laps) often start slow and tactical, then turn into a sprint. There are two basic ways to win.\n\n**Sit and kick:** run relaxed near the front, out of trouble, and unleash a **kick** (finishing sprint) over the last 200 to 300 meters. The risk is getting **boxed in**: stuck on the rail behind one runner with another on your shoulder.\n\n**Front-running:** push the pace from far out to drain the kickers' legs. It wins when the leader is the strongest runner, not the fastest.\n\nWatch [[miler]]'s stride change at the **bell** (the last lap): the knees come up, the arms drive harder, the body leans slightly forward. Running wide in lane 2 on a curve adds roughly 3 meters per bend, so commentators note who has to go around traffic.",
+     "board": {
+      "visual": "body",
+      "title": "From cruising to kicking",
+      "backdrop": "track",
+      "figures": [
+       {
+        "id": "miler",
+        "view": "side",
+        "facing": 1,
+        "tool": "none",
+        "x": 0,
+        "pose": {
+         "torso": 5,
+         "head": 5,
+         "arm1": [
+          200,
+          110
+         ],
+         "arm2": [
+          160,
+          80
+         ],
+         "leg1": [
+          150,
+          195
+         ],
+         "leg2": [
+          198,
+          215
+         ]
+        }
+       }
+      ],
+      "steps": [
+       {
+        "caption": "Mid-race: tucked on the rail, short and economical stride.",
+        "dur": 1.2,
+        "pose": {
+         "torso": 5,
+         "head": 5,
+         "arm1": [
+          200,
+          110
+         ],
+         "arm2": [
+          160,
+          80
+         ],
+         "leg1": [
+          150,
+          195
+         ],
+         "leg2": [
+          198,
+          215
+         ]
+        }
+       },
+       {
+        "caption": "Bell lap: knees rise, arms start to drive.",
+        "dur": 1,
+        "pose": {
+         "torso": 8,
+         "head": 10,
+         "arm1": [
+          205,
+          140
+         ],
+         "arm2": [
+          150,
+          60
+         ],
+         "leg1": [
+          125,
+          192
+         ],
+         "leg2": [
+          205,
+          218
+         ],
+         "x": 1
+        }
+       },
+       {
+        "caption": "Last 200: full kick, close to sprint mechanics.",
+        "dur": 0.9,
+        "pose": {
+         "torso": 12,
+         "head": 10,
+         "arm1": [
+          140,
+          50
+         ],
+         "arm2": [
+          220,
+          150
+         ],
+         "leg1": [
+          205,
+          218
+         ],
+         "leg2": [
+          112,
+          190
+         ],
+         "x": 2
+        }
+       },
+       {
+        "caption": "Home straight: holding form while the legs tighten.",
+        "dur": 1,
+        "pose": {
+         "torso": 6,
+         "head": 2,
+         "arm1": [
+          220,
+          150
+         ],
+         "arm2": [
+          140,
+          50
+         ],
+         "leg1": [
+          130,
+          195
+         ],
+         "leg2": [
+          205,
+          218
+         ],
+         "x": 2.9
+        }
+       }
+      ]
+     },
+     "followups": [
+      "What does it mean to be boxed in?",
+      "How fast is a last lap in an Olympic 1500?",
+      "Why are championship races slower than records?"
+     ]
+    }
+   },
+   {
+    "id": "s_relay_order",
+    "title": "Who runs which leg of the 4x100",
+    "desc": "Starters, curve runners and the anchor: how coaches set relay order.",
+    "lesson": {
+     "text": "Coaches don't just line up their four fastest sprinters in any order. The 4x100 has two curves and two straights, and each leg asks for something different.\n\n- **Leg 1:** the best **starter**, out of the blocks around the curve, baton in the right hand.\n- **Leg 2:** a strong straightaway runner who takes the baton in the left hand. With 30 m zones, legs 2 and 3 can run more than 100 meters.\n- **Leg 3:** the best **curve runner**, right hand.\n- **Leg 4:** the **anchor**, usually the fastest or toughest closer, left hand.\n\nSwitching hands (right, left, right, left) lets [[incoming]] and [[outgoing]] run on opposite sides of the lane so they don't collide. The outgoing runner leaves when the incoming runner hits a **check mark** taped on the track. Leave early and the pass ends up past the zone; leave late and the incoming runner runs up their back. Great relays often beat teams with faster individuals.",
+     "board": {
+      "visual": "body",
+      "title": "Timing the exchange",
+      "backdrop": "track",
+      "figures": [
+       {
+        "id": "incoming",
+        "view": "side",
+        "facing": 1,
+        "tool": "baton",
+        "x": 0,
+        "pose": {
+         "torso": 10,
+         "head": 10,
+         "arm1": [
+          220,
+          150
+         ],
+         "arm2": [
+          140,
+          50
+         ],
+         "leg1": [
+          112,
+          190
+         ],
+         "leg2": [
+          205,
+          218
+         ],
+         "tool": 75
+        }
+       },
+       {
+        "id": "outgoing",
+        "view": "side",
+        "facing": 1,
+        "tool": "none",
+        "x": 1.8,
+        "pose": {
+         "torso": 38,
+         "head": 20,
+         "arm1": [
+          200,
+          170
+         ],
+         "arm2": [
+          165,
+          150
+         ],
+         "leg1": [
+          160,
+          190
+         ],
+         "leg2": [
+          205,
+          215
+         ],
+         "x": 0
+        }
+       }
+      ],
+      "steps": [
+       {
+        "caption": "Incoming runner at full speed; outgoing runner eyes the check mark.",
+        "dur": 1.2,
+        "poses": {
+         "incoming": {
+          "torso": 10,
+          "head": 10,
+          "arm1": [
+           140,
+           50
+          ],
+          "arm2": [
+           220,
+           150
+          ],
+          "leg1": [
+           205,
+           218
+          ],
+          "leg2": [
+           112,
+           190
+          ],
+          "x": 0.9,
+          "tool": 75
+         },
+         "outgoing": {
+          "torso": 38,
+          "head": 20,
+          "arm1": [
+           200,
+           170
+          ],
+          "arm2": [
+           165,
+           150
+          ],
+          "leg1": [
+           160,
+           190
+          ],
+          "leg2": [
+           205,
+           215
+          ],
+          "x": 0
+         }
+        }
+       },
+       {
+        "caption": "Mark hit: outgoing explodes away; the gap must close by mid-zone.",
+        "dur": 1,
+        "poses": {
+         "incoming": {
+          "torso": 10,
+          "head": 10,
+          "arm1": [
+           220,
+           150
+          ],
+          "arm2": [
+           140,
+           50
+          ],
+          "leg1": [
+           112,
+           190
+          ],
+          "leg2": [
+           205,
+           218
+          ],
+          "x": 1.8,
+          "tool": 75
+         },
+         "outgoing": {
+          "torso": 22,
+          "head": 20,
+          "arm1": [
+           220,
+           150
+          ],
+          "arm2": [
+           140,
+           50
+          ],
+          "leg1": [
+           112,
+           190
+          ],
+          "leg2": [
+           205,
+           218
+          ],
+          "x": 1.72
+         }
+        }
+       },
+       {
+        "caption": "Pass at full speed: the baton travels, the runners don't slow down.",
+        "dur": 1,
+        "poses": {
+         "incoming": {
+          "torso": 10,
+          "head": 10,
+          "arm1": [
+           96,
+           94
+          ],
+          "arm2": [
+           215,
+           150
+          ],
+          "leg1": [
+           200,
+           215
+          ],
+          "leg2": [
+           120,
+           190
+          ],
+          "tool": 90,
+          "x": 2.6
+         },
+         "outgoing": {
+          "torso": 12,
+          "head": 10,
+          "arm1": [
+           242,
+           262
+          ],
+          "arm2": [
+           140,
+           50
+          ],
+          "leg1": [
+           118,
+           190
+          ],
+          "leg2": [
+           205,
+           218
+          ],
+          "x": 2.22
+         }
+        }
+       }
+      ]
+     },
+     "followups": [
+      "Why do fast relay teams drop the baton?",
+      "How far back is the check mark?",
+      "Why switch hands between legs?"
+     ]
+    }
+   },
+   {
+    "id": "s_hj_pass",
+    "title": "High jump: when to pass a height",
+    "desc": "Passing, carrying misses, and how ties are broken by count-back.",
+    "lesson": {
+     "text": "In the high jump the bar goes up in steps, and jumpers choose which heights to try. Three misses **in a row** ends your competition, but those misses can be spread across heights.\n\nThat makes **passing** a weapon. A jumper who misses once at 2.30 m can pass and take the two remaining attempts at 2.33. Clear it, and a rival who made 2.30 on the first try is suddenly behind. The same logic applies at 6 feet in a high school meet.\n\nTies are broken by **count-back**: fewest misses at the tying height, then fewest misses overall. So clean first-try clearances matter as much as height. If two jumpers are still tied for first, they go to a **jump-off**, or at elite level they can agree to share the win, which has happened in an Olympic final.\n\nWatch [[jumper]]'s first attempt at each height: a clean clearance can be worth a place.",
+     "board": {
+      "visual": "body",
+      "title": "A first-attempt clearance",
+      "backdrop": "track",
+      "figures": [
+       {
+        "id": "jumper",
+        "view": "side",
+        "facing": 1,
+        "tool": "none",
+        "x": 0,
+        "pose": {
+         "torso": -6,
+         "head": -2,
+         "arm1": [
+          215,
+          165
+         ],
+         "arm2": [
+          140,
+          60
+         ],
+         "leg1": [
+          150,
+          170
+         ],
+         "leg2": [
+          210,
+          230
+         ],
+         "x": 0
+        }
+       }
+      ],
+      "steps": [
+       {
+        "caption": "Takeoff: plant, drive the knee and arms up.",
+        "dur": 0.5,
+        "pose": {
+         "torso": -4,
+         "head": 0,
+         "arm1": [
+          15,
+          10
+         ],
+         "arm2": [
+          25,
+          15
+         ],
+         "leg1": [
+          168,
+          168
+         ],
+         "leg2": [
+          92,
+          182
+         ],
+         "x": 0.45
+        }
+       },
+       {
+        "caption": "Rise: back turning to the bar.",
+        "dur": 0.5,
+        "pose": {
+         "torso": 15,
+         "head": 20,
+         "arm1": [
+          60,
+          80
+         ],
+         "arm2": [
+          70,
+          90
+         ],
+         "leg1": [
+          205,
+          200
+         ],
+         "leg2": [
+          150,
+          185
+         ],
+         "x": 0.85,
+         "air": true,
+         "y": 1.75
+        }
+       },
+       {
+        "caption": "Arch over the bar: the clean, first-try clearance that wins count-backs.",
+        "dur": 0.7,
+        "pose": {
+         "torso": 112,
+         "head": 145,
+         "arm1": [
+          160,
+          170
+         ],
+         "arm2": [
+          170,
+          180
+         ],
+         "leg1": [
+          245,
+          195
+         ],
+         "leg2": [
+          240,
+          190
+         ],
+         "x": 1.25,
+         "air": true,
+         "y": 2.22
+        }
+       },
+       {
+        "caption": "Kick out: heels must clear; most misses come from hips or heels.",
+        "dur": 0.6,
+        "pose": {
+         "torso": 155,
+         "head": 175,
+         "arm1": [
+          190,
+          200
+         ],
+         "arm2": [
+          200,
+          210
+         ],
+         "leg1": [
+          330,
+          10
+         ],
+         "leg2": [
+          320,
+          0
+         ],
+         "x": 1.6,
+         "air": true,
+         "y": 2.05
+        }
+       }
+      ],
+      "ball": {
+       "x": 1.3,
+       "y": 2
+      },
+      "notes": [
+       {
+        "x": 1.3,
+        "y": 1.82,
+        "text": "Bar (end view)"
+       }
+      ]
+     },
+     "followups": [
+      "What happens in a high jump jump-off?",
+      "Can a jumper start at any height?",
+      "Why would two jumpers agree to share gold?"
+     ]
+    }
+   }
+  ],
+  "rules": [
+   {
+    "id": "u_false",
+    "title": "False starts: one and done",
+    "desc": "What counts as a false start, and how the blocks catch a twitch.",
+    "lesson": {
+     "text": "At all three levels, a false start means **disqualification** on the first offense. What counts as one differs.\n\n**Olympic level:** sensors in the blocks measure the push. Reacting within **0.100 seconds** of the gun counts as a false start, on the idea that no human reacts that fast to sound. A twitch in the set position that doesn't leave the blocks can earn a warning card instead.\n\n**College:** NCAA rules also disqualify on the first false start.\n\n**High school:** the starter judges by eye. Since 2024 a flinch is not automatically a false start; the violation is leaving the mark with a hand or foot, or moving forward, before the gun. The starter can say \"stand up\" to reset an unsteady start.\n\nIn the **decathlon and heptathlon**, the first false start in a race is charged to the whole field, and anyone who false starts after that is out.\n\nWatch [[sprinter]] in set: every runner must be still before the gun.",
+     "board": {
+      "visual": "body",
+      "title": "Legal flinch vs. false start",
+      "backdrop": "track",
+      "figures": [
+       {
+        "id": "sprinter",
+        "view": "side",
+        "facing": 1,
+        "tool": "none",
+        "x": 0,
+        "pose": "sprint_set"
+       }
+      ],
+      "steps": [
+       {
+        "caption": "Set: everyone motionless, hips up, hands just behind the line.",
+        "dur": 1.3,
+        "pose": "sprint_set"
+       },
+       {
+        "caption": "A flinch: shoulders rock but hands and feet stay down. Not a false start.",
+        "dur": 0.6,
+        "pose": {
+         "preset": "sprint_set",
+         "torso": 98,
+         "head": 112,
+         "x": -0.04
+        }
+       },
+       {
+        "caption": "Back to still. The gun has not fired yet.",
+        "dur": 0.8,
+        "pose": "sprint_set"
+       },
+       {
+        "caption": "Leaving the blocks before the gun: disqualified.",
+        "dur": 0.6,
+        "pose": {
+         "preset": "sprint_drive",
+         "torso": 52,
+         "head": 62,
+         "arm1": [
+          110,
+          30
+         ],
+         "arm2": [
+          240,
+          180
+         ],
+         "leg1": [
+          228,
+          230
+         ],
+         "leg2": [
+          100,
+          190
+         ],
+         "x": 0.35
+        }
+       }
+      ]
+     },
+     "followups": [
+      "Can a human really react in under 0.1 seconds?",
+      "How often do false starts happen in finals?",
+      "What happens if the gun misfires?"
+     ]
+    }
+   },
+   {
+    "id": "u_lane",
+    "title": "Lane lines: when a step costs the race",
+    "desc": "Stepping on the inside line on a curve: how many steps each level allows.",
+    "lesson": {
+     "text": "In races run in **lanes** (up to 400 m, plus the start of the 800), each runner must stay in their own lane. The danger zone is the **curve**, where stepping on or over the inside (left) line shortens the distance.\n\nThe tolerance differs by level:\n- **Olympic level (World Athletics):** one step on the inside line on a curve is forgiven; another step anywhere on the curves is a disqualification.\n- **College:** the NCAA adopted the same standard in 2024.\n- **High school:** a runner is disqualified for **three consecutive steps** on or over the inside line on a curve.\n\nAt every level, drifting outside your lane on a straight usually isn't a violation unless it impedes someone or gains an advantage. Watch [[runner]]'s inside foot on the bend: umpires stand around the curves to spot exactly this, and replays decide close calls at the top level.",
+     "board": {
+      "visual": "body",
+      "title": "Steps on the lane line, front view",
+      "backdrop": "track",
+      "figures": [
+       {
+        "id": "runner",
+        "view": "front",
+        "tool": "none",
+        "x": 0,
+        "pose": {
+         "torso": 10,
+         "head": 8,
+         "arm1": [
+          175,
+          205
+         ],
+         "arm2": [
+          150,
+          105
+         ],
+         "leg1": [
+          184,
+          192
+         ],
+         "leg2": [
+          196,
+          188
+         ]
+        }
+       }
+      ],
+      "steps": [
+       {
+        "caption": "On the curve: leaning in, both feet inside the lane.",
+        "dur": 1,
+        "pose": {
+         "torso": 10,
+         "head": 8,
+         "arm1": [
+          175,
+          205
+         ],
+         "arm2": [
+          150,
+          105
+         ],
+         "leg1": [
+          184,
+          192
+         ],
+         "leg2": [
+          196,
+          188
+         ]
+        }
+       },
+       {
+        "caption": "Inside foot lands on the line: one step is forgiven in college and pros.",
+        "dur": 0.8,
+        "pose": {
+         "torso": 10,
+         "head": 8,
+         "arm1": [
+          175,
+          205
+         ],
+         "arm2": [
+          150,
+          105
+         ],
+         "leg1": [
+          166,
+          170
+         ],
+         "leg2": [
+          196,
+          188
+         ]
+        }
+       },
+       {
+        "caption": "Next stride lands back inside the lane.",
+        "dur": 0.8,
+        "pose": {
+         "torso": 12,
+         "head": 10,
+         "arm1": [
+          185,
+          215
+         ],
+         "arm2": [
+          140,
+          95
+         ],
+         "leg1": [
+          188,
+          194
+         ],
+         "leg2": [
+          198,
+          192
+         ]
+        }
+       },
+       {
+        "caption": "On the line again: disqualified (high school: three in a row).",
+        "dur": 0.8,
+        "pose": {
+         "torso": 10,
+         "head": 8,
+         "arm1": [
+          175,
+          205
+         ],
+         "arm2": [
+          150,
+          105
+         ],
+         "leg1": [
+          166,
+          170
+         ],
+         "leg2": [
+          196,
+          188
+         ]
+        }
+       }
+      ],
+      "notes": [
+       {
+        "x": 0.22,
+        "y": 0.35,
+        "text": "Lane line",
+        "step": 2
+       }
+      ]
+     },
+     "followups": [
+      "Why is the inside line the one that matters?",
+      "Does running wide on a straight cost anything?",
+      "How do officials spot a lane violation?"
+     ]
+    }
+   },
+   {
+    "id": "u_zone",
+    "title": "Relay zones: it's where the baton is",
+    "desc": "The 30 m zone is judged by the baton, not by the runners' feet.",
+    "lesson": {
+     "text": "A relay pass is legal only if the **baton** changes hands inside the **exchange zone**. Officials judge the baton's position, not where the runners' feet are.\n\n- **4x100 and 4x200:** the zone is **30 meters** long at all three levels. The old 10 m acceleration area, where you could start running but not take the baton, has been folded into one zone (high school switched in 2019).\n- **4x400:** the zone is 20 meters.\n\n[[outgoing]] must start inside the zone. The exchange begins when the baton touches the receiver's hand and ends when only the receiver holds it, and that whole moment must happen inside the lines. If [[incoming]] runs past the zone before letting go, the team is out.\n\nIn the 4x400, runners waiting for the third and fourth legs line up in the order their teammates are coming around; at the Olympic level they can't swap spots once set.",
+     "board": {
+      "visual": "body",
+      "title": "The exchange inside the zone",
+      "backdrop": "track",
+      "figures": [
+       {
+        "id": "incoming",
+        "view": "side",
+        "facing": 1,
+        "tool": "baton",
+        "x": 0,
+        "pose": {
+         "torso": 10,
+         "head": 10,
+         "arm1": [
+          220,
+          150
+         ],
+         "arm2": [
+          140,
+          50
+         ],
+         "leg1": [
+          112,
+          190
+         ],
+         "leg2": [
+          205,
+          218
+         ],
+         "tool": 75
+        }
+       },
+       {
+        "id": "outgoing",
+        "view": "side",
+        "facing": 1,
+        "tool": "none",
+        "x": 1.8,
+        "pose": {
+         "torso": 38,
+         "head": 20,
+         "arm1": [
+          200,
+          170
+         ],
+         "arm2": [
+          165,
+          150
+         ],
+         "leg1": [
+          160,
+          190
+         ],
+         "leg2": [
+          205,
+          215
+         ],
+         "x": 0
+        }
+       }
+      ],
+      "steps": [
+       {
+        "caption": "Outgoing runner starts from inside the zone, not behind it.",
+        "dur": 1.2,
+        "poses": {
+         "incoming": {
+          "torso": 10,
+          "head": 10,
+          "arm1": [
+           140,
+           50
+          ],
+          "arm2": [
+           220,
+           150
+          ],
+          "leg1": [
+           205,
+           218
+          ],
+          "leg2": [
+           112,
+           190
+          ],
+          "x": 0.9,
+          "tool": 75
+         },
+         "outgoing": {
+          "torso": 38,
+          "head": 20,
+          "arm1": [
+           200,
+           170
+          ],
+          "arm2": [
+           165,
+           150
+          ],
+          "leg1": [
+           160,
+           190
+          ],
+          "leg2": [
+           205,
+           215
+          ],
+          "x": 0
+         }
+        }
+       },
+       {
+        "caption": "Both at speed: the pass must finish before the far line.",
+        "dur": 1,
+        "poses": {
+         "incoming": {
+          "torso": 10,
+          "head": 10,
+          "arm1": [
+           220,
+           150
+          ],
+          "arm2": [
+           140,
+           50
+          ],
+          "leg1": [
+           112,
+           190
+          ],
+          "leg2": [
+           205,
+           218
+          ],
+          "x": 1.8,
+          "tool": 75
+         },
+         "outgoing": {
+          "torso": 22,
+          "head": 20,
+          "arm1": [
+           220,
+           150
+          ],
+          "arm2": [
+           140,
+           50
+          ],
+          "leg1": [
+           112,
+           190
+          ],
+          "leg2": [
+           205,
+           218
+          ],
+          "x": 1.72
+         }
+        }
+       },
+       {
+        "caption": "Baton changes hands: officials watch the baton, not the feet.",
+        "dur": 1,
+        "poses": {
+         "incoming": {
+          "torso": 10,
+          "head": 10,
+          "arm1": [
+           96,
+           94
+          ],
+          "arm2": [
+           215,
+           150
+          ],
+          "leg1": [
+           200,
+           215
+          ],
+          "leg2": [
+           120,
+           190
+          ],
+          "tool": 90,
+          "x": 2.6
+         },
+         "outgoing": {
+          "torso": 12,
+          "head": 10,
+          "arm1": [
+           242,
+           262
+          ],
+          "arm2": [
+           140,
+           50
+          ],
+          "leg1": [
+           118,
+           190
+          ],
+          "leg2": [
+           205,
+           218
+          ],
+          "x": 2.22
+         }
+        }
+       }
+      ],
+      "notes": [
+       {
+        "x": 3.6,
+        "y": 2.2,
+        "text": "Zone ends ahead",
+        "step": 3
+       }
+      ]
+     },
+     "followups": [
+      "What happens if a runner drops the baton?",
+      "Why did the 4x100 zone get longer?",
+      "How do officials check relay zones?"
+     ]
+    }
+   },
+   {
+    "id": "u_qual_hs",
+    "title": "Making the state meet: places and marks",
+    "desc": "How high schoolers advance from district to regional to state.",
+    "levels": [
+     0
+    ],
+    "lesson": {
+     "text": "High school seasons build to a **state meet**, and in most states you earn a spot by **place**, not by time. Each state sets its own path, but a common one is **district (or sectional), then regional, then state**, with the top few finishers in each event moving up, often the top 2 to 4.\n\nSome states add **qualifying standards**: hit a set time or mark and you advance no matter where you place. Others fill extra spots with the best marks statewide.\n\nThat shapes the racing. In a qualifier, [[runner]] only needs an advancing spot, so you'll see safe athletes ease up near the line and fierce dips for the last spot. Coaches juggle entries too: most states cap each athlete at four events, often counting relays.\n\nSchools are usually split into classes or divisions by enrollment, so one state can crown several champions in the same event.",
+     "board": {
+      "visual": "body",
+      "title": "Safe spot: easing up",
+      "backdrop": "track",
+      "figures": [
+       {
+        "id": "runner",
+        "view": "side",
+        "facing": 1,
+        "tool": "none",
+        "x": 0,
+        "pose": {
+         "torso": 10,
+         "head": 10,
+         "arm1": [
+          220,
+          150
+         ],
+         "arm2": [
+          140,
+          50
+         ],
+         "leg1": [
+          112,
+          190
+         ],
+         "leg2": [
+          205,
+          218
+         ],
+         "x": 0
+        }
+       }
+      ],
+      "steps": [
+       {
+        "caption": "Clear in the advancing places with 30 m to go.",
+        "dur": 1,
+        "pose": {
+         "torso": 10,
+         "head": 10,
+         "arm1": [
+          220,
+          150
+         ],
+         "arm2": [
+          140,
+          50
+         ],
+         "leg1": [
+          112,
+          190
+         ],
+         "leg2": [
+          205,
+          218
+         ],
+         "x": 0
+        }
+       },
+       {
+        "caption": "A glance across: nobody close enough to catch up.",
+        "dur": 0.8,
+        "pose": {
+         "torso": 10,
+         "head": 10,
+         "arm1": [
+          140,
+          50
+         ],
+         "arm2": [
+          220,
+          150
+         ],
+         "leg1": [
+          205,
+          218
+         ],
+         "leg2": [
+          112,
+          190
+         ],
+         "x": 0.9
+        }
+       },
+       {
+        "caption": "Easing off to save the legs for the next event.",
+        "dur": 0.9,
+        "pose": {
+         "torso": 2,
+         "head": 2,
+         "arm1": [
+          190,
+          120
+         ],
+         "arm2": [
+          170,
+          110
+         ],
+         "leg1": [
+          160,
+          190
+         ],
+         "leg2": [
+          195,
+          210
+         ],
+         "x": 1.6
+        }
+       }
+      ]
+     },
+     "followups": [
+      "How many events can a high school athlete enter?",
+      "How are high school meets scored?",
+      "Do high school records need wind readings?"
+     ]
+    }
+   },
+   {
+    "id": "u_qual_ncaa",
+    "title": "The road to the NCAA final: top 12 per region",
+    "desc": "First Round East and West, then 24 per event at the national meet.",
+    "levels": [
+     1
+    ],
+    "lesson": {
+     "text": "In Division I outdoor track, the national title comes in two stages.\n\n**First Round:** the top 48 athletes per event on each region's performance list (East and West) meet at two regional sites. Only the **top 12** in each event from each region advance. In running events that's settled by **place** in quarterfinal heats, plus the fastest non-automatic times.\n\n**Championships:** those 24 qualifiers per event meet at nationals, where semifinals cut the running events down to a final. The top eight score points (10-8-6-5-4-3-2-1), and those points decide the **team title**, so a sixth place can swing a championship.\n\nIndoors there is no regional round: roughly the top 16 on the national list go straight to the championship. Watch [[runner]] in a First Round quarterfinal: the dip for the last automatic spot can decide a whole season.",
+     "board": {
+      "visual": "body",
+      "title": "Diving for the last spot",
+      "backdrop": "track",
+      "figures": [
+       {
+        "id": "runner",
+        "view": "side",
+        "facing": 1,
+        "tool": "none",
+        "x": 0,
+        "pose": {
+         "torso": 10,
+         "head": 10,
+         "arm1": [
+          220,
+          150
+         ],
+         "arm2": [
+          140,
+          50
+         ],
+         "leg1": [
+          112,
+          190
+         ],
+         "leg2": [
+          205,
+          218
+         ],
+         "x": 0
+        }
+       }
+      ],
+      "steps": [
+       {
+        "caption": "Quarterfinal heat: four runners fighting for three automatic spots.",
+        "dur": 1,
+        "pose": {
+         "torso": 10,
+         "head": 10,
+         "arm1": [
+          220,
+          150
+         ],
+         "arm2": [
+          140,
+          50
+         ],
+         "leg1": [
+          112,
+          190
+         ],
+         "leg2": [
+          205,
+          218
+         ],
+         "x": 0
+        }
+       },
+       {
+        "caption": "Last strides: nobody eases up on the bubble.",
+        "dur": 0.8,
+        "pose": {
+         "torso": 10,
+         "head": 10,
+         "arm1": [
+          140,
+          50
+         ],
+         "arm2": [
+          220,
+          150
+         ],
+         "leg1": [
+          205,
+          218
+         ],
+         "leg2": [
+          112,
+          190
+         ],
+         "x": 0.9
+        }
+       },
+       {
+        "caption": "The dip: a few hundredths decide who goes to nationals.",
+        "dur": 0.9,
+        "pose": {
+         "torso": 38,
+         "head": 55,
+         "arm1": [
+          238,
+          215
+         ],
+         "arm2": [
+          222,
+          200
+         ],
+         "leg1": [
+          150,
+          178
+         ],
+         "leg2": [
+          222,
+          240
+         ],
+         "x": 1.6
+        }
+       }
+      ]
+     },
+     "followups": [
+      "How is the NCAA team title scored?",
+      "Can an athlete compete in several events at nationals?",
+      "How does the indoor season work?"
+     ]
+    }
+   },
+   {
+    "id": "u_qual_oly",
+    "title": "Q and q: how heats feed the Olympic final",
+    "desc": "Auto spots by place, extra spots by time, and the repechage round.",
+    "levels": [
+     2
+    ],
+    "lesson": {
+     "text": "On the Olympic results screen, capital **Q** means a runner qualified automatically by **place** in their heat (say, the top three). Lowercase **q** means they got in on **time**, as one of the fastest non-automatic finishers across all heats.\n\nThat makes heats tactical. Favorites try to lock up a Q while spending as little energy as possible, so you'll see stars ease up in the last 20 meters. A runner on the bubble like [[runner]] has to dip hard, because a q depends on how fast the other heats were.\n\nThe 2024 Olympics added a **repechage** round for the 200 m through 1500 m and the hurdles: athletes who missed out in the heats got a second chance in a separate race, replacing most time qualifiers. The 2028 Olympic schedule brings it back.\n\nSprints then go to semifinals and a final of eight, so one bad step in a semi ends years of work.",
+     "board": {
+      "visual": "body",
+      "title": "Fighting for the Q",
+      "backdrop": "track",
+      "figures": [
+       {
+        "id": "runner",
+        "view": "side",
+        "facing": 1,
+        "tool": "none",
+        "x": 0,
+        "pose": {
+         "torso": 10,
+         "head": 10,
+         "arm1": [
+          220,
+          150
+         ],
+         "arm2": [
+          140,
+          50
+         ],
+         "leg1": [
+          112,
+          190
+         ],
+         "leg2": [
+          205,
+          218
+         ],
+         "x": 0
+        }
+       }
+      ],
+      "steps": [
+       {
+        "caption": "Heat: the top three qualify automatically.",
+        "dur": 1,
+        "pose": {
+         "torso": 10,
+         "head": 10,
+         "arm1": [
+          220,
+          150
+         ],
+         "arm2": [
+          140,
+          50
+         ],
+         "leg1": [
+          112,
+          190
+         ],
+         "leg2": [
+          205,
+          218
+         ],
+         "x": 0
+        }
+       },
+       {
+        "caption": "Third and fourth are level with 10 m to go.",
+        "dur": 0.8,
+        "pose": {
+         "torso": 10,
+         "head": 10,
+         "arm1": [
+          140,
+          50
+         ],
+         "arm2": [
+          220,
+          150
+         ],
+         "leg1": [
+          205,
+          218
+         ],
+         "leg2": [
+          112,
+          190
+         ],
+         "x": 0.9
+        }
+       },
+       {
+        "caption": "The dip for the last Q: fourth must wait on the clock.",
+        "dur": 0.9,
+        "pose": {
+         "torso": 38,
+         "head": 55,
+         "arm1": [
+          238,
+          215
+         ],
+         "arm2": [
+          222,
+          200
+         ],
+         "leg1": [
+          150,
+          178
+         ],
+         "leg2": [
+          222,
+          240
+         ],
+         "x": 1.6
+        }
+       }
+      ]
+     },
+     "followups": [
+      "What is the repechage round?",
+      "How are Olympic lanes assigned in a final?",
+      "How do athletes qualify for the Olympics?"
+     ]
+    }
+   }
+  ]
+ }
+}

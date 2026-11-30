@@ -1,0 +1,144 @@
+/* ================= Field sports: coordinates and presets ================= */
+const P = arr => arr.map(([id,label,x,y]) => ({id,label,x,y}));
+const FB_OL = [["LT","LT",23.07,-1],["LG","LG",24.87,-1],["C","C",26.67,-1],["RG","RG",28.47,-1],["RT","RT",30.27,-1]];
+const FB_DL = [["DEL","DE",22.2,1.1],["DTL","DT",25.8,1.1],["DTR","DT",29.3,1.1],["DER","DE",31.4,1.1]];
+const SOC_BACK4 = [["GK","GK",34,5],["LB","LB",9,28],["LCB","CB",25,22],["RCB","CB",43,22],["RB","RB",59,28]];
+
+const FIELDS = {
+  football: {
+    unit:"yards", r:0.84, lw:0.24, x:[-4,57.33], view:[-15,27], flip:true, yLim:[-30,50], minView:14, surface:"dark", wide:true,
+    teamName:{a:"Offense", b:"Defense", ref:"Official"},
+    a:{
+      shotgun_2x2:P([...FB_OL,["QB","QB",26.67,-5],["RB","RB",28.5,-5],["X","X",5,-1],["H","H",12.5,-2],["TE","TE",32.2,-1],["Z","Z",46,-2]]),
+      shotgun_trips:P([...FB_OL,["QB","QB",26.67,-5],["RB","RB",24.8,-5],["X","X",5,-1],["TE","TE",32.2,-1],["H","H",39,-2],["Z","Z",46,-2]]),
+      i_form:P([...FB_OL,["QB","QB",26.67,-2],["FB","FB",26.67,-5],["RB","RB",26.67,-7.5],["TE","TE",32.2,-1],["X","X",6,-1],["Z","Z",46,-2]]),
+      singleback_12:P([...FB_OL,["QB","QB",26.67,-2],["RB","RB",26.67,-7],["TE","TE",32.2,-1],["TE2","TE",21.1,-1],["X","X",6,-2],["Z","Z",47,-2]]),
+      pistol:P([...FB_OL,["QB","QB",26.67,-4],["RB","RB",26.67,-7],["TE","TE",32.2,-1],["X","X",6,-1],["H","H",12.5,-2],["Z","Z",46,-2]]),
+      empty:P([...FB_OL,["QB","QB",26.67,-5],["X","X",4,-1],["H","H",11,-2],["RB","RB",17,-2],["TE","TE",39,-2],["Z","Z",48,-1]])
+    },
+    b:{
+      nickel_2high:P([...FB_DL,["MIKE","M",25,5],["WILL","W",29.5,5],["NB","NB",12.5,5],["CBL","CB",5,6],["CBR","CB",46,6],["FS","FS",18,13],["SS","SS",35,13]]),
+      nickel_1high:P([...FB_DL,["MIKE","M",25,5],["WILL","W",29.5,5],["NB","NB",12.5,5],["CBL","CB",5,7],["CBR","CB",46,7],["FS","FS",26.67,15],["SS","SS",34.5,8]]),
+      base_43:P([...FB_DL,["SAM","S",33,4.5],["MIKE","M",26.67,5],["WILL","W",22,5],["CBL","CB",6,7],["CBR","CB",46,7],["FS","FS",20,12],["SS","SS",34,11]]),
+      base_34:P([["DEL","DE",24,1.1],["NT","NT",26.67,1.1],["DER","DE",29.4,1.1],["OLBL","OLB",20.6,1.3],["OLBR","OLB",32.9,1.3],["ILBL","ILB",24.5,5],["ILBR","ILB",29,5],["CBL","CB",6,7],["CBR","CB",46,7],["FS","FS",19,13],["SS","SS",34,13]]),
+      dime:P([...FB_DL,["MIKE","M",26.67,6],["NB","NB",12.5,5],["DB","DB",40,6],["CBL","CB",5,6],["CBR","CB",46,6],["FS","FS",18,14],["SS","SS",35,14]])
+    },
+    refs:P([["R","R",31,-12],["U","U",22,-12],["DJ","DJ",-1.6,0],["LJ","LJ",54.9,0],["SJ","SJ",-1.6,20],["FJ","FJ",54.9,20],["BJ","BJ",26.67,25]]),
+    ball:"C",
+    coords:"x runs across the field from the offense's left sideline (0) to the right sideline (53.3); the ball is at x 26.7; hash marks at x 23.6 and 29.8; officials may stand just outside at x -1.6 or 54.9. y is yards from the line of scrimmage: negative is the offense's backfield, positive is downfield. Team a = offense (moving up the screen), team b = defense. Defender ids ending L/R mean screen left/right. Extra fields: los = absolute yard line of the line of scrimmage (35 = own 35, 80 = opponent 20; default 35), ltg = yards to the first-down line (default 10). Set \"refs\": true to add the officials."
+  },
+  soccer: {
+    unit:"meters", r:1.6, lw:0.42, x:[-4,72], view:[-4,109], flip:true, yLim:[-3,108], minView:25, surface:"dark", mirror:[68,105],
+    teamName:{a:"Team A (attacking up)", b:"Team B (attacking down)", ref:"Official"},
+    a:{
+      "433":P([...SOC_BACK4,["DM","DM",34,33],["LCM","CM",23,43],["RCM","CM",45,43],["LW","LW",9,58],["ST","ST",34,62],["RW","RW",59,58]]),
+      "4231":P([...SOC_BACK4,["LDM","DM",27,36],["RDM","DM",41,36],["AM","AM",34,50],["LW","LW",10,56],["RW","RW",58,56],["ST","ST",34,63]]),
+      "442":P([...SOC_BACK4,["LM","LM",9,45],["LCM","CM",26,40],["RCM","CM",42,40],["RM","RM",59,45],["LS","ST",28,60],["RS","ST",40,60]]),
+      "352":P([["GK","GK",34,5],["LCB","CB",20,23],["CB","CB",34,20],["RCB","CB",48,23],["LWB","WB",6,42],["RWB","WB",62,42],["DM","DM",34,34],["LCM","CM",24,45],["RCM","CM",44,45],["LS","ST",29,60],["RS","ST",39,60]])
+    },
+    b:{}, refs:null, ball:null,
+    coords:"Full pitch in meters. x runs from team a's left touchline (0) to the right touchline (68); y from team a's goal line (0) to team b's goal line (105). Team a attacks up the screen; team b attacks down. Penalty areas reach y 16.5 and 88.5; halfway line y 52.5. Team b presets are team a's mirrored (x' = 68 - x, y' = 105 - y) with ids prefixed b (bGK, bLB...); bLB stands on the screen's right."
+  },
+  basketball: {
+    unit:"feet", r:1.35, lw:0.36, x:[-27,27], view:[-2,49], flip:false, yLim:[-1.5,48], minView:51, surface:"light", fixedView:true,
+    teamName:{a:"Offense", b:"Defense", ref:"Official"},
+    a:{
+      five_out:P([["1","1",0,30],["2","2",17,21],["3","3",-17,21],["4","4",-22,3],["5","5",22,3]]),
+      four_out_one_in:P([["1","1",0,30],["2","2",17,21],["3","3",-17,21],["4","4",-22,3],["5","5",5,8]]),
+      horns:P([["1","1",0,31],["2","2",22,3],["3","3",-22,3],["4","4",-8,19],["5","5",8,19]]),
+      one_four_high:P([["1","1",0,32],["2","2",18,19],["3","3",-18,19],["4","4",-8,19],["5","5",8,19]])
+    },
+    b:{ man:"computed",
+      zone_23:P([["X1","X1",-6,21],["X2","X2",6,21],["X3","X3",-14,8],["X4","X4",14,8],["X5","X5",0,6]]),
+      zone_32:P([["X1","X1",0,26],["X2","X2",-13,18],["X3","X3",13,18],["X4","X4",-7,8],["X5","X5",7,8]]) },
+    refs:null, ball:"1",
+    coords:"Half court in feet. x runs from the offense's left sideline (-25) to the right (25). y is feet from the baseline (0) out to half court (47); the hoop is at (0, 5.25) and the offense (team a, ids 1-5) attacks toward y 0, drawn at the top. Free-throw line y 19, lane x -8 to 8, three-point line 22 ft in the corners and a 23.75 ft arc. Defenders are X1-X5 (team b). To shoot, send the ball to {\"x\":0,\"y\":5.25}."
+  },
+  baseball: {
+    unit:"feet", r:7.5, lw:1.2, x:[-245,245], view:[-28,168], flip:true, yLim:[-30,420], minView:100, surface:"dark", xFit:1.3,
+    teamName:{a:"Batting team", b:"Fielding team", ref:"Umpire"},
+    a:{
+      batter:P([["B","B",-3.5,1]]),
+      runner_on_first:P([["B","B",-3.5,1],["R1","R1",70,60]]),
+      runners_on_corners:P([["B","B",-3.5,1],["R1","R1",70,60],["R3","R3",-66,56]]),
+      bases_loaded:P([["B","B",-3.5,1],["R1","R1",70,60],["R2","R2",8,128],["R3","R3",-66,56]])
+    },
+    b:{
+      standard:P([["P","P",0,60.5],["C","C",0,-6],["1B","1B",60,88],["2B","2B",34,140],["SS","SS",-34,140],["3B","3B",-60,88],["LF","LF",-145,265],["CF","CF",0,320],["RF","RF",145,265]]),
+      infield_in:P([["P","P",0,60.5],["C","C",0,-6],["1B","1B",52,74],["2B","2B",24,104],["SS","SS",-24,104],["3B","3B",-52,74],["LF","LF",-135,245],["CF","CF",0,300],["RF","RF",135,245]])
+    },
+    refs:P([["HP","HP",0,-12],["U1","1B",80,58],["U2","2B",-28,150],["U3","3B",-80,58]]),
+    ball:"P",
+    coords:"Feet, top-down, home plate at (0,0) with the outfield up the screen. First base (63.6,63.6), second (0,127.3), third (-63.6,63.6), pitcher's rubber (0,60.5). Foul lines run at 45 degrees; the fence is about 330 ft down the lines and 400 ft to center. Team a = batting team (batter B, runners R1-R3), team b = fielders. Set \"refs\": true for umpires."
+  },
+  hockey: {
+    unit:"feet", r:2.6, lw:0.6, x:[-6,91], view:[95,205], flip:true, yLim:[-3,203], minView:50, surface:"light",
+    teamName:{a:"Team A (attacking up)", b:"Team B (attacking down)", ref:"Official"},
+    a:{
+      offensive_zone:P([["C","C",42.5,150],["LW","LW",14,166],["RW","RW",71,166],["LD","LD",18,130],["RD","RD",67,130],["G","G",42.5,14]]),
+      breakout:P([["G","G",42.5,14],["LD","LD",24,18],["RD","RD",62,22],["C","C",42.5,45],["LW","LW",7,62],["RW","RW",78,62]]),
+      power_play_umbrella:P([["C","C",62,170],["LW","LW",22,170],["RW","RW",42.5,182],["LD","LD",42.5,132],["RD","RD",70,138],["G","G",42.5,14]])
+    },
+    b:{
+      zone_defense:P([["bG","G",42.5,186],["bLD","D",53,176],["bRD","D",32,176],["bC","C",42.5,160],["bLW","W",62,140],["bRW","W",23,140]]),
+      forecheck_212:P([["bC","C",30,26],["bLW","W",58,40],["bRW","W",20,60],["bLD","D",58,92],["bRD","D",27,92],["bG","G",42.5,186]]),
+      penalty_kill_box:P([["bG","G",42.5,186],["bLD","D",52,177],["bRD","D",33,177],["bC","C",52,158],["bRW","W",33,158]])
+    },
+    refs:null, ball:null,
+    coords:"Feet. x runs across the rink from team a's left boards (0) to the right boards (85). y runs from team a's end boards (0) to the far end boards (200). Team a attacks up the screen toward the goal at (42.5, 189); team b's goal is at (42.5, 11). Blue lines at y 75 and 125, center red line y 100, faceoff circles at x 20.5 and 64.5 (y 31 and 169). Team b ids start with b. The ball here is the puck."
+  },
+  volleyball: {
+    unit:"meters", r:0.42, lw:0.075, x:[-3,12], view:[-3,21], flip:true, yLim:[-2.8,20.8], minView:10, surface:"dark", mirror:[9,18],
+    teamName:{a:"Near team", b:"Far team", ref:"Official"},
+    a:{
+      base_rotation:P([["S","S",7,2],["OPP","OP",7,7],["MB","MB",4.5,7],["OH","OH",2,7],["OH2","OH",2,2],["L","L",4.5,2]]),
+      serve_receive:P([["OH","OH",1.8,4.4],["L","L",4.5,3.8],["OH2","OH",7.2,4.4],["S","S",7.8,7.9],["MB","MB",4.5,8.2],["OPP","OP",1.0,8.1]]),
+      attack_coverage:P([["S","S",6.2,7.6],["OH","OH",1.5,7.4],["MB","MB",3.6,6.6],["OPP","OP",7.5,6.2],["L","L",2.6,5.4],["OH2","OH",4.5,3.2]])
+    },
+    b:{
+      base_defense:P([["bOH","OH",7.2,9.7],["bMB","MB",4.5,9.7],["bOPP","OP",1.8,9.7],["bL","L",4.5,16],["bOH2","OH",7.6,15.2],["bS","S",1.4,15.2]])
+    },
+    refs:null, ball:null,
+    coords:"Indoor court in meters. x runs across from the near team's left sideline (0) to the right (9). y runs from the near end line (0) to the far end line (18); the net is at y 9 and the attack lines at y 6 and 12. Team a is the near team; team b presets mirror team a's (x' = 9 - x, y' = 18 - y, ids prefixed b) unless named."
+  },
+  tennis: {
+    unit:"meters", r:0.6, lw:0.08, x:[-4.5,15.47], view:[-6,29.8], flip:true, yLim:[-5.5,29.3], minView:12, surface:"dark",
+    teamName:{a:"Near player", b:"Far player", ref:"Official"},
+    a:{ serve_deuce:P([["A","A",6.3,-0.4]]), serve_ad:P([["A","A",4.6,-0.4]]), baseline:P([["A","A",5.5,-1]]), net:P([["A","A",5.5,8.5]]),
+        doubles_serve:P([["A","A",7.2,-0.4],["A2","A2",3.2,8.2]]) },
+    b:{ return_deuce:P([["B","B",2.2,24.6]]), return_ad:P([["B","B",8.8,24.6]]), baseline:P([["B","B",5.5,24.8]]), net:P([["B","B",5.5,15.3]]),
+        doubles_return:P([["B","B",2.0,24.4],["B2","B2",7.6,17.8]]) },
+    refs:null, ball:null,
+    coords:"Meters. x runs across the court from the near player's left doubles sideline (0) to the right (10.97); singles sidelines at x 1.37 and 9.6; center line x 5.49. y runs from the near baseline (0) to the far baseline (23.77); net at y 11.89; service lines at y 5.49 and 18.29. Team a = near player(s) (A, A2), team b = far player(s) (B, B2)."
+  },
+  rugby: {
+    unit:"meters", r:1.5, lw:0.4, x:[-4,74], view:[-12,112], flip:true, yLim:[-10,110], minView:30, surface:"dark",
+    teamName:{a:"Attack (up)", b:"Defense", ref:"Referee"},
+    a:{
+      backline_attack:P([["9","9",38,48],["10","10",30,44],["12","12",23,42],["13","13",16,41],["11","11",6,40],["15","15",26,36],["14","14",62,42],["7","7",40,51],["6","6",43,50],["8","8",46,47]]),
+      lineout:P([["2","2",-1,40],["4","4",5,40],["5","5",9,40],["6","6",13,40],["9","9",16,37],["10","10",24,32],["12","12",32,30],["13","13",40,28],["14","14",56,27],["15","15",30,22]])
+    },
+    b:{
+      flat_defense:P([["b7","7",37,54],["b6","6",44,54],["b10","10",29,55],["b12","12",22,55],["b13","13",15,56],["b14","14",6,57],["b11","11",62,56],["b9","9",41,58],["b15","15",35,78]]),
+      lineout_defense:P([["b2","2",-1,43],["b4","4",5,42],["b5","5",9,42],["b6","6",13,42],["b9","9",16,45],["b10","10",24,50],["b12","12",32,50],["b13","13",40,50],["b11","11",56,50],["b15","15",35,72]])
+    },
+    refs:null, ball:"9",
+    coords:"Meters. x runs across from the attack's left touchline (0) to the right (70). y runs along the field: the attack's try line is at y 0... no: team a attacks up the screen toward the try line at y 100 (dead-ball line 110); their own try line is y 0. 22 m lines at 22 and 78, halfway 50, 10 m lines at 40 and 60. Team a = attack (ids are jersey numbers), team b = defense (ids b + number)."
+  }
+};
+FIELDS.rugby.coords = "Meters. x runs across from the attacking team's left touchline (0) to the right (70). Team a attacks up the screen toward the try line at y 100 (dead-ball line at 110); their own try line is y 0. 22 m lines at y 22 and 78, halfway 50, 10 m lines at 40 and 60. Team a = attack (ids are jersey numbers), team b = defense (ids are b + number).";
+
+const KINDS = ["route","run","block","drop","motion","dribble","screen","rush","cut"];
+const ARROW_KINDS = {route:"arr",run:"arr",drop:"arr",motion:"arr",dribble:"arr",rush:"arr",cut:"arr",block:"tee",screen:"tee"};
+
+function presetB(F, name, aPlayers){
+  if (F.b && Array.isArray(F.b[name])) return F.b[name];
+  if (F.b && F.b[name] === "computed") {
+    const hoop = [0,5.25];
+    return ["1","2","3","4","5"].map(n => { const p = aPlayers.find(q => q.id === n); if (!p) return null;
+      return {id:"X"+n, label:"X"+n, x:p.x+(hoop[0]-p.x)*0.2, y:p.y+(hoop[1]-p.y)*0.2}; }).filter(Boolean);
+  }
+  if (F.mirror && F.a[name]) return F.a[name].map(p => ({id:"b"+p.id, label:p.label, x:F.mirror[0]-p.x, y:F.mirror[1]-p.y}));
+  return null;
+}
+

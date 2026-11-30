@@ -1,0 +1,4071 @@
+{
+ "sport": "baseball",
+ "topics": {
+  "basics": [
+   {
+    "id": "innings_outs",
+    "title": "Three outs and switch: how an inning works",
+    "desc": "One team bats until the fielders get three outs. Then they trade places.",
+    "lesson": {
+     "text": "Baseball has no game clock. It runs on **outs**. In each **inning**, both teams bat once: the visitors in the **top** half, the home team in the **bottom** half. The batting team keeps sending hitters up until the fielding team records **three outs**, then the teams swap.\n\nThe most common out looks like this: the batter [[B]] hits a ground ball, the shortstop [[SS]] fields it and throws to the first baseman [[1B]]. If the ball beats the runner to the base, he's **out**. If the runner gets there first, he's **safe** with a hit.\n\nOther ways to make an out: a fly ball caught before it bounces, or a **strikeout** (three strikes). MLB and college games last **nine innings**; high school games last **seven**. If the home team is already ahead after the top of the last inning, the bottom half isn't played.",
+     "board": {
+      "title": "Ground ball to short, out at first",
+      "a": "batter",
+      "b": "standard",
+      "view": [
+       -20,
+       160
+      ],
+      "focus": [
+       "B",
+       "SS",
+       "1B"
+      ],
+      "steps": [
+       {
+        "caption": "The pitch: the batter swings and hits a ground ball toward shortstop.",
+        "dur": 1.6,
+        "moves": [
+         {
+          "id": "SS",
+          "path": [
+           [
+            -30,
+            132
+           ]
+          ],
+          "kind": "run",
+          "delay": 0.3
+         }
+        ],
+        "ball": {
+         "x": -30,
+         "y": 128,
+         "at": 0.35
+        }
+       },
+       {
+        "caption": "The shortstop fields it while the batter sprints for first base.",
+        "dur": 1.6,
+        "moves": [
+         {
+          "id": "B",
+          "path": [
+           [
+            18,
+            18
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "1B",
+          "path": [
+           [
+            62,
+            70
+           ]
+          ],
+          "kind": "run",
+          "delay": 0.2
+         }
+        ],
+        "ball": {
+         "to": "SS",
+         "at": 0.1
+        }
+       },
+       {
+        "caption": "The throw beats the runner to the bag. One out.",
+        "dur": 1.8,
+        "moves": [
+         {
+          "id": "B",
+          "path": [
+           [
+            40,
+            40
+           ],
+           [
+            54,
+            54
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "1B",
+          "path": [
+           [
+            62,
+            66
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "ball": {
+         "to": "1B",
+         "at": 0.3
+        }
+       }
+      ]
+     },
+     "followups": [
+      "How many outs can happen on one play?",
+      "Why does the home team bat last?",
+      "What counts as a hit vs. an error?"
+     ]
+    }
+   },
+   {
+    "id": "scoring_runs",
+    "title": "How runs score: touching all four bases",
+    "desc": "Runners move base to base. Cross home plate and it's a run.",
+    "lesson": {
+     "text": "A batter who reaches base becomes a **runner**. Runners move counterclockwise: first, second, third, then home. Every time a runner touches **home plate**, his team scores one **run**. The team with more runs at the end wins.\n\nHits are named by how far the batter gets: a **single** (first base), **double** (second), **triple** (third) and **home run** (over the fence, everybody scores).\n\nHere a runner on second base [[R2]] is already halfway around. The batter [[B]] lines a single into left field. [[R2]] races around third while the left fielder [[LF]] fields it and throws home to the catcher [[C]]. A runner on second usually scores on a single to the outfield, which is why second base is called **scoring position**.",
+     "board": {
+      "title": "Single to left, runner scores",
+      "a": "batter",
+      "b": "standard",
+      "view": [
+       -25,
+       275
+      ],
+      "players": [
+       {
+        "id": "R2",
+        "label": "R2",
+        "team": "a",
+        "x": -8,
+        "y": 120
+       }
+      ],
+      "focus": [
+       "R2",
+       "LF"
+      ],
+      "steps": [
+       {
+        "caption": "Runner on second. The batter lines a single into left field.",
+        "dur": 2.4,
+        "moves": [
+         {
+          "id": "R2",
+          "path": [
+           [
+            -35,
+            98
+           ],
+           [
+            -60,
+            68
+           ]
+          ],
+          "kind": "run",
+          "delay": 0.2
+         },
+         {
+          "id": "B",
+          "path": [
+           [
+            22,
+            22
+           ]
+          ],
+          "kind": "run",
+          "delay": 0.3
+         },
+         {
+          "id": "LF",
+          "path": [
+           [
+            -130,
+            225
+           ]
+          ],
+          "kind": "run",
+          "delay": 0.2
+         },
+         {
+          "id": "SS",
+          "path": [
+           [
+            -60,
+            160
+           ]
+          ],
+          "kind": "run",
+          "delay": 0.2
+         }
+        ],
+        "ball": {
+         "x": -128,
+         "y": 222,
+         "at": 0.4
+        }
+       },
+       {
+        "caption": "R2 rounds third. The left fielder picks it up and throws home.",
+        "dur": 2.4,
+        "moves": [
+         {
+          "id": "R2",
+          "path": [
+           [
+            -45,
+            40
+           ],
+           [
+            -10,
+            8
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "B",
+          "path": [
+           [
+            60,
+            60
+           ],
+           [
+            74,
+            72
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "C",
+          "path": [
+           [
+            8,
+            9
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "ball": {
+         "to": "C",
+         "at": 0.55
+        }
+       },
+       {
+        "caption": "He slides across the plate ahead of the throw: one run scores.",
+        "dur": 1.4,
+        "moves": [
+         {
+          "id": "R2",
+          "path": [
+           [
+            0,
+            -1
+           ]
+          ],
+          "kind": "run"
+         }
+        ]
+       }
+      ]
+     },
+     "followups": [
+      "Why is second base called scoring position?",
+      "What happens on a ground-rule double?",
+      "When can a runner advance on a fly ball?"
+     ]
+    }
+   },
+   {
+    "id": "balls_strikes",
+    "title": "Balls, strikes and the strike zone",
+    "desc": "Four balls is a walk to first. Three strikes is an out.",
+    "lesson": {
+     "text": "Every pitch is a **ball** or a **strike** unless the batter hits it fair. The **strike zone** is the space over home plate from about the batter's knees to the middle of his chest (high school rules put the top at the armpits).\n\n- A **strike** is a pitch in the zone the batter takes, any swing and miss, or a **foul ball**. A foul can't be strike three, though: with two strikes, fouls just keep the at-bat alive.\n- A **ball** is a pitch outside the zone that the batter doesn't swing at.\n- Three strikes is a **strikeout**. Four balls is a **walk**: the batter goes to first for free.\n\nThe **count** is shown balls first, so 3-2 means three balls, two strikes. On this 3-2 pitch the throw misses outside, so [[B]] walks. Because first base was taken, the runner [[R1]] is pushed to second. In MLB since 2026, the plate umpire still calls every pitch, but players can challenge a call to an electronic zone.",
+     "board": {
+      "title": "Full count: ball four",
+      "a": "runner_on_first",
+      "b": "standard",
+      "view": [
+       -20,
+       140
+      ],
+      "players": [
+       {
+        "id": "R1",
+        "x": 56,
+        "y": 72
+       }
+      ],
+      "focus": [
+       "B",
+       "R1"
+      ],
+      "steps": [
+       {
+        "caption": "Full count, 3-2. The pitch sails outside: ball four.",
+        "dur": 1.8,
+        "moves": [
+         {
+          "id": "C",
+          "path": [
+           [
+            4,
+            -6
+           ]
+          ],
+          "kind": "drop"
+         }
+        ],
+        "ball": {
+         "x": 5,
+         "y": -5,
+         "at": 0.4
+        }
+       },
+       {
+        "caption": "A walk: the batter takes first, and R1 is forced up to second.",
+        "dur": 2.6,
+        "moves": [
+         {
+          "id": "B",
+          "path": [
+           [
+            30,
+            30
+           ],
+           [
+            62,
+            62
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "R1",
+          "path": [
+           [
+            30,
+            98
+           ],
+           [
+            4,
+            124
+           ]
+          ],
+          "kind": "run"
+         }
+        ]
+       }
+      ]
+     },
+     "followups": [
+      "Who decides if a batter swung?",
+      "What's a hit by pitch?",
+      "Why do pitchers waste pitches at 0-2?"
+     ]
+    }
+   },
+   {
+    "id": "force_tag",
+    "title": "Force out or tag out: two ways to get a runner",
+    "desc": "Sometimes touching the base is enough. Sometimes the fielder must tag.",
+    "lesson": {
+     "text": "When the batter hits the ball on the ground, he must run to first. If a runner is already standing on first, that runner is now **forced** to go to second, because two runners can't share a base.\n\n- On a **force out**, a fielder holding the ball just steps on the base before the runner gets there.\n- When a runner isn't forced (say he's on second and first base is empty), the fielder has to **tag** him with the ball.\n\nForces are what make the **double play** possible. Here [[SS]] fields the grounder and flips to [[2B]], who steps on second to force out [[R1]], then throws to [[1B]] to beat the batter [[B]]. Two outs on one ground ball. That's why a pitcher in trouble with a runner on first wants a grounder.",
+     "board": {
+      "title": "6-4-3 double play",
+      "a": "runner_on_first",
+      "b": "standard",
+      "view": [
+       -20,
+       165
+      ],
+      "players": [
+       {
+        "id": "R1",
+        "x": 56,
+        "y": 72
+       },
+       {
+        "id": "2B",
+        "x": 28,
+        "y": 132
+       },
+       {
+        "id": "SS",
+        "x": -30,
+        "y": 132
+       }
+      ],
+      "focus": [
+       "R1",
+       "2B"
+      ],
+      "steps": [
+       {
+        "caption": "Runner on first. The batter hits a grounder to shortstop.",
+        "dur": 1.8,
+        "moves": [
+         {
+          "id": "SS",
+          "path": [
+           [
+            -26,
+            122
+           ]
+          ],
+          "kind": "run",
+          "delay": 0.3
+         },
+         {
+          "id": "R1",
+          "path": [
+           [
+            44,
+            86
+           ]
+          ],
+          "kind": "run",
+          "delay": 0.2
+         },
+         {
+          "id": "2B",
+          "path": [
+           [
+            10,
+            124
+           ]
+          ],
+          "kind": "run",
+          "delay": 0.3
+         },
+         {
+          "id": "B",
+          "path": [
+           [
+            12,
+            12
+           ]
+          ],
+          "kind": "run",
+          "delay": 0.4
+         }
+        ],
+        "ball": {
+         "x": -26,
+         "y": 120,
+         "at": 0.4
+        }
+       },
+       {
+        "caption": "The flip to second: 2B steps on the bag. R1 is forced out.",
+        "dur": 1.4,
+        "moves": [
+         {
+          "id": "2B",
+          "path": [
+           [
+            3,
+            128
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "R1",
+          "path": [
+           [
+            24,
+            106
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "B",
+          "path": [
+           [
+            34,
+            34
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "ball": {
+         "to": "2B",
+         "at": 0.25
+        }
+       },
+       {
+        "caption": "2B fires to first ahead of the batter. Double play.",
+        "dur": 1.8,
+        "moves": [
+         {
+          "id": "1B",
+          "path": [
+           [
+            62,
+            66
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "B",
+          "path": [
+           [
+            54,
+            54
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "R1",
+          "path": [
+           [
+            14,
+            116
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "ball": {
+         "to": "1B",
+         "at": 0.25
+        }
+       }
+      ]
+     },
+     "followups": [
+      "What's a fielder's choice?",
+      "How is a double play scored 6-4-3?",
+      "When does a force turn into a tag play?"
+     ]
+    }
+   }
+  ],
+  "read": [
+   {
+    "id": "count_leverage",
+    "title": "Ahead or behind: the count decides the pitch",
+    "desc": "At 2-0 the hitter hunts a fastball. At 0-2 the pitcher makes him chase.",
+    "lesson": {
+     "text": "The count tells you who's in charge before the pitch is thrown.\n\n- **Hitter's counts (2-0, 3-1):** the pitcher can't afford ball four, so he has to throw a strike, usually his most reliable pitch. The hitter **sits on** one pitch in one spot and takes a full, aggressive swing. He's allowed to take anything else.\n- **Pitcher's counts (0-2, 1-2):** now the pitcher **expands the zone**: a breaking ball that dives into the dirt, or a fastball above the hands. The hitter has to protect the plate, so he shortens up and fouls off close pitches.\n\nWatch the catcher [[C]] before the pitch. Ahead in the count, he often sets up low and off the plate, and he has to block [[P]]'s spiked breaking ball. Behind, he sets up over the middle. Across MLB, hitters do far better after 2-0 than after 0-2, and the gap is just as real in high school and college.",
+     "board": {
+      "title": "0-2 chase pitch, then 2-0 fastball",
+      "a": "batter",
+      "b": "standard",
+      "view": [
+       -20,
+       90
+      ],
+      "focus": [
+       "C",
+       "B"
+      ],
+      "notes": [
+       {
+        "x": 22,
+        "y": -10,
+        "text": "0-2: in dirt",
+        "step": 1,
+        "until": 1
+       },
+       {
+        "x": -40,
+        "y": 40,
+        "text": "2-0: crushed",
+        "step": 3
+       }
+      ],
+      "steps": [
+       {
+        "caption": "0-2: the catcher sets up low and away; the curveball dives into the dirt.",
+        "dur": 1.8,
+        "moves": [
+         {
+          "id": "C",
+          "path": [
+           [
+            3,
+            -6
+           ],
+           [
+            3,
+            -3
+           ]
+          ],
+          "kind": "drop"
+         }
+        ],
+        "ball": {
+         "x": 3,
+         "y": -2,
+         "at": 0.45
+        }
+       },
+       {
+        "caption": "The batter checks his swing. The catcher blocks it and tosses it back.",
+        "dur": 1.6,
+        "moves": [
+         {
+          "id": "C",
+          "path": [
+           [
+            0,
+            -6
+           ]
+          ],
+          "kind": "drop"
+         }
+        ],
+        "ball": {
+         "to": "P",
+         "at": 0.4
+        }
+       },
+       {
+        "caption": "2-0: the pitcher has to throw a strike. Fastball over the plate, lined hard.",
+        "dur": 1.6,
+        "moves": [
+         {
+          "id": "3B",
+          "path": [
+           [
+            -56,
+            82
+           ]
+          ],
+          "kind": "run",
+          "delay": 0.4
+         }
+        ],
+        "ball": {
+         "x": -70,
+         "y": 88,
+         "at": 0.35
+        }
+       }
+      ]
+     },
+     "followups": [
+      "Why do hitters take a 3-0 pitch so often?",
+      "What does 'expand the zone' look like?",
+      "How do catchers frame low pitches?"
+     ]
+    }
+   },
+   {
+    "id": "infield_in",
+    "title": "Infield in: cutting off the run at third",
+    "desc": "Infielders move onto the grass to throw home, and give up hits to do it.",
+    "lesson": {
+     "text": "With a runner on third and fewer than two outs late in a close game, watch the infielders creep forward to the edge of the grass. That's **infield in**. The goal: field a ground ball fast enough to throw out [[R3]] at the plate instead of conceding the run for an out at first.\n\nThe price is range. Playing 20-30 feet closer, [[SS]] and [[2B]] can't reach balls they'd normally field, so ordinary grounders turn into singles. Managers usually only do it when that one run decides the game.\n\nYou'll also see the compromise, **halfway** depth: in a step or two, so the infielder can throw home on a slow roller but still turn a double play on a hard one. Notice whether [[R3]] breaks on contact or waits to see the ball go through. Many teams send the runner only when the ball is hit away from a charging fielder.",
+     "board": {
+      "title": "Infield in, play at the plate",
+      "a": "batter",
+      "b": "standard",
+      "view": [
+       -25,
+       165
+      ],
+      "players": [
+       {
+        "id": "R3",
+        "label": "R3",
+        "team": "a",
+        "x": -56,
+        "y": 54
+       }
+      ],
+      "focus": [
+       "R3",
+       "SS"
+      ],
+      "zones": [
+       {
+        "shape": "ellipse",
+        "x": 0,
+        "y": 102,
+        "w": 130,
+        "h": 30,
+        "label": "Grass edge",
+        "team": "b",
+        "step": 1,
+        "until": 1
+       }
+      ],
+      "steps": [
+       {
+        "caption": "Runner on third, one out, tie game. The infield moves in to the grass.",
+        "dur": 2.4,
+        "moves": [
+         {
+          "id": "1B",
+          "path": [
+           [
+            52,
+            74
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "2B",
+          "path": [
+           [
+            24,
+            104
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "SS",
+          "path": [
+           [
+            -24,
+            104
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "3B",
+          "path": [
+           [
+            -52,
+            72
+           ]
+          ],
+          "kind": "run"
+         }
+        ]
+       },
+       {
+        "caption": "Ground ball to short. R3 breaks for home on contact.",
+        "dur": 1.6,
+        "moves": [
+         {
+          "id": "SS",
+          "path": [
+           [
+            -22,
+            96
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "R3",
+          "path": [
+           [
+            -36,
+            34
+           ]
+          ],
+          "kind": "run",
+          "delay": 0.2
+         },
+         {
+          "id": "B",
+          "path": [
+           [
+            16,
+            16
+           ]
+          ],
+          "kind": "run",
+          "delay": 0.3
+         }
+        ],
+        "ball": {
+         "x": -22,
+         "y": 95,
+         "at": 0.35
+        }
+       },
+       {
+        "caption": "Playing in, the shortstop has time to throw home. R3 is tagged out.",
+        "dur": 1.6,
+        "moves": [
+         {
+          "id": "R3",
+          "path": [
+           [
+            -14,
+            12
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "C",
+          "path": [
+           [
+            -4,
+            2
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "B",
+          "path": [
+           [
+            40,
+            40
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "ball": {
+         "to": "C",
+         "at": 0.15
+        }
+       }
+      ]
+     },
+     "followups": [
+      "When does a team play the infield halfway?",
+      "Why does the runner hold on some grounders?",
+      "Do teams ever bring an outfielder in?"
+     ]
+    }
+   },
+   {
+    "id": "cutoff_relay",
+    "title": "Cutoff and relay: where every throw goes",
+    "desc": "On a ball in the gap, watch the infielders line up between fielder and plate.",
+    "lesson": {
+     "text": "When a ball rolls to the wall, the outfielder rarely throws all the way home. Two short, hard throws beat one long, bouncing one.\n\n- The **relay man**, usually the shortstop [[SS]] on balls to left and center, sprints into the outfield and lines up between the fielder and the target.\n- A **cutoff man**, often the first baseman [[1B]] in many systems, stands between the mound and home. If the throw won't get the runner, the catcher yells \"cut\" and he catches it to stop the batter from taking an extra base.\n- The pitcher [[P]] runs behind home to **back up** the throw.\n\nThe catcher [[C]] is the director, because he sees the whole play. Next time a runner scores from first on a double, look at where the throw went: a missed cutoff is often why the batter ends up on third.",
+     "board": {
+      "title": "Double to the gap: relay home",
+      "a": "runner_on_first",
+      "b": "standard",
+      "view": [
+       -40,
+       335
+      ],
+      "ball": {
+       "x": 0,
+       "y": 60.5
+      },
+      "players": [
+       {
+        "id": "R1",
+        "x": 56,
+        "y": 72
+       }
+      ],
+      "focus": [
+       "SS",
+       "1B",
+       "C"
+      ],
+      "steps": [
+       {
+        "caption": "Two outs, runner on first. A drive splits the left-center gap.",
+        "dur": 4.2,
+        "moves": [
+         {
+          "id": "LF",
+          "path": [
+           [
+            -110,
+            285
+           ]
+          ],
+          "kind": "run",
+          "delay": 0.2
+         },
+         {
+          "id": "CF",
+          "path": [
+           [
+            -60,
+            315
+           ]
+          ],
+          "kind": "run",
+          "delay": 0.2
+         },
+         {
+          "id": "SS",
+          "path": [
+           [
+            -60,
+            175
+           ],
+           [
+            -80,
+            215
+           ]
+          ],
+          "kind": "run",
+          "delay": 0.3
+         },
+         {
+          "id": "R1",
+          "path": [
+           [
+            20,
+            115
+           ],
+           [
+            -2,
+            130
+           ],
+           [
+            -30,
+            110
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "B",
+          "path": [
+           [
+            40,
+            40
+           ],
+           [
+            65,
+            68
+           ]
+          ],
+          "kind": "run",
+          "delay": 0.2
+         }
+        ],
+        "ball": {
+         "x": -90,
+         "y": 310,
+         "at": 0.55
+        }
+       },
+       {
+        "caption": "CF picks it up and hits the relay man. 1B moves to the cutoff spot.",
+        "dur": 2.6,
+        "moves": [
+         {
+          "id": "1B",
+          "path": [
+           [
+            20,
+            50
+           ],
+           [
+            -18,
+            42
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "P",
+          "path": [
+           [
+            -4,
+            20
+           ],
+           [
+            6,
+            -28
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "R1",
+          "path": [
+           [
+            -60,
+            70
+           ],
+           [
+            -50,
+            45
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "B",
+          "path": [
+           [
+            40,
+            115
+           ],
+           [
+            10,
+            128
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "2B",
+          "path": [
+           [
+            -20,
+            150
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "ball": {
+         "to": "SS",
+         "at": 0.4
+        }
+       },
+       {
+        "caption": "SS throws through the cutoff. The catcher lets it go and tags R1 at the plate.",
+        "dur": 2.0,
+        "moves": [
+         {
+          "id": "R1",
+          "path": [
+           [
+            -10,
+            6
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "C",
+          "path": [
+           [
+            -3,
+            1
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "ball": {
+         "to": "C",
+         "at": 0.3
+        }
+       }
+      ]
+     },
+     "followups": [
+      "Who's the cutoff on a throw from right field?",
+      "Why do teams 'cut and hold' so often?",
+      "What's the trail man on a relay?"
+     ]
+    }
+   },
+   {
+    "id": "read_move",
+    "title": "Stealing second: timing the pitcher",
+    "desc": "Runners time the delivery; pitchers answer with slide steps and pickoffs.",
+    "levels": [
+     0,
+     1
+    ],
+    "lesson": {
+     "text": "A steal of second is a race between two clocks: the pitcher's **delivery time** to the plate plus the catcher's **pop time** (catch to throw arriving at second), against the runner's time from his lead to the bag. At the college level a quick pitcher is about 1.3 seconds to the plate and a good catcher pops around 2.0, giving the runner roughly 3.3 seconds. High school times run a bit slower on both sides.\n\n[[R1]] watches for the moment the pitcher commits to home: a right-hander's front knee moving toward the plate, or a lefty's leg crossing behind the rubber. The pitcher fights back with a **slide step** (a short, quick leg lift) and pickoff throws. High school and college have no limit on pickoff throws, though NCAA pitchers get only one free step-off or pickoff per batter to reset the 20-second clock.\n\nWith a lefty at the plate, the shortstop [[SS]] usually covers second.",
+     "board": {
+      "title": "Steal of second, SS covering",
+      "a": "runner_on_first",
+      "b": "standard",
+      "view": [
+       -25,
+       160
+      ],
+      "players": [
+       {
+        "id": "B",
+        "x": 3.5,
+        "y": 1
+       },
+       {
+        "id": "1B",
+        "x": 67,
+        "y": 60
+       },
+       {
+        "id": "R1",
+        "x": 60,
+        "y": 67
+       }
+      ],
+      "focus": [
+       "R1",
+       "SS"
+      ],
+      "steps": [
+       {
+        "caption": "The first baseman holds R1 on. He takes a lead of about 12 feet.",
+        "dur": 1.6,
+        "moves": [
+         {
+          "id": "R1",
+          "path": [
+           [
+            54,
+            74
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "1B",
+          "path": [
+           [
+            66,
+            62
+           ]
+          ],
+          "kind": "run"
+         }
+        ]
+       },
+       {
+        "caption": "The pitcher lifts his leg for home and R1 takes off. SS breaks for second.",
+        "dur": 1.8,
+        "moves": [
+         {
+          "id": "R1",
+          "path": [
+           [
+            38,
+            90
+           ],
+           [
+            26,
+            102
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "SS",
+          "path": [
+           [
+            -16,
+            132
+           ],
+           [
+            -4,
+            128
+           ]
+          ],
+          "kind": "run",
+          "delay": 0.3
+         },
+         {
+          "id": "1B",
+          "path": [
+           [
+            58,
+            78
+           ]
+          ],
+          "kind": "run",
+          "delay": 0.3
+         }
+        ],
+        "ball": {
+         "to": "C",
+         "at": 0.5
+        }
+       },
+       {
+        "caption": "The catcher's throw and R1's slide arrive together. Bang-bang at second.",
+        "dur": 1.8,
+        "moves": [
+         {
+          "id": "R1",
+          "path": [
+           [
+            8,
+            120
+           ],
+           [
+            3,
+            124
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "SS",
+          "path": [
+           [
+            -8,
+            131
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "ball": {
+         "to": "SS",
+         "at": 0.35
+        }
+       }
+      ]
+     },
+     "followups": [
+      "What's a good pop time for a catcher?",
+      "Why do lefty pitchers pick off more runners?",
+      "What's a delayed steal?"
+     ]
+    }
+   },
+   {
+    "id": "pickoff_limit",
+    "title": "Stealing under MLB's two-pickoff limit",
+    "desc": "After two throws over, the pitcher's hands are tied and runners grow leads.",
+    "levels": [
+     2
+    ],
+    "lesson": {
+     "text": "Since 2023, an MLB pitcher gets only **two disengagements** per plate appearance: a pickoff throw or a step-off. A third one has to pick the runner off, or it's a **balk** and every runner moves up. The count resets if the runner advances.\n\nWatch [[R1]] after the second throw over. He knows the pitcher can't really throw again, so his lead gets longer and he can go on the first move. Add **bigger bases** (18 inches square instead of 15, which shaves 4.5 inches off the trip from first to second) and a **pitch clock** (18 seconds with runners on), and steal attempts jumped right away, with success rates around 80 percent.\n\nThe counter is speed to the plate: slide steps, holding the ball to make the runner freeze, and catchers with quick transfers. A pitcher who hasn't used a disengagement still has the threat, so look for the steal *after* the second throw.",
+     "board": {
+      "title": "Two throws over, then he runs",
+      "a": "runner_on_first",
+      "b": "standard",
+      "view": [
+       -25,
+       160
+      ],
+      "players": [
+       {
+        "id": "1B",
+        "x": 67,
+        "y": 60
+       },
+       {
+        "id": "R1",
+        "x": 54,
+        "y": 74
+       }
+      ],
+      "focus": [
+       "R1",
+       "P"
+      ],
+      "notes": [
+       {
+        "x": 92,
+        "y": 96,
+        "text": "1 used",
+        "step": 1,
+        "until": 1
+       },
+       {
+        "x": 92,
+        "y": 96,
+        "text": "2 used",
+        "step": 2
+       }
+      ],
+      "steps": [
+       {
+        "caption": "Disengagement one: a pickoff throw. R1 dives back in time.",
+        "dur": 1.6,
+        "moves": [
+         {
+          "id": "R1",
+          "path": [
+           [
+            60,
+            67
+           ]
+          ],
+          "kind": "run",
+          "delay": 0.2
+         }
+        ],
+        "ball": {
+         "to": "1B",
+         "at": 0.3
+        }
+       },
+       {
+        "caption": "The ball comes back and the pitcher steps off again. That's two.",
+        "dur": 1.8,
+        "moves": [
+         {
+          "id": "R1",
+          "path": [
+           [
+            54,
+            74
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "1B",
+          "path": [
+           [
+            66,
+            62
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "ball": {
+         "to": "P",
+         "at": 0.2
+        }
+       },
+       {
+        "caption": "A third throw must get him. R1 stretches his lead and runs on first move.",
+        "dur": 1.8,
+        "moves": [
+         {
+          "id": "R1",
+          "path": [
+           [
+            46,
+            82
+           ],
+           [
+            30,
+            98
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "2B",
+          "path": [
+           [
+            18,
+            132
+           ],
+           [
+            6,
+            128
+           ]
+          ],
+          "kind": "run",
+          "delay": 0.3
+         },
+         {
+          "id": "1B",
+          "path": [
+           [
+            56,
+            80
+           ]
+          ],
+          "kind": "run",
+          "delay": 0.3
+         }
+        ],
+        "ball": {
+         "to": "C",
+         "at": 0.5
+        }
+       },
+       {
+        "caption": "The throw is late. Stolen base.",
+        "dur": 1.6,
+        "moves": [
+         {
+          "id": "R1",
+          "path": [
+           [
+            10,
+            118
+           ],
+           [
+            3,
+            125
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "2B",
+          "path": [
+           [
+            10,
+            133
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "ball": {
+         "to": "2B",
+         "at": 0.45
+        }
+       }
+      ]
+     },
+     "followups": [
+      "What counts as a disengagement?",
+      "How does the pitch clock work with runners on?",
+      "Why did MLB make the bases bigger?"
+     ]
+    }
+   }
+  ],
+  "roles": [
+   {
+    "id": "catcher_role",
+    "title": "The catcher: calling pitches, stopping steals",
+    "desc": "The only player facing the whole field runs the defense from behind the plate.",
+    "lesson": {
+     "text": "The catcher [[C]] squats behind the plate for every pitch and has more jobs than anyone.\n\n- **Calling the game:** he chooses pitches with signs or, in MLB, an electronic **pitch-calling** device. In high school and college, a coach in the dugout often calls the pitches instead.\n- **Framing:** catching borderline pitches quietly so they look like strikes.\n- **Blocking:** dropping to his knees to keep pitches in the dirt in front of him so runners can't advance.\n- **Throwing:** stopping steals. Here [[R1]] runs and [[C]] fires to second, where the second baseman [[2B]] covers because a right-handed hitter is up (with a lefty up, the shortstop usually takes it).\n\nHe also backs up throws to first with nobody on base and directs cutoff throws. Catching is so draining that most MLB catchers sit about one game a week.",
+     "board": {
+      "title": "Catcher throws out the runner",
+      "a": "runner_on_first",
+      "b": "standard",
+      "view": [
+       -25,
+       160
+      ],
+      "players": [
+       {
+        "id": "1B",
+        "x": 62,
+        "y": 67
+       },
+       {
+        "id": "R1",
+        "x": 54,
+        "y": 74
+       }
+      ],
+      "focus": [
+       "C",
+       "R1"
+      ],
+      "steps": [
+       {
+        "caption": "R1 breaks for second as the pitch is delivered.",
+        "dur": 1.6,
+        "moves": [
+         {
+          "id": "R1",
+          "path": [
+           [
+            42,
+            86
+           ],
+           [
+            32,
+            96
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "2B",
+          "path": [
+           [
+            20,
+            134
+           ]
+          ],
+          "kind": "run",
+          "delay": 0.4
+         }
+        ],
+        "ball": {
+         "to": "C",
+         "at": 0.55
+        }
+       },
+       {
+        "caption": "The catcher pops up and throws. 2B races to the bag to take it.",
+        "dur": 1.0,
+        "moves": [
+         {
+          "id": "R1",
+          "path": [
+           [
+            16,
+            112
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "2B",
+          "path": [
+           [
+            5,
+            129
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "SS",
+          "path": [
+           [
+            -20,
+            128
+           ]
+          ],
+          "kind": "run"
+         }
+        ]
+       },
+       {
+        "caption": "A strike to the bag: tag applied before R1's slide. Caught stealing.",
+        "dur": 1.6,
+        "moves": [
+         {
+          "id": "R1",
+          "path": [
+           [
+            7,
+            121
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "ball": {
+         "to": "2B",
+         "at": 0.15
+        }
+       }
+      ]
+     },
+     "followups": [
+      "What is pitch framing worth now?",
+      "Why do catchers sit one game a week?",
+      "How does electronic pitch calling work?"
+     ]
+    }
+   },
+   {
+    "id": "middle_infield",
+    "title": "Shortstop and second base: the double-play pair",
+    "desc": "The middle infielders cover the most ground and turn two.",
+    "lesson": {
+     "text": "The **shortstop** [[SS]] and **second baseman** [[2B]] play on either side of second base and are usually the best fielders on the team. Shortstop needs the strongest arm, since his throw to first is the longest in the infield.\n\nTheir biggest job is the **double play**. When the ball goes to one of them, the other sprints to second to take the throw. Here the grounder goes to [[2B]], so [[SS]] covers the bag, catches the feed while crossing over it, and throws to first in one motion, all while [[R1]] slides in trying to break it up.\n\nBefore every pitch, they quietly decide who covers second on a steal, often signaling with a hidden open or closed mouth behind the glove. It usually depends on whether the batter tends to hit to the right or left side.",
+     "board": {
+      "title": "4-6-3 double play",
+      "a": "runner_on_first",
+      "b": "standard",
+      "view": [
+       -20,
+       165
+      ],
+      "players": [
+       {
+        "id": "R1",
+        "x": 56,
+        "y": 72
+       },
+       {
+        "id": "2B",
+        "x": 30,
+        "y": 130
+       },
+       {
+        "id": "SS",
+        "x": -28,
+        "y": 132
+       }
+      ],
+      "focus": [
+       "SS",
+       "2B"
+      ],
+      "steps": [
+       {
+        "caption": "Grounder to the second baseman. SS breaks for the bag.",
+        "dur": 1.8,
+        "moves": [
+         {
+          "id": "2B",
+          "path": [
+           [
+            26,
+            118
+           ]
+          ],
+          "kind": "run",
+          "delay": 0.3
+         },
+         {
+          "id": "SS",
+          "path": [
+           [
+            -12,
+            130
+           ]
+          ],
+          "kind": "run",
+          "delay": 0.2
+         },
+         {
+          "id": "R1",
+          "path": [
+           [
+            42,
+            88
+           ]
+          ],
+          "kind": "run",
+          "delay": 0.2
+         },
+         {
+          "id": "B",
+          "path": [
+           [
+            12,
+            12
+           ]
+          ],
+          "kind": "run",
+          "delay": 0.4
+         }
+        ],
+        "ball": {
+         "x": 26,
+         "y": 116,
+         "at": 0.4
+        }
+       },
+       {
+        "caption": "2B feeds the throw to SS, who crosses second for the force on R1.",
+        "dur": 1.4,
+        "moves": [
+         {
+          "id": "SS",
+          "path": [
+           [
+            -2,
+            128
+           ],
+           [
+            6,
+            132
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "R1",
+          "path": [
+           [
+            20,
+            110
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "B",
+          "path": [
+           [
+            34,
+            34
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "ball": {
+         "to": "SS",
+         "at": 0.3
+        }
+       },
+       {
+        "caption": "SS throws to first over R1's slide. Two outs.",
+        "dur": 1.8,
+        "moves": [
+         {
+          "id": "1B",
+          "path": [
+           [
+            62,
+            66
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "R1",
+          "path": [
+           [
+            8,
+            122
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "B",
+          "path": [
+           [
+            54,
+            54
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "ball": {
+         "to": "1B",
+         "at": 0.2
+        }
+       }
+      ]
+     },
+     "followups": [
+      "Why is the shortstop's throw the hardest?",
+      "How do they decide who covers second?",
+      "What's a slide-rule violation?"
+     ]
+    }
+   },
+   {
+    "id": "pitcher_covers",
+    "title": "Why the pitcher sprints to first on a grounder",
+    "desc": "On any ball hit to the right side, the pitcher's first job is covering first.",
+    "lesson": {
+     "text": "A pitcher's job doesn't end when the ball leaves his hand. On any ground ball hit to his left (toward first base), he has to break for first immediately, because the first baseman [[1B]] might have to range away from the bag to field it.\n\nWatch [[P]]: he runs to a spot a few feet up the baseline, then turns and runs *along* the line to the base so he doesn't collide with the runner [[B]]. The first baseman flips him the ball underhand, and the pitcher touches the bag with his foot. Coaches drill this in spring training every year, and a pitcher who forgets to cover is the classic \"routine play\" that becomes a hit.\n\nPitchers also **back up** bases: they run behind home or third on throws from the outfield, and field bunts and comebackers.",
+     "board": {
+      "title": "3-1: pitcher covers first",
+      "a": "batter",
+      "b": "standard",
+      "view": [
+       -20,
+       140
+      ],
+      "focus": [
+       "P",
+       "1B"
+      ],
+      "steps": [
+       {
+        "caption": "A grounder to the first baseman's right. The pitcher breaks toward first.",
+        "dur": 1.8,
+        "moves": [
+         {
+          "id": "1B",
+          "path": [
+           [
+            50,
+            100
+           ]
+          ],
+          "kind": "run",
+          "delay": 0.2
+         },
+         {
+          "id": "P",
+          "path": [
+           [
+            22,
+            50
+           ]
+          ],
+          "kind": "run",
+          "delay": 0.25
+         },
+         {
+          "id": "B",
+          "path": [
+           [
+            10,
+            10
+           ]
+          ],
+          "kind": "run",
+          "delay": 0.4
+         },
+         {
+          "id": "2B",
+          "path": [
+           [
+            46,
+            130
+           ]
+          ],
+          "kind": "run",
+          "delay": 0.2
+         }
+        ],
+        "ball": {
+         "x": 48,
+         "y": 102,
+         "at": 0.45
+        }
+       },
+       {
+        "caption": "1B fields it. The pitcher curls onto the baseline and runs along it.",
+        "dur": 1.4,
+        "moves": [
+         {
+          "id": "P",
+          "path": [
+           [
+            44,
+            54
+           ],
+           [
+            56,
+            60
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "B",
+          "path": [
+           [
+            32,
+            32
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "ball": {
+         "to": "1B",
+         "at": 0.1
+        }
+       },
+       {
+        "caption": "Underhand flip, foot on the bag a step ahead of the runner. Out.",
+        "dur": 1.4,
+        "moves": [
+         {
+          "id": "P",
+          "path": [
+           [
+            62,
+            64
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "B",
+          "path": [
+           [
+            52,
+            52
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "ball": {
+         "to": "P",
+         "at": 0.15
+        }
+       }
+      ]
+     },
+     "followups": [
+      "Why do pitchers back up home on throws?",
+      "What's a 'comebacker'?",
+      "How do teams practice pitcher fielding drills?"
+     ]
+    }
+   },
+   {
+    "id": "center_field",
+    "title": "Center fielder: captain of the outfield",
+    "desc": "The center fielder covers the most ground and has the right of way.",
+    "lesson": {
+     "text": "The **center fielder** [[CF]] is usually the fastest outfielder, since he covers the gaps on both sides. He also has priority: on any ball he can reach, he calls the others off. Outfielders yell \"I got it!\" (often three times) and the corner man peels away.\n\nWatch what the other fielder does after he's called off. Here the right fielder [[RF]] doesn't stop; he swings behind [[CF]] to **back up** the catch in case it gets past. Every ball in the air has a backup.\n\nCorner outfielders have their own skills. The **right fielder** usually has the strongest arm, because his throw to third base is the longest. Left field is often where a team hides a weaker defender with a good bat. Teams also move outfielders before each hitter based on where that batter tends to hit.",
+     "board": {
+      "title": "Fly to right-center: CF takes it",
+      "a": "batter",
+      "b": "standard",
+      "view": [
+       170,
+       390
+      ],
+      "ball": {
+       "x": 0,
+       "y": 175
+      },
+      "focus": [
+       "CF",
+       "RF"
+      ],
+      "notes": [
+       {
+        "x": 40,
+        "y": 360,
+        "text": "I got it!",
+        "step": 2
+       }
+      ],
+      "steps": [
+       {
+        "caption": "A high fly into right-center. Both CF and RF break for it.",
+        "dur": 2.4,
+        "moves": [
+         {
+          "id": "CF",
+          "path": [
+           [
+            30,
+            325
+           ],
+           [
+            55,
+            322
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "RF",
+          "path": [
+           [
+            120,
+            290
+           ],
+           [
+            100,
+            305
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "LF",
+          "path": [
+           [
+            -120,
+            285
+           ]
+          ],
+          "kind": "run"
+         }
+        ]
+       },
+       {
+        "caption": "CF calls it. RF peels off and swings behind him to back up.",
+        "dur": 2.0,
+        "moves": [
+         {
+          "id": "CF",
+          "path": [
+           [
+            72,
+            318
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "RF",
+          "path": [
+           [
+            95,
+            330
+           ],
+           [
+            80,
+            345
+           ]
+          ],
+          "kind": "run"
+         }
+        ]
+       },
+       {
+        "caption": "The catch is made, with a backup in place in case it got past.",
+        "dur": 1.4,
+        "moves": [],
+        "ball": {
+         "to": "CF",
+         "at": 0.2
+        }
+       }
+      ]
+     },
+     "followups": [
+      "Why does the right fielder need the best arm?",
+      "How do outfielders play the wall?",
+      "Who calls off whom on a shallow pop?"
+     ]
+    }
+   }
+  ],
+  "strategy": [
+   {
+    "id": "sac_bunt",
+    "title": "Sacrifice bunt: giving up an out for 90 feet",
+    "desc": "The batter bunts on purpose so the runner can reach second.",
+    "levels": [
+     0,
+     1
+    ],
+    "lesson": {
+     "text": "In a **sacrifice bunt**, the batter [[B]] turns and taps the ball softly on the ground. He'll likely be thrown out at first, but [[R1]] moves up to second, where a single can score him.\n\nThe defense knows it's coming. Watch the **corners crash**: the first baseman [[1B]] and third baseman [[3B]] charge toward the plate, the second baseman [[2B]] runs to cover first, and the shortstop covers second in case there's a chance to get the lead runner.\n\nThe sacrifice is a staple in high school and college, where bunting skill and defense vary more and one run matters a lot. MLB teams rarely do it anymore; analytics show that an out usually costs more than the base is worth, so you'll mostly see it from weak hitters or in extra innings.",
+     "board": {
+      "title": "Sacrifice bunt, corners crash",
+      "a": "runner_on_first",
+      "b": "standard",
+      "view": [
+       -20,
+       160
+      ],
+      "players": [
+       {
+        "id": "1B",
+        "x": 62,
+        "y": 67
+       },
+       {
+        "id": "R1",
+        "x": 54,
+        "y": 74
+       }
+      ],
+      "focus": [
+       "B",
+       "1B",
+       "3B"
+      ],
+      "steps": [
+       {
+        "caption": "The batter squares to bunt. Both corner infielders charge.",
+        "dur": 1.8,
+        "moves": [
+         {
+          "id": "1B",
+          "path": [
+           [
+            40,
+            48
+           ]
+          ],
+          "kind": "rush",
+          "delay": 0.3
+         },
+         {
+          "id": "3B",
+          "path": [
+           [
+            -40,
+            50
+           ]
+          ],
+          "kind": "rush",
+          "delay": 0.2
+         },
+         {
+          "id": "2B",
+          "path": [
+           [
+            52,
+            100
+           ]
+          ],
+          "kind": "run",
+          "delay": 0.3
+         },
+         {
+          "id": "SS",
+          "path": [
+           [
+            -10,
+            130
+           ]
+          ],
+          "kind": "run",
+          "delay": 0.3
+         },
+         {
+          "id": "R1",
+          "path": [
+           [
+            44,
+            84
+           ]
+          ],
+          "kind": "run",
+          "delay": 0.4
+         }
+        ],
+        "ball": {
+         "x": 20,
+         "y": 32,
+         "at": 0.6
+        }
+       },
+       {
+        "caption": "1B fields the bunt. Too late for R1, so he throws to 2B covering first.",
+        "dur": 1.6,
+        "moves": [
+         {
+          "id": "1B",
+          "path": [
+           [
+            22,
+            34
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "2B",
+          "path": [
+           [
+            62,
+            66
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "B",
+          "path": [
+           [
+            30,
+            30
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "R1",
+          "path": [
+           [
+            20,
+            108
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "ball": {
+         "to": "1B",
+         "at": 0.15
+        }
+       },
+       {
+        "caption": "Batter out, but R1 reaches second: a runner in scoring position.",
+        "dur": 1.6,
+        "moves": [
+         {
+          "id": "B",
+          "path": [
+           [
+            54,
+            54
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "R1",
+          "path": [
+           [
+            3,
+            125
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "ball": {
+         "to": "2B",
+         "at": 0.2
+        }
+       }
+      ]
+     },
+     "followups": [
+      "When does bunting actually make sense?",
+      "What's the 'wheel play' on defense?",
+      "What's a drag bunt?"
+     ]
+    }
+   },
+   {
+    "id": "hit_and_run",
+    "title": "Hit-and-run: runner goes, batter must swing",
+    "desc": "The runner breaks with the pitch and the batter hits behind him.",
+    "levels": [
+     0,
+     1
+    ],
+    "lesson": {
+     "text": "On a **hit-and-run**, [[R1]] runs as if stealing, and the batter [[B]] has to swing at the pitch no matter what, just to put the ball on the ground and protect the runner.\n\nThe trick is what it does to the defense. With a right-handed hitter up, the second baseman [[2B]] usually breaks to cover second when the runner goes. That leaves a huge hole on the right side, and a grounder through it sends [[R1]] all the way to third, because he was already running at the crack of the bat.\n\nThe risk: if the batter misses or lines out, the runner can be thrown out or doubled off. Teams call it with good contact hitters and in counts where a strike is likely, like 1-0 or 2-1. You'll see it most in high school and college; MLB teams rarely use it now.",
+     "board": {
+      "title": "Hit-and-run through the hole",
+      "a": "runner_on_first",
+      "b": "standard",
+      "view": [
+       -20,
+       275
+      ],
+      "players": [
+       {
+        "id": "1B",
+        "x": 62,
+        "y": 67
+       },
+       {
+        "id": "R1",
+        "x": 54,
+        "y": 74
+       }
+      ],
+      "focus": [
+       "R1",
+       "2B"
+      ],
+      "steps": [
+       {
+        "caption": "R1 runs with the pitch. The second baseman breaks to cover second.",
+        "dur": 1.4,
+        "moves": [
+         {
+          "id": "R1",
+          "path": [
+           [
+            40,
+            88
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "2B",
+          "path": [
+           [
+            18,
+            134
+           ]
+          ],
+          "kind": "run",
+          "delay": 0.2
+         },
+         {
+          "id": "1B",
+          "path": [
+           [
+            60,
+            78
+           ]
+          ],
+          "kind": "run",
+          "delay": 0.3
+         }
+        ]
+       },
+       {
+        "caption": "The batter slaps a grounder right where 2B just was.",
+        "dur": 3.0,
+        "moves": [
+         {
+          "id": "R1",
+          "path": [
+           [
+            18,
+            110
+           ],
+           [
+            2,
+            126
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "2B",
+          "path": [
+           [
+            30,
+            140
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "RF",
+          "path": [
+           [
+            110,
+            210
+           ]
+          ],
+          "kind": "run",
+          "delay": 0.3
+         },
+         {
+          "id": "B",
+          "path": [
+           [
+            24,
+            24
+           ]
+          ],
+          "kind": "run",
+          "delay": 0.2
+         }
+        ],
+        "ball": {
+         "x": 100,
+         "y": 200,
+         "at": 0.5
+        }
+       },
+       {
+        "caption": "R1 never stopped: he rounds second and slides into third ahead of the throw.",
+        "dur": 2.6,
+        "moves": [
+         {
+          "id": "R1",
+          "path": [
+           [
+            -30,
+            100
+           ],
+           [
+            -60,
+            64
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "3B",
+          "path": [
+           [
+            -66,
+            76
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "B",
+          "path": [
+           [
+            66,
+            70
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "ball": {
+         "to": "3B",
+         "at": 0.6
+        }
+       }
+      ]
+     },
+     "followups": [
+      "How is a run-and-hit different?",
+      "Why do teams use it on 2-1 counts?",
+      "Who covers second with a lefty batting?"
+     ]
+    }
+   },
+   {
+    "id": "first_third",
+    "title": "First and third: the double-steal gamble",
+    "desc": "The runner on first steals to bait a throw so the runner on third can score.",
+    "levels": [
+     0,
+     1
+    ],
+    "lesson": {
+     "text": "With runners on first and third, the offense can try a **double steal**. [[R1]] breaks for second. If the catcher throws there, [[R3]] races home while the ball is in the air.\n\nThe defense has a few answers, called before the pitch:\n- **Concede** second and hold the ball, keeping the run off the board.\n- **Cut it:** the catcher throws toward second, but the second baseman [[2B]] steps in front of the bag, catches it and fires home if [[R3]] breaks.\n- **Fake** the throw to freeze [[R3]], or throw straight to third to catch him leaning.\n\nThis is a staple of high school and college ball, where catchers' arms and middle infielders' throws are less reliable. It's a pressure play: the offense is betting the defense will rush a throw.",
+     "board": {
+      "title": "Double steal vs. the cut play",
+      "a": "runners_on_corners",
+      "b": "standard",
+      "view": [
+       -25,
+       160
+      ],
+      "players": [
+       {
+        "id": "1B",
+        "x": 62,
+        "y": 67
+       },
+       {
+        "id": "R1",
+        "x": 54,
+        "y": 74
+       },
+       {
+        "id": "R3",
+        "label": "R3",
+        "team": "a",
+        "x": -56,
+        "y": 54
+       }
+      ],
+      "focus": [
+       "R1",
+       "R3",
+       "2B"
+      ],
+      "steps": [
+       {
+        "caption": "R1 takes off for second on the pitch. R3 takes his lead off third.",
+        "dur": 1.8,
+        "moves": [
+         {
+          "id": "R1",
+          "path": [
+           [
+            38,
+            90
+           ],
+           [
+            28,
+            100
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "R3",
+          "path": [
+           [
+            -50,
+            48
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "2B",
+          "path": [
+           [
+            16,
+            120
+           ]
+          ],
+          "kind": "run",
+          "delay": 0.3
+         },
+         {
+          "id": "SS",
+          "path": [
+           [
+            -14,
+            134
+           ]
+          ],
+          "kind": "run",
+          "delay": 0.3
+         }
+        ],
+        "ball": {
+         "to": "C",
+         "at": 0.5
+        }
+       },
+       {
+        "caption": "The catcher throws toward second. R3 breaks for home.",
+        "dur": 1.4,
+        "moves": [
+         {
+          "id": "R3",
+          "path": [
+           [
+            -34,
+            32
+           ]
+          ],
+          "kind": "run",
+          "delay": 0.2
+         },
+         {
+          "id": "2B",
+          "path": [
+           [
+            8,
+            112
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "R1",
+          "path": [
+           [
+            16,
+            112
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "ball": {
+         "to": "2B",
+         "at": 0.4
+        }
+       },
+       {
+        "caption": "2B cuts it in front of the bag and fires home. Close play at the plate.",
+        "dur": 1.8,
+        "moves": [
+         {
+          "id": "R3",
+          "path": [
+           [
+            -14,
+            12
+           ],
+           [
+            -7,
+            5
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "C",
+          "path": [
+           [
+            4,
+            -3
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "R1",
+          "path": [
+           [
+            3,
+            124
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "B",
+          "path": [
+           [
+            -20,
+            -10
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "ball": {
+         "to": "C",
+         "at": 0.25
+        }
+       }
+      ]
+     },
+     "followups": [
+      "Why do defenses just concede second?",
+      "What's a delayed double steal?",
+      "How does the runner on third read the throw?"
+     ]
+    }
+   },
+   {
+    "id": "squeeze",
+    "title": "The squeeze: bunting the run home",
+    "desc": "The runner on third breaks for the plate and the batter bunts him in.",
+    "levels": [
+     0
+    ],
+    "lesson": {
+     "text": "The **squeeze play** is a bunt with a runner on third, and it's one of the most exciting plays in high school baseball.\n\n- On a **suicide squeeze**, [[R3]] sprints for home as soon as the pitcher commits to the plate. The batter [[B]] must get the bunt down anywhere fair, because if he misses, the runner is dead.\n- On a **safety squeeze**, [[R3]] waits until he sees the bunt hit the ground, then goes. Safer, but the defense has more time.\n\nWatch the corners charge, like the third baseman [[3B]] here. By the time he gets to the ball, [[R3]] is already sliding across the plate, so the only play is to first. Defenses try to stop it with a **pitchout** (a pitch far outside the batter can't reach) when they guess it's coming, often in counts like 1-0 or 1-1 with one out.",
+     "board": {
+      "title": "Suicide squeeze",
+      "a": "batter",
+      "b": "standard",
+      "view": [
+       -25,
+       150
+      ],
+      "players": [
+       {
+        "id": "R3",
+        "label": "R3",
+        "team": "a",
+        "x": -56,
+        "y": 54
+       }
+      ],
+      "focus": [
+       "R3",
+       "B"
+      ],
+      "steps": [
+       {
+        "caption": "The pitcher commits to home and R3 breaks. The batter squares late.",
+        "dur": 1.6,
+        "moves": [
+         {
+          "id": "R3",
+          "path": [
+           [
+            -36,
+            34
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "3B",
+          "path": [
+           [
+            -56,
+            76
+           ]
+          ],
+          "kind": "run",
+          "delay": 0.3
+         }
+        ],
+        "ball": {
+         "x": 0,
+         "y": 2,
+         "at": 0.75
+        }
+       },
+       {
+        "caption": "Bunt down the third-base side. The third baseman charges.",
+        "dur": 1.6,
+        "moves": [
+         {
+          "id": "R3",
+          "path": [
+           [
+            -12,
+            10
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "3B",
+          "path": [
+           [
+            -28,
+            34
+           ]
+          ],
+          "kind": "rush"
+         },
+         {
+          "id": "B",
+          "path": [
+           [
+            16,
+            16
+           ]
+          ],
+          "kind": "run",
+          "delay": 0.3
+         },
+         {
+          "id": "1B",
+          "path": [
+           [
+            52,
+            56
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "2B",
+          "path": [
+           [
+            56,
+            98
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "ball": {
+         "x": -20,
+         "y": 24,
+         "at": 0.15
+        }
+       },
+       {
+        "caption": "R3 scores easily. The only play left is the throw to first.",
+        "dur": 1.8,
+        "moves": [
+         {
+          "id": "R3",
+          "path": [
+           [
+            0,
+            -6
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "3B",
+          "path": [
+           [
+            -21,
+            25
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "2B",
+          "path": [
+           [
+            62,
+            66
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "B",
+          "path": [
+           [
+            50,
+            50
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "ball": {
+         "to": "2B",
+         "at": 0.45
+        }
+       }
+      ]
+     },
+     "followups": [
+      "How do defenses spot a squeeze coming?",
+      "What happens if the batter misses?",
+      "Is the squeeze used in MLB?"
+     ]
+    }
+   },
+   {
+    "id": "of_positioning",
+    "title": "Outfielders move for every hitter",
+    "desc": "Spray charts tell outfielders exactly where to stand for each batter.",
+    "levels": [
+     1,
+     2
+    ],
+    "lesson": {
+     "text": "Before each batter, look at the outfield. Teams keep **spray charts** showing where each hitter's fly balls land, and outfielders move 20 to 40 feet based on them. Many carry a positioning card in their back pocket.\n\nAgainst a left-handed pull hitter, the whole outfield shifts toward right field and backs up. [[RF]] plays near the line and deep, [[CF]] moves into right-center, and [[LF]] slides toward the middle. The trade-off: a ball hit the other way drops in.\n\nThis is still legal in MLB. The 2023 shift rule only limits **infielders** (two on each side of second, all on the dirt), so outfield shifts have become a bigger part of defense. It also killed the four-outfielder alignment, since the fourth infielder can't stand on the grass. College teams use charts too, though with less data on every hitter.",
+     "board": {
+      "title": "Outfield shades a lefty pull hitter",
+      "a": "batter",
+      "b": "standard",
+      "view": [
+       140,
+       380
+      ],
+      "ball": {
+       "x": 0,
+       "y": 150
+      },
+      "focus": [
+       "RF",
+       "CF"
+      ],
+      "zones": [
+       {
+        "shape": "ellipse",
+        "x": 120,
+        "y": 300,
+        "w": 90,
+        "h": 60,
+        "label": "Pull zone",
+        "team": "a",
+        "step": 1,
+        "until": 1
+       }
+      ],
+      "steps": [
+       {
+        "caption": "A left-handed pull hitter comes up. The outfield shifts toward right.",
+        "dur": 2.4,
+        "moves": [
+         {
+          "id": "LF",
+          "path": [
+           [
+            -110,
+            280
+           ],
+           [
+            -90,
+            285
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "CF",
+          "path": [
+           [
+            25,
+            325
+           ],
+           [
+            50,
+            325
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "RF",
+          "path": [
+           [
+            140,
+            285
+           ],
+           [
+            128,
+            300
+           ]
+          ],
+          "kind": "run"
+         }
+        ]
+       },
+       {
+        "caption": "He lifts a drive to right, right where the chart said it would go.",
+        "dur": 2.0,
+        "moves": [
+         {
+          "id": "RF",
+          "path": [
+           [
+            122,
+            304
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "ball": {
+         "x": 120,
+         "y": 300,
+         "at": 0.6
+        }
+       },
+       {
+        "caption": "RF barely moves to make the catch.",
+        "dur": 1.4,
+        "moves": [
+         {
+          "id": "CF",
+          "path": [
+           [
+            80,
+            318
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "ball": {
+         "to": "RF",
+         "at": 0.1
+        }
+       }
+      ]
+     },
+     "followups": [
+      "What did the 2023 shift rule change?",
+      "How do teams build spray charts?",
+      "Do pitchers ever wave fielders over?"
+     ]
+    }
+   },
+   {
+    "id": "shift_rules",
+    "title": "MLB's shift limits: where infielders stand now",
+    "desc": "Two infielders on each side of second base, all on the dirt.",
+    "levels": [
+     2
+    ],
+    "lesson": {
+     "text": "Since 2023, MLB requires **two infielders on each side of second base** and all four with both feet on the **infield dirt** when the pitch is released. Infielders also can't swap sides during an inning. Break the rule and the batter gets a ball added to the count, or the offense can take the result of the play.\n\nBefore that, teams put three infielders on the right side against lefty pull hitters, with the second baseman standing in **short right field**. Grounders that used to be singles were routine outs.\n\nTeams adjusted fast. Now [[SS]] shades right up to second base, [[2B]] plays at the back edge of the dirt, and teams want rangy, athletic infielders who can cover the middle. Batting average on grounders went up a little after the rule, but it didn't bring back the old game. High school and college have no such rule, so full shifts are still legal there.",
+     "board": {
+      "title": "Old shift vs. legal alignment",
+      "a": "batter",
+      "b": "standard",
+      "view": [
+       -20,
+       190
+      ],
+      "players": [
+       {
+        "id": "B",
+        "x": 3.5,
+        "y": 1
+       }
+      ],
+      "focus": [
+       "SS",
+       "2B"
+      ],
+      "notes": [
+       {
+        "x": 90,
+        "y": 182,
+        "text": "Pre-2023",
+        "step": 1,
+        "until": 1
+       },
+       {
+        "x": 90,
+        "y": 182,
+        "text": "Legal now",
+        "step": 2
+       }
+      ],
+      "steps": [
+       {
+        "caption": "The old shift vs. a lefty: three infielders right of second, 2B in short right.",
+        "dur": 2.4,
+        "moves": [
+         {
+          "id": "3B",
+          "path": [
+           [
+            -30,
+            135
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "SS",
+          "path": [
+           [
+            22,
+            138
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "2B",
+          "path": [
+           [
+            78,
+            170
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "1B",
+          "path": [
+           [
+            70,
+            92
+           ]
+          ],
+          "kind": "run"
+         }
+        ]
+       },
+       {
+        "caption": "Now: two on each side and all on the dirt. SS shades up to the bag.",
+        "dur": 2.4,
+        "moves": [
+         {
+          "id": "3B",
+          "path": [
+           [
+            -46,
+            96
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "SS",
+          "path": [
+           [
+            -12,
+            146
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "2B",
+          "path": [
+           [
+            40,
+            144
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "1B",
+          "path": [
+           [
+            66,
+            92
+           ]
+          ],
+          "kind": "run"
+         }
+        ]
+       },
+       {
+        "caption": "A grounder just left of second: SS gets there and throws him out.",
+        "dur": 1.8,
+        "moves": [
+         {
+          "id": "SS",
+          "path": [
+           [
+            -4,
+            138
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "B",
+          "path": [
+           [
+            30,
+            30
+           ]
+          ],
+          "kind": "run",
+          "delay": 0.3
+         },
+         {
+          "id": "1B",
+          "path": [
+           [
+            62,
+            66
+           ]
+          ],
+          "kind": "run",
+          "delay": 0.3
+         }
+        ],
+        "ball": {
+         "x": -4,
+         "y": 136,
+         "at": 0.4
+        }
+       }
+      ]
+     },
+     "followups": [
+      "Can teams still shift the outfield?",
+      "Why can't infielders switch sides?",
+      "Did the rule raise batting averages?"
+     ]
+    }
+   },
+   {
+    "id": "extra_runner",
+    "title": "Extra innings: what to do with the free runner",
+    "desc": "Every extra inning starts with a runner on second. Bunt him over or swing?",
+    "levels": [
+     2
+    ],
+    "lesson": {
+     "text": "In MLB extra innings, each half-inning starts with a runner on second base: the player who made the last out the inning before. The rule began in 2020 and became permanent in 2023. Some high school associations use a similar tiebreaker.\n\nThat makes the **sacrifice bunt** briefly relevant again. With nobody out, moving [[R2]] to third means a fly ball, a grounder to the right side or a wild pitch can score him. Here [[B]] bunts toward third, the third baseman [[3B]] has to charge, and the shortstop races to cover third.\n\nThe debate: bunting raises the chance of scoring **one** run but lowers the chance of a big inning. Visiting teams often swing away to try for two or more; a home team that only needs one is more likely to bunt. On defense, teams sometimes walk a hitter on purpose to set up a force at every base.",
+     "board": {
+      "title": "Bunting the free runner to third",
+      "a": "batter",
+      "b": "standard",
+      "view": [
+       -20,
+       160
+      ],
+      "players": [
+       {
+        "id": "R2",
+        "label": "R2",
+        "team": "a",
+        "x": -6,
+        "y": 122
+       }
+      ],
+      "focus": [
+       "R2",
+       "3B"
+      ],
+      "steps": [
+       {
+        "caption": "Tenth inning, runner placed on second. The batter squares to bunt.",
+        "dur": 1.8,
+        "moves": [
+         {
+          "id": "3B",
+          "path": [
+           [
+            -50,
+            66
+           ]
+          ],
+          "kind": "rush",
+          "delay": 0.3
+         },
+         {
+          "id": "1B",
+          "path": [
+           [
+            46,
+            54
+           ]
+          ],
+          "kind": "rush",
+          "delay": 0.3
+         },
+         {
+          "id": "SS",
+          "path": [
+           [
+            -24,
+            116
+           ]
+          ],
+          "kind": "run",
+          "delay": 0.3
+         },
+         {
+          "id": "R2",
+          "path": [
+           [
+            -14,
+            114
+           ]
+          ],
+          "kind": "run",
+          "delay": 0.4
+         }
+        ],
+        "ball": {
+         "x": -24,
+         "y": 30,
+         "at": 0.65
+        }
+       },
+       {
+        "caption": "Bunt toward third. 3B charges in, so SS races over to cover the base.",
+        "dur": 2.6,
+        "moves": [
+         {
+          "id": "3B",
+          "path": [
+           [
+            -28,
+            36
+           ]
+          ],
+          "kind": "rush"
+         },
+         {
+          "id": "SS",
+          "path": [
+           [
+            -52,
+            78
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "R2",
+          "path": [
+           [
+            -38,
+            90
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "B",
+          "path": [
+           [
+            20,
+            20
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "2B",
+          "path": [
+           [
+            60,
+            70
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "ball": {
+         "to": "3B",
+         "at": 0.6
+        }
+       },
+       {
+        "caption": "No play at third, so 3B takes the out at first. R2 is 90 feet from home.",
+        "dur": 1.6,
+        "moves": [
+         {
+          "id": "R2",
+          "path": [
+           [
+            -64,
+            62
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "B",
+          "path": [
+           [
+            52,
+            52
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "ball": {
+         "to": "2B",
+         "at": 0.3
+        }
+       }
+      ]
+     },
+     "followups": [
+      "Who is the runner placed on second?",
+      "When should the visitors bunt?",
+      "Why walk a batter on purpose here?"
+     ]
+    }
+   }
+  ],
+  "rules": [
+   {
+    "id": "infield_fly",
+    "title": "The infield fly rule: why the batter is out",
+    "desc": "On a pop-up with runners on, the umpire calls the batter out before the catch.",
+    "lesson": {
+     "text": "The **infield fly rule** stops a cheap trick. With runners on first and second (or bases loaded) and fewer than two outs, a pop-up over the infield traps the runners: they have to stay near their bases in case it's caught. An infielder could let it drop on purpose and get a force at third and second.\n\nSo when an infielder can catch a fair pop-up with ordinary effort, the umpire points up and calls **\"Infield fly, batter's out.\"** The batter is out whether or not the ball is caught, which removes the force, so [[R1]] and [[R2]] are safe to stay put. They may still advance at their own risk, like on any fly ball.\n\nIt doesn't apply to line drives or bunts, and the rule is essentially the same in high school, college and MLB. A fielder doesn't have to be on the dirt; an outfielder can be the one who catches it.",
+     "board": {
+      "title": "Infield fly called",
+      "a": "batter",
+      "b": "standard",
+      "refs": true,
+      "view": [
+       -25,
+       165
+      ],
+      "players": [
+       {
+        "id": "R1",
+        "label": "R1",
+        "team": "a",
+        "x": 56,
+        "y": 72
+       },
+       {
+        "id": "R2",
+        "label": "R2",
+        "team": "a",
+        "x": -8,
+        "y": 120
+       }
+      ],
+      "focus": [
+       "R1",
+       "R2",
+       "SS"
+      ],
+      "notes": [
+       {
+        "x": -38,
+        "y": 30,
+        "text": "Batter out",
+        "step": 2
+       }
+      ],
+      "steps": [
+       {
+        "caption": "Runners on first and second, one out. A high pop-up over shortstop.",
+        "dur": 2.4,
+        "moves": [
+         {
+          "id": "SS",
+          "path": [
+           [
+            -22,
+            112
+           ]
+          ],
+          "kind": "run",
+          "delay": 0.2
+         },
+         {
+          "id": "R1",
+          "path": [
+           [
+            48,
+            80
+           ]
+          ],
+          "kind": "run",
+          "delay": 0.3
+         },
+         {
+          "id": "R2",
+          "path": [
+           [
+            -14,
+            114
+           ]
+          ],
+          "kind": "run",
+          "delay": 0.3
+         },
+         {
+          "id": "B",
+          "path": [
+           [
+            14,
+            14
+           ]
+          ],
+          "kind": "run",
+          "delay": 0.3
+         }
+        ],
+        "ball": {
+         "x": -22,
+         "y": 110,
+         "at": 0.85
+        }
+       },
+       {
+        "caption": "\"Infield fly!\" The batter is out, so the runners aren't forced to run.",
+        "dur": 2.0,
+        "moves": [
+         {
+          "id": "R1",
+          "path": [
+           [
+            62,
+            66
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "R2",
+          "path": [
+           [
+            -2,
+            126
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "B",
+          "path": [
+           [
+            10,
+            10
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "ball": {
+         "to": "SS",
+         "at": 0.5
+        }
+       }
+      ]
+     },
+     "followups": [
+      "What if the infield fly drops foul?",
+      "Can runners tag up on an infield fly?",
+      "Why not on line drives?"
+     ]
+    }
+   },
+   {
+    "id": "dropped_third",
+    "title": "Dropped third strike: the batter can run",
+    "desc": "If the catcher doesn't catch strike three, the batter may sprint for first.",
+    "lesson": {
+     "text": "A strikeout isn't automatically an out. If the catcher [[C]] doesn't catch strike three cleanly (it bounces first or gets away), the batter [[B]] can run to first. The catcher then has to tag him or throw to first before he gets there.\n\nThe catch: the batter can only run if **first base is empty**, or if there are **two outs**. With a runner on first and fewer than two outs, he's out anyway, so the defense can't get a cheap force play.\n\nThe pitcher still gets credit for a strikeout even if the batter reaches, which is how a pitcher can record four strikeouts in one inning. Watch for this on a two-strike curveball in the dirt: hitters who swing and miss are taught to run immediately. The rule is the same at every level.",
+     "board": {
+      "title": "Strike three in the dirt",
+      "a": "batter",
+      "b": "standard",
+      "view": [
+       -42,
+       80
+      ],
+      "focus": [
+       "B",
+       "C"
+      ],
+      "steps": [
+       {
+        "caption": "Two strikes. The batter swings over a curveball in the dirt and it skips away.",
+        "dur": 1.8,
+        "moves": [
+         {
+          "id": "C",
+          "path": [
+           [
+            2,
+            -8
+           ]
+          ],
+          "kind": "drop",
+          "delay": 0.4
+         }
+        ],
+        "ball": {
+         "x": 14,
+         "y": -24,
+         "at": 0.45
+        }
+       },
+       {
+        "caption": "Strike three wasn't caught, and first base is open. The batter runs.",
+        "dur": 1.8,
+        "moves": [
+         {
+          "id": "B",
+          "path": [
+           [
+            16,
+            16
+           ],
+           [
+            28,
+            28
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "C",
+          "path": [
+           [
+            12,
+            -20
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "1B",
+          "path": [
+           [
+            63,
+            66
+           ]
+          ],
+          "kind": "run"
+         }
+        ]
+       },
+       {
+        "caption": "The catcher grabs it and throws to first in time. Strikeout, 2-3.",
+        "dur": 1.6,
+        "moves": [
+         {
+          "id": "B",
+          "path": [
+           [
+            48,
+            46
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "ball": {
+         "to": "1B",
+         "at": 0.25
+        }
+       }
+      ]
+     },
+     "followups": [
+      "Why can't he run with first base occupied?",
+      "How is a strikeout scored if he's safe?",
+      "Can the batter run after leaving the box?"
+     ]
+    }
+   },
+   {
+    "id": "runners_lane",
+    "title": "Running lane: interference on the way to first",
+    "desc": "Batters must run in a lane in foul territory for the last half of the trip.",
+    "lesson": {
+     "text": "For the last 45 feet to first base, the rules mark a **running lane**: a 3-foot-wide strip on the foul side of the first-base line. It exists for plays where the throw comes from behind the runner, like a bunt fielded near the plate.\n\nIf the batter [[B]] runs inside the line (in fair territory) and gets in the way of the throw to [[1B]], or gets hit by it, the umpire calls **interference**: the batter is out and runners go back.\n\nIt's a judgment call. The umpire has to decide the runner actually hindered a reasonable throw. In 2024 MLB widened its lane to include the dirt between the foul line and the infield grass, so runners can take a more natural path. High school and college still use the classic lane outside the line. Watch the plate umpire [[HP]] trail up the line on bunts: this is his call.",
+     "board": {
+      "title": "Runner inside the line, hit by throw",
+      "a": "batter",
+      "b": "standard",
+      "refs": true,
+      "view": [
+       -38,
+       90
+      ],
+      "focus": [
+       "B",
+       "C"
+      ],
+      "notes": [
+       {
+        "x": 64,
+        "y": 38,
+        "text": "Running lane",
+        "step": 1,
+        "until": 2
+       },
+       {
+        "x": -32,
+        "y": 30,
+        "text": "Interference",
+        "step": 3
+       }
+      ],
+      "steps": [
+       {
+        "caption": "A bunt dribbles in front of the plate. The catcher pounces on it.",
+        "dur": 1.8,
+        "moves": [
+         {
+          "id": "C",
+          "path": [
+           [
+            2,
+            8
+           ],
+           [
+            4,
+            14
+           ]
+          ],
+          "kind": "run",
+          "delay": 0.2
+         },
+         {
+          "id": "B",
+          "path": [
+           [
+            14,
+            14
+           ]
+          ],
+          "kind": "run",
+          "delay": 0.3
+         },
+         {
+          "id": "1B",
+          "path": [
+           [
+            63,
+            66
+           ]
+          ],
+          "kind": "run",
+          "delay": 0.3
+         },
+         {
+          "id": "HP",
+          "path": [
+           [
+            -4,
+            -6
+           ]
+          ],
+          "kind": "run",
+          "delay": 0.4
+         }
+        ],
+        "ball": {
+         "x": 4,
+         "y": 16,
+         "at": 0.35
+        }
+       },
+       {
+        "caption": "The batter runs inside the line, right between the catcher and first base.",
+        "dur": 2.2,
+        "moves": [
+         {
+          "id": "B",
+          "path": [
+           [
+            28,
+            34
+           ],
+           [
+            38,
+            50
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "HP",
+          "path": [
+           [
+            12,
+            4
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "ball": {
+         "to": "C",
+         "at": 0.05
+        }
+       },
+       {
+        "caption": "The throw hits him in the back. Interference: the batter is out.",
+        "dur": 1.6,
+        "moves": [
+         {
+          "id": "B",
+          "path": [
+           [
+            42,
+            55
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "HP",
+          "path": [
+           [
+            22,
+            16
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "ball": {
+         "x": 42,
+         "y": 55,
+         "at": 0.3
+        }
+       }
+      ]
+     },
+     "followups": [
+      "Can the runner leave the lane to touch first?",
+      "What changed in MLB's 2024 lane rule?",
+      "Is it interference if the throw is wild?"
+     ]
+    }
+   },
+   {
+    "id": "umpires_hs",
+    "title": "Two-umpire crews: who calls what",
+    "desc": "Most high school games have just two umpires splitting the whole field.",
+    "levels": [
+     0
+    ],
+    "lesson": {
+     "text": "Most high school regular-season games use only **two umpires**, so they move constantly to cover the field (playoff games often add a third or fourth).\n\n- The **plate umpire** [[HP]] calls balls and strikes, fair and foul down the lines, and plays at home. With nobody on, he also comes out from behind the plate on a ground ball and trails the runner up the first-base line, watching for a dropped ball or a swipe tag.\n- The **base umpire** [[U1]] starts behind first base in foul territory with the bases empty. When runners are on, he moves into the middle of the infield, between the mound and second, so he can see plays at every base.\n\nWith only two sets of eyes, some angles are impossible, which is why you'll sometimes see one umpire ask the other for help on a checked swing or a pulled foot.",
+     "board": {
+      "title": "Two-man crew on a grounder",
+      "a": "batter",
+      "b": "standard",
+      "refs": true,
+      "remove": [
+       "U2",
+       "U3"
+      ],
+      "view": [
+       -25,
+       150
+      ],
+      "players": [
+       {
+        "id": "U1",
+        "x": 80,
+        "y": 74
+       }
+      ],
+      "focus": [
+       "HP",
+       "U1"
+      ],
+      "steps": [
+       {
+        "caption": "Bases empty. Grounder to short. The plate umpire comes out from behind the plate.",
+        "dur": 1.8,
+        "moves": [
+         {
+          "id": "SS",
+          "path": [
+           [
+            -28,
+            126
+           ]
+          ],
+          "kind": "run",
+          "delay": 0.2
+         },
+         {
+          "id": "B",
+          "path": [
+           [
+            16,
+            16
+           ]
+          ],
+          "kind": "run",
+          "delay": 0.3
+         },
+         {
+          "id": "HP",
+          "path": [
+           [
+            -2,
+            -6
+           ],
+           [
+            8,
+            2
+           ]
+          ],
+          "kind": "run",
+          "delay": 0.3
+         },
+         {
+          "id": "U1",
+          "path": [
+           [
+            78,
+            64
+           ]
+          ],
+          "kind": "run",
+          "delay": 0.3
+         }
+        ],
+        "ball": {
+         "x": -28,
+         "y": 124,
+         "at": 0.35
+        }
+       },
+       {
+        "caption": "U1 sets up to see the bag and the throw at a right angle. HP trails up the line.",
+        "dur": 1.8,
+        "moves": [
+         {
+          "id": "B",
+          "path": [
+           [
+            40,
+            40
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "HP",
+          "path": [
+           [
+            22,
+            14
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "1B",
+          "path": [
+           [
+            62,
+            67
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "U1",
+          "path": [
+           [
+            86,
+            54
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "ball": {
+         "to": "1B",
+         "at": 0.45
+        }
+       },
+       {
+        "caption": "Out at first: U1 makes the call. HP was there to help on a pulled foot.",
+        "dur": 1.6,
+        "moves": [
+         {
+          "id": "B",
+          "path": [
+           [
+            66,
+            66
+           ],
+           [
+            76,
+            76
+           ]
+          ],
+          "kind": "run"
+         }
+        ]
+       }
+      ]
+     },
+     "followups": [
+      "Where does the base umpire go with a runner on?",
+      "Who calls a ball down the left-field line?",
+      "When can umpires get help from a partner?"
+     ]
+    }
+   },
+   {
+    "id": "umpires_pro",
+    "title": "Four umpires, replay and ball-strike challenges",
+    "desc": "How the crew splits the field, and how calls get overturned.",
+    "levels": [
+     1,
+     2
+    ],
+    "lesson": {
+     "text": "MLB uses **four umpires** every game (six in the postseason, with two down the outfield lines). Division I college games usually have three or four.\n\nOn a ball down the left-field line with nobody on, [[U3]] runs out to rule fair or foul and catch or no catch, [[U2]] moves in to take any play at second, [[U1]] watches the batter touch first, and [[HP]] covers third.\n\n**Replay:** an MLB manager gets a challenge to start the game and keeps it if the call is overturned; officials in a central replay room make the ruling. College games use video review where the equipment is available, mostly in conference and postseason play.\n\n**Ball-strike challenges (MLB, since 2026):** the plate umpire still calls every pitch, but the batter, pitcher or catcher can challenge by tapping his cap or helmet right away, with no help from the dugout. The electronic zone decides. Each team starts with two and keeps a challenge when it wins.",
+     "board": {
+      "title": "Four-man crew: ball down the line",
+      "a": "batter",
+      "b": "standard",
+      "refs": true,
+      "view": [
+       -30,
+       260
+      ],
+      "focus": [
+       "U3",
+       "U2"
+      ],
+      "steps": [
+       {
+        "caption": "Nobody on. A line drive heads down the left-field line.",
+        "dur": 4.6,
+        "moves": [
+         {
+          "id": "U3",
+          "path": [
+           [
+            -100,
+            110
+           ],
+           [
+            -130,
+            160
+           ]
+          ],
+          "kind": "run",
+          "delay": 0.3
+         },
+         {
+          "id": "LF",
+          "path": [
+           [
+            -170,
+            230
+           ]
+          ],
+          "kind": "run",
+          "delay": 0.2
+         },
+         {
+          "id": "B",
+          "path": [
+           [
+            20,
+            20
+           ]
+          ],
+          "kind": "run",
+          "delay": 0.3
+         },
+         {
+          "id": "HP",
+          "path": [
+           [
+            -2,
+            -6
+           ]
+          ],
+          "kind": "run",
+          "delay": 0.4
+         }
+        ],
+        "ball": {
+         "x": -175,
+         "y": 205,
+         "at": 0.5
+        }
+       },
+       {
+        "caption": "U3 goes out for fair/foul. U2 slides inside to take the play at second.",
+        "dur": 3.6,
+        "moves": [
+         {
+          "id": "U2",
+          "path": [
+           [
+            -26,
+            118
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "U1",
+          "path": [
+           [
+            56,
+            76
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "HP",
+          "path": [
+           [
+            -30,
+            20
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "B",
+          "path": [
+           [
+            62,
+            62
+           ],
+           [
+            40,
+            105
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "SS",
+          "path": [
+           [
+            0,
+            124
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "ball": {
+         "to": "LF",
+         "at": 0.2
+        }
+       },
+       {
+        "caption": "Throw to second; U2 has the angle for the tag. HP is ready at third.",
+        "dur": 1.8,
+        "moves": [
+         {
+          "id": "B",
+          "path": [
+           [
+            6,
+            126
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "HP",
+          "path": [
+           [
+            -52,
+            52
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "ball": {
+         "to": "SS",
+         "at": 0.3
+        }
+       }
+      ]
+     },
+     "followups": [
+      "How does the ABS challenge zone work?",
+      "What plays can't be reviewed?",
+      "Why six umpires in the postseason?"
+     ]
+    }
+   }
+  ]
+ }
+}

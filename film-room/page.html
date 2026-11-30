@@ -1,0 +1,119 @@
+<title>Film Room</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600&family=IBM+Plex+Mono:wght@500&display=swap">
+<style>
+/*{{STYLE}}*/
+</style>
+
+<div class="app" id="app">
+  <header class="top">
+    <button class="back" id="backBtn" type="button" hidden><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3L5 8l5 5"/></svg>Back</button>
+    <button class="brand" id="homeBtn" type="button" aria-label="Film Room home">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><rect x="1" y="1" width="30" height="30" rx="7" fill="#234B2C"/><circle cx="10" cy="21" r="4" fill="#F5F2E7"/><path d="M22 7l4 4-4 4-4-4z" fill="#FF8A4C"/><path d="M12.5 18.5C15 13 17 11.5 20 11" stroke="#F5F2E7" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-dasharray="2 2"/></svg>
+      <b id="brandWord">Film Room</b>
+    </button>
+    <div class="crumbs" id="crumbs"></div>
+    <div class="grow"></div>
+  </header>
+
+  <!-- 1. pick a sport -->
+  <section class="screen" id="scrHome">
+    <div class="intro">
+      <span class="kicker">Learn the game you're watching</span>
+      <h1>What are you watching?</h1>
+      <p>Pick a sport. Claude explains it at your level, then draws it out step by step.</p>
+    </div>
+    <div class="sport-grid" id="sportGrid"></div>
+  </section>
+
+  <!-- 2. who are you / what do you want -->
+  <section class="screen" id="scrTune" hidden>
+    <div class="step-wrap">
+      <div class="q-block">
+        <h2 id="qKnow">How well do you know it?</h2>
+        <div class="cards" id="knowCards"></div>
+      </div>
+      <div class="q-block" id="goalBlock" hidden>
+        <h2>What do you want to understand?</h2>
+        <div class="cards" id="goalCards"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. pick a starting point -->
+  <section class="screen" id="scrTopics" hidden>
+    <div class="step-wrap">
+      <div class="q-block">
+        <h2 id="topicsHead">Pick a starting point</h2>
+        <div class="persona-line" id="personaLine"></div>
+        <div class="topic-list" id="topicList"></div>
+      </div>
+      <div class="q-block" id="mineBlock" hidden></div>
+      <div class="q-block">
+        <h2 style="font-size:22px">Or ask your own question</h2>
+        <form class="ask" id="topicAsk" autocomplete="off">
+          <button type="button" class="ibtn attachBtn" aria-label="Add a screenshot or video of a play" title="Add a screenshot or video of a play" hidden><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="4.5" width="15" height="11" rx="2"/><circle cx="7.5" cy="9" r="1.5"/><path d="M17.5 13l-4-4-6.5 6.5"/></svg></button>
+          <textarea id="topicQ" rows="1" placeholder="Anything at all" aria-label="Your question"></textarea>
+          <button type="submit" class="send">Ask</button>
+        </form>
+        <div class="attach-preview attachPreview" hidden></div>
+        <div class="hint availHint"></div>
+      </div>
+      <div class="more" id="moreBlock" hidden></div>
+    </div>
+  </section>
+
+  <!-- 4. lesson -->
+  <section class="screen" id="scrLesson" hidden>
+    <div class="lesson">
+      <article class="reader">
+        <div class="reader-scroll" id="readerScroll">
+          <div class="lens" id="lessonLens"></div>
+          <h2 id="lessonTitle"></h2>
+          <div class="prose" id="lessonBody"></div>
+          <div id="followThread"></div>
+        </div>
+        <form class="reader-foot" id="followAsk" autocomplete="off">
+          <div class="attach-preview attachPreview" hidden></div>
+          <div class="ask">
+            <button type="button" class="ibtn attachBtn" aria-label="Add a screenshot or video of a play" title="Add a screenshot or video of a play" hidden><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="4.5" width="15" height="11" rx="2"/><circle cx="7.5" cy="9" r="1.5"/><path d="M17.5 13l-4-4-6.5 6.5"/></svg></button>
+            <textarea id="followQ" rows="1" placeholder="Ask a follow-up" aria-label="Ask a follow-up"></textarea>
+            <button type="submit" class="send" id="followSend">Ask</button>
+          </div>
+          <div class="hint availHint"></div>
+        </form>
+      </article>
+      <div class="film">
+        <div class="film-head"><h3 id="visualTitle"></h3><button class="keybtn" id="keyBtn" type="button" aria-expanded="false">Key</button></div>
+        <div class="board-area" id="boardArea">
+          <div class="board dark" id="board"><svg id="svg" role="img" aria-label="Diagram"></svg></div>
+          <div class="caption" aria-live="polite"><div class="cap" id="caption"></div></div>
+          <div class="pop" id="pop" hidden></div>
+        </div>
+        <div class="controls" id="controls">
+          <button class="ctl" id="prevBtn" aria-label="Previous step"><svg viewBox="0 0 16 16"><path d="M4 3v10M13 3L6 8l7 5z" fill="currentColor" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></button>
+          <button class="ctl play" id="playBtn" aria-label="Play"><svg viewBox="0 0 16 16" id="playIco"><path d="M4 2.5v11l9-5.5z" fill="currentColor"/></svg></button>
+          <button class="ctl" id="nextBtn" aria-label="Next step"><svg viewBox="0 0 16 16"><path d="M12 3v10M3 3l7 5-7 5z" fill="currentColor" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></button>
+          <div class="pips" id="pips"></div>
+        </div>
+        <div class="legend" id="legend" hidden></div>
+      </div>
+    </div>
+  </section>
+</div>
+<input type="file" id="file" accept="image/*,video/*" hidden>
+
+<div class="modal" id="frameModal" hidden>
+  <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="frameTitle">
+    <h3 id="frameTitle">Pick the frame to read</h3>
+    <p>Scrub to the moment you're curious about, like just before the snap. Claude reads one still frame.</p>
+    <video id="frameVideo" controls playsinline muted></video>
+    <div class="modal-actions"><button type="button" id="frameCancel">Cancel</button><button type="button" class="primary" id="frameUse">Use this frame</button></div>
+  </div>
+</div>
+
+<script>
+/*{{SCRIPT}}*/
+</script>

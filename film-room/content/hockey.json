@@ -1,0 +1,4764 @@
+{
+ "sport": "hockey",
+ "topics": {
+  "basics": [
+   {
+    "id": "zones",
+    "title": "Two blue lines split the rink into three zones",
+    "desc": "Your end, the middle, their end: the map every play is built on.",
+    "lesson": {
+     "text": "A hockey rink is split into three parts by two **blue lines**.\n\n- The **defensive zone** is the end with your own goalie.\n- The **neutral zone** is the middle strip, cut in half by the **red center line**.\n- The **offensive zone** is the end where you attack the other team's net.\n\nThe big rule tied to the lines is **offside**: the attackers can't skate into the offensive zone ahead of the puck. So watch [[C]] carry the puck over the far blue line first, with [[LW]] and [[RW]] timing their speed to cross right behind it.\n\nOnce the puck is in, the attacking team tries to keep it there. If it slides back out over the blue line, everyone has to leave and come back in. That's why you'll see defensemen like [[LD]] diving to stop the puck at the line.",
+     "board": {
+      "title": "Carrying the puck up the ice",
+      "a": "breakout",
+      "b": "zone_defense",
+      "view": [
+       40,
+       200
+      ],
+      "players": [
+       {
+        "id": "C",
+        "x": 42.5,
+        "y": 58
+       },
+       {
+        "id": "LW",
+        "x": 12,
+        "y": 68
+       },
+       {
+        "id": "RW",
+        "x": 73,
+        "y": 68
+       },
+       {
+        "id": "LD",
+        "x": 26,
+        "y": 45
+       },
+       {
+        "id": "RD",
+        "x": 59,
+        "y": 45
+       },
+       {
+        "id": "bC",
+        "x": 42.5,
+        "y": 112
+       },
+       {
+        "id": "bLW",
+        "x": 64,
+        "y": 120
+       },
+       {
+        "id": "bRW",
+        "x": 21,
+        "y": 120
+       },
+       {
+        "id": "bLD",
+        "x": 55,
+        "y": 140
+       },
+       {
+        "id": "bRD",
+        "x": 30,
+        "y": 140
+       }
+      ],
+      "remove": [
+       "G"
+      ],
+      "ball": {
+       "holder": "C"
+      },
+      "focus": [
+       "C"
+      ],
+      "notes": [
+       {
+        "x": 72,
+        "y": 50,
+        "text": "Defensive zone"
+       },
+       {
+        "x": 72,
+        "y": 88,
+        "text": "Neutral zone"
+       },
+       {
+        "x": 72,
+        "y": 190,
+        "text": "Offensive zone"
+       }
+      ],
+      "steps": [
+       {
+        "caption": "Team A starts in its own end (the defensive zone) and skates the puck up.",
+        "moves": [
+         {
+          "id": "C",
+          "path": [
+           [
+            42.5,
+            88
+           ]
+          ],
+          "kind": "dribble"
+         },
+         {
+          "id": "LW",
+          "path": [
+           [
+            12,
+            95
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "RW",
+          "path": [
+           [
+            73,
+            95
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "LD",
+          "path": [
+           [
+            26,
+            72
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "RD",
+          "path": [
+           [
+            59,
+            72
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "bC",
+          "path": [
+           [
+            42.5,
+            120
+           ]
+          ],
+          "kind": "drop"
+         },
+         {
+          "id": "bLW",
+          "path": [
+           [
+            62,
+            132
+           ]
+          ],
+          "kind": "drop"
+         },
+         {
+          "id": "bRW",
+          "path": [
+           [
+            23,
+            132
+           ]
+          ],
+          "kind": "drop"
+         }
+        ]
+       },
+       {
+        "caption": "The puck crosses the far blue line first, then the wingers follow: that's onside.",
+        "moves": [
+         {
+          "id": "C",
+          "path": [
+           [
+            40,
+            130
+           ]
+          ],
+          "kind": "dribble"
+         },
+         {
+          "id": "LW",
+          "path": [
+           [
+            14,
+            128
+           ]
+          ],
+          "kind": "run",
+          "delay": 0.3
+         },
+         {
+          "id": "RW",
+          "path": [
+           [
+            71,
+            128
+           ]
+          ],
+          "kind": "run",
+          "delay": 0.3
+         },
+         {
+          "id": "bLD",
+          "path": [
+           [
+            55,
+            155
+           ]
+          ],
+          "kind": "drop"
+         },
+         {
+          "id": "bRD",
+          "path": [
+           [
+            30,
+            155
+           ]
+          ],
+          "kind": "drop"
+         },
+         {
+          "id": "LD",
+          "path": [
+           [
+            26,
+            100
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "RD",
+          "path": [
+           [
+            59,
+            100
+           ]
+          ],
+          "kind": "run"
+         }
+        ]
+       },
+       {
+        "caption": "Now inside the offensive zone, C passes to RW cutting toward the net.",
+        "moves": [
+         {
+          "id": "RW",
+          "path": [
+           [
+            68,
+            155
+           ]
+          ],
+          "kind": "cut"
+         },
+         {
+          "id": "C",
+          "path": [
+           [
+            42,
+            145
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "LW",
+          "path": [
+           [
+            22,
+            160
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "LD",
+          "path": [
+           [
+            22,
+            124
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "RD",
+          "path": [
+           [
+            62,
+            124
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "ball": {
+         "to": "RW",
+         "at": 0.5
+        }
+       },
+       {
+        "caption": "RW shoots. Keep the puck in this end and you keep getting chances.",
+        "moves": [
+         {
+          "id": "RW",
+          "path": [
+           [
+            64,
+            163
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "C",
+          "path": [
+           [
+            44,
+            165
+           ]
+          ],
+          "kind": "cut"
+         }
+        ],
+        "ball": {
+         "x": 42.5,
+         "y": 190,
+         "at": 0.3
+        }
+       }
+      ]
+     },
+     "followups": [
+      "What exactly happens when a player is offside?",
+      "Why do players dive to keep the puck in?",
+      "What's icing?"
+     ]
+    }
+   },
+   {
+    "id": "shifts",
+    "title": "Lines change on the fly every 45 seconds",
+    "desc": "Why fresh players hop over the boards while play keeps going.",
+    "lesson": {
+     "text": "Skating flat-out is exhausting, so players stay on the ice for short bursts called **shifts**. In the NHL a forward's shift averages about 40-50 seconds; then he races to the bench and a teammate jumps on.\n\nTeams roll groups: forwards come in **lines** of three (a center and two wingers) and defensemen in **pairs**. Most changes happen **on the fly**, while the puck is still in play.\n\nThe safest moment is right after a team shoots the puck deep into the other end. Here [[C]] dumps it in, then he and [[LW]] head for the bench. Their replacements, [[nC]] and [[nLW]], can step onto the ice once the tired players are within about five feet of the bench. Go too early and it's a **too many men** penalty.\n\nYouth games work the same way, though coaches often shorten shifts even more for young legs.",
+     "board": {
+      "title": "A change on the fly",
+      "a": "offensive_zone",
+      "b": "zone_defense",
+      "view": [
+       75,
+       200
+      ],
+      "players": [
+       {
+        "id": "C",
+        "x": 42.5,
+        "y": 110
+       },
+       {
+        "id": "LW",
+        "x": 40,
+        "y": 118
+       },
+       {
+        "id": "RW",
+        "x": 64,
+        "y": 116
+       },
+       {
+        "id": "LD",
+        "x": 28,
+        "y": 92
+       },
+       {
+        "id": "RD",
+        "x": 56,
+        "y": 92
+       },
+       {
+        "id": "nC",
+        "label": "C",
+        "team": "a",
+        "x": 88,
+        "y": 95
+       },
+       {
+        "id": "nLW",
+        "label": "LW",
+        "team": "a",
+        "x": 88,
+        "y": 103
+       },
+       {
+        "id": "bLD",
+        "x": 55,
+        "y": 168
+       },
+       {
+        "id": "bRD",
+        "x": 30,
+        "y": 168
+       },
+       {
+        "id": "bC",
+        "x": 42.5,
+        "y": 148
+       },
+       {
+        "id": "bLW",
+        "x": 62,
+        "y": 134
+       },
+       {
+        "id": "bRW",
+        "x": 23,
+        "y": 134
+       }
+      ],
+      "remove": [
+       "G"
+      ],
+      "ball": {
+       "holder": "C"
+      },
+      "focus": [
+       "nC",
+       "nLW"
+      ],
+      "notes": [
+       {
+        "x": 80,
+        "y": 86,
+        "text": "Bench"
+       }
+      ],
+      "steps": [
+       {
+        "caption": "C dumps the puck deep into the corner, and the tired forwards head for the bench.",
+        "moves": [
+         {
+          "id": "C",
+          "path": [
+           [
+            62,
+            106
+           ],
+           [
+            80,
+            100
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "LW",
+          "path": [
+           [
+            62,
+            110
+           ],
+           [
+            80,
+            105
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "bLD",
+          "path": [
+           [
+            68,
+            182
+           ]
+          ],
+          "kind": "run",
+          "delay": 0.3
+         },
+         {
+          "id": "RW",
+          "path": [
+           [
+            70,
+            140
+           ]
+          ],
+          "kind": "run",
+          "delay": 0.3
+         }
+        ],
+        "ball": {
+         "x": 72,
+         "y": 190,
+         "at": 0.2
+        },
+        "dur": 2.6
+       },
+       {
+        "caption": "Once they're within about five feet, nC and nLW hop over the boards.",
+        "moves": [
+         {
+          "id": "C",
+          "path": [
+           [
+            88,
+            97
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "LW",
+          "path": [
+           [
+            88,
+            107
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "nC",
+          "path": [
+           [
+            72,
+            112
+           ],
+           [
+            60,
+            128
+           ]
+          ],
+          "kind": "run",
+          "delay": 0.4
+         },
+         {
+          "id": "nLW",
+          "path": [
+           [
+            70,
+            118
+           ],
+           [
+            48,
+            130
+           ]
+          ],
+          "kind": "run",
+          "delay": 0.4
+         },
+         {
+          "id": "bRD",
+          "path": [
+           [
+            40,
+            180
+           ]
+          ],
+          "kind": "drop"
+         }
+        ],
+        "dur": 2.4
+       },
+       {
+        "caption": "Fresh legs: the new forwards hit the zone at full speed and chase the puck.",
+        "moves": [
+         {
+          "id": "nC",
+          "path": [
+           [
+            64,
+            165
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "nLW",
+          "path": [
+           [
+            42,
+            160
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "RW",
+          "path": [
+           [
+            74,
+            168
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "bLD",
+          "path": [
+           [
+            66,
+            186
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "ball": {
+         "to": "bLD",
+         "at": 0.2
+        }
+       }
+      ]
+     },
+     "followups": [
+      "Why do NHL coaches match lines against each other?",
+      "What is a too many men penalty?",
+      "Why don't defensemen change as often?"
+     ]
+    }
+   },
+   {
+    "id": "pp_basics",
+    "title": "Power play: five skaters against four",
+    "desc": "A penalty sends a player to the box, and the other team gets an extra skater.",
+    "lesson": {
+     "text": "When a player breaks a rule, he sits in the **penalty box** and his team plays a man short. Most penalties are **minors**: two minutes. The other team is on the **power play**, five skaters against four.\n\nThe team that's short (the **penalty kill**) usually forms a **box** in front of its net and gives up shots from far out. The power play passes the puck around to pull that box out of shape.\n\nWatch the pass that crosses the middle. [[C]] draws the box to his side, then sends it across to [[LW]], who shoots before the goalie [[bG]] can slide over.\n\nIf the power play scores, a minor penalty ends right away and the player comes out. A **major** (five minutes, usually for fighting or an injury-causing foul) runs its full time no matter how many goals are scored.",
+     "board": {
+      "title": "Five on four",
+      "a": "power_play_umbrella",
+      "b": "penalty_kill_box",
+      "view": [
+       110,
+       200
+      ],
+      "remove": [
+       "G"
+      ],
+      "ball": {
+       "holder": "LD"
+      },
+      "focus": [
+       "C",
+       "LW"
+      ],
+      "steps": [
+       {
+        "caption": "Five against four: the penalty killers form a box in front of their goalie.",
+        "moves": [
+         {
+          "id": "LD",
+          "path": [
+           [
+            44,
+            136
+           ]
+          ],
+          "kind": "dribble"
+         },
+         {
+          "id": "bC",
+          "path": [
+           [
+            50,
+            160
+           ]
+          ],
+          "kind": "drop"
+         },
+         {
+          "id": "bRW",
+          "path": [
+           [
+            35,
+            160
+           ]
+          ],
+          "kind": "drop"
+         }
+        ],
+        "dur": 1.8
+       },
+       {
+        "caption": "The puck goes to C on the side wall; the box slides toward him.",
+        "moves": [
+         {
+          "id": "bC",
+          "path": [
+           [
+            57,
+            164
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "bLD",
+          "path": [
+           [
+            55,
+            177
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "bRW",
+          "path": [
+           [
+            40,
+            161
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "C",
+          "path": [
+           [
+            63,
+            168
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "ball": {
+         "to": "C",
+         "at": 0.3
+        }
+       },
+       {
+        "caption": "A gap opens across the middle. C slides it over to LW.",
+        "moves": [
+         {
+          "id": "LW",
+          "path": [
+           [
+            22,
+            167
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "bRD",
+          "path": [
+           [
+            35,
+            176
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "ball": {
+         "to": "LW",
+         "at": 0.3
+        }
+       },
+       {
+        "caption": "LW shoots right away, before the goalie bG can get across.",
+        "moves": [
+         {
+          "id": "bG",
+          "path": [
+           [
+            40,
+            186
+           ]
+          ],
+          "kind": "run",
+          "delay": 0.1
+         },
+         {
+          "id": "RW",
+          "path": [
+           [
+            45,
+            183
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "ball": {
+         "x": 42.5,
+         "y": 190,
+         "at": 0.25
+        }
+       }
+      ]
+     },
+     "followups": [
+      "What penalties put a player in the box?",
+      "Why do penalty killers just fire the puck away?",
+      "What is a 5-on-3?"
+     ]
+    }
+   },
+   {
+    "id": "goals",
+    "title": "Most goals come from screens, tips and rebounds",
+    "desc": "Goalies stop about nine shots in ten, so attackers crowd the net.",
+    "lesson": {
+     "text": "A pro goalie stops about **90%** of shots, and almost all the clean ones he can see from far out. So most goals come from close to the net, through traffic:\n\n- A **screen**: a player stands in front of the goalie so he can't see the shot.\n- A **tip**: a player redirects a shot with his stick so it changes direction.\n- A **rebound**: the goalie stops the first shot but the puck pops loose.\n\nHere [[LW]] parks in front of the goalie [[bG]]. [[LD]] shoots from the blue line through the traffic, the puck bounces off the goalie, and [[C]] crashes in to knock in the rebound.\n\nThat's why defensemen fight so hard to move people away from the front of the net. Youth goalies stop fewer shots, so more goals come straight from shots there, but the idea is the same at every level.",
+     "board": {
+      "title": "Screen, shot, rebound",
+      "a": "offensive_zone",
+      "b": "zone_defense",
+      "view": [
+       110,
+       200
+      ],
+      "remove": [
+       "G"
+      ],
+      "ball": {
+       "holder": "C"
+      },
+      "focus": [
+       "LW",
+       "C"
+      ],
+      "steps": [
+       {
+        "caption": "C passes up to LD at the blue line while LW skates to the front of the net.",
+        "moves": [
+         {
+          "id": "LW",
+          "path": [
+           [
+            30,
+            174
+           ],
+           [
+            40,
+            180
+           ]
+          ],
+          "kind": "cut"
+         },
+         {
+          "id": "bRD",
+          "path": [
+           [
+            36,
+            181
+           ]
+          ],
+          "kind": "block"
+         }
+        ],
+        "ball": {
+         "to": "LD",
+         "at": 0.3
+        }
+       },
+       {
+        "caption": "LD shoots through the traffic. LW's body blocks the goalie's view: a screen.",
+        "moves": [
+         {
+          "id": "LD",
+          "path": [
+           [
+            24,
+            132
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "bC",
+          "path": [
+           [
+            38,
+            166
+           ]
+          ],
+          "kind": "drop"
+         }
+        ],
+        "ball": {
+         "x": 46,
+         "y": 183,
+         "at": 0.4
+        }
+       },
+       {
+        "caption": "The puck bounces off bG's pads, and C crashes the net to get the rebound.",
+        "moves": [
+         {
+          "id": "C",
+          "path": [
+           [
+            46,
+            165
+           ],
+           [
+            48,
+            178
+           ]
+          ],
+          "kind": "cut"
+         },
+         {
+          "id": "bLD",
+          "path": [
+           [
+            54,
+            180
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "ball": {
+         "to": "C",
+         "at": 0.6
+        }
+       },
+       {
+        "caption": "C buries it before the goalie can recover.",
+        "moves": [
+         {
+          "id": "bG",
+          "path": [
+           [
+            45,
+            186
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "ball": {
+         "x": 42.5,
+         "y": 190,
+         "at": 0.2
+        },
+        "dur": 1.6
+       }
+      ]
+     },
+     "followups": [
+      "Why can't a player stand in the goalie's crease?",
+      "How do players tip shots?",
+      "Why do defensemen shoot low?"
+     ]
+    }
+   }
+  ],
+  "read": [
+   {
+    "id": "dump_chase",
+    "title": "Dump and chase: give up the puck, win it back",
+    "desc": "When the blue line is blocked, teams chip it deep and go to work.",
+    "lesson": {
+     "text": "When the defense stands up at its blue line with a tight **gap**, carrying the puck in invites a turnover and a rush the other way. So the carrier **dumps** it: chips it into the corner, or rims it hard around the boards, and the forecheckers race after it.\n\nWatch where the puck goes. A good dump lands away from the goalie, in the corner where a speedy winger like [[RW]] can win the race and pin a defenseman like [[bLD]] on the wall. [[C]] then pounces on the loose puck.\n\nTracking data shows **carrying the puck in** creates far more shots than dumping it, so skilled teams try to enter with control first and dump only when the line is clogged or they need a line change. In the NHL, the **trapezoid** behind the net bans goalies from playing pucks in the corners, which makes dumps into the corners more valuable.",
+     "board": {
+      "title": "Chip it in, win it back",
+      "a": "offensive_zone",
+      "b": "zone_defense",
+      "view": [
+       85,
+       200
+      ],
+      "players": [
+       {
+        "id": "C",
+        "x": 42.5,
+        "y": 104
+       },
+       {
+        "id": "LW",
+        "x": 16,
+        "y": 108
+       },
+       {
+        "id": "RW",
+        "x": 68,
+        "y": 106
+       },
+       {
+        "id": "LD",
+        "x": 26,
+        "y": 88
+       },
+       {
+        "id": "RD",
+        "x": 58,
+        "y": 88
+       },
+       {
+        "id": "bLD",
+        "x": 55,
+        "y": 134
+       },
+       {
+        "id": "bRD",
+        "x": 30,
+        "y": 134
+       },
+       {
+        "id": "bC",
+        "x": 42.5,
+        "y": 146
+       },
+       {
+        "id": "bLW",
+        "x": 66,
+        "y": 152
+       },
+       {
+        "id": "bRW",
+        "x": 20,
+        "y": 152
+       }
+      ],
+      "remove": [
+       "G"
+      ],
+      "ball": {
+       "holder": "C"
+      },
+      "focus": [
+       "RW",
+       "bLD"
+      ],
+      "steps": [
+       {
+        "caption": "bLD and bRD stand up at their blue line with a tight gap: no room to carry in.",
+        "moves": [
+         {
+          "id": "C",
+          "path": [
+           [
+            44,
+            118
+           ]
+          ],
+          "kind": "dribble"
+         },
+         {
+          "id": "bLD",
+          "path": [
+           [
+            52,
+            130
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "bRD",
+          "path": [
+           [
+            34,
+            130
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "RW",
+          "path": [
+           [
+            70,
+            118
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "LW",
+          "path": [
+           [
+            17,
+            118
+           ]
+          ],
+          "kind": "run"
+         }
+        ]
+       },
+       {
+        "caption": "C chips the puck past the defense into the far corner, away from the goalie.",
+        "moves": [
+         {
+          "id": "C",
+          "path": [
+           [
+            50,
+            138
+           ]
+          ],
+          "kind": "run",
+          "delay": 0.2
+         },
+         {
+          "id": "RW",
+          "path": [
+           [
+            73,
+            148
+           ]
+          ],
+          "kind": "run",
+          "delay": 0.15
+         },
+         {
+          "id": "bLD",
+          "path": [
+           [
+            62,
+            160
+           ]
+          ],
+          "kind": "drop"
+         },
+         {
+          "id": "LW",
+          "path": [
+           [
+            20,
+            140
+           ]
+          ],
+          "kind": "run",
+          "delay": 0.2
+         }
+        ],
+        "ball": {
+         "x": 72,
+         "y": 191,
+         "at": 0.15
+        }
+       },
+       {
+        "caption": "RW wins the race and pins bLD on the wall; C swoops in to grab the loose puck.",
+        "moves": [
+         {
+          "id": "RW",
+          "path": [
+           [
+            70,
+            180
+           ]
+          ],
+          "kind": "rush"
+         },
+         {
+          "id": "bLD",
+          "path": [
+           [
+            75,
+            186
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "C",
+          "path": [
+           [
+            60,
+            172
+           ]
+          ],
+          "kind": "cut"
+         }
+        ],
+        "ball": {
+         "to": "C",
+         "at": 0.6
+        },
+        "dur": 2.4
+       }
+      ]
+     },
+     "followups": [
+      "When should a team carry it in instead?",
+      "What is the trapezoid behind the net?",
+      "Why do teams dump it on a line change?"
+     ]
+    }
+   },
+   {
+    "id": "gap_control",
+    "title": "Gap control: how defensemen kill a rush",
+    "desc": "The space between a defenseman and the puck carrier decides the play.",
+    "lesson": {
+     "text": "The **gap** is the space between a defenseman skating backward and the forward carrying the puck at him. It's the thing to watch on every rush.\n\n- **Too big** a gap and the carrier walks into the slot and picks his spot.\n- **Too tight** without matching speed, and he blows past to the outside.\n\nGood defensemen like [[bLD]] keep about a stick-and-a-half away through the neutral zone, then **step up at their own blue line**. That forces [[RW]] to dump it or go wide along the boards, where he can only shoot from a bad angle. Meanwhile [[bRD]] stays inside [[C]], so there's no pass to the middle.\n\nA defenseman who keeps backing in all the way to his goalie (\"backing in\") is usually a tired one, or one who fears the carrier's speed.",
+     "board": {
+      "title": "Squeezing the rush",
+      "a": "offensive_zone",
+      "b": "zone_defense",
+      "view": [
+       85,
+       200
+      ],
+      "players": [
+       {
+        "id": "RW",
+        "x": 65,
+        "y": 96
+       },
+       {
+        "id": "C",
+        "x": 36,
+        "y": 98
+       },
+       {
+        "id": "LW",
+        "x": 18,
+        "y": 88
+       },
+       {
+        "id": "bLD",
+        "x": 56,
+        "y": 118
+       },
+       {
+        "id": "bRD",
+        "x": 31,
+        "y": 120
+       },
+       {
+        "id": "bC",
+        "x": 48,
+        "y": 96
+       }
+      ],
+      "remove": [
+       "G",
+       "LD",
+       "RD",
+       "bLW",
+       "bRW"
+      ],
+      "ball": {
+       "holder": "RW"
+      },
+      "focus": [
+       "bLD",
+       "RW"
+      ],
+      "steps": [
+       {
+        "caption": "RW carries over center; bLD skates backward, keeping a tight gap.",
+        "moves": [
+         {
+          "id": "RW",
+          "path": [
+           [
+            66,
+            120
+           ]
+          ],
+          "kind": "dribble"
+         },
+         {
+          "id": "bLD",
+          "path": [
+           [
+            60,
+            134
+           ]
+          ],
+          "kind": "drop"
+         },
+         {
+          "id": "C",
+          "path": [
+           [
+            37,
+            124
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "bRD",
+          "path": [
+           [
+            34,
+            138
+           ]
+          ],
+          "kind": "drop"
+         },
+         {
+          "id": "bC",
+          "path": [
+           [
+            44,
+            122
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "LW",
+          "path": [
+           [
+            20,
+            112
+           ]
+          ],
+          "kind": "run"
+         }
+        ]
+       },
+       {
+        "caption": "At his own blue line, bLD stops backing up and angles RW toward the boards.",
+        "moves": [
+         {
+          "id": "RW",
+          "path": [
+           [
+            73,
+            144
+           ]
+          ],
+          "kind": "dribble"
+         },
+         {
+          "id": "bLD",
+          "path": [
+           [
+            67,
+            146
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "C",
+          "path": [
+           [
+            38,
+            148
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "bRD",
+          "path": [
+           [
+            36,
+            156
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "bC",
+          "path": [
+           [
+            44,
+            140
+           ]
+          ],
+          "kind": "run"
+         }
+        ]
+       },
+       {
+        "caption": "RW is pushed wide and shoots from a bad angle; bRD has C covered. Easy save.",
+        "moves": [
+         {
+          "id": "RW",
+          "path": [
+           [
+            76,
+            166
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "bLD",
+          "path": [
+           [
+            71,
+            165
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "C",
+          "path": [
+           [
+            40,
+            168
+           ]
+          ],
+          "kind": "cut"
+         },
+         {
+          "id": "bRD",
+          "path": [
+           [
+            35,
+            170
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "bG",
+          "path": [
+           [
+            46,
+            185
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "ball": {
+         "x": 44,
+         "y": 187,
+         "at": 0.5
+        }
+       }
+      ]
+     },
+     "followups": [
+      "What is an odd-man rush?",
+      "Why do some defensemen back in so far?",
+      "How do forwards beat a tight gap?"
+     ]
+    }
+   },
+   {
+    "id": "pull_goalie",
+    "title": "Pulling the goalie for a sixth attacker",
+    "desc": "Down late, teams empty their net, and they're doing it earlier than ever.",
+    "levels": [
+     1,
+     2
+    ],
+    "lesson": {
+     "text": "Trailing late, a team sends its goalie to the bench for an extra skater: six attackers against five, with an empty net behind them.\n\nThe math is simple: a one-goal loss and a two-goal loss both earn zero points, so risking an empty-net goal to chase the tie is worth it. Analytics pushed NHL coaches to **pull earlier**: being down one with about three minutes left is now common, and some go earlier, especially when down two.\n\nWatch the extra man [[X]]. He usually slides into the **high slot** or the **bumper** spot between the circles, the place a five-man defense can't cover. Here the puck swings to [[C]] on the half-wall, the defense collapses toward the net, and [[X]] is left open for a one-timer with [[RW]] screening.\n\nCollege teams pull goalies the same way; you'll also see it during a **delayed penalty**, when there's no risk of an empty-netter.",
+     "board": {
+      "title": "Six on five",
+      "a": "power_play_umbrella",
+      "b": "zone_defense",
+      "view": [
+       95,
+       200
+      ],
+      "players": [
+       {
+        "id": "C",
+        "x": 64,
+        "y": 168
+       },
+       {
+        "id": "LW",
+        "x": 20,
+        "y": 165
+       },
+       {
+        "id": "RW",
+        "x": 42.5,
+        "y": 182
+       },
+       {
+        "id": "LD",
+        "x": 32,
+        "y": 134
+       },
+       {
+        "id": "RD",
+        "x": 58,
+        "y": 134
+       },
+       {
+        "id": "X",
+        "label": "X",
+        "team": "a",
+        "x": 88,
+        "y": 104
+       },
+       {
+        "id": "bLW",
+        "x": 58,
+        "y": 145
+       },
+       {
+        "id": "bRW",
+        "x": 28,
+        "y": 145
+       }
+      ],
+      "remove": [
+       "G"
+      ],
+      "ball": {
+       "holder": "LD"
+      },
+      "focus": [
+       "X"
+      ],
+      "steps": [
+       {
+        "caption": "The goalie is on the bench; X hops over the boards and joins the attack.",
+        "moves": [
+         {
+          "id": "X",
+          "path": [
+           [
+            72,
+            120
+           ],
+           [
+            50,
+            145
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "LD",
+          "path": [
+           [
+            34,
+            136
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "ball": {
+         "to": "RD",
+         "at": 0.6
+        },
+        "dur": 2.4
+       },
+       {
+        "caption": "RD moves it to C on the half-wall; the five defenders collapse toward the net.",
+        "moves": [
+         {
+          "id": "bLW",
+          "path": [
+           [
+            60,
+            158
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "bC",
+          "path": [
+           [
+            47,
+            166
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "bRW",
+          "path": [
+           [
+            30,
+            155
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "X",
+          "path": [
+           [
+            44,
+            150
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "ball": {
+         "to": "C",
+         "at": 0.35
+        }
+       },
+       {
+        "caption": "C finds X alone in the high slot, the spot five defenders can't cover.",
+        "moves": [
+         {
+          "id": "X",
+          "path": [
+           [
+            43,
+            154
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "bC",
+          "path": [
+           [
+            45,
+            162
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "ball": {
+         "to": "X",
+         "at": 0.3
+        },
+        "dur": 1.8
+       },
+       {
+        "caption": "X one-times it while RW screens the goalie.",
+        "moves": [
+         {
+          "id": "RW",
+          "path": [
+           [
+            40,
+            181
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "ball": {
+         "x": 42.5,
+         "y": 190,
+         "at": 0.2
+        },
+        "dur": 1.6
+       }
+      ]
+     },
+     "followups": [
+      "Why are coaches pulling the goalie earlier now?",
+      "Can the other team ice the puck into the empty net?",
+      "Where does the sixth skater usually go?"
+     ]
+    }
+   },
+   {
+    "id": "line_matching",
+    "title": "Line matching: home teams get the last change",
+    "desc": "Coaches hunt matchups, and the home bench gets the final say.",
+    "levels": [
+     1,
+     2
+    ],
+    "lesson": {
+     "text": "At every stoppage the **visiting team** must send its players out first; the **home team** then picks who goes on. That **last change** is the home coach's biggest edge, in the NHL and in college.\n\nCoaches use it two ways: put their **shutdown** center and best defense pair against the other team's stars, or hunt soft matchups for their own top line. On the road, coaches answer by changing on the fly, sending their stars out mid-play.\n\nThe ruthless version comes after an **icing**: the team that iced it can't change, so its tired line is stuck on the ice. Here the home coach sends out his top line for an offensive-zone draw. [[C]] wins it back to [[LD]], who shoots while [[LW]] heads to the net.\n\nWatch the benches after a whistle: the coach is reading the other bench's players before he calls a line.",
+     "board": {
+      "title": "Top line vs. a tired line",
+      "a": "offensive_zone",
+      "b": "zone_defense",
+      "view": [
+       110,
+       200
+      ],
+      "players": [
+       {
+        "id": "C",
+        "x": 60,
+        "y": 148
+       },
+       {
+        "id": "LW",
+        "x": 50,
+        "y": 146
+       },
+       {
+        "id": "RW",
+        "x": 74,
+        "y": 148
+       },
+       {
+        "id": "LD",
+        "x": 38,
+        "y": 120
+       },
+       {
+        "id": "RD",
+        "x": 64,
+        "y": 122
+       },
+       {
+        "id": "bC",
+        "x": 64.5,
+        "y": 172.5
+       },
+       {
+        "id": "bLD",
+        "x": 53,
+        "y": 176
+       },
+       {
+        "id": "bRD",
+        "x": 36,
+        "y": 180
+       },
+       {
+        "id": "bLW",
+        "x": 78,
+        "y": 172
+       },
+       {
+        "id": "bRW",
+        "x": 50,
+        "y": 156
+       }
+      ],
+      "remove": [
+       "G"
+      ],
+      "focus": [
+       "C",
+       "bC"
+      ],
+      "ball": {
+       "x": 64.5,
+       "y": 169
+      },
+      "notes": [
+       {
+        "x": 20,
+        "y": 120,
+        "text": "Fresh line"
+       },
+       {
+        "x": 20,
+        "y": 192,
+        "text": "Tired line"
+       }
+      ],
+      "steps": [
+       {
+        "caption": "The visitors iced it and can't change. The home coach sends out his top line.",
+        "moves": [
+         {
+          "id": "C",
+          "path": [
+           [
+            64.5,
+            165.5
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "LW",
+          "path": [
+           [
+            54,
+            164
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "RW",
+          "path": [
+           [
+            76,
+            164
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "LD",
+          "path": [
+           [
+            40,
+            133
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "RD",
+          "path": [
+           [
+            66,
+            135
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "dur": 2.0
+       },
+       {
+        "caption": "C wins the draw straight back to LD at the blue line.",
+        "moves": [
+         {
+          "id": "bRW",
+          "path": [
+           [
+            45,
+            146
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "LW",
+          "path": [
+           [
+            50,
+            170
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "ball": {
+         "to": "LD",
+         "at": 0.25
+        }
+       },
+       {
+        "caption": "LD walks to the middle and shoots; LW goes to the net for a tip.",
+        "moves": [
+         {
+          "id": "LD",
+          "path": [
+           [
+            46,
+            136
+           ]
+          ],
+          "kind": "dribble"
+         },
+         {
+          "id": "LW",
+          "path": [
+           [
+            44,
+            180
+           ]
+          ],
+          "kind": "cut"
+         },
+         {
+          "id": "bRD",
+          "path": [
+           [
+            38,
+            183
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "bRW",
+          "path": [
+           [
+            46,
+            144
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "ball": {
+         "x": 42.5,
+         "y": 190,
+         "at": 0.6
+        }
+       }
+      ]
+     },
+     "followups": [
+      "Why can't the icing team change lines?",
+      "What is a shutdown line?",
+      "How do road coaches get the matchups they want?"
+     ]
+    }
+   },
+   {
+    "id": "cycle",
+    "title": "The cycle: working the puck low along the boards",
+    "desc": "Protect it, pass it back along the wall, and wait for a defender to break.",
+    "levels": [
+     0
+    ],
+    "lesson": {
+     "text": "Instead of shooting the first chance they get, good teams **cycle**: a forward protects the puck in the corner with his body, then leaves it along the boards for a teammate swinging in behind him.\n\nWhy bother? Each pass makes a defender chase. Here [[RW]] carries up the wall with [[bLD]] on his back, then drops the puck for [[C]] coming in low. [[bLD]] is now caught too high, the defense has to switch who covers whom, and [[C]] walks out of the corner and finds [[LW]] alone at the far post.\n\nThe cycle also wears the other team out: tired defenders who can't get the puck can't change lines.\n\nYouth coaches teach the same basics: **protect the puck, use the wall, and always have a support player** close by. Watch for the moment one defender chases too far.",
+     "board": {
+      "title": "Cycling down low",
+      "a": "offensive_zone",
+      "b": "zone_defense",
+      "view": [
+       115,
+       200
+      ],
+      "players": [
+       {
+        "id": "RW",
+        "x": 74,
+        "y": 182
+       },
+       {
+        "id": "C",
+        "x": 62,
+        "y": 160
+       },
+       {
+        "id": "LW",
+        "x": 30,
+        "y": 172
+       },
+       {
+        "id": "LD",
+        "x": 20,
+        "y": 132
+       },
+       {
+        "id": "RD",
+        "x": 65,
+        "y": 132
+       },
+       {
+        "id": "bLD",
+        "x": 66,
+        "y": 185
+       },
+       {
+        "id": "bRD",
+        "x": 38,
+        "y": 180
+       },
+       {
+        "id": "bC",
+        "x": 52,
+        "y": 168
+       },
+       {
+        "id": "bLW",
+        "x": 62,
+        "y": 145
+       },
+       {
+        "id": "bRW",
+        "x": 25,
+        "y": 145
+       }
+      ],
+      "remove": [
+       "G"
+      ],
+      "ball": {
+       "holder": "RW"
+      },
+      "focus": [
+       "RW",
+       "C"
+      ],
+      "steps": [
+       {
+        "caption": "RW protects the puck in the corner, skating up the wall with bLD on his back.",
+        "moves": [
+         {
+          "id": "RW",
+          "path": [
+           [
+            79,
+            168
+           ]
+          ],
+          "kind": "dribble"
+         },
+         {
+          "id": "bLD",
+          "path": [
+           [
+            74,
+            174
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "C",
+          "path": [
+           [
+            66,
+            166
+           ]
+          ],
+          "kind": "run"
+         }
+        ]
+       },
+       {
+        "caption": "RW leaves the puck along the boards for C, who swings in low behind him.",
+        "moves": [
+         {
+          "id": "RW",
+          "path": [
+           [
+            76,
+            156
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "C",
+          "path": [
+           [
+            74,
+            180
+           ]
+          ],
+          "kind": "cut"
+         },
+         {
+          "id": "bLD",
+          "path": [
+           [
+            76,
+            165
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "bC",
+          "path": [
+           [
+            58,
+            174
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "ball": {
+         "to": "C",
+         "at": 0.5
+        }
+       },
+       {
+        "caption": "bLD is caught too high. C walks out of the corner and finds LW at the far post.",
+        "moves": [
+         {
+          "id": "C",
+          "path": [
+           [
+            63,
+            184
+           ]
+          ],
+          "kind": "dribble"
+         },
+         {
+          "id": "LW",
+          "path": [
+           [
+            34,
+            182
+           ]
+          ],
+          "kind": "cut"
+         },
+         {
+          "id": "bC",
+          "path": [
+           [
+            56,
+            180
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "ball": {
+         "to": "LW",
+         "at": 0.6
+        }
+       }
+      ]
+     },
+     "followups": [
+      "How does the defense switch coverage on a cycle?",
+      "Why do wingers go to the net front?",
+      "What is a give-and-go?"
+     ]
+    }
+   }
+  ],
+  "roles": [
+   {
+    "id": "center",
+    "title": "Centers: faceoffs, then defense down low",
+    "desc": "The center takes the draw and does the dirty work in his own end.",
+    "lesson": {
+     "text": "The **center** is the middle forward and the busiest player on the ice. He takes most **faceoffs**, and in his own end he's the forward who goes deep, helping the defensemen down low and in front of the net while the wingers cover the points.\n\nOn a defensive-zone draw, [[C]] tries to win it back to [[LD]]. Then he becomes the outlet: when the other team pressures one side, he swings low through the middle so the defense has a safe pass, and carries the puck up with speed.\n\nTop NHL centers win around 55% of their draws, and coaches send their best faceoff man out for key draws late in games. At youth levels, centers rack up the most ice time because they're the ones who skate the whole length of the rink on both offense and defense.",
+     "board": {
+      "title": "Win the draw, become the outlet",
+      "a": "breakout",
+      "b": "forecheck_212",
+      "view": [
+       0,
+       90
+      ],
+      "players": [
+       {
+        "id": "C",
+        "x": 20.5,
+        "y": 28
+       },
+       {
+        "id": "LW",
+        "x": 8,
+        "y": 33
+       },
+       {
+        "id": "RW",
+        "x": 33,
+        "y": 36
+       },
+       {
+        "id": "LD",
+        "x": 18,
+        "y": 17
+       },
+       {
+        "id": "RD",
+        "x": 40,
+        "y": 22
+       },
+       {
+        "id": "bC",
+        "x": 20.5,
+        "y": 34
+       },
+       {
+        "id": "bLW",
+        "x": 9,
+        "y": 39
+       },
+       {
+        "id": "bRW",
+        "x": 29,
+        "y": 41
+       },
+       {
+        "id": "bLD",
+        "x": 25,
+        "y": 72
+       },
+       {
+        "id": "bRD",
+        "x": 58,
+        "y": 72
+       }
+      ],
+      "remove": [
+       "bG"
+      ],
+      "ball": {
+       "x": 20.5,
+       "y": 31
+      },
+      "focus": [
+       "C"
+      ],
+      "steps": [
+       {
+        "caption": "Defensive-zone faceoff: C wins the draw back to LD.",
+        "moves": [
+         {
+          "id": "bC",
+          "path": [
+           [
+            19,
+            24
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "bLW",
+          "path": [
+           [
+            12,
+            25
+           ]
+          ],
+          "kind": "rush"
+         }
+        ],
+        "ball": {
+         "to": "LD",
+         "at": 0.25
+        },
+        "dur": 1.8
+       },
+       {
+        "caption": "bLW pressures LD, so LD goes across to RD behind the net; C swings low to help.",
+        "moves": [
+         {
+          "id": "RD",
+          "path": [
+           [
+            52,
+            10
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "LD",
+          "path": [
+           [
+            22,
+            10
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "C",
+          "path": [
+           [
+            30,
+            20
+           ],
+           [
+            40,
+            22
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "bLW",
+          "path": [
+           [
+            18,
+            15
+           ]
+          ],
+          "kind": "rush"
+         },
+         {
+          "id": "bC",
+          "path": [
+           [
+            30,
+            26
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "ball": {
+         "to": "RD",
+         "at": 0.5
+        }
+       },
+       {
+        "caption": "C curls up the middle with speed and takes the outlet pass from RD.",
+        "moves": [
+         {
+          "id": "C",
+          "path": [
+           [
+            52,
+            34
+           ],
+           [
+            55,
+            48
+           ]
+          ],
+          "kind": "cut"
+         },
+         {
+          "id": "RW",
+          "path": [
+           [
+            60,
+            40
+           ],
+           [
+            76,
+            48
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "bC",
+          "path": [
+           [
+            44,
+            30
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "ball": {
+         "to": "C",
+         "at": 0.6
+        },
+        "dur": 2.4
+       }
+      ]
+     },
+     "followups": [
+      "How do centers win faceoffs?",
+      "Why do wingers cover the points in their own end?",
+      "What makes a two-way center valuable?"
+     ]
+    }
+   },
+   {
+    "id": "defensemen",
+    "title": "Defensemen: when to pinch at the blue line",
+    "desc": "A D-man stepping down the boards keeps the puck in, or springs a rush.",
+    "lesson": {
+     "text": "Defensemen on offense stand at the **points**, near the blue line. Their job is to keep the puck in the zone and shoot through traffic.\n\nThe gamble to watch is the **pinch**. When the other team tries to clear the puck up the boards, [[RD]] can retreat or **pinch**: charge down the wall to keep it in. Win the race and the attack lives on. Lose it, and the other team has an **odd-man rush** with only one defenseman back.\n\nThat's why the forward closest to the play, usually [[C]], rotates up to cover the point as soon as [[RD]] pinches. If you see a defenseman pinch and no forward rotate, watch out the other way.\n\nNHL defensemen pinch aggressively because their forwards cover reliably. Youth coaches often tell their defensemen to pinch only when they're sure to get the puck first.",
+     "board": {
+      "title": "The pinch and the cover",
+      "a": "offensive_zone",
+      "b": "zone_defense",
+      "view": [
+       110,
+       200
+      ],
+      "players": [
+       {
+        "id": "bLD",
+        "x": 56,
+        "y": 180
+       }
+      ],
+      "remove": [
+       "G"
+      ],
+      "ball": {
+       "holder": "bLD"
+      },
+      "focus": [
+       "RD",
+       "C"
+      ],
+      "steps": [
+       {
+        "caption": "bLD rims the puck up the boards to get it out of his zone.",
+        "moves": [
+         {
+          "id": "bLW",
+          "path": [
+           [
+            74,
+            144
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "RW",
+          "path": [
+           [
+            70,
+            170
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "ball": {
+         "x": 80,
+         "y": 148,
+         "at": 0.3
+        },
+        "dur": 1.8
+       },
+       {
+        "caption": "RD pinches: he charges down the wall and beats bLW to the puck.",
+        "moves": [
+         {
+          "id": "RD",
+          "path": [
+           [
+            78,
+            144
+           ]
+          ],
+          "kind": "rush"
+         },
+         {
+          "id": "bLW",
+          "path": [
+           [
+            76,
+            138
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "C",
+          "path": [
+           [
+            56,
+            140
+           ],
+           [
+            62,
+            132
+           ]
+          ],
+          "kind": "run",
+          "delay": 0.2
+         }
+        ],
+        "ball": {
+         "to": "RD",
+         "at": 0.6
+        }
+       },
+       {
+        "caption": "C covers RD's spot at the point. RD sends it back low to RW to keep the attack alive.",
+        "moves": [
+         {
+          "id": "C",
+          "path": [
+           [
+            66,
+            128
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "RD",
+          "path": [
+           [
+            76,
+            150
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "RW",
+          "path": [
+           [
+            72,
+            168
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "ball": {
+         "to": "RW",
+         "at": 0.4
+        }
+       }
+      ]
+     },
+     "followups": [
+      "What is an odd-man rush?",
+      "Why do defensemen shoot low from the point?",
+      "Which forward covers when a D-man pinches?"
+     ]
+    }
+   },
+   {
+    "id": "goalie",
+    "title": "Goalies: cutting the angle and beating the pass",
+    "desc": "Where the goalie stands decides how much net the shooter sees.",
+    "lesson": {
+     "text": "A goalie's first job is **angle**: he stays on a line between the puck and the middle of the net, and comes out to the top of his crease to shrink what the shooter can see.\n\nHere [[bG]] squares up to [[RW]] on the wing. When [[RW]] skates below the goal line, [[bG]] drops into a **post seal**, kneeling with his pad tight against the post so nothing squeezes in. (Coaches call it **RVH**.)\n\nThe real danger is the pass. When [[RW]] slips it out front to [[C]], [[bG]] has to push off the post and **square up** to the new shooter. Most goals against good goalies come from passes across the middle that make him move.\n\nNHL and college goalies also handle the puck a lot; in the NHL they can't play it behind the goal line outside the **trapezoid**.",
+     "board": {
+      "title": "Angle, post, recover",
+      "a": "offensive_zone",
+      "b": "zone_defense",
+      "view": [
+       120,
+       200
+      ],
+      "remove": [
+       "G",
+       "LD",
+       "RD"
+      ],
+      "ball": {
+       "holder": "RW"
+      },
+      "focus": [
+       "bG"
+      ],
+      "steps": [
+       {
+        "caption": "RW has the puck on the wing. bG comes out and squares up, cutting the angle.",
+        "moves": [
+         {
+          "id": "RW",
+          "path": [
+           [
+            66,
+            166
+           ]
+          ],
+          "kind": "dribble"
+         },
+         {
+          "id": "bG",
+          "path": [
+           [
+            46,
+            184
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "bLD",
+          "path": [
+           [
+            58,
+            176
+           ]
+          ],
+          "kind": "run"
+         }
+        ]
+       },
+       {
+        "caption": "RW goes below the goal line; bG drops to his post and seals it with his pad.",
+        "moves": [
+         {
+          "id": "RW",
+          "path": [
+           [
+            62,
+            195
+           ]
+          ],
+          "kind": "dribble"
+         },
+         {
+          "id": "bG",
+          "path": [
+           [
+            46,
+            188
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "bLD",
+          "path": [
+           [
+            56,
+            186
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "C",
+          "path": [
+           [
+            44,
+            166
+           ]
+          ],
+          "kind": "run"
+         }
+        ]
+       },
+       {
+        "caption": "RW passes out front to C. bG pushes off the post and squares up to the shooter.",
+        "moves": [
+         {
+          "id": "C",
+          "path": [
+           [
+            40,
+            172
+           ]
+          ],
+          "kind": "cut"
+         },
+         {
+          "id": "bG",
+          "path": [
+           [
+            42,
+            185
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "bC",
+          "path": [
+           [
+            44,
+            163
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "ball": {
+         "to": "C",
+         "at": 0.3
+        }
+       },
+       {
+        "caption": "C shoots, but bG is set and makes the save.",
+        "moves": [
+         {
+          "id": "bRD",
+          "path": [
+           [
+            36,
+            177
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "ball": {
+         "x": 42,
+         "y": 186,
+         "at": 0.2
+        },
+        "dur": 1.6
+       }
+      ]
+     },
+     "followups": [
+      "What is the butterfly style?",
+      "Why are rebounds so dangerous?",
+      "What is the goalie trapezoid?"
+     ]
+    }
+   },
+   {
+    "id": "wingers",
+    "title": "Wingers: winning the wall on the breakout",
+    "desc": "Back to the boards, a defender closing in: the winger's toughest job.",
+    "lesson": {
+     "text": "**Wingers** play the sides. In their own end their most important moment is the **breakout**: they post up on the boards near the hash marks, wait for the defenseman's pass, and get the puck out.\n\nIt's harder than it looks. [[LW]] receives the puck with his back to the boards while the other team's defenseman, [[bRD]], pinches down to hit him. He has a split second to:\n\n- **chip it** off the boards past the pincher,\n- **bump it** to the center swinging by, or\n- **eat the hit** and hold the puck on the wall.\n\nHere [[LW]] chips it past [[bRD]] and [[C]] skates onto it with speed. A winger who wins those wall battles may never make the highlights, but he's the reason his team isn't trapped in its own end. On offense the roles flip: wingers go hard to the net and the corners.",
+     "board": {
+      "title": "Win the wall",
+      "a": "breakout",
+      "b": "forecheck_212",
+      "view": [
+       0,
+       100
+      ],
+      "remove": [
+       "bG"
+      ],
+      "ball": {
+       "holder": "LD"
+      },
+      "focus": [
+       "LW",
+       "bRD"
+      ],
+      "players": [
+       {
+        "id": "bRD",
+        "x": 24,
+        "y": 90
+       }
+      ],
+      "steps": [
+       {
+        "caption": "LD has the puck. LW posts up on the wall near the hash marks, back to the boards.",
+        "moves": [
+         {
+          "id": "LW",
+          "path": [
+           [
+            4,
+            50
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "LD",
+          "path": [
+           [
+            18,
+            14
+           ]
+          ],
+          "kind": "dribble"
+         },
+         {
+          "id": "bC",
+          "path": [
+           [
+            24,
+            20
+           ]
+          ],
+          "kind": "rush"
+         }
+        ]
+       },
+       {
+        "caption": "LD rims it up the boards to LW, and bRD pinches down hard to hit him.",
+        "moves": [
+         {
+          "id": "bRD",
+          "path": [
+           [
+            16,
+            72
+           ],
+           [
+            9,
+            58
+           ]
+          ],
+          "kind": "rush"
+         },
+         {
+          "id": "C",
+          "path": [
+           [
+            30,
+            56
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "bRW",
+          "path": [
+           [
+            16,
+            52
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "ball": {
+         "to": "LW",
+         "at": 0.3
+        }
+       },
+       {
+        "caption": "LW chips it off the boards past bRD, and C skates onto it with speed.",
+        "moves": [
+         {
+          "id": "C",
+          "path": [
+           [
+            24,
+            88
+           ]
+          ],
+          "kind": "cut"
+         },
+         {
+          "id": "bRD",
+          "path": [
+           [
+            7,
+            55
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "LW",
+          "path": [
+           [
+            10,
+            70
+           ]
+          ],
+          "kind": "run",
+          "delay": 0.3
+         }
+        ],
+        "ball": {
+         "to": "C",
+         "at": 0.5
+        }
+       }
+      ]
+     },
+     "followups": [
+      "What is a chip and chase?",
+      "Why do wingers stand on the wall in their own end?",
+      "How does a center support the breakout?"
+     ]
+    }
+   }
+  ],
+  "strategy": [
+   {
+    "id": "breakout",
+    "title": "The breakout: D-to-D and up the weak side",
+    "desc": "How five players get the puck out of their own end under pressure.",
+    "lesson": {
+     "text": "A **breakout** is the plan for getting out of your own end. When the puck is dumped in, everyone has a spot: the first defenseman gets the puck, his partner goes to the other side of the net, the center swings low, and the wingers post up on the boards.\n\nHere [[LD]] grabs the puck behind the net with [[bC]] chasing him. The near side is clogged, so he reverses it **D-to-D** to [[RD]] on the open side. [[RD]] hits [[RW]] on the wall, and [[RW]] bumps it to [[C]] flying through the middle.\n\nThe key is **support**: every player is one short pass away. When teams panic, they whack the puck up the boards and give it right back. The best teams break out in four or five seconds, and that speed is what turns defense into a rush the other way.",
+     "board": {
+      "title": "D-to-D breakout",
+      "a": "breakout",
+      "b": "forecheck_212",
+      "view": [
+       0,
+       100
+      ],
+      "remove": [
+       "bG"
+      ],
+      "ball": {
+       "holder": "LD"
+      },
+      "focus": [
+       "LD",
+       "RD"
+      ],
+      "players": [
+       {
+        "id": "LD",
+        "x": 22,
+        "y": 12
+       }
+      ],
+      "steps": [
+       {
+        "caption": "LD picks up the puck behind the net with bC chasing him.",
+        "moves": [
+         {
+          "id": "LD",
+          "path": [
+           [
+            34,
+            5
+           ]
+          ],
+          "kind": "dribble"
+         },
+         {
+          "id": "bC",
+          "path": [
+           [
+            26,
+            10
+           ]
+          ],
+          "kind": "rush"
+         },
+         {
+          "id": "RD",
+          "path": [
+           [
+            58,
+            14
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "bRW",
+          "path": [
+           [
+            18,
+            46
+           ]
+          ],
+          "kind": "run"
+         }
+        ]
+       },
+       {
+        "caption": "The near side is clogged, so LD reverses it D-to-D to RD on the open side.",
+        "moves": [
+         {
+          "id": "RD",
+          "path": [
+           [
+            56,
+            9
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "C",
+          "path": [
+           [
+            54,
+            30
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "bC",
+          "path": [
+           [
+            33,
+            10
+           ]
+          ],
+          "kind": "rush"
+         },
+         {
+          "id": "bLW",
+          "path": [
+           [
+            60,
+            30
+           ]
+          ],
+          "kind": "rush"
+         }
+        ],
+        "ball": {
+         "to": "RD",
+         "at": 0.4
+        }
+       },
+       {
+        "caption": "RD rips it up the wall to RW before bLW can close.",
+        "moves": [
+         {
+          "id": "RW",
+          "path": [
+           [
+            79,
+            50
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "C",
+          "path": [
+           [
+            62,
+            42
+           ]
+          ],
+          "kind": "cut"
+         },
+         {
+          "id": "bLW",
+          "path": [
+           [
+            64,
+            22
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "ball": {
+         "to": "RW",
+         "at": 0.25
+        },
+        "dur": 1.8
+       },
+       {
+        "caption": "RW bumps it to C flying through the middle, and the team is out with speed.",
+        "moves": [
+         {
+          "id": "C",
+          "path": [
+           [
+            56,
+            78
+           ]
+          ],
+          "kind": "dribble"
+         },
+         {
+          "id": "LW",
+          "path": [
+           [
+            18,
+            92
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "RW",
+          "path": [
+           [
+            76,
+            74
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "ball": {
+         "to": "C",
+         "at": 0.2
+        }
+       }
+      ]
+     },
+     "followups": [
+      "What happens when the breakout fails?",
+      "What does a stretch pass look like?",
+      "Why does the center swing low?"
+     ]
+    }
+   },
+   {
+    "id": "forecheck_212",
+    "title": "The 2-1-2 forecheck: two hunters in deep",
+    "desc": "Two forwards attack the puck, one waits high, and the trap closes on the wall.",
+    "lesson": {
+     "text": "The **forecheck** is how a team pressures the other team in their own end to win the puck back. In a **2-1-2**, two forwards go in deep, one stays high in the slot, and both defensemen hold the blue line.\n\n- **F1** ([[bC]]) attacks the puck carrier and pushes him toward the boards.\n- **F2** ([[bLW]]) takes away the easy pass across to the other defenseman.\n- **F3** ([[bRW]]) reads the play from the high slot and jumps the pass up the wall.\n\nHere [[LD]] is forced to rim the puck to [[LW]], where [[bRW]] and the pinching [[bRD]] squeeze him. The turnover comes deep in the zone, close to the net.\n\nThe risk: if the puck squirts past the first two, it's an odd-man rush the other way. Many youth and college teams use a safer **1-2-2** to protect a lead.",
+     "board": {
+      "title": "Trapping the puck on the wall",
+      "a": "breakout",
+      "b": "forecheck_212",
+      "view": [
+       0,
+       100
+      ],
+      "remove": [
+       "bG"
+      ],
+      "ball": {
+       "holder": "LD"
+      },
+      "focus": [
+       "bC",
+       "bLW",
+       "bRW"
+      ],
+      "players": [
+       {
+        "id": "LD",
+        "x": 20,
+        "y": 14
+       }
+      ],
+      "steps": [
+       {
+        "caption": "F1 (bC) attacks LD fast and angles him toward the boards.",
+        "moves": [
+         {
+          "id": "bC",
+          "path": [
+           [
+            22,
+            16
+           ]
+          ],
+          "kind": "rush"
+         },
+         {
+          "id": "LD",
+          "path": [
+           [
+            12,
+            12
+           ]
+          ],
+          "kind": "dribble"
+         },
+         {
+          "id": "bLW",
+          "path": [
+           [
+            48,
+            22
+           ]
+          ],
+          "kind": "rush"
+         }
+        ]
+       },
+       {
+        "caption": "F2 (bLW) cuts off the pass to RD, so LD has to rim it up the wall to LW.",
+        "moves": [
+         {
+          "id": "bLW",
+          "path": [
+           [
+            47,
+            22
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "bRW",
+          "path": [
+           [
+            14,
+            56
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "bRD",
+          "path": [
+           [
+            12,
+            74
+           ]
+          ],
+          "kind": "rush"
+         }
+        ],
+        "ball": {
+         "to": "LW",
+         "at": 0.4
+        }
+       },
+       {
+        "caption": "F3 (bRW) and the pinching bRD squeeze LW against the boards and strip the puck.",
+        "moves": [
+         {
+          "id": "bRW",
+          "path": [
+           [
+            10,
+            60
+           ]
+          ],
+          "kind": "rush"
+         },
+         {
+          "id": "bRD",
+          "path": [
+           [
+            8,
+            68
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "LW",
+          "path": [
+           [
+            5,
+            63
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "ball": {
+         "to": "bRW",
+         "at": 0.6
+        }
+       },
+       {
+        "caption": "bRW feeds bC, who is wide open in front of the net.",
+        "moves": [
+         {
+          "id": "bC",
+          "path": [
+           [
+            34,
+            24
+           ]
+          ],
+          "kind": "cut"
+         },
+         {
+          "id": "LD",
+          "path": [
+           [
+            26,
+            18
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "ball": {
+         "to": "bC",
+         "at": 0.3
+        },
+        "dur": 1.8
+       }
+      ]
+     },
+     "followups": [
+      "What is a 1-2-2 forecheck?",
+      "How does a breakout beat a forecheck?",
+      "Why do defensemen pinch on the forecheck?"
+     ]
+    }
+   },
+   {
+    "id": "pk_box",
+    "title": "Killing a penalty: the box and the clear",
+    "desc": "Four players protect the middle, then fire it 200 feet when they win it.",
+    "lesson": {
+     "text": "Killing a penalty starts with a **box**: two forwards up high, two defensemen down low, all staying between the puck and the net. The killers let the power play pass around the outside and take away the middle, where most goals come from.\n\nThe box shifts with the puck. When [[C]] gets it on the half-wall, [[bC]] steps up to pressure him while [[bLD]] guards the pass down low. When a power-play player bobbles the puck, the closest killer attacks.\n\nWin it, and the job is to **clear it**: fire it all the way down the ice. In the NHL and college, a shorthanded team can **ice** the puck without a whistle, so it buys 20-30 seconds while the power play goes back to get it. In USA Hockey 14U and younger, icing is called even when shorthanded.\n\nGoalies on the penalty kill also freeze pucks for faceoffs to let killers rest.",
+     "board": {
+      "title": "Box, pressure, clear",
+      "a": "power_play_umbrella",
+      "b": "penalty_kill_box",
+      "view": [
+       100,
+       200
+      ],
+      "remove": [
+       "G"
+      ],
+      "ball": {
+       "holder": "LD"
+      },
+      "focus": [
+       "bC"
+      ],
+      "steps": [
+       {
+        "caption": "The killers hold a box: two forwards high, two defensemen low.",
+        "moves": [
+         {
+          "id": "LD",
+          "path": [
+           [
+            46,
+            134
+           ]
+          ],
+          "kind": "dribble"
+         },
+         {
+          "id": "bC",
+          "path": [
+           [
+            50,
+            156
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "bRW",
+          "path": [
+           [
+            35,
+            156
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "dur": 1.8
+       },
+       {
+        "caption": "The puck goes to C on the half-wall. bC steps up and bLD guards the low pass.",
+        "moves": [
+         {
+          "id": "bC",
+          "path": [
+           [
+            58,
+            163
+           ]
+          ],
+          "kind": "rush"
+         },
+         {
+          "id": "bLD",
+          "path": [
+           [
+            56,
+            177
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "bRW",
+          "path": [
+           [
+            42,
+            160
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "ball": {
+         "to": "C",
+         "at": 0.3
+        }
+       },
+       {
+        "caption": "C bobbles it, and bC pokes the puck free.",
+        "moves": [
+         {
+          "id": "bC",
+          "path": [
+           [
+            61,
+            166
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "C",
+          "path": [
+           [
+            64,
+            170
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "ball": {
+         "to": "bC",
+         "at": 0.6
+        },
+        "dur": 1.8
+       },
+       {
+        "caption": "bC fires it the length of the ice. Shorthanded, so no icing (NHL and college).",
+        "moves": [
+         {
+          "id": "LD",
+          "path": [
+           [
+            44,
+            118
+           ]
+          ],
+          "kind": "run",
+          "delay": 0.2
+         },
+         {
+          "id": "RD",
+          "path": [
+           [
+            66,
+            124
+           ]
+          ],
+          "kind": "run",
+          "delay": 0.2
+         }
+        ],
+        "ball": {
+         "x": 42,
+         "y": 100,
+         "at": 0.1
+        }
+       }
+      ]
+     },
+     "followups": [
+      "Why can shorthanded teams ice the puck?",
+      "When do penalty killers attack the puck?",
+      "What is a shorthanded goal?"
+     ]
+    }
+   },
+   {
+    "id": "pp_131",
+    "title": "The 1-3-1 power play: one-timers from the flank",
+    "desc": "How NHL power plays set up their best shooter on his off-wing.",
+    "levels": [
+     1,
+     2
+    ],
+    "lesson": {
+     "text": "Most NHL power plays use a **1-3-1**: one player at the top (the **quarterback**), three across the middle (two **flanks** on the half-walls and a **bumper** in the slot), and one at the **net front**.\n\nThe weapon is the **one-timer** from the flank. Teams put their best shooter on his **off-wing** (a right-handed shot on the left side) so the puck comes onto his stick already facing the net. From the left circle, a right-handed shooter can fire without stopping the puck.\n\nWatch the bumper [[C]]. When he slides into the slot, the box has to respect him, and the seam across the ice opens. [[RD]] fakes the shot, then threads it across to [[LW]] for a one-timer while [[RW]] screens the goalie.\n\nCollege power plays run the same looks. Penalty killers try to take the cross-seam pass away and dare the flank on the puck side to shoot from a bad angle.",
+     "board": {
+      "title": "1-3-1 seam pass",
+      "a": "power_play_umbrella",
+      "b": "penalty_kill_box",
+      "view": [
+       110,
+       200
+      ],
+      "remove": [
+       "G"
+      ],
+      "players": [
+       {
+        "id": "LD",
+        "x": 42.5,
+        "y": 134
+       },
+       {
+        "id": "RD",
+        "x": 70,
+        "y": 158
+       },
+       {
+        "id": "LW",
+        "x": 16,
+        "y": 160
+       },
+       {
+        "id": "C",
+        "x": 42.5,
+        "y": 160
+       },
+       {
+        "id": "RW",
+        "x": 42.5,
+        "y": 182
+       }
+      ],
+      "ball": {
+       "holder": "LD"
+      },
+      "focus": [
+       "LW",
+       "C"
+      ],
+      "steps": [
+       {
+        "caption": "The quarterback LD moves it to RD on the right flank; the box shifts toward him.",
+        "moves": [
+         {
+          "id": "bC",
+          "path": [
+           [
+            58,
+            160
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "bLD",
+          "path": [
+           [
+            56,
+            176
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "bRW",
+          "path": [
+           [
+            38,
+            158
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "ball": {
+         "to": "RD",
+         "at": 0.3
+        }
+       },
+       {
+        "caption": "RD fakes a shot; C, the bumper, slides into the slot and pulls bRW in with him.",
+        "moves": [
+         {
+          "id": "C",
+          "path": [
+           [
+            48,
+            166
+           ]
+          ],
+          "kind": "cut"
+         },
+         {
+          "id": "bRW",
+          "path": [
+           [
+            42,
+            162
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "RD",
+          "path": [
+           [
+            68,
+            162
+           ]
+          ],
+          "kind": "dribble"
+         }
+        ]
+       },
+       {
+        "caption": "The seam opens: RD threads it across to LW in the left circle.",
+        "moves": [
+         {
+          "id": "LW",
+          "path": [
+           [
+            18,
+            165
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "bRD",
+          "path": [
+           [
+            35,
+            178
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "ball": {
+         "to": "LW",
+         "at": 0.3
+        },
+        "dur": 1.8
+       },
+       {
+        "caption": "LW one-times it while RW screens the goalie.",
+        "moves": [
+         {
+          "id": "bG",
+          "path": [
+           [
+            39,
+            186
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "RW",
+          "path": [
+           [
+            44,
+            183
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "ball": {
+         "x": 42.5,
+         "y": 190,
+         "at": 0.15
+        },
+        "dur": 1.6
+       }
+      ]
+     },
+     "followups": [
+      "Why do shooters play their off-wing?",
+      "What does the net-front player do?",
+      "How do penalty killers defend the 1-3-1?"
+     ]
+    }
+   }
+  ],
+  "rules": [
+   {
+    "id": "offside",
+    "title": "Offside: the puck must cross the blue line first",
+    "desc": "Skates, the blue line, and why players race back to tag up.",
+    "lesson": {
+     "text": "An attacker is **offside** if both of his skates are completely over the offensive blue line before the puck crosses it. The line belongs to the zone you're coming from, so a skate touching the line keeps you onside. In the NHL a skate in the air above the line also counts as onside, and since 2025-26 the rulebook says only the skate blade counts.\n\nMost offsides aren't whistled right away. If the defending team can play the puck, the linesman [[LN]] raises his arm for a **delayed offside**. The attackers must all **tag up**, skating back to touch the blue line, before they can chase the puck. If an attacker touches the puck first, it's a whistle and a faceoff outside the zone.\n\nHere [[LW]] jumps in early, [[C]] dumps it in anyway, and [[LW]] has to circle back. Youth and college use the same delayed offside rule.",
+     "board": {
+      "title": "Delayed offside and the tag-up",
+      "a": "offensive_zone",
+      "b": "zone_defense",
+      "view": [
+       95,
+       200
+      ],
+      "players": [
+       {
+        "id": "C",
+        "x": 40,
+        "y": 106
+       },
+       {
+        "id": "LW",
+        "x": 15,
+        "y": 112
+       },
+       {
+        "id": "RW",
+        "x": 68,
+        "y": 104
+       },
+       {
+        "id": "LN",
+        "label": "L",
+        "team": "ref",
+        "x": 82,
+        "y": 128
+       }
+      ],
+      "remove": [
+       "G",
+       "LD",
+       "RD",
+       "bLW",
+       "bRW"
+      ],
+      "ball": {
+       "holder": "C"
+      },
+      "focus": [
+       "LW",
+       "LN"
+      ],
+      "steps": [
+       {
+        "caption": "C carries toward the blue line. LW is ahead of him, about to cross it.",
+        "moves": [
+         {
+          "id": "C",
+          "path": [
+           [
+            40,
+            120
+           ]
+          ],
+          "kind": "dribble"
+         },
+         {
+          "id": "LW",
+          "path": [
+           [
+            15,
+            128
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "RW",
+          "path": [
+           [
+            68,
+            118
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "dur": 1.8
+       },
+       {
+        "caption": "LW crosses before the puck. C dumps it in; LN's arm goes up: delayed offside.",
+        "moves": [
+         {
+          "id": "LW",
+          "path": [
+           [
+            17,
+            142
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "C",
+          "path": [
+           [
+            40,
+            123
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "bLD",
+          "path": [
+           [
+            66,
+            182
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "LN",
+          "path": [
+           [
+            82,
+            124
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "ball": {
+         "x": 70,
+         "y": 191,
+         "at": 0.4
+        }
+       },
+       {
+        "caption": "LW skates back to touch the blue line. Meanwhile bLD picks up the puck.",
+        "moves": [
+         {
+          "id": "LW",
+          "path": [
+           [
+            15,
+            125
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "bLD",
+          "path": [
+           [
+            70,
+            186
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "ball": {
+         "to": "bLD",
+         "at": 0.5
+        }
+       },
+       {
+        "caption": "Everyone has tagged up, the arm comes down, and A can forecheck again.",
+        "moves": [
+         {
+          "id": "LW",
+          "path": [
+           [
+            28,
+            160
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "C",
+          "path": [
+           [
+            54,
+            160
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "RW",
+          "path": [
+           [
+            72,
+            150
+           ]
+          ],
+          "kind": "run"
+         }
+        ]
+       }
+      ]
+     },
+     "followups": [
+      "How does video review handle offside?",
+      "What happens if the puck goes back out of the zone?",
+      "Why does the line belong to the outside zone?"
+     ]
+    }
+   },
+   {
+    "id": "icing",
+    "title": "Icing: no firing it the length of the ice",
+    "desc": "Why the play stops, and why the tired team can't change after it.",
+    "lesson": {
+     "text": "**Icing** is called when a team shoots the puck from its own side of the **red center line** all the way past the other team's goal line and nobody touches it. The faceoff goes back to the icing team's end, and in the NHL and college the icing team **can't change players**, so its tired skaters are stuck out there.\n\nHow it's called depends on the level:\n\n- **NHL and college: hybrid icing.** The linesman watches the race between an attacker ([[RW]]) and a defender ([[bLD]]) toward the faceoff dots. If the defender is winning, it's icing; if the attacker is winning, play goes on.\n- **Youth (USA Hockey): no-touch.** The whistle goes as soon as the puck crosses the goal line, which avoids dangerous races into the boards.\n\nA team on the penalty kill may ice it in the NHL and college, but not in USA Hockey 14U and younger.",
+     "board": {
+      "title": "Hybrid icing: the race",
+      "a": "offensive_zone",
+      "b": "zone_defense",
+      "view": [
+       85,
+       200
+      ],
+      "players": [
+       {
+        "id": "RD",
+        "x": 45,
+        "y": 94
+       },
+       {
+        "id": "RW",
+        "x": 70,
+        "y": 104
+       },
+       {
+        "id": "C",
+        "x": 36,
+        "y": 102
+       },
+       {
+        "id": "bLD",
+        "x": 54,
+        "y": 158
+       },
+       {
+        "id": "bRD",
+        "x": 30,
+        "y": 160
+       },
+       {
+        "id": "LN",
+        "label": "L",
+        "team": "ref",
+        "x": 80,
+        "y": 150
+       }
+      ],
+      "remove": [
+       "G",
+       "LW",
+       "LD",
+       "bC",
+       "bLW",
+       "bRW"
+      ],
+      "ball": {
+       "holder": "RD"
+      },
+      "focus": [
+       "RW",
+       "bLD"
+      ],
+      "notes": [
+       {
+        "x": 42.5,
+        "y": 166,
+        "text": "Dot line",
+        "step": 2
+       }
+      ],
+      "steps": [
+       {
+        "caption": "RD fires the puck from his own side of the red line toward the far end.",
+        "moves": [
+         {
+          "id": "RW",
+          "path": [
+           [
+            72,
+            138
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "bLD",
+          "path": [
+           [
+            60,
+            174
+           ]
+          ],
+          "kind": "drop"
+         },
+         {
+          "id": "C",
+          "path": [
+           [
+            38,
+            128
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "ball": {
+         "x": 66,
+         "y": 196,
+         "at": 0.1
+        }
+       },
+       {
+        "caption": "Hybrid icing: the linesman watches who will reach the faceoff dots first.",
+        "moves": [
+         {
+          "id": "RW",
+          "path": [
+           [
+            70,
+            164
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "bLD",
+          "path": [
+           [
+            64,
+            182
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "LN",
+          "path": [
+           [
+            80,
+            175
+           ]
+          ],
+          "kind": "run"
+         }
+        ]
+       },
+       {
+        "caption": "bLD wins the race: whistle, icing. The faceoff goes back to A's end, with no change.",
+        "moves": [
+         {
+          "id": "RW",
+          "path": [
+           [
+            68,
+            170
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "bLD",
+          "path": [
+           [
+            66,
+            190
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "ball": {
+         "to": "bLD",
+         "at": 0.5
+        }
+       }
+      ]
+     },
+     "followups": [
+      "Why can't the icing team change lines?",
+      "When is icing waved off?",
+      "Why does youth hockey use no-touch icing?"
+     ]
+    }
+   },
+   {
+    "id": "penalties",
+    "title": "Hooking, tripping, interference: common minors",
+    "desc": "The everyday two-minute calls and how a delayed penalty works.",
+    "lesson": {
+     "text": "Most penalties are two-minute **minors** for using your stick or body to stop a player illegally:\n\n- **Hooking**: using the stick blade to pull or hold a player.\n- **Tripping**: knocking a player's feet out with the stick or a leg.\n- **Interference**: hitting or blocking a player who doesn't have the puck.\n- **High-sticking**: hitting a player above the shoulders with the stick; four minutes if it injures him.\n\nWhen the referee [[R]] sees a foul, he raises his arm but doesn't blow the whistle until the guilty team touches the puck. That's a **delayed penalty**. Here [[bLD]] hooks [[RW]], and team A keeps the puck and pulls its goalie for an extra skater, [[X]], since they can't be scored on until B touches it.\n\nIn college, fighting brings a game disqualification; youth hockey bans it outright.",
+     "board": {
+      "title": "Hooking and the delayed call",
+      "a": "offensive_zone",
+      "b": "zone_defense",
+      "view": [
+       100,
+       200
+      ],
+      "players": [
+       {
+        "id": "RW",
+        "x": 70,
+        "y": 148
+       },
+       {
+        "id": "bLD",
+        "x": 60,
+        "y": 158
+       },
+       {
+        "id": "R",
+        "label": "R",
+        "team": "ref",
+        "x": 8,
+        "y": 184
+       },
+       {
+        "id": "X",
+        "label": "X",
+        "team": "a",
+        "x": 88,
+        "y": 110
+       }
+      ],
+      "remove": [
+       "G"
+      ],
+      "ball": {
+       "holder": "RW"
+      },
+      "focus": [
+       "bLD",
+       "R"
+      ],
+      "steps": [
+       {
+        "caption": "RW beats bLD to the outside, and bLD wraps his stick around him: hooking.",
+        "moves": [
+         {
+          "id": "RW",
+          "path": [
+           [
+            67,
+            172
+           ]
+          ],
+          "kind": "dribble"
+         },
+         {
+          "id": "bLD",
+          "path": [
+           [
+            63,
+            170
+           ]
+          ],
+          "kind": "run"
+         }
+        ]
+       },
+       {
+        "caption": "R raises his arm: delayed penalty. A keeps the puck, and X races on for the goalie.",
+        "moves": [
+         {
+          "id": "X",
+          "path": [
+           [
+            72,
+            124
+           ],
+           [
+            58,
+            136
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "R",
+          "path": [
+           [
+            8,
+            178
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "RW",
+          "path": [
+           [
+            70,
+            166
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "ball": {
+         "to": "RD",
+         "at": 0.4
+        },
+        "dur": 2.4
+       },
+       {
+        "caption": "Six on five: A moves the puck around, safe until B touches it.",
+        "moves": [
+         {
+          "id": "X",
+          "path": [
+           [
+            48,
+            150
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "RD",
+          "path": [
+           [
+            64,
+            134
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "ball": {
+         "to": "X",
+         "at": 0.4
+        }
+       },
+       {
+        "caption": "bC finally touches the puck: whistle. bLD heads to the box for two minutes.",
+        "moves": [
+         {
+          "id": "bC",
+          "path": [
+           [
+            47,
+            155
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "bLD",
+          "path": [
+           [
+            60,
+            150
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "ball": {
+         "to": "bC",
+         "at": 0.3
+        },
+        "dur": 1.8
+       }
+      ]
+     },
+     "followups": [
+      "What is a major penalty?",
+      "What happens if a team scores on a delayed penalty?",
+      "What counts as interference?"
+     ]
+    }
+   },
+   {
+    "id": "checking_age",
+    "title": "Body checking: when kids are allowed to hit",
+    "desc": "USA Hockey waits until 14U; girls' and women's hockey never allows it.",
+    "levels": [
+     0
+    ],
+    "lesson": {
+     "text": "**Body checking** means hitting a puck carrier to knock him off the puck. Youth rules hold it back until players are older:\n\n- **USA Hockey**: no body checking until **14U** in boys' hockey.\n- **Hockey Canada**: checking starts at **U15**.\n- **Girls' and women's hockey**: no body checking at any level, college and Olympics included.\n\nYounger players still learn **body contact**, which is legal: skating a player off the puck by **angling** him toward the boards, riding him with a hip, and keeping the stick on the puck. Here [[bLD]] angles [[RW]] into the wall, rides him off the puck and slips it to [[bC]]. No big hit, and no penalty.\n\nAt every age, **checking from behind** and any **contact to the head** are penalties. Officials call them strictly in youth games.",
+     "board": {
+      "title": "Legal body contact",
+      "a": "offensive_zone",
+      "b": "zone_defense",
+      "view": [
+       110,
+       200
+      ],
+      "players": [
+       {
+        "id": "RW",
+        "x": 74,
+        "y": 138
+       },
+       {
+        "id": "bLD",
+        "x": 56,
+        "y": 162
+       }
+      ],
+      "remove": [
+       "G",
+       "LD",
+       "RD"
+      ],
+      "ball": {
+       "holder": "RW"
+      },
+      "focus": [
+       "bLD",
+       "RW"
+      ],
+      "steps": [
+       {
+        "caption": "RW carries up the right wall; bLD skates over to cut him off at an angle.",
+        "moves": [
+         {
+          "id": "RW",
+          "path": [
+           [
+            78,
+            154
+           ]
+          ],
+          "kind": "dribble"
+         },
+         {
+          "id": "bLD",
+          "path": [
+           [
+            70,
+            164
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "bC",
+          "path": [
+           [
+            52,
+            164
+           ]
+          ],
+          "kind": "run"
+         }
+        ]
+       },
+       {
+        "caption": "bLD angles RW into the boards with his hip and keeps his stick on the puck.",
+        "moves": [
+         {
+          "id": "RW",
+          "path": [
+           [
+            80,
+            165
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "bLD",
+          "path": [
+           [
+            75,
+            168
+           ]
+          ],
+          "kind": "block"
+         }
+        ],
+        "dur": 1.8
+       },
+       {
+        "caption": "bLD rides RW off the puck and passes to bC. At 14U and up, he could check.",
+        "moves": [
+         {
+          "id": "bLD",
+          "path": [
+           [
+            74,
+            172
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "RW",
+          "path": [
+           [
+            80,
+            170
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "bC",
+          "path": [
+           [
+            50,
+            168
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "ball": {
+         "to": "bC",
+         "at": 0.5
+        }
+       }
+      ]
+     },
+     "followups": [
+      "What is checking from behind?",
+      "How do kids learn to take a hit at 14U?",
+      "Is there body checking in college women's hockey?"
+     ]
+    }
+   },
+   {
+    "id": "coach_challenge",
+    "title": "Coach's challenge: offside, goalie interference",
+    "desc": "What NHL coaches can ask video to overturn, and what a miss costs.",
+    "levels": [
+     2
+    ],
+    "lesson": {
+     "text": "After a goal, an NHL coach can **challenge** it and ask for a video review on three kinds of plays:\n\n- **Offside** on the zone entry that led to the goal.\n- A **missed stoppage** in the offensive zone, like an uncalled hand pass or high stick.\n- **Goaltender interference**: an attacker bumping the goalie so he can't make the save.\n\nSince 2024-25, coaches can also challenge a **puck-over-the-glass** delay-of-game penalty if they think it was deflected.\n\nBeing wrong costs a two-minute **delay of game** minor, which is why coaches lean on video staff watching replays in seconds. Here [[C]]'s back skate is just over the line before [[LW]] carries the puck in. Play goes on, [[C]] scores, and the challenge wipes the goal off the board.\n\nCollege uses replay officials and has its own challenge rules.",
+     "board": {
+      "title": "Offside by a skate blade",
+      "a": "offensive_zone",
+      "b": "zone_defense",
+      "view": [
+       100,
+       200
+      ],
+      "players": [
+       {
+        "id": "LW",
+        "x": 18,
+        "y": 110
+       },
+       {
+        "id": "C",
+        "x": 40,
+        "y": 116
+       },
+       {
+        "id": "RW",
+        "x": 68,
+        "y": 110
+       }
+      ],
+      "remove": [
+       "G",
+       "LD",
+       "RD"
+      ],
+      "ball": {
+       "holder": "LW"
+      },
+      "focus": [
+       "C"
+      ],
+      "notes": [
+       {
+        "x": 40,
+        "y": 134,
+        "text": "Offside?",
+        "step": 1,
+        "until": 1
+       },
+       {
+        "x": 45,
+        "y": 150,
+        "text": "Goal wiped off",
+        "step": 4
+       }
+      ],
+      "steps": [
+       {
+        "caption": "LW carries in, but C's trailing skate crossed the blue line a split second early.",
+        "moves": [
+         {
+          "id": "C",
+          "path": [
+           [
+            42,
+            130
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "LW",
+          "path": [
+           [
+            20,
+            128
+           ]
+          ],
+          "kind": "dribble"
+         },
+         {
+          "id": "RW",
+          "path": [
+           [
+            68,
+            124
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "dur": 1.8
+       },
+       {
+        "caption": "Nobody whistles it. LW feeds C in the slot.",
+        "moves": [
+         {
+          "id": "C",
+          "path": [
+           [
+            44,
+            166
+           ]
+          ],
+          "kind": "cut"
+         },
+         {
+          "id": "LW",
+          "path": [
+           [
+            24,
+            150
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "bC",
+          "path": [
+           [
+            48,
+            160
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "ball": {
+         "to": "C",
+         "at": 0.5
+        }
+       },
+       {
+        "caption": "C scores.",
+        "moves": [
+         {
+          "id": "C",
+          "path": [
+           [
+            45,
+            172
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "ball": {
+         "x": 42.5,
+         "y": 190,
+         "at": 0.2
+        },
+        "dur": 1.4
+       },
+       {
+        "caption": "The coach challenges, video shows the skate, and the goal comes off the board.",
+        "moves": [
+         {
+          "id": "C",
+          "path": [
+           [
+            57,
+            158
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "LW",
+          "path": [
+           [
+            34,
+            150
+           ]
+          ],
+          "kind": "run"
+         }
+        ]
+       }
+      ]
+     },
+     "followups": [
+      "What counts as goaltender interference?",
+      "Why do coaches sometimes not challenge?",
+      "Can the league review offside on its own?"
+     ]
+    }
+   },
+   {
+    "id": "overtime_college",
+    "title": "College overtime: 3-on-3, then maybe a tie",
+    "desc": "Five minutes of open ice in the regular season; full periods in March.",
+    "levels": [
+     1
+    ],
+    "lesson": {
+     "text": "A tied college game goes to **five minutes of 3-on-3 sudden death**: first goal wins. With only three skaters a side, the ice is wide open, so teams protect the puck and often **regroup**, skating back into their own half to reset rather than force a bad pass.\n\nIf nobody scores, the game goes down as a **tie** in the NCAA record. Conferences may then hold a **three-player shootout** for an extra standings point, but nonconference games simply end tied.\n\nIn conference tournaments and the **NCAA tournament**, overtime is full **20-minute periods of 5-on-5** until someone scores, like the NHL playoffs. The NHL regular season also plays 3-on-3 for five minutes, but always settles it with a shootout.\n\nWatch here: [[C]] circles back with the puck until [[RW]] gets a step on [[bLD]].",
+     "board": {
+      "title": "3-on-3: regroup, then strike",
+      "a": "offensive_zone",
+      "b": "zone_defense",
+      "view": [
+       85,
+       200
+      ],
+      "players": [
+       {
+        "id": "C",
+        "x": 42.5,
+        "y": 140
+       },
+       {
+        "id": "RW",
+        "x": 66,
+        "y": 150
+       },
+       {
+        "id": "LD",
+        "x": 22,
+        "y": 132
+       },
+       {
+        "id": "bC",
+        "x": 44,
+        "y": 150
+       },
+       {
+        "id": "bLD",
+        "x": 62,
+        "y": 160
+       },
+       {
+        "id": "bRD",
+        "x": 28,
+        "y": 158
+       }
+      ],
+      "remove": [
+       "G",
+       "LW",
+       "RD",
+       "bLW",
+       "bRW"
+      ],
+      "ball": {
+       "holder": "C"
+      },
+      "focus": [
+       "C",
+       "RW"
+      ],
+      "steps": [
+       {
+        "caption": "3-on-3: bC closes in, so C circles back toward center instead of forcing it.",
+        "moves": [
+         {
+          "id": "C",
+          "path": [
+           [
+            48,
+            120
+           ],
+           [
+            42,
+            104
+           ]
+          ],
+          "kind": "dribble"
+         },
+         {
+          "id": "bC",
+          "path": [
+           [
+            44,
+            128
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "LD",
+          "path": [
+           [
+            16,
+            118
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "dur": 2.4
+       },
+       {
+        "caption": "Everyone resets. RW swings wide while bLD drifts toward the middle.",
+        "moves": [
+         {
+          "id": "C",
+          "path": [
+           [
+            40,
+            118
+           ]
+          ],
+          "kind": "dribble"
+         },
+         {
+          "id": "RW",
+          "path": [
+           [
+            76,
+            128
+           ],
+           [
+            74,
+            140
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "bLD",
+          "path": [
+           [
+            54,
+            150
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "bC",
+          "path": [
+           [
+            42,
+            130
+           ]
+          ],
+          "kind": "run"
+         }
+        ]
+       },
+       {
+        "caption": "C hits RW in stride; he has a step on bLD, and it's a breakaway.",
+        "moves": [
+         {
+          "id": "RW",
+          "path": [
+           [
+            68,
+            170
+           ]
+          ],
+          "kind": "dribble"
+         },
+         {
+          "id": "bLD",
+          "path": [
+           [
+            58,
+            166
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "C",
+          "path": [
+           [
+            44,
+            146
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "ball": {
+         "to": "RW",
+         "at": 0.2
+        }
+       },
+       {
+        "caption": "RW scores and the game is over.",
+        "moves": [
+         {
+          "id": "bG",
+          "path": [
+           [
+            46,
+            185
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "ball": {
+         "x": 42.5,
+         "y": 190,
+         "at": 0.4
+        },
+        "dur": 1.6
+       }
+      ]
+     },
+     "followups": [
+      "Why does 3-on-3 lead to so many breakaways?",
+      "How does a college shootout work?",
+      "How long can NCAA tournament overtime go?"
+     ]
+    }
+   }
+  ]
+ }
+}

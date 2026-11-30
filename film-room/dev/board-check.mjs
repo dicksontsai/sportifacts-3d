@@ -1,0 +1,239 @@
+// Checks a lesson's diagram the way a coach would glance at it: is everyone
+// who is named on the board, is anyone off the field or standing on a
+// team-mate, are there too many players, is the formation legal.
+//
+// Used by test/content.test.js on every starter lesson, and by
+// dev/check-file.mjs on any board JSON (for example a Claude answer).
+import vm from 'node:vm';
+import { readFileSync } from 'node:fs';
+import { dirname, join } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { loadContent } from '../build.mjs';
+
+const root = join(dirname(fileURLToPath(import.meta.url)), '..');
+
+// The page is one classic script, so the pure parts (no drawing) are run in a
+// sandbox with just enough of a browser for their top-level lines.
+export function loadEngine() {
+  const parts = ['00-util.js', '10-fields.js', '20-board.js', '40-body.js', '60-data.js'];
+  const code = parts.map(f => readFileSync(join(root, 'src', f), 'utf8')).join('\n') +
+    '\n;({ FIELDS, KINDS, buildBoard, buildBody, BODY_PRESETS, SPORTS, LESSONS, TOPICS, READ_GAME })';
+  const noop = () => null;
+  const sandbox = {
+    document: { querySelector: noop, querySelectorAll: () => [], createElementNS: () => ({ setAttribute: noop }) },
+    matchMedia: () => ({ matches: false }), localStorage: { getItem: noop, setItem: noop }, window: {}, console,
+  };
+  return vm.runInNewContext(code, sandbox, { filename: 'film-room-engine.js' });
+}
+
+// The most players one side may have on the field.
+export const MAX_SIDE = {
+  football: { a: 11, b: 11 }, soccer: { a: 11, b: 11 }, basketball: { a: 5, b: 5 }, baseball: { a: 4, b: 9 },
+  hockey: { a: 6, b: 6 }, volleyball: { a: 6, b: 6 }, tennis: { a: 2, b: 2 }, rugby: { a: 15, b: 15 },
+};
+// The playing surface from side to side, where the board also shows the benches or the touchline.
+const SURFACE_X = { football: [0, 53.34], soccer: [0, 68], hockey: [0, 85], rugby: [0, 70] };
+// Field units to metres, for running speeds.
+const METRES = { yards: 0.9144, feet: 0.3048, meters: 1 };
+const FB_LINEMEN = new Set(['LT', 'LG', 'C', 'RG', 'RT']);
+
+const dist = (p, q) => Math.hypot(p[0] - q[0], p[1] - q[1]);
+const pathLen = pts => pts.slice(1).reduce((s, p, i) => s + dist(pts[i], p), 0);
+
+// Where every player stands at the start of each step, and after the last one.
+export function standings(b) {
+  const at = [Object.fromEntries(b.players.map(p => [p.id, [p.x, p.y]]))];
+  b.steps.forEach(st => {
+    const next = { ...at[at.length - 1] };
+    st.moves.forEach(m => { next[m.id] = m.path[m.path.length - 1]; });
+    at.push(next);
+  });
+  return at;
+}
+
+export function checkFieldBoard(sport, spec, eng, text = '') {
+  const out = [];
+  const say = (level, code, msg) => out.push({ level, code, msg });
+  const F = eng.FIELDS[sport];
+  if (!F) { say('error', 'no_field', `no field for ${sport}`); return out; }
+  const b = eng.buildBoard(spec, sport);
+  if (!b.players.length) { say('error', 'empty', 'the board has no players'); return out; }
+  const ids = new Set(b.players.map(p => p.id));
+  const byId = Object.fromEntries(b.players.map(p => [p.id, p]));
+
+  // ----- who is on the board
+  for (const team of ['a', 'b']) {
+    // a substitute waiting at the bench or the touchline is on the board but not on the field
+    const sx = SURFACE_X[sport], onField = p => !sx || (p.x >= sx[0] && p.x <= sx[1]);
+    const n = b.players.filter(p => p.team === team && onField(p)).length, max = MAX_SIDE[sport]?.[team];
+    if (max && n > max) say('error', 'too_many', `${n} players on side ${team} (${F.teamName[team]}), at most ${max}`);
+  }
+  for (const m of text.matchAll(/\[\[([^\]]+)\]\]/g))
+    if (!ids.has(m[1])) say('error', 'text_ref', `the text points at [[${m[1]}]], who is not on the board`);
+  (spec.focus || []).forEach(id => { if (!ids.has(String(id))) say('warn', 'focus_ref', `focus names ${id}, who is not on the board`); });
+  if (spec.ball && spec.ball.holder != null && !ids.has(String(spec.ball.holder)))
+    say('error', 'ball_ref', `the ball starts with ${spec.ball.holder}, who is not on the board`);
+  const labels = {};
+  b.players.forEach(p => { if (p.team !== 'ref') (labels[p.team + ':' + p.id] ||= []).push(p.id); });
+
+  // ----- off the field: the board builder silently pulls these back in
+  const inField = (x, y) => x >= F.x[0] + 0.6 * F.r - 0.02 && x <= F.x[1] - 0.6 * F.r + 0.02 && y >= F.yLim[0] - 0.02 && y <= F.yLim[1] + 0.02;
+  (spec.players || []).forEach(p => {
+    if (!p || p.id == null || !byId[String(p.id)] || p.x == null || p.y == null) return;
+    if (!inField(Number(p.x), Number(p.y))) say('warn', 'off_field', `${p.id} is placed at (${p.x}, ${p.y}), outside the field`);
+  });
+
+  // ----- steps
+  const steps = Array.isArray(spec.steps) ? spec.steps : [];
+  if (!b.steps.length) say('error', 'no_steps', 'the board has no steps');
+  if (steps.length > 6) say('warn', 'steps_cut', `${steps.length} steps, only the first 6 are shown`);
+  steps.slice(0, 6).forEach((s, i) => {
+    const n = i + 1;
+    if (!s) return;
+    if (!s.caption || !String(s.caption).trim()) say('error', 'no_caption', `step ${n} has no caption`);
+    else if (String(s.caption).length > 90) say('warn', 'long_caption', `step ${n} caption is ${String(s.caption).length} characters (90 fit)`);
+    (s.moves || []).forEach(m => {
+      if (!m) return;
+      if (!ids.has(String(m.id))) { say('error', 'move_ref', `step ${n} moves ${m.id}, who is not on the board`); return; }
+      if (!Array.isArray(m.path) || !m.path.length) { say('error', 'move_path', `step ${n}: ${m.id} has no path`); return; }
+      if (m.path.length > 6) say('warn', 'path_cut', `step ${n}: ${m.id} has ${m.path.length} path points, only 6 are used`);
+      if (m.kind && !eng.KINDS.includes(m.kind)) say('warn', 'move_kind', `step ${n}: ${m.id} has unknown kind "${m.kind}", drawn as a route`);
+      m.path.slice(0, 6).forEach(pt => {
+        if (Array.isArray(pt) && !inField(Number(pt[0]), Number(pt[1]))) say('warn', 'off_field', `step ${n}: ${m.id} is sent to (${pt[0]}, ${pt[1]}), outside the field`);
+      });
+    });
+    const dup = (s.moves || []).map(m => m && String(m.id)).filter((id, k, a) => id && a.indexOf(id) !== k);
+    if (dup.length) say('error', 'move_twice', `step ${n} moves ${[...new Set(dup)].join(', ')} twice; only the first is played`);
+    if (s.ball && s.ball.to != null && !ids.has(String(s.ball.to))) say('error', 'ball_ref', `step ${n} sends the ball to ${s.ball.to}, who is not on the board`);
+  });
+  if (b.steps.length && b.steps.every(st => !st.moves.length && !st.ball)) say('warn', 'static', 'nothing moves in any step');
+  else b.steps.forEach((st, i) => { if (i > 0 && !st.moves.length && !st.ball) say('info', 'still_step', `step ${i + 1} has no movement`); });
+
+  // ----- standing on each other, at the start and after each step
+  const at = standings(b);
+  at.forEach((pos, k) => {
+    const list = b.players.filter(p => p.team !== 'ref');
+    for (let i = 0; i < list.length; i++) for (let j = i + 1; j < list.length; j++) {
+      const d = dist(pos[list[i].id], pos[list[j].id]);
+      const when = k === 0 ? 'at the start' : `after step ${k}`;
+      if (d < 0.5 * F.r) say('error', 'stacked', `${list[i].id} and ${list[j].id} are on the same spot ${when}`);
+      else if (d < 1.0 * F.r) say('warn', 'overlap', `${list[i].id} and ${list[j].id} overlap ${when} (${(d / F.r).toFixed(1)} dot radii apart)`);
+    }
+  });
+
+  // ----- out of the picture: someone who moves, holds the ball or is named in the text
+  const named = new Set([...text.matchAll(/\[\[([^\]]+)\]\]/g)].map(m => m[1]));
+  const lo = b.view[0], hi = b.view[1];
+  b.players.forEach(p => {
+    const pts = [[p.x, p.y]]; b.steps.forEach(st => st.moves.filter(m => m.id === p.id).forEach(m => pts.push(...m.path)));
+    const matters = pts.length > 1 || named.has(p.id) || (b.ball && b.ball.holder === p.id);
+    if (!matters) return;
+    const off = pts.filter(pt => pt[1] < lo - 0.01 || pt[1] > hi + 0.01);
+    if (off.length) say('warn', 'out_of_view', `${p.id} is outside the picture (y ${off[0][1].toFixed(1)}, picture shows ${lo.toFixed(1)} to ${hi.toFixed(1)})`);
+  });
+
+  // ----- how fast people are asked to run (the step length is play time)
+  const k = METRES[F.unit] || 1;
+  let top = 0;
+  b.steps.forEach((st, i) => st.moves.forEach(m => {
+    const from = at[i][m.id], len = pathLen([from, ...m.path]) * k, secs = st.dur * (1 - m.delay);
+    const v = len / secs; top = Math.max(top, v);
+    if (v > 12.5) say('info', 'fast', `step ${i + 1}: ${m.id} covers ${len.toFixed(0)} m in ${secs.toFixed(1)} s (${v.toFixed(0)} m/s)`);
+  }));
+
+  // ----- football: a legal formation before the snap
+  if (sport === 'football' && typeof spec.a === 'string') {
+    const off = b.players.filter(p => p.team === 'a'), def = b.players.filter(p => p.team === 'b');
+    if (off.length === 11) {
+      const line = off.filter(p => p.y >= -1.35);
+      if (line.length !== 7) say('error', 'fb_line', `${line.length} offensive players on the line of scrimmage (${line.map(p => p.id).join(', ')}); a legal formation has 7`);
+      const xs = line.map(p => p.x), left = Math.min(...xs), right = Math.max(...xs);
+      line.forEach(p => {
+        if (FB_LINEMEN.has(p.id) || p.x === left || p.x === right) return;
+        const runs = b.steps.some(st => st.moves.some(m => m.id === p.id && m.kind === 'route'));
+        if (runs) say('error', 'fb_covered', `${p.id} is on the line but not at its end, so is not an eligible receiver, yet runs a route`);
+      });
+    } else if (off.length < 11 && !Array.isArray(spec.remove)) say('info', 'fb_count', `${off.length} offensive players`);
+    off.forEach(p => { if (p.y > -0.4) say('error', 'fb_offside', `${p.id} (offense) lines up past the ball, y ${p.y}`); });
+    def.forEach(p => { if (p.y < 0.4) say('error', 'fb_offside', `${p.id} (defense) lines up in the neutral zone or past it, y ${p.y}`); });
+  }
+  out.top = top;
+  return out;
+}
+
+export function checkBodyBoard(sport, spec, eng, text = '') {
+  const out = [];
+  const say = (level, code, msg) => out.push({ level, code, msg });
+  const b = eng.buildBody(spec, sport);
+  if (!b.figures.length) { say('error', 'empty', 'the diagram has no figure'); return out; }
+  const ids = new Set(b.figures.map(f => f.id));
+  for (const m of text.matchAll(/\[\[([^\]]+)\]\]/g))
+    if (!ids.has(m[1])) say('error', 'text_ref', `the text points at [[${m[1]}]], who is not in the diagram`);
+  const known = name => typeof name !== 'string' || eng.BODY_PRESETS[name] != null;
+  const poseName = p => (typeof p === 'string' ? p : p && typeof p === 'object' ? p.preset : null);
+  (spec.figures || []).forEach(f => { const n = f && poseName(f.pose); if (n && !known(n)) say('error', 'pose_ref', `figure ${f.id} uses unknown pose "${n}"`); });
+  const steps = Array.isArray(spec.steps) ? spec.steps : [];
+  if (b.steps.length < 2) say('warn', 'few_steps', `${b.steps.length} step(s); a technique needs at least 2`);
+  if (steps.length > 7) say('warn', 'steps_cut', `${steps.length} steps, only the first 7 are shown`);
+  steps.slice(0, 7).forEach((s, i) => {
+    if (!s) return;
+    if (!s.caption || !String(s.caption).trim()) say('error', 'no_caption', `step ${i + 1} has no caption`);
+    else if (String(s.caption).length > 90) say('warn', 'long_caption', `step ${i + 1} caption is ${String(s.caption).length} characters (90 fit)`);
+    const ps = s.poses && typeof s.poses === 'object' ? s.poses : (s.pose ? { [b.figures[0].id]: s.pose } : {});
+    for (const id in ps) {
+      if (!ids.has(id)) say('error', 'pose_fig', `step ${i + 1} poses ${id}, who is not in the diagram`);
+      const n = poseName(ps[id]); if (n && !known(n)) say('error', 'pose_ref', `step ${i + 1} uses unknown pose "${n}"`);
+    }
+    if (!Object.keys(ps).length && !s.ball) say('info', 'still_step', `step ${i + 1} changes nothing`);
+  });
+  return out;
+}
+
+export function checkBoard(sport, spec, eng, text = '') {
+  const S = eng.SPORTS.find(s => s.key === sport);
+  const body = spec && (spec.visual === 'body' || (S && !S.field));
+  return body ? checkBodyBoard(sport, spec, eng, text) : checkFieldBoard(sport, spec, eng, text);
+}
+
+// The words around the diagram, and the size of each list at each level.
+export function checkTopicText(t) {
+  const out = [];
+  const say = (level, code, msg) => out.push({ level, code, msg });
+  if (!t.title || t.title.length > 48) say('error', 'title', `title is ${t.title ? t.title.length + ' characters (48 fit)' : 'missing'}`);
+  if (!t.desc || t.desc.length > 80) say('error', 'desc', `one-line description is ${t.desc ? t.desc.length + ' characters (80 fit)' : 'missing'}`);
+  const les = t.lesson;
+  if (!les || !les.text) { say('error', 'no_lesson', 'no lesson text'); return out; }
+  const words = les.text.split(/\s+/).length;
+  if (words < 70 || words > 230) say('warn', 'length', `lesson is ${words} words (80 to 200 wanted)`);
+  const f = les.followups;
+  if (!Array.isArray(f) || f.length < 2 || f.length > 3) say('warn', 'followups', `${Array.isArray(f) ? f.length : 0} follow-up questions (2 or 3 wanted)`);
+  (f || []).forEach(q => { if (q.length > 70) say('warn', 'followup_long', `follow-up is ${q.length} characters (70 fit): "${q}"`); });
+  if (Array.isArray(t.levels) && t.levels.some(l => ![0, 1, 2].includes(l))) say('error', 'levels', `levels ${JSON.stringify(t.levels)} must be 0, 1 or 2`);
+  return out;
+}
+
+// Every starter lesson, as [{ sport, list, id, title, findings }].
+export function checkAll(eng = loadEngine(), content = loadContent()) {
+  const rows = [], lists = [];
+  for (const sport of Object.keys(content)) {
+    const seen = new Set();
+    for (const [list, topics] of Object.entries(content[sport].topics || {})) {
+      for (let lv = 0; lv < 3; lv++) {
+        const n = topics.filter(t => !Array.isArray(t.levels) || t.levels.includes(lv)).length;
+        if (n < 3 || n > 4) lists.push({ sport, list, level: lv, n });
+      }
+      for (const t of topics) {
+        const findings = checkTopicText(t);
+        if (!t.id || seen.has(t.id)) findings.push({ level: 'error', code: 'id', msg: `missing or repeated id "${t.id}"` });
+        seen.add(t.id);
+        let top = 0;
+        if (t.lesson && t.lesson.board) {
+          try { const f = checkBoard(sport, t.lesson.board, eng, t.lesson.text || ''); top = f.top || 0; findings.push(...f); }
+          catch (e) { findings.push({ level: 'error', code: 'threw', msg: `the board builder threw: ${e.message}` }); }
+        } else if (t.lesson) findings.push({ level: 'info', code: 'no_board', msg: 'lesson has no diagram' });
+        rows.push({ sport, list, id: t.id, title: t.title, findings, top });
+      }
+    }
+  }
+  return { rows, lists };
+}

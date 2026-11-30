@@ -1,0 +1,4047 @@
+{
+ "sport": "swimming",
+ "topics": {
+  "basics": [
+   {
+    "id": "four_strokes",
+    "title": "The four strokes, in medley order",
+    "desc": "Butterfly, backstroke, breaststroke, freestyle: how to tell them apart.",
+    "lesson": {
+     "text": "Every race uses one of four strokes. Watch [[swimmer]] cycle through them in **medley order**, the order of an individual medley (IM) race:\n\n- **Butterfly:** both arms swing over the water together while the legs kick together like a dolphin's tail.\n- **Backstroke:** on the back, arms windmill one at a time. It's the only stroke that starts in the water.\n- **Breaststroke:** arms and legs move at the same time, close to the body, with a frog-style kick. It's the slowest stroke.\n- **Freestyle:** technically \"any stroke,\" but everyone swims the front crawl because it's fastest.\n\nIn an **IM** one swimmer does all four in this order. In a **medley relay** the order changes to backstroke, breaststroke, butterfly, freestyle, so the backstroker can start in the water.",
+     "board": {
+      "visual": "body",
+      "title": "The four strokes",
+      "backdrop": "water",
+      "figures": [
+       {
+        "id": "swimmer",
+        "view": "side",
+        "facing": 1,
+        "tool": "none",
+        "x": 0,
+        "pose": {
+         "torso": 90,
+         "head": 90,
+         "arm1": [
+          90,
+          90
+         ],
+         "arm2": [
+          90,
+          90
+         ],
+         "leg1": [
+          270,
+          270
+         ],
+         "leg2": [
+          270,
+          270
+         ],
+         "x": -0.6,
+         "air": true,
+         "y": -0.12
+        }
+       }
+      ],
+      "steps": [
+       {
+        "caption": "Butterfly: both arms reach together and the legs kick as one.",
+        "dur": 1.6,
+        "pose": {
+         "torso": 97,
+         "head": 105,
+         "arm1": [
+          86,
+          90
+         ],
+         "arm2": [
+          88,
+          92
+         ],
+         "leg1": [
+          256,
+          238
+         ],
+         "leg2": [
+          258,
+          241
+         ],
+         "x": 0,
+         "air": true,
+         "y": -0.12
+        }
+       },
+       {
+        "caption": "Backstroke: face up, one arm goes over the top while the other pulls.",
+        "dur": 1.6,
+        "pose": {
+         "torso": 90,
+         "head": 82,
+         "arm1": [
+          0,
+          0
+         ],
+         "arm2": [
+          200,
+          140
+         ],
+         "leg1": [
+          262,
+          268
+         ],
+         "leg2": [
+          276,
+          272
+         ],
+         "x": 0.6,
+         "air": true,
+         "y": -0.12
+        }
+       },
+       {
+        "caption": "Breaststroke: hands sweep in under the chin as the head comes up to breathe.",
+        "dur": 1.6,
+        "pose": {
+         "torso": 72,
+         "head": 55,
+         "arm1": [
+          150,
+          25
+         ],
+         "arm2": [
+          152,
+          27
+         ],
+         "leg1": [
+          262,
+          268
+         ],
+         "leg2": [
+          264,
+          270
+         ],
+         "x": 1.2,
+         "air": true,
+         "y": -0.12
+        }
+       },
+       {
+        "caption": "Freestyle: alternating arms, high elbow on the way back over, flutter kick.",
+        "dur": 1.6,
+        "pose": {
+         "torso": 92,
+         "head": 96,
+         "arm1": [
+          340,
+          70
+         ],
+         "arm2": [
+          118,
+          172
+         ],
+         "leg1": [
+          262,
+          268
+         ],
+         "leg2": [
+          276,
+          272
+         ],
+         "x": 1.8,
+         "air": true,
+         "y": -0.12
+        }
+       }
+      ]
+     },
+     "followups": [
+      "Why is breaststroke so much slower?",
+      "What's the difference between IM and a medley relay?",
+      "Which stroke is the hardest to swim?"
+     ]
+    }
+   },
+   {
+    "id": "start_finish",
+    "title": "From the beep to the touchpad",
+    "desc": "How a race starts on the block and how the clock stops.",
+    "lesson": {
+     "text": "A race starts on the **blocks**, the raised platforms at the end of each lane. The referee blows a long whistle and swimmers step up. The starter says **\"Take your mark\"**, everyone must hold still, and a **beep** (with a strobe light) starts the race and the clock.\n\nMost swimmers use a **track start**, one foot forward and one back, like [[swimmer]]. They pull on the front of the block, drive off, fly out and slip in head first.\n\nThe clock stops when a swimmer's hand presses the **touchpad** on the wall at the end of the lane. Pads time to a hundredth of a second, and that's how places are decided, even when the finish looks like a tie. Timers with backup buttons stand behind each lane in case a pad fails.\n\nOne thing that differs: backstroke starts in the water, with swimmers holding grips on the block.",
+     "board": {
+      "visual": "body",
+      "title": "A track start",
+      "backdrop": "water",
+      "figures": [
+       {
+        "id": "swimmer",
+        "view": "side",
+        "facing": 1,
+        "tool": "none",
+        "x": 0,
+        "pose": {
+         "torso": 140,
+         "head": 165,
+         "arm1": [
+          175,
+          180
+         ],
+         "arm2": [
+          178,
+          182
+         ],
+         "leg1": [
+          190,
+          175
+         ],
+         "leg2": [
+          235,
+          175
+         ],
+         "x": 0,
+         "y": 1.66,
+         "air": true
+        }
+       }
+      ],
+      "steps": [
+       {
+        "caption": "\"Take your mark\": front foot at the edge, back foot behind, hands grip the block.",
+        "dur": 1.4,
+        "pose": {
+         "torso": 140,
+         "head": 165,
+         "arm1": [
+          175,
+          180
+         ],
+         "arm2": [
+          178,
+          182
+         ],
+         "leg1": [
+          190,
+          175
+         ],
+         "leg2": [
+          235,
+          175
+         ],
+         "x": 0,
+         "y": 1.66,
+         "air": true
+        }
+       },
+       {
+        "caption": "The beep: pull on the block and drive the hips forward.",
+        "dur": 0.7,
+        "pose": {
+         "torso": 118,
+         "head": 128,
+         "arm1": [
+          70,
+          80
+         ],
+         "arm2": [
+          72,
+          82
+         ],
+         "leg1": [
+          205,
+          168
+         ],
+         "leg2": [
+          245,
+          200
+         ],
+         "x": 0.2,
+         "y": 1.6,
+         "air": true
+        }
+       },
+       {
+        "caption": "Flight: body stretched out, arms locked over the head.",
+        "dur": 0.6,
+        "pose": {
+         "torso": 104,
+         "head": 110,
+         "arm1": [
+          106,
+          106
+         ],
+         "arm2": [
+          108,
+          108
+         ],
+         "leg1": [
+          284,
+          284
+         ],
+         "leg2": [
+          288,
+          288
+         ],
+         "x": 1.4,
+         "y": 1.05,
+         "air": true
+        }
+       },
+       {
+        "caption": "Entry: hands, head, hips and feet go in through the same small hole.",
+        "dur": 0.6,
+        "pose": {
+         "torso": 130,
+         "head": 133,
+         "arm1": [
+          130,
+          130
+         ],
+         "arm2": [
+          131,
+          131
+         ],
+         "leg1": [
+          298,
+          298
+         ],
+         "leg2": [
+          302,
+          302
+         ],
+         "x": 2.6,
+         "y": 0.15,
+         "air": true
+        }
+       }
+      ],
+      "notes": [
+       {
+        "x": -0.25,
+        "y": 0.92,
+        "text": "Block"
+       }
+      ]
+     },
+     "followups": [
+      "What happens if someone moves before the beep?",
+      "Why does backstroke start in the water?",
+      "How does a touchpad know it was a hand?"
+     ]
+    }
+   },
+   {
+    "id": "yards_meters",
+    "title": "Yards vs. meters: why times look so different",
+    "desc": "Short course yards, short course meters, long course: same event, new time.",
+    "lesson": {
+     "text": "US high school and college swimming happens mostly in **25-yard pools** (\"short course yards\"). The Olympics use a **50-meter pool** (\"long course\"). The rest of the world also races **25-meter** short course.\n\nA yard is shorter than a meter (25 yards is about 22.9 m), so a 100-yard race is only about 91 m long. Just as important are the **walls**: a 100 in a 25-yard pool has three turns, while a 100 in a 50-meter pool has one. Every wall is a free push like [[swimmer]]'s here, with a burst of underwater kicking, and that is faster than swimming.\n\nSo yards times look much faster. The best college men swim the 100-yard freestyle around 40 to 41 seconds; the 100-meter world record is 46.40. Distances change too: the college \"mile\" is 1,650 yards, not the Olympic 1,500 meters.",
+     "board": {
+      "visual": "body",
+      "title": "Every wall is a free push",
+      "backdrop": "water",
+      "figures": [
+       {
+        "id": "swimmer",
+        "view": "side",
+        "facing": 1,
+        "tool": "none",
+        "x": 0,
+        "pose": {
+         "torso": 90,
+         "head": 90,
+         "arm1": [
+          90,
+          90
+         ],
+         "arm2": [
+          90,
+          90
+         ],
+         "leg1": [
+          225,
+          315
+         ],
+         "leg2": [
+          227,
+          317
+         ],
+         "x": 0.55,
+         "air": true,
+         "y": -0.5
+        }
+       }
+      ],
+      "steps": [
+       {
+        "caption": "Feet on the wall, knees bent, arms already locked in a streamline.",
+        "dur": 1.0,
+        "pose": {
+         "torso": 90,
+         "head": 90,
+         "arm1": [
+          90,
+          90
+         ],
+         "arm2": [
+          90,
+          90
+         ],
+         "leg1": [
+          225,
+          315
+         ],
+         "leg2": [
+          227,
+          317
+         ],
+         "x": 0.55,
+         "air": true,
+         "y": -0.5
+        }
+       },
+       {
+        "caption": "Push: the legs straighten and the swimmer shoots off faster than anyone can swim.",
+        "dur": 0.7,
+        "pose": {
+         "torso": 90,
+         "head": 90,
+         "arm1": [
+          90,
+          90
+         ],
+         "arm2": [
+          90,
+          90
+         ],
+         "leg1": [
+          270,
+          270
+         ],
+         "leg2": [
+          270,
+          270
+         ],
+         "x": 1.7,
+         "air": true,
+         "y": -0.5
+        }
+       },
+       {
+        "caption": "Underwater dolphin kicks hold that speed.",
+        "dur": 0.9,
+        "pose": {
+         "torso": 90,
+         "head": 90,
+         "arm1": [
+          90,
+          90
+         ],
+         "arm2": [
+          90,
+          90
+         ],
+         "leg1": [
+          256,
+          238
+         ],
+         "leg2": [
+          258,
+          241
+         ],
+         "x": 2.9,
+         "air": true,
+         "y": -0.4
+        }
+       },
+       {
+        "caption": "Breakout: the first stroke at the surface. In yards the next wall is only 25 away.",
+        "dur": 1.0,
+        "pose": {
+         "torso": 90,
+         "head": 95,
+         "arm1": [
+          165,
+          185
+         ],
+         "arm2": [
+          60,
+          88
+         ],
+         "leg1": [
+          262,
+          268
+         ],
+         "leg2": [
+          276,
+          272
+         ],
+         "x": 4.0,
+         "air": true,
+         "y": -0.12
+        }
+       }
+      ],
+      "notes": [
+       {
+        "x": -0.2,
+        "y": 0.18,
+        "text": "Wall"
+       }
+      ]
+     },
+     "followups": [
+      "How do you convert a yards time to meters?",
+      "Why don't US colleges swim in meters?",
+      "Is short course meters the same as yards?"
+     ]
+    }
+   },
+   {
+    "id": "hs_dual",
+    "title": "How a high school dual meet is scored",
+    "desc": "Two teams, 12 events, and why third place still matters.",
+    "levels": [
+     0
+    ],
+    "lesson": {
+     "text": "A high school **dual meet** is two teams racing for points over 11 swimming events plus **1-meter diving**, in a 25-yard pool.\n\n- **Individual events** score 6-4-3-2-1 for the top five.\n- **Relays** score 8-4-2 for the top three.\n\nWith diving, a meet is worth 186 points, so 94 wins it. That's why coaches care about depth: a team that sweeps second through fourth can outscore a team with one star.\n\n**Diving** counts as an event like any swim. Judges score each dive from 0 to 10, and the score is multiplied by the dive's difficulty. Watch [[diver]] do a forward pike: tall approach, spring off the board, fold at the hips, straighten for a vertical entry with little splash.\n\nScoring and meet formats can vary by state, so check your state association's rules.",
+     "board": {
+      "visual": "body",
+      "title": "A forward pike dive, 1-meter board",
+      "backdrop": "water",
+      "figures": [
+       {
+        "id": "diver",
+        "view": "side",
+        "facing": 1,
+        "tool": "none",
+        "x": 0,
+        "pose": {
+         "torso": 0,
+         "head": 0,
+         "arm1": [
+          0,
+          0
+         ],
+         "arm2": [
+          0,
+          0
+         ],
+         "leg1": [
+          180,
+          180
+         ],
+         "leg2": [
+          180,
+          180
+         ],
+         "x": 0,
+         "y": 1.92,
+         "air": true
+        }
+       }
+      ],
+      "steps": [
+       {
+        "caption": "Board press: arms swing up as the board bends and launches the diver.",
+        "dur": 0.8,
+        "pose": {
+         "torso": 8,
+         "head": 5,
+         "arm1": [
+          20,
+          10
+         ],
+         "arm2": [
+          22,
+          12
+         ],
+         "leg1": [
+          180,
+          180
+         ],
+         "leg2": [
+          180,
+          180
+         ],
+         "x": 0.25,
+         "y": 2.6,
+         "air": true
+        }
+       },
+       {
+        "caption": "Pike at the top: legs straight, a tight fold at the hips, hands to the toes.",
+        "dur": 0.7,
+        "pose": {
+         "torso": 158,
+         "head": 165,
+         "arm1": [
+          195,
+          200
+         ],
+         "arm2": [
+          197,
+          202
+         ],
+         "leg1": [
+          205,
+          205
+         ],
+         "leg2": [
+          207,
+          207
+         ],
+         "x": 0.75,
+         "y": 2.75,
+         "air": true
+        }
+       },
+       {
+        "caption": "Open up: the body straightens into a vertical line, hands first.",
+        "dur": 0.6,
+        "pose": {
+         "torso": 180,
+         "head": 180,
+         "arm1": [
+          180,
+          180
+         ],
+         "arm2": [
+          180,
+          180
+         ],
+         "leg1": [
+          0,
+          0
+         ],
+         "leg2": [
+          0,
+          0
+         ],
+         "x": 1.05,
+         "y": 1.4,
+         "air": true
+        }
+       },
+       {
+        "caption": "Entry: in straight and vertical, so the splash stays small and judges score it higher.",
+        "dur": 0.6,
+        "pose": {
+         "torso": 180,
+         "head": 180,
+         "arm1": [
+          180,
+          180
+         ],
+         "arm2": [
+          180,
+          180
+         ],
+         "leg1": [
+          2,
+          2
+         ],
+         "leg2": [
+          358,
+          358
+         ],
+         "x": 1.1,
+         "y": -0.1,
+         "air": true
+        }
+       }
+      ],
+      "notes": [
+       {
+        "x": -0.5,
+        "y": 1.15,
+        "text": "1 m board"
+       }
+      ]
+     },
+     "followups": [
+      "How many dives are in a dual meet?",
+      "Can a swimmer enter every event?",
+      "What's an exhibition swim?"
+     ]
+    }
+   },
+   {
+    "id": "college_season",
+    "title": "How college meets work, from duals to NCAAs",
+    "desc": "Dual meets in the fall, a taper for conference, then NCAAs in March.",
+    "levels": [
+     1
+    ],
+    "lesson": {
+     "text": "College swimming races in **25-yard pools** and has two kinds of meets.\n\n**Dual meets** (fall and winter): individual events score **9-4-3-2-1**, relays **11-4-2**. Only a team's top three individuals and top two relays can score.\n\n**Championship meets** (conference in February, **NCAAs** in March) use prelims in the morning and finals at night. The top 16 return: 8 to the **A final**, 8 to the **B final**. Points run 20-17-16-15-14-13-12-11 in the A final and 9-7-6-5-4-3-2-1 in the B final. **Relays score double**, so a great exchange like this one, with [[OUT]] leaving the block just as [[IN]] touches, is worth a lot.\n\nCollege meets also have events you won't see at the Olympics: the **500 free**, the **1,650 free** (the \"mile\") and 400-yard relays. Teams **taper** (cut back training) to swim their fastest at conference and NCAAs.",
+     "board": {
+      "visual": "body",
+      "title": "A relay exchange",
+      "backdrop": "water",
+      "figures": [
+       {
+        "id": "IN",
+        "view": "side",
+        "facing": 1,
+        "tool": "none",
+        "x": 0,
+        "pose": {
+         "torso": 92,
+         "head": 96,
+         "arm1": [
+          90,
+          92
+         ],
+         "arm2": [
+          235,
+          215
+         ],
+         "leg1": [
+          262,
+          268
+         ],
+         "leg2": [
+          276,
+          272
+         ],
+         "x": -2.0,
+         "air": true,
+         "y": -0.12
+        }
+       },
+       {
+        "id": "OUT",
+        "view": "side",
+        "facing": -1,
+        "tool": "none",
+        "x": 0,
+        "pose": {
+         "torso": 335,
+         "head": 320,
+         "arm1": [
+          200,
+          200
+         ],
+         "arm2": [
+          205,
+          205
+         ],
+         "leg1": [
+          175,
+          185
+         ],
+         "leg2": [
+          182,
+          188
+         ],
+         "x": 0.35,
+         "y": 1.65,
+         "air": true
+        }
+       }
+      ],
+      "steps": [
+       {
+        "caption": "The incoming swimmer heads for the wall; the next one watches and starts her arm swing.",
+        "dur": 1.2,
+        "poses": {
+         "IN": {
+          "torso": 92,
+          "head": 96,
+          "arm1": [
+           340,
+           70
+          ],
+          "arm2": [
+           118,
+           172
+          ],
+          "leg1": [
+           262,
+           268
+          ],
+          "leg2": [
+           276,
+           272
+          ],
+          "x": -1.45,
+          "air": true,
+          "y": -0.12
+         },
+         "OUT": {
+          "torso": 318,
+          "head": 300,
+          "arm1": [
+           40,
+           30
+          ],
+          "arm2": [
+           45,
+           35
+          ],
+          "leg1": [
+           165,
+           195
+          ],
+          "leg2": [
+           172,
+           198
+          ],
+          "x": 0.35,
+          "y": 1.6,
+          "air": true
+         }
+        }
+       },
+       {
+        "caption": "Touch: the outgoing swimmer's feet leave the block just after the hand hits the pad.",
+        "dur": 0.9,
+        "poses": {
+         "IN": {
+          "torso": 92,
+          "head": 96,
+          "arm1": [
+           90,
+           92
+          ],
+          "arm2": [
+           235,
+           215
+          ],
+          "leg1": [
+           262,
+           268
+          ],
+          "leg2": [
+           276,
+           272
+          ],
+          "x": -1.12,
+          "air": true,
+          "y": -0.12
+         },
+         "OUT": {
+          "torso": 290,
+          "head": 280,
+          "arm1": [
+           270,
+           265
+          ],
+          "arm2": [
+           272,
+           268
+          ],
+          "leg1": [
+           150,
+           190
+          ],
+          "leg2": [
+           160,
+           200
+          ],
+          "x": 0.25,
+          "y": 1.55,
+          "air": true
+         }
+        }
+       },
+       {
+        "caption": "She flies over the incoming swimmer, who stays put until the race has passed.",
+        "dur": 0.8,
+        "poses": {
+         "IN": {
+          "torso": 92,
+          "head": 70,
+          "arm1": [
+           90,
+           92
+          ],
+          "arm2": [
+           235,
+           215
+          ],
+          "leg1": [
+           262,
+           268
+          ],
+          "leg2": [
+           276,
+           272
+          ],
+          "x": -1.12,
+          "air": true,
+          "y": -0.12
+         },
+         "OUT": {
+          "torso": 252,
+          "head": 248,
+          "arm1": [
+           252,
+           252
+          ],
+          "arm2": [
+           250,
+           250
+          ],
+          "leg1": [
+           74,
+           74
+          ],
+          "leg2": [
+           70,
+           70
+          ],
+          "x": -1.0,
+          "y": 1.0,
+          "air": true
+         }
+        }
+       }
+      ],
+      "notes": [
+       {
+        "x": 0.05,
+        "y": 0.18,
+        "text": "Wall"
+       }
+      ]
+     },
+     "followups": [
+      "What's a taper, and why do times drop so much?",
+      "Can a B finalist beat an A finalist's time?",
+      "How do swimmers qualify for NCAAs?"
+     ]
+    }
+   },
+   {
+    "id": "olympic_rounds",
+    "title": "Heats, semifinals, final: the Olympic path",
+    "desc": "How 30-plus swimmers get cut to the 8 who race for medals.",
+    "levels": [
+     2
+    ],
+    "lesson": {
+     "text": "Olympic swimming is in a **50-meter pool** with eight racing lanes, and swimmers race **heats** (also called prelims) first.\n\n- In the **50, 100 and 200** events, the 16 fastest from the heats go to two **semifinals**, and the 8 fastest semifinalists make the **final**.\n- In the **400, 800, 1500** and relays, the 8 fastest from the heats go straight to the final.\n\nThe final is all that counts for medals. Times from earlier rounds only decide who gets in and which **lane** they get: the fastest swimmer gets lane 4, then lanes 5, 3, 6, 2, 7, 1 and 8. A tie for eighth means a **swim-off**.\n\nPlaces are decided by the touchpad to a hundredth of a second. If two swimmers stop the clock at the same time, they tie and share the medal. Watch [[swimmer]]: touch, then turn and look up at the board to see the place.",
+     "board": {
+      "visual": "body",
+      "title": "The touch decides it",
+      "backdrop": "water",
+      "figures": [
+       {
+        "id": "swimmer",
+        "view": "side",
+        "facing": 1,
+        "tool": "none",
+        "x": 0,
+        "pose": {
+         "torso": 92,
+         "head": 96,
+         "arm1": [
+          340,
+          70
+         ],
+         "arm2": [
+          118,
+          172
+         ],
+         "leg1": [
+          262,
+          268
+         ],
+         "leg2": [
+          276,
+          272
+         ],
+         "x": 0,
+         "air": true,
+         "y": -0.12
+        }
+       }
+      ],
+      "steps": [
+       {
+        "caption": "Last stroke: the swimmer keeps the head down into the wall.",
+        "dur": 0.8,
+        "pose": {
+         "torso": 90,
+         "head": 95,
+         "arm1": [
+          165,
+          185
+         ],
+         "arm2": [
+          60,
+          88
+         ],
+         "leg1": [
+          262,
+          268
+         ],
+         "leg2": [
+          276,
+          272
+         ],
+         "x": 0.4,
+         "air": true,
+         "y": -0.12
+        }
+       },
+       {
+        "caption": "Touch: a firm push on the pad stops the clock to 1/100 of a second.",
+        "dur": 0.6,
+        "pose": {
+         "torso": 92,
+         "head": 96,
+         "arm1": [
+          90,
+          92
+         ],
+         "arm2": [
+          235,
+          215
+         ],
+         "leg1": [
+          262,
+          268
+         ],
+         "leg2": [
+          276,
+          272
+         ],
+         "x": 0.7,
+         "air": true,
+         "y": -0.12
+        }
+       },
+       {
+        "caption": "Turn and look up at the scoreboard for the time and the place.",
+        "dur": 1.4,
+        "pose": {
+         "torso": 40,
+         "head": 15,
+         "arm1": [
+          70,
+          100
+         ],
+         "arm2": [
+          200,
+          150
+         ],
+         "leg1": [
+          195,
+          185
+         ],
+         "leg2": [
+          205,
+          190
+         ],
+         "x": 1.15,
+         "y": -0.5,
+         "air": true
+        }
+       }
+      ],
+      "notes": [
+       {
+        "x": 1.85,
+        "y": 0.18,
+        "text": "Wall"
+       }
+      ]
+     },
+     "followups": [
+      "Why does lane 4 go to the fastest swimmer?",
+      "What happens in a swim-off?",
+      "Has there ever been a tie for gold?"
+     ]
+    }
+   }
+  ],
+  "read": [
+   {
+    "id": "underwaters",
+    "title": "Watch the underwaters, not the surface",
+    "desc": "The race off each wall happens under the water, before the breakout.",
+    "lesson": {
+     "text": "Off every start and turn, top swimmers stay underwater doing **dolphin kicks**, a whole-body wave from chest to toes. A good dolphin kick is faster than swimming at the surface, because there are no waves under the water to push against.\n\nThe kick is strongest on the **back**, which is why backstrokers like [[swimmer]] kick so far. Watch for:\n\n- **Distance:** who surfaces closest to the **15-meter mark**, the legal limit (the lane ropes change color there).\n- **Breakout:** the first stroke should come just as the swimmer reaches the surface, with no pause.\n- **Late-race underwaters:** tired swimmers cut their kicks short. If someone is still kicking long off the final wall, they are in good shape.\n\nIn short-course pools (all high school and college racing) there are more walls, so the underwaters matter even more.",
+     "board": {
+      "visual": "body",
+      "title": "Backstroke underwater kicks",
+      "backdrop": "water",
+      "figures": [
+       {
+        "id": "swimmer",
+        "view": "side",
+        "facing": 1,
+        "tool": "none",
+        "x": 0,
+        "pose": {
+         "torso": 90,
+         "head": 84,
+         "arm1": [
+          90,
+          90
+         ],
+         "arm2": [
+          90,
+          90
+         ],
+         "leg1": [
+          270,
+          270
+         ],
+         "leg2": [
+          270,
+          270
+         ],
+         "x": 0,
+         "air": true,
+         "y": -0.75
+        }
+       }
+      ],
+      "steps": [
+       {
+        "caption": "Off the wall: streamline on the back, arms squeezed behind the ears.",
+        "dur": 0.8,
+        "pose": {
+         "torso": 90,
+         "head": 84,
+         "arm1": [
+          90,
+          90
+         ],
+         "arm2": [
+          90,
+          90
+         ],
+         "leg1": [
+          285,
+          285
+         ],
+         "leg2": [
+          287,
+          287
+         ],
+         "x": 0.6,
+         "air": true,
+         "y": -0.75
+        }
+       },
+       {
+        "caption": "Kick: the wave runs from the chest down through the hips to the feet.",
+        "dur": 0.6,
+        "pose": {
+         "torso": 94,
+         "head": 86,
+         "arm1": [
+          90,
+          90
+         ],
+         "arm2": [
+          90,
+          90
+         ],
+         "leg1": [
+          262,
+          318
+         ],
+         "leg2": [
+          264,
+          320
+         ],
+         "x": 1.2,
+         "air": true,
+         "y": -0.7
+        }
+       },
+       {
+        "caption": "Kick again, small and fast. Count the kicks: elites take 8 to 12 off a wall.",
+        "dur": 0.6,
+        "pose": {
+         "torso": 86,
+         "head": 84,
+         "arm1": [
+          90,
+          90
+         ],
+         "arm2": [
+          90,
+          90
+         ],
+         "leg1": [
+          282,
+          252
+         ],
+         "leg2": [
+          284,
+          254
+         ],
+         "x": 1.8,
+         "air": true,
+         "y": -0.55
+        }
+       },
+       {
+        "caption": "Breakout before 15 m: one arm pulls to the surface, with no pause.",
+        "dur": 0.9,
+        "pose": {
+         "torso": 90,
+         "head": 82,
+         "arm1": [
+          0,
+          0
+         ],
+         "arm2": [
+          200,
+          140
+         ],
+         "leg1": [
+          262,
+          268
+         ],
+         "leg2": [
+          276,
+          272
+         ],
+         "x": 2.8,
+         "air": true,
+         "y": -0.12
+        }
+       }
+      ],
+      "notes": [
+       {
+        "x": 3.6,
+        "y": 0.18,
+        "text": "15 m mark",
+        "step": 1
+       }
+      ]
+     },
+     "followups": [
+      "Why is underwater faster than swimming on top?",
+      "Why can't breaststrokers dolphin kick?",
+      "What makes an underwater kick fast?"
+     ]
+    }
+   },
+   {
+    "id": "splits",
+    "title": "Reading the splits: who's fading, who's coming",
+    "desc": "The 50 splits on screen show who paced it right.",
+    "lesson": {
+     "text": "The time shown at each wall is a **split**. Most viewers watch the overall leader; the split tells you who will be leading at the end.\n\n- The **first 50** is always fastest because of the dive. After that, a good swimmer's 50s stay close together.\n- A swimmer who goes out under world-record pace and then adds a second or more per 50 is **dying**. The lead melts away.\n- A **back-half swimmer** sits in fourth or fifth and their splits barely slow down. They're the one moving up in the last 25.\n\nYou can often see a fade before the clock shows it. Watch [[swimmer]]: early in the race, each stroke reaches long and glides far. When the swimmer gets tired, the **stroke rate** goes up but each stroke is shorter, so the swimmer covers less water per stroke. When you see arms spinning faster while the swimmer moves no faster, the fade has started.",
+     "board": {
+      "visual": "body",
+      "title": "Distance per stroke, early vs. late",
+      "backdrop": "water",
+      "figures": [
+       {
+        "id": "swimmer",
+        "view": "side",
+        "facing": 1,
+        "tool": "none",
+        "x": 0,
+        "pose": {
+         "torso": 92,
+         "head": 96,
+         "arm1": [
+          90,
+          92
+         ],
+         "arm2": [
+          235,
+          215
+         ],
+         "leg1": [
+          262,
+          268
+         ],
+         "leg2": [
+          276,
+          272
+         ],
+         "x": 0,
+         "air": true,
+         "y": -0.12
+        }
+       }
+      ],
+      "steps": [
+       {
+        "caption": "Early: full reach, the hand enters far out in front.",
+        "dur": 1.1,
+        "pose": {
+         "torso": 90,
+         "head": 95,
+         "arm1": [
+          235,
+          255
+         ],
+         "arm2": [
+          92,
+          94
+         ],
+         "leg1": [
+          276,
+          272
+         ],
+         "leg2": [
+          262,
+          268
+         ],
+         "x": 0.9,
+         "air": true,
+         "y": -0.12
+        }
+       },
+       {
+        "caption": "Long push to the thigh: each stroke covers a lot of water.",
+        "dur": 1.1,
+        "pose": {
+         "torso": 92,
+         "head": 96,
+         "arm1": [
+          90,
+          92
+         ],
+         "arm2": [
+          235,
+          215
+         ],
+         "leg1": [
+          262,
+          268
+         ],
+         "leg2": [
+          276,
+          272
+         ],
+         "x": 1.8,
+         "air": true,
+         "y": -0.12
+        }
+       },
+       {
+        "caption": "Late: the reach is short, the elbows drop and the head lifts.",
+        "dur": 0.8,
+        "pose": {
+         "torso": 92,
+         "head": 86,
+         "arm1": [
+          105,
+          125
+         ],
+         "arm2": [
+          235,
+          215
+         ],
+         "leg1": [
+          262,
+          268
+         ],
+         "leg2": [
+          276,
+          272
+         ],
+         "x": 2.2,
+         "air": true,
+         "y": -0.12
+        }
+       },
+       {
+        "caption": "The arms spin faster but each stroke covers less: that's a fade.",
+        "dur": 0.8,
+        "pose": {
+         "torso": 90,
+         "head": 86,
+         "arm1": [
+          205,
+          225
+         ],
+         "arm2": [
+          92,
+          94
+         ],
+         "leg1": [
+          276,
+          272
+         ],
+         "leg2": [
+          262,
+          268
+         ],
+         "x": 2.55,
+         "air": true,
+         "y": -0.12
+        }
+       }
+      ]
+     },
+     "followups": [
+      "What's a negative split?",
+      "How do coaches plan splits for a 200?",
+      "Why is the first 50 so much faster?"
+     ]
+    }
+   },
+   {
+    "id": "finish",
+    "title": "The last stroke: glide or chop?",
+    "desc": "Why the swimmer who looks ahead at 5 m can lose at the wall.",
+    "lesson": {
+     "text": "Races are decided by the **touch**, and the last two meters are where many are won or lost.\n\nAs a swimmer nears the wall, their stroke rarely lines up perfectly. There are two choices:\n\n- **Glide:** stretch out and coast into the wall. It looks smooth, but the swimmer slows down while gliding.\n- **Chop:** take a quick extra half stroke and **lunge** in, head down, arm fully extended, like [[swimmer]].\n\nAn Olympic butterfly final was decided exactly this way: one swimmer glided into the wall and looked like the winner, the other took a short extra half stroke and touched first by **one hundredth of a second**.\n\nOther things to watch: breathing in the last five meters costs time, so good finishers keep their **head down** from the flags. Swimmers who lift their head to look at the wall or their rivals usually lose the close ones.",
+     "board": {
+      "visual": "body",
+      "title": "Chop and lunge into the wall",
+      "backdrop": "water",
+      "figures": [
+       {
+        "id": "swimmer",
+        "view": "side",
+        "facing": 1,
+        "tool": "none",
+        "x": 0,
+        "pose": {
+         "torso": 92,
+         "head": 96,
+         "arm1": [
+          340,
+          70
+         ],
+         "arm2": [
+          118,
+          172
+         ],
+         "leg1": [
+          262,
+          268
+         ],
+         "leg2": [
+          276,
+          272
+         ],
+         "x": 0,
+         "air": true,
+         "y": -0.12
+        }
+       }
+      ],
+      "steps": [
+       {
+        "caption": "A meter out: too far to glide in, so the swimmer won't wait.",
+        "dur": 0.8,
+        "pose": {
+         "torso": 90,
+         "head": 95,
+         "arm1": [
+          165,
+          185
+         ],
+         "arm2": [
+          60,
+          88
+         ],
+         "leg1": [
+          262,
+          268
+         ],
+         "leg2": [
+          276,
+          272
+         ],
+         "x": 0.35,
+         "air": true,
+         "y": -0.12
+        }
+       },
+       {
+        "caption": "Quick half stroke: the arm comes over fast and flat.",
+        "dur": 0.5,
+        "pose": {
+         "torso": 92,
+         "head": 96,
+         "arm1": [
+          20,
+          80
+         ],
+         "arm2": [
+          118,
+          172
+         ],
+         "leg1": [
+          262,
+          268
+         ],
+         "leg2": [
+          276,
+          272
+         ],
+         "x": 0.55,
+         "air": true,
+         "y": -0.12
+        }
+       },
+       {
+        "caption": "Lunge: head down, shoulder stretched, fingertips hit the pad.",
+        "dur": 0.6,
+        "pose": {
+         "torso": 92,
+         "head": 118,
+         "arm1": [
+          94,
+          94
+         ],
+         "arm2": [
+          235,
+          215
+         ],
+         "leg1": [
+          262,
+          268
+         ],
+         "leg2": [
+          276,
+          272
+         ],
+         "x": 0.75,
+         "air": true,
+         "y": -0.12
+        }
+       }
+      ],
+      "notes": [
+       {
+        "x": 1.9,
+        "y": 0.18,
+        "text": "Wall"
+       }
+      ]
+     },
+     "followups": [
+      "Why don't swimmers breathe in the last 5 meters?",
+      "How hard do you have to press a touchpad?",
+      "How do swimmers practice their finishes?"
+     ]
+    }
+   },
+   {
+    "id": "turns_sc",
+    "title": "Turns: where short-course races are won",
+    "desc": "Four walls in a 100 yards: who gains time at each one.",
+    "levels": [
+     0,
+     1
+    ],
+    "lesson": {
+     "text": "In a 25-yard pool, a 100 has **three turns** and a 200 has seven. Turns are where races in high school and college swimming really get decided.\n\n**Freestyle and backstroke** use a flip turn. **Butterfly and breaststroke** use an **open turn**, shown here: [[swimmer]] must touch with **both hands at the same time**, then spins and pushes off.\n\nWhat to watch at each wall:\n\n- **Into the wall:** does the swimmer arrive at full speed, or glide and lose speed in the last meter?\n- **The spin:** a fast open turn is one elbow-back motion with the knees tucked tight. Good ones take under a second on the wall.\n- **Off the wall:** a hard push and long underwater kicks.\n\nAt high school and college meets, compare the swimmer's position just before the wall with their position at the breakout. Many races swing at the walls.",
+     "board": {
+      "visual": "body",
+      "title": "An open turn (breaststroke or fly)",
+      "backdrop": "water",
+      "figures": [
+       {
+        "id": "swimmer",
+        "view": "side",
+        "facing": 1,
+        "tool": "none",
+        "x": 0,
+        "pose": {
+         "torso": 93,
+         "head": 96,
+         "arm1": [
+          90,
+          90
+         ],
+         "arm2": [
+          92,
+          92
+         ],
+         "leg1": [
+          270,
+          270
+         ],
+         "leg2": [
+          272,
+          272
+         ],
+         "x": 0.2,
+         "air": true,
+         "y": -0.12
+        }
+       }
+      ],
+      "steps": [
+       {
+        "caption": "Both hands touch at the same time: a one-hand touch is a DQ.",
+        "dur": 0.7,
+        "pose": {
+         "torso": 93,
+         "head": 96,
+         "arm1": [
+          90,
+          90
+         ],
+         "arm2": [
+          92,
+          92
+         ],
+         "leg1": [
+          270,
+          270
+         ],
+         "leg2": [
+          272,
+          272
+         ],
+         "x": 0.65,
+         "air": true,
+         "y": -0.12
+        }
+       },
+       {
+        "caption": "One elbow drives back, the knees tuck, the head comes up for a breath.",
+        "dur": 0.7,
+        "pose": {
+         "torso": 15,
+         "head": 5,
+         "arm1": [
+          75,
+          105
+         ],
+         "arm2": [
+          250,
+          190
+         ],
+         "leg1": [
+          70,
+          175
+         ],
+         "leg2": [
+          75,
+          178
+         ],
+         "x": 1.1,
+         "y": -0.35,
+         "air": true
+        }
+       },
+       {
+        "caption": "Feet on the wall, on the side, arms coming together over the head.",
+        "dur": 0.6,
+        "pose": {
+         "torso": 270,
+         "head": 270,
+         "arm1": [
+          270,
+          270
+         ],
+         "arm2": [
+          270,
+          270
+         ],
+         "leg1": [
+          45,
+          135
+         ],
+         "leg2": [
+          47,
+          137
+         ],
+         "x": 1.15,
+         "air": true,
+         "y": -0.55
+        }
+       },
+       {
+        "caption": "Push off in a streamline, already facing the other way.",
+        "dur": 0.8,
+        "pose": {
+         "torso": 270,
+         "head": 270,
+         "arm1": [
+          270,
+          270
+         ],
+         "arm2": [
+          270,
+          270
+         ],
+         "leg1": [
+          90,
+          90
+         ],
+         "leg2": [
+          90,
+          90
+         ],
+         "x": -0.4,
+         "air": true,
+         "y": -0.6
+        }
+       }
+      ],
+      "notes": [
+       {
+        "x": 1.85,
+        "y": 0.18,
+        "text": "Wall"
+       }
+      ]
+     },
+     "followups": [
+      "Why can't you flip turn in breaststroke?",
+      "How long should a turn take?",
+      "What's a good underwater off each wall?"
+     ]
+    }
+   },
+   {
+    "id": "long_course",
+    "title": "Why yards stars can fade in a 50 m pool",
+    "desc": "Long course means more swimming and fewer walls to hide behind.",
+    "levels": [
+     2
+    ],
+    "lesson": {
+     "text": "Many Olympians came up through US college swimming, but the 50-meter pool is a different race. A 200 in long course has **three turns**; in a 25-yard pool it has seven.\n\nThat changes who wins:\n\n- **Underwater specialists** get fewer walls to use. Their big weapon comes around less often.\n- **Surface swimming** decides more of the race. A swimmer like [[swimmer]] has to hold their stroke for long stretches of up to 35 or more meters after each breakout.\n- **Pacing** matters more, because there are fewer chances to rest on a push-off.\n\nSo watch the middle of each length, not just the walls. Look for a long stroke that holds its shape from breakout to flags, a steady **breathing pattern**, and a kick that does not die halfway down the pool. Some NCAA champions don't make the jump; others, who looked ordinary in yards, swim better in long course.",
+     "board": {
+      "visual": "body",
+      "title": "A long stretch of surface swimming",
+      "backdrop": "water",
+      "figures": [
+       {
+        "id": "swimmer",
+        "view": "side",
+        "facing": 1,
+        "tool": "none",
+        "x": 0,
+        "pose": {
+         "torso": 90,
+         "head": 90,
+         "arm1": [
+          90,
+          90
+         ],
+         "arm2": [
+          90,
+          90
+         ],
+         "leg1": [
+          270,
+          270
+         ],
+         "leg2": [
+          270,
+          270
+         ],
+         "x": 0,
+         "air": true,
+         "y": -0.5
+        }
+       }
+      ],
+      "steps": [
+       {
+        "caption": "Breakout around 10-12 m. Now it's 35-plus meters of pure swimming.",
+        "dur": 0.9,
+        "pose": {
+         "torso": 90,
+         "head": 95,
+         "arm1": [
+          165,
+          185
+         ],
+         "arm2": [
+          60,
+          88
+         ],
+         "leg1": [
+          262,
+          268
+         ],
+         "leg2": [
+          276,
+          272
+         ],
+         "x": 1.0,
+         "air": true,
+         "y": -0.12
+        }
+       },
+       {
+        "caption": "Long push past the hip: each stroke has to hold its length.",
+        "dur": 0.9,
+        "pose": {
+         "torso": 90,
+         "head": 95,
+         "arm1": [
+          235,
+          255
+         ],
+         "arm2": [
+          92,
+          94
+         ],
+         "leg1": [
+          276,
+          272
+         ],
+         "leg2": [
+          262,
+          268
+         ],
+         "x": 1.5,
+         "air": true,
+         "y": -0.12
+        }
+       },
+       {
+        "caption": "Breath to the side, low, without lifting the head.",
+        "dur": 0.9,
+        "pose": {
+         "torso": 88,
+         "head": 62,
+         "arm1": [
+          240,
+          255
+         ],
+         "arm2": [
+          92,
+          94
+         ],
+         "leg1": [
+          276,
+          272
+         ],
+         "leg2": [
+          262,
+          268
+         ],
+         "x": 2.0,
+         "air": true,
+         "y": -0.12
+        }
+       },
+       {
+        "caption": "Recover and reach again: a steady rhythm all the way down the pool.",
+        "dur": 0.9,
+        "pose": {
+         "torso": 92,
+         "head": 96,
+         "arm1": [
+          340,
+          70
+         ],
+         "arm2": [
+          118,
+          172
+         ],
+         "leg1": [
+          262,
+          268
+         ],
+         "leg2": [
+          276,
+          272
+         ],
+         "x": 2.4,
+         "air": true,
+         "y": -0.12
+        }
+       }
+      ]
+     },
+     "followups": [
+      "Which events change most from yards to meters?",
+      "Why do US swimmers race yards at all?",
+      "What makes yards swimmers struggle in meters?"
+     ]
+    }
+   }
+  ],
+  "technique": [
+   {
+    "id": "freestyle",
+    "title": "The freestyle stroke cycle",
+    "desc": "Reach, catch, pull, push, recover: one arm stroke, step by step.",
+    "lesson": {
+     "text": "Freestyle (front crawl) is the fastest stroke. Each arm stroke has the same checkpoints, which coaches film from the side, as with [[swimmer]]:\n\n- **Reach:** the hand enters in front of the shoulder and stretches forward while the body rolls onto that side.\n- **Catch:** the swimmer bends the elbow and tips the hand and forearm to point down. The elbow stays higher than the hand (**early vertical forearm**), so the whole forearm pushes back against the water like a paddle.\n- **Pull:** the hand travels back under the chest.\n- **Push:** the hand finishes past the hip, near the thigh.\n- **Recovery:** the elbow leads out of the water, high and relaxed, while the other arm does the pulling.\n\nThe legs do a **flutter kick** throughout. Sprinters kick six times per arm cycle; many distance swimmers kick only twice to save energy. Swimmers breathe by rolling the head to the side, not lifting it.",
+     "board": {
+      "visual": "body",
+      "title": "Freestyle, side view",
+      "backdrop": "water",
+      "figures": [
+       {
+        "id": "swimmer",
+        "view": "side",
+        "facing": 1,
+        "tool": "none",
+        "x": 0,
+        "pose": {
+         "torso": 92,
+         "head": 96,
+         "arm1": [
+          90,
+          92
+         ],
+         "arm2": [
+          235,
+          215
+         ],
+         "leg1": [
+          262,
+          268
+         ],
+         "leg2": [
+          276,
+          272
+         ],
+         "x": 0,
+         "air": true,
+         "y": -0.12
+        }
+       }
+      ],
+      "steps": [
+       {
+        "caption": "Catch: the elbow stays high while the forearm drops to point at the bottom.",
+        "dur": 0.7,
+        "pose": {
+         "torso": 92,
+         "head": 96,
+         "arm1": [
+          115,
+          172
+         ],
+         "arm2": [
+          345,
+          75
+         ],
+         "leg1": [
+          276,
+          272
+         ],
+         "leg2": [
+          262,
+          268
+         ],
+         "x": 0.15,
+         "air": true,
+         "y": -0.12
+        }
+       },
+       {
+        "caption": "Pull: the hand moves back under the chest; the other arm reaches forward.",
+        "dur": 0.6,
+        "pose": {
+         "torso": 90,
+         "head": 95,
+         "arm1": [
+          165,
+          185
+         ],
+         "arm2": [
+          60,
+          88
+         ],
+         "leg1": [
+          262,
+          268
+         ],
+         "leg2": [
+          276,
+          272
+         ],
+         "x": 0.35,
+         "air": true,
+         "y": -0.12
+        }
+       },
+       {
+        "caption": "Push: the hand finishes past the hip, near the thigh.",
+        "dur": 0.5,
+        "pose": {
+         "torso": 90,
+         "head": 95,
+         "arm1": [
+          235,
+          255
+         ],
+         "arm2": [
+          92,
+          94
+         ],
+         "leg1": [
+          276,
+          272
+         ],
+         "leg2": [
+          262,
+          268
+         ],
+         "x": 0.6,
+         "air": true,
+         "y": -0.12
+        }
+       },
+       {
+        "caption": "Recovery: the elbow leads out of the water, high and relaxed.",
+        "dur": 0.7,
+        "pose": {
+         "torso": 92,
+         "head": 96,
+         "arm1": [
+          340,
+          70
+         ],
+         "arm2": [
+          118,
+          172
+         ],
+         "leg1": [
+          262,
+          268
+         ],
+         "leg2": [
+          276,
+          272
+         ],
+         "x": 0.8,
+         "air": true,
+         "y": -0.12
+        }
+       }
+      ]
+     },
+     "followups": [
+      "What does a six-beat kick mean?",
+      "Why do some swimmers breathe every three strokes?",
+      "What's a 'loping' stroke?"
+     ]
+    }
+   },
+   {
+    "id": "butterfly",
+    "title": "Butterfly: two kicks for every stroke",
+    "desc": "How the arms, hips and kick fit together in fly.",
+    "lesson": {
+     "text": "Butterfly is all about **timing**. Both arms move together, and the legs do a **dolphin kick** (both legs together) **twice** per arm stroke.\n\n- **Entry:** the hands go in at shoulder width with the head down. The first kick happens here and drives the hips up, as you can see with [[swimmer]].\n- **Catch and pull:** the hands press out and back under the body in a keyhole shape.\n- **Push and breathe:** the hands finish past the hips. The second kick fires as the chin comes forward, just clear of the water, for a breath.\n- **Recovery:** the arms swing low over the water, out to the sides, with the head already back down.\n\nGood fly looks like a wave moving down the body. When a swimmer gets tired, the hips sink, the kick loses its timing, and the arms drag through the water on the way forward.\n\nRules require the arms to move together and both hands to touch the wall at the same time.",
+     "board": {
+      "visual": "body",
+      "title": "Butterfly, side view",
+      "backdrop": "water",
+      "figures": [
+       {
+        "id": "swimmer",
+        "view": "side",
+        "facing": 1,
+        "tool": "none",
+        "x": 0,
+        "pose": {
+         "torso": 84,
+         "head": 88,
+         "arm1": [
+          10,
+          70
+         ],
+         "arm2": [
+          12,
+          72
+         ],
+         "leg1": [
+          278,
+          276
+         ],
+         "leg2": [
+          280,
+          278
+         ],
+         "x": -0.3,
+         "air": true,
+         "y": -0.12
+        }
+       }
+      ],
+      "steps": [
+       {
+        "caption": "Entry: hands in, head down, first kick drives the hips up.",
+        "dur": 0.6,
+        "pose": {
+         "torso": 97,
+         "head": 105,
+         "arm1": [
+          86,
+          90
+         ],
+         "arm2": [
+          88,
+          92
+         ],
+         "leg1": [
+          256,
+          238
+         ],
+         "leg2": [
+          258,
+          241
+         ],
+         "x": 0,
+         "air": true,
+         "y": -0.12
+        }
+       },
+       {
+        "caption": "Catch: elbows high, hands press out and back.",
+        "dur": 0.5,
+        "pose": {
+         "torso": 92,
+         "head": 98,
+         "arm1": [
+          125,
+          170
+         ],
+         "arm2": [
+          127,
+          172
+         ],
+         "leg1": [
+          282,
+          280
+         ],
+         "leg2": [
+          284,
+          282
+         ],
+         "x": 0.2,
+         "air": true,
+         "y": -0.12
+        }
+       },
+       {
+        "caption": "Push and breathe: second kick as the chin clears the water.",
+        "dur": 0.5,
+        "pose": {
+         "torso": 78,
+         "head": 58,
+         "arm1": [
+          200,
+          240
+         ],
+         "arm2": [
+          202,
+          242
+         ],
+         "leg1": [
+          256,
+          238
+         ],
+         "leg2": [
+          258,
+          241
+         ],
+         "x": 0.45,
+         "air": true,
+         "y": -0.12
+        }
+       },
+       {
+        "caption": "Recovery: arms swing low over the water; head goes down before the hands.",
+        "dur": 0.6,
+        "pose": {
+         "torso": 84,
+         "head": 88,
+         "arm1": [
+          10,
+          70
+         ],
+         "arm2": [
+          12,
+          72
+         ],
+         "leg1": [
+          278,
+          276
+         ],
+         "leg2": [
+          280,
+          278
+         ],
+         "x": 0.7,
+         "air": true,
+         "y": -0.12
+        }
+       }
+      ]
+     },
+     "followups": [
+      "Why is butterfly so tiring?",
+      "Why do flyers sometimes breathe every other stroke?",
+      "What's the keyhole pull?"
+     ]
+    }
+   },
+   {
+    "id": "breaststroke",
+    "title": "Breaststroke: pull, breathe, kick, glide",
+    "desc": "The stroke where timing beats power.",
+    "lesson": {
+     "text": "Breaststroke is the slowest stroke, and the one with the most **timing**. The rule of thumb is **pull, breathe, kick, glide**, and the arms and legs never work at the same time.\n\n- **Pull:** from a stretched glide, the hands sweep out, then in under the chin. The shoulders rise and [[swimmer]] breathes.\n- **Recovery:** the hands shoot forward while the heels come up toward the seat. This is the slowest moment of the stroke, so good swimmers keep the knees narrow and do it fast.\n- **Kick:** the feet turn out and whip back and together, the **frog** or **whip kick**.\n- **Glide:** a short streamline while the kick carries the swimmer forward.\n\nWatch the head: elite breaststrokers keep it in line with the spine and let the shoulders do the lifting. Sprinters cut the glide almost to nothing; 200 swimmers hold it longer. Breaststroke has the strictest rules, so it gets the most disqualifications.",
+     "board": {
+      "visual": "body",
+      "title": "Breaststroke, side view",
+      "backdrop": "water",
+      "figures": [
+       {
+        "id": "swimmer",
+        "view": "side",
+        "facing": 1,
+        "tool": "none",
+        "x": 0,
+        "pose": {
+         "torso": 93,
+         "head": 96,
+         "arm1": [
+          90,
+          90
+         ],
+         "arm2": [
+          92,
+          92
+         ],
+         "leg1": [
+          270,
+          270
+         ],
+         "leg2": [
+          272,
+          272
+         ],
+         "x": 0,
+         "air": true,
+         "y": -0.12
+        }
+       }
+      ],
+      "steps": [
+       {
+        "caption": "Pull: the hands sweep out and in under the chin; the shoulders rise to breathe.",
+        "dur": 0.7,
+        "pose": {
+         "torso": 72,
+         "head": 55,
+         "arm1": [
+          150,
+          25
+         ],
+         "arm2": [
+          152,
+          27
+         ],
+         "leg1": [
+          262,
+          268
+         ],
+         "leg2": [
+          264,
+          270
+         ],
+         "x": 0.15,
+         "air": true,
+         "y": -0.12
+        }
+       },
+       {
+        "caption": "Recovery: the hands shoot forward as the heels come up to the seat.",
+        "dur": 0.5,
+        "pose": {
+         "torso": 82,
+         "head": 90,
+         "arm1": [
+          85,
+          85
+         ],
+         "arm2": [
+          87,
+          87
+         ],
+         "leg1": [
+          205,
+          330
+         ],
+         "leg2": [
+          207,
+          332
+         ],
+         "x": 0.3,
+         "air": true,
+         "y": -0.12
+        }
+       },
+       {
+        "caption": "Kick: the feet turn out and whip back and together.",
+        "dur": 0.5,
+        "pose": {
+         "torso": 92,
+         "head": 96,
+         "arm1": [
+          90,
+          90
+         ],
+         "arm2": [
+          92,
+          92
+         ],
+         "leg1": [
+          262,
+          262
+         ],
+         "leg2": [
+          268,
+          268
+         ],
+         "x": 0.7,
+         "air": true,
+         "y": -0.12
+        }
+       },
+       {
+        "caption": "Glide: a long, narrow line while the kick carries the body forward.",
+        "dur": 0.8,
+        "pose": {
+         "torso": 93,
+         "head": 96,
+         "arm1": [
+          90,
+          90
+         ],
+         "arm2": [
+          92,
+          92
+         ],
+         "leg1": [
+          270,
+          270
+         ],
+         "leg2": [
+          272,
+          272
+         ],
+         "x": 1.3,
+         "air": true,
+         "y": -0.12
+        }
+       }
+      ]
+     },
+     "followups": [
+      "What's an illegal breaststroke kick?",
+      "Why do breaststrokers hold the glide?",
+      "What's a breaststroke pullout?"
+     ]
+    }
+   },
+   {
+    "id": "flip_turn",
+    "title": "The flip turn, step by step",
+    "desc": "How freestylers turn at the wall without slowing down.",
+    "lesson": {
+     "text": "Freestyle and backstroke swimmers turn with a **flip turn**, a forward somersault close to the wall. In freestyle, the hands never touch the wall; only the feet need to.\n\n- **Approach:** [[swimmer]] takes the last stroke and leaves both hands at the hips. Breathing just before the wall costs time.\n- **Tuck:** the head drops toward the chest, a small dolphin kick lifts the hips, and the body rolls over in a tight ball. The tighter the tuck, the faster the spin.\n- **Plant:** the feet hit the wall with knees bent about 90 degrees, with the swimmer on the back or side.\n- **Push:** the legs drive the swimmer off in a **streamline**. The swimmer rotates back onto the front while dolphin kicking.\n\nA good flip turn is one smooth motion: in and out in under a second. Watch for swimmers who flip too far away and only half-push, or so close they get jammed.",
+     "board": {
+      "visual": "body",
+      "title": "Freestyle flip turn",
+      "backdrop": "water",
+      "figures": [
+       {
+        "id": "swimmer",
+        "view": "side",
+        "facing": 1,
+        "tool": "none",
+        "x": 0,
+        "pose": {
+         "torso": 92,
+         "head": 96,
+         "arm1": [
+          90,
+          92
+         ],
+         "arm2": [
+          235,
+          215
+         ],
+         "leg1": [
+          262,
+          268
+         ],
+         "leg2": [
+          276,
+          272
+         ],
+         "x": 0.2,
+         "air": true,
+         "y": -0.12
+        }
+       }
+      ],
+      "steps": [
+       {
+        "caption": "Last stroke: both hands finish at the hips, head starts to drop.",
+        "dur": 0.6,
+        "pose": {
+         "torso": 90,
+         "head": 125,
+         "arm1": [
+          235,
+          255
+         ],
+         "arm2": [
+          240,
+          255
+         ],
+         "leg1": [
+          276,
+          272
+         ],
+         "leg2": [
+          262,
+          268
+         ],
+         "x": 0.6,
+         "air": true,
+         "y": -0.12
+        }
+       },
+       {
+        "caption": "Tuck and roll: chin to chest, heels whip over the top toward the wall.",
+        "dur": 0.5,
+        "pose": {
+         "torso": 200,
+         "head": 215,
+         "arm1": [
+          235,
+          200
+         ],
+         "arm2": [
+          238,
+          205
+         ],
+         "leg1": [
+          30,
+          140
+         ],
+         "leg2": [
+          33,
+          143
+         ],
+         "x": 1.15,
+         "y": -0.2,
+         "air": true
+        }
+       },
+       {
+        "caption": "Plant: feet on the wall, on the back, arms already overhead.",
+        "dur": 0.5,
+        "pose": {
+         "torso": 270,
+         "head": 270,
+         "arm1": [
+          270,
+          270
+         ],
+         "arm2": [
+          270,
+          270
+         ],
+         "leg1": [
+          45,
+          135
+         ],
+         "leg2": [
+          47,
+          137
+         ],
+         "x": 1.1,
+         "air": true,
+         "y": -0.5
+        }
+       },
+       {
+        "caption": "Push off in a tight streamline, then rotate to the front while kicking.",
+        "dur": 0.8,
+        "pose": {
+         "torso": 270,
+         "head": 270,
+         "arm1": [
+          270,
+          270
+         ],
+         "arm2": [
+          270,
+          270
+         ],
+         "leg1": [
+          90,
+          90
+         ],
+         "leg2": [
+          90,
+          90
+         ],
+         "x": 0.0,
+         "air": true,
+         "y": -0.6
+        }
+       }
+      ],
+      "notes": [
+       {
+        "x": 1.85,
+        "y": 0.18,
+        "text": "Wall"
+       }
+      ]
+     },
+     "followups": [
+      "Why don't freestylers touch the wall with a hand?",
+      "How far from the wall should you flip?",
+      "How is a backstroke flip turn different?"
+     ]
+    }
+   }
+  ],
+  "strategy": [
+   {
+    "id": "pacing_200",
+    "title": "Pacing a 200: hold back, then turn the legs on",
+    "desc": "Why the winner often isn't leading at the 100.",
+    "lesson": {
+     "text": "The 200 is long enough that going all out from the start doesn't work. The most common plan is to **go out controlled, then build**:\n\n- **First 50:** fast because of the dive, but relaxed.\n- **Middle 100:** the swimmer holds a long stroke and kicks lightly (often a **two-beat kick**, two kicks per arm cycle) to save the legs, the biggest muscles and the biggest oxygen users.\n- **Last 50:** the legs switch on. [[swimmer]] goes to a hard **six-beat kick** and the stroke rate rises.\n\nWatch the feet in the third 50. When the white water behind a swimmer suddenly grows, they've started their move. Front-runners try the opposite: build a lead and hope it lasts. Splits that drop by more than a second after the 100 usually mean the swimmer went out too fast.\n\nThe same idea applies in yards and meters, though short-course races give more walls to rest on.",
+     "board": {
+      "visual": "body",
+      "title": "Turning the legs on for the last 50",
+      "backdrop": "water",
+      "figures": [
+       {
+        "id": "swimmer",
+        "view": "side",
+        "facing": 1,
+        "tool": "none",
+        "x": 0,
+        "pose": {
+         "torso": 92,
+         "head": 96,
+         "arm1": [
+          90,
+          92
+         ],
+         "arm2": [
+          235,
+          215
+         ],
+         "leg1": [
+          268,
+          270
+         ],
+         "leg2": [
+          272,
+          270
+         ],
+         "x": 0,
+         "air": true,
+         "y": -0.12
+        }
+       }
+      ],
+      "steps": [
+       {
+        "caption": "Middle of the race: long strokes, the legs barely move.",
+        "dur": 1.0,
+        "pose": {
+         "torso": 90,
+         "head": 95,
+         "arm1": [
+          165,
+          185
+         ],
+         "arm2": [
+          60,
+          88
+         ],
+         "leg1": [
+          270,
+          272
+         ],
+         "leg2": [
+          268,
+          268
+         ],
+         "x": 0.35,
+         "air": true,
+         "y": -0.12
+        }
+       },
+       {
+        "caption": "Final 50: the kick switches on, a big six-beat flutter.",
+        "dur": 0.6,
+        "pose": {
+         "torso": 90,
+         "head": 95,
+         "arm1": [
+          235,
+          255
+         ],
+         "arm2": [
+          92,
+          94
+         ],
+         "leg1": [
+          252,
+          238
+         ],
+         "leg2": [
+          290,
+          302
+         ],
+         "x": 0.8,
+         "air": true,
+         "y": -0.12
+        }
+       },
+       {
+        "caption": "The legs keep driving as the stroke rate rises.",
+        "dur": 0.5,
+        "pose": {
+         "torso": 92,
+         "head": 96,
+         "arm1": [
+          340,
+          70
+         ],
+         "arm2": [
+          118,
+          172
+         ],
+         "leg1": [
+          290,
+          302
+         ],
+         "leg2": [
+          252,
+          238
+         ],
+         "x": 1.15,
+         "air": true,
+         "y": -0.12
+        }
+       },
+       {
+        "caption": "Every stroke now has three kicks behind it: watch the white water grow.",
+        "dur": 0.5,
+        "pose": {
+         "torso": 92,
+         "head": 96,
+         "arm1": [
+          90,
+          92
+         ],
+         "arm2": [
+          235,
+          215
+         ],
+         "leg1": [
+          252,
+          238
+         ],
+         "leg2": [
+          290,
+          302
+         ],
+         "x": 1.5,
+         "air": true,
+         "y": -0.12
+        }
+       }
+      ]
+     },
+     "followups": [
+      "What does a good 200 free split look like?",
+      "Why do distance swimmers use a two-beat kick?",
+      "Is it ever smart to go out fast?"
+     ]
+    }
+   },
+   {
+    "id": "relay_medley",
+    "title": "Building a medley relay",
+    "desc": "Back, breast, fly, free: who swims where, and the exchanges that win it.",
+    "lesson": {
+     "text": "A **medley relay** has four swimmers in a fixed order: **backstroke, breaststroke, butterfly, freestyle**. Backstroke goes first because it starts in the water.\n\nCoaches build the relay on a few principles:\n\n- **Breaststroke** is usually where the biggest time gaps open between teams, so a strong breaststroker is valuable.\n- Each later swimmer starts with a **flying start**, which is faster than a start from a beep, so relay splits are quicker than flat-start times.\n- The **anchor** (freestyle) is often the fastest swimmer, there to hold off or run down the others.\n\nThe exchanges matter. Here [[BK]] finishes on the back, hand stretched overhead, while [[BR]] times the arm swing to leave just as the hand hits the pad. Leaving too early disqualifies the whole team, so good relay teams practice exchanges that are close to the touch but not before it.",
+     "board": {
+      "visual": "body",
+      "title": "Backstroke to breaststroke exchange",
+      "backdrop": "water",
+      "figures": [
+       {
+        "id": "BK",
+        "view": "side",
+        "facing": 1,
+        "tool": "none",
+        "x": 0,
+        "pose": {
+         "torso": 90,
+         "head": 82,
+         "arm1": [
+          0,
+          0
+         ],
+         "arm2": [
+          200,
+          140
+         ],
+         "leg1": [
+          262,
+          268
+         ],
+         "leg2": [
+          276,
+          272
+         ],
+         "x": -2.1,
+         "air": true,
+         "y": -0.12
+        }
+       },
+       {
+        "id": "BR",
+        "view": "side",
+        "facing": -1,
+        "tool": "none",
+        "x": 0,
+        "pose": {
+         "torso": 335,
+         "head": 320,
+         "arm1": [
+          200,
+          200
+         ],
+         "arm2": [
+          205,
+          205
+         ],
+         "leg1": [
+          175,
+          185
+         ],
+         "leg2": [
+          182,
+          188
+         ],
+         "x": 0.35,
+         "y": 1.65,
+         "air": true
+        }
+       }
+      ],
+      "steps": [
+       {
+        "caption": "The backstroker counts strokes from the flags; the breaststroker starts to swing.",
+        "dur": 1.1,
+        "poses": {
+         "BK": {
+          "torso": 90,
+          "head": 82,
+          "arm1": [
+           88,
+           90
+          ],
+          "arm2": [
+           268,
+           268
+          ],
+          "leg1": [
+           276,
+           272
+          ],
+          "leg2": [
+           262,
+           268
+          ],
+          "x": -1.45,
+          "air": true,
+          "y": -0.12
+         },
+         "BR": {
+          "torso": 318,
+          "head": 300,
+          "arm1": [
+           40,
+           30
+          ],
+          "arm2": [
+           45,
+           35
+          ],
+          "leg1": [
+           165,
+           195
+          ],
+          "leg2": [
+           172,
+           198
+          ],
+          "x": 0.35,
+          "y": 1.6,
+          "air": true
+         }
+        }
+       },
+       {
+        "caption": "Touch on the back, arm stretched overhead; the next swimmer's feet are still down.",
+        "dur": 0.8,
+        "poses": {
+         "BK": {
+          "torso": 90,
+          "head": 82,
+          "arm1": [
+           88,
+           90
+          ],
+          "arm2": [
+           268,
+           268
+          ],
+          "leg1": [
+           276,
+           272
+          ],
+          "leg2": [
+           262,
+           268
+          ],
+          "x": -1.12,
+          "air": true,
+          "y": -0.12
+         },
+         "BR": {
+          "torso": 290,
+          "head": 280,
+          "arm1": [
+           270,
+           265
+          ],
+          "arm2": [
+           272,
+           268
+          ],
+          "leg1": [
+           150,
+           190
+          ],
+          "leg2": [
+           160,
+           200
+          ],
+          "x": 0.25,
+          "y": 1.55,
+          "air": true
+         }
+        }
+       },
+       {
+        "caption": "The breaststroker launches just after the touch: a legal, fast exchange.",
+        "dur": 0.8,
+        "poses": {
+         "BK": {
+          "torso": 90,
+          "head": 82,
+          "arm1": [
+           88,
+           90
+          ],
+          "arm2": [
+           268,
+           268
+          ],
+          "leg1": [
+           276,
+           272
+          ],
+          "leg2": [
+           262,
+           268
+          ],
+          "x": -1.12,
+          "air": true,
+          "y": -0.12
+         },
+         "BR": {
+          "torso": 252,
+          "head": 248,
+          "arm1": [
+           252,
+           252
+          ],
+          "arm2": [
+           250,
+           250
+          ],
+          "leg1": [
+           74,
+           74
+          ],
+          "leg2": [
+           70,
+           70
+          ],
+          "x": -1.0,
+          "y": 1.0,
+          "air": true
+         }
+        }
+       },
+       {
+        "caption": "Entry, then the breaststroke pullout begins.",
+        "dur": 0.6,
+        "poses": {
+         "BR": {
+          "torso": 230,
+          "head": 228,
+          "arm1": [
+           230,
+           230
+          ],
+          "arm2": [
+           229,
+           229
+          ],
+          "leg1": [
+           62,
+           62
+          ],
+          "leg2": [
+           58,
+           58
+          ],
+          "x": -2.1,
+          "y": 0.15,
+          "air": true
+         }
+        }
+       }
+      ],
+      "notes": [
+       {
+        "x": 0.05,
+        "y": 0.18,
+        "text": "Wall"
+       }
+      ]
+     },
+     "followups": [
+      "How early can a relay swimmer leave?",
+      "Why is the medley order different from IM?",
+      "Who should anchor a freestyle relay?"
+     ]
+    }
+   },
+   {
+    "id": "breathing_50",
+    "title": "The 50 free: how often to breathe",
+    "desc": "Why sprinters may take only a few breaths in a whole race.",
+    "lesson": {
+     "text": "Every breath in freestyle costs a little speed: the head turns, the body tips off its line, and the stroke can slow down. In a race that lasts about 18 to 25 seconds, the body runs mostly on stored energy, not oxygen, so many sprinters breathe very little.\n\n- In a **50-yard** race, elite sprinters may breathe once or twice, sometimes not at all.\n- In a **50-meter** race, top swimmers often take a few breaths, usually in the middle of the pool and never in the last five meters.\n\nWatch [[swimmer]]: most strokes keep the head still and looking down. On a breathing stroke, the head turns with the body roll, low enough that one goggle stays in the water, then goes straight back down.\n\nWatch the finish too: a sprinter who has to breathe in the last 15 meters usually loses ground.",
+     "board": {
+      "visual": "body",
+      "title": "Breathing strokes vs. head-down strokes",
+      "backdrop": "water",
+      "figures": [
+       {
+        "id": "swimmer",
+        "view": "side",
+        "facing": 1,
+        "tool": "none",
+        "x": 0,
+        "pose": {
+         "torso": 92,
+         "head": 96,
+         "arm1": [
+          90,
+          92
+         ],
+         "arm2": [
+          235,
+          215
+         ],
+         "leg1": [
+          262,
+          268
+         ],
+         "leg2": [
+          276,
+          272
+         ],
+         "x": 0,
+         "air": true,
+         "y": -0.12
+        }
+       }
+      ],
+      "steps": [
+       {
+        "caption": "Head down: eyes on the bottom, body flat and straight.",
+        "dur": 0.6,
+        "pose": {
+         "torso": 90,
+         "head": 95,
+         "arm1": [
+          165,
+          185
+         ],
+         "arm2": [
+          60,
+          88
+         ],
+         "leg1": [
+          262,
+          268
+         ],
+         "leg2": [
+          276,
+          272
+         ],
+         "x": 0.3,
+         "air": true,
+         "y": -0.12
+        }
+       },
+       {
+        "caption": "Breathing stroke: the head turns with the roll, one goggle in the water.",
+        "dur": 0.6,
+        "pose": {
+         "torso": 88,
+         "head": 62,
+         "arm1": [
+          240,
+          255
+         ],
+         "arm2": [
+          92,
+          94
+         ],
+         "leg1": [
+          276,
+          272
+         ],
+         "leg2": [
+          262,
+          268
+         ],
+         "x": 0.55,
+         "air": true,
+         "y": -0.12
+        }
+       },
+       {
+        "caption": "Head straight back down as the arm recovers.",
+        "dur": 0.5,
+        "pose": {
+         "torso": 92,
+         "head": 96,
+         "arm1": [
+          340,
+          70
+         ],
+         "arm2": [
+          118,
+          172
+         ],
+         "leg1": [
+          262,
+          268
+         ],
+         "leg2": [
+          276,
+          272
+         ],
+         "x": 0.75,
+         "air": true,
+         "y": -0.12
+        }
+       },
+       {
+        "caption": "Long run of head-down strokes into the wall.",
+        "dur": 0.6,
+        "pose": {
+         "torso": 92,
+         "head": 96,
+         "arm1": [
+          90,
+          92
+         ],
+         "arm2": [
+          235,
+          215
+         ],
+         "leg1": [
+          262,
+          268
+         ],
+         "leg2": [
+          276,
+          272
+         ],
+         "x": 1.05,
+         "air": true,
+         "y": -0.12
+        }
+       }
+      ]
+     },
+     "followups": [
+      "Why does breathing slow you down?",
+      "Do distance swimmers breathe every stroke?",
+      "What's bilateral breathing?"
+     ]
+    }
+   },
+   {
+    "id": "finals_abc",
+    "title": "Prelims count: you can't win from the B final",
+    "desc": "Why morning swims at championship meets are nearly all-out.",
+    "levels": [
+     0,
+     1
+    ],
+    "lesson": {
+     "text": "At championship meets (state meets in many states, conference meets, NCAAs), swimmers race **prelims** in the morning and **finals** at night. The fastest 8 make the **A final**; the next 8 make the **B final** (some meets also have a C final).\n\nThe key rule: **you can't move up a final**. A swimmer in the B final can finish no better than 9th, even if their time beats the A final winner's. At NCAAs, 1st place is worth 20 points and 9th is worth 9.\n\nSo morning swims are close to all-out. Swimmers like [[swimmer]] finish **head down through the wall** even in prelims, because 0.01 can be the difference between 8th and 9th. Coaches also watch the **psych sheet** (the seed list) to decide which events to enter. In high school, the format depends on your state.",
+     "board": {
+      "visual": "body",
+      "title": "Racing the prelim finish",
+      "backdrop": "water",
+      "figures": [
+       {
+        "id": "swimmer",
+        "view": "side",
+        "facing": 1,
+        "tool": "none",
+        "x": 0,
+        "pose": {
+         "torso": 88,
+         "head": 62,
+         "arm1": [
+          240,
+          255
+         ],
+         "arm2": [
+          92,
+          94
+         ],
+         "leg1": [
+          276,
+          272
+         ],
+         "leg2": [
+          262,
+          268
+         ],
+         "x": 0,
+         "air": true,
+         "y": -0.12
+        }
+       }
+      ],
+      "steps": [
+       {
+        "caption": "Last breath before the flags, 5 yards out.",
+        "dur": 0.7,
+        "pose": {
+         "torso": 92,
+         "head": 96,
+         "arm1": [
+          340,
+          70
+         ],
+         "arm2": [
+          118,
+          172
+         ],
+         "leg1": [
+          262,
+          268
+         ],
+         "leg2": [
+          276,
+          272
+         ],
+         "x": 0.3,
+         "air": true,
+         "y": -0.12
+        }
+       },
+       {
+        "caption": "Head down: no peeking at the lanes next door.",
+        "dur": 0.6,
+        "pose": {
+         "torso": 90,
+         "head": 95,
+         "arm1": [
+          165,
+          185
+         ],
+         "arm2": [
+          60,
+          88
+         ],
+         "leg1": [
+          262,
+          268
+         ],
+         "leg2": [
+          276,
+          272
+         ],
+         "x": 0.6,
+         "air": true,
+         "y": -0.12
+        }
+       },
+       {
+        "caption": "Full lunge to the pad: a hundredth can decide 8th or 9th.",
+        "dur": 0.6,
+        "pose": {
+         "torso": 92,
+         "head": 115,
+         "arm1": [
+          90,
+          92
+         ],
+         "arm2": [
+          235,
+          215
+         ],
+         "leg1": [
+          262,
+          268
+         ],
+         "leg2": [
+          276,
+          272
+         ],
+         "x": 0.95,
+         "air": true,
+         "y": -0.12
+        }
+       }
+      ],
+      "notes": [
+       {
+        "x": 2.1,
+        "y": 0.18,
+        "text": "Wall"
+       }
+      ]
+     },
+     "followups": [
+      "What's a psych sheet?",
+      "How many events can a swimmer enter at NCAAs?",
+      "What happens if two swimmers tie for 8th?"
+     ]
+    }
+   },
+   {
+    "id": "semis_cruise",
+    "title": "Semifinals: doing just enough",
+    "desc": "Swimmers save energy for the final, but they need a middle lane.",
+    "levels": [
+     2
+    ],
+    "lesson": {
+     "text": "In Olympic 50s, 100s and 200s, swimmers race **heats, semifinals and a final**, sometimes swimming the semi and another event on the same night. Saving energy matters.\n\nIn heats, the favorites often **cruise**: hard for most of the race, then they ease off in the last 15 meters once they can see they are safe. Watch [[swimmer]] take a **peek** at the lanes beside on a breath and then glide in.\n\nThe semifinal is riskier. Only the top 8 of 16 make the final, and the fastest semi times get the **middle lanes** (4 and 5), where swimmers can see their main rivals. Outside lanes (1 and 8) can still produce surprises: a swimmer there races away from the favorites' eyes, and a medal from lane 8 is called **outside smoke**.\n\nThe danger is easing up too much. A favorite who misjudges it ends up 9th and doesn't swim the final.",
+     "board": {
+      "visual": "body",
+      "title": "Easing into the wall in a heat",
+      "backdrop": "water",
+      "figures": [
+       {
+        "id": "swimmer",
+        "view": "side",
+        "facing": 1,
+        "tool": "none",
+        "x": 0,
+        "pose": {
+         "torso": 92,
+         "head": 96,
+         "arm1": [
+          90,
+          92
+         ],
+         "arm2": [
+          235,
+          215
+         ],
+         "leg1": [
+          262,
+          268
+         ],
+         "leg2": [
+          276,
+          272
+         ],
+         "x": 0,
+         "air": true,
+         "y": -0.12
+        }
+       }
+      ],
+      "steps": [
+       {
+        "caption": "Strong swimming through most of the race.",
+        "dur": 0.7,
+        "pose": {
+         "torso": 90,
+         "head": 95,
+         "arm1": [
+          165,
+          185
+         ],
+         "arm2": [
+          60,
+          88
+         ],
+         "leg1": [
+          262,
+          268
+         ],
+         "leg2": [
+          276,
+          272
+         ],
+         "x": 0.35,
+         "air": true,
+         "y": -0.12
+        }
+       },
+       {
+        "caption": "Peek on the breath: where are the swimmers in the next lanes?",
+        "dur": 0.9,
+        "pose": {
+         "torso": 88,
+         "head": 45,
+         "arm1": [
+          240,
+          255
+         ],
+         "arm2": [
+          92,
+          94
+         ],
+         "leg1": [
+          276,
+          272
+         ],
+         "leg2": [
+          262,
+          268
+         ],
+         "x": 0.6,
+         "air": true,
+         "y": -0.12
+        }
+       },
+       {
+        "caption": "Safe: the stroke shortens and the kick eases off.",
+        "dur": 0.8,
+        "pose": {
+         "torso": 92,
+         "head": 96,
+         "arm1": [
+          340,
+          70
+         ],
+         "arm2": [
+          118,
+          172
+         ],
+         "leg1": [
+          268,
+          270
+         ],
+         "leg2": [
+          272,
+          270
+         ],
+         "x": 0.85,
+         "air": true,
+         "y": -0.12
+        }
+       },
+       {
+        "caption": "Glide into the wall: done, with energy left for tonight.",
+        "dur": 1.0,
+        "pose": {
+         "torso": 92,
+         "head": 96,
+         "arm1": [
+          90,
+          92
+         ],
+         "arm2": [
+          235,
+          215
+         ],
+         "leg1": [
+          268,
+          270
+         ],
+         "leg2": [
+          272,
+          270
+         ],
+         "x": 1.25,
+         "air": true,
+         "y": -0.12
+        }
+       }
+      ],
+      "notes": [
+       {
+        "x": 2.45,
+        "y": 0.18,
+        "text": "Wall"
+       }
+      ]
+     },
+     "followups": [
+      "Do Olympic heat times ever matter for records?",
+      "Why are lanes 4 and 5 the best?",
+      "How risky is cruising in a semifinal?"
+     ]
+    }
+   }
+  ],
+  "rules": [
+   {
+    "id": "false_start",
+    "title": "One false start and you're out",
+    "desc": "Move before the beep and you're disqualified, even if the race goes on.",
+    "lesson": {
+     "text": "At every level here (high school, college and the Olympics), swimming uses a **one-start rule**: a swimmer who starts before the signal is **disqualified**. There's no warning or second chance.\n\nAfter **\"Take your mark,\"** swimmers must come to a stop and hold still. A false start is any forward movement before the beep, even a flinch, like [[swimmer]]'s shoulders rolling forward. Once the beep has gone, the race keeps going. The swimmer finishes, and the **DQ** appears on the board afterward, which is why you sometimes see a winner's name disappear from the results.\n\nIf the starter sees movement before the beep, they can stop the start with a \"stand\" command and let everyone step down.\n\nAt the Olympics, officials can check the start on video before confirming a DQ. In high school, rule details can differ by state.",
+     "board": {
+      "visual": "body",
+      "title": "A false start",
+      "backdrop": "water",
+      "figures": [
+       {
+        "id": "swimmer",
+        "view": "side",
+        "facing": 1,
+        "tool": "none",
+        "x": 0,
+        "pose": {
+         "torso": 140,
+         "head": 165,
+         "arm1": [
+          175,
+          180
+         ],
+         "arm2": [
+          178,
+          182
+         ],
+         "leg1": [
+          190,
+          175
+         ],
+         "leg2": [
+          235,
+          175
+         ],
+         "x": 0,
+         "y": 1.66,
+         "air": true
+        }
+       }
+      ],
+      "steps": [
+       {
+        "caption": "\"Take your mark\": every swimmer must come to a full stop.",
+        "dur": 1.4,
+        "pose": {
+         "torso": 140,
+         "head": 165,
+         "arm1": [
+          175,
+          180
+         ],
+         "arm2": [
+          178,
+          182
+         ],
+         "leg1": [
+          190,
+          175
+         ],
+         "leg2": [
+          235,
+          175
+         ],
+         "x": 0,
+         "y": 1.66,
+         "air": true
+        }
+       },
+       {
+        "caption": "A flinch: the shoulders roll forward before the beep. That's the false start.",
+        "dur": 0.6,
+        "pose": {
+         "torso": 128,
+         "head": 145,
+         "arm1": [
+          175,
+          180
+         ],
+         "arm2": [
+          178,
+          182
+         ],
+         "leg1": [
+          190,
+          175
+         ],
+         "leg2": [
+          235,
+          175
+         ],
+         "x": 0.08,
+         "y": 1.66,
+         "air": true
+        }
+       },
+       {
+        "caption": "Too late to stop: she dives in. The DQ shows up after the race.",
+        "dur": 0.8,
+        "pose": {
+         "torso": 104,
+         "head": 110,
+         "arm1": [
+          106,
+          106
+         ],
+         "arm2": [
+          108,
+          108
+         ],
+         "leg1": [
+          284,
+          284
+         ],
+         "leg2": [
+          288,
+          288
+         ],
+         "x": 1.2,
+         "y": 1.05,
+         "air": true
+        }
+       }
+      ],
+      "notes": [
+       {
+        "x": -0.25,
+        "y": 0.92,
+        "text": "Block"
+       }
+      ]
+     },
+     "followups": [
+      "What happens to a relay if one swimmer false starts?",
+      "Can a swimmer be DQ'd for moving too slowly?",
+      "Who decides it's a false start?"
+     ]
+    }
+   },
+   {
+    "id": "breast_dq",
+    "title": "Breaststroke DQs: the kick and the pullout",
+    "desc": "Breaststroke has the most rules, so it gets the most disqualifications.",
+    "lesson": {
+     "text": "Breaststroke officials watch for a few common mistakes.\n\n**The pullout.** After the start and each turn, a swimmer may take one long underwater stroke, the **pullout**, like [[swimmer]]:\n\n- one arm pull all the way to the thighs,\n- **one** dolphin (butterfly) kick before the first breaststroke kick,\n- then one breaststroke kick, and the head must break the surface before the hands turn in on the next stroke.\n\nTwo dolphin kicks is a DQ.\n\n**The kick.** The legs must move together and the feet turn out. A **scissor kick** (legs moving in different directions) or extra dolphin kicks during the race are DQs.\n\n**The touch.** At every turn and the finish, both hands must touch the wall **at the same time**. A one-hand touch is a DQ.\n\nThe same core rules apply in high school, college and the Olympics.",
+     "board": {
+      "visual": "body",
+      "title": "A legal breaststroke pullout",
+      "backdrop": "water",
+      "figures": [
+       {
+        "id": "swimmer",
+        "view": "side",
+        "facing": 1,
+        "tool": "none",
+        "x": 0,
+        "pose": {
+         "torso": 90,
+         "head": 90,
+         "arm1": [
+          90,
+          90
+         ],
+         "arm2": [
+          90,
+          90
+         ],
+         "leg1": [
+          270,
+          270
+         ],
+         "leg2": [
+          270,
+          270
+         ],
+         "x": 0,
+         "air": true,
+         "y": -0.65
+        }
+       }
+      ],
+      "steps": [
+       {
+        "caption": "Arms pull all the way to the thighs, with one dolphin kick allowed.",
+        "dur": 0.8,
+        "pose": {
+         "torso": 90,
+         "head": 90,
+         "arm1": [
+          250,
+          262
+         ],
+         "arm2": [
+          252,
+          264
+         ],
+         "leg1": [
+          256,
+          238
+         ],
+         "leg2": [
+          258,
+          241
+         ],
+         "x": 0.6,
+         "air": true,
+         "y": -0.65
+        }
+       },
+       {
+        "caption": "Glide with the arms at the sides. A second dolphin kick here would be a DQ.",
+        "dur": 0.9,
+        "pose": {
+         "torso": 90,
+         "head": 90,
+         "arm1": [
+          268,
+          270
+         ],
+         "arm2": [
+          270,
+          272
+         ],
+         "leg1": [
+          270,
+          270
+         ],
+         "leg2": [
+          270,
+          270
+         ],
+         "x": 1.3,
+         "air": true,
+         "y": -0.6
+        }
+       },
+       {
+        "caption": "Hands slide forward under the body as the heels come up.",
+        "dur": 0.6,
+        "pose": {
+         "torso": 82,
+         "head": 90,
+         "arm1": [
+          120,
+          95
+         ],
+         "arm2": [
+          122,
+          97
+         ],
+         "leg1": [
+          205,
+          330
+         ],
+         "leg2": [
+          207,
+          332
+         ],
+         "x": 1.6,
+         "air": true,
+         "y": -0.45
+        }
+       },
+       {
+        "caption": "Breaststroke kick to the surface: the head breaks before the next pull.",
+        "dur": 0.8,
+        "pose": {
+         "torso": 92,
+         "head": 96,
+         "arm1": [
+          90,
+          90
+         ],
+         "arm2": [
+          92,
+          92
+         ],
+         "leg1": [
+          262,
+          262
+         ],
+         "leg2": [
+          268,
+          268
+         ],
+         "x": 2.3,
+         "air": true,
+         "y": -0.15
+        }
+       }
+      ],
+      "notes": [
+       {
+        "x": 0.9,
+        "y": 0.18,
+        "text": "1 dolphin kick",
+        "step": 1
+       }
+      ]
+     },
+     "followups": [
+      "Why is only one dolphin kick allowed?",
+      "What's the most common breaststroke DQ?",
+      "How do officials see underwater kicks?"
+     ]
+    }
+   },
+   {
+    "id": "fifteen_m",
+    "title": "The 15-meter rule: how long you can stay under",
+    "desc": "Why the lane ropes change color and swimmers all come up there.",
+    "lesson": {
+     "text": "In freestyle, backstroke and butterfly, a swimmer's **head must break the surface by 15 meters** after the start and each turn. After that, they must stay at the surface and swim.\n\nThe rule exists because underwater dolphin kicking is faster than swimming. In the 1980s some swimmers kicked most of a length underwater, and limits were added in the 1990s. The 15 m point is marked by **colored floats on the lane ropes** and marks on the deck, so you can check it on TV.\n\n- [[swimmer]] can kick as long as they like, as long as the head is up by the mark.\n- The rule uses **15 meters even in yard pools** (about 16.4 yards) in high school and college.\n- Breaststroke has its own pullout rule instead.\n\nAt the finish, new 2026 rules let swimmers go back under for the last reach, both in World Aquatics freestyle and fly and in high school. College rules may differ.",
+     "board": {
+      "visual": "body",
+      "title": "Breakout before the mark",
+      "backdrop": "water",
+      "figures": [
+       {
+        "id": "swimmer",
+        "view": "side",
+        "facing": 1,
+        "tool": "none",
+        "x": 0,
+        "pose": {
+         "torso": 90,
+         "head": 90,
+         "arm1": [
+          90,
+          90
+         ],
+         "arm2": [
+          90,
+          90
+         ],
+         "leg1": [
+          270,
+          270
+         ],
+         "leg2": [
+          270,
+          270
+         ],
+         "x": 0,
+         "air": true,
+         "y": -0.75
+        }
+       }
+      ],
+      "steps": [
+       {
+        "caption": "Off the wall, the swimmer dolphin kicks in a streamline.",
+        "dur": 0.7,
+        "pose": {
+         "torso": 90,
+         "head": 90,
+         "arm1": [
+          90,
+          90
+         ],
+         "arm2": [
+          90,
+          90
+         ],
+         "leg1": [
+          256,
+          238
+         ],
+         "leg2": [
+          258,
+          241
+         ],
+         "x": 0.8,
+         "air": true,
+         "y": -0.7
+        }
+       },
+       {
+        "caption": "More kicks, rising toward the surface.",
+        "dur": 0.6,
+        "pose": {
+         "torso": 86,
+         "head": 90,
+         "arm1": [
+          90,
+          90
+         ],
+         "arm2": [
+          90,
+          90
+         ],
+         "leg1": [
+          282,
+          280
+         ],
+         "leg2": [
+          284,
+          282
+         ],
+         "x": 1.6,
+         "air": true,
+         "y": -0.5
+        }
+       },
+       {
+        "caption": "Head breaks the surface just before 15 m: legal.",
+        "dur": 0.8,
+        "pose": {
+         "torso": 80,
+         "head": 72,
+         "arm1": [
+          165,
+          185
+         ],
+         "arm2": [
+          60,
+          88
+         ],
+         "leg1": [
+          262,
+          268
+         ],
+         "leg2": [
+          276,
+          272
+         ],
+         "x": 2.4,
+         "air": true,
+         "y": -0.18
+        }
+       }
+      ],
+      "notes": [
+       {
+        "x": 3.3,
+        "y": 0.18,
+        "text": "15 m mark"
+       }
+      ]
+     },
+     "followups": [
+      "Why is underwater kicking faster?",
+      "What happens if you surface at 15.5 m?",
+      "How do swimmers train their underwater kick?"
+     ]
+    }
+   },
+   {
+    "id": "back_turn",
+    "title": "Backstroke turns: the legal roll to the front",
+    "desc": "When a backstroker may flip onto the stomach, and how it goes wrong.",
+    "lesson": {
+     "text": "Backstrokers can't see the wall, so they count strokes from the **flags**, which hang 5 meters (in yard pools, 5 yards) from each wall.\n\nThe turn rule: [[swimmer]] may roll onto the **front** going into the wall, but only as part of one **continuous turning action**:\n\n- After rolling past vertical, the swimmer gets **one continuous arm pull** (or both arms together) to start the flip.\n- No extra kicks or gliding on the front before the flip. Floating into the wall on the stomach is a DQ.\n- The swimmer must leave the wall **on the back**.\n\nAt the finish the rule is stricter: a swimmer must touch while still on the back. Rolling over early for the touch is a DQ.\n\nThese rules are the same in high school, college and international swimming.",
+     "board": {
+      "visual": "body",
+      "title": "A legal backstroke turn",
+      "backdrop": "water",
+      "figures": [
+       {
+        "id": "swimmer",
+        "view": "side",
+        "facing": 1,
+        "tool": "none",
+        "x": 0,
+        "pose": {
+         "torso": 90,
+         "head": 82,
+         "arm1": [
+          0,
+          0
+         ],
+         "arm2": [
+          200,
+          140
+         ],
+         "leg1": [
+          262,
+          268
+         ],
+         "leg2": [
+          276,
+          272
+         ],
+         "x": 0,
+         "air": true,
+         "y": -0.12
+        }
+       }
+      ],
+      "steps": [
+       {
+        "caption": "Flags overhead: the swimmer counts strokes to the wall.",
+        "dur": 0.8,
+        "pose": {
+         "torso": 90,
+         "head": 82,
+         "arm1": [
+          88,
+          90
+         ],
+         "arm2": [
+          268,
+          268
+         ],
+         "leg1": [
+          276,
+          272
+         ],
+         "leg2": [
+          262,
+          268
+         ],
+         "x": 0.3,
+         "air": true,
+         "y": -0.12
+        }
+       },
+       {
+        "caption": "Roll to the front with one continuous arm pull. That's the only pull allowed.",
+        "dur": 0.6,
+        "pose": {
+         "torso": 90,
+         "head": 95,
+         "arm1": [
+          165,
+          185
+         ],
+         "arm2": [
+          250,
+          260
+         ],
+         "leg1": [
+          262,
+          268
+         ],
+         "leg2": [
+          276,
+          272
+         ],
+         "x": 0.55,
+         "air": true,
+         "y": -0.12
+        }
+       },
+       {
+        "caption": "Flip right away: no glide or extra kick on the front.",
+        "dur": 0.5,
+        "pose": {
+         "torso": 200,
+         "head": 215,
+         "arm1": [
+          235,
+          200
+         ],
+         "arm2": [
+          238,
+          205
+         ],
+         "leg1": [
+          30,
+          140
+         ],
+         "leg2": [
+          33,
+          143
+         ],
+         "x": 1.15,
+         "y": -0.2,
+         "air": true
+        }
+       },
+       {
+        "caption": "Push off on the back, the way the swimmer has to leave the wall.",
+        "dur": 0.8,
+        "pose": {
+         "torso": 270,
+         "head": 275,
+         "arm1": [
+          270,
+          270
+         ],
+         "arm2": [
+          270,
+          270
+         ],
+         "leg1": [
+          90,
+          90
+         ],
+         "leg2": [
+          90,
+          90
+         ],
+         "x": 0.1,
+         "air": true,
+         "y": -0.55
+        }
+       }
+      ],
+      "notes": [
+       {
+        "x": 1.85,
+        "y": 0.18,
+        "text": "Wall"
+       },
+       {
+        "x": -0.4,
+        "y": 0.35,
+        "text": "Flags (5 m)"
+       }
+      ]
+     },
+     "followups": [
+      "How do backstrokers know where the wall is?",
+      "What's a backstroke ledge?",
+      "Why can't you finish on your front?"
+     ]
+    }
+   }
+  ]
+ }
+}

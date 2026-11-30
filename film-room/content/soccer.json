@@ -1,0 +1,7653 @@
+{
+ "sport": "soccer",
+ "topics": {
+  "basics": [
+   {
+    "id": "match_basics",
+    "title": "How a soccer match works",
+    "desc": "Eleven a side, one ball, 90 minutes: score more goals than the other team.",
+    "lesson": {
+     "text": "Two teams of **11** try to get the ball into the other team's goal. Only the **goalkeeper** may use his hands, and only inside his own **penalty area** (the big box in front of the goal). A **goal** counts when the *whole* ball crosses the goal line between the posts.\n\nMost attacks are built with passes. Here the midfielder [[LCM]] finds the winger [[LW]], who runs past the defender [[bRB]] and crosses for the striker [[ST]] to finish.\n\n**Match length** depends on the level:\n- **Pro:** two 45-minute halves on a running clock, plus **stoppage time** the referee adds for delays.\n- **College:** also 90 minutes, but the scoreboard clock counts down and stops for goals, cards and injuries instead.\n- **Youth:** shorter halves, and younger kids play 4v4, 7v7 or 9v9 on smaller fields before 11v11 at about 13.\n\nIn most league tables a win is worth 3 points and a draw 1.",
+     "board": {
+      "title": "A goal from a cross",
+      "a": "433",
+      "b": "442",
+      "view": [
+       55,
+       107
+      ],
+      "players": [
+       {
+        "id": "LCM",
+        "x": 24,
+        "y": 70
+       },
+       {
+        "id": "LW",
+        "x": 8,
+        "y": 80
+       },
+       {
+        "id": "ST",
+        "x": 34,
+        "y": 84
+       },
+       {
+        "id": "RW",
+        "x": 58,
+        "y": 82
+       },
+       {
+        "id": "RCM",
+        "x": 44,
+        "y": 72
+       },
+       {
+        "id": "DM",
+        "x": 34,
+        "y": 62
+       },
+       {
+        "id": "bRB",
+        "x": 13,
+        "y": 85
+       },
+       {
+        "id": "bRCB",
+        "x": 28,
+        "y": 89
+       },
+       {
+        "id": "bLCB",
+        "x": 40,
+        "y": 89
+       },
+       {
+        "id": "bLB",
+        "x": 55,
+        "y": 87
+       },
+       {
+        "id": "bGK",
+        "x": 34,
+        "y": 101
+       },
+       {
+        "id": "bRM",
+        "x": 16,
+        "y": 74
+       },
+       {
+        "id": "bRCM",
+        "x": 29,
+        "y": 77
+       },
+       {
+        "id": "bLCM",
+        "x": 40,
+        "y": 77
+       },
+       {
+        "id": "bLM",
+        "x": 52,
+        "y": 75
+       }
+      ],
+      "ball": {
+       "holder": "LCM"
+      },
+      "focus": [
+       "LW",
+       "ST"
+      ],
+      "steps": [
+       {
+        "caption": "The midfielder plays it wide to the winger, who has room by the touchline.",
+        "dur": 2.2,
+        "moves": [
+         {
+          "id": "LW",
+          "path": [
+           [
+            8,
+            83
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "ball": {
+         "to": "LW",
+         "at": 0.15
+        }
+       },
+       {
+        "caption": "The winger dribbles past the full-back toward the goal line.",
+        "dur": 2.2,
+        "moves": [
+         {
+          "id": "LW",
+          "path": [
+           [
+            11,
+            89
+           ],
+           [
+            14,
+            96
+           ]
+          ],
+          "kind": "dribble"
+         },
+         {
+          "id": "bRB",
+          "path": [
+           [
+            12,
+            90
+           ],
+           [
+            11,
+            93
+           ]
+          ],
+          "kind": "drop"
+         },
+         {
+          "id": "ST",
+          "path": [
+           [
+            33,
+            90
+           ],
+           [
+            33,
+            95
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "bRCB",
+          "path": [
+           [
+            30,
+            94
+           ],
+           [
+            29.5,
+            97
+           ]
+          ],
+          "kind": "drop"
+         },
+         {
+          "id": "RW",
+          "path": [
+           [
+            52,
+            90
+           ],
+           [
+            46,
+            96
+           ]
+          ],
+          "kind": "run"
+         }
+        ]
+       },
+       {
+        "caption": "He crosses low into the middle; the striker gets there first.",
+        "dur": 1.6,
+        "moves": [
+         {
+          "id": "ST",
+          "path": [
+           [
+            32,
+            97.5
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "ball": {
+         "to": "ST",
+         "at": 0.25
+        }
+       },
+       {
+        "caption": "Shot: the whole ball crosses the line between the posts. Goal.",
+        "dur": 1.6,
+        "moves": [
+         {
+          "id": "bGK",
+          "path": [
+           [
+            32.5,
+            102.5
+           ]
+          ],
+          "kind": "drop"
+         }
+        ],
+        "ball": {
+         "x": 36.5,
+         "y": 105.6,
+         "at": 0.15
+        }
+       }
+      ]
+     },
+     "followups": [
+      "What is stoppage time and who decides it?",
+      "What do numbers like 4-3-3 mean?",
+      "Why can't the keeper pick up a back-pass?"
+     ]
+    }
+   },
+   {
+    "id": "offside",
+    "title": "Offside: why the flag goes up",
+    "desc": "The rule that stops attackers from waiting next to the goal for a pass.",
+    "lesson": {
+     "text": "**Offside** stops attackers from parking themselves next to the goal. A player is offside if, **at the moment a teammate passes** to him, he is in the opponent's half and closer to their goal line than both the ball and the **second-to-last defender** (the goalkeeper is usually the last). Level counts as onside.\n\nThe key word is *moment*. Watch [[ST]]: he starts onside, level with the defenders. Just before [[RCM]] passes, the back line steps up together, so at the instant the ball is played he's beyond them. The **assistant referee** on the sideline raises the flag and the defenders get a free kick.\n\nTwo things that surprise new viewers: you **can't be offside** from a throw-in, goal kick or corner, and standing in an offside spot isn't punished unless you get involved in the play.\n\nPros use **VAR** to check tight calls on goals. In US youth soccer, 4v4 games have no offside and 7v7 games only call it past the **build-out line**.",
+     "board": {
+      "title": "Back four steps up: offside",
+      "a": "433",
+      "b": "433",
+      "view": [
+       55,
+       107
+      ],
+      "players": [
+       {
+        "id": "ST",
+        "x": 30,
+        "y": 81
+       },
+       {
+        "id": "LW",
+        "x": 8,
+        "y": 72.5
+       },
+       {
+        "id": "RW",
+        "x": 61,
+        "y": 76
+       },
+       {
+        "id": "LCM",
+        "x": 24,
+        "y": 66
+       },
+       {
+        "id": "RCM",
+        "x": 40,
+        "y": 64
+       },
+       {
+        "id": "DM",
+        "x": 34,
+        "y": 58
+       },
+       {
+        "id": "bRB",
+        "x": 12,
+        "y": 82
+       },
+       {
+        "id": "bRCB",
+        "x": 27,
+        "y": 82
+       },
+       {
+        "id": "bLCB",
+        "x": 41,
+        "y": 82
+       },
+       {
+        "id": "bLB",
+        "x": 56,
+        "y": 82
+       },
+       {
+        "id": "bGK",
+        "x": 34,
+        "y": 100
+       },
+       {
+        "id": "bDM",
+        "x": 34,
+        "y": 74
+       },
+       {
+        "id": "bRCM",
+        "x": 24,
+        "y": 72
+       },
+       {
+        "id": "bLCM",
+        "x": 45,
+        "y": 72
+       }
+      ],
+      "ball": {
+       "holder": "RCM"
+      },
+      "focus": [
+       "ST"
+      ],
+      "zones": [
+       {
+        "shape": "rect",
+        "x": 34,
+        "y": 82,
+        "w": 68,
+        "h": 0.3,
+        "label": "Last defender",
+        "team": "b",
+        "until": 1
+       },
+       {
+        "shape": "rect",
+        "x": 34,
+        "y": 78,
+        "w": 68,
+        "h": 0.3,
+        "label": "Offside line",
+        "team": "b",
+        "step": 2
+       }
+      ],
+      "notes": [
+       {
+        "x": 47,
+        "y": 86,
+        "text": "Offside",
+        "step": 3
+       }
+      ],
+      "steps": [
+       {
+        "caption": "Flat back four. The striker waits level with the last defender: onside.",
+        "dur": 2.2,
+        "moves": []
+       },
+       {
+        "caption": "The passer shapes to play it; the whole back line steps up together.",
+        "dur": 2.0,
+        "moves": [
+         {
+          "id": "bRB",
+          "path": [
+           [
+            12,
+            78
+           ]
+          ],
+          "kind": "drop"
+         },
+         {
+          "id": "bRCB",
+          "path": [
+           [
+            27,
+            78
+           ]
+          ],
+          "kind": "drop"
+         },
+         {
+          "id": "bLCB",
+          "path": [
+           [
+            41,
+            78
+           ]
+          ],
+          "kind": "drop"
+         },
+         {
+          "id": "bLB",
+          "path": [
+           [
+            56,
+            78
+           ]
+          ],
+          "kind": "drop"
+         },
+         {
+          "id": "ST",
+          "path": [
+           [
+            30.5,
+            81.5
+           ]
+          ],
+          "kind": "run"
+         }
+        ]
+       },
+       {
+        "caption": "Ball played: he was beyond the line at that moment, so the flag goes up.",
+        "dur": 2.0,
+        "moves": [
+         {
+          "id": "ST",
+          "path": [
+           [
+            32,
+            94
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "ball": {
+         "to": "ST",
+         "at": 0.05
+        }
+       }
+      ]
+     },
+     "followups": [
+      "Why is being level onside?",
+      "Can you be offside in your own half?",
+      "How does VAR draw the offside lines?"
+     ]
+    }
+   },
+   {
+    "id": "restarts",
+    "title": "Throw-ins, goal kicks and corners",
+    "desc": "When the ball goes out, the last touch decides who restarts and how.",
+    "lesson": {
+     "text": "When the **whole ball** crosses a line, play stops. The team that did **not** touch it last restarts:\n\n- Over the **touchline** (the long sideline): a **throw-in**, two hands, from behind the head, both feet on the ground.\n- Over the **goal line** (the end line), last touched by an attacker: a **goal kick** for the defending team.\n- Over the goal line, last touched by a defender: a **corner kick** from the corner flag, a real scoring chance.\n\nHere [[LW]] crosses and the defender [[bRCB]] heads it behind his own goal line. Last touch was his, so it's a corner. [[LW]] jogs to the flag and curls it in for [[ST]] at the near post.\n\nStalling now costs teams in pro and college games: a keeper who holds the ball longer than **8 seconds** gives away a corner, and in the pros, after a five-second countdown, a stalled throw-in goes to the other team and a stalled goal kick becomes a corner.",
+     "board": {
+      "title": "Headed behind: corner kick",
+      "a": "433",
+      "b": "433",
+      "view": [
+       62,
+       108
+      ],
+      "players": [
+       {
+        "id": "LW",
+        "x": 8,
+        "y": 88
+       },
+       {
+        "id": "ST",
+        "x": 33,
+        "y": 92
+       },
+       {
+        "id": "RW",
+        "x": 52,
+        "y": 90
+       },
+       {
+        "id": "LCM",
+        "x": 22,
+        "y": 80
+       },
+       {
+        "id": "RCM",
+        "x": 42,
+        "y": 80
+       },
+       {
+        "id": "bRB",
+        "x": 12,
+        "y": 92
+       },
+       {
+        "id": "bRCB",
+        "x": 27,
+        "y": 95
+       },
+       {
+        "id": "bLCB",
+        "x": 39,
+        "y": 95
+       },
+       {
+        "id": "bLB",
+        "x": 54,
+        "y": 93
+       },
+       {
+        "id": "bGK",
+        "x": 34,
+        "y": 102
+       },
+       {
+        "id": "bRCM",
+        "x": 24,
+        "y": 86
+       },
+       {
+        "id": "bLCM",
+        "x": 42,
+        "y": 86
+       }
+      ],
+      "ball": {
+       "holder": "LW"
+      },
+      "focus": [
+       "bRCB"
+      ],
+      "notes": [
+       {
+        "x": 8,
+        "y": 101,
+        "text": "Corner",
+        "step": 2
+       }
+      ],
+      "steps": [
+       {
+        "caption": "The winger crosses; the defender gets there first and heads it.",
+        "dur": 1.8,
+        "moves": [
+         {
+          "id": "bRCB",
+          "path": [
+           [
+            27,
+            97
+           ]
+          ],
+          "kind": "drop"
+         },
+         {
+          "id": "ST",
+          "path": [
+           [
+            31,
+            95
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "ball": {
+         "to": "bRCB",
+         "at": 0.35
+        }
+       },
+       {
+        "caption": "It flies over his own goal line. Last touch: defender. Corner kick.",
+        "dur": 2.2,
+        "moves": [
+         {
+          "id": "LW",
+          "path": [
+           [
+            4,
+            96
+           ],
+           [
+            1,
+            104
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "ball": {
+         "x": 21,
+         "y": 106.5,
+         "at": 0.1
+        }
+       },
+       {
+        "caption": "The ball goes to the corner arc. Attackers fill the box.",
+        "dur": 1.8,
+        "moves": [
+         {
+          "id": "ST",
+          "path": [
+           [
+            32,
+            94
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "RCM",
+          "path": [
+           [
+            38,
+            92
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "LCM",
+          "path": [
+           [
+            26,
+            90
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "ball": {
+         "to": "LW",
+         "at": 0.15
+        }
+       },
+       {
+        "caption": "The corner is curled in and the striker attacks the near post.",
+        "dur": 2.0,
+        "moves": [
+         {
+          "id": "ST",
+          "path": [
+           [
+            29,
+            98.5
+           ],
+           [
+            28,
+            101
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "bRCB",
+          "path": [
+           [
+            27.5,
+            99
+           ]
+          ],
+          "kind": "drop",
+          "delay": 0.2
+         },
+         {
+          "id": "RW",
+          "path": [
+           [
+            40,
+            99
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "ball": {
+         "to": "ST",
+         "at": 0.35
+        }
+       }
+      ]
+     },
+     "followups": [
+      "Why is a corner such a good chance?",
+      "What's a foul throw?",
+      "Can you score straight from a corner?"
+     ]
+    }
+   },
+   {
+    "id": "fouls_cards",
+    "title": "Fouls, free kicks and penalties",
+    "desc": "Trip, push or handle the ball, and the other team gets a kick.",
+    "lesson": {
+     "text": "A **foul** is tripping, kicking, pushing, holding or charging into an opponent carelessly, or handling the ball on purpose (keepers may handle only in their own penalty area). The fouled team gets a **free kick** from the spot of the foul, and opponents must stand **9.15 m (10 yards)** away.\n\nIf a defender commits that kind of foul **inside his own penalty area**, it's a **penalty kick**: one shot from the spot 11 m (12 yards) out, just the kicker against the keeper, everyone else outside the box.\n\nHere [[ST]] dribbles into the box and [[bRCB]] trips him. The referee [[REF]] points to the spot.\n\n**Cards:** a **yellow** is a caution; a second yellow or a straight **red** sends the player off, and his team plays a man short for the rest of the game. A sending-off also brings at least a one-game ban in pro and college soccer.",
+     "board": {
+      "title": "Tripped in the box: penalty",
+      "a": "433",
+      "b": "433",
+      "view": [
+       62,
+       108
+      ],
+      "players": [
+       {
+        "id": "ST",
+        "x": 34,
+        "y": 78
+       },
+       {
+        "id": "LW",
+        "x": 10,
+        "y": 82
+       },
+       {
+        "id": "RW",
+        "x": 58,
+        "y": 82
+       },
+       {
+        "id": "RCM",
+        "x": 44,
+        "y": 72
+       },
+       {
+        "id": "bRCB",
+        "x": 29,
+        "y": 87
+       },
+       {
+        "id": "bLCB",
+        "x": 40,
+        "y": 89
+       },
+       {
+        "id": "bRB",
+        "x": 14,
+        "y": 88
+       },
+       {
+        "id": "bLB",
+        "x": 55,
+        "y": 88
+       },
+       {
+        "id": "bGK",
+        "x": 34,
+        "y": 101
+       },
+       {
+        "id": "bDM",
+        "x": 40,
+        "y": 74
+       },
+       {
+        "id": "REF",
+        "x": 44,
+        "y": 78,
+        "label": "REF",
+        "team": "ref"
+       }
+      ],
+      "ball": {
+       "holder": "ST"
+      },
+      "focus": [
+       "ST",
+       "bRCB"
+      ],
+      "zones": [
+       {
+        "shape": "rect",
+        "x": 34,
+        "y": 96.75,
+        "w": 40.3,
+        "h": 16.5,
+        "label": "Penalty area",
+        "team": "b",
+        "step": 2
+       }
+      ],
+      "steps": [
+       {
+        "caption": "The striker drives at the defense and gets into the penalty area.",
+        "dur": 2.0,
+        "moves": [
+         {
+          "id": "ST",
+          "path": [
+           [
+            33,
+            84
+           ],
+           [
+            33,
+            90
+           ]
+          ],
+          "kind": "dribble"
+         },
+         {
+          "id": "bRCB",
+          "path": [
+           [
+            31,
+            89.5
+           ]
+          ],
+          "kind": "rush"
+         },
+         {
+          "id": "REF",
+          "path": [
+           [
+            42,
+            84
+           ]
+          ],
+          "kind": "run"
+         }
+        ]
+       },
+       {
+        "caption": "The defender trips him inside the box. Whistle: the referee points to the spot.",
+        "dur": 1.8,
+        "moves": [
+         {
+          "id": "ST",
+          "path": [
+           [
+            32.5,
+            91.5
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "REF",
+          "path": [
+           [
+            46,
+            84
+           ]
+          ],
+          "kind": "run"
+         }
+        ]
+       },
+       {
+        "caption": "Everyone leaves the box. It's the kicker against the keeper from 11 m.",
+        "dur": 2.2,
+        "moves": [
+         {
+          "id": "ST",
+          "path": [
+           [
+            34,
+            94
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "bRCB",
+          "path": [
+           [
+            26,
+            86
+           ]
+          ],
+          "kind": "drop"
+         },
+         {
+          "id": "bLCB",
+          "path": [
+           [
+            42,
+            86
+           ]
+          ],
+          "kind": "drop"
+         },
+         {
+          "id": "LW",
+          "path": [
+           [
+            20,
+            87
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "RW",
+          "path": [
+           [
+            48,
+            87
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "ball": {
+         "x": 34,
+         "y": 94,
+         "at": 0.6
+        }
+       },
+       {
+        "caption": "Shot to the keeper's left. Goal.",
+        "dur": 1.4,
+        "moves": [
+         {
+          "id": "bGK",
+          "path": [
+           [
+            35.5,
+            104.5
+           ]
+          ],
+          "kind": "drop"
+         }
+        ],
+        "ball": {
+         "x": 31.5,
+         "y": 105.6,
+         "at": 0.1
+        }
+       }
+      ]
+     },
+     "followups": [
+      "When is a foul a yellow card instead of a red?",
+      "What counts as handball?",
+      "Why do players stand 10 yards away?"
+     ]
+    }
+   }
+  ],
+  "read": [
+   {
+    "id": "third_man",
+    "title": "The third-man run: pass, lay-off, through ball",
+    "desc": "The dangerous runner is the one the ball isn't going to yet.",
+    "lesson": {
+     "text": "Defenders watch the ball and the player it's going to. The **third-man run** beats that habit.\n\n[[LCM]] plays into the striker [[ST]], who has come short with his back to goal. The center-back follows him and every head turns to that duel. Meanwhile the winger [[LW]] has already started his run in behind.\n\n[[ST]] doesn't try to turn. He plays a **first-time lay-off** into [[LW]]'s path. The full-back [[bRB]] was watching the ball, not the runner over his shoulder, and is beaten.\n\n**What to watch:** the third man sets off **before** the second pass. If you follow the ball you'll miss it; look for the player moving into space while the defenders' eyes are elsewhere. It shows up at every level, from a youth team's give-and-go to a pro side's rehearsed patterns around the box.",
+     "board": {
+      "title": "Third-man run down the left",
+      "a": "433",
+      "b": "433",
+      "view": [
+       50,
+       107
+      ],
+      "players": [
+       {
+        "id": "LCM",
+        "x": 24,
+        "y": 68
+       },
+       {
+        "id": "ST",
+        "x": 33,
+        "y": 82
+       },
+       {
+        "id": "LW",
+        "x": 9,
+        "y": 76
+       },
+       {
+        "id": "RW",
+        "x": 58,
+        "y": 80
+       },
+       {
+        "id": "DM",
+        "x": 34,
+        "y": 60
+       },
+       {
+        "id": "RCM",
+        "x": 44,
+        "y": 70
+       },
+       {
+        "id": "bRB",
+        "x": 14,
+        "y": 83
+       },
+       {
+        "id": "bRCB",
+        "x": 28,
+        "y": 86
+       },
+       {
+        "id": "bLCB",
+        "x": 40,
+        "y": 86
+       },
+       {
+        "id": "bLB",
+        "x": 54,
+        "y": 84
+       },
+       {
+        "id": "bGK",
+        "x": 34,
+        "y": 101
+       },
+       {
+        "id": "bDM",
+        "x": 34,
+        "y": 74
+       },
+       {
+        "id": "bRCM",
+        "x": 22,
+        "y": 74
+       },
+       {
+        "id": "bLCM",
+        "x": 45,
+        "y": 74
+       }
+      ],
+      "ball": {
+       "holder": "LCM"
+      },
+      "focus": [
+       "LW"
+      ],
+      "zones": [
+       {
+        "shape": "ellipse",
+        "x": 21,
+        "y": 91,
+        "w": 12,
+        "h": 10,
+        "label": "Space behind",
+        "team": "a",
+        "step": 2
+       }
+      ],
+      "steps": [
+       {
+        "caption": "The striker comes short; the midfielder drives the pass into his feet.",
+        "dur": 2.0,
+        "moves": [
+         {
+          "id": "ST",
+          "path": [
+           [
+            31,
+            76
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "bRCB",
+          "path": [
+           [
+            29,
+            79.5
+           ]
+          ],
+          "kind": "drop"
+         },
+         {
+          "id": "LW",
+          "path": [
+           [
+            12,
+            80
+           ]
+          ],
+          "kind": "run",
+          "delay": 0.4
+         }
+        ],
+        "ball": {
+         "to": "ST",
+         "at": 0.45
+        }
+       },
+       {
+        "caption": "Every eye is on that duel. A first-time lay-off into the winger's path.",
+        "dur": 2.0,
+        "moves": [
+         {
+          "id": "LW",
+          "path": [
+           [
+            17,
+            86
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "bRB",
+          "path": [
+           [
+            14,
+            86
+           ]
+          ],
+          "kind": "drop",
+          "delay": 0.5
+         }
+        ],
+        "ball": {
+         "to": "LW",
+         "at": 0.45
+        }
+       },
+       {
+        "caption": "Through on goal: the full-back was watching the ball and is beaten.",
+        "dur": 2.0,
+        "moves": [
+         {
+          "id": "LW",
+          "path": [
+           [
+            22,
+            92
+           ],
+           [
+            25,
+            96
+           ]
+          ],
+          "kind": "dribble"
+         },
+         {
+          "id": "bRB",
+          "path": [
+           [
+            20,
+            92
+           ]
+          ],
+          "kind": "drop"
+         },
+         {
+          "id": "bGK",
+          "path": [
+           [
+            31,
+            100
+           ]
+          ],
+          "kind": "drop"
+         }
+        ]
+       }
+      ]
+     },
+     "followups": [
+      "Why don't defenders just track the runner?",
+      "Is a one-two the same thing?",
+      "Which positions make third-man runs?"
+     ]
+    }
+   },
+   {
+    "id": "support",
+    "title": "Getting open: angles and spacing",
+    "desc": "Why coaches yell \"spread out\" and \"show for it\" from the sideline.",
+    "levels": [
+     0
+    ],
+    "lesson": {
+     "text": "The most common youth-game problem isn't skill, it's **standing in the wrong place**. Watch the players *without* the ball.\n\nHere [[LCB]] has the ball and an opponent presses him. [[LCM]] is standing right behind that presser, in his **cover shadow** (the passing lane the presser's body blocks). He's close, but he isn't open.\n\nGood movement fixes it. [[LCM]] slides a few steps sideways so there's a clear line between him and the ball, and [[LB]] holds his width by the touchline. Now the ball carrier has a **triangle**: two passing options at different angles, so one defender can't cover both.\n\nThat's what \"**show for it**\" means: get into a lane where the passer can see you. \"**Spread out**\" means don't all chase the ball; space is what makes passes possible. In 7v7 and 9v9 the field is smaller but the idea is the same.",
+     "board": {
+      "title": "Step out of the shadow",
+      "a": "433",
+      "b": "433",
+      "view": [
+       16,
+       62
+      ],
+      "players": [
+       {
+        "id": "LCB",
+        "x": 22,
+        "y": 27
+       },
+       {
+        "id": "LCM",
+        "x": 27.5,
+        "y": 38
+       },
+       {
+        "id": "LB",
+        "x": 8,
+        "y": 34
+       },
+       {
+        "id": "DM",
+        "x": 34,
+        "y": 33
+       },
+       {
+        "id": "RCB",
+        "x": 42,
+        "y": 24
+       },
+       {
+        "id": "LW",
+        "x": 8,
+        "y": 52
+       },
+       {
+        "id": "bST",
+        "x": 31,
+        "y": 38
+       },
+       {
+        "id": "bRW",
+        "x": 14,
+        "y": 46
+       },
+       {
+        "id": "bLCM",
+        "x": 40,
+        "y": 50
+       },
+       {
+        "id": "bRCM",
+        "x": 26,
+        "y": 52
+       }
+      ],
+      "ball": {
+       "holder": "LCB"
+      },
+      "focus": [
+       "LCM"
+      ],
+      "zones": [
+       {
+        "shape": "ellipse",
+        "x": 26.5,
+        "y": 36,
+        "w": 5,
+        "h": 8,
+        "label": "Cover shadow",
+        "team": "b",
+        "until": 2
+       }
+      ],
+      "steps": [
+       {
+        "caption": "Pressed. The midfielder is right behind the presser: close, but not open.",
+        "dur": 2.0,
+        "moves": [
+         {
+          "id": "bST",
+          "path": [
+           [
+            25,
+            31
+           ]
+          ],
+          "kind": "rush"
+         }
+        ]
+       },
+       {
+        "caption": "He slides sideways out of the shadow; the full-back holds his width.",
+        "dur": 2.0,
+        "moves": [
+         {
+          "id": "LCM",
+          "path": [
+           [
+            21,
+            38
+           ],
+           [
+            16,
+            38
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "LB",
+          "path": [
+           [
+            5,
+            36
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "bRW",
+          "path": [
+           [
+            9,
+            44
+           ]
+          ],
+          "kind": "drop"
+         }
+        ]
+       },
+       {
+        "caption": "Now there's a clear lane. Pass, and he receives facing forward.",
+        "dur": 1.8,
+        "moves": [
+         {
+          "id": "LCM",
+          "path": [
+           [
+            15,
+            41
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "ball": {
+         "to": "LCM",
+         "at": 0.1
+        }
+       },
+       {
+        "caption": "One defender can't cover both options. The ball goes forward to the winger.",
+        "dur": 1.8,
+        "moves": [
+         {
+          "id": "LW",
+          "path": [
+           [
+            9,
+            55
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "ball": {
+         "to": "LW",
+         "at": 0.3
+        }
+       }
+      ]
+     },
+     "followups": [
+      "What's a passing triangle?",
+      "Why do young players bunch around the ball?",
+      "How do pros use cover shadows to press?"
+     ]
+    }
+   },
+   {
+    "id": "playout",
+    "title": "Playing out from the keeper",
+    "desc": "Short passes from the back instead of booting it, and why it pays off.",
+    "levels": [
+     0
+    ],
+    "lesson": {
+     "text": "Plenty of youth coaches ask their team to **play out from the back**: start attacks with short passes from the goalkeeper instead of kicking it as far as possible. It can look risky, but there's a plan.\n\nOn a goal kick, the two center-backs [[LCB]] and [[RCB]] **split wide** to the edges of the penalty area, and the midfielder [[DM]] drops into the middle. That stretches the opponents: one forward [[bST]] can't press three players.\n\n[[GK]] passes to the free side. When the forward chases, [[LCB]] passes forward to [[LCM]] and the team is out, with the ball under control instead of a 50-50 header.\n\nIn US youth 7v7 (under 10), the **build-out line** makes this easier: opponents must back off until the keeper plays the ball, and keepers can't punt. In 9v9 and 11v11 the press is allowed straight away, so the spacing matters more.",
+     "board": {
+      "title": "Goal kick: split and play out",
+      "a": "433",
+      "b": "433",
+      "view": [
+       -3,
+       50
+      ],
+      "players": [
+       {
+        "id": "GK",
+        "x": 34,
+        "y": 4
+       },
+       {
+        "id": "LCB",
+        "x": 28,
+        "y": 9
+       },
+       {
+        "id": "RCB",
+        "x": 40,
+        "y": 9
+       },
+       {
+        "id": "DM",
+        "x": 34,
+        "y": 22
+       },
+       {
+        "id": "LB",
+        "x": 8,
+        "y": 24
+       },
+       {
+        "id": "RB",
+        "x": 60,
+        "y": 24
+       },
+       {
+        "id": "LCM",
+        "x": 22,
+        "y": 32
+       },
+       {
+        "id": "RCM",
+        "x": 46,
+        "y": 32
+       },
+       {
+        "id": "bST",
+        "x": 34,
+        "y": 28
+       },
+       {
+        "id": "bRW",
+        "x": 16,
+        "y": 28
+       },
+       {
+        "id": "bLW",
+        "x": 52,
+        "y": 28
+       },
+       {
+        "id": "bRCM",
+        "x": 26,
+        "y": 40
+       },
+       {
+        "id": "bLCM",
+        "x": 42,
+        "y": 40
+       }
+      ],
+      "ball": {
+       "holder": "GK"
+      },
+      "focus": [
+       "LCB",
+       "RCB",
+       "DM"
+      ],
+      "steps": [
+       {
+        "caption": "Goal kick. The center-backs split to the edges of the box; the 6 drops in.",
+        "dur": 2.2,
+        "moves": [
+         {
+          "id": "LCB",
+          "path": [
+           [
+            18,
+            11
+           ],
+           [
+            14,
+            13
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "RCB",
+          "path": [
+           [
+            50,
+            11
+           ],
+           [
+            54,
+            13
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "DM",
+          "path": [
+           [
+            34,
+            19
+           ]
+          ],
+          "kind": "drop"
+         },
+         {
+          "id": "bST",
+          "path": [
+           [
+            30,
+            22
+           ]
+          ],
+          "kind": "run"
+         }
+        ]
+       },
+       {
+        "caption": "One forward can't cover three. The keeper passes to the free center-back.",
+        "dur": 2.0,
+        "moves": [
+         {
+          "id": "bST",
+          "path": [
+           [
+            22,
+            14
+           ]
+          ],
+          "kind": "rush",
+          "delay": 0.3
+         },
+         {
+          "id": "bRW",
+          "path": [
+           [
+            14,
+            22
+           ]
+          ],
+          "kind": "rush",
+          "delay": 0.3
+         }
+        ],
+        "ball": {
+         "to": "LCB",
+         "at": 0.1
+        }
+       },
+       {
+        "caption": "He's pressed, so he plays forward to the midfielder checking in.",
+        "dur": 1.8,
+        "moves": [
+         {
+          "id": "LCM",
+          "path": [
+           [
+            17,
+            27
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "bRCM",
+          "path": [
+           [
+            22,
+            34
+           ]
+          ],
+          "kind": "rush"
+         }
+        ],
+        "ball": {
+         "to": "LCM",
+         "at": 0.35
+        }
+       },
+       {
+        "caption": "Out of pressure with the ball under control. Now attack.",
+        "dur": 2.0,
+        "moves": [
+         {
+          "id": "LCM",
+          "path": [
+           [
+            14,
+            34
+           ],
+           [
+            12,
+            40
+           ]
+          ],
+          "kind": "dribble"
+         },
+         {
+          "id": "LB",
+          "path": [
+           [
+            6,
+            36
+           ]
+          ],
+          "kind": "run"
+         }
+        ]
+       }
+      ]
+     },
+     "followups": [
+      "What happens if they lose it near their own goal?",
+      "What's the build-out line?",
+      "When should a youth team just kick it long?"
+     ]
+    }
+   },
+   {
+    "id": "counter",
+    "title": "The counterattack: win it and go",
+    "desc": "Win it, go forward fast, and hit them before their defense gets back.",
+    "lesson": {
+     "text": "The most dangerous moment in soccer is the few seconds after a team **wins the ball**. The other side had players pushed forward to attack, so their shape is stretched and there's space behind them.\n\nHere [[DM]] intercepts near his own box. His first look is **forward**: a pass into [[ST]], who lays it wide to [[RW]] sprinting into the space the attacking full-back left.\n\nNow it's three attackers against two retreating center-backs. [[RW]] carries it until [[bLCB]] has to come to him, then squares it to [[ST]].\n\n**What to watch:** count the passes. Good counters need two or three, all forward, before the defense recovers. A sideways pass or a slow touch lets the defenders get back, and the chance is gone. In youth games it's often one fast player dribbling the length of the field; at college and pro level it's rehearsed: runners go wide, the striker goes through the middle.",
+     "board": {
+      "title": "Counter: three passes to goal",
+      "a": "433",
+      "b": "433",
+      "view": [
+       24,
+       107
+      ],
+      "players": [
+       {
+        "id": "DM",
+        "x": 34,
+        "y": 32
+       },
+       {
+        "id": "ST",
+        "x": 34,
+        "y": 50
+       },
+       {
+        "id": "LW",
+        "x": 12,
+        "y": 47
+       },
+       {
+        "id": "RW",
+        "x": 56,
+        "y": 47
+       },
+       {
+        "id": "LCB",
+        "x": 25,
+        "y": 20
+       },
+       {
+        "id": "RCB",
+        "x": 43,
+        "y": 20
+       },
+       {
+        "id": "bLCB",
+        "x": 40,
+        "y": 60
+       },
+       {
+        "id": "bRCB",
+        "x": 28,
+        "y": 60
+       },
+       {
+        "id": "bLB",
+        "x": 58,
+        "y": 38
+       },
+       {
+        "id": "bRB",
+        "x": 10,
+        "y": 38
+       },
+       {
+        "id": "bDM",
+        "x": 36,
+        "y": 42
+       },
+       {
+        "id": "bGK",
+        "x": 34,
+        "y": 100
+       },
+       {
+        "id": "bST",
+        "x": 30,
+        "y": 24
+       },
+       {
+        "id": "bLW",
+        "x": 56,
+        "y": 30
+       }
+      ],
+      "ball": {
+       "holder": "DM"
+      },
+      "focus": [
+       "DM",
+       "RW",
+       "ST"
+      ],
+      "steps": [
+       {
+        "caption": "Won it. The first look is forward: straight into the striker's feet.",
+        "dur": 2.0,
+        "moves": [
+         {
+          "id": "ST",
+          "path": [
+           [
+            34,
+            52
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "LW",
+          "path": [
+           [
+            13,
+            58
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "RW",
+          "path": [
+           [
+            56,
+            58
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "bLB",
+          "path": [
+           [
+            58,
+            44
+           ]
+          ],
+          "kind": "drop"
+         },
+         {
+          "id": "bRB",
+          "path": [
+           [
+            11,
+            44
+           ]
+          ],
+          "kind": "drop"
+         },
+         {
+          "id": "bDM",
+          "path": [
+           [
+            35,
+            47
+           ]
+          ],
+          "kind": "drop"
+         }
+        ],
+        "ball": {
+         "to": "ST",
+         "at": 0.15
+        }
+       },
+       {
+        "caption": "First-time pass wide into the space the full-back left.",
+        "dur": 2.2,
+        "moves": [
+         {
+          "id": "RW",
+          "path": [
+           [
+            57,
+            70
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "ST",
+          "path": [
+           [
+            35,
+            68
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "LW",
+          "path": [
+           [
+            15,
+            72
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "bLCB",
+          "path": [
+           [
+            42,
+            70
+           ]
+          ],
+          "kind": "drop"
+         },
+         {
+          "id": "bRCB",
+          "path": [
+           [
+            29,
+            72
+           ]
+          ],
+          "kind": "drop"
+         },
+         {
+          "id": "bLB",
+          "path": [
+           [
+            58,
+            54
+           ]
+          ],
+          "kind": "drop"
+         }
+        ],
+        "ball": {
+         "to": "RW",
+         "at": 0.2
+        }
+       },
+       {
+        "caption": "Three against two. He carries until the center-back has to come to him.",
+        "dur": 2.6,
+        "moves": [
+         {
+          "id": "RW",
+          "path": [
+           [
+            54,
+            78
+           ],
+           [
+            50,
+            84
+           ]
+          ],
+          "kind": "dribble"
+         },
+         {
+          "id": "bLCB",
+          "path": [
+           [
+            46,
+            82
+           ]
+          ],
+          "kind": "rush"
+         },
+         {
+          "id": "ST",
+          "path": [
+           [
+            36,
+            80
+           ],
+           [
+            35,
+            88
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "bRCB",
+          "path": [
+           [
+            31,
+            84
+           ],
+           [
+            30,
+            89
+           ]
+          ],
+          "kind": "drop"
+         },
+         {
+          "id": "LW",
+          "path": [
+           [
+            18,
+            86
+           ]
+          ],
+          "kind": "run"
+         }
+        ]
+       },
+       {
+        "caption": "Square pass across the box: a tap-in for the striker.",
+        "dur": 1.6,
+        "moves": [
+         {
+          "id": "ST",
+          "path": [
+           [
+            35,
+            95
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "bGK",
+          "path": [
+           [
+            37,
+            101
+           ]
+          ],
+          "kind": "drop"
+         }
+        ],
+        "ball": {
+         "to": "ST",
+         "at": 0.2
+        }
+       }
+      ]
+     },
+     "followups": [
+      "How do teams stop a counter early?",
+      "Why do some teams foul to stop counters?",
+      "What's counter-pressing?"
+     ]
+    }
+   },
+   {
+    "id": "press",
+    "title": "High press: trapping the full-back",
+    "desc": "Trigger, curved run, trap: how teams win the ball near the other goal.",
+    "levels": [
+     1,
+     2
+    ],
+    "lesson": {
+     "text": "A **high press** tries to win the ball near the opponent's goal. It waits for a **trigger**, here the keeper's short pass to a center-back.\n\nThe striker ([[ST]]) doesn't run straight at the ball; he **curves** his run so his body blocks the pass back to the keeper. That pushes the ball wide to the full-back ([[bRB]]), where the touchline works as an extra defender. The winger ([[LW]]) jumps him, the midfielder ([[LCM]]) locks onto the nearest pass inside, and the full-back ([[LB]]) steps up to cut out the ball down the line.\n\nWatch the whole unit move on the trigger, not one player. If only the striker goes, the press is just running. College teams with deep benches often press hard for long stretches; pro teams pick their moments and drop into a mid-block when the trigger isn't there.",
+     "board": {
+      "title": "High press: trap the full-back",
+      "a": "433",
+      "b": "433",
+      "view": [
+       38,
+       107
+      ],
+      "players": [
+       {
+        "id": "ST",
+        "x": 34,
+        "y": 86
+       },
+       {
+        "id": "LW",
+        "x": 15,
+        "y": 82
+       },
+       {
+        "id": "RW",
+        "x": 53,
+        "y": 82
+       },
+       {
+        "id": "LCM",
+        "x": 25,
+        "y": 72
+       },
+       {
+        "id": "RCM",
+        "x": 43,
+        "y": 72
+       },
+       {
+        "id": "DM",
+        "x": 34,
+        "y": 62
+       },
+       {
+        "id": "LB",
+        "x": 11,
+        "y": 60
+       },
+       {
+        "id": "RB",
+        "x": 57,
+        "y": 60
+       },
+       {
+        "id": "LCB",
+        "x": 27,
+        "y": 50
+       },
+       {
+        "id": "RCB",
+        "x": 41,
+        "y": 50
+       },
+       {
+        "id": "GK",
+        "x": 34,
+        "y": 22
+       },
+       {
+        "id": "bRB",
+        "x": 7,
+        "y": 74
+       },
+       {
+        "id": "bLB",
+        "x": 61,
+        "y": 74
+       }
+      ],
+      "ball": {
+       "holder": "bGK"
+      },
+      "focus": [
+       "ST"
+      ],
+      "zones": [
+       {
+        "shape": "rect",
+        "x": 11,
+        "y": 73,
+        "w": 18,
+        "h": 16,
+        "label": "Trap",
+        "team": "a",
+        "step": 2
+       }
+      ],
+      "steps": [
+       {
+        "caption": "Trigger: the keeper plays it short to the center-back. Go.",
+        "dur": 2.2,
+        "moves": [
+         {
+          "id": "ST",
+          "path": [
+           [
+            31,
+            90
+           ],
+           [
+            28.5,
+            89.5
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "LW",
+          "path": [
+           [
+            12,
+            79
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "LCM",
+          "path": [
+           [
+            23,
+            68
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "ball": {
+         "to": "bRCB",
+         "at": 0.05
+        }
+       },
+       {
+        "caption": "The striker's curved run blocks the pass back. The only option is wide.",
+        "dur": 2.2,
+        "moves": [
+         {
+          "id": "ST",
+          "path": [
+           [
+            27,
+            87.6
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "LW",
+          "path": [
+           [
+            9.8,
+            77.2
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "LCM",
+          "path": [
+           [
+            20.5,
+            66.5
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "LB",
+          "path": [
+           [
+            9,
+            58
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "ball": {
+         "to": "bRB",
+         "at": 0.2
+        }
+       },
+       {
+        "caption": "Trapped on the touchline: the forced ball down the line gets cut out.",
+        "dur": 2.0,
+        "moves": [
+         {
+          "id": "LB",
+          "path": [
+           [
+            9,
+            55.5
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "bRW",
+          "path": [
+           [
+            8,
+            51
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "ball": {
+         "to": "LB",
+         "at": 0.15
+        }
+       }
+      ]
+     },
+     "followups": [
+      "What are the most common pressing triggers?",
+      "How does a team beat a high press?",
+      "Why does the striker curve his run?"
+     ]
+    }
+   },
+   {
+    "id": "second_balls",
+    "title": "Long balls and winning the second ball",
+    "desc": "Why midfielders crowd around the striker when the keeper kicks long.",
+    "levels": [
+     1
+    ],
+    "lesson": {
+     "text": "Many college teams play more **directly** than pros: the keeper or a center-back hits it long toward a big **target striker**. The header itself is often a coin flip. What decides the play is the **second ball**, the loose ball that drops after the header.\n\nWatch the midfielders, not the header. As the kick goes up, [[LCM]] and [[RCM]] **squeeze** in around [[ST]] so they're closer to where it will land than the opponents are. [[ST]] doesn't need to win it cleanly; a flick in their direction is enough.\n\nWhen [[LCM]] picks it up, the other team's back line has just stepped up to contest the header and is facing its own goal, so one quick pass in behind for [[LW]] is on.\n\nTeams that play this way are betting they'll win more of those scrambles than they lose. If the opponents' midfield is faster to the drop, the long ball just gives the ball away.",
+     "board": {
+      "title": "Long kick: win the drop",
+      "a": "433",
+      "b": "433",
+      "view": [
+       40,
+       100
+      ],
+      "players": [
+       {
+        "id": "ST",
+        "x": 33,
+        "y": 66
+       },
+       {
+        "id": "LCM",
+        "x": 25,
+        "y": 56
+       },
+       {
+        "id": "RCM",
+        "x": 41,
+        "y": 56
+       },
+       {
+        "id": "LW",
+        "x": 10,
+        "y": 66
+       },
+       {
+        "id": "RW",
+        "x": 58,
+        "y": 66
+       },
+       {
+        "id": "DM",
+        "x": 34,
+        "y": 48
+       },
+       {
+        "id": "bRCB",
+        "x": 30,
+        "y": 70
+       },
+       {
+        "id": "bLCB",
+        "x": 39,
+        "y": 70
+       },
+       {
+        "id": "bLB",
+        "x": 56,
+        "y": 72
+       },
+       {
+        "id": "bDM",
+        "x": 34,
+        "y": 60
+       },
+       {
+        "id": "bRCM",
+        "x": 22,
+        "y": 62
+       },
+       {
+        "id": "bLCM",
+        "x": 46,
+        "y": 62
+       },
+       {
+        "id": "bRB",
+        "x": 14,
+        "y": 76
+       }
+      ],
+      "ball": {
+       "x": 34,
+       "y": 10
+      },
+      "focus": [
+       "LCM",
+       "RCM"
+      ],
+      "zones": [
+       {
+        "shape": "ellipse",
+        "x": 31,
+        "y": 64,
+        "w": 18,
+        "h": 12,
+        "label": "Drop zone",
+        "team": "a",
+        "step": 1,
+        "until": 2
+       }
+      ],
+      "steps": [
+       {
+        "caption": "The keeper goes long toward the target striker. Midfielders squeeze in.",
+        "dur": 2.2,
+        "moves": [
+         {
+          "id": "LCM",
+          "path": [
+           [
+            28,
+            61
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "RCM",
+          "path": [
+           [
+            39,
+            61
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "bRCB",
+          "path": [
+           [
+            31.5,
+            68.5
+           ]
+          ],
+          "kind": "rush"
+         },
+         {
+          "id": "bDM",
+          "path": [
+           [
+            34,
+            63
+           ]
+          ],
+          "kind": "drop"
+         }
+        ],
+        "ball": {
+         "x": 33,
+         "y": 66,
+         "at": 0.6
+        }
+       },
+       {
+        "caption": "He can't win it cleanly, but flicks it toward his own midfielder.",
+        "dur": 1.6,
+        "moves": [
+         {
+          "id": "LCM",
+          "path": [
+           [
+            27,
+            64
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "bRCM",
+          "path": [
+           [
+            23,
+            64
+           ]
+          ],
+          "kind": "rush"
+         },
+         {
+          "id": "LW",
+          "path": [
+           [
+            12,
+            72
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "ball": {
+         "x": 27,
+         "y": 65,
+         "at": 0.2
+        }
+       },
+       {
+        "caption": "Second ball won. Their back line is facing its own goal: ball in behind.",
+        "dur": 2.2,
+        "moves": [
+         {
+          "id": "LW",
+          "path": [
+           [
+            16,
+            80
+           ],
+           [
+            20,
+            86
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "bRB",
+          "path": [
+           [
+            17,
+            84
+           ]
+          ],
+          "kind": "drop",
+          "delay": 0.3
+         },
+         {
+          "id": "ST",
+          "path": [
+           [
+            31,
+            74
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "ball": {
+         "to": "LW",
+         "at": 0.3
+        }
+       }
+      ]
+     },
+     "followups": [
+      "Why do some coaches prefer the long ball?",
+      "What makes a good second-ball winner?",
+      "How do you defend a target striker?"
+     ]
+    }
+   },
+   {
+    "id": "rest_defense",
+    "title": "Rest defense: who stays back when they attack",
+    "desc": "The players left behind the ball are what stop the counterattack.",
+    "levels": [
+     2
+    ],
+    "lesson": {
+     "text": "When a top side attacks, a 4-3-3 often becomes a **3-2-5**: five players across the front and a base of five behind the ball. That base is the **rest defense**, and it decides whether losing the ball is a nuisance or a disaster.\n\nHere the left-back [[LB]] has stepped inside next to the No. 6 [[DM]], with [[LCB]], [[RCB]] and [[RB]] behind them. When the ball is lost, [[DM]] and [[LB]] jump the first pass immediately (the **counter-press**), and the opponent's hopeful ball forward runs into three defenders against one striker.\n\n**What to watch:** before a chance is created, glance at the halfway line. Count who is back and whether they're close to the opponent's forwards. If a team gets caught on the break repeatedly, the problem usually started there, not with the player who lost the ball.",
+     "board": {
+      "title": "3-2 base behind the attack",
+      "a": "433",
+      "b": "442",
+      "view": [
+       44,
+       107
+      ],
+      "players": [
+       {
+        "id": "LB",
+        "x": 12,
+        "y": 62
+       },
+       {
+        "id": "DM",
+        "x": 34,
+        "y": 60
+       },
+       {
+        "id": "LCB",
+        "x": 26,
+        "y": 54
+       },
+       {
+        "id": "RCB",
+        "x": 42,
+        "y": 54
+       },
+       {
+        "id": "RB",
+        "x": 55,
+        "y": 58
+       },
+       {
+        "id": "LCM",
+        "x": 24,
+        "y": 76
+       },
+       {
+        "id": "RCM",
+        "x": 44,
+        "y": 78
+       },
+       {
+        "id": "LW",
+        "x": 6,
+        "y": 84
+       },
+       {
+        "id": "ST",
+        "x": 34,
+        "y": 88
+       },
+       {
+        "id": "RW",
+        "x": 62,
+        "y": 84
+       },
+       {
+        "id": "GK",
+        "x": 34,
+        "y": 30
+       },
+       {
+        "id": "bRB",
+        "x": 11,
+        "y": 90
+       },
+       {
+        "id": "bRCB",
+        "x": 28,
+        "y": 92
+       },
+       {
+        "id": "bLCB",
+        "x": 40,
+        "y": 92
+       },
+       {
+        "id": "bLB",
+        "x": 56,
+        "y": 90
+       },
+       {
+        "id": "bRM",
+        "x": 15,
+        "y": 82
+       },
+       {
+        "id": "bRCM",
+        "x": 28,
+        "y": 84
+       },
+       {
+        "id": "bLCM",
+        "x": 41,
+        "y": 82
+       },
+       {
+        "id": "bLM",
+        "x": 54,
+        "y": 83
+       },
+       {
+        "id": "bRS",
+        "x": 26,
+        "y": 68
+       },
+       {
+        "id": "bLS",
+        "x": 44,
+        "y": 68
+       }
+      ],
+      "ball": {
+       "holder": "RCM"
+      },
+      "focus": [
+       "DM",
+       "LB"
+      ],
+      "zones": [
+       {
+        "shape": "rect",
+        "x": 39,
+        "y": 58,
+        "w": 34,
+        "h": 14,
+        "label": "Rest defense",
+        "team": "a",
+        "step": 1
+       }
+      ],
+      "steps": [
+       {
+        "caption": "Attacking shape: five across the front, a 3-2 base behind the ball.",
+        "dur": 2.2,
+        "moves": [
+         {
+          "id": "LB",
+          "path": [
+           [
+            18,
+            62
+           ],
+           [
+            26,
+            63
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "LCM",
+          "path": [
+           [
+            22,
+            82
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "DM",
+          "path": [
+           [
+            36,
+            62
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "RB",
+          "path": [
+           [
+            52,
+            56
+           ]
+          ],
+          "kind": "run"
+         }
+        ]
+       },
+       {
+        "caption": "Ball lost. The two midfielders jump the first pass right away.",
+        "dur": 2.0,
+        "moves": [
+         {
+          "id": "DM",
+          "path": [
+           [
+            39,
+            72
+           ]
+          ],
+          "kind": "rush"
+         },
+         {
+          "id": "LB",
+          "path": [
+           [
+            31,
+            72
+           ]
+          ],
+          "kind": "rush"
+         },
+         {
+          "id": "bLCM",
+          "path": [
+           [
+            40,
+            77
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "ball": {
+         "to": "bLCM",
+         "at": 0.1
+        }
+       },
+       {
+        "caption": "Rushed, he hits it long to the striker: three defenders against one.",
+        "dur": 2.0,
+        "moves": [
+         {
+          "id": "bLS",
+          "path": [
+           [
+            38,
+            62
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "RCB",
+          "path": [
+           [
+            39,
+            59
+           ]
+          ],
+          "kind": "rush"
+         },
+         {
+          "id": "LCB",
+          "path": [
+           [
+            32,
+            57
+           ]
+          ],
+          "kind": "drop"
+         },
+         {
+          "id": "RB",
+          "path": [
+           [
+            50,
+            56
+           ]
+          ],
+          "kind": "drop"
+         }
+        ],
+        "ball": {
+         "to": "RCB",
+         "at": 0.45
+        }
+       }
+      ]
+     },
+     "followups": [
+      "What's the difference between 3-2 and 2-3 rest defense?",
+      "Why do full-backs invert?",
+      "What is counter-pressing?"
+     ]
+    }
+   }
+  ],
+  "roles": [
+   {
+    "id": "positions_7v7",
+    "title": "Youth 7v7: who plays where in a 2-3-1",
+    "desc": "A keeper, two defenders, three midfielders and one striker.",
+    "levels": [
+     0
+    ],
+    "lesson": {
+     "text": "US youth teams play **7v7** at under-9 and under-10, usually in a **2-3-1**: a goalkeeper, two defenders, three midfielders and one striker. (Some coaches use a 3-2-1 instead.)\n\n- **Defenders** ([[LCB]], [[RCB]]): stay between the ball and your goal, but split wide when your own keeper has it so he can pass to you.\n- **Midfielders** ([[LCM]], [[DM]], [[RCM]]): the busiest players. The outside two run the sidelines; the middle one connects defense to attack.\n- **Striker** ([[ST]]): stays high to stretch the defense and give the team a forward target.\n\nThe big idea is **shape**: in attack the team spreads out to make the field big; when the ball is lost everyone gets back **behind the ball** to make it small. Most good youth coaches also rotate kids through every position, so don't read too much into where your child plays at 9.",
+     "board": {
+      "title": "7v7 in a 2-3-1",
+      "a": "433",
+      "b": "433",
+      "view": [
+       -3,
+       70
+      ],
+      "players": [
+       {
+        "id": "GK",
+        "x": 34,
+        "y": 4
+       },
+       {
+        "id": "LCB",
+        "x": 25,
+        "y": 16
+       },
+       {
+        "id": "RCB",
+        "x": 43,
+        "y": 16
+       },
+       {
+        "id": "LCM",
+        "x": 14,
+        "y": 30
+       },
+       {
+        "id": "DM",
+        "x": 34,
+        "y": 27
+       },
+       {
+        "id": "RCM",
+        "x": 54,
+        "y": 30
+       },
+       {
+        "id": "ST",
+        "x": 34,
+        "y": 44
+       },
+       {
+        "id": "bST",
+        "x": 38,
+        "y": 36
+       },
+       {
+        "id": "bLCM",
+        "x": 52,
+        "y": 44
+       },
+       {
+        "id": "bDM",
+        "x": 34,
+        "y": 50
+       },
+       {
+        "id": "bRCM",
+        "x": 16,
+        "y": 44
+       },
+       {
+        "id": "bLCB",
+        "x": 42,
+        "y": 58
+       },
+       {
+        "id": "bRCB",
+        "x": 26,
+        "y": 58
+       }
+      ],
+      "ball": {
+       "holder": "GK"
+      },
+      "remove": [
+       "LB",
+       "RB",
+       "LW",
+       "RW",
+       "bLB",
+       "bRB",
+       "bLW",
+       "bRW",
+       "bGK"
+      ],
+      "steps": [
+       {
+        "caption": "Keeper has it: the defenders split wide so he can roll it out.",
+        "dur": 2.2,
+        "moves": [
+         {
+          "id": "LCB",
+          "path": [
+           [
+            14,
+            12
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "RCB",
+          "path": [
+           [
+            54,
+            12
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "ball": {
+         "to": "LCB",
+         "at": 0.8
+        }
+       },
+       {
+        "caption": "Attack: wide midfielders run the sidelines; the striker stays high.",
+        "dur": 2.4,
+        "moves": [
+         {
+          "id": "LCM",
+          "path": [
+           [
+            8,
+            42
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "RCM",
+          "path": [
+           [
+            60,
+            42
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "DM",
+          "path": [
+           [
+            32,
+            34
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "ST",
+          "path": [
+           [
+            36,
+            54
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "LCB",
+          "path": [
+           [
+            16,
+            22
+           ]
+          ],
+          "kind": "dribble"
+         }
+        ],
+        "ball": {
+         "to": "LCM",
+         "at": 0.7
+        }
+       },
+       {
+        "caption": "Ball lost: everyone sprints back behind the ball and the field gets small.",
+        "dur": 2.4,
+        "moves": [
+         {
+          "id": "LCM",
+          "path": [
+           [
+            14,
+            30
+           ]
+          ],
+          "kind": "drop"
+         },
+         {
+          "id": "RCM",
+          "path": [
+           [
+            50,
+            28
+           ]
+          ],
+          "kind": "drop"
+         },
+         {
+          "id": "DM",
+          "path": [
+           [
+            32,
+            24
+           ]
+          ],
+          "kind": "drop"
+         },
+         {
+          "id": "ST",
+          "path": [
+           [
+            34,
+            38
+           ]
+          ],
+          "kind": "drop"
+         },
+         {
+          "id": "LCB",
+          "path": [
+           [
+            24,
+            15
+           ]
+          ],
+          "kind": "drop"
+         },
+         {
+          "id": "RCB",
+          "path": [
+           [
+            42,
+            14
+           ]
+          ],
+          "kind": "drop"
+         },
+         {
+          "id": "bRCM",
+          "path": [
+           [
+            14,
+            38
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "ball": {
+         "to": "bRCM",
+         "at": 0.1
+        }
+       }
+      ]
+     },
+     "followups": [
+      "Should young kids play one position or rotate?",
+      "What changes in 9v9?",
+      "Why does the striker stay so high?"
+     ]
+    }
+   },
+   {
+    "id": "dm_six",
+    "title": "The No. 6: shielding the back four",
+    "desc": "The holding midfielder sits in front of the defense and guards the middle.",
+    "lesson": {
+     "text": "The **No. 6** (holding or defensive midfielder) is the player who sits just in front of the center-backs. On TV he's easy to overlook because his best work is passes that never happen.\n\nHis main job is to protect the space **between the lines** (between the opponent's midfield and his own defense), where playmakers like [[bAM]] want to receive and turn. Watch [[DM]]: he reads the pass before it's played, shuffles across, and steps in front of it.\n\nOnce he wins it, he's also often the first passer forward, here to [[RCM]] while the opponent's midfield is still upfield.\n\nWith the ball, the 6 drops between or beside the center-backs to help build attacks, and when a full-back goes forward he covers the gap. In youth 7v7 the middle midfielder of a 2-3-1 does a simpler version of the same job.",
+     "board": {
+      "title": "The 6 cuts out the pass",
+      "a": "433",
+      "b": "4231",
+      "view": [
+       16,
+       72
+      ],
+      "players": [
+       {
+        "id": "DM",
+        "x": 34,
+        "y": 37
+       },
+       {
+        "id": "LCM",
+        "x": 24,
+        "y": 47
+       },
+       {
+        "id": "RCM",
+        "x": 44,
+        "y": 47
+       },
+       {
+        "id": "LCB",
+        "x": 27,
+        "y": 24
+       },
+       {
+        "id": "RCB",
+        "x": 41,
+        "y": 24
+       },
+       {
+        "id": "LB",
+        "x": 10,
+        "y": 28
+       },
+       {
+        "id": "RB",
+        "x": 58,
+        "y": 28
+       },
+       {
+        "id": "bRDM",
+        "x": 30,
+        "y": 60
+       },
+       {
+        "id": "bAM",
+        "x": 38,
+        "y": 42
+       },
+       {
+        "id": "bST",
+        "x": 34,
+        "y": 29
+       },
+       {
+        "id": "bLW",
+        "x": 54,
+        "y": 46
+       },
+       {
+        "id": "bRW",
+        "x": 12,
+        "y": 44
+       },
+       {
+        "id": "bLDM",
+        "x": 42,
+        "y": 62
+       }
+      ],
+      "ball": {
+       "holder": "bRDM"
+      },
+      "focus": [
+       "DM"
+      ],
+      "zones": [
+       {
+        "shape": "rect",
+        "x": 34,
+        "y": 34,
+        "w": 34,
+        "h": 12,
+        "label": "Between the lines",
+        "team": "b",
+        "until": 2
+       }
+      ],
+      "steps": [
+       {
+        "caption": "The playmaker drifts into space between the lines, calling for it.",
+        "dur": 1.8,
+        "moves": [
+         {
+          "id": "bAM",
+          "path": [
+           [
+            40,
+            38
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "DM",
+          "path": [
+           [
+            36,
+            40
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "bRDM",
+          "path": [
+           [
+            30,
+            58
+           ]
+          ],
+          "kind": "dribble"
+         }
+        ]
+       },
+       {
+        "caption": "The 6 reads it, steps in front of the pass and intercepts.",
+        "dur": 1.8,
+        "moves": [
+         {
+          "id": "DM",
+          "path": [
+           [
+            38,
+            43
+           ]
+          ],
+          "kind": "rush"
+         }
+        ],
+        "ball": {
+         "to": "DM",
+         "at": 0.35
+        }
+       },
+       {
+        "caption": "Won it. One pass forward while their midfield is still upfield.",
+        "dur": 2.0,
+        "moves": [
+         {
+          "id": "RCM",
+          "path": [
+           [
+            48,
+            54
+           ],
+           [
+            50,
+            60
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "bLDM",
+          "path": [
+           [
+            46,
+            58
+           ]
+          ],
+          "kind": "drop"
+         }
+        ],
+        "ball": {
+         "to": "RCM",
+         "at": 0.3
+        }
+       }
+      ]
+     },
+     "followups": [
+      "Why is the 6 called a 6?",
+      "What's the difference between a 6 and an 8?",
+      "Can a team play with two 6s?"
+     ]
+    }
+   },
+   {
+    "id": "winger",
+    "title": "Wingers: go outside or cut inside",
+    "desc": "Left-footers on the right, right-footers on the left: why wingers swap sides.",
+    "levels": [
+     0,
+     1
+    ],
+    "lesson": {
+     "text": "A **winger** plays near the touchline and attacks one defender, the opposing full-back, one-on-one.\n\nThere are two types:\n- A **traditional winger** plays on the same side as his strong foot (a left-footer on the left). He goes **outside**, down the line, and crosses.\n- An **inverted winger** plays on the opposite side (a right-footer on the left). He **cuts inside** onto his strong foot to shoot or slip a pass.\n\nHere [[LW]] is right-footed. He shows the ball outside, [[bRB]] turns his hips to protect the line, and that's the cue to cut back inside and curl a shot toward the far post.\n\nThe full-back's problem: guard the line and get beaten inside, or guard inside and allow the cross. When the full-back [[LB]] overlaps outside, that choice gets even harder.",
+     "board": {
+      "title": "Inverted winger cuts inside",
+      "a": "433",
+      "b": "433",
+      "view": [
+       56,
+       107
+      ],
+      "players": [
+       {
+        "id": "LW",
+        "x": 9,
+        "y": 76
+       },
+       {
+        "id": "LB",
+        "x": 10,
+        "y": 64
+       },
+       {
+        "id": "ST",
+        "x": 34,
+        "y": 86
+       },
+       {
+        "id": "LCM",
+        "x": 24,
+        "y": 72
+       },
+       {
+        "id": "RW",
+        "x": 58,
+        "y": 84
+       },
+       {
+        "id": "bRB",
+        "x": 13,
+        "y": 82
+       },
+       {
+        "id": "bRCB",
+        "x": 28,
+        "y": 89
+       },
+       {
+        "id": "bLCB",
+        "x": 40,
+        "y": 89
+       },
+       {
+        "id": "bLB",
+        "x": 54,
+        "y": 88
+       },
+       {
+        "id": "bGK",
+        "x": 34,
+        "y": 101
+       },
+       {
+        "id": "bRCM",
+        "x": 24,
+        "y": 79
+       },
+       {
+        "id": "bRM",
+        "x": 16,
+        "y": 72,
+        "team": "b",
+        "label": "RM"
+       }
+      ],
+      "ball": {
+       "holder": "LW"
+      },
+      "focus": [
+       "LW",
+       "bRB"
+      ],
+      "steps": [
+       {
+        "caption": "One-on-one with the full-back. The winger shows the ball outside.",
+        "dur": 1.8,
+        "moves": [
+         {
+          "id": "LW",
+          "path": [
+           [
+            8,
+            80
+           ]
+          ],
+          "kind": "dribble"
+         },
+         {
+          "id": "bRB",
+          "path": [
+           [
+            10.5,
+            83.5
+           ]
+          ],
+          "kind": "drop"
+         },
+         {
+          "id": "LB",
+          "path": [
+           [
+            7,
+            72
+           ]
+          ],
+          "kind": "run"
+         }
+        ]
+       },
+       {
+        "caption": "The defender turns his hips to guard the line. Cut back inside.",
+        "dur": 1.6,
+        "moves": [
+         {
+          "id": "LW",
+          "path": [
+           [
+            12,
+            83
+           ],
+           [
+            18,
+            84
+           ]
+          ],
+          "kind": "dribble"
+         },
+         {
+          "id": "bRB",
+          "path": [
+           [
+            11,
+            85.5
+           ]
+          ],
+          "kind": "drop"
+         }
+        ]
+       },
+       {
+        "caption": "Onto his strong right foot, with room to shoot.",
+        "dur": 1.4,
+        "moves": [
+         {
+          "id": "LW",
+          "path": [
+           [
+            22,
+            86
+           ]
+          ],
+          "kind": "dribble"
+         },
+         {
+          "id": "bRCM",
+          "path": [
+           [
+            24,
+            82.5
+           ]
+          ],
+          "kind": "rush"
+         },
+         {
+          "id": "bRCB",
+          "path": [
+           [
+            27,
+            88.5
+           ]
+          ],
+          "kind": "drop"
+         }
+        ]
+       },
+       {
+        "caption": "He curls it toward the far post, away from the keeper.",
+        "dur": 1.4,
+        "moves": [
+         {
+          "id": "bGK",
+          "path": [
+           [
+            35,
+            102
+           ]
+          ],
+          "kind": "drop"
+         }
+        ],
+        "ball": {
+         "x": 37,
+         "y": 105.6,
+         "at": 0.1
+        }
+       }
+      ],
+      "remove": [
+       "bRW"
+      ]
+     },
+     "followups": [
+      "Why did teams start playing wingers on the wrong side?",
+      "How should a full-back defend an inverted winger?",
+      "What's a wide forward?"
+     ]
+    }
+   },
+   {
+    "id": "keeper",
+    "title": "The keeper as sweeper and first passer",
+    "desc": "Where the keeper stands tells you how high the defense is playing.",
+    "lesson": {
+     "text": "A modern goalkeeper is three players in one: **shot-stopper**, **sweeper** and **first passer**.\n\nWhen his defense plays high up the field, there's a huge space behind it. So [[GK]] stands well off his line, sometimes near the edge of his box, ready to sprint out and deal with balls over the top. Here [[bST]] races onto a long pass, but [[GK]] gets there first, outside his area, so he has to use his feet like a defender.\n\n**Rules to know:** a keeper may only handle the ball inside his own penalty area, and he can't pick up a ball a teammate deliberately **kicks** back to him (the other team gets an indirect free kick). Hold it in your hands longer than **8 seconds** and the opponents get a corner, in pro and college games.\n\nIn US youth 7v7, keepers aren't allowed to punt; they throw, roll or pass it out.",
+     "board": {
+      "title": "Sweeper keeper clears",
+      "a": "433",
+      "b": "433",
+      "view": [
+       -3,
+       56
+      ],
+      "players": [
+       {
+        "id": "GK",
+        "x": 34,
+        "y": 16
+       },
+       {
+        "id": "LCB",
+        "x": 26,
+        "y": 36
+       },
+       {
+        "id": "RCB",
+        "x": 42,
+        "y": 36
+       },
+       {
+        "id": "LB",
+        "x": 10,
+        "y": 40
+       },
+       {
+        "id": "RB",
+        "x": 58,
+        "y": 40
+       },
+       {
+        "id": "DM",
+        "x": 34,
+        "y": 46
+       },
+       {
+        "id": "bST",
+        "x": 36,
+        "y": 40
+       },
+       {
+        "id": "bLCM",
+        "x": 44,
+        "y": 54
+       },
+       {
+        "id": "bRW",
+        "x": 14,
+        "y": 46
+       }
+      ],
+      "ball": {
+       "holder": "bLCM"
+      },
+      "focus": [
+       "GK"
+      ],
+      "zones": [
+       {
+        "shape": "rect",
+        "x": 34,
+        "y": 8.25,
+        "w": 40.3,
+        "h": 16.5,
+        "label": "Hands allowed",
+        "team": "a"
+       }
+      ],
+      "steps": [
+       {
+        "caption": "High line. The keeper is off his line, near the edge of the box.",
+        "dur": 1.6,
+        "moves": [
+         {
+          "id": "GK",
+          "path": [
+           [
+            34,
+            18
+           ]
+          ],
+          "kind": "drop"
+         },
+         {
+          "id": "bST",
+          "path": [
+           [
+            37,
+            38
+           ]
+          ],
+          "kind": "run"
+         }
+        ]
+       },
+       {
+        "caption": "A ball over the top for the striker racing in behind.",
+        "dur": 2.0,
+        "moves": [
+         {
+          "id": "bST",
+          "path": [
+           [
+            36,
+            31
+           ],
+           [
+            35,
+            26
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "RCB",
+          "path": [
+           [
+            39,
+            30
+           ]
+          ],
+          "kind": "drop"
+         },
+         {
+          "id": "GK",
+          "path": [
+           [
+            34,
+            21
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "ball": {
+         "x": 34,
+         "y": 22,
+         "at": 0.4
+        }
+       },
+       {
+        "caption": "The keeper gets there first, outside his box, so he uses his feet.",
+        "dur": 1.6,
+        "moves": [
+         {
+          "id": "GK",
+          "path": [
+           [
+            34,
+            24
+           ]
+          ],
+          "kind": "rush"
+         },
+         {
+          "id": "bST",
+          "path": [
+           [
+            35.5,
+            27.5
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "ball": {
+         "to": "LB",
+         "at": 0.6
+        }
+       }
+      ]
+     },
+     "followups": [
+      "Why can't keepers pick up back-passes?",
+      "What makes a keeper good with his feet?",
+      "When should the keeper stay on his line?"
+     ]
+    }
+   },
+   {
+    "id": "cb_pair",
+    "title": "Center-backs: one steps up, one covers",
+    "desc": "The pair works like a hinge: never both charging at the same ball.",
+    "levels": [
+     1
+    ],
+    "lesson": {
+     "text": "Two center-backs work as a **hinge**. When the ball goes into a striker who has dropped short, one defender **steps** to stay tight and stop him turning; the other **drops** and tucks in diagonally behind to **cover** the space he left.\n\nWatch [[RCB]] follow [[bRS]] toward midfield while [[LCB]] slides across behind him. When [[bRS]] lays it off and [[bLS]] spins in behind, the space is already taken: [[LCB]] wins the through ball.\n\nThe mistake to look for is both center-backs stepping at the same time, or neither. If they both go, one pass beats the whole line. If neither goes, the striker turns and runs at them.\n\nCollege center-backs face a lot of long balls and physical strikers, so the step-and-cover rhythm and communication (\"step!\", \"I've got cover!\") are drilled constantly.",
+     "board": {
+      "title": "Step and cover",
+      "a": "433",
+      "b": "442",
+      "view": [
+       10,
+       62
+      ],
+      "players": [
+       {
+        "id": "LCB",
+        "x": 27,
+        "y": 24
+       },
+       {
+        "id": "RCB",
+        "x": 40,
+        "y": 24
+       },
+       {
+        "id": "LB",
+        "x": 11,
+        "y": 27
+       },
+       {
+        "id": "RB",
+        "x": 57,
+        "y": 27
+       },
+       {
+        "id": "DM",
+        "x": 34,
+        "y": 34
+       },
+       {
+        "id": "GK",
+        "x": 34,
+        "y": 6
+       },
+       {
+        "id": "bRS",
+        "x": 40,
+        "y": 34
+       },
+       {
+        "id": "bLS",
+        "x": 29,
+        "y": 30
+       },
+       {
+        "id": "LW",
+        "x": 12,
+        "y": 54
+       },
+       {
+        "id": "RW",
+        "x": 56,
+        "y": 54
+       },
+       {
+        "id": "bRCM",
+        "x": 36,
+        "y": 50
+       },
+       {
+        "id": "bLCM",
+        "x": 44,
+        "y": 48
+       }
+      ],
+      "ball": {
+       "holder": "bRCM"
+      },
+      "focus": [
+       "RCB",
+       "LCB"
+      ],
+      "steps": [
+       {
+        "caption": "The striker drops short. One center-back steps with him; the other covers.",
+        "dur": 2.0,
+        "moves": [
+         {
+          "id": "bRS",
+          "path": [
+           [
+            40,
+            40
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "RCB",
+          "path": [
+           [
+            40,
+            36
+           ]
+          ],
+          "kind": "rush"
+         },
+         {
+          "id": "LCB",
+          "path": [
+           [
+            33,
+            23
+           ]
+          ],
+          "kind": "drop"
+         },
+         {
+          "id": "RB",
+          "path": [
+           [
+            52,
+            25
+           ]
+          ],
+          "kind": "drop"
+         }
+        ],
+        "ball": {
+         "to": "bRS",
+         "at": 0.6
+        }
+       },
+       {
+        "caption": "He lays it off; his partner spins into the space behind the stepper.",
+        "dur": 2.0,
+        "moves": [
+         {
+          "id": "bLS",
+          "path": [
+           [
+            35,
+            28
+           ],
+           [
+            40,
+            22
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "LCB",
+          "path": [
+           [
+            37,
+            21
+           ]
+          ],
+          "kind": "drop"
+         }
+        ],
+        "ball": {
+         "to": "bRCM",
+         "at": 0.2
+        }
+       },
+       {
+        "caption": "Through ball. The covering center-back is already there.",
+        "dur": 1.8,
+        "moves": [
+         {
+          "id": "LCB",
+          "path": [
+           [
+            40,
+            18
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "bLS",
+          "path": [
+           [
+            42,
+            19
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "ball": {
+         "to": "LCB",
+         "at": 0.4
+        }
+       }
+      ]
+     },
+     "followups": [
+      "Who decides which center-back steps?",
+      "Why do teams play left- and right-footed CBs?",
+      "What's a back three?"
+     ]
+    }
+   },
+   {
+    "id": "inverted_fb",
+    "title": "The inverted full-back: stepping into midfield",
+    "desc": "Why a full-back ends up next to the No. 6 when his team has the ball.",
+    "levels": [
+     2
+    ],
+    "lesson": {
+     "text": "On paper it's a back four. With the ball, many pro teams turn it into a **back three** by sending one full-back **inside** into midfield. That's an **inverted full-back**.\n\nHere [[RB]] leaves the touchline and steps in beside the No. 6 [[DM]]. That does three things:\n- Two players in the middle make it hard for the opponent to press [[DM]].\n- The winger [[RW]] now owns the whole right flank and can stay wide.\n- If the ball is lost, [[RB]] is already in the middle to stop a counter.\n\nThe press gets confused: does the opposing winger [[bLW]] follow [[RB]] inside or stay out wide? Here he hesitates, [[RB]] receives on the half-turn, and plays the ball out to [[RW]], isolated one-on-one.\n\n**What to watch:** the shape when a team has goal kicks or slow build-up. A 4-3-3 that looks like a 3-2-5 is usually doing this.",
+     "board": {
+      "title": "Right-back steps inside",
+      "a": "433",
+      "b": "433",
+      "view": [
+       8,
+       72
+      ],
+      "players": [
+       {
+        "id": "GK",
+        "x": 34,
+        "y": 6
+       },
+       {
+        "id": "LCB",
+        "x": 22,
+        "y": 20
+       },
+       {
+        "id": "RCB",
+        "x": 46,
+        "y": 20
+       },
+       {
+        "id": "LB",
+        "x": 8,
+        "y": 26
+       },
+       {
+        "id": "RB",
+        "x": 58,
+        "y": 28
+       },
+       {
+        "id": "DM",
+        "x": 34,
+        "y": 33
+       },
+       {
+        "id": "LCM",
+        "x": 24,
+        "y": 50
+       },
+       {
+        "id": "RCM",
+        "x": 44,
+        "y": 50
+       },
+       {
+        "id": "RW",
+        "x": 62,
+        "y": 52
+       },
+       {
+        "id": "bLW",
+        "x": 54,
+        "y": 40
+       },
+       {
+        "id": "bST",
+        "x": 34,
+        "y": 38
+       },
+       {
+        "id": "bRW",
+        "x": 14,
+        "y": 38
+       },
+       {
+        "id": "bLCM",
+        "x": 42,
+        "y": 48
+       },
+       {
+        "id": "bRCM",
+        "x": 26,
+        "y": 48
+       },
+       {
+        "id": "bLB",
+        "x": 58,
+        "y": 64
+       }
+      ],
+      "ball": {
+       "holder": "RCB"
+      },
+      "focus": [
+       "RB"
+      ],
+      "steps": [
+       {
+        "caption": "With the ball, the right-back leaves the touchline and steps inside.",
+        "dur": 2.2,
+        "moves": [
+         {
+          "id": "RB",
+          "path": [
+           [
+            52,
+            30
+           ],
+           [
+            44,
+            34
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "LB",
+          "path": [
+           [
+            8,
+            24
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "LCB",
+          "path": [
+           [
+            26,
+            18
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "RW",
+          "path": [
+           [
+            63,
+            56
+           ]
+          ],
+          "kind": "run"
+         }
+        ]
+       },
+       {
+        "caption": "The opposing winger hesitates: follow him inside or stay wide?",
+        "dur": 2.0,
+        "moves": [
+         {
+          "id": "bLW",
+          "path": [
+           [
+            50,
+            34
+           ]
+          ],
+          "kind": "rush"
+         },
+         {
+          "id": "bST",
+          "path": [
+           [
+            37,
+            30
+           ]
+          ],
+          "kind": "rush"
+         }
+        ],
+        "ball": {
+         "to": "RB",
+         "at": 0.6
+        }
+       },
+       {
+        "caption": "He receives on the half-turn and finds the winger alone out wide.",
+        "dur": 2.0,
+        "moves": [
+         {
+          "id": "RW",
+          "path": [
+           [
+            63,
+            60
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "bLB",
+          "path": [
+           [
+            60,
+            66
+           ]
+          ],
+          "kind": "drop"
+         }
+        ],
+        "ball": {
+         "to": "RW",
+         "at": 0.3
+        }
+       }
+      ]
+     },
+     "followups": [
+      "Inverted or overlapping full-back: which is better?",
+      "Which positions does a 3-2-5 need?",
+      "What's a box midfield?"
+     ]
+    }
+   },
+   {
+    "id": "false9",
+    "title": "The false 9: the striker who drops deep",
+    "desc": "The center-backs must choose: follow him into midfield or let him turn.",
+    "levels": [
+     2
+    ],
+    "lesson": {
+     "text": "A **false 9** is a center forward who doesn't stay up against the center-backs. He **drops into midfield** to get the ball, and that hands the defense a dilemma.\n\nIf the center-back [[bLCB]] **follows** [[ST]], he leaves a hole in the back line. If he **stays**, [[ST]] receives in space, turns and runs at the defense.\n\nHere the center-back follows. [[ST]] gets the ball from [[DM]] with his back to goal, and the wingers [[LW]] and [[RW]] are already running diagonally **inside** into the gap. One pass and [[RW]] is through.\n\n**What to watch:** the striker's starting spot. If a team's No. 9 keeps showing up beside the midfielders, look at the space behind him. A false 9 only works when the wingers are willing to sprint into the box; without those runs he's just an extra midfielder.",
+     "board": {
+      "title": "False 9 drags the CB out",
+      "a": "433",
+      "b": "433",
+      "view": [
+       48,
+       107
+      ],
+      "players": [
+       {
+        "id": "ST",
+        "x": 34,
+        "y": 84
+       },
+       {
+        "id": "LW",
+        "x": 8,
+        "y": 82
+       },
+       {
+        "id": "RW",
+        "x": 60,
+        "y": 82
+       },
+       {
+        "id": "DM",
+        "x": 34,
+        "y": 62
+       },
+       {
+        "id": "LCM",
+        "x": 24,
+        "y": 72
+       },
+       {
+        "id": "RCM",
+        "x": 44,
+        "y": 72
+       },
+       {
+        "id": "bRB",
+        "x": 12,
+        "y": 86
+       },
+       {
+        "id": "bRCB",
+        "x": 28,
+        "y": 88
+       },
+       {
+        "id": "bLCB",
+        "x": 39,
+        "y": 88
+       },
+       {
+        "id": "bLB",
+        "x": 56,
+        "y": 86
+       },
+       {
+        "id": "bGK",
+        "x": 34,
+        "y": 101
+       },
+       {
+        "id": "bDM",
+        "x": 29,
+        "y": 75
+       },
+       {
+        "id": "bRCM",
+        "x": 20,
+        "y": 78
+       },
+       {
+        "id": "bLCM",
+        "x": 46,
+        "y": 78
+       }
+      ],
+      "ball": {
+       "holder": "DM"
+      },
+      "focus": [
+       "ST",
+       "bLCB"
+      ],
+      "zones": [
+       {
+        "shape": "ellipse",
+        "x": 41,
+        "y": 89,
+        "w": 12,
+        "h": 10,
+        "label": "Gap",
+        "team": "a",
+        "step": 2
+       }
+      ],
+      "steps": [
+       {
+        "caption": "The 9 drops into midfield. The center-back follows him out.",
+        "dur": 2.0,
+        "moves": [
+         {
+          "id": "ST",
+          "path": [
+           [
+            35,
+            78
+           ],
+           [
+            36,
+            72
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "bLCB",
+          "path": [
+           [
+            37,
+            82
+           ],
+           [
+            37.5,
+            76
+           ]
+          ],
+          "kind": "rush"
+         }
+        ]
+       },
+       {
+        "caption": "He gets the ball; the wingers sprint inside into the hole.",
+        "dur": 2.2,
+        "moves": [
+         {
+          "id": "RW",
+          "path": [
+           [
+            54,
+            86
+           ],
+           [
+            46,
+            90
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "LW",
+          "path": [
+           [
+            14,
+            86
+           ],
+           [
+            22,
+            90
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "bLB",
+          "path": [
+           [
+            52,
+            88
+           ]
+          ],
+          "kind": "drop"
+         },
+         {
+          "id": "bRCB",
+          "path": [
+           [
+            30,
+            89
+           ]
+          ],
+          "kind": "drop"
+         }
+        ],
+        "ball": {
+         "to": "ST",
+         "at": 0.2
+        }
+       },
+       {
+        "caption": "One pass into the space the center-back left, and the winger is through.",
+        "dur": 1.8,
+        "moves": [
+         {
+          "id": "RW",
+          "path": [
+           [
+            41,
+            95
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "bGK",
+          "path": [
+           [
+            35,
+            99
+           ]
+          ],
+          "kind": "drop"
+         }
+        ],
+        "ball": {
+         "to": "RW",
+         "at": 0.35
+        }
+       }
+      ]
+     },
+     "followups": [
+      "How do defenses stop a false 9?",
+      "What's the difference between a false 9 and a 10?",
+      "Why don't more teams play one?"
+     ]
+    }
+   }
+  ],
+  "strategy": [
+   {
+    "id": "overlap",
+    "title": "The overlapping full-back",
+    "desc": "Winger tucks in, full-back flies past on the outside, cross.",
+    "lesson": {
+     "text": "An **overlap** creates a 2-v-1 on the wing. The winger ([[LW]]) drifts inside with or without the ball, and the defending full-back ([[bRB]]) follows him. That leaves the touchline empty.\n\nThe full-back ([[LB]]) sprints around the outside into that space. If the opposing wide midfielder ([[bRM]]) doesn't track the run all the way back, the overlapping player is free to cross while runners attack the near post, the penalty spot and the back post.\n\n**What to watch:** the defender's choice. If [[bRB]] stays wide for the overlap instead, the winger has room inside to shoot or pass. Pro teams also run the **underlap**, where the full-back or a midfielder bursts through the gap *inside* the winger instead of around him.",
+     "board": {
+      "title": "Overlap down the left",
+      "a": "433",
+      "b": "442",
+      "view": [
+       48,
+       107
+      ],
+      "players": [
+       {
+        "id": "GK",
+        "x": 34,
+        "y": 20
+       },
+       {
+        "id": "LB",
+        "x": 12,
+        "y": 64
+       },
+       {
+        "id": "LCB",
+        "x": 24,
+        "y": 55
+       },
+       {
+        "id": "RCB",
+        "x": 44,
+        "y": 55
+       },
+       {
+        "id": "RB",
+        "x": 56,
+        "y": 64
+       },
+       {
+        "id": "DM",
+        "x": 34,
+        "y": 62
+       },
+       {
+        "id": "LCM",
+        "x": 22,
+        "y": 72
+       },
+       {
+        "id": "RCM",
+        "x": 46,
+        "y": 74
+       },
+       {
+        "id": "LW",
+        "x": 8,
+        "y": 82
+       },
+       {
+        "id": "ST",
+        "x": 34,
+        "y": 86
+       },
+       {
+        "id": "RW",
+        "x": 60,
+        "y": 82
+       },
+       {
+        "id": "bGK",
+        "x": 34,
+        "y": 101
+       },
+       {
+        "id": "bRB",
+        "x": 12,
+        "y": 86
+       },
+       {
+        "id": "bRCB",
+        "x": 27,
+        "y": 89
+       },
+       {
+        "id": "bLCB",
+        "x": 41,
+        "y": 89
+       },
+       {
+        "id": "bLB",
+        "x": 56,
+        "y": 86
+       },
+       {
+        "id": "bRM",
+        "x": 14,
+        "y": 75
+       },
+       {
+        "id": "bRCM",
+        "x": 28,
+        "y": 77
+       },
+       {
+        "id": "bLCM",
+        "x": 40,
+        "y": 77
+       },
+       {
+        "id": "bLM",
+        "x": 54,
+        "y": 75
+       },
+       {
+        "id": "bRS",
+        "x": 30,
+        "y": 62
+       },
+       {
+        "id": "bLS",
+        "x": 40,
+        "y": 64
+       }
+      ],
+      "ball": {
+       "holder": "LCM"
+      },
+      "focus": [
+       "LB"
+      ],
+      "zones": [
+       {
+        "shape": "ellipse",
+        "x": 7,
+        "y": 90,
+        "w": 11,
+        "h": 12,
+        "label": "Space",
+        "team": "a",
+        "step": 2
+       }
+      ],
+      "steps": [
+       {
+        "caption": "The winger drifts inside and drags the full-back with him.",
+        "dur": 2.0,
+        "moves": [
+         {
+          "id": "LW",
+          "path": [
+           [
+            14,
+            84
+           ],
+           [
+            19,
+            85
+           ]
+          ],
+          "kind": "route"
+         },
+         {
+          "id": "bRB",
+          "path": [
+           [
+            15,
+            87.5
+           ],
+           [
+            19.5,
+            88
+           ]
+          ],
+          "kind": "drop"
+         }
+        ]
+       },
+       {
+        "caption": "The full-back overlaps into the space the winger left.",
+        "dur": 3.0,
+        "moves": [
+         {
+          "id": "LB",
+          "path": [
+           [
+            8,
+            74
+           ],
+           [
+            6,
+            90
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "bRM",
+          "path": [
+           [
+            11,
+            82
+           ]
+          ],
+          "kind": "drop"
+         }
+        ],
+        "ball": {
+         "to": "LB",
+         "at": 0.55
+        }
+       },
+       {
+        "caption": "Cross: runners attack the near post, the spot and the back post.",
+        "dur": 2.0,
+        "moves": [
+         {
+          "id": "ST",
+          "path": [
+           [
+            33,
+            97
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "RW",
+          "path": [
+           [
+            48,
+            95
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "LW",
+          "path": [
+           [
+            24,
+            96
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "bRCB",
+          "path": [
+           [
+            30,
+            96
+           ]
+          ],
+          "kind": "drop"
+         },
+         {
+          "id": "bLCB",
+          "path": [
+           [
+            40,
+            96
+           ]
+          ],
+          "kind": "drop"
+         }
+        ],
+        "ball": {
+         "to": "ST",
+         "at": 0.3
+        }
+       }
+      ]
+     },
+     "followups": [
+      "What's an underlap?",
+      "How should the defending winger handle an overlap?",
+      "Why do full-backs get so tired?"
+     ]
+    }
+   },
+   {
+    "id": "corners",
+    "title": "Corners: zonal vs. man-marking",
+    "desc": "Defenders guard spaces, players, or both. Watch who blocks whom.",
+    "lesson": {
+     "text": "On a **corner**, the defending team chooses how to mark:\n- **Zonal:** players guard spaces, usually a line along the six-yard box, and attack any ball that comes into their area.\n- **Man-marking:** each defender follows one attacker.\n- Most teams mix the two, like here: [[bRCB]], [[bDM]] and [[bLCB]] hold zones while others mark runners.\n\nAttackers counter with **blocks** (legal screens, as long as they don't hold or push). Watch [[ST]] step across a marker so [[RCB]] can run free to the near post, where the inswinging ball from [[LW]] arrives.\n\nCorners matter more than casual viewers think: a well-drilled routine is one of the cheapest ways to score. **Youth note:** US Soccer bans deliberate heading for players 10 and under, so young teams play corners short or low; heading starts to matter from 11 up.",
+     "board": {
+      "title": "Corner: block for the near post",
+      "a": "433",
+      "b": "433",
+      "view": [
+       72,
+       108
+      ],
+      "players": [
+       {
+        "id": "LW",
+        "x": 0.5,
+        "y": 104.5
+       },
+       {
+        "id": "ST",
+        "x": 32,
+        "y": 92
+       },
+       {
+        "id": "RCB",
+        "x": 36,
+        "y": 91
+       },
+       {
+        "id": "LCB",
+        "x": 40,
+        "y": 93
+       },
+       {
+        "id": "RCM",
+        "x": 28,
+        "y": 90
+       },
+       {
+        "id": "RW",
+        "x": 46,
+        "y": 96
+       },
+       {
+        "id": "LCM",
+        "x": 18,
+        "y": 86
+       },
+       {
+        "id": "bGK",
+        "x": 34,
+        "y": 104
+       },
+       {
+        "id": "bRCB",
+        "x": 28,
+        "y": 99.5
+       },
+       {
+        "id": "bDM",
+        "x": 34,
+        "y": 99.5
+       },
+       {
+        "id": "bLCB",
+        "x": 40,
+        "y": 99.5
+       },
+       {
+        "id": "bRB",
+        "x": 33,
+        "y": 94.5
+       },
+       {
+        "id": "bLB",
+        "x": 38,
+        "y": 89
+       },
+       {
+        "id": "bRCM",
+        "x": 26,
+        "y": 93
+       },
+       {
+        "id": "bLCM",
+        "x": 43,
+        "y": 95
+       },
+       {
+        "id": "bRW",
+        "x": 14,
+        "y": 92
+       }
+      ],
+      "ball": {
+       "holder": "LW"
+      },
+      "focus": [
+       "ST",
+       "RCB"
+      ],
+      "steps": [
+       {
+        "caption": "Three zonal defenders hold the six-yard line; the rest mark runners.",
+        "dur": 1.8,
+        "moves": [
+         {
+          "id": "bRB",
+          "path": [
+           [
+            34,
+            93.5
+           ]
+          ],
+          "kind": "drop"
+         },
+         {
+          "id": "bLB",
+          "path": [
+           [
+            38.5,
+            89.5
+           ]
+          ],
+          "kind": "drop"
+         }
+        ]
+       },
+       {
+        "caption": "The runners go. The striker steps across a marker: a legal block.",
+        "dur": 1.8,
+        "moves": [
+         {
+          "id": "ST",
+          "path": [
+           [
+            36.5,
+            93.2
+           ]
+          ],
+          "kind": "screen"
+         },
+         {
+          "id": "RCB",
+          "path": [
+           [
+            33,
+            96
+           ],
+           [
+            30,
+            98
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "bLB",
+          "path": [
+           [
+            39,
+            91.5
+           ]
+          ],
+          "kind": "drop"
+         },
+         {
+          "id": "LCB",
+          "path": [
+           [
+            38,
+            97
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "RCM",
+          "path": [
+           [
+            25,
+            96
+           ]
+          ],
+          "kind": "run"
+         }
+        ]
+       },
+       {
+        "caption": "Inswinging ball to the near post. Free header.",
+        "dur": 1.8,
+        "moves": [
+         {
+          "id": "RCB",
+          "path": [
+           [
+            28.5,
+            101
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "bRCB",
+          "path": [
+           [
+            26,
+            100.5
+           ]
+          ],
+          "kind": "drop"
+         },
+         {
+          "id": "bGK",
+          "path": [
+           [
+            31,
+            103.5
+           ]
+          ],
+          "kind": "drop"
+         }
+        ],
+        "ball": {
+         "to": "RCB",
+         "at": 0.45
+        }
+       },
+       {
+        "caption": "Flicked on toward the far post. Goal.",
+        "dur": 1.2,
+        "moves": [],
+        "ball": {
+         "x": 36.5,
+         "y": 105.6,
+         "at": 0.2
+        }
+       }
+      ]
+     },
+     "followups": [
+      "Why do some keepers hate zonal marking?",
+      "What's an inswinger vs. an outswinger?",
+      "Why do teams play corners short?"
+     ]
+    }
+   },
+   {
+    "id": "switch",
+    "title": "Switching play to the open side",
+    "desc": "When one side is crowded, a long pass across finds a teammate alone.",
+    "levels": [
+     0
+    ],
+    "lesson": {
+     "text": "Defenses slide toward the ball. When everyone crowds one side, the **far side** of the field is wide open. **Switching play** means moving the ball there quickly, before the defense can slide back.\n\nHere the ball is stuck on the left with [[LB]] surrounded. Instead of forcing it, he passes back to [[DM]], who has space in the middle. One long pass across to [[RB]] and he's attacking with room to run, while the opponents chase across the field.\n\n**What to watch:** the player on the far touchline. If he stays wide even when the ball is far away, he's waiting for the switch. Young teams often all drift toward the ball, so there's nobody to switch to. A coach shouting \"stay wide!\" is setting this up.\n\nA backward pass that leads to a switch isn't negative play; it's often the quickest way forward.",
+     "board": {
+      "title": "Crowded left, switch right",
+      "a": "433",
+      "b": "433",
+      "view": [
+       20,
+       80
+      ],
+      "players": [
+       {
+        "id": "LB",
+        "x": 7,
+        "y": 48
+       },
+       {
+        "id": "LCM",
+        "x": 18,
+        "y": 52
+       },
+       {
+        "id": "LW",
+        "x": 10,
+        "y": 60
+       },
+       {
+        "id": "DM",
+        "x": 28,
+        "y": 42
+       },
+       {
+        "id": "RCM",
+        "x": 38,
+        "y": 52
+       },
+       {
+        "id": "RB",
+        "x": 60,
+        "y": 44
+       },
+       {
+        "id": "RW",
+        "x": 58,
+        "y": 62
+       },
+       {
+        "id": "ST",
+        "x": 30,
+        "y": 64
+       },
+       {
+        "id": "LCB",
+        "x": 22,
+        "y": 32
+       },
+       {
+        "id": "RCB",
+        "x": 40,
+        "y": 32
+       },
+       {
+        "id": "bRW",
+        "x": 9,
+        "y": 52
+       },
+       {
+        "id": "bRCM",
+        "x": 18,
+        "y": 57
+       },
+       {
+        "id": "bRB",
+        "x": 12,
+        "y": 64
+       },
+       {
+        "id": "bDM",
+        "x": 24,
+        "y": 60
+       },
+       {
+        "id": "bST",
+        "x": 22,
+        "y": 46
+       },
+       {
+        "id": "bLCM",
+        "x": 34,
+        "y": 62
+       },
+       {
+        "id": "bLW",
+        "x": 44,
+        "y": 44
+       },
+       {
+        "id": "bLB",
+        "x": 46,
+        "y": 72
+       },
+       {
+        "id": "bLCB",
+        "x": 38,
+        "y": 76
+       },
+       {
+        "id": "bRCB",
+        "x": 26,
+        "y": 76
+       }
+      ],
+      "ball": {
+       "holder": "LB"
+      },
+      "focus": [
+       "DM",
+       "RB"
+      ],
+      "zones": [
+       {
+        "shape": "ellipse",
+        "x": 60,
+        "y": 60,
+        "w": 14,
+        "h": 20,
+        "label": "Open side",
+        "team": "a",
+        "until": 3
+       }
+      ],
+      "steps": [
+       {
+        "caption": "The left side is crowded. Forcing it there will lose the ball.",
+        "dur": 1.8,
+        "moves": [
+         {
+          "id": "bRW",
+          "path": [
+           [
+            9,
+            50.5
+           ]
+          ],
+          "kind": "rush"
+         },
+         {
+          "id": "bST",
+          "path": [
+           [
+            12,
+            47
+           ]
+          ],
+          "kind": "rush"
+         },
+         {
+          "id": "DM",
+          "path": [
+           [
+            28,
+            40
+           ]
+          ],
+          "kind": "run"
+         }
+        ]
+       },
+       {
+        "caption": "Pass back into the middle, where the 6 has time to look up.",
+        "dur": 1.8,
+        "moves": [
+         {
+          "id": "bST",
+          "path": [
+           [
+            20,
+            42
+           ]
+          ],
+          "kind": "rush",
+          "delay": 0.3
+         },
+         {
+          "id": "RB",
+          "path": [
+           [
+            62,
+            50
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "ball": {
+         "to": "DM",
+         "at": 0.1
+        }
+       },
+       {
+        "caption": "Long pass to the far side: the right-back has the whole flank.",
+        "dur": 2.2,
+        "moves": [
+         {
+          "id": "RB",
+          "path": [
+           [
+            62,
+            56
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "bLB",
+          "path": [
+           [
+            52,
+            66
+           ]
+          ],
+          "kind": "drop"
+         },
+         {
+          "id": "bLW",
+          "path": [
+           [
+            50,
+            48
+           ]
+          ],
+          "kind": "drop"
+         }
+        ],
+        "ball": {
+         "to": "RB",
+         "at": 0.25
+        }
+       },
+       {
+        "caption": "Their defense is still sliding across. Attack the space.",
+        "dur": 2.0,
+        "moves": [
+         {
+          "id": "RB",
+          "path": [
+           [
+            61,
+            66
+           ]
+          ],
+          "kind": "dribble"
+         },
+         {
+          "id": "RW",
+          "path": [
+           [
+            54,
+            74
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "bLB",
+          "path": [
+           [
+            56,
+            70
+           ]
+          ],
+          "kind": "drop"
+         },
+         {
+          "id": "bLCB",
+          "path": [
+           [
+            44,
+            76
+           ]
+          ],
+          "kind": "drop"
+         }
+        ]
+       }
+      ]
+     },
+     "followups": [
+      "Why do young players all chase the ball?",
+      "Who usually makes the switch pass?",
+      "What's a diagonal ball?"
+     ]
+    }
+   },
+   {
+    "id": "compact",
+    "title": "Defending together: stay compact",
+    "desc": "A good team defends as a block instead of everyone chasing the ball.",
+    "levels": [
+     0
+    ],
+    "lesson": {
+     "text": "When a youth team loses the ball, the instinct is for everyone to chase it. Good teams do the opposite: they stay **compact**, close together as a block, and shift across the field **as a group**.\n\nWatch the 4-4 block here. The ball goes wide, and the nearest player [[RM]] **presses** it. [[RCM]] slides behind him as **cover**, and the far-side players like [[LM]] tuck inside instead of marking nobody out wide. The middle is closed, so the only pass left is back or down the line.\n\nThe rule of thumb coaches use: **one presses, the next covers, the rest balance** (tuck in to protect the middle). If two players press the same ball, a simple pass beats both of them.\n\nAt 9v9 and 11v11 this matters more, because the field is big enough to punish a team that spreads out on defense.",
+     "board": {
+      "title": "Press, cover, balance",
+      "a": "442",
+      "b": "442",
+      "view": [
+       10,
+       72
+      ],
+      "players": [
+       {
+        "id": "LM",
+        "x": 12,
+        "y": 42
+       },
+       {
+        "id": "LCB",
+        "x": 26,
+        "y": 22
+       },
+       {
+        "id": "RCB",
+        "x": 42,
+        "y": 22
+       },
+       {
+        "id": "LB",
+        "x": 12,
+        "y": 24
+       },
+       {
+        "id": "RB",
+        "x": 56,
+        "y": 24
+       },
+       {
+        "id": "LCM",
+        "x": 27,
+        "y": 38
+       },
+       {
+        "id": "RCM",
+        "x": 41,
+        "y": 38
+       },
+       {
+        "id": "RM",
+        "x": 54,
+        "y": 42
+       },
+       {
+        "id": "LS",
+        "x": 30,
+        "y": 52
+       },
+       {
+        "id": "RS",
+        "x": 40,
+        "y": 52
+       },
+       {
+        "id": "bLCB",
+        "x": 42,
+        "y": 66
+       },
+       {
+        "id": "bLB",
+        "x": 62,
+        "y": 54
+       },
+       {
+        "id": "bLM",
+        "x": 60,
+        "y": 36
+       },
+       {
+        "id": "bLCM",
+        "x": 46,
+        "y": 50
+       },
+       {
+        "id": "bRCM",
+        "x": 24,
+        "y": 52
+       },
+       {
+        "id": "bRS",
+        "x": 36,
+        "y": 30
+       },
+       {
+        "id": "bLS",
+        "x": 26,
+        "y": 32
+       }
+      ],
+      "ball": {
+       "holder": "bLCB"
+      },
+      "focus": [
+       "RM",
+       "RCM"
+      ],
+      "zones": [
+       {
+        "shape": "rect",
+        "x": 40,
+        "y": 38,
+        "w": 44,
+        "h": 22,
+        "label": "Compact block",
+        "team": "a",
+        "step": 2
+       }
+      ],
+      "steps": [
+       {
+        "caption": "The ball goes wide. The whole block slides toward it together.",
+        "dur": 2.2,
+        "moves": [
+         {
+          "id": "LM",
+          "path": [
+           [
+            20,
+            40
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "LCM",
+          "path": [
+           [
+            32,
+            37
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "RCM",
+          "path": [
+           [
+            46,
+            37
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "RM",
+          "path": [
+           [
+            57,
+            46
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "LB",
+          "path": [
+           [
+            18,
+            23
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "RB",
+          "path": [
+           [
+            58,
+            26
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "LCB",
+          "path": [
+           [
+            30,
+            22
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "RCB",
+          "path": [
+           [
+            45,
+            23
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "LS",
+          "path": [
+           [
+            36,
+            52
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "RS",
+          "path": [
+           [
+            46,
+            54
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "ball": {
+         "to": "bLB",
+         "at": 0.3
+        }
+       },
+       {
+        "caption": "Nearest player presses; the next covers; the far side tucks in.",
+        "dur": 2.0,
+        "moves": [
+         {
+          "id": "RM",
+          "path": [
+           [
+            60,
+            51
+           ]
+          ],
+          "kind": "rush"
+         },
+         {
+          "id": "RCM",
+          "path": [
+           [
+            51,
+            42
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "RB",
+          "path": [
+           [
+            59,
+            33
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "LM",
+          "path": [
+           [
+            25,
+            39
+           ]
+          ],
+          "kind": "run"
+         }
+        ]
+       },
+       {
+        "caption": "No pass inside, so he tries down the line. The full-back steps and wins it.",
+        "dur": 1.8,
+        "moves": [
+         {
+          "id": "bLM",
+          "path": [
+           [
+            62,
+            40
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "RB",
+          "path": [
+           [
+            61,
+            37
+           ]
+          ],
+          "kind": "rush"
+         }
+        ],
+        "ball": {
+         "to": "RB",
+         "at": 0.3
+        }
+       }
+      ]
+     },
+     "followups": [
+      "Why shouldn't two players press the same ball?",
+      "How far apart should defenders be?",
+      "What's a low block?"
+     ]
+    }
+   },
+   {
+    "id": "low_block",
+    "title": "The low block: defending deep and narrow",
+    "desc": "\"Parking the bus\": eight or nine players packed in front of their own box.",
+    "levels": [
+     1,
+     2
+    ],
+    "lesson": {
+     "text": "A **low block** is when a team gives up the ball on purpose and defends close to its own goal, two banks of four (or a back five) packed narrow in front of the box. Fans call it **parking the bus**.\n\nThe idea: if there's no space *behind* the defense or *between* the lines, the attacking team can only pass around the outside and cross. Watch the block shift side to side as one unit, then the center-backs [[LCB]] and [[RCB]] head the cross away.\n\nThe clearance isn't aimless either. The striker [[LS]] stays a little higher as an **outlet**, so the defending team can break out on a counter.\n\nUnderdogs use it to steal draws, and teams protecting a lead use it late. College teams protecting a one-goal lead against a stronger opponent do the same. To beat it, attackers need patience, switches of play, and shots from the edge of the box when defenders don't step out.",
+     "board": {
+      "title": "Low block heads the cross away",
+      "a": "442",
+      "b": "433",
+      "view": [
+       -3,
+       52
+      ],
+      "players": [
+       {
+        "id": "GK",
+        "x": 34,
+        "y": 4
+       },
+       {
+        "id": "LB",
+        "x": 14,
+        "y": 14
+       },
+       {
+        "id": "LCB",
+        "x": 27,
+        "y": 12
+       },
+       {
+        "id": "RCB",
+        "x": 40,
+        "y": 12
+       },
+       {
+        "id": "RB",
+        "x": 53,
+        "y": 14
+       },
+       {
+        "id": "LM",
+        "x": 16,
+        "y": 24
+       },
+       {
+        "id": "LCM",
+        "x": 28,
+        "y": 23
+       },
+       {
+        "id": "RCM",
+        "x": 40,
+        "y": 23
+       },
+       {
+        "id": "RM",
+        "x": 52,
+        "y": 24
+       },
+       {
+        "id": "LS",
+        "x": 30,
+        "y": 38
+       },
+       {
+        "id": "RS",
+        "x": 38,
+        "y": 32
+       },
+       {
+        "id": "bRW",
+        "x": 8,
+        "y": 26
+       },
+       {
+        "id": "bLW",
+        "x": 58,
+        "y": 18
+       },
+       {
+        "id": "bST",
+        "x": 33,
+        "y": 16
+       },
+       {
+        "id": "bLCM",
+        "x": 44,
+        "y": 30
+       },
+       {
+        "id": "bRCM",
+        "x": 24,
+        "y": 32
+       },
+       {
+        "id": "bDM",
+        "x": 34,
+        "y": 40
+       },
+       {
+        "id": "bRB",
+        "x": 6,
+        "y": 38
+       },
+       {
+        "id": "bLB",
+        "x": 62,
+        "y": 36
+       }
+      ],
+      "ball": {
+       "holder": "bRCM"
+      },
+      "focus": [
+       "LCB",
+       "RCB"
+      ],
+      "zones": [
+       {
+        "shape": "rect",
+        "x": 34,
+        "y": 18,
+        "w": 46,
+        "h": 18,
+        "label": "Low block",
+        "team": "a",
+        "until": 2
+       }
+      ],
+      "steps": [
+       {
+        "caption": "Two banks of four, narrow and deep. The ball goes around them, out wide.",
+        "dur": 2.2,
+        "moves": [
+         {
+          "id": "bRW",
+          "path": [
+           [
+            6,
+            22
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "LM",
+          "path": [
+           [
+            12,
+            22
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "LB",
+          "path": [
+           [
+            11,
+            14
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "LCB",
+          "path": [
+           [
+            24,
+            12
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "LCM",
+          "path": [
+           [
+            24,
+            22
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "RCM",
+          "path": [
+           [
+            34,
+            22
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "RCB",
+          "path": [
+           [
+            36,
+            12
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "RM",
+          "path": [
+           [
+            46,
+            23
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "RB",
+          "path": [
+           [
+            50,
+            13
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "ball": {
+         "to": "bRW",
+         "at": 0.3
+        }
+       },
+       {
+        "caption": "No way through the middle, so he crosses into a crowd.",
+        "dur": 1.8,
+        "moves": [
+         {
+          "id": "bST",
+          "path": [
+           [
+            32,
+            10
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "LCB",
+          "path": [
+           [
+            30,
+            9
+           ]
+          ],
+          "kind": "drop"
+         },
+         {
+          "id": "bLW",
+          "path": [
+           [
+            48,
+            11
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "RB",
+          "path": [
+           [
+            46,
+            10
+           ]
+          ],
+          "kind": "drop"
+         }
+        ],
+        "ball": {
+         "to": "LCB",
+         "at": 0.4
+        }
+       },
+       {
+        "caption": "Headed clear to the striker who stayed high: now they can break.",
+        "dur": 1.8,
+        "moves": [
+         {
+          "id": "LS",
+          "path": [
+           [
+            28,
+            42
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "bDM",
+          "path": [
+           [
+            32,
+            44
+           ]
+          ],
+          "kind": "rush"
+         }
+        ],
+        "ball": {
+         "to": "LS",
+         "at": 0.3
+        }
+       }
+      ]
+     },
+     "followups": [
+      "How do you break down a low block?",
+      "Is parking the bus a bad strategy?",
+      "What's a mid-block?"
+     ]
+    }
+   },
+   {
+    "id": "long_throw",
+    "title": "Long throws: a corner kick from the sideline",
+    "desc": "No offside on a throw-in, so attackers pack the six-yard box.",
+    "levels": [
+     1,
+     2
+    ],
+    "lesson": {
+     "text": "A throw-in deep in the attacking third can be launched straight into the box like a corner, and it has one big advantage: there's **no offside from a throw-in**. Attackers can stand right on the goal line next to the keeper.\n\nWatch the setup: tall players crowd the **six-yard box**, someone stands in front of the keeper to **screen** him, and the throw from [[LB]] comes in flat and fast to the near post. [[LCB]] flicks it on and [[ST]] finishes at the back post.\n\nLong throws have long been a weapon in college soccer, and in the pros they came roaring back: the **Premier League saw a big rise in long throws in 2025-26**. Keepers find them hard to come for because the ball arrives quickly into a crowd.\n\nPro note: under the 2026/27 Laws, a team that deliberately delays a throw-in can lose it after a **five-second countdown**.",
+     "board": {
+      "title": "Long throw: flick-on, back post",
+      "a": "433",
+      "b": "433",
+      "view": [
+       72,
+       108
+      ],
+      "players": [
+       {
+        "id": "LB",
+        "x": -1,
+        "y": 93
+       },
+       {
+        "id": "LCB",
+        "x": 28,
+        "y": 98
+       },
+       {
+        "id": "RCB",
+        "x": 33,
+        "y": 101
+       },
+       {
+        "id": "ST",
+        "x": 38,
+        "y": 97
+       },
+       {
+        "id": "RCM",
+        "x": 30,
+        "y": 93
+       },
+       {
+        "id": "LW",
+        "x": 22,
+        "y": 95
+       },
+       {
+        "id": "RW",
+        "x": 44,
+        "y": 93
+       },
+       {
+        "id": "bGK",
+        "x": 34,
+        "y": 104
+       },
+       {
+        "id": "bRCB",
+        "x": 29,
+        "y": 100.5
+       },
+       {
+        "id": "bLCB",
+        "x": 37,
+        "y": 100
+       },
+       {
+        "id": "bRB",
+        "x": 25,
+        "y": 98
+       },
+       {
+        "id": "bLB",
+        "x": 41,
+        "y": 97
+       },
+       {
+        "id": "bDM",
+        "x": 32,
+        "y": 95.5
+       },
+       {
+        "id": "bRCM",
+        "x": 22,
+        "y": 92
+       },
+       {
+        "id": "bLCM",
+        "x": 41,
+        "y": 93
+       }
+      ],
+      "ball": {
+       "holder": "LB"
+      },
+      "focus": [
+       "LB",
+       "LCB"
+      ],
+      "steps": [
+       {
+        "caption": "The box is packed. One attacker stands right in front of the keeper.",
+        "dur": 1.8,
+        "moves": [
+         {
+          "id": "RCB",
+          "path": [
+           [
+            33.5,
+            102
+           ]
+          ],
+          "kind": "screen"
+         },
+         {
+          "id": "ST",
+          "path": [
+           [
+            40,
+            98
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "bLB",
+          "path": [
+           [
+            42.5,
+            99
+           ]
+          ],
+          "kind": "drop"
+         }
+        ]
+       },
+       {
+        "caption": "Flat, fast throw to the near post. The target flicks it on.",
+        "dur": 1.8,
+        "moves": [
+         {
+          "id": "LCB",
+          "path": [
+           [
+            27,
+            99.5
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "bRCB",
+          "path": [
+           [
+            29,
+            101.5
+           ]
+          ],
+          "kind": "drop"
+         }
+        ],
+        "ball": {
+         "to": "LCB",
+         "at": 0.5
+        }
+       },
+       {
+        "caption": "It skims across the six-yard box to the back-post runner.",
+        "dur": 1.6,
+        "moves": [
+         {
+          "id": "ST",
+          "path": [
+           [
+            40,
+            101.5
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "bLCB",
+          "path": [
+           [
+            38,
+            102
+           ]
+          ],
+          "kind": "drop"
+         },
+         {
+          "id": "bGK",
+          "path": [
+           [
+            31,
+            103.5
+           ]
+          ],
+          "kind": "drop"
+         }
+        ],
+        "ball": {
+         "to": "ST",
+         "at": 0.35
+        }
+       },
+       {
+        "caption": "Bundled in from a yard out. Goal.",
+        "dur": 1.2,
+        "moves": [],
+        "ball": {
+         "x": 36.5,
+         "y": 105.6,
+         "at": 0.1
+        }
+       }
+      ]
+     },
+     "followups": [
+      "Why is there no offside on a throw-in?",
+      "How do teams defend long throws?",
+      "What makes a throw-in a foul throw?"
+     ]
+    }
+   }
+  ],
+  "rules": [
+   {
+    "id": "buildout_line",
+    "title": "The build-out line in 7v7 games",
+    "desc": "Why opponents back off when the keeper has the ball in under-10 games.",
+    "levels": [
+     0
+    ],
+    "lesson": {
+     "text": "US youth 7v7 games (under-9 and under-10) add a **build-out line**: a line across the field halfway between the halfway line and the top of the penalty area.\n\nWhen the keeper has the ball in his hands or there's a **goal kick**, the opponents must **retreat behind the build-out line** until the ball is put into play. The keeper can pass, throw or roll it, but **not punt** it.\n\nHere [[GK]] catches a shot, [[bST]] and the midfielders jog back behind the line, and [[GK]] rolls it to [[LCB]]. Once the ball is played, the opponents can press as normal.\n\nThe line also sets the **offside** zone: in 7v7 you can only be offside between the build-out line and the goal line.\n\nThe goal is to teach kids to play out with passes instead of booting it. Local leagues sometimes tweak the details, and 9v9 games usually drop the line.",
+     "board": {
+      "title": "Retreat behind the line",
+      "a": "433",
+      "b": "433",
+      "view": [
+       -3,
+       50
+      ],
+      "players": [
+       {
+        "id": "GK",
+        "x": 34,
+        "y": 3
+       },
+       {
+        "id": "LCB",
+        "x": 14,
+        "y": 14
+       },
+       {
+        "id": "RCB",
+        "x": 54,
+        "y": 14
+       },
+       {
+        "id": "LCM",
+        "x": 12,
+        "y": 30
+       },
+       {
+        "id": "DM",
+        "x": 34,
+        "y": 24
+       },
+       {
+        "id": "RCM",
+        "x": 56,
+        "y": 30
+       },
+       {
+        "id": "ST",
+        "x": 34,
+        "y": 44
+       },
+       {
+        "id": "bST",
+        "x": 32,
+        "y": 18
+       },
+       {
+        "id": "bLCM",
+        "x": 48,
+        "y": 26
+       },
+       {
+        "id": "bRCM",
+        "x": 20,
+        "y": 26
+       },
+       {
+        "id": "bDM",
+        "x": 40,
+        "y": 40
+       }
+      ],
+      "ball": {
+       "holder": "GK"
+      },
+      "focus": [
+       "GK"
+      ],
+      "zones": [
+       {
+        "shape": "rect",
+        "x": 34,
+        "y": 34.5,
+        "w": 68,
+        "h": 0.3,
+        "label": "Build-out line",
+        "team": "a"
+       }
+      ],
+      "remove": [
+       "LB",
+       "RB",
+       "LW",
+       "RW",
+       "bLB",
+       "bRB",
+       "bLW",
+       "bRW"
+      ],
+      "steps": [
+       {
+        "caption": "The keeper catches it. Opponents must retreat behind the build-out line.",
+        "dur": 2.6,
+        "moves": [
+         {
+          "id": "bST",
+          "path": [
+           [
+            32,
+            26
+           ],
+           [
+            32,
+            36
+           ]
+          ],
+          "kind": "drop"
+         },
+         {
+          "id": "bLCM",
+          "path": [
+           [
+            48,
+            37
+           ]
+          ],
+          "kind": "drop"
+         },
+         {
+          "id": "bRCM",
+          "path": [
+           [
+            20,
+            37
+           ]
+          ],
+          "kind": "drop"
+         },
+         {
+          "id": "bDM",
+          "path": [
+           [
+            42,
+            42
+           ]
+          ],
+          "kind": "drop"
+         }
+        ]
+       },
+       {
+        "caption": "No punting. He rolls it out to a defender.",
+        "dur": 1.6,
+        "moves": [
+         {
+          "id": "LCB",
+          "path": [
+           [
+            13,
+            12
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "ball": {
+         "to": "LCB",
+         "at": 0.2
+        }
+       },
+       {
+        "caption": "Ball in play: now the opponents can cross the line and press.",
+        "dur": 2.2,
+        "moves": [
+         {
+          "id": "bRCM",
+          "path": [
+           [
+            17,
+            24
+           ]
+          ],
+          "kind": "rush"
+         },
+         {
+          "id": "LCB",
+          "path": [
+           [
+            12,
+            20
+           ]
+          ],
+          "kind": "dribble"
+         },
+         {
+          "id": "LCM",
+          "path": [
+           [
+            8,
+            34
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "ball": {
+         "to": "LCM",
+         "at": 0.8
+        }
+       }
+      ]
+     },
+     "followups": [
+      "What happens if a player crosses the line early?",
+      "Can the keeper wait for the opponents to leave?",
+      "Why don't 9v9 games use it?"
+     ]
+    }
+   },
+   {
+    "id": "youth_heading",
+    "title": "No heading for 10-and-under",
+    "desc": "A header in a young kids' game is a foul: an indirect free kick.",
+    "levels": [
+     0
+    ],
+    "lesson": {
+     "text": "To protect young players from head injuries, US Soccer **bans deliberate heading for players 10 and under**, in games and in practice. Players 11 to 13 can head in games, but heading in practice is limited.\n\nIf a player in a 10-and-under game heads the ball on purpose, the referee stops play and gives the other team an **indirect free kick** from that spot. (Indirect means the ball has to touch a second player before a goal can count; the referee signals it by raising one arm.) If the header happened inside the defender's own six-yard box, the kick is moved out to the six-yard line.\n\nHere [[bRCB]] heads a cross away in his own box. Whistle, arm up. [[LW]] taps the free kick to [[LCM]], who shoots.\n\nA ball that accidentally hits a player's head isn't a foul. The rule is about intent, and leagues apply it by birth year.",
+     "board": {
+      "title": "Header in the box: indirect kick",
+      "a": "433",
+      "b": "433",
+      "view": [
+       60,
+       108
+      ],
+      "players": [
+       {
+        "id": "LW",
+        "x": 8,
+        "y": 90
+       },
+       {
+        "id": "ST",
+        "x": 33,
+        "y": 93
+       },
+       {
+        "id": "LCM",
+        "x": 26,
+        "y": 82
+       },
+       {
+        "id": "RW",
+        "x": 50,
+        "y": 92
+       },
+       {
+        "id": "bRCB",
+        "x": 30,
+        "y": 96
+       },
+       {
+        "id": "bLCB",
+        "x": 40,
+        "y": 96
+       },
+       {
+        "id": "bRB",
+        "x": 14,
+        "y": 92
+       },
+       {
+        "id": "bLB",
+        "x": 52,
+        "y": 94
+       },
+       {
+        "id": "bGK",
+        "x": 34,
+        "y": 103
+       },
+       {
+        "id": "bDM",
+        "x": 34,
+        "y": 86
+       },
+       {
+        "id": "REF",
+        "x": 46,
+        "y": 82,
+        "label": "REF",
+        "team": "ref"
+       }
+      ],
+      "ball": {
+       "holder": "LW"
+      },
+      "focus": [
+       "bRCB"
+      ],
+      "notes": [
+       {
+        "x": 46,
+        "y": 96,
+        "text": "Arm up",
+        "step": 2
+       }
+      ],
+      "steps": [
+       {
+        "caption": "A cross into the box, at head height.",
+        "dur": 1.8,
+        "moves": [
+         {
+          "id": "bRCB",
+          "path": [
+           [
+            30,
+            94
+           ]
+          ],
+          "kind": "drop"
+         },
+         {
+          "id": "ST",
+          "path": [
+           [
+            32,
+            95
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "ball": {
+         "x": 30,
+         "y": 94,
+         "at": 0.4
+        }
+       },
+       {
+        "caption": "The defender heads it away on purpose. Whistle, and the referee's arm goes up.",
+        "dur": 1.8,
+        "moves": [
+         {
+          "id": "REF",
+          "path": [
+           [
+            40,
+            90
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "ball": {
+         "x": 36,
+         "y": 86,
+         "at": 0.1
+        }
+       },
+       {
+        "caption": "Indirect kick from where he headed it. Defenders 10 yards away or on the goal line.",
+        "dur": 3.0,
+        "moves": [
+         {
+          "id": "LW",
+          "path": [
+           [
+            29,
+            93
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "LCM",
+          "path": [
+           [
+            24,
+            91
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "ST",
+          "path": [
+           [
+            39,
+            95
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "bRCB",
+          "path": [
+           [
+            30.6,
+            104.6
+           ]
+          ],
+          "kind": "drop"
+         },
+         {
+          "id": "bLCB",
+          "path": [
+           [
+            37.4,
+            104.6
+           ]
+          ],
+          "kind": "drop"
+         },
+         {
+          "id": "bDM",
+          "path": [
+           [
+            40,
+            85
+           ]
+          ],
+          "kind": "drop"
+         },
+         {
+          "id": "bGK",
+          "path": [
+           [
+            34,
+            103.4
+           ]
+          ],
+          "kind": "drop"
+         }
+        ],
+        "ball": {
+         "to": "LW",
+         "at": 0.2
+        }
+       },
+       {
+        "caption": "Tapped to a teammate, who shoots: a second touch makes a goal possible.",
+        "dur": 1.6,
+        "moves": [
+         {
+          "id": "LW",
+          "path": [
+           [
+            28,
+            95
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "ball": {
+         "to": "LCM",
+         "at": 0.2
+        }
+       }
+      ]
+     },
+     "followups": [
+      "When can kids start heading the ball?",
+      "What's the difference between direct and indirect?",
+      "Do other countries ban heading too?"
+     ]
+    }
+   },
+   {
+    "id": "advantage",
+    "title": "Advantage: why the ref lets play go on",
+    "desc": "A foul with no whistle isn't always a missed call. Watch the referee's arms.",
+    "lesson": {
+     "text": "When a team is fouled but still has a good attack going, the referee can play **advantage**: no whistle, both arms swept forward, and play continues. Stopping the game would punish the team that was fouled.\n\nHere [[RCM]] is clipped by [[bRCM]] just as he releases the ball to [[RW]]. The referee [[REF]] sees the attack is still on and waves play on.\n\nThree things viewers often miss:\n- If the advantage doesn't happen within a few seconds (the ball is lost straight away), the referee can **go back** and give the free kick.\n- A card can still come later. The referee waits for the next stoppage, then shows the yellow for the original foul.\n- Referees rarely play advantage in a team's own defensive third, where a free kick is usually worth more.\n\nThe same principle applies at every level. Pro note: a defender who denies an obvious goal chance escapes a caution if advantage is played and a goal is scored.",
+     "board": {
+      "title": "Clipped, but play on",
+      "a": "433",
+      "b": "433",
+      "view": [
+       40,
+       100
+      ],
+      "players": [
+       {
+        "id": "RCM",
+        "x": 42,
+        "y": 62
+       },
+       {
+        "id": "RW",
+        "x": 58,
+        "y": 70
+       },
+       {
+        "id": "ST",
+        "x": 34,
+        "y": 78
+       },
+       {
+        "id": "LW",
+        "x": 10,
+        "y": 76
+       },
+       {
+        "id": "LCM",
+        "x": 24,
+        "y": 64
+       },
+       {
+        "id": "bRB",
+        "x": 13,
+        "y": 82
+       },
+       {
+        "id": "bRCM",
+        "x": 40,
+        "y": 66
+       },
+       {
+        "id": "bLCM",
+        "x": 44,
+        "y": 70
+       },
+       {
+        "id": "bLB",
+        "x": 56,
+        "y": 80
+       },
+       {
+        "id": "bLCB",
+        "x": 40,
+        "y": 86
+       },
+       {
+        "id": "bRCB",
+        "x": 28,
+        "y": 86
+       },
+       {
+        "id": "bDM",
+        "x": 34,
+        "y": 72
+       },
+       {
+        "id": "REF",
+        "x": 34,
+        "y": 58,
+        "label": "REF",
+        "team": "ref"
+       }
+      ],
+      "ball": {
+       "holder": "RCM"
+      },
+      "focus": [
+       "REF",
+       "RCM"
+      ],
+      "notes": [
+       {
+        "x": 28,
+        "y": 63,
+        "text": "Play on!",
+        "step": 2
+       }
+      ],
+      "steps": [
+       {
+        "caption": "He's clipped from behind just as he plays the ball wide.",
+        "dur": 1.6,
+        "moves": [
+         {
+          "id": "bRCM",
+          "path": [
+           [
+            41,
+            63.5
+           ]
+          ],
+          "kind": "rush"
+         }
+        ],
+        "ball": {
+         "to": "RW",
+         "at": 0.3
+        }
+       },
+       {
+        "caption": "The referee sees the attack is still on: arms forward, play on.",
+        "dur": 2.0,
+        "moves": [
+         {
+          "id": "RW",
+          "path": [
+           [
+            59,
+            78
+           ]
+          ],
+          "kind": "dribble"
+         },
+         {
+          "id": "bLB",
+          "path": [
+           [
+            58,
+            83
+           ]
+          ],
+          "kind": "drop"
+         },
+         {
+          "id": "REF",
+          "path": [
+           [
+            36,
+            66
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "ST",
+          "path": [
+           [
+            36,
+            86
+           ]
+          ],
+          "kind": "run"
+         }
+        ]
+       },
+       {
+        "caption": "Cross, shot. At the next stoppage he can still show the yellow card.",
+        "dur": 2.0,
+        "moves": [
+         {
+          "id": "ST",
+          "path": [
+           [
+            37,
+            93
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "bLCB",
+          "path": [
+           [
+            40,
+            92
+           ]
+          ],
+          "kind": "drop"
+         },
+         {
+          "id": "RCM",
+          "path": [
+           [
+            46,
+            72
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "ball": {
+         "to": "ST",
+         "at": 0.3
+        }
+       }
+      ]
+     },
+     "followups": [
+      "How long does the referee wait before going back?",
+      "Why don't refs play advantage near their own goal?",
+      "Can a red card come after advantage?"
+     ]
+    }
+   },
+   {
+    "id": "ncaa_clock",
+    "title": "College soccer: the clock counts down",
+    "desc": "No stoppage time, ties stand in the regular season, and different sub rules.",
+    "levels": [
+     1
+    ],
+    "lesson": {
+     "text": "College soccer follows NCAA rules, not the international Laws, and the differences are easy to spot on TV:\n\n- **The clock counts down** from 45:00 each half and stops for goals, cards, injuries, penalty kicks and video reviews, so there's no added stoppage time. Late in games, substitutions by the leading team (or by either team when it's tied) stop it too.\n- **Regular-season ties stand.** There's been no overtime since 2022. In conference tournaments and the NCAA tournament, it's two full 10-minute overtime periods, then penalty kicks.\n- **Substitutions:** Division I men get six substitution windows and no re-entry. Elsewhere a player who comes off may re-enter once in the second half.\n\nHere the leading team subs on [[SUB]] for [[RW]] late in a tight game: the clock stops while he jogs off.",
+     "board": {
+      "title": "Late sub: the clock stops",
+      "a": "433",
+      "b": "433",
+      "view": [
+       30,
+       80
+      ],
+      "players": [
+       {
+        "id": "RW",
+        "x": 60,
+        "y": 58
+       },
+       {
+        "id": "RCM",
+        "x": 44,
+        "y": 50
+       },
+       {
+        "id": "ST",
+        "x": 34,
+        "y": 64
+       },
+       {
+        "id": "RB",
+        "x": 62,
+        "y": 46
+       },
+       {
+        "id": "bLB",
+        "x": 58,
+        "y": 64
+       },
+       {
+        "id": "bLCM",
+        "x": 46,
+        "y": 58
+       },
+       {
+        "id": "bRCM",
+        "x": 24,
+        "y": 58
+       },
+       {
+        "id": "bLW",
+        "x": 52,
+        "y": 44
+       },
+       {
+        "id": "SUB",
+        "x": 70.5,
+        "y": 52.5,
+        "label": "SUB",
+        "team": "a"
+       }
+      ],
+      "ball": {
+       "x": 69,
+       "y": 60
+      },
+      "focus": [
+       "SUB"
+      ],
+      "notes": [
+       {
+        "x": 56,
+        "y": 46,
+        "text": "Clock stops",
+        "step": 2,
+        "until": 2
+       }
+      ],
+      "steps": [
+       {
+        "caption": "Ball out for a throw-in. The leading team signals a sub at the halfway line.",
+        "dur": 2.0,
+        "moves": [
+         {
+          "id": "RW",
+          "path": [
+           [
+            64,
+            57
+           ],
+           [
+            67,
+            54
+           ]
+          ],
+          "kind": "run"
+         }
+        ]
+       },
+       {
+        "caption": "The clock stops while the winger walks off and the sub comes on.",
+        "dur": 2.4,
+        "moves": [
+         {
+          "id": "RW",
+          "path": [
+           [
+            70.5,
+            50
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "SUB",
+          "path": [
+           [
+            66,
+            54
+           ],
+           [
+            62,
+            58
+           ]
+          ],
+          "kind": "run"
+         }
+        ]
+       },
+       {
+        "caption": "The right-back takes the throw-in to the sub, and the clock starts again.",
+        "dur": 2.4,
+        "moves": [
+         {
+          "id": "RB",
+          "path": [
+           [
+            68,
+            60
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "ball": {
+         "to": "SUB",
+         "at": 0.75
+        }
+       }
+      ]
+     },
+     "followups": [
+      "Why doesn't college soccer use stoppage time?",
+      "What happens to a red-carded college player?",
+      "How does college overtime work?"
+     ]
+    }
+   },
+   {
+    "id": "video_challenge",
+    "title": "College video review: two coach challenges",
+    "desc": "New for 2026: coaches, not just referees, decide when the video gets used.",
+    "levels": [
+     1
+    ],
+    "lesson": {
+     "text": "Starting in 2026, college games that use video review give each team **two coach's challenges** per match. The referee can still check on his own whether time ran out or the ball crossed the end line; nearly everything else needs a coach to challenge.\n\nDivision I also added reviewable situations. Coaches can now ask for a look at an **attacking foul or offside before a goal**, and a foul or offside before a **penalty kick** or a red card for **denying an obvious goal-scoring opportunity**.\n\nOnce a team has used both challenges, the referee can start a review himself only in the **last 10 minutes** of regulation or in overtime.\n\nHere [[ST]] scores, but he started his run from an offside spot when [[RCM]] passed. The goal stands on the field; the defending coach challenges, the review shows the offside, and the goal is wiped off.\n\nNot every college game has video. Unlike the pros, there's no full-time VAR crew watching every play.",
+     "board": {
+      "title": "Challenged goal: offside",
+      "a": "433",
+      "b": "433",
+      "view": [
+       55,
+       107
+      ],
+      "players": [
+       {
+        "id": "ST",
+        "x": 31,
+        "y": 80.5
+       },
+       {
+        "id": "RCM",
+        "x": 40,
+        "y": 66
+       },
+       {
+        "id": "LW",
+        "x": 10,
+        "y": 76
+       },
+       {
+        "id": "RW",
+        "x": 59,
+        "y": 75
+       },
+       {
+        "id": "bRB",
+        "x": 13,
+        "y": 79
+       },
+       {
+        "id": "bRCB",
+        "x": 26,
+        "y": 79
+       },
+       {
+        "id": "bLCB",
+        "x": 38,
+        "y": 79
+       },
+       {
+        "id": "bLB",
+        "x": 54,
+        "y": 79
+       },
+       {
+        "id": "bGK",
+        "x": 34,
+        "y": 101
+       },
+       {
+        "id": "bDM",
+        "x": 34,
+        "y": 72
+       }
+      ],
+      "ball": {
+       "holder": "RCM"
+      },
+      "focus": [
+       "ST"
+      ],
+      "zones": [
+       {
+        "shape": "rect",
+        "x": 34,
+        "y": 79,
+        "w": 68,
+        "h": 0.3,
+        "label": "Offside line",
+        "team": "b"
+       }
+      ],
+      "notes": [
+       {
+        "x": 46,
+        "y": 88,
+        "text": "Challenge",
+        "step": 3
+       }
+      ],
+      "steps": [
+       {
+        "caption": "Ball played. The striker is a step beyond the last defender.",
+        "dur": 1.8,
+        "moves": [
+         {
+          "id": "ST",
+          "path": [
+           [
+            32,
+            86
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "ball": {
+         "to": "ST",
+         "at": 0.1
+        }
+       },
+       {
+        "caption": "No flag. He runs through and scores.",
+        "dur": 2.2,
+        "moves": [
+         {
+          "id": "ST",
+          "path": [
+           [
+            33,
+            96
+           ]
+          ],
+          "kind": "dribble"
+         },
+         {
+          "id": "bLCB",
+          "path": [
+           [
+            36,
+            90
+           ]
+          ],
+          "kind": "drop"
+         },
+         {
+          "id": "bGK",
+          "path": [
+           [
+            34,
+            100
+           ]
+          ],
+          "kind": "drop"
+         }
+        ],
+        "ball": {
+         "x": 31,
+         "y": 105.6,
+         "at": 0.8
+        }
+       },
+       {
+        "caption": "The coach challenges. Video shows he was offside: no goal.",
+        "dur": 2.2,
+        "moves": []
+       }
+      ]
+     },
+     "followups": [
+      "What happens if a coach's challenge fails?",
+      "Why doesn't college soccer have full VAR?",
+      "Can a coach challenge a yellow card?"
+     ]
+    }
+   },
+   {
+    "id": "keeper_8s",
+    "title": "Keeper holds it 8 seconds: corner kick",
+    "desc": "The old six-second rule was ignored. The new one has a countdown and a cost.",
+    "levels": [
+     1,
+     2
+    ],
+    "lesson": {
+     "text": "Goalkeepers used to be limited to **six seconds** with the ball in their hands, with an indirect free kick as the penalty. Referees almost never called it.\n\nThe Laws changed in 2025: the limit is now **eight seconds**, the referee counts down the **last five seconds with a raised hand**, and if the keeper still hasn't released it, the opponents get a **corner kick**. NCAA college soccer adopted the same rule for 2026.\n\nHere [[GK]] catches a cross and takes his time. The referee [[REF]] starts the visible count. He's still holding it at zero, so the attacking team takes a corner, a far better chance than the old indirect kick.\n\n**What to watch:** keepers now release the ball much faster, often rolling it out or dropping it to their feet as soon as the count starts. Pro note: from 2026/27 a deliberately delayed goal kick also costs a corner.",
+     "board": {
+      "title": "Holding too long: corner",
+      "a": "433",
+      "b": "433",
+      "view": [
+       -3,
+       40
+      ],
+      "players": [
+       {
+        "id": "GK",
+        "x": 34,
+        "y": 4
+       },
+       {
+        "id": "LCB",
+        "x": 26,
+        "y": 10
+       },
+       {
+        "id": "RCB",
+        "x": 42,
+        "y": 10
+       },
+       {
+        "id": "LB",
+        "x": 13,
+        "y": 18
+       },
+       {
+        "id": "RB",
+        "x": 56,
+        "y": 14
+       },
+       {
+        "id": "DM",
+        "x": 34,
+        "y": 18
+       },
+       {
+        "id": "bST",
+        "x": 32,
+        "y": 9
+       },
+       {
+        "id": "bLW",
+        "x": 50,
+        "y": 12
+       },
+       {
+        "id": "bRW",
+        "x": 8,
+        "y": 22
+       },
+       {
+        "id": "bAM",
+        "x": 38,
+        "y": 20,
+        "team": "b",
+        "label": "AM"
+       },
+       {
+        "id": "REF",
+        "x": 46,
+        "y": 20,
+        "label": "REF",
+        "team": "ref"
+       }
+      ],
+      "ball": {
+       "holder": "bRW"
+      },
+      "focus": [
+       "GK",
+       "REF"
+      ],
+      "notes": [
+       {
+        "x": 52,
+        "y": 22,
+        "text": "5..4..3..2..1",
+        "step": 2,
+        "until": 2
+       }
+      ],
+      "steps": [
+       {
+        "caption": "Cross into the box. The keeper catches it.",
+        "dur": 1.8,
+        "moves": [
+         {
+          "id": "GK",
+          "path": [
+           [
+            33,
+            6
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "bST",
+          "path": [
+           [
+            31,
+            8
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "ball": {
+         "to": "GK",
+         "at": 0.5
+        }
+       },
+       {
+        "caption": "He takes his time. The referee raises a hand and counts down from five.",
+        "dur": 2.6,
+        "moves": [
+         {
+          "id": "REF",
+          "path": [
+           [
+            44,
+            16
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "bST",
+          "path": [
+           [
+            30,
+            14
+           ]
+          ],
+          "kind": "drop"
+         },
+         {
+          "id": "LB",
+          "path": [
+           [
+            5,
+            27
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "RB",
+          "path": [
+           [
+            60,
+            22
+           ]
+          ],
+          "kind": "run"
+         }
+        ]
+       },
+       {
+        "caption": "Still holding it at zero: corner kick to the attacking team.",
+        "dur": 2.8,
+        "moves": [
+         {
+          "id": "bRW",
+          "path": [
+           [
+            6,
+            6
+           ],
+           [
+            1,
+            1
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "bST",
+          "path": [
+           [
+            37,
+            8
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "LB",
+          "path": [
+           [
+            12,
+            8
+           ]
+          ],
+          "kind": "drop"
+         },
+         {
+          "id": "RB",
+          "path": [
+           [
+            52,
+            8
+           ]
+          ],
+          "kind": "drop"
+         }
+        ],
+        "ball": {
+         "x": 0.5,
+         "y": 0.5,
+         "at": 0.5
+        }
+       }
+      ],
+      "remove": [
+       "bRCM"
+      ]
+     },
+     "followups": [
+      "Has the 8-second rule actually been called?",
+      "Can the keeper bounce the ball to reset the count?",
+      "Why a corner and not a free kick?"
+     ]
+    }
+   },
+   {
+    "id": "dogso",
+    "title": "Last defender's foul: red card or yellow?",
+    "desc": "Stopping a clear goal chance is a red, unless it's a fair try for the ball.",
+    "levels": [
+     0,
+     2
+    ],
+    "lesson": {
+     "text": "When a defender fouls an attacker who was clean through on goal, it's called **DOGSO**: **denying an obvious goal-scoring opportunity**. Referees weigh four things: distance to goal, whether the attacker was heading toward goal, how likely he was to keep the ball, and how many defenders could still cover.\n\nHere [[ST]] is through, and [[bLCB]], the last defender, pulls him down just outside the box. That's a **red card** and a free kick.\n\nInside the penalty area it gets softer: if the defender was **genuinely trying to play the ball**, it's a penalty and only a **yellow**, because the penalty already gives the chance back. Holding, pulling, pushing or a handball to stop a goal is still a red in the box.\n\nPro note: under the 2026/27 Laws, a player who tries but fails to stop a goal with his hand, or commits DOGSO when the referee plays advantage and a goal follows, isn't cautioned.",
+     "board": {
+      "title": "Pulled down: red card",
+      "a": "433",
+      "b": "433",
+      "view": [
+       55,
+       107
+      ],
+      "players": [
+       {
+        "id": "ST",
+        "x": 30,
+        "y": 74
+       },
+       {
+        "id": "RCM",
+        "x": 42,
+        "y": 64
+       },
+       {
+        "id": "bLCB",
+        "x": 35,
+        "y": 77
+       },
+       {
+        "id": "bRCB",
+        "x": 22,
+        "y": 82
+       },
+       {
+        "id": "bGK",
+        "x": 34,
+        "y": 101
+       },
+       {
+        "id": "bLB",
+        "x": 56,
+        "y": 82
+       },
+       {
+        "id": "bDM",
+        "x": 40,
+        "y": 70
+       },
+       {
+        "id": "REF",
+        "x": 44,
+        "y": 72,
+        "label": "REF",
+        "team": "ref"
+       }
+      ],
+      "ball": {
+       "holder": "RCM"
+      },
+      "focus": [
+       "bLCB"
+      ],
+      "notes": [
+       {
+        "x": 48,
+        "y": 90,
+        "text": "Red card",
+        "step": 3
+       }
+      ],
+      "steps": [
+       {
+        "caption": "A ball over the top and the striker is in on goal, one defender left.",
+        "dur": 2.0,
+        "moves": [
+         {
+          "id": "ST",
+          "path": [
+           [
+            31,
+            80
+           ],
+           [
+            32,
+            84
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "bLCB",
+          "path": [
+           [
+            34,
+            84
+           ]
+          ],
+          "kind": "drop"
+         }
+        ],
+        "ball": {
+         "to": "ST",
+         "at": 0.4
+        }
+       },
+       {
+        "caption": "The last defender grabs him and pulls him down outside the box.",
+        "dur": 1.8,
+        "moves": [
+         {
+          "id": "ST",
+          "path": [
+           [
+            32.5,
+            87
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "bLCB",
+          "path": [
+           [
+            34.5,
+            86.5
+           ]
+          ],
+          "kind": "rush"
+         },
+         {
+          "id": "REF",
+          "path": [
+           [
+            40,
+            82
+           ]
+          ],
+          "kind": "run"
+         }
+        ]
+       },
+       {
+        "caption": "Obvious goal chance denied: straight red, free kick at the edge of the box.",
+        "dur": 2.2,
+        "moves": [
+         {
+          "id": "bLCB",
+          "path": [
+           [
+            40,
+            78
+           ]
+          ],
+          "kind": "drop"
+         },
+         {
+          "id": "REF",
+          "path": [
+           [
+            37,
+            84
+           ]
+          ],
+          "kind": "run"
+         }
+        ]
+       }
+      ]
+     },
+     "followups": [
+      "Why is it only a yellow in the box sometimes?",
+      "Does the keeper count as a covering defender?",
+      "What does a red card mean for the next game?"
+     ]
+    }
+   },
+   {
+    "id": "var",
+    "title": "VAR: what it can and can't overturn",
+    "desc": "Only clear errors on goals, penalties, red cards and mistaken identity.",
+    "levels": [
+     2
+    ],
+    "lesson": {
+     "text": "The **Video Assistant Referee** watches every play, but can only step in on a **clear and obvious error** in specific situations:\n\n- **Goals** (including fouls and offside in the build-up)\n- **Penalty decisions**\n- **Direct red cards**\n- **Mistaken identity** (the wrong player carded)\n\nThe 2026/27 Laws add a **second yellow that was clearly wrong**, and let competitions also check **wrongly awarded corners**. Ordinary fouls and first yellows stay off-limits.\n\nFacts like position are checked strictly. Here [[bRCB]] lunges at [[ST]] and the referee gives a penalty. VAR sees the contact started **outside** the box, so the referee changes it to a free kick on the edge.\n\nFor judgment calls (was it really a foul?), the VAR recommends an **on-field review** and the referee watches the replay at the pitchside monitor. Offside is factual, so it's corrected without a monitor visit, often using semi-automated lines.",
+     "board": {
+      "title": "VAR: contact outside the box",
+      "a": "433",
+      "b": "433",
+      "view": [
+       62,
+       108
+      ],
+      "players": [
+       {
+        "id": "ST",
+        "x": 30,
+        "y": 78
+       },
+       {
+        "id": "bRCB",
+        "x": 27,
+        "y": 86
+       },
+       {
+        "id": "bLCB",
+        "x": 39,
+        "y": 90
+       },
+       {
+        "id": "bGK",
+        "x": 34,
+        "y": 101
+       },
+       {
+        "id": "bRB",
+        "x": 14,
+        "y": 88
+       },
+       {
+        "id": "LW",
+        "x": 12,
+        "y": 80
+       },
+       {
+        "id": "RW",
+        "x": 56,
+        "y": 84
+       },
+       {
+        "id": "REF",
+        "x": 44,
+        "y": 80,
+        "label": "REF",
+        "team": "ref"
+       }
+      ],
+      "ball": {
+       "holder": "ST"
+      },
+      "focus": [
+       "bRCB",
+       "ST"
+      ],
+      "zones": [
+       {
+        "shape": "rect",
+        "x": 34,
+        "y": 88.5,
+        "w": 40.3,
+        "h": 0.3,
+        "label": "Box line",
+        "team": "b",
+        "step": 2
+       }
+      ],
+      "notes": [
+       {
+        "x": 14,
+        "y": 84,
+        "text": "VAR check",
+        "step": 3
+       }
+      ],
+      "steps": [
+       {
+        "caption": "The striker drives toward the box; the defender lunges at the edge.",
+        "dur": 2.0,
+        "moves": [
+         {
+          "id": "ST",
+          "path": [
+           [
+            29,
+            84
+           ],
+           [
+            28.5,
+            88
+           ]
+          ],
+          "kind": "dribble"
+         },
+         {
+          "id": "bRCB",
+          "path": [
+           [
+            26,
+            87.5
+           ]
+          ],
+          "kind": "rush"
+         },
+         {
+          "id": "REF",
+          "path": [
+           [
+            40,
+            84
+           ]
+          ],
+          "kind": "run"
+         }
+        ]
+       },
+       {
+        "caption": "He goes down inside the box. Penalty, says the referee.",
+        "dur": 1.6,
+        "moves": [
+         {
+          "id": "ST",
+          "path": [
+           [
+            28,
+            90.5
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "REF",
+          "path": [
+           [
+            37,
+            88
+           ]
+          ],
+          "kind": "run"
+         }
+        ]
+       },
+       {
+        "caption": "VAR check: the contact began outside the line. Free kick instead.",
+        "dur": 2.4,
+        "moves": [
+         {
+          "id": "ST",
+          "path": [
+           [
+            28,
+            87.5
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "REF",
+          "path": [
+           [
+            34,
+            86
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "ball": {
+         "x": 28,
+         "y": 87,
+         "at": 0.3
+        }
+       }
+      ]
+     },
+     "followups": [
+      "Why does VAR take so long?",
+      "What counts as clear and obvious?",
+      "How does semi-automated offside work?"
+     ]
+    }
+   }
+  ]
+ }
+}

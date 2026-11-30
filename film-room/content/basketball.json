@@ -1,0 +1,4433 @@
+{
+ "sport": "basketball",
+ "topics": {
+  "basics": [
+   {
+    "id": "scoring",
+    "title": "How scoring works: 2s, 3s and free throws",
+    "desc": "Where a shot is taken from decides whether it's worth 2 points or 3.",
+    "lesson": {
+     "text": "A made shot is worth **2 points** inside the **three-point line** and **3 points** from behind it. The shooter's feet decide it: touching the line makes it a 2. A **free throw**, an unguarded shot from a line 15 feet from the rim awarded after some fouls, is worth **1 point**.\n\nThe arc sits farther out as the level rises: **19 feet 9 inches** in high school, about **22 feet** in college, and **23 feet 9 inches** in the NBA (22 feet in the corners).\n\nOn the board, the defense collapses on [[1]] as he drives, so he passes out to [[3]], who is waiting behind the line. That's why teams spread shooters around the arc: one pass turns a 2 into a 3.\n\nA game is four 8-minute quarters in high school, two 20-minute halves in men's college, and four 12-minute quarters in the NBA. Ties go to overtime.",
+     "board": {
+      "title": "Drive, kick, three",
+      "sport": "basketball",
+      "a": "five_out",
+      "b": "man",
+      "focus": [
+       "1",
+       "3"
+      ],
+      "notes": [
+       {
+        "x": -17,
+        "y": 25,
+        "text": "3 points",
+        "step": 3
+       }
+      ],
+      "steps": [
+       {
+        "caption": "1 drives into the lane. X3 slides over to help stop him.",
+        "dur": 2.2,
+        "moves": [
+         {
+          "id": "1",
+          "path": [
+           [
+            -1,
+            24
+           ],
+           [
+            -3,
+            17
+           ]
+          ],
+          "kind": "dribble"
+         },
+         {
+          "id": "X1",
+          "path": [
+           [
+            -1.5,
+            21
+           ],
+           [
+            -3,
+            14.5
+           ]
+          ],
+          "kind": "drop"
+         },
+         {
+          "id": "X3",
+          "path": [
+           [
+            -10,
+            16.5
+           ],
+           [
+            -7.5,
+            15.5
+           ]
+          ],
+          "kind": "drop",
+          "delay": 0.3
+         }
+        ]
+       },
+       {
+        "caption": "Help leaves 3 alone behind the arc. 1 passes out to him.",
+        "dur": 1.8,
+        "moves": [
+         {
+          "id": "X3",
+          "path": [
+           [
+            -14.5,
+            19
+           ]
+          ],
+          "kind": "drop",
+          "delay": 0.35
+         }
+        ],
+        "ball": {
+         "to": "3",
+         "at": 0.1
+        }
+       },
+       {
+        "caption": "3 shoots from behind the line: a three-pointer.",
+        "dur": 1.6,
+        "moves": [],
+        "ball": {
+         "x": 0,
+         "y": 5.25,
+         "at": 0.25
+        }
+       }
+      ]
+     },
+     "followups": [
+      "Why are corner threes so popular?",
+      "When do you get three free throws?",
+      "What's an and-one?"
+     ]
+    }
+   },
+   {
+    "id": "possession",
+    "title": "Possessions and the shot clock",
+    "desc": "Bring it up, run a play, and shoot before the clock hits zero.",
+    "lesson": {
+     "text": "Teams take turns with the ball. Each turn is a **possession**, and it ends with a made shot, a **turnover** (a steal, a bad pass or a rule violation), or a miss the defense rebounds.\n\nAfter a basket, the other team inbounds from under the hoop and brings the ball up. It has **10 seconds** to cross half court (**8** in the NBA), and once across it can't go back: that's a **backcourt violation**.\n\nThe **shot clock** forces a shot: **24 seconds** in the NBA, **30** in college, and **35** in high school in states that use one (32 do; it isn't required nationally). The shot has to hit the rim before it expires. An offensive rebound resets it to a shorter clock: **14** in the NBA, **20** in men's college.\n\nOn the board, [[1]] crosses half court, swings the ball to [[2]], and [[2]] shoots before time runs out.",
+     "board": {
+      "title": "One trip down the floor",
+      "sport": "basketball",
+      "a": "five_out",
+      "b": "man",
+      "players": [
+       {
+        "id": "1",
+        "x": 0,
+        "y": 45
+       },
+       {
+        "id": "X1",
+        "x": 0,
+        "y": 40
+       }
+      ],
+      "focus": [
+       "1"
+      ],
+      "notes": [
+       {
+        "x": 0,
+        "y": 47.5,
+        "text": "Half court",
+        "until": 1
+       }
+      ],
+      "steps": [
+       {
+        "caption": "1 brings the ball across half court; his defender backs up in front of him.",
+        "dur": 2.4,
+        "moves": [
+         {
+          "id": "1",
+          "path": [
+           [
+            2,
+            38
+           ],
+           [
+            3,
+            31
+           ]
+          ],
+          "kind": "dribble"
+         },
+         {
+          "id": "X1",
+          "path": [
+           [
+            1.5,
+            33
+           ],
+           [
+            2.5,
+            26.5
+           ]
+          ],
+          "kind": "drop"
+         }
+        ]
+       },
+       {
+        "caption": "The offense sets up and 1 swings the ball to 2 on the wing.",
+        "dur": 1.8,
+        "moves": [
+         {
+          "id": "X2",
+          "path": [
+           [
+            15,
+            19.2
+           ]
+          ],
+          "kind": "drop",
+          "delay": 0.3
+         }
+        ],
+        "ball": {
+         "to": "2",
+         "at": 0.15
+        }
+       },
+       {
+        "caption": "2 shoots with time left on the shot clock. The possession is over.",
+        "dur": 1.6,
+        "moves": [],
+        "ball": {
+         "x": 0,
+         "y": 5.25,
+         "at": 0.3
+        }
+       }
+      ]
+     },
+     "followups": [
+      "What happens when the shot clock runs out?",
+      "What counts as a turnover?",
+      "Why is the NBA clock shorter?"
+     ]
+    }
+   },
+   {
+    "id": "defense_types",
+    "title": "Man-to-man vs. zone: two ways to defend",
+    "desc": "Guard a player, or guard an area of the floor.",
+    "lesson": {
+     "text": "In **man-to-man**, each defender guards one opponent and follows him wherever he goes. In a **zone**, each defender guards an area and picks up whoever comes into it.\n\nThe easy way to tell which one you're watching is a cut. When [[2]] runs through the lane, does [[X2]] go with him (man) or stay put and let a teammate take over (zone)? On the board, [[X2]] follows, so this is man-to-man.\n\n**Zones** are common in high school and college, especially the **2-3** (two defenders up top, three along the baseline). They're legal in the NBA too, but the **defensive three-second rule** stops a defender from standing in the lane, so NBA teams play man-to-man on nearly every possession and use zone only as a change-up.",
+     "board": {
+      "title": "Man-to-man: follow your man",
+      "sport": "basketball",
+      "a": "five_out",
+      "b": "man",
+      "focus": [
+       "2",
+       "X2"
+      ],
+      "steps": [
+       {
+        "caption": "2 cuts through the lane. In man-to-man, X2 runs with him.",
+        "dur": 2.8,
+        "moves": [
+         {
+          "id": "2",
+          "path": [
+           [
+            10,
+            13
+           ],
+           [
+            2,
+            8
+           ],
+           [
+            -9,
+            5
+           ]
+          ],
+          "kind": "cut"
+         },
+         {
+          "id": "X2",
+          "path": [
+           [
+            9,
+            11.5
+           ],
+           [
+            1,
+            6.5
+           ],
+           [
+            -7.5,
+            6.5
+           ]
+          ],
+          "kind": "drop",
+          "delay": 0.2
+         }
+        ]
+       },
+       {
+        "caption": "1 passes to 3. Every defender shifts with his own man as the ball moves.",
+        "dur": 2.2,
+        "moves": [
+         {
+          "id": "X3",
+          "path": [
+           [
+            -15,
+            19
+           ]
+          ],
+          "kind": "drop",
+          "delay": 0.3
+         },
+         {
+          "id": "X1",
+          "path": [
+           [
+            -3,
+            24
+           ]
+          ],
+          "kind": "drop",
+          "delay": 0.2
+         },
+         {
+          "id": "2",
+          "path": [
+           [
+            -12,
+            10
+           ]
+          ],
+          "kind": "cut"
+         },
+         {
+          "id": "X2",
+          "path": [
+           [
+            -10,
+            8.5
+           ]
+          ],
+          "kind": "drop",
+          "delay": 0.2
+         }
+        ],
+        "ball": {
+         "to": "3",
+         "at": 0.15
+        }
+       }
+      ]
+     },
+     "followups": [
+      "What's a 2-3 zone?",
+      "Why don't NBA teams play much zone?",
+      "Can a team mix man and zone?"
+     ]
+    }
+   },
+   {
+    "id": "fouls_basics",
+    "title": "Fouls and free throws",
+    "desc": "Illegal contact, foul limits, and when fouls turn into free throws.",
+    "lesson": {
+     "text": "A **personal foul** is illegal contact: hitting a shooter's arm, pushing, holding, or stepping into a driver's path too late.\n\n- Foul a player **while he shoots** and he gets free throws: **2** if the shot missed inside the arc, **3** on a missed three, and **1** if it went in anyway (an **and-one**).\n- Foul a player who isn't shooting and his team usually just inbounds, until the fouling team reaches the **bonus**: after enough team fouls in a period, every foul means free throws.\n- A player who commits **5 fouls** (**6** in the NBA) **fouls out** for the rest of the game.\n\nIn the NBA and high school, the bonus starts on the **5th team foul of a quarter**. Men's college counts by half: one-and-one from the 7th foul, two shots from the 10th.\n\nOn the board, [[X5]] hits [[5]]'s arm on a shot near the basket: two free throws.",
+     "board": {
+      "title": "Fouled on the shot",
+      "sport": "basketball",
+      "a": "four_out_one_in",
+      "b": "man",
+      "players": [
+       {
+        "id": "5",
+        "x": 7,
+        "y": 9
+       },
+       {
+        "id": "X5",
+        "x": 4.6,
+        "y": 7.2
+       }
+      ],
+      "focus": [
+       "5",
+       "X5"
+      ],
+      "notes": [
+       {
+        "x": 6,
+        "y": 13,
+        "text": "Foul!",
+        "step": 2,
+        "until": 2
+       }
+      ],
+      "steps": [
+       {
+        "caption": "5 posts up near the basket and catches a pass from 2.",
+        "dur": 1.8,
+        "moves": [
+         {
+          "id": "5",
+          "path": [
+           [
+            8.5,
+            8
+           ]
+          ],
+          "kind": "block"
+         },
+         {
+          "id": "X5",
+          "path": [
+           [
+            6,
+            6.2
+           ]
+          ],
+          "kind": "drop"
+         }
+        ],
+        "ball": {
+         "to": "2",
+         "at": 0.05
+        }
+       },
+       {
+        "caption": "2 feeds 5, who turns to shoot. X5 swipes down and hits his arm.",
+        "dur": 2.2,
+        "moves": [
+         {
+          "id": "5",
+          "path": [
+           [
+            5,
+            6.5
+           ]
+          ],
+          "kind": "dribble",
+          "delay": 0.4
+         },
+         {
+          "id": "X5",
+          "path": [
+           [
+            3.5,
+            4.8
+           ]
+          ],
+          "kind": "drop",
+          "delay": 0.4
+         }
+        ],
+        "ball": {
+         "to": "5",
+         "at": 0.1
+        }
+       },
+       {
+        "caption": "Whistle. 5 walks to the line for two free throws, 15 feet from the rim.",
+        "dur": 2.2,
+        "moves": [
+         {
+          "id": "5",
+          "path": [
+           [
+            3,
+            12
+           ],
+           [
+            0,
+            19
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "X5",
+          "path": [
+           [
+            4,
+            9
+           ]
+          ],
+          "kind": "run"
+         }
+        ]
+       }
+      ]
+     },
+     "followups": [
+      "What's the difference between a block and a charge?",
+      "What does 'in the bonus' mean?",
+      "What's a technical foul?"
+     ]
+    }
+   }
+  ],
+  "read": [
+   {
+    "id": "drive_kick",
+    "title": "Drive and kick: one drive opens a three",
+    "desc": "Watch who helps on the drive, then look where he came from.",
+    "lesson": {
+     "text": "Most open threes start with a **drive**. When [[2]] beats [[X2]] off the dribble, somebody has to **help** or it's a layup. Here it's [[X1]], sliding down from the top.\n\nThat help leaves [[1]] open, so [[2]] **kicks** it out. Now watch [[X1]] sprint back: a **closeout**. If he arrives in time, [[1]] makes the **extra pass** to [[3]], whose defender also sank into the paint. Good teams swing it until someone is truly open.\n\nWhat most viewers miss: the important play was the drive, even though the shooter never touched the paint. Count how often a three comes one or two passes after somebody gets into the lane. It's the backbone of offense at every level, and NBA teams with five shooters on the floor live on it.",
+     "board": {
+      "title": "Drive, kick, extra pass",
+      "sport": "basketball",
+      "a": "five_out",
+      "b": "man",
+      "ball": {
+       "holder": "2"
+      },
+      "focus": [
+       "2",
+       "X1"
+      ],
+      "notes": [
+       {
+        "x": -17,
+        "y": 25,
+        "text": "Open 3",
+        "step": 3
+       }
+      ],
+      "steps": [
+       {
+        "caption": "2 beats his man off the dribble. X1 and X3 sink into the lane to help.",
+        "dur": 2.2,
+        "moves": [
+         {
+          "id": "2",
+          "path": [
+           [
+            13,
+            17
+           ],
+           [
+            7,
+            12
+           ]
+          ],
+          "kind": "dribble"
+         },
+         {
+          "id": "X2",
+          "path": [
+           [
+            12,
+            15
+           ],
+           [
+            9.5,
+            10
+           ]
+          ],
+          "kind": "drop",
+          "delay": 0.15
+         },
+         {
+          "id": "X1",
+          "path": [
+           [
+            2,
+            20
+           ],
+           [
+            3.5,
+            15
+           ]
+          ],
+          "kind": "drop",
+          "delay": 0.2
+         },
+         {
+          "id": "X3",
+          "path": [
+           [
+            -10,
+            16
+           ]
+          ],
+          "kind": "drop",
+          "delay": 0.3
+         },
+         {
+          "id": "X5",
+          "path": [
+           [
+            12,
+            5
+           ]
+          ],
+          "kind": "drop",
+          "delay": 0.3
+         }
+        ]
+       },
+       {
+        "caption": "2 kicks it out to 1, the man X1 left. X1 has to close out.",
+        "dur": 1.8,
+        "moves": [
+         {
+          "id": "X1",
+          "path": [
+           [
+            0.5,
+            26
+           ]
+          ],
+          "kind": "drop",
+          "delay": 0.3
+         }
+        ],
+        "ball": {
+         "to": "1",
+         "at": 0.1
+        }
+       },
+       {
+        "caption": "Extra pass: 1 swings it to 3, whose defender is late getting back.",
+        "dur": 1.8,
+        "moves": [
+         {
+          "id": "X3",
+          "path": [
+           [
+            -14.5,
+            19
+           ]
+          ],
+          "kind": "drop",
+          "delay": 0.35
+         }
+        ],
+        "ball": {
+         "to": "3",
+         "at": 0.15
+        }
+       }
+      ]
+     },
+     "followups": [
+      "What's a good closeout look like?",
+      "Why is the corner three so valuable?",
+      "How do defenses stop drive-and-kick?"
+     ]
+    }
+   },
+   {
+    "id": "low_man",
+    "title": "The low man: who stops the roll",
+    "desc": "The weak-side defender under the rim decides most pick-and-rolls.",
+    "lesson": {
+     "text": "When the big [[5]] rolls to the rim after a screen, the defender who stops him often isn't his own man. It's the **low man**: the weak-side defender closest to the basket, here [[X4]], who was guarding the far corner.\n\nHis job is to **tag** the roller, stepping into the lane to bump him before the lob or bounce pass arrives. That buys time for [[X5]] to recover. But it costs something: [[4]] is now alone in the **weak-side corner**.\n\nSo every pick-and-roll is really a three-man read. The ball handler [[1]] watches the low man: if he tags early, throw it to the corner; if he stays home, hit the roller. Next time a center dunks a lob, look at the far-corner defender. He was either late or decided the shooter was the bigger threat.",
+     "board": {
+      "title": "The low man tags the roll",
+      "sport": "basketball",
+      "a": "four_out_one_in",
+      "b": "man",
+      "players": [
+       {
+        "id": "5",
+        "x": 6,
+        "y": 20
+       },
+       {
+        "id": "X5",
+        "x": 5,
+        "y": 16.5
+       }
+      ],
+      "focus": [
+       "X4",
+       "5"
+      ],
+      "notes": [
+       {
+        "x": -20,
+        "y": 7.5,
+        "text": "Open",
+        "step": 3
+       }
+      ],
+      "steps": [
+       {
+        "caption": "5 comes up to screen for 1 at the top of the key.",
+        "dur": 1.8,
+        "moves": [
+         {
+          "id": "5",
+          "path": [
+           [
+            4,
+            23
+           ],
+           [
+            2.6,
+            26.5
+           ]
+          ],
+          "kind": "screen"
+         },
+         {
+          "id": "X5",
+          "path": [
+           [
+            3.5,
+            21
+           ]
+          ],
+          "kind": "drop"
+         }
+        ]
+       },
+       {
+        "caption": "1 turns the corner and 5 rolls. X4 leaves the corner to tag the roller.",
+        "dur": 2.4,
+        "moves": [
+         {
+          "id": "1",
+          "path": [
+           [
+            4,
+            28.5
+           ],
+           [
+            8,
+            24
+           ]
+          ],
+          "kind": "dribble"
+         },
+         {
+          "id": "X1",
+          "path": [
+           [
+            4.5,
+            27
+           ],
+           [
+            8,
+            27
+           ]
+          ],
+          "kind": "drop",
+          "delay": 0.2
+         },
+         {
+          "id": "5",
+          "path": [
+           [
+            3,
+            18
+           ],
+           [
+            1,
+            10
+           ]
+          ],
+          "kind": "run",
+          "delay": 0.3
+         },
+         {
+          "id": "X5",
+          "path": [
+           [
+            5,
+            17
+           ],
+           [
+            6,
+            15
+           ]
+          ],
+          "kind": "drop"
+         },
+         {
+          "id": "X4",
+          "path": [
+           [
+            -10,
+            5
+           ],
+           [
+            -2.5,
+            7.5
+           ]
+          ],
+          "kind": "drop",
+          "delay": 0.35
+         },
+         {
+          "id": "X3",
+          "path": [
+           [
+            -13,
+            15
+           ]
+          ],
+          "kind": "drop",
+          "delay": 0.4
+         }
+        ]
+       },
+       {
+        "caption": "The tag leaves the corner empty. 1 throws it across to 4 for three.",
+        "dur": 1.8,
+        "moves": [
+         {
+          "id": "X3",
+          "path": [
+           [
+            -17,
+            9
+           ]
+          ],
+          "kind": "drop",
+          "delay": 0.5
+         }
+        ],
+        "ball": {
+         "to": "4",
+         "at": 0.2
+        }
+       }
+      ]
+     },
+     "followups": [
+      "What's a skip pass?",
+      "Who rotates to the corner after the tag?",
+      "Why is the weak-side corner so open?"
+     ]
+    }
+   },
+   {
+    "id": "zone23",
+    "title": "Beating a 2-3 zone",
+    "desc": "Flash the high post, then punish the corner.",
+    "levels": [
+     0,
+     1
+    ],
+    "lesson": {
+     "text": "A **2-3 zone** puts two guards up top ([[X1]], [[X2]]) and three players along the baseline. It's everywhere in high school and college, because it packs the paint and hides weaker individual defenders.\n\nIts weak spot is the **high post**, the area around the free-throw line, which sits between the two layers. Get the ball to a player flashing there ([[5]]) and the zone has to collapse on him.\n\nWhen the baseline defender on that side ([[X3]]) steps up to help, the corner shooter behind him ([[4]]) is open. Ball movement beats a zone faster than dribbling: every pass makes the zone shift, and shifting zones leave gaps.",
+     "board": {
+      "title": "Attacking the 2-3 zone",
+      "sport": "basketball",
+      "a": "four_out_one_in",
+      "b": "zone_23",
+      "players": [
+       {
+        "id": "5",
+        "x": 6,
+        "y": 7
+       }
+      ],
+      "focus": [
+       "5"
+      ],
+      "zones": [
+       {
+        "shape": "ellipse",
+        "x": 0,
+        "y": 17,
+        "w": 10,
+        "h": 6,
+        "label": "Soft spot",
+        "team": "a",
+        "until": 2
+       }
+      ],
+      "notes": [
+       {
+        "x": -18.5,
+        "y": 9,
+        "text": "Open",
+        "step": 3
+       }
+      ],
+      "steps": [
+       {
+        "caption": "A 2-3 zone leaves a soft spot at the free-throw line. The 5 flashes into it.",
+        "dur": 2,
+        "moves": [
+         {
+          "id": "5",
+          "path": [
+           [
+            3,
+            12
+           ],
+           [
+            0,
+            17.5
+           ]
+          ],
+          "kind": "cut"
+         }
+        ]
+       },
+       {
+        "caption": "Ball to the middle: the zone collapses on him.",
+        "dur": 1.8,
+        "moves": [
+         {
+          "id": "X5",
+          "path": [
+           [
+            0,
+            12.5
+           ]
+          ],
+          "kind": "drop",
+          "delay": 0.3
+         },
+         {
+          "id": "X1",
+          "path": [
+           [
+            -3,
+            20.5
+           ]
+          ],
+          "kind": "drop"
+         },
+         {
+          "id": "X2",
+          "path": [
+           [
+            3,
+            20.5
+           ]
+          ],
+          "kind": "drop"
+         },
+         {
+          "id": "X3",
+          "path": [
+           [
+            -8.5,
+            11
+           ]
+          ],
+          "kind": "drop",
+          "delay": 0.35
+         }
+        ],
+        "ball": {
+         "to": "5",
+         "at": 0.1
+        }
+       },
+       {
+        "caption": "Kick it to the corner X3 just left. Open three.",
+        "dur": 1.8,
+        "moves": [
+         {
+          "id": "X3",
+          "path": [
+           [
+            -15.5,
+            6
+           ]
+          ],
+          "kind": "drop",
+          "delay": 0.55
+         }
+        ],
+        "ball": {
+         "to": "4",
+         "at": 0.15
+        }
+       }
+      ]
+     },
+     "followups": [
+      "Why does the high post hurt a zone?",
+      "What's a 1-3-1 zone?",
+      "Why do NBA teams rarely play zone?"
+     ]
+    }
+   },
+   {
+    "id": "backdoor",
+    "title": "Backdoor cut: punishing the overplay",
+    "desc": "When a defender denies the pass, the cut behind him is wide open.",
+    "levels": [
+     0,
+     1
+    ],
+    "lesson": {
+     "text": "Watch a wing defender who is **denying**: arm and foot in the passing lane so his man can't catch the ball on the perimeter. Aggressive teams do it to push the offense away from the three-point line.\n\nThe counter is the **backdoor cut**. [[2]] takes a step out to sell that he wants the ball, then plants and cuts behind [[X2]] to the rim. [[1]] hits him with a bounce pass for a layup.\n\nIt works best when the lane is empty, which is why offenses spread all five players around the arc, as on the board. Patient pass-and-cut offenses, still popular in high school and college, are built around it. When the crowd groans at a layup nobody seemed to guard, look for a defender whose head was turned toward the ball.",
+     "board": {
+      "title": "Backdoor vs. denial",
+      "sport": "basketball",
+      "a": "five_out",
+      "b": "man",
+      "players": [
+       {
+        "id": "X2",
+        "x": 14.5,
+        "y": 22.5
+       }
+      ],
+      "focus": [
+       "2",
+       "X2"
+      ],
+      "steps": [
+       {
+        "caption": "X2 overplays the passing lane. 2 steps out like he wants the ball.",
+        "dur": 1.6,
+        "moves": [
+         {
+          "id": "2",
+          "path": [
+           [
+            19,
+            23.5
+           ]
+          ],
+          "kind": "cut"
+         },
+         {
+          "id": "X2",
+          "path": [
+           [
+            16.5,
+            24.5
+           ]
+          ],
+          "kind": "drop"
+         }
+        ]
+       },
+       {
+        "caption": "2 plants and cuts behind X2 to the rim. 1 throws the bounce pass.",
+        "dur": 2.2,
+        "moves": [
+         {
+          "id": "2",
+          "path": [
+           [
+            15,
+            15
+           ],
+           [
+            4,
+            7
+           ]
+          ],
+          "kind": "cut"
+         },
+         {
+          "id": "X2",
+          "path": [
+           [
+            16,
+            20
+           ],
+           [
+            12,
+            14
+           ]
+          ],
+          "kind": "drop",
+          "delay": 0.25
+         }
+        ],
+        "ball": {
+         "to": "2",
+         "at": 0.6
+        }
+       },
+       {
+        "caption": "Layup. Nobody was home under the basket to help.",
+        "dur": 1.4,
+        "moves": [],
+        "ball": {
+         "x": 0,
+         "y": 5.25,
+         "at": 0.2
+        }
+       }
+      ]
+     },
+     "followups": [
+      "How does a defender take away the backdoor?",
+      "How do offenses set up the backdoor cut?",
+      "Why does an empty lane help cutters?"
+     ]
+    }
+   },
+   {
+    "id": "mismatch_hunt",
+    "title": "Hunting the switch: going at the slow defender",
+    "desc": "NBA stars call screens until they get the defender they want, then go 1-on-1.",
+    "levels": [
+     2
+    ],
+    "lesson": {
+     "text": "Many NBA defenses **switch** screens: rather than fight through, the two defenders just trade assignments. Offenses answer by **hunting**, using screens on purpose to get the matchup they want.\n\nHere [[1]], the star, waves [[5]] up for a screen. [[X1]] and [[X5]] switch, and now a center is guarding a quick guard 25 feet from the rim. Everyone else stays wide so no one can help, and [[1]] attacks one-on-one.\n\nThe switch also leaves a small guard, [[X1]], on [[5]] near the rim, a second mismatch to exploit.\n\nWatch for a star dribbling slowly at the top and pointing at a teammate: that's shopping, not stalling. Defenses counter with a **scram switch** (a helper swaps onto the big to rescue the small defender) or by keeping their weakest defender out of switches entirely.",
+     "board": {
+      "title": "Hunting the switch",
+      "sport": "basketball",
+      "a": "five_out",
+      "b": "man",
+      "players": [
+       {
+        "id": "5",
+        "x": 6,
+        "y": 23
+       },
+       {
+        "id": "X5",
+        "x": 5,
+        "y": 19.5
+       }
+      ],
+      "focus": [
+       "1",
+       "X5"
+      ],
+      "steps": [
+       {
+        "caption": "1 calls 5 up to set a screen on X1.",
+        "dur": 1.6,
+        "moves": [
+         {
+          "id": "5",
+          "path": [
+           [
+            3.5,
+            25
+           ],
+           [
+            2.6,
+            26.6
+           ]
+          ],
+          "kind": "screen"
+         },
+         {
+          "id": "X5",
+          "path": [
+           [
+            4,
+            22
+           ]
+          ],
+          "kind": "drop"
+         }
+        ]
+       },
+       {
+        "caption": "X1 and X5 switch. Now a center is guarding the star guard far from the rim.",
+        "dur": 2.2,
+        "moves": [
+         {
+          "id": "1",
+          "path": [
+           [
+            4.5,
+            29
+           ],
+           [
+            8,
+            27
+           ]
+          ],
+          "kind": "dribble"
+         },
+         {
+          "id": "X5",
+          "path": [
+           [
+            6.5,
+            23.5
+           ]
+          ],
+          "kind": "drop",
+          "delay": 0.2
+         },
+         {
+          "id": "5",
+          "path": [
+           [
+            3,
+            19
+           ],
+           [
+            3,
+            13
+           ]
+          ],
+          "kind": "run",
+          "delay": 0.3
+         },
+         {
+          "id": "X1",
+          "path": [
+           [
+            2,
+            21
+           ],
+           [
+            2,
+            15.5
+           ]
+          ],
+          "kind": "drop",
+          "delay": 0.35
+         }
+        ]
+       },
+       {
+        "caption": "Shooters stay wide so nobody helps. 1 blows by the big and scores.",
+        "dur": 2.0,
+        "moves": [
+         {
+          "id": "1",
+          "path": [
+           [
+            11,
+            20
+           ],
+           [
+            5,
+            9
+           ]
+          ],
+          "kind": "dribble"
+         },
+         {
+          "id": "X5",
+          "path": [
+           [
+            8.5,
+            18
+           ],
+           [
+            7,
+            12.5
+           ]
+          ],
+          "kind": "drop",
+          "delay": 0.2
+         }
+        ],
+        "ball": {
+         "x": 0,
+         "y": 5.25,
+         "at": 0.85
+        }
+       }
+      ]
+     },
+     "followups": [
+      "What's a scram switch?",
+      "Why do teams switch if it makes mismatches?",
+      "How do you punish a small guard on a big?"
+     ]
+    }
+   },
+   {
+    "id": "pindown",
+    "title": "Off-ball screens: the shooter who never stops",
+    "desc": "Pin-downs and curls free a shooter before the ball even reaches him.",
+    "levels": [
+     2
+    ],
+    "lesson": {
+     "text": "In the NBA, the most dangerous shooter often isn't holding the ball. Teams spring him with **off-ball screens**, picks set away from the ball.\n\nThe most common is the **pin-down**: [[2]] starts near the baseline and [[4]] screens down on [[X2]]. [[2]] comes up to the wing, catches, and shoots before his defender recovers. If [[X2]] chases over the top, [[2]] **curls** tight toward the rim; if he goes under, [[2]] **fades** to open space behind the arc.\n\nWatch the screener too. If [[X4]] jumps out to help on the shooter, [[4]] **slips** to the rim. The best shooters run through these screens all possession long, and now nearly every team runs actions designed to make two defenders choose who to chase.",
+     "board": {
+      "title": "Pin-down for a shooter",
+      "sport": "basketball",
+      "a": "five_out",
+      "b": "man",
+      "players": [
+       {
+        "id": "2",
+        "x": 9,
+        "y": 3
+       },
+       {
+        "id": "X2",
+        "x": 6.8,
+        "y": 4.4
+       },
+       {
+        "id": "4",
+        "x": 12,
+        "y": 15
+       },
+       {
+        "id": "X4",
+        "x": 9.5,
+        "y": 12.5
+       },
+       {
+        "id": "5",
+        "x": -22,
+        "y": 3
+       },
+       {
+        "id": "X5",
+        "x": -17.6,
+        "y": 3.5
+       }
+      ],
+      "focus": [
+       "2",
+       "4"
+      ],
+      "notes": [
+       {
+        "x": 21,
+        "y": 21.5,
+        "text": "Catch & shoot",
+        "step": 3
+       }
+      ],
+      "steps": [
+       {
+        "caption": "4 sets a down screen on X2, who is guarding the shooter near the baseline.",
+        "dur": 1.6,
+        "moves": [
+         {
+          "id": "4",
+          "path": [
+           [
+            10,
+            9.5
+           ],
+           [
+            9.5,
+            7.2
+           ]
+          ],
+          "kind": "screen"
+         },
+         {
+          "id": "X4",
+          "path": [
+           [
+            8,
+            10.5
+           ]
+          ],
+          "kind": "drop"
+         }
+        ]
+       },
+       {
+        "caption": "2 sprints up off the screen. X2 has to fight around it and trails.",
+        "dur": 2.2,
+        "moves": [
+         {
+          "id": "2",
+          "path": [
+           [
+            12,
+            5.5
+           ],
+           [
+            17,
+            12
+           ],
+           [
+            20,
+            18
+           ]
+          ],
+          "kind": "cut"
+         },
+         {
+          "id": "X2",
+          "path": [
+           [
+            6,
+            7.5
+           ],
+           [
+            9.5,
+            11.5
+           ],
+           [
+            15,
+            15
+           ]
+          ],
+          "kind": "drop",
+          "delay": 0.3
+         }
+        ],
+        "ball": {
+         "to": "2",
+         "at": 0.75
+        }
+       },
+       {
+        "caption": "2 catches and shoots before X2 can close out.",
+        "dur": 1.4,
+        "moves": [
+         {
+          "id": "X2",
+          "path": [
+           [
+            17.5,
+            16.5
+           ]
+          ],
+          "kind": "drop"
+         }
+        ],
+        "ball": {
+         "x": 0,
+         "y": 5.25,
+         "at": 0.2
+        }
+       }
+      ]
+     },
+     "followups": [
+      "What's the difference between a curl and a fade?",
+      "Why do screeners slip?",
+      "How do defenses switch off-ball screens?"
+     ]
+    }
+   }
+  ],
+  "roles": [
+   {
+    "id": "positions",
+    "title": "The five positions, 1 through 5",
+    "desc": "Point guard to center: what each number means on the floor.",
+    "levels": [
+     0,
+     1
+    ],
+    "lesson": {
+     "text": "Coaches number the positions 1 to 5, and the numbers on the board match:\n\n- [[1]] **Point guard**: brings the ball up, calls the play, makes the first pass.\n- [[2]] **Shooting guard**: a perimeter scorer, often the best shooter.\n- [[3]] **Small forward**: a wing who can shoot, drive and guard several positions.\n- [[4]] **Power forward**: a bigger forward who rebounds and screens; many now step out and shoot.\n- [[5]] **Center**: usually the tallest; scores near the rim and protects it on defense.\n\nThe lines blur at every level, but in high school and college you'll still often see a big working inside. The board shows **four-out, one-in**: four players around the arc and the center near the basket. Watch [[5]] seal his defender as the ball reaches the wing.",
+     "board": {
+      "title": "Four-out, one-in",
+      "sport": "basketball",
+      "a": "four_out_one_in",
+      "b": "man",
+      "players": [
+       {
+        "id": "5",
+        "x": 6,
+        "y": 9
+       },
+       {
+        "id": "X5",
+        "x": 3.8,
+        "y": 7.2
+       }
+      ],
+      "focus": [
+       "1",
+       "5"
+      ],
+      "steps": [
+       {
+        "caption": "The point guard starts the play with a pass to the 2 on the wing.",
+        "dur": 1.8,
+        "moves": [
+         {
+          "id": "X2",
+          "path": [
+           [
+            15,
+            19.5
+           ]
+          ],
+          "kind": "drop",
+          "delay": 0.3
+         },
+         {
+          "id": "X1",
+          "path": [
+           [
+            3,
+            24
+           ]
+          ],
+          "kind": "drop",
+          "delay": 0.3
+         }
+        ],
+        "ball": {
+         "to": "2",
+         "at": 0.1
+        }
+       },
+       {
+        "caption": "The center steps up and pins his defender behind him, hand up for the ball.",
+        "dur": 1.8,
+        "moves": [
+         {
+          "id": "5",
+          "path": [
+           [
+            8.5,
+            8
+           ]
+          ],
+          "kind": "block"
+         },
+         {
+          "id": "X5",
+          "path": [
+           [
+            6.3,
+            6.4
+           ]
+          ],
+          "kind": "drop"
+         }
+        ]
+       },
+       {
+        "caption": "2 feeds the post; 5 turns into a short hook shot.",
+        "dur": 2.0,
+        "moves": [
+         {
+          "id": "5",
+          "path": [
+           [
+            3.5,
+            8
+           ]
+          ],
+          "kind": "dribble",
+          "delay": 0.3
+         },
+         {
+          "id": "X5",
+          "path": [
+           [
+            4.5,
+            5.5
+           ]
+          ],
+          "kind": "drop",
+          "delay": 0.4
+         }
+        ],
+        "ball": {
+         "to": "5",
+         "at": 0.1
+        }
+       }
+      ]
+     },
+     "followups": [
+      "What does a point guard actually call?",
+      "Are positions disappearing?",
+      "What's a stretch 4?"
+     ]
+    }
+   },
+   {
+    "id": "nba_roles",
+    "title": "NBA lineups: creators, wings and a big",
+    "desc": "NBA teams fill jobs, not numbers: create, space, defend, protect.",
+    "levels": [
+     2
+    ],
+    "lesson": {
+     "text": "NBA teams still list positions 1 through 5, but coaches really fill **jobs**:\n\n- **Creator** ([[1]]): runs the pick-and-roll and breaks down the defense. It might be a small guard or a big forward who handles like one.\n- **Wings** ([[2]], [[3]]): long players who make spot-up threes and guard the other team's best scorers.\n- **Spacing forward** ([[4]]): a tall player who waits in the corner, hits threes and switches on defense.\n- **Big** ([[5]]): sets screens, rolls or pops, rebounds, and protects the rim.\n\nThe base alignment is **four-out** or **five-out**, with everyone but the ball handler spaced around the arc so the lane stays open. On the board, [[5]] screens and rolls while the others stay wide; when [[X2]] helps on [[1]]'s drive, his man is open.",
+     "board": {
+      "title": "Creator, roller, shooters",
+      "sport": "basketball",
+      "a": "five_out",
+      "b": "man",
+      "players": [
+       {
+        "id": "5",
+        "x": 12,
+        "y": 14
+       },
+       {
+        "id": "X5",
+        "x": 9.6,
+        "y": 12.2
+       }
+      ],
+      "focus": [
+       "1",
+       "5"
+      ],
+      "steps": [
+       {
+        "caption": "The big comes up to screen for the creator.",
+        "dur": 1.8,
+        "moves": [
+         {
+          "id": "5",
+          "path": [
+           [
+            6,
+            22
+           ],
+           [
+            2.6,
+            26.6
+           ]
+          ],
+          "kind": "screen"
+         },
+         {
+          "id": "X5",
+          "path": [
+           [
+            4,
+            21
+           ]
+          ],
+          "kind": "drop"
+         }
+        ]
+       },
+       {
+        "caption": "1 attacks right and 5 rolls. X2 has to slide in from the wing to help.",
+        "dur": 2.2,
+        "moves": [
+         {
+          "id": "1",
+          "path": [
+           [
+            5,
+            28
+           ],
+           [
+            9,
+            21
+           ]
+          ],
+          "kind": "dribble"
+         },
+         {
+          "id": "X1",
+          "path": [
+           [
+            4.5,
+            26.5
+           ],
+           [
+            8,
+            24
+           ]
+          ],
+          "kind": "drop",
+          "delay": 0.2
+         },
+         {
+          "id": "5",
+          "path": [
+           [
+            3.5,
+            18
+           ],
+           [
+            2,
+            10
+           ]
+          ],
+          "kind": "run",
+          "delay": 0.3
+         },
+         {
+          "id": "X5",
+          "path": [
+           [
+            3,
+            14
+           ]
+          ],
+          "kind": "drop"
+         },
+         {
+          "id": "X2",
+          "path": [
+           [
+            11.5,
+            17.5
+           ]
+          ],
+          "kind": "drop",
+          "delay": 0.4
+         }
+        ]
+       },
+       {
+        "caption": "Kick to 2, the shooter X2 left. Spacing did the work.",
+        "dur": 1.8,
+        "moves": [
+         {
+          "id": "X2",
+          "path": [
+           [
+            14.5,
+            19
+           ]
+          ],
+          "kind": "drop",
+          "delay": 0.35
+         }
+        ],
+        "ball": {
+         "to": "2",
+         "at": 0.15
+        }
+       }
+      ]
+     },
+     "followups": [
+      "What makes a player a 'creator'?",
+      "Why do teams want five shooters?",
+      "What does a modern big do?"
+     ]
+    }
+   },
+   {
+    "id": "point_guard",
+    "title": "Point guard: the coach on the floor",
+    "desc": "Bring it up, call the set, get the ball to the right player.",
+    "levels": [
+     0
+    ],
+    "lesson": {
+     "text": "In high school especially, the point guard [[1]] is the team's on-court coach. He brings the ball up against pressure, looks to the bench for the call, and gets everyone in their spots.\n\nWatch his first decisions on a possession:\n\n- **Entry pass**: who touches it first. Here [[1]] hits [[2]] on the wing to start the offense.\n- **Reversal**: when the defense loads up on one side, he gets it back and swings it to [[3]] on the other.\n- **Tempo**: push after a rebound, or slow down and run a set to protect a lead.\n\nA good point guard doesn't have to lead the team in scoring. Watch his **assists** (passes that lead directly to a basket) against his **turnovers**; two assists for every turnover is strong at any level.",
+     "board": {
+      "title": "Entry and reversal",
+      "sport": "basketball",
+      "a": "five_out",
+      "b": "man",
+      "focus": [
+       "1"
+      ],
+      "steps": [
+       {
+        "caption": "Entry pass: 1 starts the offense by hitting 2 on the wing.",
+        "dur": 1.8,
+        "moves": [
+         {
+          "id": "X2",
+          "path": [
+           [
+            15,
+            19.2
+           ]
+          ],
+          "kind": "drop",
+          "delay": 0.3
+         },
+         {
+          "id": "X1",
+          "path": [
+           [
+            3.5,
+            23.5
+           ]
+          ],
+          "kind": "drop",
+          "delay": 0.3
+         },
+         {
+          "id": "X3",
+          "path": [
+           [
+            -10,
+            16.5
+           ]
+          ],
+          "kind": "drop",
+          "delay": 0.3
+         }
+        ],
+        "ball": {
+         "to": "2",
+         "at": 0.1
+        }
+       },
+       {
+        "caption": "The defense shifts toward the ball. 1 relocates and gets it back.",
+        "dur": 1.8,
+        "moves": [
+         {
+          "id": "1",
+          "path": [
+           [
+            -3,
+            29
+           ]
+          ],
+          "kind": "cut"
+         },
+         {
+          "id": "X1",
+          "path": [
+           [
+            -2,
+            24.5
+           ]
+          ],
+          "kind": "drop",
+          "delay": 0.3
+         },
+         {
+          "id": "X2",
+          "path": [
+           [
+            14,
+            18
+           ]
+          ],
+          "kind": "drop",
+          "delay": 0.3
+         }
+        ],
+        "ball": {
+         "to": "1",
+         "at": 0.4
+        }
+       },
+       {
+        "caption": "Reversal: 1 swings it to 3, and X3 has to run out from help.",
+        "dur": 1.8,
+        "moves": [
+         {
+          "id": "X3",
+          "path": [
+           [
+            -14.5,
+            19
+           ]
+          ],
+          "kind": "drop",
+          "delay": 0.3
+         }
+        ],
+        "ball": {
+         "to": "3",
+         "at": 0.15
+        }
+       }
+      ]
+     },
+     "followups": [
+      "How does a point guard beat a press?",
+      "What's a good assist-to-turnover ratio?",
+      "When should he push the pace?"
+     ]
+    }
+   },
+   {
+    "id": "post_up",
+    "title": "The post player: back to the basket",
+    "desc": "Seal the defender, catch it deep, and score or pass out of the double.",
+    "levels": [
+     0,
+     1
+    ],
+    "lesson": {
+     "text": "A **post-up** means catching the ball near the basket with your back to it, usually on the **block** (the small box painted beside the lane). It's rarer in the NBA now but still a real weapon in high school and college, where one strong big can overpower defenders.\n\nIt starts with the **seal**: [[5]] pins [[X5]] behind him with his body and holds a hand up as a target. The entry pass comes from the wing, [[2]], because the angle is shortest.\n\nOnce he catches, defenses often **double-team**, sending [[X2]] down to help. That's the payoff for a good post player: a pass back out to the open shooter [[2]]. Watch whether the big scores, or reads the double and kicks it out for three.",
+     "board": {
+      "title": "Post-up and kick-out",
+      "sport": "basketball",
+      "a": "four_out_one_in",
+      "b": "man",
+      "players": [
+       {
+        "id": "5",
+        "x": 5,
+        "y": 9.5
+       },
+       {
+        "id": "X5",
+        "x": 3.2,
+        "y": 7.5
+       }
+      ],
+      "ball": {
+       "holder": "2"
+      },
+      "focus": [
+       "5",
+       "X5"
+      ],
+      "notes": [
+       {
+        "x": 20,
+        "y": 21.5,
+        "text": "Open 3",
+        "step": 3
+       }
+      ],
+      "steps": [
+       {
+        "caption": "5 steps to the block and seals X5 behind him, hand up for the ball.",
+        "dur": 1.6,
+        "moves": [
+         {
+          "id": "5",
+          "path": [
+           [
+            9,
+            8
+           ]
+          ],
+          "kind": "block"
+         },
+         {
+          "id": "X5",
+          "path": [
+           [
+            7,
+            6.2
+           ]
+          ],
+          "kind": "drop"
+         }
+        ]
+       },
+       {
+        "caption": "2 makes the entry pass. X2 drops down to double-team the post.",
+        "dur": 2.0,
+        "moves": [
+         {
+          "id": "X2",
+          "path": [
+           [
+            12.5,
+            13
+           ],
+           [
+            11.5,
+            10.5
+           ]
+          ],
+          "kind": "drop",
+          "delay": 0.35
+         }
+        ],
+        "ball": {
+         "to": "5",
+         "at": 0.1
+        }
+       },
+       {
+        "caption": "5 reads the double and kicks it back out to 2 for an open three.",
+        "dur": 1.8,
+        "moves": [
+         {
+          "id": "2",
+          "path": [
+           [
+            19,
+            19
+           ]
+          ],
+          "kind": "cut"
+         },
+         {
+          "id": "X2",
+          "path": [
+           [
+            14,
+            14
+           ]
+          ],
+          "kind": "drop",
+          "delay": 0.5
+         }
+        ],
+        "ball": {
+         "to": "2",
+         "at": 0.35
+        }
+       }
+      ]
+     },
+     "followups": [
+      "What's a drop step?",
+      "How do teams double the post?",
+      "Why is post-up scoring rarer in the NBA?"
+     ]
+    }
+   },
+   {
+    "id": "rim_protector",
+    "title": "The rim protector: guarding the paint",
+    "desc": "A big man's real defensive job is changing shots, not just blocking them.",
+    "lesson": {
+     "text": "Blocked shots make highlights, but a **rim protector**'s real value is the shots that never happen. A guard who drives and sees [[X5]] waiting often passes out or settles for a worse shot.\n\nWatch his positioning, not just his jump. On the board, [[1]] beats [[X1]] off the dribble. [[X5]] steps off [[5]] into the driver's path and goes **straight up** with his arms high (**verticality**). Jumping straight up is legal, and contact is usually on the shooter; swinging down or leaning in is a foul.\n\nThe cost: [[5]] is free behind him for a dump-off pass, so [[X2]] sinks down to cover. Rules note: in the NBA a defender can't stay in the lane longer than three seconds unless he's closely guarding someone, so pro bigs keep stepping out and back in. High school and college have no such rule.",
+     "board": {
+      "title": "Walling off the drive",
+      "sport": "basketball",
+      "a": "four_out_one_in",
+      "b": "man",
+      "players": [
+       {
+        "id": "5",
+        "x": 9,
+        "y": 7
+       },
+       {
+        "id": "X5",
+        "x": 6.5,
+        "y": 6.5
+       }
+      ],
+      "focus": [
+       "X5",
+       "1"
+      ],
+      "steps": [
+       {
+        "caption": "1 beats X1 off the dribble and heads for the rim.",
+        "dur": 2.0,
+        "moves": [
+         {
+          "id": "1",
+          "path": [
+           [
+            -2,
+            22
+           ],
+           [
+            -2,
+            13
+           ]
+          ],
+          "kind": "dribble"
+         },
+         {
+          "id": "X1",
+          "path": [
+           [
+            -1,
+            23
+           ],
+           [
+            0.5,
+            15.5
+           ]
+          ],
+          "kind": "drop",
+          "delay": 0.15
+         }
+        ]
+       },
+       {
+        "caption": "X5 slides into his path; X2 sinks down to pick up 5 behind him.",
+        "dur": 1.6,
+        "moves": [
+         {
+          "id": "1",
+          "path": [
+           [
+            -1.5,
+            10
+           ]
+          ],
+          "kind": "dribble"
+         },
+         {
+          "id": "X5",
+          "path": [
+           [
+            2,
+            7
+           ],
+           [
+            0.5,
+            7.5
+           ]
+          ],
+          "kind": "drop"
+         },
+         {
+          "id": "X2",
+          "path": [
+           [
+            12,
+            12
+           ]
+          ],
+          "kind": "drop",
+          "delay": 0.2
+         },
+         {
+          "id": "X1",
+          "path": [
+           [
+            0.5,
+            13
+           ]
+          ],
+          "kind": "drop"
+         }
+        ]
+       },
+       {
+        "caption": "X5 goes straight up. 1 has to shoot over long arms, and the shot is off.",
+        "dur": 1.6,
+        "moves": [],
+        "ball": {
+         "x": 0,
+         "y": 5.25,
+         "at": 0.4
+        }
+       }
+      ]
+     },
+     "followups": [
+      "What is verticality?",
+      "Why do blocks matter less than contests?",
+      "How does the defensive 3-second rule work?"
+     ]
+    }
+   },
+   {
+    "id": "three_and_d",
+    "title": "3-and-D wing: guard the star, hit the corner",
+    "desc": "The role player who defends the best scorer and waits in the corner.",
+    "levels": [
+     1,
+     2
+    ],
+    "lesson": {
+     "text": "A **3-and-D** player does two things: guards the other team's best perimeter scorer, and makes open threes, usually from the **corner**, where the line is shortest (22 feet in the NBA versus 23 feet 9 inches at the top; in college the corner is also a few inches shorter).\n\nOn offense, [[3]] mostly waits. Spotting up in the corner forces his defender [[X3]] to choose: help on [[1]]'s drive or stay home. When [[X3]] helps, [[1]] kicks it out and [[3]] shoots without a dribble. That **catch-and-shoot** corner three is one of the best shots in basketball.\n\nOn defense, he picks up the star full-court and fights over every screen. He rarely leads the box score, but teams pay heavily for players who do both. A wing who can't shoot lets his defender roam free.",
+     "board": {
+      "title": "Corner three on the kick-out",
+      "sport": "basketball",
+      "a": "five_out",
+      "b": "man",
+      "players": [
+       {
+        "id": "3",
+        "x": -22,
+        "y": 3
+       },
+       {
+        "id": "4",
+        "x": -17,
+        "y": 21
+       },
+       {
+        "id": "X3",
+        "x": -17.6,
+        "y": 3.5
+       },
+       {
+        "id": "X4",
+        "x": -13.6,
+        "y": 17.9
+       }
+      ],
+      "focus": [
+       "3",
+       "X3"
+      ],
+      "notes": [
+       {
+        "x": -21,
+        "y": 8,
+        "text": "Corner 3",
+        "step": 3
+       }
+      ],
+      "steps": [
+       {
+        "caption": "1 drives left. X3 has to decide whether to leave the corner.",
+        "dur": 2.0,
+        "moves": [
+         {
+          "id": "1",
+          "path": [
+           [
+            -3,
+            23
+           ],
+           [
+            -5,
+            13
+           ]
+          ],
+          "kind": "dribble"
+         },
+         {
+          "id": "X1",
+          "path": [
+           [
+            -2,
+            22
+           ],
+           [
+            -3.5,
+            15.5
+           ]
+          ],
+          "kind": "drop",
+          "delay": 0.15
+         }
+        ]
+       },
+       {
+        "caption": "X3 slides in to stop the drive. 1 kicks it to the corner.",
+        "dur": 1.8,
+        "moves": [
+         {
+          "id": "X3",
+          "path": [
+           [
+            -10,
+            6
+           ]
+          ],
+          "kind": "drop"
+         },
+         {
+          "id": "X4",
+          "path": [
+           [
+            -11,
+            15
+           ]
+          ],
+          "kind": "drop",
+          "delay": 0.2
+         }
+        ],
+        "ball": {
+         "to": "3",
+         "at": 0.6
+        }
+       },
+       {
+        "caption": "3 catches and shoots before X3 can close out.",
+        "dur": 1.6,
+        "moves": [
+         {
+          "id": "X3",
+          "path": [
+           [
+            -18.5,
+            4.5
+           ]
+          ],
+          "kind": "drop",
+          "delay": 0.1
+         }
+        ],
+        "ball": {
+         "x": 0,
+         "y": 5.25,
+         "at": 0.3
+        }
+       }
+      ]
+     },
+     "followups": [
+      "Why is the corner three shorter?",
+      "How does a wing guard a star off screens?",
+      "What makes a good 3-and-D player?"
+     ]
+    }
+   },
+   {
+    "id": "point_center",
+    "title": "Point center: offense through the big",
+    "desc": "The center passes from the elbow while cutters fly past him.",
+    "levels": [
+     2
+    ],
+    "lesson": {
+     "text": "Some of the NBA's best passers are centers, and more teams now run their offense through a **hub** big: the ball goes to [[5]] at the **elbow** (the corner of the free-throw line) or the top of the key, and everyone else moves around him.\n\nThe key actions are **handoffs** and **cuts**. Here [[5]] catches at the elbow. [[2]] steps up as if to take a handoff, [[X2]] jumps out to deny it, and [[2]] cuts **backdoor** behind him. [[5]] drops a pass to him for a layup.\n\nWhy it's so hard to guard: [[X5]] is the team's rim protector, and now he has to stand near the free-throw line. If he sags off, the big shoots or picks out cutters; if he steps up, the paint behind him is empty.",
+     "board": {
+      "title": "Elbow hub, backdoor cut",
+      "sport": "basketball",
+      "a": "five_out",
+      "b": "man",
+      "players": [
+       {
+        "id": "5",
+        "x": 8,
+        "y": 19
+       },
+       {
+        "id": "X5",
+        "x": 6.4,
+        "y": 16.2
+       }
+      ],
+      "focus": [
+       "5",
+       "2"
+      ],
+      "steps": [
+       {
+        "caption": "1 enters the ball to 5 at the elbow.",
+        "dur": 1.6,
+        "moves": [],
+        "ball": {
+         "to": "5",
+         "at": 0.15
+        }
+       },
+       {
+        "caption": "2 comes up toward 5 for a handoff. X2 jumps high to take it away.",
+        "dur": 1.6,
+        "moves": [
+         {
+          "id": "2",
+          "path": [
+           [
+            15,
+            24
+           ]
+          ],
+          "kind": "cut"
+         },
+         {
+          "id": "X2",
+          "path": [
+           [
+            13.5,
+            22
+           ]
+          ],
+          "kind": "drop",
+          "delay": 0.2
+         }
+        ]
+       },
+       {
+        "caption": "2 cuts backdoor behind X2, and 5 drops the pass in.",
+        "dur": 2.2,
+        "moves": [
+         {
+          "id": "2",
+          "path": [
+           [
+            13,
+            15
+           ],
+           [
+            4,
+            7
+           ]
+          ],
+          "kind": "cut"
+         },
+         {
+          "id": "X2",
+          "path": [
+           [
+            13,
+            18
+           ],
+           [
+            10,
+            13
+           ]
+          ],
+          "kind": "drop",
+          "delay": 0.3
+         }
+        ],
+        "ball": {
+         "to": "2",
+         "at": 0.65
+        }
+       },
+       {
+        "caption": "Layup. The rim protector was 15 feet away guarding the passer.",
+        "dur": 1.4,
+        "moves": [],
+        "ball": {
+         "x": 0,
+         "y": 5.25,
+         "at": 0.2
+        }
+       }
+      ]
+     },
+     "followups": [
+      "Why are passing centers so valuable?",
+      "What's a dribble handoff?",
+      "How do teams defend a point center?"
+     ]
+    }
+   }
+  ],
+  "strategy": [
+   {
+    "id": "pnr_basics",
+    "title": "The pick-and-roll: screen, roll, read",
+    "desc": "Basketball's most common play, two players at a time.",
+    "levels": [
+     0
+    ],
+    "lesson": {
+     "text": "In a **pick-and-roll**, a teammate sets a **screen** (standing still to block a defender's path) on the ball handler's defender. Here [[5]] screens [[X1]], freeing [[1]] to dribble toward the basket.\n\nNow the defense has two defenders handling two attackers. After the screen, [[5]] **rolls**, turning and running to the rim. If [[X5]] steps up to stop [[1]], the pass goes to [[5]] for a layup. If [[X5]] stays back with the roller, [[1]] has room to shoot or keep driving.\n\nA screen is legal only if the screener is set when contact comes. A screener who leans, sticks out a leg, or keeps moving is called for a **moving screen**, an offensive foul. High school referees watch for it closely, so keep an eye on the big's feet.",
+     "board": {
+      "title": "Pick-and-roll: hit the roller",
+      "sport": "basketball",
+      "a": "four_out_one_in",
+      "b": "man",
+      "players": [
+       {
+        "id": "5",
+        "x": 6,
+        "y": 20
+       },
+       {
+        "id": "X5",
+        "x": 5,
+        "y": 16.5
+       }
+      ],
+      "focus": [
+       "5",
+       "X5"
+      ],
+      "steps": [
+       {
+        "caption": "5 sets a screen on X1 at the top of the key.",
+        "dur": 1.8,
+        "moves": [
+         {
+          "id": "5",
+          "path": [
+           [
+            4,
+            23.5
+           ],
+           [
+            2.6,
+            26.5
+           ]
+          ],
+          "kind": "screen"
+         },
+         {
+          "id": "X5",
+          "path": [
+           [
+            3.5,
+            22
+           ]
+          ],
+          "kind": "drop"
+         }
+        ]
+       },
+       {
+        "caption": "1 dribbles off the screen. X5 steps up to stop him, and 5 rolls.",
+        "dur": 2.2,
+        "moves": [
+         {
+          "id": "1",
+          "path": [
+           [
+            4.5,
+            28.5
+           ],
+           [
+            8,
+            25
+           ]
+          ],
+          "kind": "dribble"
+         },
+         {
+          "id": "X1",
+          "path": [
+           [
+            4.5,
+            27.5
+           ],
+           [
+            6.5,
+            28
+           ]
+          ],
+          "kind": "drop",
+          "delay": 0.2
+         },
+         {
+          "id": "X5",
+          "path": [
+           [
+            7.5,
+            22
+           ]
+          ],
+          "kind": "drop"
+         },
+         {
+          "id": "5",
+          "path": [
+           [
+            3,
+            18
+           ],
+           [
+            2,
+            10
+           ]
+          ],
+          "kind": "run",
+          "delay": 0.35
+         }
+        ]
+       },
+       {
+        "caption": "X5 stepped up, so 1 bounces it to 5 rolling to the rim.",
+        "dur": 1.8,
+        "moves": [
+         {
+          "id": "5",
+          "path": [
+           [
+            1,
+            8
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "ball": {
+         "to": "5",
+         "at": 0.15
+        }
+       }
+      ]
+     },
+     "followups": [
+      "What happens if the defense switches?",
+      "What's a moving screen?",
+      "What is a pick-and-pop?"
+     ]
+    }
+   },
+   {
+    "id": "pnr",
+    "title": "Drop coverage: daring the guard to pull up",
+    "desc": "The big sits back to guard the rim and gives up the mid-range jumper.",
+    "levels": [
+     1,
+     2
+    ],
+    "lesson": {
+     "text": "In a **pick-and-roll**, the big ([[5]]) screens the ball handler's defender ([[X1]]). In **drop coverage**, the big's defender ([[X5]]) sinks back toward the free-throw line instead of stepping up to meet the ball.\n\nIt's two-on-two with no rotation: [[X1]] chases **over the top** of the screen from behind, and [[X5]] stays between the ball and the rim so [[5]] can't get a lob. Nobody else has to help, so the shooters stay covered.\n\nThe price is the space in between. A guard who can hit the **pull-up jumper** or a **floater** (a soft one-handed shot over the big) gets that look all night, and an elite shooter will pull up for three if [[X5]] sits too deep. That's why teams drop against some guards and **switch** or **blitz** others.",
+     "board": {
+      "title": "Pick-and-roll vs. drop coverage",
+      "sport": "basketball",
+      "a": "four_out_one_in",
+      "b": "man",
+      "focus": [
+       "5",
+       "X5"
+      ],
+      "notes": [
+       {
+        "x": -13,
+        "y": 27.5,
+        "text": "Pull-up",
+        "step": 3
+       }
+      ],
+      "steps": [
+       {
+        "caption": "The big comes up to set a ball screen at the top.",
+        "dur": 1.8,
+        "moves": [
+         {
+          "id": "5",
+          "path": [
+           [
+            3,
+            18
+           ],
+           [
+            -2.2,
+            26.5
+           ]
+          ],
+          "kind": "screen"
+         },
+         {
+          "id": "X5",
+          "path": [
+           [
+            1,
+            13
+           ],
+           [
+            -1,
+            17
+           ]
+          ],
+          "kind": "drop"
+         }
+        ]
+       },
+       {
+        "caption": "The guard turns the corner; X5 drops to protect the paint as 5 rolls.",
+        "dur": 2.2,
+        "moves": [
+         {
+          "id": "1",
+          "path": [
+           [
+            -4,
+            29
+           ],
+           [
+            -8,
+            23.5
+           ]
+          ],
+          "kind": "dribble"
+         },
+         {
+          "id": "X1",
+          "path": [
+           [
+            -1.5,
+            23.2
+           ],
+           [
+            -5,
+            21.5
+           ]
+          ],
+          "kind": "drop",
+          "delay": 0.2
+         },
+         {
+          "id": "X5",
+          "path": [
+           [
+            -3,
+            15
+           ]
+          ],
+          "kind": "drop"
+         },
+         {
+          "id": "5",
+          "path": [
+           [
+            -3.5,
+            19
+           ],
+           [
+            -2,
+            10
+           ]
+          ],
+          "kind": "run",
+          "delay": 0.35
+         }
+        ]
+       },
+       {
+        "caption": "Drop leaves the mid-range open: the guard rises for the pull-up.",
+        "dur": 1.6,
+        "moves": [],
+        "ball": {
+         "x": 0,
+         "y": 5.25,
+         "at": 0.25
+        }
+       }
+      ],
+      "players": [
+       {
+        "id": "5",
+        "x": 6,
+        "y": 9.5
+       },
+       {
+        "id": "X5",
+        "x": 4,
+        "y": 7.5
+       }
+      ]
+     },
+     "followups": [
+      "Why don't teams just switch everything?",
+      "What's a floater?",
+      "What kind of guard punishes drop coverage?"
+     ]
+    }
+   },
+   {
+    "id": "pnr_coverages",
+    "title": "How NBA teams guard the pick-and-roll",
+    "desc": "Drop, switch, hedge, blitz: four answers to the play every team runs.",
+    "levels": [
+     2
+    ],
+    "lesson": {
+     "text": "The pick-and-roll is the NBA's base play, and the **coverage** (how [[X1]] and [[X5]] handle it) is the first thing to watch on defense:\n\n- **Drop**: [[X5]] sinks toward the rim. Protects the paint, concedes pull-up jumpers.\n- **Switch**: the two defenders trade men. No open space, but it can create mismatches.\n- **Hedge** (or **show**): [[X5]] jumps out at the ball handler for a moment to slow him, then recovers to [[5]].\n- **Blitz** (a trap): both defenders attack the ball to get it out of the star's hands. That's the board: [[1]] gives it up, and [[5]] catches on the **short roll** with four teammates against three defenders.\n\nTeams change coverages by opponent and even by possession. Elite shooting guards get blitzed; a guard who can't shoot sees the big drop. On side pick-and-rolls, many teams **ICE** instead.",
+     "board": {
+      "title": "Blitz and the short roll",
+      "sport": "basketball",
+      "a": "four_out_one_in",
+      "b": "man",
+      "players": [
+       {
+        "id": "5",
+        "x": 6,
+        "y": 20
+       },
+       {
+        "id": "X5",
+        "x": 5,
+        "y": 16.5
+       }
+      ],
+      "focus": [
+       "X1",
+       "X5"
+      ],
+      "notes": [
+       {
+        "x": 0,
+        "y": 14.5,
+        "text": "4-on-3",
+        "step": 3
+       }
+      ],
+      "steps": [
+       {
+        "caption": "5 screens for 1. X5 creeps up to the level of the screen.",
+        "dur": 1.8,
+        "moves": [
+         {
+          "id": "5",
+          "path": [
+           [
+            4,
+            23.5
+           ],
+           [
+            2.6,
+            26.5
+           ]
+          ],
+          "kind": "screen"
+         },
+         {
+          "id": "X5",
+          "path": [
+           [
+            3.5,
+            22
+           ],
+           [
+            4.5,
+            24
+           ]
+          ],
+          "kind": "drop"
+         }
+        ]
+       },
+       {
+        "caption": "Blitz: X1 and X5 both jump the ball handler as he comes off the screen.",
+        "dur": 2.0,
+        "moves": [
+         {
+          "id": "1",
+          "path": [
+           [
+            4.5,
+            29
+           ],
+           [
+            7.5,
+            28.5
+           ]
+          ],
+          "kind": "dribble"
+         },
+         {
+          "id": "X1",
+          "path": [
+           [
+            4,
+            30
+           ],
+           [
+            5,
+            31
+           ]
+          ],
+          "kind": "rush",
+          "delay": 0.2
+         },
+         {
+          "id": "X5",
+          "path": [
+           [
+            8.5,
+            25.5
+           ]
+          ],
+          "kind": "rush",
+          "delay": 0.2
+         },
+         {
+          "id": "5",
+          "path": [
+           [
+            3,
+            22
+           ],
+           [
+            3,
+            19
+           ]
+          ],
+          "kind": "run",
+          "delay": 0.4
+         }
+        ]
+       },
+       {
+        "caption": "1 gets it to 5 on the short roll. X4 leaves the corner to cover the rim.",
+        "dur": 2.0,
+        "moves": [
+         {
+          "id": "X4",
+          "path": [
+           [
+            -10,
+            6
+           ],
+           [
+            -3,
+            9
+           ]
+          ],
+          "kind": "drop",
+          "delay": 0.2
+         },
+         {
+          "id": "X3",
+          "path": [
+           [
+            -14,
+            13
+           ]
+          ],
+          "kind": "drop",
+          "delay": 0.3
+         }
+        ],
+        "ball": {
+         "to": "5",
+         "at": 0.15
+        }
+       }
+      ]
+     },
+     "followups": [
+      "What's the difference between hedge and blitz?",
+      "What does a big do on the short roll?",
+      "Why switch if it creates mismatches?"
+     ]
+    }
+   },
+   {
+    "id": "ice",
+    "title": "ICE: forcing the side pick-and-roll baseline",
+    "desc": "The defense won't let the guard use the screen and sends him to the sideline.",
+    "levels": [
+     2
+    ],
+    "lesson": {
+     "text": "When a pick-and-roll comes on the side of the floor, many NBA teams play **ICE** (also called 'down' or 'blue'). Instead of letting the ball handler come off the screen toward the middle, [[X2]] jumps to the top side, between [[2]] and the screen, and forces him toward the **baseline**.\n\nThen [[X5]] drops into the lane in front of him, so [[2]] drives into a wall, with the sideline and baseline acting as extra defenders. The middle of the floor, where passes can go in every direction, is taken away.\n\nThe risk: [[5]] can **re-screen** from the other side or roll free while [[X5]] is busy with the ball, so the weak side has to help. When you see a defender turn sideways and point toward the baseline as a screen comes, that's ICE.",
+     "board": {
+      "title": "ICE the side pick-and-roll",
+      "sport": "basketball",
+      "a": "five_out",
+      "b": "man",
+      "players": [
+       {
+        "id": "2",
+        "x": 20,
+        "y": 24
+       },
+       {
+        "id": "X2",
+        "x": 17,
+        "y": 21.5
+       },
+       {
+        "id": "5",
+        "x": 11,
+        "y": 15
+       },
+       {
+        "id": "X5",
+        "x": 8.8,
+        "y": 13
+       }
+      ],
+      "ball": {
+       "holder": "2"
+      },
+      "focus": [
+       "X2",
+       "X5"
+      ],
+      "zones": [
+       {
+        "shape": "ellipse",
+        "x": 10,
+        "y": 26,
+        "w": 12,
+        "h": 7,
+        "label": "No middle",
+        "team": "b",
+        "step": 2
+       }
+      ],
+      "steps": [
+       {
+        "caption": "5 comes to screen on the side. X2 jumps above it to take away the middle.",
+        "dur": 2.0,
+        "moves": [
+         {
+          "id": "5",
+          "path": [
+           [
+            13,
+            19
+           ],
+           [
+            15,
+            23
+           ]
+          ],
+          "kind": "screen"
+         },
+         {
+          "id": "X2",
+          "path": [
+           [
+            17.5,
+            25
+           ]
+          ],
+          "kind": "drop",
+          "delay": 0.2
+         },
+         {
+          "id": "X5",
+          "path": [
+           [
+            10,
+            14
+           ],
+           [
+            12,
+            12
+           ]
+          ],
+          "kind": "drop",
+          "delay": 0.3
+         }
+        ]
+       },
+       {
+        "caption": "2 is pushed toward the baseline. X5 walls off the drive in front of him.",
+        "dur": 2.2,
+        "moves": [
+         {
+          "id": "2",
+          "path": [
+           [
+            21,
+            18
+           ],
+           [
+            19,
+            11
+           ]
+          ],
+          "kind": "dribble"
+         },
+         {
+          "id": "X2",
+          "path": [
+           [
+            20.5,
+            20
+           ],
+           [
+            17.5,
+            13.5
+           ]
+          ],
+          "kind": "drop",
+          "delay": 0.15
+         },
+         {
+          "id": "X5",
+          "path": [
+           [
+            14,
+            9
+           ]
+          ],
+          "kind": "drop",
+          "delay": 0.2
+         },
+         {
+          "id": "5",
+          "path": [
+           [
+            10,
+            15
+           ],
+           [
+            5,
+            10
+           ]
+          ],
+          "kind": "run",
+          "delay": 0.4
+         },
+         {
+          "id": "X4",
+          "path": [
+           [
+            -10,
+            5
+           ],
+           [
+            -3,
+            7.5
+           ]
+          ],
+          "kind": "drop",
+          "delay": 0.4
+         }
+        ]
+       },
+       {
+        "caption": "No path to the middle and the roll is tagged. 2 has to reset it out top.",
+        "dur": 1.8,
+        "moves": [
+         {
+          "id": "1",
+          "path": [
+           [
+            5,
+            28
+           ]
+          ],
+          "kind": "cut"
+         }
+        ],
+        "ball": {
+         "to": "1",
+         "at": 0.45
+        }
+       }
+      ]
+     },
+     "followups": [
+      "How does an offense beat ICE?",
+      "Why is the middle of the floor so dangerous?",
+      "What's the difference between ICE and drop?"
+     ]
+    }
+   },
+   {
+    "id": "five_out",
+    "title": "5-out spacing: emptying the paint",
+    "desc": "All five players outside the arc means no defender is waiting at the rim.",
+    "levels": [
+     2
+    ],
+    "lesson": {
+     "text": "Many NBA possessions start **five-out**: all five players, center included, stand outside the three-point line. It works only when the big can shoot or pass, and more of them can every year.\n\nThe point is to **empty the paint**. With nobody in the lane, no defender is parked near the rim either; every defender is out guarding a shooter. When [[1]] beats [[X1]] off the dribble, the nearest help is 15 feet away. If [[X5]] leaves [[5]] in the corner to help, [[5]] is open for three.\n\nWatch for **cutting**, too: in five-out, any defender who turns his head gives up a backdoor layup, because there's no one under the basket to stop it. Compare a traditional look with the center on the block: his defender is already in the paint, waiting for the drive.",
+     "board": {
+      "title": "Five-out: drive the empty lane",
+      "sport": "basketball",
+      "a": "five_out",
+      "b": "man",
+      "focus": [
+       "1",
+       "X5"
+      ],
+      "zones": [
+       {
+        "shape": "rect",
+        "x": 0,
+        "y": 9.5,
+        "w": 16,
+        "h": 19,
+        "label": "Empty paint",
+        "team": "a",
+        "until": 1
+       }
+      ],
+      "steps": [
+       {
+        "caption": "Five shooters spaced around the arc. 1 attacks the empty lane.",
+        "dur": 2.2,
+        "moves": [
+         {
+          "id": "1",
+          "path": [
+           [
+            1,
+            20
+           ],
+           [
+            0.5,
+            11
+           ]
+          ],
+          "kind": "dribble"
+         },
+         {
+          "id": "X1",
+          "path": [
+           [
+            1.5,
+            21
+           ],
+           [
+            2,
+            13.5
+           ]
+          ],
+          "kind": "drop",
+          "delay": 0.15
+         },
+         {
+          "id": "X5",
+          "path": [
+           [
+            10,
+            5.5
+           ],
+           [
+            4.5,
+            6.5
+           ]
+          ],
+          "kind": "drop",
+          "delay": 0.3
+         }
+        ]
+       },
+       {
+        "caption": "X5 has to leave the corner to stop him. 1 kicks it out to 5.",
+        "dur": 1.8,
+        "moves": [
+         {
+          "id": "X5",
+          "path": [
+           [
+            15,
+            4
+           ]
+          ],
+          "kind": "drop",
+          "delay": 0.35
+         }
+        ],
+        "ball": {
+         "to": "5",
+         "at": 0.1
+        }
+       },
+       {
+        "caption": "The big shoots the corner three before X5 gets back.",
+        "dur": 1.6,
+        "moves": [],
+        "ball": {
+         "x": 0,
+         "y": 5.25,
+         "at": 0.3
+        }
+       }
+      ]
+     },
+     "followups": [
+      "What skills does a five-out center need?",
+      "How do defenses guard five-out?",
+      "Why is cutting so effective here?"
+     ]
+    }
+   },
+   {
+    "id": "horns",
+    "title": "Horns: two bigs at the elbows",
+    "desc": "Two bigs at the elbows give the guard a screen on either side.",
+    "levels": [
+     0,
+     1
+    ],
+    "lesson": {
+     "text": "**Horns** starts with both bigs at the **elbows** (the corners of the free-throw line, [[4]] and [[5]]) and shooters in both corners. You'll see it from high school all the way to the NBA, because it gives the point guard a screen on either side and keeps the floor spread.\n\nThe classic option: [[1]] uses one big's screen while the other big **pops** out to the top. The defense has to choose between stopping [[5]] rolling to the rim and closing out on [[4]] at the top. Either way, somebody's open.\n\nWatch the first second of the set: which big the guard goes to, and whether the other one rolls, pops, or cuts to the basket. Good teams run a dozen options out of the same look.",
+     "board": {
+      "title": "Horns: roll or pop",
+      "sport": "basketball",
+      "a": "horns",
+      "b": "man",
+      "focus": [
+       "4",
+       "5"
+      ],
+      "notes": [
+       {
+        "x": -2,
+        "y": 33.6,
+        "text": "Open 3",
+        "step": 3
+       }
+      ],
+      "steps": [
+       {
+        "caption": "Horns: bigs at both elbows, shooters in the corners.",
+        "dur": 1.6,
+        "moves": []
+       },
+       {
+        "caption": "The 1 comes off the 5's screen while the 4 pops to the top.",
+        "dur": 2.2,
+        "moves": [
+         {
+          "id": "5",
+          "path": [
+           [
+            4,
+            24
+           ],
+           [
+            2.4,
+            27.6
+           ]
+          ],
+          "kind": "screen"
+         },
+         {
+          "id": "X5",
+          "path": [
+           [
+            4.5,
+            21
+           ]
+          ],
+          "kind": "drop"
+         },
+         {
+          "id": "1",
+          "path": [
+           [
+            4,
+            30.5
+           ],
+           [
+            9,
+            25
+           ]
+          ],
+          "kind": "dribble",
+          "delay": 0.35
+         },
+         {
+          "id": "X1",
+          "path": [
+           [
+            4.5,
+            23.5
+           ]
+          ],
+          "kind": "drop",
+          "delay": 0.4
+         },
+         {
+          "id": "4",
+          "path": [
+           [
+            -5,
+            24
+           ],
+           [
+            -2,
+            29.5
+           ]
+          ],
+          "kind": "cut",
+          "delay": 0.2
+         },
+         {
+          "id": "X4",
+          "path": [
+           [
+            -3,
+            21
+           ]
+          ],
+          "kind": "drop",
+          "delay": 0.4
+         }
+        ]
+       },
+       {
+        "caption": "Pick your poison: 5 rolls to the rim, and the 4 is open up top.",
+        "dur": 1.8,
+        "moves": [
+         {
+          "id": "5",
+          "path": [
+           [
+            3,
+            14
+           ],
+           [
+            1.5,
+            8
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "X5",
+          "path": [
+           [
+            3,
+            12
+           ]
+          ],
+          "kind": "drop"
+         }
+        ],
+        "ball": {
+         "to": "4",
+         "at": 0.35
+        }
+       }
+      ]
+     },
+     "followups": [
+      "What's 'horns flare'?",
+      "Why put shooters in the corners?",
+      "How do defenses guard horns?"
+     ]
+    }
+   },
+   {
+    "id": "blob",
+    "title": "Baseline out-of-bounds plays: the box",
+    "desc": "Inbounding under your own basket is a chance for an easy, drawn-up score.",
+    "levels": [
+     0,
+     1
+    ],
+    "lesson": {
+     "text": "When the ball goes out of bounds under the offense's own basket, the team inbounds from the **baseline**, and coaches treat it as a chance for a free basket. These are **BLOBs** (baseline out-of-bounds plays), and the most common setup is the **box**: four players at the blocks and elbows.\n\nHere's a classic **screen-the-screener**. First [[4]] screens across for [[5]], who cuts to the rim, and the defense scrambles to stop that. Then [[3]] screens down for the original screener, [[4]], who pops up to the free-throw line while [[X4]] is still tangled in the first action. [[1]] hits him for an open jumper.\n\nThe inbounder [[1]] has **5 seconds** to release the pass. Well-coached high school and college teams score off these plays far more often than you'd expect.",
+     "board": {
+      "title": "Box BLOB: screen the screener",
+      "sport": "basketball",
+      "a": "five_out",
+      "b": "man",
+      "players": [
+       {
+        "id": "1",
+        "x": 6,
+        "y": -1
+       },
+       {
+        "id": "X1",
+        "x": 4.5,
+        "y": 2.6
+       },
+       {
+        "id": "4",
+        "x": 6,
+        "y": 8.5
+       },
+       {
+        "id": "X4",
+        "x": 3.6,
+        "y": 6.6
+       },
+       {
+        "id": "5",
+        "x": -6,
+        "y": 8.5
+       },
+       {
+        "id": "X5",
+        "x": -3.6,
+        "y": 6.6
+       },
+       {
+        "id": "2",
+        "x": 5.5,
+        "y": 17
+       },
+       {
+        "id": "X2",
+        "x": 4.2,
+        "y": 14.4
+       },
+       {
+        "id": "3",
+        "x": -5.5,
+        "y": 17
+       },
+       {
+        "id": "X3",
+        "x": -4.2,
+        "y": 14.4
+       }
+      ],
+      "focus": [
+       "4",
+       "3"
+      ],
+      "steps": [
+       {
+        "caption": "Box set. 4 screens across for 5, who cuts to the rim; 2 lifts to the wing.",
+        "dur": 2.2,
+        "moves": [
+         {
+          "id": "4",
+          "path": [
+           [
+            2,
+            7.5
+           ],
+           [
+            -1,
+            7.2
+           ]
+          ],
+          "kind": "screen"
+         },
+         {
+          "id": "X4",
+          "path": [
+           [
+            1.8,
+            7.8
+           ]
+          ],
+          "kind": "drop",
+          "delay": 0.2
+         },
+         {
+          "id": "5",
+          "path": [
+           [
+            -5,
+            4.5
+           ],
+           [
+            -1,
+            3.2
+           ],
+           [
+            2,
+            3.8
+           ]
+          ],
+          "kind": "cut",
+          "delay": 0.4
+         },
+         {
+          "id": "X5",
+          "path": [
+           [
+            -3,
+            4.5
+           ],
+           [
+            -0.5,
+            4.8
+           ]
+          ],
+          "kind": "drop",
+          "delay": 0.5
+         },
+         {
+          "id": "2",
+          "path": [
+           [
+            11,
+            19
+           ],
+           [
+            15,
+            21
+           ]
+          ],
+          "kind": "cut"
+         },
+         {
+          "id": "X2",
+          "path": [
+           [
+            9,
+            17
+           ],
+           [
+            12,
+            18.5
+           ]
+          ],
+          "kind": "drop",
+          "delay": 0.2
+         }
+        ]
+       },
+       {
+        "caption": "3 screens down on X4. The screener, 4, pops up to the free-throw line.",
+        "dur": 2.0,
+        "moves": [
+         {
+          "id": "3",
+          "path": [
+           [
+            -3,
+            13
+           ],
+           [
+            0.5,
+            10.5
+           ]
+          ],
+          "kind": "screen"
+         },
+         {
+          "id": "X3",
+          "path": [
+           [
+            -2.5,
+            12.5
+           ]
+          ],
+          "kind": "drop",
+          "delay": 0.2
+         },
+         {
+          "id": "4",
+          "path": [
+           [
+            -2.5,
+            11.5
+           ],
+           [
+            -1,
+            17.5
+           ]
+          ],
+          "kind": "cut",
+          "delay": 0.35
+         },
+         {
+          "id": "X4",
+          "path": [
+           [
+            2.5,
+            8.2
+           ]
+          ],
+          "kind": "drop",
+          "delay": 0.4
+         }
+        ]
+       },
+       {
+        "caption": "1 inbounds to 4, wide open at the line.",
+        "dur": 1.6,
+        "moves": [
+         {
+          "id": "X4",
+          "path": [
+           [
+            3,
+            12.5
+           ]
+          ],
+          "kind": "drop",
+          "delay": 0.4
+         }
+        ],
+        "ball": {
+         "to": "4",
+         "at": 0.15
+        }
+       },
+       {
+        "caption": "4 knocks down the jumper before anyone recovers.",
+        "dur": 1.4,
+        "moves": [],
+        "ball": {
+         "x": 0,
+         "y": 5.25,
+         "at": 0.2
+        }
+       }
+      ]
+     },
+     "followups": [
+      "What's the 5-second inbound rule?",
+      "Why do teams love after-timeout plays?",
+      "What's a sideline out-of-bounds play?"
+     ]
+    }
+   },
+   {
+    "id": "packline",
+    "title": "Pack-line defense: wall off the paint",
+    "desc": "Pressure the ball, and keep the other four inside an imaginary line.",
+    "levels": [
+     0,
+     1
+    ],
+    "lesson": {
+     "text": "The **pack-line** is a man-to-man defense that's copied widely in college and high school. The defender on the ball pressures him, while the other four sag inside an imaginary line about 16 feet from the rim: the **pack line**.\n\nOff-ball defenders don't fight to deny passes. They give up the catch on the perimeter and stand in the **gaps**, ready to help. On the board, when [[1]] tries to drive, [[X3]] is already in his path, so there's no lane to the rim.\n\nThe weak point is the three: quick ball movement forces long **closeouts**, so pack-line teams win by contesting hard and owning the defensive glass. Watch how few layups the opponent gets, and how long their possessions run.",
+     "board": {
+      "title": "Pack-line: sag and help",
+      "sport": "basketball",
+      "a": "five_out",
+      "b": "man",
+      "players": [
+       {
+        "id": "X1",
+        "x": 0,
+        "y": 27
+       },
+       {
+        "id": "X2",
+        "x": 9.5,
+        "y": 15
+       },
+       {
+        "id": "X3",
+        "x": -9.5,
+        "y": 15
+       },
+       {
+        "id": "X4",
+        "x": -11,
+        "y": 6
+       },
+       {
+        "id": "X5",
+        "x": 11,
+        "y": 6
+       }
+      ],
+      "focus": [
+       "X3",
+       "X4"
+      ],
+      "zones": [
+       {
+        "shape": "ellipse",
+        "x": 0,
+        "y": 5.25,
+        "w": 32,
+        "h": 30,
+        "label": "Pack line",
+        "team": "b",
+        "until": 2
+       }
+      ],
+      "steps": [
+       {
+        "caption": "X1 pressures the ball. The other four sag inside the pack line.",
+        "dur": 1.6,
+        "moves": [
+         {
+          "id": "1",
+          "path": [
+           [
+            -3,
+            29
+           ]
+          ],
+          "kind": "dribble"
+         },
+         {
+          "id": "X1",
+          "path": [
+           [
+            -2.5,
+            26
+           ]
+          ],
+          "kind": "drop"
+         }
+        ]
+       },
+       {
+        "caption": "1 tries to drive left; X3 is already in the gap, so he kicks it out to 3.",
+        "dur": 2.0,
+        "moves": [
+         {
+          "id": "1",
+          "path": [
+           [
+            -6,
+            24
+           ]
+          ],
+          "kind": "dribble"
+         },
+         {
+          "id": "X1",
+          "path": [
+           [
+            -5,
+            21
+           ]
+          ],
+          "kind": "drop"
+         },
+         {
+          "id": "X3",
+          "path": [
+           [
+            -7.5,
+            18
+           ]
+          ],
+          "kind": "drop"
+         }
+        ],
+        "ball": {
+         "to": "3",
+         "at": 0.7
+        }
+       },
+       {
+        "caption": "3 swings to 4 in the corner. X4 has a long closeout: the price of packing in.",
+        "dur": 2.0,
+        "moves": [
+         {
+          "id": "X3",
+          "path": [
+           [
+            -14.5,
+            19.5
+           ]
+          ],
+          "kind": "drop"
+         },
+         {
+          "id": "X4",
+          "path": [
+           [
+            -15,
+            4.5
+           ],
+           [
+            -19,
+            4.5
+           ]
+          ],
+          "kind": "drop",
+          "delay": 0.3
+         }
+        ],
+        "ball": {
+         "to": "4",
+         "at": 0.35
+        }
+       }
+      ]
+     },
+     "followups": [
+      "Why does the pack-line slow games down?",
+      "How do you attack a pack-line?",
+      "Is pack-line man or zone?"
+     ]
+    }
+   }
+  ],
+  "rules": [
+   {
+    "id": "charge_block",
+    "title": "Charge or block: where the defender's feet are",
+    "desc": "Same collision, opposite calls. It comes down to position and timing.",
+    "lesson": {
+     "text": "When a driver runs into a defender, the referee has to choose: **blocking foul** (on the defense) or **charge** (an offensive foul; the ball goes the other way).\n\nFor a charge, the defender must get to a **legal guarding position** before the driver starts his upward motion to shoot: both feet on the floor, facing him. He can slide to stay in front, but if he's still moving into the driver's path, or arrives after the driver leaves the floor, it's a block.\n\nLocation matters too. In the NBA and college, a **restricted area** arc 4 feet from the basket means a help defender standing inside it can't draw a charge. High school has no arc. On the board, [[X5]] leaves [[5]] and sets his feet outside the arc before [[1]] goes up: charge. NBA coaches can challenge the call, and men's college added challenges for restricted-area plays in 2025-26.",
+     "board": {
+      "title": "Charge: set outside the arc",
+      "sport": "basketball",
+      "a": "four_out_one_in",
+      "b": "man",
+      "players": [
+       {
+        "id": "5",
+        "x": 9,
+        "y": 7
+       },
+       {
+        "id": "X5",
+        "x": 6.5,
+        "y": 6.5
+       }
+      ],
+      "focus": [
+       "X5",
+       "1"
+      ],
+      "zones": [
+       {
+        "shape": "ellipse",
+        "x": 0,
+        "y": 5.25,
+        "w": 8,
+        "h": 8,
+        "label": "Restricted area",
+        "team": "b"
+       }
+      ],
+      "notes": [
+       {
+        "x": -7,
+        "y": 13.5,
+        "text": "Charge!",
+        "step": 2
+       }
+      ],
+      "steps": [
+       {
+        "caption": "1 drives past X1. X5 slides over from 5 and sets his feet outside the arc.",
+        "dur": 2.0,
+        "moves": [
+         {
+          "id": "1",
+          "path": [
+           [
+            -2,
+            22
+           ],
+           [
+            -2.8,
+            15
+           ]
+          ],
+          "kind": "dribble"
+         },
+         {
+          "id": "X1",
+          "path": [
+           [
+            -1,
+            23
+           ],
+           [
+            0.2,
+            17.5
+           ]
+          ],
+          "kind": "drop",
+          "delay": 0.15
+         },
+         {
+          "id": "X5",
+          "path": [
+           [
+            2,
+            8.5
+           ],
+           [
+            -2.5,
+            10.2
+           ]
+          ],
+          "kind": "drop",
+          "delay": 0.2
+         }
+        ]
+       },
+       {
+        "caption": "1 crashes into a set defender before going up. Offensive foul.",
+        "dur": 1.6,
+        "moves": [
+         {
+          "id": "1",
+          "path": [
+           [
+            -2.7,
+            12.8
+           ]
+          ],
+          "kind": "dribble"
+         },
+         {
+          "id": "X5",
+          "path": [
+           [
+            -2.5,
+            9.6
+           ]
+          ],
+          "kind": "drop",
+          "delay": 0.3
+         }
+        ]
+       }
+      ]
+     },
+     "followups": [
+      "What's a flop?",
+      "Can you take a charge in the air?",
+      "Why doesn't high school have an arc?"
+     ]
+    }
+   },
+   {
+    "id": "goaltending",
+    "title": "Goaltending: when a block doesn't count",
+    "desc": "Touch the shot on its way down and the basket counts anyway.",
+    "levels": [
+     0,
+     1
+    ],
+    "lesson": {
+     "text": "A block is legal only while the ball is still rising. **Goaltending** is touching a shot on its **downward flight** above the rim when it still has a chance to go in. The basket counts as if it went in.\n\n**Basket interference** is the cousin: touching the ball while it's on the rim or inside the imaginary cylinder above it, or grabbing or shaking the rim during a shot.\n\nOn the board, [[1]] floats a runner and [[X5]] arrives late, swatting it on the way down: two points for [[1]] anyway.\n\nRecent changes: starting in 2025-26, high school treats a shot as on the way down once it touches the **backboard**, so pinning it on the glass after it hits is goaltending. Both high school and men's college also now penalize slapping or using the rim or backboard to gain an advantage.",
+     "board": {
+      "title": "Goaltending on a runner",
+      "sport": "basketball",
+      "a": "four_out_one_in",
+      "b": "man",
+      "players": [
+       {
+        "id": "5",
+        "x": 9,
+        "y": 7
+       },
+       {
+        "id": "X5",
+        "x": 6.5,
+        "y": 6.5
+       }
+      ],
+      "focus": [
+       "X5",
+       "1"
+      ],
+      "notes": [
+       {
+        "x": 6,
+        "y": 12,
+        "text": "Too late",
+        "step": 3
+       }
+      ],
+      "steps": [
+       {
+        "caption": "1 gets past X1 and pulls up for a floater in the lane.",
+        "dur": 2.0,
+        "moves": [
+         {
+          "id": "1",
+          "path": [
+           [
+            -2,
+            22
+           ],
+           [
+            -1,
+            14
+           ]
+          ],
+          "kind": "dribble"
+         },
+         {
+          "id": "X1",
+          "path": [
+           [
+            -1,
+            23
+           ],
+           [
+            0.8,
+            17
+           ]
+          ],
+          "kind": "drop",
+          "delay": 0.15
+         }
+        ]
+       },
+       {
+        "caption": "The shot arcs high. X5 leaves 5 and jumps for it.",
+        "dur": 1.6,
+        "moves": [
+         {
+          "id": "X5",
+          "path": [
+           [
+            3,
+            7
+           ],
+           [
+            1.5,
+            7.8
+           ]
+          ],
+          "kind": "rush"
+         }
+        ],
+        "ball": {
+         "x": 0,
+         "y": 8.5,
+         "at": 0.2
+        }
+       },
+       {
+        "caption": "He hits it on the way down. Goaltending: the basket counts.",
+        "dur": 1.4,
+        "moves": [],
+        "ball": {
+         "x": 0,
+         "y": 5.25,
+         "at": 0.3
+        }
+       }
+      ]
+     },
+     "followups": [
+      "What's the difference from basket interference?",
+      "Why can FIBA players touch it off the rim?",
+      "Can the offense goaltend?"
+     ]
+    }
+   },
+   {
+    "id": "bonus",
+    "title": "Team fouls and the bonus",
+    "desc": "Why late-period fouls suddenly mean free throws, and how it differs by level.",
+    "lesson": {
+     "text": "Every foul counts against the player and his team. Once the team total passes a limit, the other team is **in the bonus**: even fouls away from a shot send the fouled player to the line.\n\n- **NBA**: the **5th** team foul of a quarter gives 2 free throws. If a team hasn't reached 5, its **2nd** foul in the last 2 minutes of the quarter does.\n- **Men's college**: counts by half. The **7th** foul starts the **one-and-one** (make the first to earn a second); the **10th** gives two shots, the **double bonus**. Women's college uses quarters, with two shots from the 5th.\n- **High school**: since 2023-24, the **5th** foul of a quarter gives 2 shots, the count resets each quarter, and the one-and-one is gone.\n\nThat's why a team with **fouls to give** grabs a dribbler with six seconds left: it costs nothing and burns clock. On the board, [[X2]] reaches in on [[2]] with his team in the bonus.",
+     "board": {
+      "title": "Fouled in the bonus",
+      "sport": "basketball",
+      "a": "five_out",
+      "b": "man",
+      "focus": [
+       "2",
+       "X2"
+      ],
+      "notes": [
+       {
+        "x": 17,
+        "y": 12,
+        "text": "Team foul #5",
+        "step": 2
+       }
+      ],
+      "steps": [
+       {
+        "caption": "1 swings it to 2 on the wing.",
+        "dur": 1.6,
+        "moves": [
+         {
+          "id": "X2",
+          "path": [
+           [
+            15,
+            19.2
+           ]
+          ],
+          "kind": "drop",
+          "delay": 0.3
+         }
+        ],
+        "ball": {
+         "to": "2",
+         "at": 0.1
+        }
+       },
+       {
+        "caption": "2 drives; X2 reaches in and hits his arm. Not a shot, but it's team foul No. 5.",
+        "dur": 1.6,
+        "moves": [
+         {
+          "id": "2",
+          "path": [
+           [
+            15,
+            17
+           ]
+          ],
+          "kind": "dribble"
+         },
+         {
+          "id": "X2",
+          "path": [
+           [
+            14,
+            15
+           ]
+          ],
+          "kind": "drop",
+          "delay": 0.1
+         }
+        ]
+       },
+       {
+        "caption": "Bonus: 2 goes to the line for two free throws.",
+        "dur": 2.2,
+        "moves": [
+         {
+          "id": "2",
+          "path": [
+           [
+            8,
+            18
+           ],
+           [
+            0,
+            19
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "X2",
+          "path": [
+           [
+            8,
+            14
+           ]
+          ],
+          "kind": "run"
+         }
+        ]
+       }
+      ]
+     },
+     "followups": [
+      "What does 'fouls to give' mean?",
+      "Why do teams foul when they're behind?",
+      "What's a flagrant foul?"
+     ]
+    }
+   },
+   {
+    "id": "def3",
+    "title": "Defensive three seconds: no parking in the lane",
+    "desc": "Why NBA centers keep stepping in and out of the paint.",
+    "levels": [
+     2
+    ],
+    "lesson": {
+     "text": "The NBA's **defensive three-second rule** says a defender can't stand in the lane (the painted area) for more than three seconds unless he is **actively guarding** an opponent, within arm's length and ready to defend. The penalty is a technical foul: one free throw, and the offense keeps the ball.\n\nIt's why NBA rim protectors play in-and-out. On the board, [[5]] waits in the corner. [[X5]] can sag into the lane to help, but before three seconds pass he has to step out, even briefly, to reset the count. Watch a big's feet: he's counting.\n\nThe rule arrived in 2001, when the NBA made zone defense legal, so teams couldn't simply park a 7-footer under the rim. College and high school have no defensive three-second rule, which is why their paint is so much more crowded. Offensive three seconds applies at every level.",
+     "board": {
+      "title": "In and out of the lane",
+      "sport": "basketball",
+      "a": "five_out",
+      "b": "man",
+      "players": [
+       {
+        "id": "X5",
+        "x": 6,
+        "y": 6
+       }
+      ],
+      "focus": [
+       "X5"
+      ],
+      "zones": [
+       {
+        "shape": "rect",
+        "x": 0,
+        "y": 9.5,
+        "w": 16,
+        "h": 19,
+        "label": "Lane",
+        "team": "b"
+       }
+      ],
+      "notes": [
+       {
+        "x": 0,
+        "y": 15,
+        "text": "1... 2...",
+        "step": 1,
+        "until": 1
+       }
+      ],
+      "steps": [
+       {
+        "caption": "X5 sags into the lane to help while 5 waits in the corner. The count starts.",
+        "dur": 1.8,
+        "moves": [
+         {
+          "id": "X5",
+          "path": [
+           [
+            3.5,
+            7.5
+           ]
+          ],
+          "kind": "drop"
+         }
+        ],
+        "ball": {
+         "to": "2",
+         "at": 0.4
+        }
+       },
+       {
+        "caption": "Before three seconds, X5 steps out of the lane toward 5 to reset the count.",
+        "dur": 1.4,
+        "moves": [
+         {
+          "id": "X5",
+          "path": [
+           [
+            9.5,
+            5.5
+           ]
+          ],
+          "kind": "drop"
+         }
+        ]
+       },
+       {
+        "caption": "2 drives, and X5 steps back in to wall him off. Legal: he left in time.",
+        "dur": 2.0,
+        "moves": [
+         {
+          "id": "2",
+          "path": [
+           [
+            13,
+            15
+           ],
+           [
+            8,
+            11
+           ]
+          ],
+          "kind": "dribble"
+         },
+         {
+          "id": "X2",
+          "path": [
+           [
+            12,
+            15.5
+           ],
+           [
+            8,
+            13.5
+           ]
+          ],
+          "kind": "drop",
+          "delay": 0.15
+         },
+         {
+          "id": "X5",
+          "path": [
+           [
+            5.5,
+            8
+           ]
+          ],
+          "kind": "drop",
+          "delay": 0.2
+         }
+        ]
+       }
+      ]
+     },
+     "followups": [
+      "Why did the NBA legalize zone defense?",
+      "What counts as 'actively guarding'?",
+      "What's offensive three seconds?"
+     ]
+    }
+   },
+   {
+    "id": "ref_crew",
+    "title": "Three referees: lead, trail and center",
+    "desc": "How the officials split the floor, and who makes which call.",
+    "lesson": {
+     "text": "Most games you watch have **three referees**, and each has a home:\n\n- [[L]], the **lead**, works the baseline and watches the post and paint: post fouls, charges near the rim, three seconds.\n- [[T]], the **trail**, stays deep near the sideline, watching the ball handler, three-point shots and the backcourt line.\n- [[C]], the **center**, stands on the opposite sideline near the free-throw line extended and covers the weak side and drives from that side.\n\nWhen the ball moves to the other side of the floor, the crew **rotates**: the lead walks across the baseline to be on the ball side, and the other two swap jobs. On the board, watch [[L]] cross as the ball goes from [[2]] to [[3]].\n\nThe NBA and college always use three. Some high school games, depending on the state and level, still use two-person crews.",
+     "board": {
+      "title": "The crew rotates",
+      "sport": "basketball",
+      "a": "five_out",
+      "b": "man",
+      "ball": {
+       "holder": "2"
+      },
+      "players": [
+       {
+        "id": "L",
+        "label": "L",
+        "team": "ref",
+        "x": 9,
+        "y": -1
+       },
+       {
+        "id": "T",
+        "label": "T",
+        "team": "ref",
+        "x": 26,
+        "y": 31
+       },
+       {
+        "id": "C",
+        "label": "C",
+        "team": "ref",
+        "x": -26,
+        "y": 19
+       }
+      ],
+      "focus": [
+       "L"
+      ],
+      "steps": [
+       {
+        "caption": "Ball on the right: lead on the baseline, trail behind the play, center opposite.",
+        "dur": 1.8,
+        "moves": [],
+        "ball": {
+         "to": "1",
+         "at": 0.5
+        }
+       },
+       {
+        "caption": "1 swings it to 3. The ball is now on the center's side of the floor.",
+        "dur": 1.6,
+        "moves": [
+         {
+          "id": "X3",
+          "path": [
+           [
+            -15,
+            19
+           ]
+          ],
+          "kind": "drop",
+          "delay": 0.3
+         },
+         {
+          "id": "X1",
+          "path": [
+           [
+            -3,
+            24
+           ]
+          ],
+          "kind": "drop",
+          "delay": 0.3
+         }
+        ],
+        "ball": {
+         "to": "3",
+         "at": 0.15
+        }
+       },
+       {
+        "caption": "Rotation: the lead crosses the baseline; the other two swap trail and center.",
+        "dur": 2.6,
+        "moves": [
+         {
+          "id": "L",
+          "path": [
+           [
+            0,
+            -1
+           ],
+           [
+            -9,
+            -1
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "C",
+          "path": [
+           [
+            -26,
+            26
+           ],
+           [
+            -26,
+            31
+           ]
+          ],
+          "kind": "run",
+          "delay": 0.2
+         },
+         {
+          "id": "T",
+          "path": [
+           [
+            26,
+            24
+           ],
+           [
+            26,
+            19
+           ]
+          ],
+          "kind": "run",
+          "delay": 0.2
+         }
+        ]
+       }
+      ]
+     },
+     "followups": [
+      "Who calls a foul on a three-point shot?",
+      "How does NBA replay review work?",
+      "What does a crew chief do?"
+     ]
+    }
+   }
+  ]
+ }
+}

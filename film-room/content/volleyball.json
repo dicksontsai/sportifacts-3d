@@ -1,0 +1,3829 @@
+{
+ "sport": "volleyball",
+ "topics": {
+  "basics": [
+   {
+    "id": "b_three_touches",
+    "title": "Pass, set, spike: the three touches",
+    "desc": "Each side gets three hits to send the ball back over the net.",
+    "lesson": {
+     "text": "Every rally follows the same rhythm. The ball comes over, and the team gets **up to three touches** to send it back. One player can't touch it twice in a row (a block doesn't count as a touch).\n\n1. **Pass (the bump):** a forearm pass, here by the libero [[L]], steers the serve up to the net.\n2. **Set:** the setter [[S]] pushes the ball up with the fingers so a hitter can swing at it.\n3. **Spike (the attack):** the hitter [[OH]] jumps and smashes it down into the other court.\n\nOn the far side, blockers [[bOPP]] and [[bMB]] jump with their hands over the net to stop it. If the ball hits the floor inside the lines, or a team can't return it in three touches, the rally is over.",
+     "board": {
+      "title": "A rally in three touches",
+      "a": "serve_receive",
+      "b": "base_defense",
+      "players": [
+       {
+        "id": "OH",
+        "x": 1.6,
+        "y": 4.8
+       },
+       {
+        "id": "OH2",
+        "x": 3.7,
+        "y": 3.6
+       },
+       {
+        "id": "L",
+        "x": 6.0,
+        "y": 4.0
+       },
+       {
+        "id": "MB",
+        "x": 4.5,
+        "y": 8.2
+       },
+       {
+        "id": "OPP",
+        "x": 8.2,
+        "y": 7.6
+       },
+       {
+        "id": "S",
+        "x": 7.9,
+        "y": 2.9
+       },
+       {
+        "id": "bS",
+        "x": 1.6,
+        "y": 18.7
+       }
+      ],
+      "ball": {
+       "holder": "bS"
+      },
+      "focus": [
+       "L",
+       "S",
+       "OH"
+      ],
+      "steps": [
+       {
+        "caption": "The far team serves. The ball has to clear the net and land inside the lines.",
+        "moves": [
+         {
+          "id": "bS",
+          "path": [
+           [
+            1.6,
+            15.2
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "L",
+          "path": [
+           [
+            5.6,
+            3.8
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "ball": {
+         "to": "L",
+         "at": 0.8
+        }
+       },
+       {
+        "caption": "Touch 1, the pass: the libero bumps it up to the setter at the net.",
+        "moves": [
+         {
+          "id": "S",
+          "path": [
+           [
+            6.0,
+            8.3
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "OH",
+          "path": [
+           [
+            0.9,
+            5.6
+           ]
+          ],
+          "kind": "run",
+          "delay": 0.3
+         }
+        ],
+        "ball": {
+         "to": "S",
+         "at": 0.3
+        }
+       },
+       {
+        "caption": "Touch 2, the set: a high ball out to the outside hitter as she approaches.",
+        "moves": [
+         {
+          "id": "OH",
+          "path": [
+           [
+            1.5,
+            7.8
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "bOPP",
+          "path": [
+           [
+            1.6,
+            9.6
+           ]
+          ],
+          "kind": "block"
+         },
+         {
+          "id": "bMB",
+          "path": [
+           [
+            2.5,
+            9.6
+           ]
+          ],
+          "kind": "block",
+          "delay": 0.2
+         }
+        ],
+        "ball": {
+         "to": "OH",
+         "at": 0.3
+        }
+       },
+       {
+        "caption": "Touch 3, the spike: past the block and into the floor. Point.",
+        "moves": [
+         {
+          "id": "bL",
+          "path": [
+           [
+            5.2,
+            15.0
+           ]
+          ],
+          "kind": "run",
+          "delay": 0.2
+         }
+        ],
+        "ball": {
+         "x": 6.3,
+         "y": 14.6,
+         "at": 0.2
+        },
+        "dur": 1.6
+       }
+      ]
+     },
+     "followups": [
+      "What counts as a legal touch?",
+      "Why does the setter take almost every second ball?",
+      "How does blocking work?"
+     ]
+    }
+   },
+   {
+    "id": "b_scoring",
+    "title": "Every rally is a point, first to 25 wins",
+    "desc": "How sets and matches are scored, and why the serve keeps changing sides.",
+    "lesson": {
+     "text": "Volleyball uses **rally scoring**: every rally ends with a point for someone, no matter who served.\n\n- Win a rally on **your serve**: you get the point and the same player [[S]] serves again.\n- Win a rally on **their serve**: you get the point *and* the serve. That's called a **side-out**, and your team rotates one spot.\n\nA **set** goes to **25 points**, but you must **win by 2** (so sets can run 27-25, 31-29...). A **match** is best 3 out of 5 sets, and a deciding fifth set only goes to **15**. That's the format in college and at the Olympics; in high school it's also best of five, though some states play best 2 of 3.\n\nHere the serve drops between two passers, [[bL]] and [[bOH]], without a touch: an **ace**, a point straight off the serve.",
+     "board": {
+      "title": "An ace: point on the serve",
+      "a": "base_rotation",
+      "b": "serve_receive",
+      "players": [
+       {
+        "id": "S",
+        "x": 7.6,
+        "y": -0.8
+       }
+      ],
+      "ball": {
+       "holder": "S"
+      },
+      "focus": [
+       "S",
+       "bL",
+       "bOH"
+      ],
+      "notes": [
+       {
+        "x": 5.9,
+        "y": 12.6,
+        "text": "Ace!",
+        "step": 2
+       }
+      ],
+      "steps": [
+       {
+        "caption": "The near team serves. Rally scoring: whoever wins this rally gets the point.",
+        "moves": [
+         {
+          "id": "bL",
+          "path": [
+           [
+            5.1,
+            14.2
+           ]
+          ],
+          "kind": "run",
+          "delay": 0.4
+         },
+         {
+          "id": "bOH",
+          "path": [
+           [
+            6.5,
+            13.9
+           ]
+          ],
+          "kind": "run",
+          "delay": 0.4
+         }
+        ],
+        "ball": {
+         "x": 5.9,
+         "y": 14.9,
+         "at": 0.75
+        },
+        "dur": 2.0
+       },
+       {
+        "caption": "It drops in the seam between two passers: an ace. Point, and the server goes again.",
+        "moves": [
+         {
+          "id": "bL",
+          "path": [
+           [
+            5.4,
+            14.6
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "S",
+          "path": [
+           [
+            7.0,
+            2.0
+           ]
+          ],
+          "kind": "run",
+          "delay": 0.2
+         }
+        ],
+        "dur": 2.0
+       }
+      ]
+     },
+     "followups": [
+      "What happens if the serve hits the net?",
+      "Why do fifth sets only go to 15?",
+      "How long does a match usually last?"
+     ]
+    }
+   },
+   {
+    "id": "b_rotation",
+    "title": "Why players rotate around the court",
+    "desc": "Win back the serve and everyone shifts one spot clockwise.",
+    "lesson": {
+     "text": "Six players start in six spots: three in the **front row** near the net and three in the **back row**. When a team wins back the serve (a **side-out**), all six **rotate one spot clockwise**, and the player who moves into the back-right corner serves next. Here [[OPP]] slides from front-right to back-right, and it's his turn to serve.\n\nRotation means everyone takes a turn at the net and a turn serving. It also creates the sport's big limit: **back-row players can't attack the ball from in front of the 3-meter line** (the attack line). They can only spike if they take off from behind it.\n\nSo coaches care which three players are in the front row at any moment. A rotation with the best hitters up front is a scoring rotation; one with the setter up front has fewer hitters.",
+     "board": {
+      "title": "Rotating after a side-out",
+      "a": "base_rotation",
+      "focus": [
+       "OPP"
+      ],
+      "view": [
+       -2,
+       11
+      ],
+      "zones": [
+       {
+        "shape": "rect",
+        "x": 4.5,
+        "y": 7.5,
+        "w": 9,
+        "h": 3,
+        "label": "Front row",
+        "team": "a"
+       }
+      ],
+      "steps": [
+       {
+        "caption": "Side-out won. Everyone rotates one spot clockwise.",
+        "moves": [
+         {
+          "id": "OPP",
+          "path": [
+           [
+            7,
+            2
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "MB",
+          "path": [
+           [
+            7,
+            7
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "OH",
+          "path": [
+           [
+            4.5,
+            7
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "OH2",
+          "path": [
+           [
+            2,
+            7
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "L",
+          "path": [
+           [
+            2,
+            2
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "S",
+          "path": [
+           [
+            4.5,
+            2
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "dur": 2.4
+       },
+       {
+        "caption": "The player now in the back-right corner serves next.",
+        "moves": [
+         {
+          "id": "OPP",
+          "path": [
+           [
+            7.5,
+            -0.8
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "ball": {
+         "to": "OPP",
+         "at": 0.8
+        },
+        "dur": 1.8
+       },
+       {
+        "caption": "He serves, then runs into the court to defend.",
+        "moves": [
+         {
+          "id": "OPP",
+          "path": [
+           [
+            7.3,
+            2.2
+           ]
+          ],
+          "kind": "run",
+          "delay": 0.3
+         }
+        ],
+        "ball": {
+         "x": 4.5,
+         "y": 15,
+         "at": 0.2
+        },
+        "dur": 1.8
+       }
+      ]
+     },
+     "followups": [
+      "Why can't back-row players spike at the net?",
+      "What happens if a team rotates wrong?",
+      "Do players really stay in those spots?"
+     ]
+    }
+   },
+   {
+    "id": "b_libero",
+    "title": "The libero: the player in the other color jersey",
+    "desc": "A back-row defensive specialist with special rules.",
+    "lesson": {
+     "text": "The player in the different-colored jersey is the **libero** [[L]]: the team's best passer and digger, and usually one of its shortest players.\n\n- The libero plays **only in the back row**. They swap in and out freely for a back-row player (usually a middle blocker) without using up a substitution.\n- They **can't attack** a ball that's completely above the net, and can't block.\n- If they set the ball with their fingers from in front of the 3-meter line, the hitter can't spike it from above the net.\n\nTheir job is the first touch: take the hard serve and the hard spike and get the ball up to the setter [[S]]. Then, like here, they move under the hitter [[OH]] in case the ball is blocked back.\n\n**Serving differs by level:** in high school and college a libero may serve in one rotation; at the Olympics (FIVB rules) the libero never serves.",
+     "board": {
+      "title": "The libero takes the serve",
+      "a": "serve_receive",
+      "b": "base_defense",
+      "players": [
+       {
+        "id": "OH",
+        "x": 1.6,
+        "y": 4.8
+       },
+       {
+        "id": "OH2",
+        "x": 3.7,
+        "y": 3.6
+       },
+       {
+        "id": "L",
+        "x": 6.0,
+        "y": 4.0
+       },
+       {
+        "id": "MB",
+        "x": 4.5,
+        "y": 8.2
+       },
+       {
+        "id": "OPP",
+        "x": 8.2,
+        "y": 7.6
+       },
+       {
+        "id": "S",
+        "x": 7.9,
+        "y": 2.9
+       },
+       {
+        "id": "bS",
+        "x": 1.6,
+        "y": 18.7
+       }
+      ],
+      "ball": {
+       "holder": "bS"
+      },
+      "focus": [
+       "L"
+      ],
+      "steps": [
+       {
+        "caption": "The far team serves deep to the right. The libero shifts to take it.",
+        "moves": [
+         {
+          "id": "bS",
+          "path": [
+           [
+            1.6,
+            15.2
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "L",
+          "path": [
+           [
+            6.6,
+            3.4
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "ball": {
+         "to": "L",
+         "at": 0.8
+        }
+       },
+       {
+        "caption": "A clean forearm pass lands right on the setter at the net.",
+        "moves": [
+         {
+          "id": "S",
+          "path": [
+           [
+            6.0,
+            8.3
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "OH",
+          "path": [
+           [
+            0.9,
+            5.6
+           ]
+          ],
+          "kind": "run",
+          "delay": 0.3
+         }
+        ],
+        "ball": {
+         "to": "S",
+         "at": 0.3
+        }
+       },
+       {
+        "caption": "Set to the outside. The libero follows to cover in case the block stuffs it.",
+        "moves": [
+         {
+          "id": "OH",
+          "path": [
+           [
+            1.5,
+            7.8
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "L",
+          "path": [
+           [
+            3.0,
+            5.6
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "bOPP",
+          "path": [
+           [
+            1.6,
+            9.6
+           ]
+          ],
+          "kind": "block"
+         }
+        ],
+        "ball": {
+         "to": "OH",
+         "at": 0.35
+        }
+       }
+      ]
+     },
+     "followups": [
+      "Why can't the libero attack?",
+      "Who does the libero replace?",
+      "Can a team have two liberos?"
+     ]
+    }
+   }
+  ],
+  "read": [
+   {
+    "id": "r_perfect_pass",
+    "title": "A perfect pass lets the setter run anything",
+    "desc": "Pass quality decides how many hitters the blockers must guard.",
+    "lesson": {
+     "text": "Watch the pass before the spike. A **perfect pass** (an \"in-system\" ball) arrives a step off the net, just right of center. From there the setter [[S]] can set anyone, so three hitters attack at once: the middle [[MB]] on a fast **quick set**, the outside [[OH]], and the opposite [[OPP]].\n\nThe far middle blocker [[bMB]] can't wait and see. If he ignores the quick, it's an easy kill, so he jumps with [[MB]]. Now the set goes outside and [[OH]] faces just **one blocker**.\n\nOn a bad pass, all of that disappears: the quick is gone, the defense knows the ball is going high outside, and they put two or three blockers on it. That's why commentators talk about \"passing\" so much: **the pass decides the attack before the setter touches it.**",
+     "board": {
+      "title": "In-system pass, one-on-one hit",
+      "a": "serve_receive",
+      "b": "base_defense",
+      "players": [
+       {
+        "id": "OH",
+        "x": 1.6,
+        "y": 4.8
+       },
+       {
+        "id": "OH2",
+        "x": 3.7,
+        "y": 3.6
+       },
+       {
+        "id": "L",
+        "x": 6.0,
+        "y": 4.0
+       },
+       {
+        "id": "MB",
+        "x": 4.5,
+        "y": 8.2
+       },
+       {
+        "id": "OPP",
+        "x": 8.2,
+        "y": 7.6
+       },
+       {
+        "id": "S",
+        "x": 7.9,
+        "y": 2.9
+       }
+      ],
+      "ball": {
+       "holder": "L"
+      },
+      "focus": [
+       "S",
+       "MB",
+       "bMB"
+      ],
+      "notes": [
+       {
+        "x": 2.2,
+        "y": 11.2,
+        "text": "1 blocker",
+        "step": 3
+       }
+      ],
+      "steps": [
+       {
+        "caption": "Perfect pass: the setter reaches the ball at the net, right of center.",
+        "moves": [
+         {
+          "id": "S",
+          "path": [
+           [
+            6.0,
+            8.3
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "MB",
+          "path": [
+           [
+            5.0,
+            6.6
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "OH",
+          "path": [
+           [
+            0.9,
+            5.6
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "OPP",
+          "path": [
+           [
+            8.6,
+            6.4
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "ball": {
+         "to": "S",
+         "at": 0.4
+        }
+       },
+       {
+        "caption": "Three hitters come at once. The middle is already in the air for a quick.",
+        "moves": [
+         {
+          "id": "MB",
+          "path": [
+           [
+            5.4,
+            8.4
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "bMB",
+          "path": [
+           [
+            5.3,
+            9.6
+           ]
+          ],
+          "kind": "block",
+          "delay": 0.1
+         },
+         {
+          "id": "OH",
+          "path": [
+           [
+            1.3,
+            7.2
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "OPP",
+          "path": [
+           [
+            8.2,
+            7.9
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "dur": 1.8
+       },
+       {
+        "caption": "The far middle jumped with the quick, so the outside hitter gets one blocker.",
+        "moves": [
+         {
+          "id": "OH",
+          "path": [
+           [
+            1.6,
+            8.1
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "bOPP",
+          "path": [
+           [
+            1.7,
+            9.6
+           ]
+          ],
+          "kind": "block"
+         },
+         {
+          "id": "bMB",
+          "path": [
+           [
+            3.4,
+            9.6
+           ]
+          ],
+          "kind": "block",
+          "delay": 0.3
+         }
+        ],
+        "ball": {
+         "to": "OH",
+         "at": 0.2
+        },
+        "dur": 1.8
+       }
+      ]
+     },
+     "followups": [
+      "What does 'out of system' mean?",
+      "Why do teams serve at certain passers?",
+      "How do stats grade a pass?"
+     ]
+    }
+   },
+   {
+    "id": "r_read_block",
+    "title": "Watch the middle blocker read the setter",
+    "desc": "Good middles wait for the set, then chase it along the net.",
+    "lesson": {
+     "text": "Next rally, ignore the ball and watch the near middle blocker [[MB]]. Most strong teams **read block**: [[MB]] stays square in the middle, eyes on the setter's hands, and doesn't jump until he sees where the set goes.\n\nWhen [[bS]] sets outside to [[bOH]], [[MB]] shuffles and crosses over along the net to join [[OPP]] and **close the block**: two blockers, shoulder to shoulder, no gap for the ball to fit through.\n\nThe alternative is **commit blocking**: jumping with the quick hitter no matter what. It's a gamble teams take against a dangerous middle. A middle who closes the block late leaves a seam between blockers, and that's where big hitters aim. Behind the block, back-row players like [[OH2]] stand where the block can't reach.",
+     "board": {
+      "title": "Read block: wait, then close",
+      "a": "base_rotation",
+      "b": "attack_coverage",
+      "players": [
+       {
+        "id": "OH",
+        "x": 1.8,
+        "y": 8.5
+       },
+       {
+        "id": "MB",
+        "x": 4.5,
+        "y": 8.5
+       },
+       {
+        "id": "OPP",
+        "x": 7.2,
+        "y": 8.5
+       },
+       {
+        "id": "S",
+        "x": 7.6,
+        "y": 3.2
+       },
+       {
+        "id": "OH2",
+        "x": 1.6,
+        "y": 3.4
+       },
+       {
+        "id": "L",
+        "x": 4.5,
+        "y": 1.8
+       },
+       {
+        "id": "bOH",
+        "x": 8.3,
+        "y": 12.6
+       },
+       {
+        "id": "bOPP",
+        "x": 0.9,
+        "y": 12.4
+       },
+       {
+        "id": "bMB",
+        "x": 4.9,
+        "y": 12.0
+       }
+      ],
+      "ball": {
+       "holder": "bS"
+      },
+      "focus": [
+       "MB",
+       "bS"
+      ],
+      "view": [
+       0,
+       14
+      ],
+      "steps": [
+       {
+        "caption": "Three far hitters approach. The near middle waits, eyes on the setter.",
+        "moves": [
+         {
+          "id": "bMB",
+          "path": [
+           [
+            4.8,
+            9.9
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "bOH",
+          "path": [
+           [
+            8.0,
+            11.0
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "bOPP",
+          "path": [
+           [
+            1.2,
+            11.2
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "dur": 1.8
+       },
+       {
+        "caption": "Set goes outside. The middle reads it off the hands and slides over to block.",
+        "moves": [
+         {
+          "id": "bOH",
+          "path": [
+           [
+            7.6,
+            9.9
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "MB",
+          "path": [
+           [
+            6.4,
+            8.6
+           ]
+          ],
+          "kind": "block",
+          "delay": 0.2
+         },
+         {
+          "id": "OPP",
+          "path": [
+           [
+            7.3,
+            8.6
+           ]
+          ],
+          "kind": "block"
+         }
+        ],
+        "ball": {
+         "to": "bOH",
+         "at": 0.15
+        },
+        "dur": 2.0
+       },
+       {
+        "caption": "Block closed. The hit goes cross-court, where the back row is waiting.",
+        "moves": [
+         {
+          "id": "OH2",
+          "path": [
+           [
+            2.1,
+            3.8
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "L",
+          "path": [
+           [
+            4.4,
+            2.2
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "OH",
+          "path": [
+           [
+            1.8,
+            6.6
+           ]
+          ],
+          "kind": "drop"
+         }
+        ],
+        "ball": {
+         "to": "OH2",
+         "at": 0.35
+        },
+        "dur": 1.8
+       }
+      ]
+     },
+     "followups": [
+      "What's the difference between read and commit blocking?",
+      "Why do hitters aim at the seam?",
+      "Who calls the blocking scheme?"
+     ]
+    }
+   },
+   {
+    "id": "r_serve_hitter",
+    "title": "Servers aim at the hitter, not just the floor",
+    "desc": "Make the outside hitter pass, and her attack starts late.",
+    "lesson": {
+     "text": "Watch where tough servers aim. Often it isn't the libero but the **outside hitter** [[OH]], because she has two jobs on the same play: pass the serve, then attack.\n\nIf [[OH]] has to pass from deep in the court, she then has to get back out wide and start her approach. Her run-up gets shorter and later, the swing is weaker, and the blockers [[bOPP]] and [[bMB]] get set in front of her.\n\nServers also aim for the **seam** between two passers, where both might hesitate, and the **short zone** right behind the attack line, which drags a passer forward. At higher levels you'll hear the analyst call this \"serving to a target.\" Scouting reports name the weakest passer, and the serve hunts her all night.",
+     "board": {
+      "title": "Serve at the hitter",
+      "a": "serve_receive",
+      "b": "base_defense",
+      "players": [
+       {
+        "id": "OH",
+        "x": 1.6,
+        "y": 4.8
+       },
+       {
+        "id": "OH2",
+        "x": 3.7,
+        "y": 3.6
+       },
+       {
+        "id": "L",
+        "x": 6.0,
+        "y": 4.0
+       },
+       {
+        "id": "MB",
+        "x": 4.5,
+        "y": 8.2
+       },
+       {
+        "id": "OPP",
+        "x": 8.2,
+        "y": 7.6
+       },
+       {
+        "id": "S",
+        "x": 7.9,
+        "y": 2.9
+       },
+       {
+        "id": "bS",
+        "x": 1.6,
+        "y": 18.7
+       }
+      ],
+      "ball": {
+       "holder": "bS"
+      },
+      "focus": [
+       "OH"
+      ],
+      "steps": [
+       {
+        "caption": "The far server ignores the libero and aims at the outside hitter.",
+        "moves": [
+         {
+          "id": "bS",
+          "path": [
+           [
+            1.6,
+            15.2
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "OH",
+          "path": [
+           [
+            1.8,
+            4.2
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "ball": {
+         "to": "OH",
+         "at": 0.8
+        }
+       },
+       {
+        "caption": "She passes from deep, then has to scramble out wide to start her approach.",
+        "moves": [
+         {
+          "id": "S",
+          "path": [
+           [
+            6.0,
+            8.3
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "OH",
+          "path": [
+           [
+            0.5,
+            5.4
+           ]
+          ],
+          "kind": "run",
+          "delay": 0.3
+         }
+        ],
+        "ball": {
+         "to": "S",
+         "at": 0.3
+        }
+       },
+       {
+        "caption": "Short, late approach. The blockers are already waiting for her.",
+        "moves": [
+         {
+          "id": "OH",
+          "path": [
+           [
+            1.4,
+            7.6
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "bOPP",
+          "path": [
+           [
+            1.6,
+            9.6
+           ]
+          ],
+          "kind": "block"
+         },
+         {
+          "id": "bMB",
+          "path": [
+           [
+            2.5,
+            9.6
+           ]
+          ],
+          "kind": "block"
+         }
+        ],
+        "ball": {
+         "to": "OH",
+         "at": 0.35
+        }
+       }
+      ]
+     },
+     "followups": [
+      "What's a float serve vs. a jump serve?",
+      "How do passers split the court?",
+      "Why serve short?"
+     ]
+    }
+   },
+   {
+    "id": "r_out_of_system",
+    "title": "Bad pass? The ball goes high to the outside",
+    "desc": "When the pass is off, everyone in the gym knows where the set goes.",
+    "levels": [
+     0
+    ],
+    "lesson": {
+     "text": "In high school you'll see plenty of passes that miss the setter. Watch what happens next.\n\nThe pass shanks off toward the 3-meter line. The setter [[S]] has to chase it, so there's no time for a fast set to the middle [[MB]]. The safe play is a **high set to the outside** hitter [[OH]], the spot where a hitter has the most room.\n\nThe defense knows it too. The far middle [[bMB]] doesn't have to guard a quick, so he jumps outside with [[bOPP]]: a **double block**. Now the hitter's job is to be smart: hit off the blockers' hands, tip over them, or just keep the ball in play. Her teammates, like the libero [[L]], crouch underneath to **cover** a blocked ball. Coaches call this being \"out of system.\"",
+     "board": {
+      "title": "Out of system",
+      "a": "serve_receive",
+      "b": "base_defense",
+      "players": [
+       {
+        "id": "OH",
+        "x": 1.6,
+        "y": 4.8
+       },
+       {
+        "id": "OH2",
+        "x": 3.7,
+        "y": 3.6
+       },
+       {
+        "id": "L",
+        "x": 6.0,
+        "y": 4.0
+       },
+       {
+        "id": "MB",
+        "x": 4.5,
+        "y": 8.2
+       },
+       {
+        "id": "OPP",
+        "x": 8.2,
+        "y": 7.6
+       },
+       {
+        "id": "S",
+        "x": 7.9,
+        "y": 2.9
+       }
+      ],
+      "ball": {
+       "holder": "L"
+      },
+      "focus": [
+       "S",
+       "OH",
+       "bMB"
+      ],
+      "view": [
+       0,
+       14
+      ],
+      "steps": [
+       {
+        "caption": "The pass shanks off toward the 3-meter line, far from the net.",
+        "moves": [
+         {
+          "id": "S",
+          "path": [
+           [
+            5.6,
+            5.6
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "OH",
+          "path": [
+           [
+            0.9,
+            5.6
+           ]
+          ],
+          "kind": "run",
+          "delay": 0.4
+         }
+        ],
+        "ball": {
+         "x": 5.4,
+         "y": 5.4,
+         "at": 0.4
+        },
+        "dur": 2.0
+       },
+       {
+        "caption": "The setter scrambles under it. The only safe set is high to the outside.",
+        "moves": [
+         {
+          "id": "OH",
+          "path": [
+           [
+            1.5,
+            7.8
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "bMB",
+          "path": [
+           [
+            2.6,
+            9.6
+           ]
+          ],
+          "kind": "block",
+          "delay": 0.3
+         },
+         {
+          "id": "bOPP",
+          "path": [
+           [
+            1.6,
+            9.6
+           ]
+          ],
+          "kind": "block",
+          "delay": 0.3
+         },
+         {
+          "id": "L",
+          "path": [
+           [
+            2.8,
+            5.4
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "ball": {
+         "to": "OH",
+         "at": 0.15
+        },
+        "dur": 2.2
+       },
+       {
+        "caption": "Double block waiting. The ball is stuffed back; coverage keeps it alive.",
+        "moves": [],
+        "ball": {
+         "x": 2.6,
+         "y": 5.6,
+         "at": 0.25
+        },
+        "dur": 1.6
+       }
+      ]
+     },
+     "followups": [
+      "How do hitters beat a double block?",
+      "What is attack coverage?",
+      "Why do passes shank?"
+     ]
+    }
+   },
+   {
+    "id": "r_pipe",
+    "title": "The pipe: a spike from the back row",
+    "desc": "Back-row hitters jump from behind the 3 m line to attack the middle.",
+    "levels": [
+     1,
+     2
+    ],
+    "lesson": {
+     "text": "Watch for a hitter coming from **behind the 3-meter line** in the middle of the court. That's the **pipe**, a back-row attack.\n\nThe play starts with a perfect pass. The middle [[MB]] runs a quick set in front of the setter, and the far middle [[bMB]] has to jump with him. A beat later, the back-row outside hitter [[OH2]] arrives. He takes off **behind the attack line** (legal for a back-row player), flies forward, and hits the set over the spot [[bMB]] just left.\n\nIt turns two front-row hitters into four attack options, and it's a staple of top college and international teams. Because the set is lower and further off the net, it takes a strong, well-timed back-row hitter, which is why you'll rarely see it in high school.",
+     "board": {
+      "title": "The pipe",
+      "a": "serve_receive",
+      "b": "base_defense",
+      "players": [
+       {
+        "id": "OH",
+        "x": 1.6,
+        "y": 4.8
+       },
+       {
+        "id": "OH2",
+        "x": 3.7,
+        "y": 3.6
+       },
+       {
+        "id": "L",
+        "x": 6.0,
+        "y": 4.0
+       },
+       {
+        "id": "MB",
+        "x": 4.5,
+        "y": 8.2
+       },
+       {
+        "id": "OPP",
+        "x": 8.2,
+        "y": 7.6
+       },
+       {
+        "id": "S",
+        "x": 7.9,
+        "y": 2.9
+       }
+      ],
+      "ball": {
+       "holder": "L"
+      },
+      "focus": [
+       "OH2",
+       "bMB"
+      ],
+      "view": [
+       0,
+       14
+      ],
+      "zones": [
+       {
+        "shape": "rect",
+        "x": 4.5,
+        "y": 6,
+        "w": 9,
+        "h": 0.25,
+        "label": "3 m line",
+        "team": "a"
+       }
+      ],
+      "steps": [
+       {
+        "caption": "Good pass. The middle runs a quick while the back-row hitter starts his approach.",
+        "moves": [
+         {
+          "id": "S",
+          "path": [
+           [
+            6.0,
+            8.3
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "MB",
+          "path": [
+           [
+            5.0,
+            6.8
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "OH2",
+          "path": [
+           [
+            4.0,
+            4.3
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "OH",
+          "path": [
+           [
+            0.9,
+            5.6
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "ball": {
+         "to": "S",
+         "at": 0.4
+        },
+        "dur": 2.0
+       },
+       {
+        "caption": "The middle jumps for the quick. The far middle blocker has to jump with him.",
+        "moves": [
+         {
+          "id": "MB",
+          "path": [
+           [
+            5.5,
+            8.4
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "bMB",
+          "path": [
+           [
+            5.3,
+            9.6
+           ]
+          ],
+          "kind": "block",
+          "delay": 0.1
+         },
+         {
+          "id": "OH2",
+          "path": [
+           [
+            4.2,
+            5.4
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "dur": 1.6
+       },
+       {
+        "caption": "Set goes behind: the back-row hitter takes off before the 3 m line and swings.",
+        "moves": [
+         {
+          "id": "OH2",
+          "path": [
+           [
+            4.3,
+            6.7
+           ]
+          ],
+          "kind": "run",
+          "delay": 0.1
+         }
+        ],
+        "ball": {
+         "to": "OH2",
+         "at": 0.25
+        },
+        "dur": 1.8
+       }
+      ]
+     },
+     "followups": [
+      "Can the libero hit a pipe?",
+      "What's a 'bic' set?",
+      "How do blockers defend the pipe?"
+     ]
+    }
+   }
+  ],
+  "roles": [
+   {
+    "id": "ro_setter",
+    "title": "The setter: the quarterback on the second touch",
+    "desc": "She touches nearly every second ball and picks who attacks.",
+    "lesson": {
+     "text": "The **setter** [[S]] is volleyball's quarterback. On almost every rally she takes the second touch and decides who gets to attack.\n\nWhen the setter starts in the back row, watch her **release**: the moment the serve is struck, she sprints from the back corner to her target, just right of center at the net. The pass goes there, and she has a split second to choose: the quick to the middle [[MB]], a high ball outside, or here a **back set** behind her head to the opposite [[OPP]]. Good setters keep the same body position for every set so the blockers can't read it early.\n\nSetting is mostly with the fingertips. A clean, quick release matters: a set that's caught or thrown is a fault. A double contact on the second touch is now legal in high school and college, and is being trialled internationally.",
+     "board": {
+      "title": "Setter release and back set",
+      "a": "serve_receive",
+      "b": "base_defense",
+      "players": [
+       {
+        "id": "OH",
+        "x": 1.6,
+        "y": 4.8
+       },
+       {
+        "id": "OH2",
+        "x": 3.7,
+        "y": 3.6
+       },
+       {
+        "id": "L",
+        "x": 6.0,
+        "y": 4.0
+       },
+       {
+        "id": "MB",
+        "x": 4.5,
+        "y": 8.2
+       },
+       {
+        "id": "OPP",
+        "x": 8.2,
+        "y": 7.6
+       },
+       {
+        "id": "S",
+        "x": 7.9,
+        "y": 2.9
+       },
+       {
+        "id": "bS",
+        "x": 1.6,
+        "y": 18.7
+       }
+      ],
+      "ball": {
+       "holder": "bS"
+      },
+      "focus": [
+       "S"
+      ],
+      "steps": [
+       {
+        "caption": "The serve is struck, and the setter sprints from the back row to the net.",
+        "moves": [
+         {
+          "id": "bS",
+          "path": [
+           [
+            1.6,
+            15.2
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "S",
+          "path": [
+           [
+            6.0,
+            8.3
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "L",
+          "path": [
+           [
+            5.8,
+            3.8
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "ball": {
+         "to": "L",
+         "at": 0.8
+        }
+       },
+       {
+        "caption": "The pass lands on target while three hitters start their approaches.",
+        "moves": [
+         {
+          "id": "MB",
+          "path": [
+           [
+            5.0,
+            6.8
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "OPP",
+          "path": [
+           [
+            8.6,
+            6.2
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "OH",
+          "path": [
+           [
+            0.9,
+            5.6
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "ball": {
+         "to": "S",
+         "at": 0.4
+        }
+       },
+       {
+        "caption": "The middle jumps as a decoy; she back-sets the opposite on the right.",
+        "moves": [
+         {
+          "id": "MB",
+          "path": [
+           [
+            5.4,
+            8.4
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "bMB",
+          "path": [
+           [
+            5.3,
+            9.6
+           ]
+          ],
+          "kind": "block"
+         },
+         {
+          "id": "OPP",
+          "path": [
+           [
+            8.1,
+            8.2
+           ]
+          ],
+          "kind": "run",
+          "delay": 0.2
+         }
+        ],
+        "ball": {
+         "to": "OPP",
+         "at": 0.4
+        }
+       }
+      ]
+     },
+     "followups": [
+      "What is a setter dump?",
+      "How do setters hide their sets?",
+      "Why do setters start in the back row?"
+     ]
+    }
+   },
+   {
+    "id": "ro_middle",
+    "title": "Middle blockers: quick attacks and long slides",
+    "desc": "The tallest players block every hitter and attack fast in the middle.",
+    "lesson": {
+     "text": "**Middle blockers** are usually the tallest players. In the front row they have two jobs.\n\n**Block everywhere.** The middle [[MB]] starts in the center and slides to whichever side the ball is set, joining the outside blocker. Here [[bOH]] hits from the far team's left and [[MB]] closes next to [[OPP]].\n\n**Attack fast.** As soon as the block lands, [[MB]] turns, backs off the net and runs in for a **quick set**, a low, fast ball the setter [[S]] delivers right into his hitting hand. It's over before a block can form.\n\nIn the back row, middles usually leave the court and the **libero** takes their place, so a middle rarely passes or digs. Watch the number of times a middle jumps per rally: it's the most explosive job on the court.",
+     "board": {
+      "title": "Block, then attack the quick",
+      "a": "base_rotation",
+      "b": "attack_coverage",
+      "players": [
+       {
+        "id": "OH",
+        "x": 1.8,
+        "y": 8.5
+       },
+       {
+        "id": "MB",
+        "x": 4.5,
+        "y": 8.5
+       },
+       {
+        "id": "OPP",
+        "x": 7.2,
+        "y": 8.5
+       },
+       {
+        "id": "S",
+        "x": 7.6,
+        "y": 3.2
+       },
+       {
+        "id": "bOH",
+        "x": 8.0,
+        "y": 11.2
+       }
+      ],
+      "ball": {
+       "holder": "bS"
+      },
+      "focus": [
+       "MB"
+      ],
+      "view": [
+       0,
+       14
+      ],
+      "steps": [
+       {
+        "caption": "The far team sets their outside. The middle slides over to close the block.",
+        "moves": [
+         {
+          "id": "bOH",
+          "path": [
+           [
+            7.6,
+            9.9
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "MB",
+          "path": [
+           [
+            6.4,
+            8.6
+           ]
+          ],
+          "kind": "block"
+         },
+         {
+          "id": "OPP",
+          "path": [
+           [
+            7.3,
+            8.6
+           ]
+          ],
+          "kind": "block"
+         }
+        ],
+        "ball": {
+         "to": "bOH",
+         "at": 0.15
+        },
+        "dur": 1.8
+       },
+       {
+        "caption": "The block softens the hit; the setter runs it down while the middle backs off.",
+        "moves": [
+         {
+          "id": "MB",
+          "path": [
+           [
+            5.4,
+            6.4
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "S",
+          "path": [
+           [
+            6.0,
+            8.2
+           ]
+          ],
+          "kind": "run",
+          "delay": 0.1
+         }
+        ],
+        "ball": {
+         "to": "S",
+         "at": 0.6
+        },
+        "dur": 2.0
+       },
+       {
+        "caption": "Quick set right into his hand. Ball down before the far block can form.",
+        "moves": [
+         {
+          "id": "MB",
+          "path": [
+           [
+            5.4,
+            8.4
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "ball": {
+         "to": "MB",
+         "at": 0.45
+        },
+        "dur": 1.6
+       }
+      ]
+     },
+     "followups": [
+      "What's a quick set?",
+      "Why does the libero replace the middle?",
+      "How tall are top middles?"
+     ]
+    }
+   },
+   {
+    "id": "ro_outside",
+    "title": "Outside hitters: pass, then hit from the left",
+    "desc": "The busiest players: they receive serve and take the most swings.",
+    "lesson": {
+     "text": "**Outside hitters** play the left side of the net, and they do the most work on the team. On the same play, an outside [[OH]] will **pass the serve** and then **attack**.\n\nWatch her footwork: after the pass she runs back out past the left sideline to start a long, curving **approach**, so she can see the ball and hit across her body.\n\nOutsides get the most sets because the outside is the safe place to set when the pass is off. That means they often face two blockers, [[bOPP]] and [[bMB]]. The smart answer isn't always to hit harder: a **tool** (or \"wipe\") swings the ball off a blocker's outside hand so it flies out of bounds. Off the block and out is the attacker's point.\n\nMost teams play two outsides, set up on opposite sides of the rotation.",
+     "board": {
+      "title": "Pass, approach, tool the block",
+      "a": "serve_receive",
+      "b": "base_defense",
+      "players": [
+       {
+        "id": "OH",
+        "x": 1.6,
+        "y": 4.8
+       },
+       {
+        "id": "OH2",
+        "x": 3.7,
+        "y": 3.6
+       },
+       {
+        "id": "L",
+        "x": 6.0,
+        "y": 4.0
+       },
+       {
+        "id": "MB",
+        "x": 4.5,
+        "y": 8.2
+       },
+       {
+        "id": "OPP",
+        "x": 8.2,
+        "y": 7.6
+       },
+       {
+        "id": "S",
+        "x": 7.9,
+        "y": 2.9
+       },
+       {
+        "id": "bS",
+        "x": 1.6,
+        "y": 18.7
+       }
+      ],
+      "ball": {
+       "holder": "bS"
+      },
+      "focus": [
+       "OH"
+      ],
+      "steps": [
+       {
+        "caption": "The serve comes to the outside hitter. She passes first.",
+        "moves": [
+         {
+          "id": "bS",
+          "path": [
+           [
+            1.6,
+            15.2
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "OH",
+          "path": [
+           [
+            1.9,
+            4.4
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "ball": {
+         "to": "OH",
+         "at": 0.8
+        }
+       },
+       {
+        "caption": "Pass up; she runs back out wide to start her approach.",
+        "moves": [
+         {
+          "id": "S",
+          "path": [
+           [
+            6.0,
+            8.3
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "OH",
+          "path": [
+           [
+            0.3,
+            5.6
+           ]
+          ],
+          "kind": "run",
+          "delay": 0.3
+         }
+        ],
+        "ball": {
+         "to": "S",
+         "at": 0.3
+        }
+       },
+       {
+        "caption": "High set outside. Two blockers jump with her.",
+        "moves": [
+         {
+          "id": "OH",
+          "path": [
+           [
+            1.3,
+            7.9
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "bOPP",
+          "path": [
+           [
+            1.4,
+            9.6
+           ]
+          ],
+          "kind": "block"
+         },
+         {
+          "id": "bMB",
+          "path": [
+           [
+            2.3,
+            9.6
+           ]
+          ],
+          "kind": "block",
+          "delay": 0.1
+         }
+        ],
+        "ball": {
+         "to": "OH",
+         "at": 0.3
+        }
+       },
+       {
+        "caption": "She swings off the outside hand. The ball flies out: her point.",
+        "moves": [],
+        "ball": {
+         "x": -1.6,
+         "y": 12.5,
+         "at": 0.2
+        },
+        "dur": 1.4
+       }
+      ]
+     },
+     "followups": [
+      "Why do outsides approach from wide?",
+      "What's the difference between OH and opposite?",
+      "How do hitters choose their shot?"
+     ]
+    }
+   },
+   {
+    "id": "ro_opposite",
+    "title": "The opposite: the right-side scorer",
+    "desc": "Lines up across from the setter, skips passing, and hits big.",
+    "lesson": {
+     "text": "The **opposite** [[OPP]] (or right-side hitter) gets the name because they line up directly across the rotation from the setter. In the front row they attack from the right; in the back row they often hit the pipe.\n\nThe key thing to notice: in serve receive the opposite usually **doesn't pass**. Here [[OPP]] stands near the net while others receive, then backs off and approaches for a **back set** behind the setter [[S]]. That frees the opposite to focus on scoring and blocking the other team's best outside hitter.\n\nAt the Olympic level, the opposite is often the team's top scorer, especially in the men's game. In high school, many teams run two setters (a 6-2), and the \"opposite\" may actually be the second setter, who hits when in the front row.",
+     "board": {
+      "title": "Opposite hides, then hits",
+      "a": "serve_receive",
+      "b": "base_defense",
+      "players": [
+       {
+        "id": "OH",
+        "x": 1.6,
+        "y": 4.8
+       },
+       {
+        "id": "OH2",
+        "x": 3.7,
+        "y": 3.6
+       },
+       {
+        "id": "L",
+        "x": 6.0,
+        "y": 4.0
+       },
+       {
+        "id": "MB",
+        "x": 4.5,
+        "y": 8.2
+       },
+       {
+        "id": "OPP",
+        "x": 8.2,
+        "y": 7.6
+       },
+       {
+        "id": "S",
+        "x": 7.9,
+        "y": 2.9
+       },
+       {
+        "id": "bS",
+        "x": 1.6,
+        "y": 18.7
+       }
+      ],
+      "ball": {
+       "holder": "bS"
+      },
+      "focus": [
+       "OPP"
+      ],
+      "steps": [
+       {
+        "caption": "Serve. The opposite stays out of the way near the net while three others pass.",
+        "moves": [
+         {
+          "id": "bS",
+          "path": [
+           [
+            1.6,
+            15.2
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "S",
+          "path": [
+           [
+            6.0,
+            8.3
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "L",
+          "path": [
+           [
+            5.8,
+            3.8
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "ball": {
+         "to": "L",
+         "at": 0.8
+        }
+       },
+       {
+        "caption": "As the pass goes up, the opposite backs off the net to start her approach.",
+        "moves": [
+         {
+          "id": "OPP",
+          "path": [
+           [
+            8.7,
+            6.0
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "MB",
+          "path": [
+           [
+            5.0,
+            6.8
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "ball": {
+         "to": "S",
+         "at": 0.4
+        }
+       },
+       {
+        "caption": "Back set to the right side. One far blocker is in front of her.",
+        "moves": [
+         {
+          "id": "OPP",
+          "path": [
+           [
+            8.1,
+            8.2
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "MB",
+          "path": [
+           [
+            5.4,
+            8.4
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "bOH",
+          "path": [
+           [
+            7.6,
+            9.6
+           ]
+          ],
+          "kind": "block",
+          "delay": 0.2
+         },
+         {
+          "id": "bMB",
+          "path": [
+           [
+            5.3,
+            9.6
+           ]
+          ],
+          "kind": "block"
+         }
+        ],
+        "ball": {
+         "to": "OPP",
+         "at": 0.4
+        }
+       }
+      ]
+     },
+     "followups": [
+      "Why don't opposites pass?",
+      "What's a 6-2 offense?",
+      "Why do lefties often play opposite?"
+     ]
+    }
+   }
+  ],
+  "strategy": [
+   {
+    "id": "s_51_62",
+    "title": "5-1 vs. 6-2: one setter or two",
+    "desc": "Why some teams use two setters and always have three hitters up front.",
+    "levels": [
+     0,
+     1
+    ],
+    "lesson": {
+     "text": "Teams choose between two basic offenses.\n\n- **5-1:** one setter runs the offense in all six rotations. When she's in the front row, only two hitters are up there with her. Nearly every top college team uses it, and so does every Olympic team.\n- **6-2:** two setters split the job, and whoever is in the **back row** sets. The other one, in the front row, becomes a hitter. That means **three front-row hitters in every rotation**.\n\nHere [[S]] is in the back row, so she releases to set, while [[OPP]], the team's other setter, becomes the third hitter on the right.\n\nThe 6-2 is popular in high school and in some college programs because it gets more players involved and suits teams with two good setters. The cost is substitutions: the setters sub in and out, using up the limit of 18 per set in high school and 15 in NCAA Division I.",
+     "board": {
+      "title": "6-2: the back-row setter sets",
+      "a": "serve_receive",
+      "b": "base_defense",
+      "players": [
+       {
+        "id": "OH",
+        "x": 1.6,
+        "y": 4.8
+       },
+       {
+        "id": "OH2",
+        "x": 3.7,
+        "y": 3.6
+       },
+       {
+        "id": "L",
+        "x": 6.0,
+        "y": 4.0
+       },
+       {
+        "id": "MB",
+        "x": 4.5,
+        "y": 8.2
+       },
+       {
+        "id": "OPP",
+        "x": 8.2,
+        "y": 7.6
+       },
+       {
+        "id": "S",
+        "x": 7.9,
+        "y": 2.9
+       }
+      ],
+      "ball": {
+       "holder": "L"
+      },
+      "focus": [
+       "S",
+       "OPP"
+      ],
+      "steps": [
+       {
+        "caption": "The setter is in the back row this rotation, so she releases to the net.",
+        "moves": [
+         {
+          "id": "S",
+          "path": [
+           [
+            6.0,
+            8.3
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "OPP",
+          "path": [
+           [
+            8.6,
+            6.2
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "OH",
+          "path": [
+           [
+            0.9,
+            5.6
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "MB",
+          "path": [
+           [
+            5.0,
+            6.8
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "ball": {
+         "to": "S",
+         "at": 0.45
+        },
+        "dur": 2.0
+       },
+       {
+        "caption": "The front-row 'opposite' is the other setter, playing hitter: three attackers.",
+        "moves": [
+         {
+          "id": "OPP",
+          "path": [
+           [
+            8.3,
+            7.4
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "MB",
+          "path": [
+           [
+            5.4,
+            8.4
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "OH",
+          "path": [
+           [
+            1.3,
+            7.4
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "bMB",
+          "path": [
+           [
+            5.3,
+            9.6
+           ]
+          ],
+          "kind": "block"
+         }
+        ],
+        "dur": 1.6
+       },
+       {
+        "caption": "Set to the right side. Next time she rotates to the back row, she'll set.",
+        "moves": [
+         {
+          "id": "OPP",
+          "path": [
+           [
+            8.1,
+            8.2
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "bOH",
+          "path": [
+           [
+            7.6,
+            9.6
+           ]
+          ],
+          "kind": "block"
+         }
+        ],
+        "ball": {
+         "to": "OPP",
+         "at": 0.25
+        },
+        "dur": 1.6
+       }
+      ]
+     },
+     "followups": [
+      "Which offense is harder to defend?",
+      "How many subs does each level allow?",
+      "What's a 4-2?"
+     ]
+    }
+   },
+   {
+    "id": "s_quick",
+    "title": "The quick set freezes the middle blocker",
+    "desc": "A fast set to the middle forces the blocker to decide before the set.",
+    "lesson": {
+     "text": "The **quick** (or \"1\") is the fastest set in volleyball. The middle [[MB]] jumps *before* the setter [[S]] touches the ball, and the set goes barely above the net straight into his hand.\n\nThat timing is the whole point. The far middle blocker [[bMB]] can't wait to see where the set goes: if he waits, the quick is already down. So he has to **jump with the middle**, and a blocker in the air can't move sideways.\n\nWhen he bites, the setter sends the ball outside and [[OH]] gets a one-on-one against [[bOPP]]. When he stays home to help outside, the quick is open. That's why coaches say the middle's job is often to **be a threat** even when he never touches the ball. Watch for setters who feed the quick early in a match to make blockers respect it later.",
+     "board": {
+      "title": "Quick set as a decoy",
+      "a": "serve_receive",
+      "b": "base_defense",
+      "players": [
+       {
+        "id": "OH",
+        "x": 1.6,
+        "y": 4.8
+       },
+       {
+        "id": "OH2",
+        "x": 3.7,
+        "y": 3.6
+       },
+       {
+        "id": "L",
+        "x": 6.0,
+        "y": 4.0
+       },
+       {
+        "id": "MB",
+        "x": 4.5,
+        "y": 8.2
+       },
+       {
+        "id": "OPP",
+        "x": 8.2,
+        "y": 7.6
+       },
+       {
+        "id": "S",
+        "x": 7.9,
+        "y": 2.9
+       }
+      ],
+      "ball": {
+       "holder": "L"
+      },
+      "focus": [
+       "MB",
+       "bMB"
+      ],
+      "view": [
+       0,
+       14
+      ],
+      "steps": [
+       {
+        "caption": "The pass goes up. The middle is already approaching before the setter touches it.",
+        "moves": [
+         {
+          "id": "S",
+          "path": [
+           [
+            6.0,
+            8.3
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "MB",
+          "path": [
+           [
+            5.1,
+            6.6
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "OH",
+          "path": [
+           [
+            0.9,
+            5.6
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "ball": {
+         "to": "S",
+         "at": 0.45
+        },
+        "dur": 2.0
+       },
+       {
+        "caption": "He's in the air; the far middle has to jump with him or give up an easy kill.",
+        "moves": [
+         {
+          "id": "MB",
+          "path": [
+           [
+            5.4,
+            8.4
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "bMB",
+          "path": [
+           [
+            5.3,
+            9.6
+           ]
+          ],
+          "kind": "block",
+          "delay": 0.1
+         },
+         {
+          "id": "OH",
+          "path": [
+           [
+            1.3,
+            7.3
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "dur": 1.4
+       },
+       {
+        "caption": "The setter goes outside instead. One blocker against the outside hitter.",
+        "moves": [
+         {
+          "id": "OH",
+          "path": [
+           [
+            1.6,
+            8.1
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "bOPP",
+          "path": [
+           [
+            1.7,
+            9.6
+           ]
+          ],
+          "kind": "block"
+         },
+         {
+          "id": "bMB",
+          "path": [
+           [
+            3.5,
+            9.6
+           ]
+          ],
+          "kind": "block",
+          "delay": 0.35
+         }
+        ],
+        "ball": {
+         "to": "OH",
+         "at": 0.15
+        },
+        "dur": 1.8
+       }
+      ]
+     },
+     "followups": [
+      "What are '1', '3' and '5' sets?",
+      "How do middle blockers guess?",
+      "Why do some teams run few quicks?"
+     ]
+    }
+   },
+   {
+    "id": "s_slide",
+    "title": "The slide: the middle runs behind the setter",
+    "desc": "A one-foot takeoff that drags the middle blocker to the sideline.",
+    "levels": [
+     0,
+     1
+    ],
+    "lesson": {
+     "text": "The **slide** is the signature play in women's volleyball. Instead of hitting in front of the setter, the middle [[MB]] runs **behind** the setter [[S]] toward the right sideline and takes off from **one foot**, like a basketball layup, drifting sideways as she hits.\n\nWhy it works: the far middle blocker [[bMB]] has to chase her along the net, and a hitter moving sideways is hard to time. Often the blocker arrives late or not at all, and the ball goes into the open middle of the court.\n\nTeams use the slide most when the opposite is in the back row, so the right side would otherwise be empty. You'll see it at every level of the women's game; men rarely run it.",
+     "board": {
+      "title": "The slide",
+      "a": "serve_receive",
+      "b": "base_defense",
+      "players": [
+       {
+        "id": "OH",
+        "x": 1.6,
+        "y": 4.8
+       },
+       {
+        "id": "OH2",
+        "x": 3.7,
+        "y": 3.6
+       },
+       {
+        "id": "L",
+        "x": 6.0,
+        "y": 4.0
+       },
+       {
+        "id": "MB",
+        "x": 4.5,
+        "y": 8.2
+       },
+       {
+        "id": "OPP",
+        "x": 8.2,
+        "y": 7.6
+       },
+       {
+        "id": "S",
+        "x": 7.9,
+        "y": 2.9
+       }
+      ],
+      "ball": {
+       "holder": "L"
+      },
+      "focus": [
+       "MB",
+       "bMB"
+      ],
+      "view": [
+       0,
+       15
+      ],
+      "steps": [
+       {
+        "caption": "Pass up. The middle starts running behind the setter toward the right side.",
+        "moves": [
+         {
+          "id": "S",
+          "path": [
+           [
+            6.0,
+            8.3
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "MB",
+          "path": [
+           [
+            5.4,
+            6.6
+           ],
+           [
+            6.9,
+            7.2
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "ball": {
+         "to": "S",
+         "at": 0.45
+        },
+        "dur": 2.0
+       },
+       {
+        "caption": "One-foot takeoff near the sideline; the far middle chases along the net.",
+        "moves": [
+         {
+          "id": "MB",
+          "path": [
+           [
+            7.9,
+            8.4
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "bMB",
+          "path": [
+           [
+            6.4,
+            9.6
+           ]
+          ],
+          "kind": "block",
+          "delay": 0.2
+         },
+         {
+          "id": "bOH",
+          "path": [
+           [
+            7.6,
+            9.6
+           ]
+          ],
+          "kind": "block",
+          "delay": 0.3
+         }
+        ],
+        "ball": {
+         "to": "MB",
+         "at": 0.45
+        },
+        "dur": 1.8
+       },
+       {
+        "caption": "The block is late and split. She hits into the open middle of the court.",
+        "moves": [
+         {
+          "id": "bL",
+          "path": [
+           [
+            4.8,
+            14.6
+           ]
+          ],
+          "kind": "run",
+          "delay": 0.2
+         }
+        ],
+        "ball": {
+         "x": 4.0,
+         "y": 13.4,
+         "at": 0.2
+        },
+        "dur": 1.6
+       }
+      ]
+     },
+     "followups": [
+      "Why do men rarely run the slide?",
+      "How do blockers stop the slide?",
+      "What other plays use a one-foot takeoff?"
+     ]
+    }
+   },
+   {
+    "id": "s_perimeter",
+    "title": "Where diggers stand behind the block",
+    "desc": "The block takes away one area; the back row guards the rest.",
+    "lesson": {
+     "text": "Defense starts with the block. When the far team sets their outside [[bOH]], the near team puts up two blockers, [[MB]] and [[OPP]]. The court right behind them is the **block's shadow**: a hard hit can't get there.\n\nThe other players arrange themselves around that shadow:\n\n- The **off-blocker** [[OH]] drops off the net to guard sharp cross-court shots and tips.\n- The back row stays deep, near the edges, in a **perimeter** defense: [[S]] on the line, [[L]] deep middle, [[OH2]] cross-court.\n\nHere the hit goes cross-court to [[OH2]], who digs it up to the target so the setter can run the counterattack (the **transition**). Some teams, especially at younger levels, bring one player up behind the block to catch tips instead.",
+     "board": {
+      "title": "Perimeter defense",
+      "a": "base_rotation",
+      "b": "attack_coverage",
+      "players": [
+       {
+        "id": "OH",
+        "x": 1.8,
+        "y": 8.5
+       },
+       {
+        "id": "MB",
+        "x": 4.5,
+        "y": 8.5
+       },
+       {
+        "id": "OPP",
+        "x": 7.2,
+        "y": 8.5
+       },
+       {
+        "id": "bOH",
+        "x": 8.0,
+        "y": 11.2
+       }
+      ],
+      "ball": {
+       "holder": "bS"
+      },
+      "focus": [
+       "OH2"
+      ],
+      "view": [
+       -1,
+       13
+      ],
+      "zones": [
+       {
+        "shape": "ellipse",
+        "x": 6.6,
+        "y": 6.2,
+        "w": 2,
+        "h": 3.5,
+        "label": "Block shadow",
+        "team": "a",
+        "step": 2
+       }
+      ],
+      "steps": [
+       {
+        "caption": "Set to the far outside. Two blockers form; the off-blocker drops off the net.",
+        "moves": [
+         {
+          "id": "bOH",
+          "path": [
+           [
+            7.6,
+            9.9
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "MB",
+          "path": [
+           [
+            6.4,
+            8.6
+           ]
+          ],
+          "kind": "block"
+         },
+         {
+          "id": "OPP",
+          "path": [
+           [
+            7.3,
+            8.6
+           ]
+          ],
+          "kind": "block"
+         },
+         {
+          "id": "OH",
+          "path": [
+           [
+            1.8,
+            6.2
+           ]
+          ],
+          "kind": "drop"
+         },
+         {
+          "id": "S",
+          "path": [
+           [
+            8.3,
+            3.4
+           ]
+          ],
+          "kind": "drop"
+         },
+         {
+          "id": "OH2",
+          "path": [
+           [
+            1.3,
+            3.8
+           ]
+          ],
+          "kind": "drop"
+         },
+         {
+          "id": "L",
+          "path": [
+           [
+            4.8,
+            1.3
+           ]
+          ],
+          "kind": "drop"
+         }
+        ],
+        "ball": {
+         "to": "bOH",
+         "at": 0.15
+        },
+        "dur": 2.2
+       },
+       {
+        "caption": "Diggers stand outside the block's shadow. The hit goes cross-court.",
+        "moves": [
+         {
+          "id": "OH2",
+          "path": [
+           [
+            1.7,
+            4.1
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "ball": {
+         "to": "OH2",
+         "at": 0.35
+        },
+        "dur": 1.6
+       },
+       {
+        "caption": "Dug up to the target; the setter runs to the net to start the counterattack.",
+        "moves": [
+         {
+          "id": "S",
+          "path": [
+           [
+            6.0,
+            8.0
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "MB",
+          "path": [
+           [
+            5.0,
+            6.5
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "ball": {
+         "to": "S",
+         "at": 0.6
+        },
+        "dur": 2.0
+       }
+      ]
+     },
+     "followups": [
+      "What's rotational defense?",
+      "Who covers tips?",
+      "How do diggers read the hitter?"
+     ]
+    }
+   },
+   {
+    "id": "s_serve_pressure",
+    "title": "Jump serves: pressure that sets up the block",
+    "desc": "Tough serving makes the opponent's attack predictable.",
+    "levels": [
+     2
+    ],
+    "lesson": {
+     "text": "At the Olympic level, the receiving team wins most rallies, so the serve is the serving team's best chance to score. Men's jump serves often top 110 km/h, and the hardest go past 130.\n\nThe goal isn't only aces. Here [[OH2]] serves at the passer [[bOH2]]. The pass gets knocked off the net, so the far setter [[bS]] can't set the quick. Now the near team knows the ball is going high to the outside hitter [[bOH]], and [[MB]], [[OPP]] and [[OH]] all jump: a **triple block**.\n\nThat's the trade-off every server makes: serve hard and you'll miss some (top players can miss one in five), serve safe and the other team runs its whole offense. Watch the scoreboard after a run of missed serves: coaches tolerate them if the pressure produces blocks.",
+     "board": {
+      "title": "Jump serve, then triple block",
+      "a": "base_rotation",
+      "b": "serve_receive",
+      "players": [
+       {
+        "id": "OH2",
+        "x": 7.4,
+        "y": -2.0
+       },
+       {
+        "id": "OH",
+        "x": 2.0,
+        "y": 8.5
+       },
+       {
+        "id": "MB",
+        "x": 4.5,
+        "y": 8.5
+       },
+       {
+        "id": "OPP",
+        "x": 7.0,
+        "y": 8.5
+       }
+      ],
+      "ball": {
+       "holder": "OH2"
+      },
+      "focus": [
+       "OH2",
+       "bOH"
+      ],
+      "steps": [
+       {
+        "caption": "Big jump serve from behind the end line, aimed at one passer.",
+        "moves": [
+         {
+          "id": "OH2",
+          "path": [
+           [
+            7.3,
+            -0.3
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "ball": {
+         "to": "bOH2",
+         "at": 0.7
+        },
+        "dur": 1.8
+       },
+       {
+        "caption": "The pass is knocked off the net. The far setter has to chase it.",
+        "moves": [
+         {
+          "id": "bS",
+          "path": [
+           [
+            3.2,
+            11.8
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "OH2",
+          "path": [
+           [
+            7.0,
+            2.5
+           ]
+          ],
+          "kind": "run",
+          "delay": 0.2
+         }
+        ],
+        "ball": {
+         "x": 3.4,
+         "y": 12.2,
+         "at": 0.35
+        },
+        "dur": 2.0
+       },
+       {
+        "caption": "Only one option: a high ball outside. Three near blockers jump together.",
+        "moves": [
+         {
+          "id": "bOH",
+          "path": [
+           [
+            7.4,
+            10.0
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "OPP",
+          "path": [
+           [
+            7.3,
+            8.6
+           ]
+          ],
+          "kind": "block"
+         },
+         {
+          "id": "MB",
+          "path": [
+           [
+            6.5,
+            8.6
+           ]
+          ],
+          "kind": "block"
+         },
+         {
+          "id": "OH",
+          "path": [
+           [
+            5.6,
+            8.6
+           ]
+          ],
+          "kind": "block",
+          "delay": 0.2
+         }
+        ],
+        "ball": {
+         "to": "bOH",
+         "at": 0.3
+        },
+        "dur": 2.2
+       }
+      ]
+     },
+     "followups": [
+      "What's the difference between jump and float serves?",
+      "How often do top servers miss?",
+      "Why serve zone 1 vs. zone 5?"
+     ]
+    }
+   },
+   {
+    "id": "s_tandem",
+    "title": "Tandem: a second hitter right behind the quick",
+    "desc": "The blocker jumps with the middle, and the real hitter comes a beat later.",
+    "levels": [
+     2
+    ],
+    "lesson": {
+     "text": "Elite offenses stack hitters in **time**, not just space. In a **tandem**, the middle [[MB]] runs a quick right in front of the setter [[S]], and the outside [[OH]] runs in from the left to attack **just behind him** in almost the same spot.\n\nThe far middle blocker [[bMB]] sees the quick and jumps with [[MB]]. While he's coming down, [[OH]] takes off half a beat later. The set goes to him, and the only blocker in the area is already landing. The outside blocker [[bOPP]] is still guarding the left sideline, too far away to help.\n\nIt only works off a near-perfect pass and with split-second timing, which is why it's rare below the top level.",
+     "board": {
+      "title": "Tandem behind the quick",
+      "a": "serve_receive",
+      "b": "base_defense",
+      "players": [
+       {
+        "id": "OH",
+        "x": 1.6,
+        "y": 4.8
+       },
+       {
+        "id": "OH2",
+        "x": 3.7,
+        "y": 3.6
+       },
+       {
+        "id": "L",
+        "x": 6.0,
+        "y": 4.0
+       },
+       {
+        "id": "MB",
+        "x": 4.5,
+        "y": 8.2
+       },
+       {
+        "id": "OPP",
+        "x": 8.2,
+        "y": 7.6
+       },
+       {
+        "id": "S",
+        "x": 7.9,
+        "y": 2.9
+       }
+      ],
+      "ball": {
+       "holder": "L"
+      },
+      "focus": [
+       "OH",
+       "bMB"
+      ],
+      "view": [
+       0,
+       14
+      ],
+      "steps": [
+       {
+        "caption": "Perfect pass. The middle approaches for a quick; the outside runs in behind him.",
+        "moves": [
+         {
+          "id": "S",
+          "path": [
+           [
+            6.0,
+            8.3
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "MB",
+          "path": [
+           [
+            5.1,
+            6.8
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "OH",
+          "path": [
+           [
+            2.6,
+            6.0
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "ball": {
+         "to": "S",
+         "at": 0.45
+        },
+        "dur": 2.0
+       },
+       {
+        "caption": "The middle jumps and the far middle blocker jumps with him.",
+        "moves": [
+         {
+          "id": "MB",
+          "path": [
+           [
+            5.4,
+            8.4
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "bMB",
+          "path": [
+           [
+            5.2,
+            9.6
+           ]
+          ],
+          "kind": "block"
+         },
+         {
+          "id": "OH",
+          "path": [
+           [
+            3.9,
+            7.3
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "dur": 1.4
+       },
+       {
+        "caption": "Half a beat later the outside takes off just behind the quick. No block left.",
+        "moves": [
+         {
+          "id": "OH",
+          "path": [
+           [
+            4.3,
+            8.3
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "ball": {
+         "to": "OH",
+         "at": 0.3
+        },
+        "dur": 1.6
+       }
+      ]
+     },
+     "followups": [
+      "What other combination plays do pros run?",
+      "How do blockers defend combos?",
+      "Why does timing matter so much?"
+     ]
+    }
+   }
+  ],
+  "rules": [
+   {
+    "id": "ru_net",
+    "title": "Net touches and the centerline",
+    "desc": "When touching the net or crossing under it is a fault, by level.",
+    "lesson": {
+     "text": "Two lines on a volleyball court catch players: the **net** and the **centerline** underneath it.\n\n**Net touches.** In college and international play, touching the net is a fault only when it happens while playing the ball or interferes with play. High school is stricter: almost **any contact** with the net or antennas is a fault.\n\n**Centerline.** Blockers like [[MB]] land fast and close to the line. Hands and feet may cross into the other court as long as part of them stays on or above the line, and no one is interfered with. A **whole foot** landing completely across is a fault. NCAA women's volleyball adopted that rule in 2026, made it challengeable on video, and lined up with high school and FIVB.\n\nThe second referee, standing at the net post, watches for both.",
+     "board": {
+      "title": "Blocking at the net",
+      "a": "base_rotation",
+      "b": "attack_coverage",
+      "players": [
+       {
+        "id": "OH",
+        "x": 1.8,
+        "y": 8.5
+       },
+       {
+        "id": "MB",
+        "x": 4.5,
+        "y": 8.5
+       },
+       {
+        "id": "OPP",
+        "x": 7.2,
+        "y": 8.5
+       },
+       {
+        "id": "bOH",
+        "x": 8.0,
+        "y": 11.2
+       },
+       {
+        "id": "R2",
+        "label": "R2",
+        "team": "ref",
+        "x": 10.3,
+        "y": 9
+       }
+      ],
+      "ball": {
+       "holder": "bS"
+      },
+      "focus": [
+       "MB",
+       "R2"
+      ],
+      "view": [
+       3,
+       15
+      ],
+      "notes": [
+       {
+        "x": 5.4,
+        "y": 10.6,
+        "text": "Foot over?",
+        "step": 3
+       }
+      ],
+      "steps": [
+       {
+        "caption": "The far team sets outside. The near middle slides over to block.",
+        "moves": [
+         {
+          "id": "bOH",
+          "path": [
+           [
+            7.6,
+            9.9
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "MB",
+          "path": [
+           [
+            6.4,
+            8.6
+           ]
+          ],
+          "kind": "block"
+         },
+         {
+          "id": "OPP",
+          "path": [
+           [
+            7.3,
+            8.6
+           ]
+          ],
+          "kind": "block"
+         }
+        ],
+        "ball": {
+         "to": "bOH",
+         "at": 0.15
+        },
+        "dur": 1.8
+       },
+       {
+        "caption": "The spike hits the block and drops on the far side.",
+        "moves": [
+         {
+          "id": "bL",
+          "path": [
+           [
+            6.6,
+            13.4
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "ball": {
+         "x": 6.4,
+         "y": 11.0,
+         "at": 0.3
+        },
+        "dur": 1.6
+       },
+       {
+        "caption": "Landing, the middle drifts under the net. A whole foot across is a fault.",
+        "moves": [
+         {
+          "id": "MB",
+          "path": [
+           [
+            5.6,
+            9.3
+           ]
+          ],
+          "kind": "block"
+         },
+         {
+          "id": "R2",
+          "path": [
+           [
+            10.3,
+            8.4
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "dur": 1.8
+       }
+      ]
+     },
+     "followups": [
+      "Can you reach over the net to block?",
+      "What if a ball drives the net into a player?",
+      "Can coaches challenge net calls?"
+     ]
+    }
+   },
+   {
+    "id": "ru_overlap",
+    "title": "Overlap: why receivers stack before the serve",
+    "desc": "Rotation order only matters at the serve, so teams stack and then sprint.",
+    "lesson": {
+     "text": "Before the serve, the receiving team often looks oddly bunched up. That's the **overlap rule**: at the moment of the serve, each player has to be in the right place relative to their **neighbors** in the rotation, not in a fixed spot.\n\n- Each front-row player must be closer to the net than the back-row player behind them.\n- Players in the same row must be in order left to right.\n\nSo teams **stack**: the opposite [[OPP]] stands close to the net, the setter [[S]] tucks in right behind him, and once the serve is struck, everyone sprints to where they really play. Get the order wrong and it's a point for the other team.\n\nIn high school and college, positions are judged at the moment the server hits the ball. In 2025 and 2026, FIVB has trialled letting receivers move as soon as the server starts the serving motion.",
+     "board": {
+      "title": "Legal stack, then sprint",
+      "a": "serve_receive",
+      "b": "base_defense",
+      "players": [
+       {
+        "id": "OH",
+        "x": 1.6,
+        "y": 4.8
+       },
+       {
+        "id": "OH2",
+        "x": 3.7,
+        "y": 3.6
+       },
+       {
+        "id": "L",
+        "x": 6.0,
+        "y": 4.0
+       },
+       {
+        "id": "MB",
+        "x": 4.5,
+        "y": 8.2
+       },
+       {
+        "id": "OPP",
+        "x": 8.2,
+        "y": 7.6
+       },
+       {
+        "id": "S",
+        "x": 7.9,
+        "y": 2.9
+       },
+       {
+        "id": "bS",
+        "x": 1.6,
+        "y": 18.7
+       }
+      ],
+      "ball": {
+       "holder": "bS"
+      },
+      "focus": [
+       "OPP",
+       "S"
+      ],
+      "steps": [
+       {
+        "caption": "Legal stack: the opposite hides at the net, the setter tucks in behind him.",
+        "moves": [
+         {
+          "id": "bS",
+          "path": [
+           [
+            1.6,
+            15.2
+           ]
+          ],
+          "kind": "run",
+          "delay": 0.3
+         }
+        ],
+        "ball": {
+         "to": "OH2",
+         "at": 0.85
+        },
+        "dur": 2.0
+       },
+       {
+        "caption": "Serve struck: now everyone is free. The setter sprints to the net.",
+        "moves": [
+         {
+          "id": "S",
+          "path": [
+           [
+            6.0,
+            8.3
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "OPP",
+          "path": [
+           [
+            8.7,
+            6.0
+           ]
+          ],
+          "kind": "run",
+          "delay": 0.2
+         },
+         {
+          "id": "MB",
+          "path": [
+           [
+            5.0,
+            6.8
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "OH",
+          "path": [
+           [
+            0.9,
+            5.6
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "ball": {
+         "to": "S",
+         "at": 0.45
+        },
+        "dur": 2.0
+       },
+       {
+        "caption": "From a cramped stack to a full attack: three hitters spread across the net.",
+        "moves": [
+         {
+          "id": "OPP",
+          "path": [
+           [
+            8.1,
+            8.2
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "MB",
+          "path": [
+           [
+            5.4,
+            8.4
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "OH",
+          "path": [
+           [
+            1.4,
+            7.6
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "ball": {
+         "to": "OH",
+         "at": 0.35
+        },
+        "dur": 1.8
+       }
+      ]
+     },
+     "followups": [
+      "Who checks the rotation?",
+      "What's the penalty for an overlap?",
+      "Does the serving team have to be in order?"
+     ]
+    }
+   },
+   {
+    "id": "ru_libero_backrow",
+    "title": "Back-row attacks and the libero's set",
+    "desc": "Two rules about who may spike from where.",
+    "lesson": {
+     "text": "Two rules shape who can spike.\n\n**Back-row attack.** A back-row player can attack a ball above the net only if they **take off from behind the 3-meter (attack) line**. Landing in front of it is fine. Taking off on or past the line and hitting the ball while it's completely above the net is a fault.\n\n**The libero's set.** If the libero [[L]] **sets with the fingers** while standing in front of the attack line, the hitter can't attack that ball from above the net. Here [[L]] runs down a dig near the net and sets [[OH]] overhand. If [[OH]] spikes it from above the net, the referee whistles a fault. The fix: the libero **bump-sets** it, or sets from behind the line.\n\nBoth rules are the same in high school, college and FIVB play. The libero also can't block or attempt to block.",
+     "board": {
+      "title": "The libero set rule",
+      "a": "attack_coverage",
+      "b": "base_defense",
+      "players": [
+       {
+        "id": "S",
+        "x": 6.6,
+        "y": 3.4
+       }
+      ],
+      "ball": {
+       "x": 6.6,
+       "y": 3.8
+      },
+      "focus": [
+       "L",
+       "OH"
+      ],
+      "view": [
+       0,
+       14
+      ],
+      "zones": [
+       {
+        "shape": "rect",
+        "x": 4.5,
+        "y": 7.5,
+        "w": 9,
+        "h": 3,
+        "label": "Front zone",
+        "team": "a"
+       }
+      ],
+      "steps": [
+       {
+        "caption": "The setter digs, so the libero has to make the second touch.",
+        "moves": [
+         {
+          "id": "L",
+          "path": [
+           [
+            4.6,
+            6.6
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "OH",
+          "path": [
+           [
+            0.8,
+            5.8
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "ball": {
+         "x": 4.8,
+         "y": 7.2,
+         "at": 0.3
+        },
+        "dur": 1.8
+       },
+       {
+        "caption": "Libero sets overhand from in front of the 3 m line. The hitter approaches.",
+        "moves": [
+         {
+          "id": "L",
+          "path": [
+           [
+            4.8,
+            7.0
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "OH",
+          "path": [
+           [
+            1.5,
+            7.8
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "ball": {
+         "to": "OH",
+         "at": 0.15
+        },
+        "dur": 1.8
+       },
+       {
+        "caption": "Spiked from above the net: fault. A bump set would have made it legal.",
+        "moves": [
+         {
+          "id": "bOPP",
+          "path": [
+           [
+            1.6,
+            9.6
+           ]
+          ],
+          "kind": "block"
+         }
+        ],
+        "ball": {
+         "x": 3,
+         "y": 13,
+         "at": 0.25
+        },
+        "dur": 1.6
+       }
+      ]
+     },
+     "followups": [
+      "Can the libero ever set overhand?",
+      "How do refs judge the takeoff?",
+      "What is a back-row block fault?"
+     ]
+    }
+   },
+   {
+    "id": "ru_officials",
+    "title": "Who makes the calls: two refs and line judges",
+    "desc": "Who rules on what, and when coaches can challenge.",
+    "lesson": {
+     "text": "Volleyball has two referees on opposite sides of the net.\n\n- The **first referee** [[R1]] stands on a raised platform at the net. They whistle the serve and have the final say on almost everything, including ball-handling faults like a lift.\n- The **second referee** [[R2]] stands on the floor at the opposite post. They watch the net and centerline, run substitutions and timeouts, and check the receiving team's rotation.\n- **Line judges** in the corners flag balls in or out, and touches off the block. High school matches usually use two; college uses two or four; Olympic matches use four.\n\n**Video challenges** differ by level. NCAA and FIVB coaches can challenge calls like in/out, touches and net faults. High school has no video; a coach can only ask the referee to check how a rule was applied.",
+     "board": {
+      "title": "The officiating crew",
+      "a": "attack_coverage",
+      "b": "base_defense",
+      "players": [
+       {
+        "id": "R1",
+        "label": "R1",
+        "team": "ref",
+        "x": -1.3,
+        "y": 9
+       },
+       {
+        "id": "R2",
+        "label": "R2",
+        "team": "ref",
+        "x": 10.3,
+        "y": 9
+       },
+       {
+        "id": "LJ",
+        "label": "LJ",
+        "team": "ref",
+        "x": -0.9,
+        "y": 18.9
+       }
+      ],
+      "ball": {
+       "holder": "OH"
+      },
+      "focus": [
+       "R1",
+       "R2",
+       "LJ"
+      ],
+      "view": [
+       4,
+       20
+      ],
+      "steps": [
+       {
+        "caption": "The near outside hits down the line toward the far corner.",
+        "moves": [
+         {
+          "id": "bL",
+          "path": [
+           [
+            1.4,
+            15.6
+           ]
+          ],
+          "kind": "run",
+          "delay": 0.2
+         },
+         {
+          "id": "bS",
+          "path": [
+           [
+            0.9,
+            15.0
+           ]
+          ],
+          "kind": "run",
+          "delay": 0.1
+         }
+        ],
+        "ball": {
+         "x": 0.1,
+         "y": 16.2,
+         "at": 0.25
+        },
+        "dur": 1.6
+       },
+       {
+        "caption": "The corner line judge flags it; the first referee makes the call.",
+        "moves": [
+         {
+          "id": "LJ",
+          "path": [
+           [
+            -1.0,
+            18.2
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "dur": 1.4
+       },
+       {
+        "caption": "If a coach challenges, the second referee helps run the video review.",
+        "moves": [
+         {
+          "id": "R2",
+          "path": [
+           [
+            10.6,
+            7.6
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "dur": 1.6
+       }
+      ]
+     },
+     "followups": [
+      "How does a video challenge work?",
+      "What hand signals do refs use?",
+      "Who decides if a set was a lift?"
+     ]
+    }
+   }
+  ]
+ }
+}

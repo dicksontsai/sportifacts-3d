@@ -1,0 +1,6602 @@
+{
+ "sport": "rugby",
+ "topics": {
+  "basics": [
+   {
+    "id": "scoring",
+    "title": "How rugby teams score points",
+    "desc": "Tries, conversions, penalty goals and drop goals.",
+    "lesson": {
+     "text": "The big prize is a **try** (5 points): carry the ball over the opponents' try line and press it down on the ground. Just crossing the line isn't enough; the ball has to be **grounded**.\n\nAfter a try the scoring team gets a **conversion** kick (2 points). The catch: it's taken from a spot level with **where the ball was grounded**, as far back as the kicker likes. Score in the corner and you get a hard kick from out wide. That's why a runner like [[11]], once he's beaten the last defender, keeps curving toward the posts before diving.\n\nThe other ways to score:\n- **Penalty goal** (3): after a foul, a team can kick at the posts instead of running it.\n- **Drop goal** (3): in open play, drop the ball and kick it on the half-volley over the bar.\n- **Penalty try** (7): awarded when foul play stops a probable try. No kick needed.\n\nIn **sevens**, conversions must be drop kicks, taken within 30 seconds.",
+     "board": {
+      "title": "Try, then conversion",
+      "view": [
+       72,
+       108
+      ],
+      "players": [
+       {
+        "id": "13",
+        "team": "a",
+        "x": 22,
+        "y": 84
+       },
+       {
+        "id": "11",
+        "team": "a",
+        "x": 8,
+        "y": 82
+       },
+       {
+        "id": "10",
+        "team": "a",
+        "x": 30,
+        "y": 72
+       },
+       {
+        "id": "b14",
+        "team": "b",
+        "x": 9,
+        "y": 93
+       },
+       {
+        "id": "b13",
+        "team": "b",
+        "x": 19,
+        "y": 92
+       },
+       {
+        "id": "b15",
+        "team": "b",
+        "x": 30,
+        "y": 96
+       }
+      ],
+      "ball": {
+       "holder": "13"
+      },
+      "focus": [
+       "11"
+      ],
+      "zones": [
+       {
+        "shape": "rect",
+        "x": 24,
+        "y": 90,
+        "w": 1.2,
+        "h": 28,
+        "label": "Kick line",
+        "team": "a",
+        "step": 3
+       }
+      ],
+      "steps": [
+       {
+        "caption": "The centre draws his man, then passes to the winger outside him.",
+        "dur": 2.2,
+        "moves": [
+         {
+          "id": "13",
+          "path": [
+           [
+            20,
+            89
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "b13",
+          "path": [
+           [
+            20,
+            91
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "11",
+          "path": [
+           [
+            8,
+            88
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "b14",
+          "path": [
+           [
+            10,
+            92
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "ball": {
+         "to": "11",
+         "at": 0.6
+        }
+       },
+       {
+        "caption": "The winger beats his man and curves in toward the posts before he grounds it.",
+        "dur": 2.6,
+        "moves": [
+         {
+          "id": "11",
+          "path": [
+           [
+            6,
+            94
+           ],
+           [
+            14,
+            101
+           ],
+           [
+            24,
+            103
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "b14",
+          "path": [
+           [
+            8,
+            97
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "b15",
+          "path": [
+           [
+            28,
+            101
+           ]
+          ],
+          "kind": "run"
+         }
+        ]
+       },
+       {
+        "caption": "Try: 5 points. The conversion is lined up straight back from where he scored.",
+        "dur": 2.2,
+        "moves": [
+         {
+          "id": "10",
+          "path": [
+           [
+            24,
+            82
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "11",
+          "path": [
+           [
+            24,
+            100
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "ball": {
+         "to": "10",
+         "at": 0.2
+        }
+       },
+       {
+        "caption": "Over the bar and between the posts: 2 more points.",
+        "dur": 1.6,
+        "moves": [],
+        "ball": {
+         "x": 35,
+         "y": 104,
+         "at": 0.3
+        }
+       }
+      ]
+     },
+     "followups": [
+      "Why do teams kick penalties instead of going for tries?",
+      "What is a penalty try?",
+      "Why don't more teams try drop goals?"
+     ]
+    }
+   },
+   {
+    "id": "pass_back",
+    "title": "Pass backward, run forward",
+    "desc": "The one rule that shapes how rugby attacks.",
+    "lesson": {
+     "text": "In rugby you can **run forward** with the ball or kick it forward, but every **pass must go sideways or backward**. Throw it forward and the referee stops play: the other team gets a **scrum** (a restart where the forwards bind together and push).\n\nThat single rule explains how attacks look. The players line up **diagonally behind** the ball carrier, like a staircase, so each one can take a backward pass while running forward at full speed. Here the scrum-half [[9]] passes to the fly-half [[10]], who passes to [[12]], then [[13]], then the winger [[11]].\n\nEach pass goes back, but the whole line still gains ground because everyone is moving forward when they catch it. Referees judge a pass by the **direction it leaves the passer's hands**, so a pass can drift forward a little over the ground because the passer was running forward. That's legal.",
+     "board": {
+      "title": "Passing along the line",
+      "a": "backline_attack",
+      "b": "flat_defense",
+      "view": [
+       34,
+       64
+      ],
+      "focus": [
+       "11"
+      ],
+      "steps": [
+       {
+        "caption": "The scrum-half passes back to the fly-half, who is already running.",
+        "dur": 2.2,
+        "moves": [
+         {
+          "id": "10",
+          "path": [
+           [
+            29,
+            47
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "12",
+          "path": [
+           [
+            22.5,
+            45
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "13",
+          "path": [
+           [
+            16,
+            44
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "11",
+          "path": [
+           [
+            6,
+            43
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "b10",
+          "path": [
+           [
+            29,
+            53
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "b12",
+          "path": [
+           [
+            22,
+            53
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "b13",
+          "path": [
+           [
+            15,
+            54
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "b14",
+          "path": [
+           [
+            6,
+            55
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "ball": {
+         "to": "10",
+         "at": 0.3
+        }
+       },
+       {
+        "caption": "Fly-half to inside centre: back out of the hands, but both still going forward.",
+        "dur": 2.2,
+        "moves": [
+         {
+          "id": "10",
+          "path": [
+           [
+            28,
+            49
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "12",
+          "path": [
+           [
+            22,
+            48
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "13",
+          "path": [
+           [
+            15.5,
+            46
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "11",
+          "path": [
+           [
+            6,
+            46
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "b12",
+          "path": [
+           [
+            22,
+            51.5
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "b13",
+          "path": [
+           [
+            15,
+            52.5
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "b14",
+          "path": [
+           [
+            6,
+            54
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "ball": {
+         "to": "12",
+         "at": 0.5
+        }
+       },
+       {
+        "caption": "Inside centre to outside centre, drawing his defender in.",
+        "dur": 2.0,
+        "moves": [
+         {
+          "id": "12",
+          "path": [
+           [
+            21,
+            49.5
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "13",
+          "path": [
+           [
+            15,
+            49
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "11",
+          "path": [
+           [
+            5.5,
+            48
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "b13",
+          "path": [
+           [
+            15.5,
+            51.5
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "b14",
+          "path": [
+           [
+            7,
+            53
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "ball": {
+         "to": "13",
+         "at": 0.5
+        }
+       },
+       {
+        "caption": "Last pass to the winger, who takes it on the outside.",
+        "dur": 2.0,
+        "moves": [
+         {
+          "id": "11",
+          "path": [
+           [
+            4,
+            52
+           ],
+           [
+            3,
+            56
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "b14",
+          "path": [
+           [
+            5,
+            55
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "ball": {
+         "to": "11",
+         "at": 0.2
+        }
+       }
+      ]
+     },
+     "followups": [
+      "What happens after a forward pass?",
+      "Why can a pass float forward and still be legal?",
+      "What is a knock-on?"
+     ]
+    }
+   },
+   {
+    "id": "phases",
+    "title": "Tackle, ruck, go again",
+    "desc": "How play keeps flowing after a player is tackled.",
+    "lesson": {
+     "text": "Rugby doesn't stop after a tackle. When the ball carrier [[12]] is brought down, a quick sequence starts:\n\n1. The tackled player must **place or pass the ball** right away, usually reaching it back toward his own team.\n2. The tackler [[b12]] must **let go and roll away**. He can't lie on the ball.\n3. Teammates like [[7]] and [[6]] arrive and drive over the top. Once players from both teams are on their feet, bound over the ball, it's a **ruck**: nobody can use hands, only feet, so the ball is pushed back to their own side.\n4. The scrum-half [[9]] picks it up from the back of the ruck and passes it on.\n\nEach tackle-and-ruck cycle is called a **phase**. TV graphics count them (\"12 phases\"). Teams can keep the ball for dozens of phases, and the defense has to reorganize after every one.",
+     "board": {
+      "title": "From tackle to ruck",
+      "a": "backline_attack",
+      "b": "flat_defense",
+      "view": [
+       36,
+       66
+      ],
+      "players": [
+       {
+        "id": "12",
+        "x": 23,
+        "y": 49
+       },
+       {
+        "id": "7",
+        "x": 29,
+        "y": 47
+       },
+       {
+        "id": "6",
+        "x": 17,
+        "y": 46
+       },
+       {
+        "id": "9",
+        "x": 33,
+        "y": 46
+       }
+      ],
+      "ball": {
+       "holder": "12"
+      },
+      "focus": [
+       "12"
+      ],
+      "zones": [
+       {
+        "shape": "ellipse",
+        "x": 23,
+        "y": 52,
+        "w": 9,
+        "h": 6,
+        "label": "Ruck",
+        "team": "a",
+        "step": 2
+       }
+      ],
+      "steps": [
+       {
+        "caption": "The inside centre carries into contact and is tackled.",
+        "dur": 2.2,
+        "moves": [
+         {
+          "id": "12",
+          "path": [
+           [
+            23,
+            53
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "b12",
+          "path": [
+           [
+            22.5,
+            55.5
+           ]
+          ],
+          "kind": "rush"
+         }
+        ]
+       },
+       {
+        "caption": "He places the ball back. Teammates drive over it: a ruck forms.",
+        "dur": 2.2,
+        "moves": [
+         {
+          "id": "7",
+          "path": [
+           [
+            24.5,
+            52.5
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "6",
+          "path": [
+           [
+            21.5,
+            52.5
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "b13",
+          "path": [
+           [
+            19,
+            57
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "b10",
+          "path": [
+           [
+            27,
+            57
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "ball": {
+         "x": 23,
+         "y": 50.5,
+         "at": 0.2
+        }
+       },
+       {
+        "caption": "The scrum-half reaches the back of the ruck and picks the ball up.",
+        "dur": 2.2,
+        "moves": [
+         {
+          "id": "9",
+          "path": [
+           [
+            23.5,
+            49
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "10",
+          "path": [
+           [
+            30,
+            46
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "13",
+          "path": [
+           [
+            17,
+            43
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "ball": {
+         "to": "9",
+         "at": 0.75
+        }
+       },
+       {
+        "caption": "Pass away to the fly-half: the next phase begins.",
+        "dur": 2.0,
+        "moves": [
+         {
+          "id": "10",
+          "path": [
+           [
+            29,
+            49
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "13",
+          "path": [
+           [
+            16,
+            46
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "ball": {
+         "to": "10",
+         "at": 0.3
+        }
+       }
+      ]
+     },
+     "followups": [
+      "What is a jackal?",
+      "Why do referees shout 'use it'?",
+      "What's the difference between a ruck and a maul?"
+     ]
+    }
+   },
+   {
+    "id": "setpieces",
+    "title": "Scrums and lineouts: how play restarts",
+    "desc": "The two set restarts and what causes each one.",
+    "levels": [
+     0,
+     1
+    ],
+    "lesson": {
+     "text": "When play stops, rugby restarts with one of two **set pieces**.\n\nA **scrum** follows small mistakes like a forward pass or a **knock-on** (dropping the ball forward). Each team's eight forwards bind together and push against the other eight; the scrum-half rolls the ball into the tunnel between them and the hookers try to heel it back.\n\nA **lineout** follows the ball going **out of play over the sideline** (the touchline). The forwards line up in two rows at right angles to the touchline, and the hooker [[2]] throws the ball straight down the middle. Teammates **lift** a jumper like [[5]] to catch it high.\n\nHere the catch goes to [[5]], who feeds it to the scrum-half [[9]], who passes to the fly-half [[10]]. Players not in the lineout, like the backs, must stay **10 metres back** until the ball is thrown, which is why the backs have room to run at first.",
+     "board": {
+      "title": "Lineout to the backs",
+      "a": "lineout",
+      "b": "lineout_defense",
+      "view": [
+       18,
+       62
+      ],
+      "focus": [
+       "5"
+      ],
+      "ball": {
+       "holder": "2"
+      },
+      "zones": [
+       {
+        "shape": "rect",
+        "x": 38,
+        "y": 50,
+        "w": 40,
+        "h": 1,
+        "label": "10 m back",
+        "team": "b",
+        "until": 1
+       }
+      ],
+      "steps": [
+       {
+        "caption": "The hooker throws straight down the middle. Teammates lift the jumper.",
+        "dur": 2.0,
+        "moves": [
+         {
+          "id": "5",
+          "path": [
+           [
+            9,
+            40.3
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "b5",
+          "path": [
+           [
+            9,
+            41.9
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "ball": {
+         "to": "5",
+         "at": 0.55
+        }
+       },
+       {
+        "caption": "The jumper catches and feeds the scrum-half.",
+        "dur": 1.8,
+        "moves": [
+         {
+          "id": "9",
+          "path": [
+           [
+            13,
+            38
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "ball": {
+         "to": "9",
+         "at": 0.4
+        }
+       },
+       {
+        "caption": "Scrum-half to fly-half. The backs on both sides can now move up.",
+        "dur": 2.2,
+        "moves": [
+         {
+          "id": "10",
+          "path": [
+           [
+            25,
+            36
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "12",
+          "path": [
+           [
+            32,
+            34
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "13",
+          "path": [
+           [
+            40,
+            32
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "b10",
+          "path": [
+           [
+            24,
+            46
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "b12",
+          "path": [
+           [
+            32,
+            46
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "b13",
+          "path": [
+           [
+            40,
+            46
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "ball": {
+         "to": "10",
+         "at": 0.4
+        }
+       }
+      ]
+     },
+     "followups": [
+      "Why is a lineout throw sometimes not straight?",
+      "Who are the forwards and who are the backs?",
+      "What do props do in a scrum?"
+     ]
+    }
+   },
+   {
+    "id": "sevens",
+    "title": "Sevens: same field, seven players",
+    "desc": "The Olympic version: 14-minute matches and acres of space.",
+    "levels": [
+     2
+    ],
+    "lesson": {
+     "text": "**Rugby sevens** is played on the **same full-size field** as fifteens, but with **seven players a side**: three forwards and four backs. Matches are two **seven-minute halves** (finals can be two 10s), so a team plays several games over a tournament weekend. It's the version at the **Olympics** (since 2016) and on the world **SVNS** series.\n\nThe core rules are the same: pass backward, tackle, ruck. What changes is **space**. With only seven defenders spread across 70 metres, one missed tackle or one extra pass often means a long run to the line.\n\nHere a three-player **scrum** restarts play. The scrum-half [[9]] passes to [[10]], the ball goes wide, and the winger [[11]] has 40 metres of open grass. Scrums and rucks are quick; speed and passing matter more than power.\n\nOther differences: **conversions are drop kicks**, the **team that scores kicks off**, and a **yellow card** sits a player out for 2 minutes, not 10.",
+     "board": {
+      "title": "Sevens: one pass from open space",
+      "view": [
+       32,
+       104
+      ],
+      "players": [
+       {
+        "id": "1",
+        "team": "a",
+        "x": 33,
+        "y": 47,
+        "label": "1"
+       },
+       {
+        "id": "2",
+        "team": "a",
+        "x": 35,
+        "y": 47,
+        "label": "2"
+       },
+       {
+        "id": "3",
+        "team": "a",
+        "x": 37,
+        "y": 47,
+        "label": "3"
+       },
+       {
+        "id": "9",
+        "team": "a",
+        "x": 31,
+        "y": 48.5,
+        "label": "9"
+       },
+       {
+        "id": "10",
+        "team": "a",
+        "x": 24,
+        "y": 44,
+        "label": "10"
+       },
+       {
+        "id": "12",
+        "team": "a",
+        "x": 15,
+        "y": 42,
+        "label": "12"
+       },
+       {
+        "id": "11",
+        "team": "a",
+        "x": 6,
+        "y": 40,
+        "label": "11"
+       },
+       {
+        "id": "b3",
+        "team": "b",
+        "x": 33,
+        "y": 50.5,
+        "label": "3"
+       },
+       {
+        "id": "b2",
+        "team": "b",
+        "x": 35,
+        "y": 50.5,
+        "label": "2"
+       },
+       {
+        "id": "b1",
+        "team": "b",
+        "x": 37,
+        "y": 50.5,
+        "label": "1"
+       },
+       {
+        "id": "b9",
+        "team": "b",
+        "x": 39,
+        "y": 52,
+        "label": "9"
+       },
+       {
+        "id": "b10",
+        "team": "b",
+        "x": 24,
+        "y": 56,
+        "label": "10"
+       },
+       {
+        "id": "b12",
+        "team": "b",
+        "x": 13,
+        "y": 57,
+        "label": "12"
+       },
+       {
+        "id": "b11",
+        "team": "b",
+        "x": 40,
+        "y": 66,
+        "label": "11"
+       }
+      ],
+      "ball": {
+       "holder": "9"
+      },
+      "focus": [
+       "11"
+      ],
+      "steps": [
+       {
+        "caption": "Three-player scrums: the ball is out in seconds. Scrum-half to fly-half.",
+        "dur": 2.0,
+        "moves": [
+         {
+          "id": "10",
+          "path": [
+           [
+            23,
+            48
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "12",
+          "path": [
+           [
+            14,
+            46
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "11",
+          "path": [
+           [
+            5,
+            45
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "b10",
+          "path": [
+           [
+            23,
+            53
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "b12",
+          "path": [
+           [
+            13,
+            54
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "ball": {
+         "to": "10",
+         "at": 0.35
+        }
+       },
+       {
+        "caption": "The fly-half draws a defender and passes wide.",
+        "dur": 2.0,
+        "moves": [
+         {
+          "id": "10",
+          "path": [
+           [
+            22,
+            50
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "12",
+          "path": [
+           [
+            13,
+            50
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "11",
+          "path": [
+           [
+            5,
+            50
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "b10",
+          "path": [
+           [
+            22,
+            52
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "b12",
+          "path": [
+           [
+            12,
+            53
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "b11",
+          "path": [
+           [
+            30,
+            64
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "ball": {
+         "to": "12",
+         "at": 0.5
+        }
+       },
+       {
+        "caption": "One more pass: the winger is outside every defender.",
+        "dur": 2.2,
+        "moves": [
+         {
+          "id": "12",
+          "path": [
+           [
+            12,
+            52
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "11",
+          "path": [
+           [
+            5,
+            58
+           ],
+           [
+            6,
+            66
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "b12",
+          "path": [
+           [
+            11,
+            55
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "b11",
+          "path": [
+           [
+            20,
+            70
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "ball": {
+         "to": "11",
+         "at": 0.25
+        }
+       },
+       {
+        "caption": "Forty metres of open grass. The cover can't get across in time.",
+        "dur": 3.8,
+        "moves": [
+         {
+          "id": "11",
+          "path": [
+           [
+            6,
+            84
+           ],
+           [
+            9,
+            101
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "b11",
+          "path": [
+           [
+            12,
+            86
+           ],
+           [
+            12,
+            96
+           ]
+          ],
+          "kind": "run"
+         }
+        ]
+       }
+      ]
+     },
+     "followups": [
+      "Why do sevens players need to be so fast?",
+      "How does the sevens kick-off work?",
+      "Why do sevens teams use a sweeper?"
+     ]
+    }
+   }
+  ],
+  "read": [
+   {
+    "id": "breakdown",
+    "title": "The breakdown: jackal vs. the cleaners",
+    "desc": "The two-second race after every tackle decides who keeps the ball.",
+    "lesson": {
+     "text": "Watch the first two seconds after a tackle, not the ball carrier. That's where possession is won and lost.\n\nThe defender's best weapon is the **jackal** (or poacher): a player like [[b7]] who arrives on his feet, plants himself over the tackled player and grabs the ball before a ruck forms. If he gets there first, with his hands on the ball and supporting his own weight, the referee rewards him with a **penalty** for \"holding on\" against the attack.\n\nThe attack's answer is the **cleaners**: support players like [[7]] who sprint in and drive the jackal off the ball. Once a ruck forms, hands are off and the jackal's chance is gone.\n\nThe winner shows up in the **speed of the ball**. Quick ball (under three seconds) means [[9]] passes before the defense resets. Slow ball lets defenders fill every gap. Count it yourself: \"one, two, three\" from the tackle. That count tells you which team is on top.",
+     "board": {
+      "title": "Jackal vs. cleaner",
+      "a": "backline_attack",
+      "b": "flat_defense",
+      "view": [
+       38,
+       68
+      ],
+      "players": [
+       {
+        "id": "8",
+        "x": 33,
+        "y": 49
+       },
+       {
+        "id": "7",
+        "x": 38,
+        "y": 47
+       },
+       {
+        "id": "6",
+        "x": 28,
+        "y": 46
+       },
+       {
+        "id": "9",
+        "x": 40,
+        "y": 45
+       }
+      ],
+      "ball": {
+       "holder": "8"
+      },
+      "focus": [
+       "b7",
+       "7"
+      ],
+      "steps": [
+       {
+        "caption": "The number 8 carries and is tackled. The jackal is already on his way.",
+        "dur": 2.2,
+        "moves": [
+         {
+          "id": "8",
+          "path": [
+           [
+            33,
+            53.5
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "b10",
+          "path": [
+           [
+            31.5,
+            55.5
+           ]
+          ],
+          "kind": "rush"
+         },
+         {
+          "id": "b7",
+          "path": [
+           [
+            35.5,
+            56
+           ]
+          ],
+          "kind": "run"
+         }
+        ]
+       },
+       {
+        "caption": "Ball placed. The jackal plants his feet over it and gets his hands on it.",
+        "dur": 1.8,
+        "moves": [
+         {
+          "id": "b7",
+          "path": [
+           [
+            33.5,
+            53.5
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "b10",
+          "path": [
+           [
+            29.5,
+            57.5
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "7",
+          "path": [
+           [
+            35,
+            50.5
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "6",
+          "path": [
+           [
+            30.5,
+            50
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "ball": {
+         "x": 33,
+         "y": 51.5,
+         "at": 0.1
+        }
+       },
+       {
+        "caption": "The cleaner arrives and drives him off the ball. Ruck formed: hands off.",
+        "dur": 1.8,
+        "moves": [
+         {
+          "id": "7",
+          "path": [
+           [
+            33.5,
+            55
+           ]
+          ],
+          "kind": "block"
+         },
+         {
+          "id": "b7",
+          "path": [
+           [
+            33.5,
+            58
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "6",
+          "path": [
+           [
+            32,
+            52.5
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "9",
+          "path": [
+           [
+            33,
+            49.5
+           ]
+          ],
+          "kind": "run"
+         }
+        ]
+       },
+       {
+        "caption": "Quick ball: the scrum-half passes before the defense is set.",
+        "dur": 1.8,
+        "moves": [
+         {
+          "id": "10",
+          "path": [
+           [
+            28,
+            48
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "ball": {
+         "to": "10",
+         "at": 0.4
+        }
+       }
+      ]
+     },
+     "followups": [
+      "Why do referees penalize jackals sometimes and not others?",
+      "What makes a player a good jackal?",
+      "What does 'holding on' mean?"
+     ]
+    }
+   },
+   {
+    "id": "territory",
+    "title": "Kicking for territory: giving it away on purpose",
+    "desc": "Why teams kick the ball to the other team, and how they win it back.",
+    "lesson": {
+     "text": "Rugby is a **territory game**. Most points come from inside the opponents' 22-metre zone, and a team pinned in its own end can't attack safely. So teams regularly kick the ball away on purpose.\n\nThe **box kick** is the one you'll see most. The scrum-half [[9]] stands behind a ruck and kicks high and short, 25-35 metres up the field near the touchline. The real target isn't distance; it's a **contest**. The winger [[11]] times his chase to arrive as the ball comes down and either catches it back or tackles the catcher [[b14]] the moment he lands.\n\nOther kicks to watch:\n- **Exit kicks** to touch from inside your own 22 (the clock stops and the opponent throws in, but you've gained 40 metres).\n- The **50:22**: kick from your own half that bounces into touch inside their 22, and *you* throw in.\n\nIn pro rugby, referees now penalize **escorts**, defenders who stand in the chaser's path to protect the catcher (a crackdown since late 2025).",
+     "board": {
+      "title": "The box kick and the chase",
+      "view": [
+       20,
+       66
+      ],
+      "players": [
+       {
+        "id": "4",
+        "team": "a",
+        "x": 12,
+        "y": 29
+       },
+       {
+        "id": "5",
+        "team": "a",
+        "x": 14.5,
+        "y": 29.5
+       },
+       {
+        "id": "b6",
+        "team": "b",
+        "x": 12,
+        "y": 32.5
+       },
+       {
+        "id": "b7",
+        "team": "b",
+        "x": 14.5,
+        "y": 33
+       },
+       {
+        "id": "9",
+        "team": "a",
+        "x": 12,
+        "y": 26.5
+       },
+       {
+        "id": "11",
+        "team": "a",
+        "x": 5,
+        "y": 30
+       },
+       {
+        "id": "13",
+        "team": "a",
+        "x": 20,
+        "y": 28
+       },
+       {
+        "id": "b14",
+        "team": "b",
+        "x": 8,
+        "y": 62
+       },
+       {
+        "id": "b15",
+        "team": "b",
+        "x": 35,
+        "y": 68
+       },
+       {
+        "id": "b11",
+        "team": "b",
+        "x": 60,
+        "y": 60
+       }
+      ],
+      "ball": {
+       "holder": "9"
+      },
+      "focus": [
+       "11",
+       "b14"
+      ],
+      "steps": [
+       {
+        "caption": "The scrum-half box-kicks high from behind the ruck. The winger chases.",
+        "dur": 3.0,
+        "moves": [
+         {
+          "id": "11",
+          "path": [
+           [
+            6,
+            40
+           ],
+           [
+            8,
+            47
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "13",
+          "path": [
+           [
+            16,
+            40
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "b14",
+          "path": [
+           [
+            9.5,
+            57.5
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "b15",
+          "path": [
+           [
+            24,
+            62
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "ball": {
+         "x": 10,
+         "y": 55.5,
+         "at": 0.15
+        }
+       },
+       {
+        "caption": "The chaser arrives as the ball comes down. Contest in the air.",
+        "dur": 1.6,
+        "moves": [
+         {
+          "id": "11",
+          "path": [
+           [
+            9.5,
+            53.5
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "b14",
+          "path": [
+           [
+            10,
+            56.5
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "ball": {
+         "to": "b14",
+         "at": 0.55
+        }
+       },
+       {
+        "caption": "He catches, but the chaser tackles him on the spot: 30 metres gained.",
+        "dur": 1.8,
+        "moves": [
+         {
+          "id": "11",
+          "path": [
+           [
+            10,
+            55
+           ]
+          ],
+          "kind": "rush"
+         },
+         {
+          "id": "b14",
+          "path": [
+           [
+            10,
+            56.5
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "13",
+          "path": [
+           [
+            13,
+            50
+           ]
+          ],
+          "kind": "run"
+         }
+        ]
+       }
+      ]
+     },
+     "followups": [
+      "What is the 50:22 rule?",
+      "Why do teams kick to touch instead of to the fullback?",
+      "What is an escort in rugby?"
+     ]
+    }
+   },
+   {
+    "id": "count",
+    "title": "Counting numbers: spot the overlap",
+    "desc": "Count defenders vs. attackers outside the ruck before the pass comes.",
+    "lesson": {
+     "text": "Before the ball leaves the ruck, do what the fly-half does: **count**. How many attackers are lined up on one side of the ruck, and how many defenders face them?\n\nHere the attack has [[10]], [[12]], [[13]] and [[11]], plus the fullback [[15]] sneaking into the line between the centres and the wing. That makes five attackers against four defenders: an **overlap**. The defense is one short.\n\nThe attack's job is to **draw and pass**: each carrier runs at his defender so that defender can't drift out to the next man. When [[13]] commits [[b13]], the extra man [[15]] runs through the hole.\n\nThe defense has three answers, and you can watch for each:\n- The fullback [[b15]] comes up from the back to make the numbers even (leaving space behind for a kick).\n- Defenders **drift** sideways to buy time.\n- Someone **rushes** forward to cut the ball off before it reaches the spare man.\n\nWhen the commentator says \"they've got numbers,\" this is what he means.",
+     "board": {
+      "title": "Five attackers, four defenders",
+      "a": "backline_attack",
+      "b": "flat_defense",
+      "view": [
+       34,
+       82
+      ],
+      "focus": [
+       "15"
+      ],
+      "zones": [
+       {
+        "shape": "ellipse",
+        "x": 11,
+        "y": 56,
+        "w": 8,
+        "h": 8,
+        "label": "Hole",
+        "team": "a",
+        "step": 4
+       }
+      ],
+      "steps": [
+       {
+        "caption": "Ball to the fly-half. The fullback joins the line: five attackers on four.",
+        "dur": 2.2,
+        "moves": [
+         {
+          "id": "10",
+          "path": [
+           [
+            29,
+            47
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "12",
+          "path": [
+           [
+            22.5,
+            45
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "13",
+          "path": [
+           [
+            16,
+            44
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "11",
+          "path": [
+           [
+            5,
+            44
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "15",
+          "path": [
+           [
+            18,
+            40
+           ],
+           [
+            12,
+            44
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "b10",
+          "path": [
+           [
+            29,
+            53
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "b12",
+          "path": [
+           [
+            22,
+            53
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "b13",
+          "path": [
+           [
+            15,
+            54
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "b14",
+          "path": [
+           [
+            6,
+            55
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "ball": {
+         "to": "10",
+         "at": 0.3
+        }
+       },
+       {
+        "caption": "Draw and pass: the fly-half fixes his man and moves it on.",
+        "dur": 2.0,
+        "moves": [
+         {
+          "id": "12",
+          "path": [
+           [
+            22,
+            48
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "13",
+          "path": [
+           [
+            15.5,
+            47
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "15",
+          "path": [
+           [
+            11,
+            47
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "11",
+          "path": [
+           [
+            4.5,
+            47
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "b12",
+          "path": [
+           [
+            22,
+            51.5
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "b13",
+          "path": [
+           [
+            15,
+            52.5
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "b14",
+          "path": [
+           [
+            6,
+            53.5
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "ball": {
+         "to": "12",
+         "at": 0.5
+        }
+       },
+       {
+        "caption": "The outside centre takes the pass and runs straight at his defender.",
+        "dur": 2.0,
+        "moves": [
+         {
+          "id": "13",
+          "path": [
+           [
+            15,
+            49.5
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "15",
+          "path": [
+           [
+            11,
+            49.5
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "11",
+          "path": [
+           [
+            4,
+            50
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "b13",
+          "path": [
+           [
+            15,
+            52
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "b14",
+          "path": [
+           [
+            6.5,
+            53
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "b15",
+          "path": [
+           [
+            28,
+            72
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "ball": {
+         "to": "13",
+         "at": 0.4
+        }
+       },
+       {
+        "caption": "The defender is committed. The extra man runs through the hole.",
+        "dur": 2.2,
+        "moves": [
+         {
+          "id": "15",
+          "path": [
+           [
+            11,
+            52.5
+           ],
+           [
+            11.5,
+            61
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "b14",
+          "path": [
+           [
+            8,
+            55
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "b15",
+          "path": [
+           [
+            18,
+            66
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "ball": {
+         "to": "15",
+         "at": 0.15
+        }
+       }
+      ]
+     },
+     "followups": [
+      "How does a defense hide a missing player?",
+      "Why does the fullback join the line?",
+      "What does 'draw and pass' mean?"
+     ]
+    }
+   },
+   {
+    "id": "advantage",
+    "title": "Advantage: why the ref's arm stays out",
+    "desc": "The referee lets play continue after a foul. Here's how to read it.",
+    "levels": [
+     0,
+     1
+    ],
+    "lesson": {
+     "text": "When a team fouls, the referee doesn't always blow straight away. If the other team might do better by playing on, he plays **advantage**: he holds his **arm out** toward the team that was fouled and lets play continue.\n\nHere [[b12]] comes up from an offside position. The referee [[R]] sticks his arm out. Now [[10]] has a **free shot**: he can try something risky, like a cross-field kick to [[14]], knowing that if it fails he gets the penalty anyway.\n\nHow advantage ends:\n- **Gained**: the team gets something real, like a big run or a try. The referee calls \"advantage over\" and the foul is forgotten.\n- **Not gained**: the play fizzles, so he whistles and goes back to the original spot.\n\nTwo kinds look different. **Knock-on advantage** (for a scrum) is over quickly, usually after a few metres. **Penalty advantage** lasts much longer, which is why you'll see teams try drop goals or wild passes while the ref's arm is out.",
+     "board": {
+      "title": "Playing advantage",
+      "view": [
+       56,
+       102
+      ],
+      "players": [
+       {
+        "id": "9",
+        "team": "a",
+        "x": 37,
+        "y": 61
+       },
+       {
+        "id": "10",
+        "team": "a",
+        "x": 30,
+        "y": 64
+       },
+       {
+        "id": "12",
+        "team": "a",
+        "x": 23,
+        "y": 66
+       },
+       {
+        "id": "13",
+        "team": "a",
+        "x": 16,
+        "y": 67
+       },
+       {
+        "id": "14",
+        "team": "a",
+        "x": 58,
+        "y": 68
+       },
+       {
+        "id": "b12",
+        "team": "b",
+        "x": 25,
+        "y": 71
+       },
+       {
+        "id": "b10",
+        "team": "b",
+        "x": 31,
+        "y": 74
+       },
+       {
+        "id": "b13",
+        "team": "b",
+        "x": 17,
+        "y": 75
+       },
+       {
+        "id": "b11",
+        "team": "b",
+        "x": 58,
+        "y": 84
+       },
+       {
+        "id": "b15",
+        "team": "b",
+        "x": 40,
+        "y": 90
+       },
+       {
+        "id": "R",
+        "label": "R",
+        "team": "ref",
+        "x": 42,
+        "y": 65
+       }
+      ],
+      "ball": {
+       "holder": "9"
+      },
+      "focus": [
+       "R",
+       "b12"
+      ],
+      "notes": [
+       {
+        "x": 48,
+        "y": 62,
+        "text": "Arm out",
+        "step": 1,
+        "until": 2
+       },
+       {
+        "x": 38,
+        "y": 69,
+        "text": "Penalty",
+        "step": 3
+       }
+      ],
+      "steps": [
+       {
+        "caption": "Offside: the defender is up before the ball is out. The ref's arm goes out.",
+        "dur": 2.2,
+        "moves": [
+         {
+          "id": "b12",
+          "path": [
+           [
+            28,
+            67
+           ]
+          ],
+          "kind": "rush"
+         },
+         {
+          "id": "10",
+          "path": [
+           [
+            30,
+            66
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "R",
+          "path": [
+           [
+            43,
+            67
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "ball": {
+         "to": "10",
+         "at": 0.2
+        }
+       },
+       {
+        "caption": "Free shot: the fly-half tries a cross-field kick to his winger.",
+        "dur": 2.6,
+        "moves": [
+         {
+          "id": "14",
+          "path": [
+           [
+            59,
+            80
+           ],
+           [
+            59,
+            90
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "b11",
+          "path": [
+           [
+            58,
+            90
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "b15",
+          "path": [
+           [
+            48,
+            92
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "R",
+          "path": [
+           [
+            44,
+            72
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "ball": {
+         "x": 59,
+         "y": 92,
+         "at": 0.25
+        }
+       },
+       {
+        "caption": "It bounces away: no advantage gained, so the ref goes back for the penalty.",
+        "dur": 2.2,
+        "moves": [
+         {
+          "id": "14",
+          "path": [
+           [
+            61,
+            94
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "R",
+          "path": [
+           [
+            36,
+            66
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "ball": {
+         "x": 63,
+         "y": 97,
+         "at": 0.1
+        }
+       }
+      ]
+     },
+     "followups": [
+      "What does 'advantage over' mean?",
+      "Why does knock-on advantage end so fast?",
+      "Can a team still take the penalty after scoring?"
+     ]
+    }
+   },
+   {
+    "id": "sevens_kickoff",
+    "title": "Sevens kick-offs: winning back your own restart",
+    "desc": "The team that scores kicks off, so the restart is a 50-50 contest.",
+    "levels": [
+     2
+    ],
+    "lesson": {
+     "text": "In sevens, the **team that just scored kicks off**, the reverse of fifteens. With so few players, possession is everything, so the restart is one of the most important plays in the game.\n\nGood teams don't kick it long. The kicker [[10]] drop-kicks it short and high, just past the 10-metre line, toward a tall chaser like [[2]]. If he can **tap it back** to his scrum-half [[9]], the scoring team has the ball again straight away, against a defense that's still spread out.\n\nThe receivers fight back: they **lift** a jumper (allowed at restarts) and try to catch cleanly. Watch the kicker's eyes and the chasers' angles; teams have set plays for left, right and short.\n\nRules to know: the restart is from the **centre of halfway** within 30 seconds of the conversion, it must **reach the 10-metre line**, and it can't go straight into touch. Get any of those wrong and the other team gets a **free kick**.\n\nA team that keeps winning its own restarts can score two or three tries in a row.",
+     "board": {
+      "title": "Short restart, tap back",
+      "view": [
+       40,
+       78
+      ],
+      "players": [
+       {
+        "id": "10",
+        "team": "a",
+        "x": 35,
+        "y": 49.5
+       },
+       {
+        "id": "2",
+        "team": "a",
+        "x": 24,
+        "y": 48
+       },
+       {
+        "id": "3",
+        "team": "a",
+        "x": 20,
+        "y": 48
+       },
+       {
+        "id": "1",
+        "team": "a",
+        "x": 28,
+        "y": 48
+       },
+       {
+        "id": "9",
+        "team": "a",
+        "x": 40,
+        "y": 48
+       },
+       {
+        "id": "12",
+        "team": "a",
+        "x": 44,
+        "y": 48
+       },
+       {
+        "id": "11",
+        "team": "a",
+        "x": 60,
+        "y": 48
+       },
+       {
+        "id": "b2",
+        "team": "b",
+        "x": 14,
+        "y": 66,
+        "label": "2"
+       },
+       {
+        "id": "b1",
+        "team": "b",
+        "x": 17,
+        "y": 65.5,
+        "label": "1"
+       },
+       {
+        "id": "b3",
+        "team": "b",
+        "x": 11,
+        "y": 65.5,
+        "label": "3"
+       },
+       {
+        "id": "b9",
+        "team": "b",
+        "x": 24,
+        "y": 70,
+        "label": "9"
+       },
+       {
+        "id": "b10",
+        "team": "b",
+        "x": 34,
+        "y": 72,
+        "label": "10"
+       },
+       {
+        "id": "b12",
+        "team": "b",
+        "x": 48,
+        "y": 68,
+        "label": "12"
+       },
+       {
+        "id": "b11",
+        "team": "b",
+        "x": 60,
+        "y": 70,
+        "label": "11"
+       }
+      ],
+      "ball": {
+       "holder": "10"
+      },
+      "focus": [
+       "2"
+      ],
+      "steps": [
+       {
+        "caption": "The scorers kick off: short and high toward their tallest chaser.",
+        "dur": 2.4,
+        "moves": [
+         {
+          "id": "2",
+          "path": [
+           [
+            14,
+            59
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "3",
+          "path": [
+           [
+            11,
+            58
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "1",
+          "path": [
+           [
+            18,
+            58
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "9",
+          "path": [
+           [
+            24,
+            55
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "12",
+          "path": [
+           [
+            32,
+            56
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "b2",
+          "path": [
+           [
+            13,
+            63.5
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "b1",
+          "path": [
+           [
+            15.5,
+            64.5
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "b3",
+          "path": [
+           [
+            11,
+            64.5
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "ball": {
+         "x": 13,
+         "y": 62,
+         "at": 0.15
+        }
+       },
+       {
+        "caption": "He leaps with the lifted receiver and taps it back to his scrum-half.",
+        "dur": 1.6,
+        "moves": [
+         {
+          "id": "2",
+          "path": [
+           [
+            13.5,
+            61.5
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "b2",
+          "path": [
+           [
+            13,
+            63.2
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "ball": {
+         "to": "9",
+         "at": 0.5
+        }
+       },
+       {
+        "caption": "Possession regained. The ball goes wide before the defense can reset.",
+        "dur": 2.2,
+        "moves": [
+         {
+          "id": "12",
+          "path": [
+           [
+            31,
+            64
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "b10",
+          "path": [
+           [
+            32,
+            68
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "b12",
+          "path": [
+           [
+            42,
+            68
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "ball": {
+         "to": "12",
+         "at": 0.3
+        }
+       }
+      ]
+     },
+     "followups": [
+      "Why does the scoring team kick off in sevens?",
+      "How long are sevens matches?",
+      "What do the best sevens teams do well?"
+     ]
+    }
+   }
+  ],
+  "roles": [
+   {
+    "id": "scrum_half",
+    "title": "The scrum-half: boss of the ruck",
+    "desc": "The 9 touches the ball more than anyone and decides what happens next.",
+    "lesson": {
+     "text": "The **scrum-half** ([[9]]) is the link between the forwards, who win the ball, and the backs, who use it. He's usually one of the smallest players on the field, and he touches the ball more than anyone.\n\nAt every ruck he arrives first, reads the defense and picks one of four options:\n- **Pass** to the fly-half [[10]] to go wide.\n- Pass to a **forward runner** like [[8]] to carry close to the ruck.\n- **Box kick** for territory.\n- **Snipe**: run himself.\n\nThe snipe works because of the defenders standing next to the ruck, called **guards** ([[b7]] and [[b9]] here). If a guard steps out to cover the forward runner, a gap opens right beside the ruck. A sharp 9 dummies the pass and goes.\n\nHe also runs the forwards: shouting where to go, when to commit to a ruck and when to stay out. At scrums he rolls the ball in; at lineouts he takes the catcher's pass.",
+     "board": {
+      "title": "The 9's options at the ruck",
+      "a": "backline_attack",
+      "b": "flat_defense",
+      "view": [
+       36,
+       66
+      ],
+      "players": [
+       {
+        "id": "6b",
+        "team": "a",
+        "x": 34,
+        "y": 50.5,
+        "label": "6"
+       },
+       {
+        "id": "7b",
+        "team": "a",
+        "x": 36.5,
+        "y": 50.5,
+        "label": "7"
+       },
+       {
+        "id": "9",
+        "x": 41,
+        "y": 45
+       },
+       {
+        "id": "8",
+        "x": 45,
+        "y": 46
+       },
+       {
+        "id": "b4",
+        "team": "b",
+        "x": 35,
+        "y": 54,
+        "label": "4"
+       },
+       {
+        "id": "b9",
+        "x": 31,
+        "y": 57
+       },
+       {
+        "id": "b7",
+        "x": 39,
+        "y": 57
+       }
+      ],
+      "remove": [
+       "7",
+       "6"
+      ],
+      "ball": {
+       "x": 35,
+       "y": 48.5
+      },
+      "focus": [
+       "9",
+       "b7"
+      ],
+      "steps": [
+       {
+        "caption": "The scrum-half reaches the base of the ruck. Two guards stand beside it.",
+        "dur": 1.8,
+        "moves": [
+         {
+          "id": "9",
+          "path": [
+           [
+            35.5,
+            47
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "b7",
+          "path": [
+           [
+            38.5,
+            56
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "b9",
+          "path": [
+           [
+            32,
+            56
+           ]
+          ],
+          "kind": "run"
+         }
+        ]
+       },
+       {
+        "caption": "He shapes to pass to the forward runner. The guard steps out to meet him.",
+        "dur": 1.8,
+        "moves": [
+         {
+          "id": "8",
+          "path": [
+           [
+            40,
+            50.5
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "b7",
+          "path": [
+           [
+            40.5,
+            54.5
+           ]
+          ],
+          "kind": "rush"
+         }
+        ],
+        "ball": {
+         "to": "9",
+         "at": 0.2
+        }
+       },
+       {
+        "caption": "Dummy and snipe: he goes through the gap the guard left.",
+        "dur": 2.0,
+        "moves": [
+         {
+          "id": "9",
+          "path": [
+           [
+            37,
+            53
+           ],
+           [
+            37.5,
+            60
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "b7",
+          "path": [
+           [
+            39.5,
+            56
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "b9",
+          "path": [
+           [
+            34,
+            58
+           ]
+          ],
+          "kind": "run"
+         }
+        ]
+       }
+      ]
+     },
+     "followups": [
+      "Why do scrum-halves box kick so much?",
+      "What makes a great scrum-half pass?",
+      "Who decides when a team kicks?"
+     ]
+    }
+   },
+   {
+    "id": "fly_half",
+    "title": "The fly-half: the playmaker at 10",
+    "desc": "He picks the play, runs the kicking game and kicks the goals.",
+    "lesson": {
+     "text": "The **fly-half** ([[10]]) is rugby's quarterback: he takes most first passes from the scrum-half and decides where the attack goes. He usually kicks the goals and runs the territory game too.\n\nA classic fly-half play is the **out-the-back** pass. The inside centre [[12]] runs a hard, flat line at the defense as if he's getting the ball. His defender [[b12]] has to stop him. Meanwhile the fullback [[15]] loops around **behind** [[12]]. The fly-half throws the ball behind the decoy to [[15]], who attacks a defense that has just been pulled inward.\n\nWhat separates the great ones is **reading the defense** in half a second: is the outside defender rushing up (kick over him), drifting (attack the inside shoulder), or one short (go wide)? Watch where the fly-half is looking before the ball arrives.\n\nHe also manages the game: when to kick for the corner, when to take the three points, when to slow down.",
+     "board": {
+      "title": "Out the back of the decoy",
+      "a": "backline_attack",
+      "b": "flat_defense",
+      "view": [
+       34,
+       66
+      ],
+      "focus": [
+       "10",
+       "15"
+      ],
+      "steps": [
+       {
+        "caption": "Ball to the fly-half. The fullback starts his loop.",
+        "dur": 2.2,
+        "moves": [
+         {
+          "id": "10",
+          "path": [
+           [
+            29,
+            47
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "12",
+          "path": [
+           [
+            24,
+            45
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "15",
+          "path": [
+           [
+            24,
+            41
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "13",
+          "path": [
+           [
+            16,
+            44
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "11",
+          "path": [
+           [
+            6,
+            44
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "b10",
+          "path": [
+           [
+            29,
+            53
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "b12",
+          "path": [
+           [
+            22,
+            53
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "b13",
+          "path": [
+           [
+            15,
+            54
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "b14",
+          "path": [
+           [
+            6,
+            55
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "ball": {
+         "to": "10",
+         "at": 0.3
+        }
+       },
+       {
+        "caption": "The decoy runs hard at the line. The pass goes behind him to the fullback.",
+        "dur": 2.0,
+        "moves": [
+         {
+          "id": "12",
+          "path": [
+           [
+            23,
+            50
+           ]
+          ],
+          "kind": "cut"
+         },
+         {
+          "id": "b12",
+          "path": [
+           [
+            22.5,
+            52.5
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "b10",
+          "path": [
+           [
+            27,
+            52
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "15",
+          "path": [
+           [
+            20,
+            46
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "10",
+          "path": [
+           [
+            28,
+            48.5
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "ball": {
+         "to": "15",
+         "at": 0.65
+        }
+       },
+       {
+        "caption": "The fullback attacks wider. The wing's defender is drawn in.",
+        "dur": 2.0,
+        "moves": [
+         {
+          "id": "15",
+          "path": [
+           [
+            15,
+            51
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "13",
+          "path": [
+           [
+            13,
+            48
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "11",
+          "path": [
+           [
+            5,
+            50
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "b13",
+          "path": [
+           [
+            16,
+            53.5
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "b14",
+          "path": [
+           [
+            10,
+            55
+           ]
+          ],
+          "kind": "run"
+         }
+        ]
+       },
+       {
+        "caption": "Pass to the winger, who now has space outside.",
+        "dur": 2.0,
+        "moves": [
+         {
+          "id": "11",
+          "path": [
+           [
+            4,
+            55
+           ],
+           [
+            4,
+            62
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "b14",
+          "path": [
+           [
+            7,
+            58
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "ball": {
+         "to": "11",
+         "at": 0.15
+        }
+       }
+      ]
+     },
+     "followups": [
+      "How does a fly-half decide when to kick?",
+      "What is a cut-out pass?",
+      "Why do some teams have two playmakers?"
+     ]
+    }
+   },
+   {
+    "id": "fullback",
+    "title": "The fullback: last line and extra attacker",
+    "desc": "Catches the kicks, makes the last tackle and joins the attack.",
+    "lesson": {
+     "text": "The **fullback** ([[15]]) plays behind everyone else. On defense he's the **last line**: he covers kicks and makes the tackle when someone breaks through.\n\nWhen the other team kicks long, he's the one underneath it. He has to catch a high ball with chasers bearing down, then choose: kick it back, or **counterattack**. A good counterattack starts by beating the first chaser, because the chasers arrive spread out and tired, not in a neat line.\n\nHere [[15]] catches, steps outside the first chaser [[b12]], and runs at the next defender [[b14]] to draw him in before passing to his winger [[14]]. Watch how the wingers ([[14]] and [[11]]) drop back to form a **back three** with him, so there are always options when the kick comes.\n\nIn attack he's the team's **extra man**: he slips into the line wherever the defense is short, which is often how overlaps are created.",
+     "board": {
+      "title": "Catch and counterattack",
+      "view": [
+       14,
+       56
+      ],
+      "players": [
+       {
+        "id": "15",
+        "team": "a",
+        "x": 34,
+        "y": 26
+       },
+       {
+        "id": "14",
+        "team": "a",
+        "x": 56,
+        "y": 30
+       },
+       {
+        "id": "11",
+        "team": "a",
+        "x": 12,
+        "y": 30
+       },
+       {
+        "id": "b12",
+        "team": "b",
+        "x": 36,
+        "y": 48
+       },
+       {
+        "id": "b13",
+        "team": "b",
+        "x": 28,
+        "y": 46
+       },
+       {
+        "id": "b11",
+        "team": "b",
+        "x": 14,
+        "y": 46
+       },
+       {
+        "id": "b14",
+        "team": "b",
+        "x": 55,
+        "y": 46
+       }
+      ],
+      "ball": {
+       "x": 35,
+       "y": 50
+      },
+      "focus": [
+       "15"
+      ],
+      "steps": [
+       {
+        "caption": "A long kick. The fullback gets under it as the chasers sprint in.",
+        "dur": 2.4,
+        "moves": [
+         {
+          "id": "15",
+          "path": [
+           [
+            35,
+            25
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "b12",
+          "path": [
+           [
+            35.5,
+            36
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "b13",
+          "path": [
+           [
+            30,
+            35
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "b14",
+          "path": [
+           [
+            50,
+            36
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "b11",
+          "path": [
+           [
+            18,
+            36
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "14",
+          "path": [
+           [
+            48,
+            26
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "11",
+          "path": [
+           [
+            20,
+            26
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "ball": {
+         "to": "15",
+         "at": 0.1
+        }
+       },
+       {
+        "caption": "He steps outside the first chaser and accelerates.",
+        "dur": 2.0,
+        "moves": [
+         {
+          "id": "15",
+          "path": [
+           [
+            38,
+            30
+           ],
+           [
+            42,
+            35
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "b12",
+          "path": [
+           [
+            37,
+            32
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "b14",
+          "path": [
+           [
+            47,
+            38
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "14",
+          "path": [
+           [
+            50,
+            31
+           ]
+          ],
+          "kind": "run"
+         }
+        ]
+       },
+       {
+        "caption": "He draws the next defender and passes to his winger in space.",
+        "dur": 2.0,
+        "moves": [
+         {
+          "id": "15",
+          "path": [
+           [
+            44,
+            37
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "b14",
+          "path": [
+           [
+            45.5,
+            39.5
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "14",
+          "path": [
+           [
+            54,
+            40
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "ball": {
+         "to": "14",
+         "at": 0.4
+        }
+       }
+      ]
+     },
+     "followups": [
+      "Should a fullback kick or run it back?",
+      "What is the back three?",
+      "Why do teams kick high to the fullback?"
+     ]
+    }
+   },
+   {
+    "id": "fwds_backs",
+    "title": "Forwards and backs: who does what",
+    "desc": "Eight ball-winners and seven runners, and how they work together.",
+    "levels": [
+     0,
+     1
+    ],
+    "lesson": {
+     "text": "A fifteens team is split into two groups.\n\nThe **forwards** (jerseys 1-8) are bigger and win the ball. **Props** (1 and 3) and the **hooker** (2) form the front row of the scrum; the hooker also throws in at lineouts. **Locks** (4 and 5) are the tallest and jump in lineouts. The **back row** (6, 7 and 8) tackle, carry and fight over the ball at rucks.\n\nThe **backs** (9-15) are faster and use the ball: the **scrum-half** (9), **fly-half** (10), two **centres** (12, 13), two **wings** (11, 14) and the **fullback** (15).\n\nA typical attack uses both. The number 8 ([[8]]) takes a short pass and carries hard into the defense, sucking in tacklers. [[7]] and [[6]] clean the ruck. Then [[9]] spins it to [[10]] and out to the backs, who now face fewer defenders.\n\n**Club** teams often lean more on their forwards, carrying close to the ruck, because it's lower risk than passing wide.",
+     "board": {
+      "title": "Forwards carry, backs strike",
+      "a": "backline_attack",
+      "b": "flat_defense",
+      "view": [
+       34,
+       64
+      ],
+      "players": [
+       {
+        "id": "7",
+        "x": 35,
+        "y": 47
+       },
+       {
+        "id": "6",
+        "x": 44,
+        "y": 48
+       }
+      ],
+      "focus": [
+       "8"
+      ],
+      "steps": [
+       {
+        "caption": "The scrum-half gives a short pass to the number 8, who carries hard.",
+        "dur": 2.2,
+        "moves": [
+         {
+          "id": "8",
+          "path": [
+           [
+            41,
+            50
+           ],
+           [
+            40,
+            53
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "b6",
+          "path": [
+           [
+            40.5,
+            55.5
+           ]
+          ],
+          "kind": "rush"
+         },
+         {
+          "id": "b7",
+          "path": [
+           [
+            38,
+            55
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "ball": {
+         "to": "8",
+         "at": 0.25
+        }
+       },
+       {
+        "caption": "Tackled. The flankers clean the ruck. The scrum-half arrives.",
+        "dur": 2.2,
+        "moves": [
+         {
+          "id": "7",
+          "path": [
+           [
+            39,
+            53
+           ]
+          ],
+          "kind": "block"
+         },
+         {
+          "id": "6",
+          "path": [
+           [
+            41.5,
+            53
+           ]
+          ],
+          "kind": "block"
+         },
+         {
+          "id": "9",
+          "path": [
+           [
+            40,
+            49.5
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "ball": {
+         "x": 40,
+         "y": 51,
+         "at": 0.1
+        }
+       },
+       {
+        "caption": "Quick ball out to the fly-half.",
+        "dur": 2.0,
+        "moves": [
+         {
+          "id": "10",
+          "path": [
+           [
+            30,
+            47
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "12",
+          "path": [
+           [
+            23,
+            45
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "13",
+          "path": [
+           [
+            16,
+            44
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "11",
+          "path": [
+           [
+            6,
+            44
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "ball": {
+         "to": "10",
+         "at": 0.4
+        }
+       },
+       {
+        "caption": "The backs attack a defense that just lost two men to the ruck.",
+        "dur": 2.0,
+        "moves": [
+         {
+          "id": "12",
+          "path": [
+           [
+            22,
+            49
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "13",
+          "path": [
+           [
+            15,
+            48
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "11",
+          "path": [
+           [
+            5,
+            49
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "ball": {
+         "to": "12",
+         "at": 0.3
+        }
+       }
+      ]
+     },
+     "followups": [
+      "What do props actually do?",
+      "Why are locks so tall?",
+      "What's the difference between a 6 and a 7?"
+     ]
+    }
+   },
+   {
+    "id": "sweeper",
+    "title": "Sevens defense: the sweeper",
+    "desc": "Six in the line, one behind: who covers the break.",
+    "levels": [
+     2
+    ],
+    "lesson": {
+     "text": "A sevens defense can't cover a 70-metre-wide field with seven players in one straight line, and any break means a try. So most teams play **six in the line and one behind**: the **sweeper** ([[b15]] here, often the scrum-half or a fast back).\n\nThe sweeper sits about 10-15 metres behind the line, reading where the attack will go. His jobs:\n- **Cover breaks**: when someone like [[12]] gets through, he's the last chance.\n- **Cover kicks**: a grubber or chip over the line has to be gathered.\n- **Talk**: he sees everything and tells the line where the threats are.\n\nThe key technique is the **angle**. He closes from the inside, so the runner is pushed toward the touchline instead of cutting back to the open field. That buys the defenders who missed, like [[b12]], a second to turn and chase.\n\nThe trade-off: with six in the line the defense is always one short, so the line must move up together. If one defender rushes, a gap opens.",
+     "board": {
+      "title": "Sevens: the sweeper covers",
+      "view": [
+       38,
+       74
+      ],
+      "players": [
+       {
+        "id": "9",
+        "team": "a",
+        "x": 35,
+        "y": 50
+       },
+       {
+        "id": "10",
+        "team": "a",
+        "x": 28,
+        "y": 46
+       },
+       {
+        "id": "12",
+        "team": "a",
+        "x": 20,
+        "y": 44
+       },
+       {
+        "id": "13",
+        "team": "a",
+        "x": 12,
+        "y": 42
+       },
+       {
+        "id": "11",
+        "team": "a",
+        "x": 4,
+        "y": 40
+       },
+       {
+        "id": "1",
+        "team": "a",
+        "x": 42,
+        "y": 47
+       },
+       {
+        "id": "2",
+        "team": "a",
+        "x": 50,
+        "y": 45
+       },
+       {
+        "id": "b9",
+        "team": "b",
+        "x": 31,
+        "y": 55,
+        "label": "9"
+       },
+       {
+        "id": "b1",
+        "team": "b",
+        "x": 38,
+        "y": 55,
+        "label": "1"
+       },
+       {
+        "id": "b2",
+        "team": "b",
+        "x": 45,
+        "y": 55,
+        "label": "2"
+       },
+       {
+        "id": "b10",
+        "team": "b",
+        "x": 24,
+        "y": 55,
+        "label": "10"
+       },
+       {
+        "id": "b12",
+        "team": "b",
+        "x": 16,
+        "y": 56,
+        "label": "12"
+       },
+       {
+        "id": "b11",
+        "team": "b",
+        "x": 8,
+        "y": 57,
+        "label": "11"
+       },
+       {
+        "id": "b15",
+        "team": "b",
+        "x": 30,
+        "y": 68,
+        "label": "SW"
+       }
+      ],
+      "ball": {
+       "holder": "9"
+      },
+      "focus": [
+       "b15",
+       "12"
+      ],
+      "steps": [
+       {
+        "caption": "Six defenders in the line, one sweeper behind. Ball to the fly-half.",
+        "dur": 2.0,
+        "moves": [
+         {
+          "id": "10",
+          "path": [
+           [
+            27,
+            49
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "12",
+          "path": [
+           [
+            20,
+            47
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "13",
+          "path": [
+           [
+            12,
+            45
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "11",
+          "path": [
+           [
+            4,
+            44
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "b10",
+          "path": [
+           [
+            25,
+            53
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "b12",
+          "path": [
+           [
+            17,
+            53.5
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "b11",
+          "path": [
+           [
+            9,
+            54.5
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "ball": {
+         "to": "10",
+         "at": 0.3
+        }
+       },
+       {
+        "caption": "The centre takes the pass and steps inside his man.",
+        "dur": 1.8,
+        "moves": [
+         {
+          "id": "12",
+          "path": [
+           [
+            19,
+            49.5
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "b12",
+          "path": [
+           [
+            17,
+            51.5
+           ]
+          ],
+          "kind": "rush"
+         },
+         {
+          "id": "b10",
+          "path": [
+           [
+            24,
+            52
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "ball": {
+         "to": "12",
+         "at": 0.4
+        }
+       },
+       {
+        "caption": "Line break. The sweeper closes from the inside, pushing him toward touch.",
+        "dur": 2.2,
+        "moves": [
+         {
+          "id": "12",
+          "path": [
+           [
+            18,
+            56
+           ],
+           [
+            17,
+            63
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "b15",
+          "path": [
+           [
+            26,
+            66
+           ],
+           [
+            21,
+            66
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "13",
+          "path": [
+           [
+            13,
+            52
+           ],
+           [
+            14,
+            59
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "b12",
+          "path": [
+           [
+            17,
+            57
+           ]
+          ],
+          "kind": "run"
+         }
+        ]
+       },
+       {
+        "caption": "Tackle. The defenders who missed race back to rejoin.",
+        "dur": 1.8,
+        "moves": [
+         {
+          "id": "12",
+          "path": [
+           [
+            16,
+            65.5
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "b15",
+          "path": [
+           [
+            17.5,
+            67.5
+           ]
+          ],
+          "kind": "rush"
+         },
+         {
+          "id": "b12",
+          "path": [
+           [
+            16,
+            61
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "b10",
+          "path": [
+           [
+            21,
+            62
+           ]
+          ],
+          "kind": "run"
+         }
+        ]
+       }
+      ]
+     },
+     "followups": [
+      "Who usually plays sweeper in sevens?",
+      "Why don't fifteens teams use a sweeper?",
+      "How do sevens teams attack the sweeper?"
+     ]
+    }
+   }
+  ],
+  "strategy": [
+   {
+    "id": "pods",
+    "title": "Forward pods: tip-on or out the back",
+    "desc": "Three forwards run at the line; the pass can go to them or behind them.",
+    "lesson": {
+     "text": "Modern teams spread their forwards across the field in **pods**, groups of two to four who carry together. A common layout is **1-3-3-1**: one forward on each edge and two pods of three in between.\n\nWhen the scrum-half passes to a pod, the middle forward ([[8]] here) has options:\n- **Carry** into contact himself.\n- **Tip-on**: a short pop pass to [[4]] or [[6]] running beside him, at the last second.\n- **Out the back**: a pass behind the pod to the fly-half [[10]], who has been trailing behind it.\n\nThe defense can't ignore the forwards: if [[b6]] and [[b7]] don't tackle them, they'll walk through. So the inside defenders stay fixed on the pod, and when the ball goes out the back, [[10]] attacks the next defenders with the backs outside him.\n\nWatch the defender's eyes. If they're locked on the pod, the out-the-back option is on.",
+     "board": {
+      "title": "Pod with the 10 behind",
+      "a": "backline_attack",
+      "b": "flat_defense",
+      "view": [
+       34,
+       66
+      ],
+      "players": [
+       {
+        "id": "4",
+        "team": "a",
+        "x": 30,
+        "y": 48
+       },
+       {
+        "id": "8",
+        "x": 34,
+        "y": 47.5
+       },
+       {
+        "id": "6",
+        "x": 38,
+        "y": 48
+       },
+       {
+        "id": "9",
+        "x": 40,
+        "y": 46
+       },
+       {
+        "id": "10",
+        "x": 31,
+        "y": 43
+       },
+       {
+        "id": "12",
+        "x": 24,
+        "y": 43
+       },
+       {
+        "id": "13",
+        "x": 17,
+        "y": 42
+       },
+       {
+        "id": "11",
+        "x": 7,
+        "y": 41
+       },
+       {
+        "id": "b10",
+        "x": 30,
+        "y": 55
+       },
+       {
+        "id": "b6",
+        "x": 34,
+        "y": 54
+       },
+       {
+        "id": "b7",
+        "x": 38,
+        "y": 54
+       },
+       {
+        "id": "b12",
+        "x": 23,
+        "y": 55
+       },
+       {
+        "id": "b13",
+        "x": 16,
+        "y": 56
+       },
+       {
+        "id": "b14",
+        "x": 7,
+        "y": 57
+       }
+      ],
+      "remove": [
+       "7",
+       "15"
+      ],
+      "ball": {
+       "holder": "9"
+      },
+      "focus": [
+       "8",
+       "10"
+      ],
+      "steps": [
+       {
+        "caption": "The pod of three runs at the line. The scrum-half hits the middle man.",
+        "dur": 2.0,
+        "moves": [
+         {
+          "id": "4",
+          "path": [
+           [
+            30,
+            51
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "8",
+          "path": [
+           [
+            34,
+            51
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "6",
+          "path": [
+           [
+            37.5,
+            51
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "10",
+          "path": [
+           [
+            30,
+            46
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "b10",
+          "path": [
+           [
+            30,
+            54
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "b6",
+          "path": [
+           [
+            34,
+            53.5
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "b7",
+          "path": [
+           [
+            38,
+            53.5
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "ball": {
+         "to": "8",
+         "at": 0.35
+        }
+       },
+       {
+        "caption": "The defenders lock onto the pod. He passes out the back to the fly-half.",
+        "dur": 1.8,
+        "moves": [
+         {
+          "id": "8",
+          "path": [
+           [
+            34,
+            52
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "4",
+          "path": [
+           [
+            30.5,
+            52.5
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "10",
+          "path": [
+           [
+            28,
+            48.5
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "12",
+          "path": [
+           [
+            23,
+            46
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "13",
+          "path": [
+           [
+            16.5,
+            45
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "11",
+          "path": [
+           [
+            6.5,
+            45
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "ball": {
+         "to": "10",
+         "at": 0.5
+        }
+       },
+       {
+        "caption": "The fly-half attacks the next defenders with the backs outside him.",
+        "dur": 2.0,
+        "moves": [
+         {
+          "id": "10",
+          "path": [
+           [
+            26.5,
+            50
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "12",
+          "path": [
+           [
+            22,
+            49.5
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "13",
+          "path": [
+           [
+            16,
+            48
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "b12",
+          "path": [
+           [
+            22.5,
+            53
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "b13",
+          "path": [
+           [
+            19,
+            53.5
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "ball": {
+         "to": "12",
+         "at": 0.45
+        }
+       },
+       {
+        "caption": "The outside defender bites inside. The centre goes through the space.",
+        "dur": 2.0,
+        "moves": [
+         {
+          "id": "13",
+          "path": [
+           [
+            14,
+            52
+           ],
+           [
+            13,
+            59
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "b14",
+          "path": [
+           [
+            9,
+            56
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "ball": {
+         "to": "13",
+         "at": 0.15
+        }
+       }
+      ]
+     },
+     "followups": [
+      "What is a 1-3-3-1 shape?",
+      "Why do forwards run in groups?",
+      "How do defenses stop out-the-back plays?"
+     ]
+    }
+   },
+   {
+    "id": "lineout_play",
+    "title": "The lineout: winning your own throw",
+    "desc": "Calls, dummy jumps and lifts: how teams beat the defense to the ball.",
+    "lesson": {
+     "text": "A **lineout** is a guessing game. The hooker [[2]] throws, the attack knows where, and the defense has to guess.\n\nBefore the throw, the attack calls a **code** (numbers or words) that says which jumper and where: front, middle or back. Then the forwards move: a jumper like [[4]] fakes a jump to pull a defender up, while the real target [[6]] steps away. Two teammates **lift** the jumper by the thighs to get his hands above three metres.\n\nThe defense lifts its own jumper ([[b4]] here) to compete. If it guesses right, it can steal the throw. If it guesses wrong, the attack has a clean catch.\n\nThrowing to the **back** ([[6]]) is the riskiest throw, because it's longest, but it's the best ball for the backs: the defense's back row is tied up, and the scrum-half [[9]] gets it quickly.\n\nThe throw must be **straight** down the middle. Since 2025 in pro rugby, a crooked throw that the defense doesn't contest is allowed to play on, and teams have 30 seconds to form up.",
+     "board": {
+      "title": "Dummy front, throw to the back",
+      "a": "lineout",
+      "b": "lineout_defense",
+      "view": [
+       20,
+       56
+      ],
+      "ball": {
+       "holder": "2"
+      },
+      "focus": [
+       "6",
+       "b4"
+      ],
+      "steps": [
+       {
+        "caption": "The front jumper fakes. The defense lifts its man to meet him.",
+        "dur": 1.6,
+        "moves": [
+         {
+          "id": "4",
+          "path": [
+           [
+            5.5,
+            40.2
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "b4",
+          "path": [
+           [
+            5.5,
+            41.8
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "6",
+          "path": [
+           [
+            14.5,
+            40
+           ]
+          ],
+          "kind": "run"
+         }
+        ]
+       },
+       {
+        "caption": "The real throw goes long to the back jumper. The defense guessed wrong.",
+        "dur": 1.8,
+        "moves": [
+         {
+          "id": "6",
+          "path": [
+           [
+            14.5,
+            40.2
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "b6",
+          "path": [
+           [
+            14,
+            41.8
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "ball": {
+         "to": "6",
+         "at": 0.4
+        }
+       },
+       {
+        "caption": "He taps it down to the scrum-half.",
+        "dur": 1.6,
+        "moves": [
+         {
+          "id": "9",
+          "path": [
+           [
+            16,
+            38.5
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "ball": {
+         "to": "9",
+         "at": 0.4
+        }
+       },
+       {
+        "caption": "Out to the fly-half. The backs attack with the opposing forwards tied up.",
+        "dur": 2.0,
+        "moves": [
+         {
+          "id": "10",
+          "path": [
+           [
+            24,
+            36
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "12",
+          "path": [
+           [
+            31,
+            35
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "13",
+          "path": [
+           [
+            39,
+            33
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "b10",
+          "path": [
+           [
+            24,
+            46
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "b12",
+          "path": [
+           [
+            32,
+            46
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "b13",
+          "path": [
+           [
+            40,
+            46
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "ball": {
+         "to": "10",
+         "at": 0.4
+        }
+       }
+      ]
+     },
+     "followups": [
+      "What happens if the lineout throw isn't straight?",
+      "Who calls the lineout?",
+      "Why do teams sometimes throw to the front?"
+     ]
+    }
+   },
+   {
+    "id": "maul",
+    "title": "The driving maul: walking it over the line",
+    "desc": "Catch, bind, drive: the most reliable try near the opponents' line.",
+    "lesson": {
+     "text": "Win a penalty near the opponents' try line, and many teams kick it into touch for a lineout, then set up a **driving maul**.\n\nHow it works:\n1. The jumper [[4]] catches the throw.\n2. His teammates bind around him the instant he lands, and the ball is passed back through the bodies to the player at the rear, often the hooker [[2]].\n3. The whole group drives forward together. The defenders can only push back from the front; the ball carrier is hidden at the back.\n4. When it reaches the line, the man at the back peels off and grounds the ball.\n\nDefending it is hard because the law limits you. Defenders can't **collapse** the maul (pull it to the ground), and they can't join it **from the side**; both are penalties, and repeated collapses near the line usually bring a yellow card or a **penalty try** (7 points).\n\nIf the maul stops moving, the referee calls **\"use it\"** and the attack has to move the ball on.",
+     "board": {
+      "title": "Lineout maul over the line",
+      "view": [
+       76,
+       110
+      ],
+      "players": [
+       {
+        "id": "2",
+        "team": "a",
+        "x": -1,
+        "y": 90
+       },
+       {
+        "id": "1",
+        "team": "a",
+        "x": 5,
+        "y": 90
+       },
+       {
+        "id": "4",
+        "team": "a",
+        "x": 7.5,
+        "y": 90
+       },
+       {
+        "id": "3",
+        "team": "a",
+        "x": 10,
+        "y": 90
+       },
+       {
+        "id": "5",
+        "team": "a",
+        "x": 12.5,
+        "y": 90
+       },
+       {
+        "id": "6",
+        "team": "a",
+        "x": 15,
+        "y": 90
+       },
+       {
+        "id": "9",
+        "team": "a",
+        "x": 17,
+        "y": 87
+       },
+       {
+        "id": "b1",
+        "team": "b",
+        "x": 5,
+        "y": 93
+       },
+       {
+        "id": "b4",
+        "team": "b",
+        "x": 7.5,
+        "y": 93
+       },
+       {
+        "id": "b3",
+        "team": "b",
+        "x": 10,
+        "y": 93
+       },
+       {
+        "id": "b5",
+        "team": "b",
+        "x": 12.5,
+        "y": 93
+       },
+       {
+        "id": "b6",
+        "team": "b",
+        "x": 15,
+        "y": 93
+       },
+       {
+        "id": "b2",
+        "team": "b",
+        "x": 1,
+        "y": 96
+       },
+       {
+        "id": "b9",
+        "team": "b",
+        "x": 17,
+        "y": 93
+       }
+      ],
+      "ball": {
+       "holder": "2"
+      },
+      "focus": [
+       "2"
+      ],
+      "steps": [
+       {
+        "caption": "Lineout five metres out. The jumper is lifted and catches.",
+        "dur": 1.8,
+        "moves": [
+         {
+          "id": "4",
+          "path": [
+           [
+            8,
+            90.5
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "b4",
+          "path": [
+           [
+            8,
+            92.5
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "ball": {
+         "to": "4",
+         "at": 0.45
+        }
+       },
+       {
+        "caption": "The pack binds around him. The ball goes back to the hooker at the rear.",
+        "dur": 2.4,
+        "moves": [
+         {
+          "id": "4",
+          "path": [
+           [
+            9,
+            91
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "1",
+          "path": [
+           [
+            7,
+            90
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "3",
+          "path": [
+           [
+            11,
+            90
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "5",
+          "path": [
+           [
+            8,
+            88.5
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "6",
+          "path": [
+           [
+            10.5,
+            88.5
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "2",
+          "path": [
+           [
+            4,
+            88
+           ],
+           [
+            9,
+            87
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "b4",
+          "path": [
+           [
+            9,
+            94
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "b1",
+          "path": [
+           [
+            7,
+            94
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "b3",
+          "path": [
+           [
+            11,
+            94
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "b5",
+          "path": [
+           [
+            8,
+            96
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "b6",
+          "path": [
+           [
+            11,
+            96
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "b2",
+          "path": [
+           [
+            6,
+            97.5
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "ball": {
+         "to": "2",
+         "at": 0.8
+        }
+       },
+       {
+        "caption": "Drive. The defense can push but can't pull it down or come in from the side.",
+        "dur": 2.8,
+        "moves": [
+         {
+          "id": "4",
+          "path": [
+           [
+            9,
+            96
+           ]
+          ],
+          "kind": "block"
+         },
+         {
+          "id": "1",
+          "path": [
+           [
+            7,
+            95
+           ]
+          ],
+          "kind": "block"
+         },
+         {
+          "id": "3",
+          "path": [
+           [
+            11,
+            95
+           ]
+          ],
+          "kind": "block"
+         },
+         {
+          "id": "5",
+          "path": [
+           [
+            8,
+            93.5
+           ]
+          ],
+          "kind": "block"
+         },
+         {
+          "id": "6",
+          "path": [
+           [
+            10.5,
+            93.5
+           ]
+          ],
+          "kind": "block"
+         },
+         {
+          "id": "2",
+          "path": [
+           [
+            9,
+            92
+           ]
+          ],
+          "kind": "block"
+         },
+         {
+          "id": "b4",
+          "path": [
+           [
+            9,
+            99
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "b1",
+          "path": [
+           [
+            7,
+            99
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "b3",
+          "path": [
+           [
+            11,
+            99
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "b5",
+          "path": [
+           [
+            8,
+            101
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "b6",
+          "path": [
+           [
+            11,
+            101
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "b2",
+          "path": [
+           [
+            6,
+            102.5
+           ]
+          ],
+          "kind": "run"
+         }
+        ]
+       },
+       {
+        "caption": "Over the line, the hooker peels off the back and grounds it.",
+        "dur": 2.4,
+        "moves": [
+         {
+          "id": "4",
+          "path": [
+           [
+            9,
+            99.5
+           ]
+          ],
+          "kind": "block"
+         },
+         {
+          "id": "1",
+          "path": [
+           [
+            7,
+            98.5
+           ]
+          ],
+          "kind": "block"
+         },
+         {
+          "id": "3",
+          "path": [
+           [
+            11,
+            98.5
+           ]
+          ],
+          "kind": "block"
+         },
+         {
+          "id": "5",
+          "path": [
+           [
+            8,
+            97
+           ]
+          ],
+          "kind": "block"
+         },
+         {
+          "id": "6",
+          "path": [
+           [
+            10.5,
+            97
+           ]
+          ],
+          "kind": "block"
+         },
+         {
+          "id": "2",
+          "path": [
+           [
+            13,
+            96
+           ],
+           [
+            14,
+            100.8
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "b4",
+          "path": [
+           [
+            9,
+            102.5
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "b1",
+          "path": [
+           [
+            7,
+            102.5
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "b3",
+          "path": [
+           [
+            11,
+            102.5
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "b5",
+          "path": [
+           [
+            8,
+            104.5
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "b6",
+          "path": [
+           [
+            11,
+            104.5
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "b2",
+          "path": [
+           [
+            6,
+            105.5
+           ]
+          ],
+          "kind": "run"
+         }
+        ]
+       }
+      ]
+     },
+     "followups": [
+      "Why can't defenders just pull the maul down?",
+      "What is a penalty try?",
+      "How do teams defend a maul legally?"
+     ]
+    }
+   },
+   {
+    "id": "drift",
+    "title": "Drift defense: sliding toward the touchline",
+    "desc": "Defenders slide outward and use the touchline as an extra man.",
+    "levels": [
+     0
+    ],
+    "lesson": {
+     "text": "Many club defenses use a **drift**. Instead of every defender charging straight at the man opposite, the line moves up steadily and then **slides outward** as the ball is passed along.\n\nEach defender pushes off his own man onto the next attacker out. [[b12]] starts on [[12]] but drifts onto [[13]]; [[b13]] slides onto the winger. The attack keeps passing, but it's running out of room. Eventually the winger [[11]] is squeezed against the **touchline**, which acts like an extra defender, and [[b14]] tackles him with nowhere to go.\n\nWhy teams use it: it's forgiving. If the attack has an extra man, drifting buys time for the fullback [[b15]] to come across, and it rarely leaves a big hole.\n\nThe weakness: drifting defenders give up ground and are moving sideways. An attacker who **cuts back inside** against the drift, or a runner on an inside line, can find gaps. That's why the fullback covers the inside.",
+     "board": {
+      "title": "The drift: squeeze to touch",
+      "a": "backline_attack",
+      "b": "flat_defense",
+      "view": [
+       34,
+       80
+      ],
+      "focus": [
+       "b12",
+       "11"
+      ],
+      "steps": [
+       {
+        "caption": "Ball to the fly-half. The defensive line moves up together.",
+        "dur": 2.2,
+        "moves": [
+         {
+          "id": "10",
+          "path": [
+           [
+            29,
+            47
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "12",
+          "path": [
+           [
+            22.5,
+            45
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "13",
+          "path": [
+           [
+            16,
+            44
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "11",
+          "path": [
+           [
+            6,
+            44
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "b10",
+          "path": [
+           [
+            29,
+            53
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "b12",
+          "path": [
+           [
+            22.5,
+            53
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "b13",
+          "path": [
+           [
+            15.5,
+            54
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "b14",
+          "path": [
+           [
+            7,
+            55
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "ball": {
+         "to": "10",
+         "at": 0.3
+        }
+       },
+       {
+        "caption": "As the ball moves out, each defender drifts onto the next attacker.",
+        "dur": 2.0,
+        "moves": [
+         {
+          "id": "12",
+          "path": [
+           [
+            22,
+            47.5
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "13",
+          "path": [
+           [
+            15.5,
+            46.5
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "11",
+          "path": [
+           [
+            5.5,
+            46
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "b10",
+          "path": [
+           [
+            25,
+            52
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "b12",
+          "path": [
+           [
+            19,
+            52
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "b13",
+          "path": [
+           [
+            12,
+            53
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "b14",
+          "path": [
+           [
+            5,
+            54
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "b15",
+          "path": [
+           [
+            30,
+            72
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "ball": {
+         "to": "12",
+         "at": 0.4
+        }
+       },
+       {
+        "caption": "Outside centre has the ball, but he's covered. The fullback guards inside.",
+        "dur": 2.0,
+        "moves": [
+         {
+          "id": "13",
+          "path": [
+           [
+            15,
+            48.5
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "11",
+          "path": [
+           [
+            5,
+            48
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "b12",
+          "path": [
+           [
+            16.5,
+            51
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "b13",
+          "path": [
+           [
+            8,
+            52
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "b14",
+          "path": [
+           [
+            4.5,
+            53
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "b15",
+          "path": [
+           [
+            24,
+            66
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "ball": {
+         "to": "13",
+         "at": 0.4
+        }
+       },
+       {
+        "caption": "Last pass to the winger, squeezed against the touchline and tackled.",
+        "dur": 1.8,
+        "moves": [
+         {
+          "id": "11",
+          "path": [
+           [
+            3,
+            51.5
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "b14",
+          "path": [
+           [
+            3.5,
+            53.5
+           ]
+          ],
+          "kind": "rush"
+         },
+         {
+          "id": "b13",
+          "path": [
+           [
+            6,
+            53
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "ball": {
+         "to": "11",
+         "at": 0.2
+        }
+       }
+      ]
+     },
+     "followups": [
+      "How do attacks beat a drift defense?",
+      "What's the difference between drift and rush defense?",
+      "Why does the fullback stay inside?"
+     ]
+    }
+   },
+   {
+    "id": "rush",
+    "title": "Rush defense: line speed kills the pass",
+    "desc": "Defenders sprint up to tackle attackers behind the gain line.",
+    "levels": [
+     1,
+     2
+    ],
+    "lesson": {
+     "text": "A **rush** (or **blitz**) defense sprints forward the instant the ball leaves the ruck. Recent World Cup winners have been built on one, and many college and pro teams now use a version.\n\nThe key is the **outside defender**. Here [[b13]] races up ahead of his teammates, cutting off the pass from [[12]] to [[13]]. The attack is forced to pass early and catch flat-footed. [[12]] takes the ball standing still and is smashed behind the **gain line** (the line across the field where the ruck was). Losing ground like that makes the next ruck slow and the attack worse.\n\nThe risks for the defense:\n- A **chip or grubber kick** over the rushing line lands in empty space.\n- A **short inside pass** to a runner cutting back catches defenders running the wrong way.\n- Everyone must stay **onside** (behind the back foot of the ruck) until the ball is out. Leave early and it's a penalty.\n\nWatch the defensive line's shape: a bent line with the outside man ahead means a rush.",
+     "board": {
+      "title": "Rush: outside man shoots up",
+      "a": "backline_attack",
+      "b": "flat_defense",
+      "view": [
+       34,
+       64
+      ],
+      "focus": [
+       "b13",
+       "12"
+      ],
+      "zones": [
+       {
+        "shape": "rect",
+        "x": 35,
+        "y": 48,
+        "w": 70,
+        "h": 0.6,
+        "label": "Gain line",
+        "team": "a"
+       }
+      ],
+      "steps": [
+       {
+        "caption": "Ball out of the ruck. The defense sprints; the outside man shoots up first.",
+        "dur": 1.8,
+        "moves": [
+         {
+          "id": "10",
+          "path": [
+           [
+            29.5,
+            45.5
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "b10",
+          "path": [
+           [
+            29,
+            49
+           ]
+          ],
+          "kind": "rush"
+         },
+         {
+          "id": "b12",
+          "path": [
+           [
+            22.5,
+            49
+           ]
+          ],
+          "kind": "rush"
+         },
+         {
+          "id": "b13",
+          "path": [
+           [
+            17,
+            47
+           ]
+          ],
+          "kind": "rush"
+         },
+         {
+          "id": "b14",
+          "path": [
+           [
+            7,
+            50
+           ]
+          ],
+          "kind": "rush"
+         }
+        ],
+        "ball": {
+         "to": "10",
+         "at": 0.15
+        }
+       },
+       {
+        "caption": "The fly-half passes early. The centre catches it standing still.",
+        "dur": 1.6,
+        "moves": [
+         {
+          "id": "12",
+          "path": [
+           [
+            23,
+            43.5
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "b12",
+          "path": [
+           [
+            23,
+            46.5
+           ]
+          ],
+          "kind": "rush"
+         },
+         {
+          "id": "b13",
+          "path": [
+           [
+            17,
+            45
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "13",
+          "path": [
+           [
+            16,
+            43
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "ball": {
+         "to": "12",
+         "at": 0.2
+        }
+       },
+       {
+        "caption": "Tackled behind the gain line. The attack has gone backward.",
+        "dur": 1.6,
+        "moves": [
+         {
+          "id": "12",
+          "path": [
+           [
+            23,
+            42.5
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "b12",
+          "path": [
+           [
+            23,
+            44.5
+           ]
+          ],
+          "kind": "block"
+         },
+         {
+          "id": "b10",
+          "path": [
+           [
+            27,
+            46
+           ]
+          ],
+          "kind": "run"
+         }
+        ]
+       }
+      ]
+     },
+     "followups": [
+      "How do attacks beat a rush defense?",
+      "Why does a blitz defense work so well?",
+      "What does 'line speed' mean?"
+     ]
+    }
+   }
+  ],
+  "rules": [
+   {
+    "id": "ruck_rules",
+    "title": "The ruck: offside lines and no hands",
+    "desc": "Where defenders must stand and why the 9 is protected.",
+    "lesson": {
+     "text": "Once players from both teams are bound over the ball on their feet, it's a **ruck**, and the rules tighten:\n\n- **No hands.** Nobody can pick the ball up from the middle of a ruck; they can only push it back with their feet. Only once it's at the back can the scrum-half [[9]] lift it.\n- **Offside lines.** Each team has one, running across the field through the **hindmost foot** of its last player in the ruck. Everyone not in the ruck must stay behind it until the ball is out.\n- **Enter through the gate**: join from directly behind your own teammates, not from the side, and stay on your feet.\n\nHere [[b7]] is standing in front of his offside line. When [[9]] lifts the ball, he charges in and interferes, and the referee [[R]] penalizes him.\n\nWhen the ball is ready, the referee calls **\"use it\"** and the 9 has about five seconds to play it. Since 2025, pro rugby also bans players in the ruck from hitting the 9 while he's playing the ball within a metre of it.",
+     "board": {
+      "title": "Offside at the ruck",
+      "a": "backline_attack",
+      "b": "flat_defense",
+      "view": [
+       38,
+       68
+      ],
+      "players": [
+       {
+        "id": "6r",
+        "team": "a",
+        "x": 34,
+        "y": 49,
+        "label": "6"
+       },
+       {
+        "id": "7r",
+        "team": "a",
+        "x": 36.5,
+        "y": 49,
+        "label": "7"
+       },
+       {
+        "id": "b6r",
+        "team": "b",
+        "x": 34,
+        "y": 52.5,
+        "label": "6"
+       },
+       {
+        "id": "b8r",
+        "team": "b",
+        "x": 36.5,
+        "y": 52.5,
+        "label": "8"
+       },
+       {
+        "id": "9",
+        "x": 38,
+        "y": 44
+       },
+       {
+        "id": "b7",
+        "x": 39.5,
+        "y": 52.5
+       },
+       {
+        "id": "b9",
+        "x": 31,
+        "y": 57
+       },
+       {
+        "id": "R",
+        "label": "R",
+        "team": "ref",
+        "x": 46,
+        "y": 48
+       }
+      ],
+      "remove": [
+       "7",
+       "6",
+       "8",
+       "b6"
+      ],
+      "ball": {
+       "x": 35,
+       "y": 47.2
+      },
+      "focus": [
+       "b7",
+       "R"
+      ],
+      "zones": [
+       {
+        "shape": "rect",
+        "x": 35,
+        "y": 54.3,
+        "w": 70,
+        "h": 0.5,
+        "label": "Defense offside",
+        "team": "b"
+       },
+       {
+        "shape": "rect",
+        "x": 35,
+        "y": 47.7,
+        "w": 70,
+        "h": 0.5,
+        "label": "Attack offside",
+        "team": "a"
+       }
+      ],
+      "notes": [
+       {
+        "x": 42,
+        "y": 57,
+        "text": "Penalty",
+        "step": 3
+       }
+      ],
+      "steps": [
+       {
+        "caption": "Ruck formed. Each offside line runs through that team's hindmost foot.",
+        "dur": 1.8,
+        "moves": [
+         {
+          "id": "9",
+          "path": [
+           [
+            35.5,
+            45.8
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "b10",
+          "path": [
+           [
+            29,
+            56
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "b12",
+          "path": [
+           [
+            22,
+            56
+           ]
+          ],
+          "kind": "run"
+         }
+        ]
+       },
+       {
+        "caption": "The scrum-half lifts the ball. The offside defender charges straight at him.",
+        "dur": 1.4,
+        "moves": [
+         {
+          "id": "b7",
+          "path": [
+           [
+            37.5,
+            47.5
+           ]
+          ],
+          "kind": "rush"
+         }
+        ],
+        "ball": {
+         "to": "9",
+         "at": 0.2
+        }
+       },
+       {
+        "caption": "Whistle: penalty. He was in front of his offside line when the ball came out.",
+        "dur": 1.8,
+        "moves": [
+         {
+          "id": "R",
+          "path": [
+           [
+            41,
+            51
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "b7",
+          "path": [
+           [
+            39,
+            50
+           ]
+          ],
+          "kind": "run"
+         }
+        ]
+       }
+      ]
+     },
+     "followups": [
+      "Why do referees shout 'use it'?",
+      "When is the ball out of a ruck?",
+      "Can a player pick the ball up in a ruck?"
+     ]
+    }
+   },
+   {
+    "id": "knock_on",
+    "title": "Knock-ons and forward passes",
+    "desc": "The two most common reasons play stops, and what happens next.",
+    "lesson": {
+     "text": "Two simple mistakes stop rugby more than anything else.\n\nA **knock-on** is when a player drops or fumbles the ball and it goes **forward** off his hands or arms and hits the ground or another player. Here [[12]] can't hold the pass and it bounces forward. The other team gets the **scrum**. If he juggles it and catches it again before it touches the ground or anyone else, it's fine.\n\nA **forward pass** is a throw that leaves the passer's hands going forward. Again: scrum to the other team. Referees judge the **hands**, not where the ball lands, because a runner's momentum carries the ball forward over the ground.\n\nDetails that catch viewers out:\n- **Charging down** a kick isn't a knock-on, even if the ball goes forward.\n- A **deliberate knock-on** (slapping a pass down to stop an attack) is a **penalty**, and often a yellow card.\n- The referee often plays **advantage** first: if the other team picks up the loose ball and runs, play goes on.",
+     "board": {
+      "title": "Knock-on: scrum to the defense",
+      "a": "backline_attack",
+      "b": "flat_defense",
+      "view": [
+       34,
+       64
+      ],
+      "players": [
+       {
+        "id": "R",
+        "label": "R",
+        "team": "ref",
+        "x": 34,
+        "y": 58
+       }
+      ],
+      "focus": [
+       "12"
+      ],
+      "notes": [
+       {
+        "x": 24,
+        "y": 61,
+        "text": "Scrum: defense",
+        "step": 3
+       }
+      ],
+      "steps": [
+       {
+        "caption": "Scrum-half to fly-half. The attack lines up.",
+        "dur": 2.2,
+        "moves": [
+         {
+          "id": "10",
+          "path": [
+           [
+            29,
+            47
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "12",
+          "path": [
+           [
+            22.5,
+            45
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "13",
+          "path": [
+           [
+            16,
+            44
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "b10",
+          "path": [
+           [
+            29,
+            53
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "b12",
+          "path": [
+           [
+            22,
+            53
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "R",
+          "path": [
+           [
+            32,
+            56
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "ball": {
+         "to": "10",
+         "at": 0.3
+        }
+       },
+       {
+        "caption": "The pass goes to the inside centre, but he fumbles it forward onto the ground.",
+        "dur": 2.0,
+        "moves": [
+         {
+          "id": "12",
+          "path": [
+           [
+            22,
+            47.5
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "13",
+          "path": [
+           [
+            15.5,
+            46.5
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "b12",
+          "path": [
+           [
+            22,
+            51.5
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "ball": {
+         "x": 21.5,
+         "y": 50,
+         "at": 0.45
+        }
+       },
+       {
+        "caption": "Whistle: knock-on. The defense will feed the scrum at the mark.",
+        "dur": 1.8,
+        "moves": [
+         {
+          "id": "R",
+          "path": [
+           [
+            24,
+            52
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "12",
+          "path": [
+           [
+            22,
+            48
+           ]
+          ],
+          "kind": "run"
+         }
+        ]
+       }
+      ]
+     },
+     "followups": [
+      "Why isn't every dropped ball a knock-on?",
+      "What happens at a scrum after a knock-on?",
+      "When is a knock-on a yellow card?"
+     ]
+    }
+   },
+   {
+    "id": "tackle_height",
+    "title": "Club rugby: tackle below the sternum",
+    "desc": "Community rugby lowered the legal tackle height. Here's what it means.",
+    "levels": [
+     0
+    ],
+    "lesson": {
+     "text": "In community (club) rugby, the legal **tackle height** is now lower than in the pro game. World Rugby wrote it into law for community seasons starting after 1 July 2026, after trials in many countries. Each union chooses the line: **below the base of the sternum** (the bottom of the breastbone) or **below the waist**. Some unions have used the sternum line since 2023.\n\nThe goal is fewer head knocks. A tackler [[T]] who has to aim at the belly or lower must **bend at the hips and knees** early, so his head goes to the side of the carrier [[C]], not into the carrier's head.\n\nWhat the referee looks for:\n- Contact **above the line** is a penalty, even if it isn't anywhere near the head.\n- Contact with the **head** brings cards, as at every level.\n- Tacklers who stay upright and **hit with the shoulder** without trying to wrap are penalized more heavily.\n\nAt **college** level, check your union: US college rugby is community rugby, but tackle-height rules vary by competition.",
+     "board": {
+      "visual": "body",
+      "title": "A legal club tackle",
+      "backdrop": "grass",
+      "figures": [
+       {
+        "id": "T",
+        "label": "Tackler",
+        "view": "side",
+        "facing": 1,
+        "x": 0,
+        "pose": {
+         "preset": "run_a",
+         "x": 0
+        }
+       },
+       {
+        "id": "C",
+        "label": "Carrier",
+        "view": "side",
+        "facing": -1,
+        "x": 2.6,
+        "pose": {
+         "torso": -12,
+         "head": -10,
+         "arm1": [
+          215,
+          300
+         ],
+         "arm2": [
+          145,
+          195
+         ],
+         "leg1": [
+          235,
+          165
+         ],
+         "leg2": [
+          155,
+          125
+         ],
+         "x": -0.3
+        }
+       }
+      ],
+      "notes": [
+       {
+        "x": 1.5,
+        "y": 1.45,
+        "text": "Below sternum",
+        "step": 3
+       }
+      ],
+      "steps": [
+       {
+        "caption": "The carrier runs in upright. The tackler closes the distance.",
+        "dur": 1.2,
+        "poses": {
+         "T": {
+          "preset": "run_a",
+          "x": 0.3
+         },
+         "C": {
+          "torso": -12,
+          "head": -10,
+          "arm1": [
+           215,
+           300
+          ],
+          "arm2": [
+           145,
+           195
+          ],
+          "leg1": [
+           235,
+           165
+          ],
+          "leg2": [
+           155,
+           125
+          ],
+          "x": -0.4
+         }
+        }
+       },
+       {
+        "caption": "The tackler sinks early: bend at the hips and knees, eyes on the target.",
+        "dur": 1.0,
+        "poses": {
+         "T": {
+          "torso": 50,
+          "head": 70,
+          "arm1": [
+           120,
+           90
+          ],
+          "arm2": [
+           110,
+           80
+          ],
+          "leg1": [
+           130,
+           185
+          ],
+          "leg2": [
+           220,
+           235
+          ],
+          "x": 0.55
+         },
+         "C": {
+          "torso": -8,
+          "head": -6,
+          "arm1": [
+           200,
+           330
+          ],
+          "arm2": [
+           160,
+           200
+          ],
+          "leg1": [
+           200,
+           180
+          ],
+          "leg2": [
+           160,
+           150
+          ],
+          "x": -0.6
+         }
+        }
+       },
+       {
+        "caption": "Shoulder contact at the belly, head to the side, arms wrapping.",
+        "dur": 0.8,
+        "poses": {
+         "T": {
+          "torso": 65,
+          "head": 80,
+          "arm1": [
+           95,
+           150
+          ],
+          "arm2": [
+           85,
+           140
+          ],
+          "leg1": [
+           125,
+           175
+          ],
+          "leg2": [
+           225,
+           245
+          ],
+          "x": 0.8
+         },
+         "C": {
+          "torso": 8,
+          "head": 5,
+          "x": -0.75
+         }
+        }
+       },
+       {
+        "caption": "Legs keep driving and the carrier goes down. No head contact anywhere.",
+        "dur": 1.2,
+        "poses": {
+         "T": {
+          "torso": 55,
+          "head": 70,
+          "leg1": [
+           150,
+           190
+          ],
+          "leg2": [
+           205,
+           230
+          ],
+          "x": 1.05
+         },
+         "C": {
+          "torso": 35,
+          "head": 30,
+          "arm1": [
+           250,
+           300
+          ],
+          "arm2": [
+           100,
+           60
+          ],
+          "leg1": [
+           150,
+           160
+          ],
+          "leg2": [
+           200,
+           180
+          ],
+          "x": -0.45
+         }
+        }
+       }
+      ]
+     },
+     "followups": [
+      "Does the lower tackle height apply to the ball carrier too?",
+      "Why is pro rugby's tackle height different?",
+      "What is a double tackle?"
+     ]
+    }
+   },
+   {
+    "id": "high_tackle",
+    "title": "High tackles: how the ref picks the card",
+    "desc": "The head-contact process: from penalty to yellow to red.",
+    "levels": [
+     1,
+     2
+    ],
+    "lesson": {
+     "text": "When a tackle hits the head, the referee and TMO (video official) follow a set **head contact process**:\n\n1. **Was there head contact?** If not, it may still be a penalty for a high tackle, but no card.\n2. **Was it foul play?** An upright tackler like [[T]] who makes no effort to lower himself usually is.\n3. **How dangerous?** Direct, forceful contact with a high degree of danger starts at **red**; lower danger starts at yellow.\n4. **Mitigation.** If the carrier [[C]] drops suddenly, or the tackler clearly tried to get lower, the sanction can come down one level.\n\nIn pro rugby a yellow card is often sent to the **TMO bunker**, an off-field review that can upgrade it to red during the 10 minutes. Most reds are now **20-minute reds**: the player is gone for the game, but a replacement can come on after 20 minutes. Deliberate, highly dangerous acts are still full reds. Since November 2026 the **hip-drop tackle** is also written into foul play law.\n\nCollege matches use the same process, usually without a TMO.",
+     "board": {
+      "visual": "body",
+      "title": "Upright tackle, head contact",
+      "backdrop": "grass",
+      "figures": [
+       {
+        "id": "T",
+        "label": "Tackler",
+        "view": "side",
+        "facing": 1,
+        "x": 0,
+        "pose": {
+         "preset": "run_a",
+         "x": 0
+        }
+       },
+       {
+        "id": "C",
+        "label": "Carrier",
+        "view": "side",
+        "facing": -1,
+        "x": 2.6,
+        "pose": {
+         "torso": -12,
+         "head": -10,
+         "arm1": [
+          215,
+          300
+         ],
+         "arm2": [
+          145,
+          195
+         ],
+         "leg1": [
+          235,
+          165
+         ],
+         "leg2": [
+          155,
+          125
+         ],
+         "x": -0.3
+        }
+       }
+      ],
+      "notes": [
+       {
+        "x": 1.4,
+        "y": 2.0,
+        "text": "Head contact",
+        "step": 3
+       }
+      ],
+      "steps": [
+       {
+        "caption": "Carrier and tackler close in. The tackler doesn't sink.",
+        "dur": 1.2,
+        "poses": {
+         "T": {
+          "preset": "run_a",
+          "x": 0.3
+         },
+         "C": {
+          "torso": -12,
+          "head": -10,
+          "arm1": [
+           215,
+           300
+          ],
+          "arm2": [
+           145,
+           195
+          ],
+          "leg1": [
+           235,
+           165
+          ],
+          "leg2": [
+           155,
+           125
+          ],
+          "x": -0.4
+         }
+        }
+       },
+       {
+        "caption": "Still upright at contact distance: no bend at the hips or knees.",
+        "dur": 1.0,
+        "poses": {
+         "T": {
+          "torso": 10,
+          "head": 10,
+          "arm1": [
+           80,
+           60
+          ],
+          "arm2": [
+           120,
+           90
+          ],
+          "leg1": [
+           160,
+           185
+          ],
+          "leg2": [
+           205,
+           200
+          ],
+          "x": 0.6
+         },
+         "C": {
+          "torso": -10,
+          "head": -8,
+          "arm1": [
+           200,
+           330
+          ],
+          "arm2": [
+           160,
+           200
+          ],
+          "leg1": [
+           200,
+           180
+          ],
+          "leg2": [
+           160,
+           150
+          ],
+          "x": -0.6
+         }
+        }
+       },
+       {
+        "caption": "Shoulder and arm hit the carrier's head. That's foul play: card territory.",
+        "dur": 0.8,
+        "poses": {
+         "T": {
+          "torso": 15,
+          "head": 20,
+          "arm1": [
+           70,
+           20
+          ],
+          "arm2": [
+           110,
+           70
+          ],
+          "x": 0.95
+         },
+         "C": {
+          "torso": 25,
+          "head": 45,
+          "arm1": [
+           230,
+           280
+          ],
+          "arm2": [
+           120,
+           80
+          ],
+          "x": -0.55
+         }
+        }
+       }
+      ]
+     },
+     "followups": [
+      "What is the TMO bunker?",
+      "How does a 20-minute red card work?",
+      "What counts as mitigation for a high tackle?"
+     ]
+    }
+   },
+   {
+    "id": "scrum_rules",
+    "title": "Scrum penalties: who's going down?",
+    "desc": "Crouch, bind, set: what the referee watches at every scrum.",
+    "levels": [
+     0,
+     1
+    ],
+    "lesson": {
+     "text": "Scrum penalties confuse everyone, but the referee is watching a few specific things.\n\nThe sequence is called out loud: **\"crouch, bind, set.\"** Pushing before \"set\" is an early engagement (a **free kick**). On \"set\" the packs come together, and the scrum-half [[9]] feeds the ball down the middle of the tunnel.\n\nWhat earns a **penalty**:\n- **Collapsing**: a prop letting his shoulders drop below his hips, or pulling the scrum down.\n- **Angling in**: a prop driving across instead of straight, like [[b3]] here against [[1]].\n- **Standing up** or popping out under pressure.\n- Not pushing straight, or the hooker lifting his **brake foot** early (from July 2026 the hooker must keep one foot forward in the tunnel until \"set\").\n\nThe referee [[R]] usually stands on the side of the feeding 9, watching the props. The dominant scrum often wins the call, which is why packs work so hard to go forward.\n\nIn **club** rugby, if a team runs out of trained front-rowers, scrums become **uncontested**: no pushing, for safety.",
+     "board": {
+      "title": "Angling in at the scrum",
+      "view": [
+       34,
+       66
+      ],
+      "players": [
+       {
+        "id": "1",
+        "team": "a",
+        "x": 33,
+        "y": 46.5
+       },
+       {
+        "id": "2",
+        "team": "a",
+        "x": 35,
+        "y": 46.5
+       },
+       {
+        "id": "3",
+        "team": "a",
+        "x": 37,
+        "y": 46.5
+       },
+       {
+        "id": "4",
+        "team": "a",
+        "x": 34,
+        "y": 44
+       },
+       {
+        "id": "5",
+        "team": "a",
+        "x": 36,
+        "y": 44
+       },
+       {
+        "id": "9",
+        "team": "a",
+        "x": 31,
+        "y": 49
+       },
+       {
+        "id": "b3",
+        "team": "b",
+        "x": 33,
+        "y": 53.5,
+        "label": "3"
+       },
+       {
+        "id": "b2",
+        "team": "b",
+        "x": 35,
+        "y": 53.5,
+        "label": "2"
+       },
+       {
+        "id": "b1",
+        "team": "b",
+        "x": 37,
+        "y": 53.5,
+        "label": "1"
+       },
+       {
+        "id": "b4",
+        "team": "b",
+        "x": 34,
+        "y": 56,
+        "label": "4"
+       },
+       {
+        "id": "b5",
+        "team": "b",
+        "x": 36,
+        "y": 56,
+        "label": "5"
+       },
+       {
+        "id": "b9",
+        "team": "b",
+        "x": 30.5,
+        "y": 52.5,
+        "label": "9"
+       },
+       {
+        "id": "R",
+        "label": "R",
+        "team": "ref",
+        "x": 40,
+        "y": 50
+       }
+      ],
+      "ball": {
+       "holder": "9"
+      },
+      "focus": [
+       "b3",
+       "1"
+      ],
+      "notes": [
+       {
+        "x": 42,
+        "y": 53,
+        "text": "Penalty",
+        "step": 3
+       }
+      ],
+      "steps": [
+       {
+        "caption": "Crouch, bind, set: the front rows engage.",
+        "dur": 1.6,
+        "moves": [
+         {
+          "id": "1",
+          "path": [
+           [
+            33,
+            48.5
+           ]
+          ],
+          "kind": "block"
+         },
+         {
+          "id": "2",
+          "path": [
+           [
+            35,
+            48.5
+           ]
+          ],
+          "kind": "block"
+         },
+         {
+          "id": "3",
+          "path": [
+           [
+            37,
+            48.5
+           ]
+          ],
+          "kind": "block"
+         },
+         {
+          "id": "4",
+          "path": [
+           [
+            34,
+            46
+           ]
+          ],
+          "kind": "block"
+         },
+         {
+          "id": "5",
+          "path": [
+           [
+            36,
+            46
+           ]
+          ],
+          "kind": "block"
+         },
+         {
+          "id": "b3",
+          "path": [
+           [
+            33,
+            51.5
+           ]
+          ],
+          "kind": "block"
+         },
+         {
+          "id": "b2",
+          "path": [
+           [
+            35,
+            51.5
+           ]
+          ],
+          "kind": "block"
+         },
+         {
+          "id": "b1",
+          "path": [
+           [
+            37,
+            51.5
+           ]
+          ],
+          "kind": "block"
+         },
+         {
+          "id": "b4",
+          "path": [
+           [
+            34,
+            54
+           ]
+          ],
+          "kind": "block"
+         },
+         {
+          "id": "b5",
+          "path": [
+           [
+            36,
+            54
+           ]
+          ],
+          "kind": "block"
+         }
+        ]
+       },
+       {
+        "caption": "The scrum-half feeds down the middle. The hooker strikes for it.",
+        "dur": 1.4,
+        "moves": [
+         {
+          "id": "2",
+          "path": [
+           [
+            35,
+            48.2
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "ball": {
+         "x": 35,
+         "y": 47,
+         "at": 0.3
+        }
+       },
+       {
+        "caption": "The tighthead angles in across his opponent. The ref penalizes him.",
+        "dur": 1.8,
+        "moves": [
+         {
+          "id": "b3",
+          "path": [
+           [
+            33.7,
+            50.6
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "1",
+          "path": [
+           [
+            33.8,
+            49.2
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "R",
+          "path": [
+           [
+            38,
+            52
+           ]
+          ],
+          "kind": "run"
+         }
+        ]
+       }
+      ]
+     },
+     "followups": [
+      "Why do scrums collapse so often?",
+      "What does a tighthead prop do?",
+      "Why do teams choose a scrum from a penalty?"
+     ]
+    }
+   },
+   {
+    "id": "sevens_rules",
+    "title": "Sevens rules: 2-minute bins, 30-second kicks",
+    "desc": "What changes in the Olympic game's laws, and why it's so fast.",
+    "levels": [
+     2
+    ],
+    "lesson": {
+     "text": "Sevens uses the normal laws of rugby with a handful of changes that keep it fast:\n\n- **Halves** are seven minutes, with a two-minute break. Finals can be two halves of 10.\n- After a try, the **conversion must be a drop kick**, taken within **30 seconds**. Watch [[10]] sprint to the spot.\n- The **team that scored kicks off**, from halfway, within 30 seconds. The kick must reach the 10-metre line and not go straight into touch, or the other team gets a free kick.\n- Penalty kicks at goal are drop kicks too.\n- A **yellow card** is a **two-minute** suspension, not ten. That sounds short, but playing six against seven for two minutes usually costs a try.\n- **Scrums** have three players a side.\n- Drawn knockout games go to **extra time** in five-minute periods, usually sudden death: next score wins.\n\nPut together, the ball is almost never dead for long. That's why sevens matches can swing by three tries in a few minutes.",
+     "board": {
+      "title": "Try, drop-kick, restart",
+      "view": [
+       46,
+       108
+      ],
+      "players": [
+       {
+        "id": "11",
+        "team": "a",
+        "x": 12,
+        "y": 92
+       },
+       {
+        "id": "10",
+        "team": "a",
+        "x": 28,
+        "y": 84
+       },
+       {
+        "id": "b11",
+        "team": "b",
+        "x": 22,
+        "y": 92,
+        "label": "11"
+       },
+       {
+        "id": "b9",
+        "team": "b",
+        "x": 30,
+        "y": 96,
+        "label": "9"
+       }
+      ],
+      "ball": {
+       "holder": "11"
+      },
+      "focus": [
+       "10"
+      ],
+      "steps": [
+       {
+        "caption": "Try in the left corner.",
+        "dur": 1.8,
+        "moves": [
+         {
+          "id": "11",
+          "path": [
+           [
+            14,
+            101.5
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "b11",
+          "path": [
+           [
+            17,
+            100
+           ]
+          ],
+          "kind": "run"
+         }
+        ]
+       },
+       {
+        "caption": "Inside 30 seconds, the fly-half lines up the conversion: a drop kick.",
+        "dur": 2.2,
+        "moves": [
+         {
+          "id": "10",
+          "path": [
+           [
+            14,
+            84
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "ball": {
+         "to": "10",
+         "at": 0.2
+        }
+       },
+       {
+        "caption": "Drop kick at the posts.",
+        "dur": 1.4,
+        "moves": [],
+        "ball": {
+         "x": 35,
+         "y": 105,
+         "at": 0.2
+        }
+       },
+       {
+        "caption": "The scorers kick off again: back to halfway, within 30 seconds.",
+        "dur": 4.0,
+        "moves": [
+         {
+          "id": "10",
+          "path": [
+           [
+            25,
+            66
+           ],
+           [
+            35,
+            51
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "ball": {
+         "x": 35,
+         "y": 50.5,
+         "at": 0.1
+        }
+       }
+      ]
+     },
+     "followups": [
+      "Why is a two-minute yellow card such a big deal?",
+      "How does sevens extra time work?",
+      "Why do sevens players drop-kick conversions?"
+     ]
+    }
+   }
+  ]
+ }
+}
