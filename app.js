@@ -521,7 +521,7 @@ function setupItems() {
   add('Weight', ts.weightLead ? `${Math.round(ts.weightLead * 100)}% on the lead foot, and keep it there.` : part && s.slope !== 'up' ? fam.weight + '.' : s.slope === 'up' ? 'More on the trail (downhill) foot, matching the slope.' : s.slope === 'down' ? 'More on the lead (downhill) foot.' : fam.weight, ts.weightLead || s.slope === 'up' ? 'Changed for this lie.' : s.slope === 'down' ? (part ? 'The downslope adds to it.' : 'Changed for this lie.') : '');
   add('Posture', `${fam.posture}. Spine tilted about ${Math.round(P.tau)}° forward.`, s.slope === 'above' ? 'Stand taller: the ball is closer to your hands.' : s.slope === 'below' ? 'Bend more from the hips and knees to get down to the ball.' : s.slope === 'up' || s.slope === 'down' ? 'Shoulders tilted to match the slope.' : '');
   const choke = P.gripDown > 0.004;
-  add('Grip', choke ? (/^Choke down an inch /.test(ts.grip || '') ? `Choke down about ${(P.gripDown / IN).toFixed(1)} in ${ts.grip.replace(/^Choke down an inch /, '')}` : `Choke down about ${(P.gripDown / IN).toFixed(1)} in.${ts.grip ? ' ' + ts.grip : ''}`) : ts.grip || 'Neutral grip, light-to-medium pressure.', choke ? (part && !ter.setup?.gripDown ? 'A shorter club is easier to control on a short swing.' : 'Shortens the club to match the lie.') : '');
+  add('Grip', choke ? (/^Choke down an inch /.test(ts.grip || '') ? `Choke down about ${(P.gripDown / IN).toFixed(1)} in ${ts.grip.replace(/^Choke down an inch /, '')}` : `Choke down about ${(P.gripDown / IN).toFixed(1)} in.${ts.grip ? ' ' + ts.grip : ''}`) : ts.grip || 'Neutral grip, light-to-medium pressure.', choke ? (part && !ter.setup?.gripDown ? 'A shorter club is easier to control on a short swing.' : ter.setup?.gripDown ? 'Shortens the club to match the lie.' : 'Changed for the trajectory you picked.') : '');
   { const a = clubAt('P1'); if (a) add('Hands', `${Math.abs(a.ahead) < 0.3 ? 'Level with the ball' : `${Math.abs(a.ahead).toFixed(1)} in ${a.ahead > 0 ? 'ahead of' : 'behind'} the ball`}, ${a.high < a.hip - 3.5 ? 'in front of the thighs' : 'in front of the belt'}. ${Math.abs(a.lean) < 0.8 ? 'The shaft does not lean either way.' : `The shaft leans ${Math.round(Math.abs(a.lean))}° ${a.lean > 0 ? 'toward' : 'away from'} the target.`}`, ''); }
   const ydAt = d => Math.abs(Math.tan(d * Math.PI / 180) * golf.lay.pin / YD).toFixed(0), sideOf = d => d > 0 ? 'right' : 'left';
   const slopeWhy = s.slope === 'flat' ? '' : `The ${s.slope === 'above' ? 'face points left with the ball above your feet' : s.slope === 'below' ? 'face points right with the ball below your feet' : 'slope pushes the ball off line'}.`;
@@ -534,9 +534,9 @@ function setupItems() {
   const lenWhy = [lenLie ? 'for balance' : '', punch ? 'to punch the ball out' : lowTraj ? 'to keep the flight down' : ''].filter(Boolean).join(' and ') || 'for balance'; // why the swing is shorter: balance on the lie, a punch out of a divot, a low shot, or two of them
   add('Swing', part ? fam.thought + '.' + (ts.swing ? ' From this lie: ' + ts.swing : '') : ts.swing || fam.thought + '.', [ts.steep ? 'Steeper swing.' : '', P.swingLen < 0.97 ? `About ${Math.round(P.swingLen * 100)}% length ${lenWhy}.` : ''].filter(Boolean).join(' '));
   add('Tempo', part ? `Shorter and smoother than a full swing: back ${golf.sw.Tb.toFixed(2)} s, down ${golf.sw.Td.toFixed(2)} s (${(golf.sw.Tb / golf.sw.Td).toFixed(1)}:1). Never slow down into the ball.` : `3:1 tempo, back to down. Backswing ${golf.sw.Tb.toFixed(2)} s, downswing ${golf.sw.Td.toFixed(2)} s.`, part ? 'Short-game tempo is nearer 2:1 than the 3:1 of a full swing.' : '');
-  if (part) { try { const e = expected(s); add('Distance', part.id === 'chip' ? `Lands about ${Math.max(1, Math.round(e.carry / YD))} yd on and rolls the rest of the ${Math.round(e.total / YD)} yd to the hole. Less loft means less air and more roll.` : `Carries about ${Math.round(e.carry / YD)} yd and finishes about ${Math.round(e.total / YD)} yd away${part.id === 'half' ? `, roughly ${Math.round(100 * part.carryFrac)}% of the full ${club.name.toLowerCase()}` : ''}.`, 'From the launch model for this club and swing length.'); } catch {} }
+  if (part) { try { const e = expected(s); add('Distance', part.id === 'chip' ? `Carries about ${Math.max(1, Math.round(e.carry / YD))} yd, then rolls the rest of the ${Math.round(e.total / YD)} yd to the hole. Less loft means less air and more roll.` : `Carries about ${Math.round(e.carry / YD)} yd and finishes about ${Math.round(e.total / YD)} yd away${part.id === 'half' ? `, roughly ${Math.round(100 * part.carryFrac)}% of the full ${club.name.toLowerCase()}` : ''}.`, 'From the launch model for this club and swing length.'); } catch {} }
   if (s.terrain === 'gsbunker' || s.terrain === 'fwbunker') add('Rule', 'Hover the club above the sand at address: touching the sand in a bunker before the stroke is a penalty (Rule 12.2b).', '');
-  if (club.type === 'driver' && fam.tee) add('Tee', fam.tee + '.', '');
+  if (club.type === 'driver' && fam.tee) { const lowTee = shapingAllowed(s) && s.traj === 'low'; add('Tee', lowTee ? 'About half an inch lower than usual, so less of the ball sits above the crown.' : fam.tee + '.', lowTee ? 'Changed for the trajectory you picked.' : ''); }
   if (shapingAllowed(s)) {
     const shp = SHAPES.find(x => x.id === s.shape) || SHAPES[0], tf = trajFor(club), tr = tf && tf.opts.find(o => o.id === s.traj);
     const mine = (() => { try { return expected({ ...s, aim: P.aim }); } catch { return null; } })();
@@ -668,7 +668,7 @@ function renderShotTab(body) {
   const card = el('div', 'strike'), txt = el('div', 'txt'), keys = el('div', 'keys');
   const key = (cls, label) => { const k = el('span'); k.append(el('i', cls), document.createTextNode(label)); keys.append(k); };
   key('k-sweet', 'Sweet spot'); if (sand) key('k-sand', 'Sand');
-  txt.append(el('span', 'lab', 'Strike on the clubface'), el('b', null, sand ? 'Sand first' : 'Middle of the face'), el('p', null, strikeNote(sand, specialShot(S.setup))), keys);
+  txt.append(el('span', 'lab', 'Strike on the clubface'), el('b', null, sand ? 'Sand first' : 'Middle of the face'), el('p', null, strikeNote(sand, specialShot(S.setup), terrainById(S.setup.terrain).fx)), keys);
   card.append(clubface(type, sand), txt);
   wrap.append(card);
   const x = sh.shot, aim = lineOff(); // face and path are reported from the target line, as a launch monitor does
@@ -757,9 +757,11 @@ function specialShot(s) {
   }
   return out;
 }
-function strikeNote(sand, special) {
+function strikeNote(sand, special, fx = {}) {
+  // from grass, sand or a divot the same strike leaves with less spin: do not promise the fairway's numbers
+  const lie = (fx.spinMul || 1) < 0.95 ? ` From this lie it leaves with less spin${(fx.speedMul || 1) < 0.98 ? ' and a little less speed' : ''} than the same strike from the fairway.` : '';
   return sand ? 'Sand first, on purpose. The club enters the sand behind the ball and the sand throws the ball out, so the face never touches it.'
-    : 'The ball meets the sweet spot.' + (special || ' It gets all of the speed the club has to give and the spin its loft is built for.');
+    : 'The ball meets the sweet spot.' + (special || (lie ? ' It is still the strike you want.' : ' It gets all of the speed the club has to give and the spin its loft is built for.')) + lie;
 }
 // The clubface as the ball sees it (right-handed: toe on the left, heel and shaft on the right), with the sweet
 // spot ringed. From greenside sand the face is drawn with the sand that sits between it and the ball.
