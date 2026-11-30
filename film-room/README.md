@@ -7,6 +7,7 @@ A single-page lesson viewer: pick a sport, say how well you know it, pick a topi
 - `page.html` is the markup, `style.css` the styles.
 - `src/` holds the script as fragments of one function body, joined in name order.
 - `content/<sport>.json` holds the starter lessons, one file per sport. `content/BRIEF.md` is the brief for writing them.
+- The clock and the playback bar come from `../lib/timeline.js` and `../lib/playback.js`, the same ones the other pages use; `build.mjs` wraps them so the classic script can use them.
 - `build.mjs` joins everything into one page: `node film-room/build.mjs [out.html]` (default `film-room/dist/film-room.html`).
 
 ## Checks

@@ -167,6 +167,6 @@ $("#frameUse").addEventListener("click", () => {
 renderHome(); show("home", false);
 window.__filmroom = {state, pickSport, openTopic, instructions, buildAny, LESSONS,
   /* for the dev tools: jump the diagram to a time, and say how long it runs */
-  seek:t => { if (!V) return; setPlaying(false); playState.t = clamp(t, 0, V.total); frame(playState.t); },
+  seek:t => { if (!V) return; clock.pause(); clock.seek(t); },
   visual:() => V ? {kind:V.kind, total:V.total, starts:V.starts.slice(), durs:V.steps.map(s => s.dur), captions:V.steps.map(s => s.caption)} : null,
-  preview:(sport, spec) => { state.sport = sport; state.know = state.know || "fan"; state.goal = "strategy"; state.level = SPORT[sport].levels[2]; startLesson(spec.title || "Preview"); const b = buildAny(spec); state.board = b; renderVisual(b); if (V) { playState.t = V.total; frame(V.total); } }};
+  preview:(sport, spec) => { state.sport = sport; state.know = state.know || "fan"; state.goal = "strategy"; state.level = SPORT[sport].levels[2]; startLesson(spec.title || "Preview"); const b = buildAny(spec); state.board = b; renderVisual(b); if (V) { clock.pause(); clock.seek(V.total); } }};

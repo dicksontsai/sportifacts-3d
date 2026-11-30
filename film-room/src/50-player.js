@@ -1,7 +1,11 @@
 /* ================= Visual renderer + playback ================= */
 const svg = $("#svg"), boardEl = $("#board");
 let V = null; // current visual: {kind, b, total, starts, steps, frame(t)}
-const playState = {t:0, playing:false, last:0, raf:0, step:-1};
+/* one clock drives the diagram and the shared playback bar: play and pause, slow motion, a timeline to scrub, a mark where each step starts */
+const clock = new Clock();
+const playState = {last:0, raf:0, step:-1};
+const bar = new PlaybackBar($("#controls"), clock, {speeds:[[1,"1×"],[0.5,"½×"],[0.25,"¼×"]], format:(t, m) => (m ? m.label + " · " : "") + t.toFixed(1) + " s"});
+clock.on(() => { if (V) frame(clock.t); });
 let tokens = new Map(), moveEls = [], zoneEls = [], noteEls = [], ballEl = null, comp = null;
 
 function polyLen(pts){ const L=[0]; for (let i=1;i<pts.length;i++) L.push(L[i-1]+Math.hypot(pts[i][0]-pts[i-1][0], pts[i][1]-pts[i-1][1])); return L; }
@@ -290,9 +294,11 @@ function renderVisual(b){
   V = b.visual === "body" ? renderBody(b) : renderField(b);
   svg.setAttribute("aria-label", b.title);
   $("#visualTitle").textContent = b.title;
-  buildPips(); buildLegend();
+  buildLegend();
   requestAnimationFrame(() => { boardEl.scrollLeft = (boardEl.scrollWidth - boardEl.clientWidth) / 2; paintSwipe(); });
-  playState.t = 0; playState.step = -1; frame(0); setPlaying(false);
+  playState.step = -1; clock.t = 0; clock.setRange(0, V.total || 1);
+  bar.setMarks(V.steps.map((st, i) => ({t:V.starts[i], label:`Step ${i+1}`, short:String(i+1), key:true})));
+  $("#controls").hidden = !V.steps.length;
 }
 function showEmptyVisual(msg, loading){
   V = null; svg.textContent = ""; svg.style.display = "none"; boardEl.className = "board dark";
@@ -302,19 +308,8 @@ function showEmptyVisual(msg, loading){
   const p = document.createElement("div"); p.textContent = msg || "No diagram for this one."; d.appendChild(p);
   boardEl.appendChild(d);
   $("#visualTitle").textContent = loading ? "Drawing it…" : "";
-  $("#pips").textContent = ""; $("#caption").parentElement.hidden = true;
-  ["#playBtn","#prevBtn","#nextBtn"].forEach(s => $(s).disabled = true);
+  clock.pause(); $("#controls").hidden = true; $("#caption").parentElement.hidden = true;
   $("#legend").innerHTML = "";
-}
-function buildPips(){
-  const pips = $("#pips"); pips.textContent = "";
-  V.steps.forEach((s,i) => {
-    const btn = document.createElement("button"); btn.className = "pip"; btn.setAttribute("aria-label", `Step ${i+1}: ${s.caption}`);
-    btn.innerHTML = `<div class="fill"></div><span>${i+1}</span>`;
-    btn.addEventListener("click", () => { setPlaying(false); playState.t = V.starts[i]; frame(playState.t); setPlaying(true); });
-    pips.appendChild(btn);
-  });
-  ["#playBtn","#prevBtn","#nextBtn"].forEach(s => $(s).disabled = !V.steps.length);
 }
 function buildLegend(){ $("#legend").innerHTML = V.legend().map(([s,l]) => `<em>${s}${esc(l)}</em>`).join(""); }
 $("#keyBtn").addEventListener("click", () => { const lg = $("#legend"); lg.hidden = !lg.hidden; $("#keyBtn").setAttribute("aria-expanded", String(!lg.hidden)); });
@@ -330,50 +325,34 @@ function frame(t){
     zoneEls.forEach(z => z.g.classList.toggle("hidden-step", !vis(z.it)));
     noteEls.forEach(z => z.g.classList.toggle("hidden-step", !vis(z.it)));
   }
-  [...$("#pips").children].forEach((pip,k) => { pip.firstChild.style.width = (k < i ? 100 : k === i ? Math.round(u*100) : 0) + "%"; });
   const cap = $("#caption");
   if (!n) cap.parentElement.hidden = true;
-  else { cap.parentElement.hidden = false; const html = `<i>${t > 0 || playState.playing ? `STEP ${i+1}/${n}` : "PRESS PLAY"}</i>${esc(V.steps[i].caption)}`; if (cap.dataset.h !== html) { cap.dataset.h = html; cap.innerHTML = html; } }
+  else { cap.parentElement.hidden = false; const html = `<i>${t > 0 || clock.running ? `STEP ${i+1}/${n}` : "PRESS PLAY"}</i>${esc(V.steps[i].caption)}`; if (cap.dataset.h !== html) { cap.dataset.h = html; cap.innerHTML = html; } }
 }
 function tick(now){
-  if (!playState.playing) return;
+  if (!clock.running || !V) return;
   const dt = Math.min(0.05, (now - playState.last)/1000); playState.last = now;
-  playState.t = Math.min(V.total, playState.t + dt); frame(playState.t);
-  if (playState.t >= V.total) { setPlaying(false); return; }
-  playState.raf = requestAnimationFrame(tick);
+  clock.tick(dt);
+  if (clock.running) playState.raf = requestAnimationFrame(tick);
 }
-function setPlaying(on){
-  playState.playing = !!(on && V && V.steps.length);
-  const ended = V && playState.t >= V.total && V.total > 0;
-  $("#playIco").innerHTML = playState.playing ? '<path d="M4 2.5h3v11H4zM9 2.5h3v11H9z" fill="currentColor"/>' : (ended ? '<path d="M8 2.5a5.5 5.5 0 1 1-5.2 3.7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M1.5 2.5l1.6 4 3.8-1.8z" fill="currentColor"/>' : '<path d="M4 2.5v11l9-5.5z" fill="currentColor"/>');
-  $("#playBtn").setAttribute("aria-label", playState.playing ? "Pause" : ended ? "Replay" : "Play");
-  cancelAnimationFrame(playState.raf);
-  if (playState.playing) {
-    if (reduceMotion) { const {i} = stepAt(playState.t); playState.t = V.starts[i] + V.steps[i].dur; frame(playState.t); playState.playing = false; setPlaying(false); return; }
+/* the clock is started and stopped from many places (the bar, the keyboard, a new diagram): keep the frame loop in step with it */
+clock.on(() => {
+  if (clock.running && !playState.raf) {
+    if (reduceMotion && V && V.steps.length) { const {i} = stepAt(clock.t); clock.running = false; clock.seek(V.starts[i] + V.steps[i].dur); return; }
     playState.last = performance.now(); playState.raf = requestAnimationFrame(tick);
-  }
-}
-$("#playBtn").addEventListener("click", () => {
-  if (!V || !V.steps.length) return;
-  if (playState.playing) return setPlaying(false);
-  if (playState.t >= V.total) { playState.t = 0; playState.step = -1; frame(0); }
-  setPlaying(true);
+  } else if (!clock.running && playState.raf) { cancelAnimationFrame(playState.raf); playState.raf = 0; }
 });
-$("#nextBtn").addEventListener("click", () => { if (!V || !V.steps.length) return; setPlaying(false); const {i,u} = stepAt(playState.t); const target = (u >= 1 || playState.t >= V.total) ? Math.min(i+1, V.steps.length-1) : i; playState.t = target === V.steps.length-1 ? V.total : V.starts[target] + V.steps[target].dur - 1e-6; frame(playState.t); setPlaying(false); });
-$("#prevBtn").addEventListener("click", () => { if (!V || !V.steps.length) return; setPlaying(false); const {i,u} = stepAt(playState.t); let target = i; if (playState.t < V.total && u < 0.15) target = Math.max(0, i-1); playState.t = V.starts[target]; frame(playState.t); setPlaying(false); });
+function setPlaying(on){
+  if (on && V && V.steps.length) clock.play(); else clock.pause();
+}
 
-/* keyboard and screen-reader viewers: Space or K plays and pauses, arrow keys step, Home restarts */
+/* keyboard viewers: the bar listens for Space, the arrow keys and the speed keys; Home starts over */
 document.addEventListener("keydown", e => {
   if (!V || !V.steps.length || !boardEl.offsetParent || e.ctrlKey || e.metaKey || e.altKey) return;
   if (e.target.closest("input,textarea,select,[contenteditable],.modal") || !$("#frameModal").hidden) return;
-  const onBtn = e.target.closest("button,a,[role=button]");
-  if ((e.key === " " && !onBtn) || e.key === "k" || e.key === "K") { e.preventDefault(); $("#playBtn").click(); }
-  else if (e.key === "ArrowRight" || e.key === "l" || e.key === "L") { e.preventDefault(); $("#nextBtn").click(); }
-  else if (e.key === "ArrowLeft" || e.key === "j" || e.key === "J") { e.preventDefault(); $("#prevBtn").click(); }
-  else if (e.key === "Home") { e.preventDefault(); setPlaying(false); playState.t = 0; playState.step = -1; frame(0); }
+  if (e.key === "Home") { e.preventDefault(); clock.pause(); playState.step = -1; clock.seek(0); }
 });
-[["#prevBtn","Previous step (Left arrow)"],["#playBtn","Play or pause (Space or K)"],["#nextBtn","Next step (Right arrow)"]].forEach(([sel, t]) => $(sel).title = t);
-$("#controls").insertAdjacentHTML("afterend", '<p class="keyhint" aria-hidden="true"><kbd>Space</kbd> play or pause · <kbd>←</kbd> <kbd>→</kbd> step · <kbd>Home</kbd> start over</p>');
+$("#controls").insertAdjacentHTML("afterend", '<p class="keyhint" aria-hidden="true"><kbd>Space</kbd> play or pause · <kbd>←</kbd> <kbd>→</kbd> frame by frame · <kbd>Shift</kbd> + <kbd>←</kbd> <kbd>→</kbd> step · <kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd> speed</p>');
 
 /* player popover (field only) */
 const pop = $("#pop");

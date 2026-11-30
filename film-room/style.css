@@ -167,17 +167,12 @@ a.exp small{color:var(--accent);font-weight:600}
 .caption{position:absolute;left:12px;right:12px;bottom:12px;display:flex;pointer-events:none}
 .caption .cap{background:rgba(8,16,11,.86);color:#F1F5F1;border-radius:8px;padding:8px 12px;font:500 15px/1.35 var(--f-body);max-width:620px;backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)}
 .caption .cap i{font:500 11px/1 var(--f-mono);font-style:normal;color:var(--film-accent);letter-spacing:.08em;margin-right:8px}
-.controls{display:flex;align-items:center;gap:6px;padding:10px 12px}
-.ctl{border:0;background:var(--film-2);color:var(--film-ink);width:38px;height:38px;border-radius:9px;display:grid;place-items:center;flex:none}
-.ctl:hover{background:#26382C}
-.ctl:disabled{opacity:.35;cursor:default}
-.ctl svg{width:16px;height:16px}
-.ctl.play{background:var(--film-accent);color:#1C0B02;width:46px}
-.pips{display:flex;gap:4px;margin-left:6px;flex:1;min-width:100px}
-.pip{flex:1;border:0;height:38px;background:transparent;padding:0;position:relative;min-width:20px}
-.pip::before{content:"";position:absolute;left:0;right:0;top:17px;height:4px;border-radius:2px;background:#2A3A30}
-.pip .fill{position:absolute;left:0;top:17px;height:4px;border-radius:2px;background:var(--film-accent);width:0}
-.pip span{position:absolute;left:0;top:25px;font:500 10px/1 var(--f-mono);color:var(--film-muted)}
+/* the shared playback bar, in the film panel's colours */
+.controls{padding:6px 12px 8px;--panel:transparent;--line:#2A3A30;--ink:var(--film-ink);--bg:var(--film);--muted:var(--film-muted);--click:var(--film-accent);--mark:var(--film-ink)}
+.controls .pb{border:0;padding:0;border-radius:0}
+.controls .pb .pp{background:var(--film-accent);color:#1C0B02}
+.controls .pb .track{flex-basis:200px}
+@media (max-width:560px){.controls .pb .tl{flex:1 1 110px;white-space:nowrap}}
 .legend{display:flex;gap:12px;align-items:center;font:500 11px/1 var(--f-mono);color:#A9B8AE;padding:0 14px 12px;flex-wrap:wrap}
 .legend em{font-style:normal;display:inline-flex;align-items:center;gap:6px}
 .legend svg{width:22px;height:12px}

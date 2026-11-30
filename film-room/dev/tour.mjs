@@ -98,7 +98,9 @@ for (const phone of [false, true]) {
           if (!phone && (r.bottom > innerHeight + 1 || r.top < 0)) out.push('the diagram does not fit on the screen');
           const c = document.querySelector('#controls').getBoundingClientRect();
           if (!phone && c.bottom > innerHeight + 1) out.push('the play controls are below the screen');
-          if (document.querySelectorAll('#pips > *').length < v.durs.length) out.push('fewer step markers than steps');
+          if (document.querySelectorAll('#controls .marks i').length < v.durs.length) out.push('fewer step marks on the timeline than steps');
+          if (!document.querySelector('#controls .pb input[type=range]')) out.push('no timeline to scrub');
+          if (document.querySelectorAll('#controls .spd button').length < 3) out.push('no slow-motion speeds');
           return out;
         }, phone));
         if (first && g === 0 && t === 0) await shot('4-lesson');
@@ -114,7 +116,7 @@ for (const phone of [false, true]) {
             }
             const missed = v.captions.filter(c => c && ![...seen].some(s => s.includes(c.slice(0, 40))));
             if (missed.length) note(at, [`watching it play, ${missed.length} of ${v.captions.length} captions never showed`]);
-            const label = await page.locator('#playBtn').getAttribute('aria-label');
+            const label = await page.locator('#controls .pp').getAttribute('aria-label');
             if (/pause/i.test(label || '')) note(at, ['still playing well after the last step should have ended']);
             if (first && g === 0) await shot('5-lesson-played');
           }
