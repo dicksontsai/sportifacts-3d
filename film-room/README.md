@@ -15,4 +15,7 @@ A single-page lesson viewer: pick a sport, say how well you know it, pick a topi
 - `node film-room/test/content.test.js` runs `dev/board-check.mjs` over every starter lesson. It fails on any error and on any warning not listed in `test/known-warnings.json`. Add `--all` to print the notes too.
 - `NODE_PATH=$(npm root -g) node film-room/dev/sheet.mjs <outdir> [sport[/list[/id]] ...]` draws contact sheets: every diagram at its start and at the end of each step, to look at by eye. `PHONE=1` for phone width.
 
+- `NODE_PATH=$(npm root -g) node film-room/dev/tour.mjs [outdir] [sport ...]` walks the page as a first-time viewer on a desktop and a phone: every sport, every list, every lesson, with one lesson per list watched at real speed.
+- `node film-room/dev/ask.mjs` tests the drawing instructions with real answers: `prompt` prints exactly what the page sends for a question, `check` reads a saved reply the way the page does and runs the diagram checker on it. Never fix an answer by hand.
+
 Both tests run with `npm test`.

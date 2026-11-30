@@ -11,8 +11,8 @@ function presetText(key){
 const BODY_DOC = `BODY diagram (for technique: swings, strokes, starts, throws, form):
 {"visual":"body","title","backdrop":"grass"|"track"|"water"|"floor","ball":{"x","y"}?,
  "figures":[{"id","view":"front"|"side","facing":1|-1 (side view only; 1 = faces screen right),"tool":"club"|"driver"|"racket"|"bat"|"stick"|"baton"|"none","x" (meters),"pose": preset name or pose object}],
- "steps":[{"caption","dur" seconds (0.5-3; real speed matters: a golf downswing is fast),"pose": pose for a single figure, or "poses":{"<figure id>": pose},"ball":{"x","y","at"}?}],
- "notes":[{"x","y","text","step"?}]}
+ "steps":[{"caption" (≤90 chars),"dur" seconds (0.5-3; real speed matters: a golf downswing is fast),"pose": pose for a single figure, or "poses":{"<figure id>": pose},"ball":{"x","y","at"}?}],
+ "notes":[{"x","y","text" (≤22 chars),"step"?}]}
 A pose: {"preset"?: name, "torso", "head", "arm1":[upper, forearm], "arm2":[upper, forearm], "leg1":[thigh, shin], "leg2":[thigh, shin], "tool", "x", "air"?, "y"?}.
 All angles are absolute directions in degrees, measured clockwise from straight UP: 0 = up, 90 = toward screen right, 180 = straight down, 270 = toward screen left. Torso is the direction from hips to neck (0 = upright); limbs hang at 180 when relaxed. "tool" is the direction of the club/racket/bat from the hands. The figure is grounded automatically (lowest foot on y 0) unless "air": true, then "y" sets the hip height (in water, y about -0.12). Body: torso 0.52 m, upper arm 0.30, forearm 0.29, thigh 0.45, shin 0.47. Front view: limb 1 is on the screen-right side, limb 2 on the screen-left side (for a right-handed golfer face-on, the lead arm is arm1 and the target is screen right). Side view: limb 1 is the near side (drawn in front).
 Body presets you can start from and override: ${Object.keys(BODY_PRESETS).join(", ")}. A step's pose with "preset" starts from that preset; without it, it changes only the fields you give from the previous pose. Use 3-6 steps, each a checkpoint coaches use.`;
@@ -34,7 +34,7 @@ The viewer is a parent watching their own child play. Explain what their child's
 How to answer:
 - Match the viewer. ${st.know === "new" || st.know === "kid" ? "Start from zero." : "Don't re-explain fundamentals they already know (how scoring, downs, innings or basic positions work) unless asked. Lead with the insight: the thing an average viewer misses."}
 - Plain, concrete and correct. Short paragraphs or a tight list; **bold** the key terms. No headings, no preamble, no sign-off.
-- When you mention a player who is on your diagram, write their id in double square brackets, like [[FS]]. Those become tappable tags. Only bracket ids that exist on the diagram you draw.
+- When you mention a player who is on your diagram, write their id in double square brackets, like [[FS]]. Those become tappable tags. Only bracket ids that exist on the diagram you draw. Brackets belong in the explanation only: inside the board JSON (captions, notes, labels) write plain ids.
 - If you're unsure of a detail, say so briefly.
 - Never name a specific real athlete, coach, team, club, school program, broadcaster or brand, not as an example, not in a follow-up question, and not when asked who is best or when one is visible in an image. Avoid technique or scheme names built on a person's or team's name; describe the movement instead. If the viewer names one, answer about the movement and tactics without repeating or adding names. Leagues, governing bodies and competitions are fine when a rule or format depends on them.
 
@@ -67,4 +67,15 @@ The viewer's message includes the diagram currently on screen as JSON. When the 
 If an image is attached, it's a frame from a broadcast or phone video: say what you can see, what one frame can't tell you, and rebuild it as a diagram as faithfully as you can.`;
   return s;
 }
-
+/* an answer is prose, then one fenced block tagged board */
+function splitAnswer(text){
+  const i = text.search(/```\s*board/i);
+  if (i < 0) { const j = text.lastIndexOf("```"); const tail = j >= 0 ? text.slice(j) : ""; if (j >= 0 && /^```\s*[a-z]*\s*$/i.test(tail)) return {prose:text.slice(0,j), json:null, drawing:true}; return {prose:text, json:null, drawing:false}; }
+  const after = text.slice(i).replace(/^```\s*board\s*/i, ""); const end = after.indexOf("```");
+  return {prose:text.slice(0,i), json: end >= 0 ? after.slice(0,end) : null, drawing: end < 0};
+}
+function parseBlock(json){
+  if (!json) return null;
+  try { const v = JSON.parse(json.trim()); return v && typeof v === "object" ? v : null; }
+  catch (e) { const a = json.indexOf("{"), b2 = json.lastIndexOf("}"); if (a >= 0 && b2 > a) { try { return JSON.parse(json.slice(a, b2+1)); } catch (e2) {} } return null; }
+}

@@ -58,17 +58,6 @@ function boardCard(board){
   b.addEventListener("click", () => { state.board = board; renderVisual(board); setTimeout(() => setPlaying(true), 200); if (innerWidth < 900) $(".film").scrollIntoView({behavior: reduceMotion ? "auto" : "smooth", block:"start"}); });
   return b;
 }
-function splitAnswer(text){
-  const i = text.search(/```\s*board/i);
-  if (i < 0) { const j = text.lastIndexOf("```"); const tail = j >= 0 ? text.slice(j) : ""; if (j >= 0 && /^```\s*[a-z]*\s*$/i.test(tail)) return {prose:text.slice(0,j), json:null, drawing:true}; return {prose:text, json:null, drawing:false}; }
-  const after = text.slice(i).replace(/^```\s*board\s*/i, ""); const end = after.indexOf("```");
-  return {prose:text.slice(0,i), json: end >= 0 ? after.slice(0,end) : null, drawing: end < 0};
-}
-function parseBlock(json){
-  if (!json) return null;
-  try { const v = JSON.parse(json.trim()); return v && typeof v === "object" ? v : null; }
-  catch (e) { const a = json.indexOf("{"), b2 = json.lastIndexOf("}"); if (a >= 0 && b2 > a) { try { return JSON.parse(json.slice(a, b2+1)); } catch (e2) {} } return null; }
-}
 const ERR = {
   not_granted:"Claude isn't allowed for this page, so only the ready-to-play topics work.", sampling_disabled:"Claude isn't available on this account.",
   not_declared:"This page can't reach Claude right now.", capability_disabled:"This page can't reach Claude in this view.", capability_removed:"This page can't reach Claude in this app version.",

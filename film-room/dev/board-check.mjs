@@ -15,9 +15,9 @@ const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 // The page is one classic script, so the pure parts (no drawing) are run in a
 // sandbox with just enough of a browser for their top-level lines.
 export function loadEngine() {
-  const parts = ['00-util.js', '10-fields.js', '20-board.js', '40-body.js', '60-data.js'];
+  const parts = ['00-util.js', '10-fields.js', '20-board.js', '40-body.js', '60-data.js', '70-prompt.js'];
   const code = parts.map(f => readFileSync(join(root, 'src', f), 'utf8')).join('\n') +
-    '\n;({ FIELDS, KINDS, buildBoard, buildBody, BODY_PRESETS, SPORTS, LESSONS, TOPICS, READ_GAME })';
+    '\n;({ FIELDS, KINDS, buildBoard, buildBody, BODY_PRESETS, SPORTS, SPORT, KNOW, LESSONS, TOPICS, READ_GAME, instructions, splitAnswer, parseBlock })';
   const noop = () => null;
   const sandbox = {
     document: { querySelector: noop, querySelectorAll: () => [], createElementNS: () => ({ setAttribute: noop }) },
@@ -192,7 +192,22 @@ export function checkBodyBoard(sport, spec, eng, text = '') {
 export function checkBoard(sport, spec, eng, text = '') {
   const S = eng.SPORTS.find(s => s.key === sport);
   const body = spec && (spec.visual === 'body' || (S && !S.field));
-  return body ? checkBodyBoard(sport, spec, eng, text) : checkFieldBoard(sport, spec, eng, text);
+  return [...(body ? checkBodyBoard(sport, spec, eng, text) : checkFieldBoard(sport, spec, eng, text)), ...checkShortText(spec)];
+}
+// Labels that will be cut, and player tags where they are not drawn as tags.
+export function checkShortText(spec) {
+  const out = [];
+  const say = (level, code, msg) => out.push({ level, code, msg });
+  const texts = [];
+  (Array.isArray(spec.notes) ? spec.notes : []).forEach(n => { if (n && typeof n.text === 'string') texts.push(['note', n.text, 24]); });
+  (Array.isArray(spec.zones) ? spec.zones : []).forEach(z => { if (z && typeof z.label === 'string') texts.push(['zone label', z.label, 22]); });
+  (Array.isArray(spec.steps) ? spec.steps : []).forEach((st, i) => { if (st && typeof st.caption === 'string') texts.push([`step ${i + 1} caption`, st.caption, 140]); });
+  if (typeof spec.title === 'string') texts.push(['title', spec.title, 60]);
+  for (const [what, t, max] of texts) {
+    if (/\[\[/.test(t)) say('warn', 'tag_in_label', `${what} uses [[ ]] tags, which only work in the lesson text: "${t.slice(0, 50)}"`);
+    if (t.replace(/\[\[|\]\]/g, '').trim().length > max) say('warn', 'label_cut', `${what} is cut at ${max} characters: "${t}"`);
+  }
+  return out;
 }
 
 // The words around the diagram, and the size of each list at each level.

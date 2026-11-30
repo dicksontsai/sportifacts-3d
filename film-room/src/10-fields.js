@@ -58,16 +58,16 @@ const FIELDS = {
     unit:"feet", r:7.5, lw:1.2, x:[-245,245], view:[-28,168], flip:true, yLim:[-30,420], minView:100, surface:"dark", xFit:1.3,
     teamName:{a:"Batting team", b:"Fielding team", ref:"Umpire"},
     a:{
-      batter:P([["B","B",-3.5,1]]),
-      runner_on_first:P([["B","B",-3.5,1],["R1","R1",70,60]]),
-      runners_on_corners:P([["B","B",-3.5,1],["R1","R1",70,60],["R3","R3",-66,56]]),
-      bases_loaded:P([["B","B",-3.5,1],["R1","R1",70,60],["R2","R2",8,128],["R3","R3",-66,56]])
+      batter:P([["B","B",-8,2]]),
+      runner_on_first:P([["B","B",-8,2],["R1","R1",70,60]]),
+      runners_on_corners:P([["B","B",-8,2],["R1","R1",70,60],["R3","R3",-66,56]]),
+      bases_loaded:P([["B","B",-8,2],["R1","R1",70,60],["R2","R2",8,128],["R3","R3",-66,56]])
     },
     b:{
-      standard:P([["P","P",0,60.5],["C","C",0,-6],["1B","1B",60,88],["2B","2B",34,140],["SS","SS",-34,140],["3B","3B",-60,88],["LF","LF",-145,265],["CF","CF",0,320],["RF","RF",145,265]]),
-      infield_in:P([["P","P",0,60.5],["C","C",0,-6],["1B","1B",52,74],["2B","2B",24,104],["SS","SS",-24,104],["3B","3B",-52,74],["LF","LF",-135,245],["CF","CF",0,300],["RF","RF",135,245]])
+      standard:P([["P","P",0,60.5],["C","C",0,-9],["1B","1B",60,88],["2B","2B",34,140],["SS","SS",-34,140],["3B","3B",-60,88],["LF","LF",-145,265],["CF","CF",0,320],["RF","RF",145,265]]),
+      infield_in:P([["P","P",0,60.5],["C","C",0,-9],["1B","1B",52,74],["2B","2B",24,104],["SS","SS",-24,104],["3B","3B",-52,74],["LF","LF",-135,245],["CF","CF",0,300],["RF","RF",135,245]])
     },
-    refs:P([["HP","HP",0,-12],["U1","1B",80,58],["U2","2B",-28,150],["U3","3B",-80,58]]),
+    refs:P([["HP","HP",0,-22],["U1","1B",80,58],["U2","2B",-28,150],["U3","3B",-80,58]]),
     ball:"P",
     coords:"Feet, top-down, home plate at (0,0) with the outfield up the screen. First base (63.6,63.6), second (0,127.3), third (-63.6,63.6), pitcher's rubber (0,60.5). Foul lines run at 45 degrees; the fence is about 330 ft down the lines and 400 ft to center. Team a = batting team (batter B, runners R1-R3), team b = fielders. Set \"refs\": true for umpires."
   },
