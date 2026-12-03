@@ -1,6 +1,6 @@
 // A first-time viewer's walk through the page, on a desktop and on a phone.
 //   NODE_PATH=$(npm root -g) node film-room/dev/tour.mjs [outdir] [sport ...]
-// For each sport: the hub, the sport's page as "I watch a lot", every level
+// For each sport: the hub, the sport's page, Preferences and back, every level
 // of play, every list at that level, every lesson in the list. It opens each lesson, checks what a viewer
 // would notice (something off the side of the screen, cut-off text, a diagram
 // that is not in view, a card with no picture, a small tap target, a back
@@ -79,7 +79,18 @@ for (const phone of [false, true]) {
     if (await page.locator('#homeBtn').isEnabled()) await page.evaluate(() => document.querySelector('#homeBtn').click());
     await page.locator(`[data-sport="${sport}"]`).click();
     note(sport, await screenIs('sport'));
-    await page.locator('#knowSeg .chip', { hasText: 'I watch a lot' }).click();
+    // Preferences opens from the header, and Back returns to this sport's page with its lists unchanged
+    {
+      const lists = await page.locator('#tabs .tab').allTextContents();
+      await page.locator('#prefsBtn').click();
+      note(`${sport} · preferences`, await screenIs('prefs'));
+      note(`${sport} · preferences`, await page.evaluate(lookAround, phone));
+      if (!(await page.locator('#backBtn').isVisible()) || !(await page.locator('#homeBtn').isEnabled())) note(`${sport} · preferences`, ['no way back, or no way up to the hub']);
+      if (first) await shot('6-preferences');
+      await page.locator('#backBtn').click();
+      note(`${sport} · preferences`, await screenIs('sport'));
+      if (JSON.stringify(lists) !== JSON.stringify(await page.locator('#tabs .tab').allTextContents())) note(sport, ['the lists changed after a visit to Preferences']);
+    }
     const levels = await page.locator('#levelSeg .chip').allTextContents();
     if (levels.length < 3) note(sport, [`only ${levels.length} levels`]);
     for (let lv = 0; lv < levels.length; lv++) {
@@ -118,6 +129,10 @@ for (const phone of [false, true]) {
         note(at, await page.evaluate(([phone, wordsOnly]) => {
           const out = [], v = window.__filmroom.visual();
           if (!document.querySelector('#lessonBody').textContent.trim()) out.push('the lesson has no text');
+          // every lesson has the chat with Claude under it, and says who Claude answers for
+          const q = document.querySelector('#followQ').getBoundingClientRect();
+          if (q.width < 80 || q.height < 30) out.push('no box to ask Claude in');
+          if (!document.querySelector('#chatForBtn').textContent.trim()) out.push('the chat does not say who Claude answers for');
           if (wordsOnly) {
             // a lesson told in words: no empty board panel, and the words start near the top
             if (v) out.push('a words-only row opened a diagram');

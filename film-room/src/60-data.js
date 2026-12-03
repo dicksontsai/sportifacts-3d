@@ -13,7 +13,10 @@ const SPORTS = [
   {key:"track", name:"Track & Field", color:"#B5452A", hook:"Starts, relays, race tactics", team:false, field:true, levels:["High school","College","Olympic"], lens:["Fan","Parent","Athlete","Coach","Official"]},
   {key:"swimming", name:"Swimming", color:"#1F7FA8", hook:"Strokes, turns, pacing", team:false, field:true, levels:["High school","College","Olympic"], lens:["Fan","Parent","Swimmer","Coach","Official"]}
 ];
-/* kids get the brand-new path (basics first, nothing assumed) plus a kid's voice from Claude, at the youngest level of play */
+/* the points of view a viewer can pick in Preferences; each sport's own word for it is the entry at the same place in its lens list */
+const LENSES = ["Fan","Parent","Player","Coach","Official"];
+const lensName = (sp, lens) => (sp && sp.lens[LENSES.indexOf(lens)]) || "Fan";
+/* kids and brand-new viewers get nothing assumed when Claude answers */
 const isNewish = () => state.know === "new" || state.know === "kid";
 /* sports the viewer added themselves (kept in this browser) */
 const CUSTOM_COLORS = ["#5B6B8C","#7A5B8C","#8C6B4F","#4F7F8C","#6B8C4F","#8C4F5B"];
@@ -31,10 +34,10 @@ const HUB_PLAY = {football:"rpo", basketball:"pnr_basics", soccer:"overlap", hoc
 /* sports a viewer may already know, for comparisons */
 const KNOWN_SPORTS = ["Soccer","Rugby","Cricket","Basketball","Hockey","Baseball","Football","Volleyball","Tennis","Australian rules","Handball"];
 const KNOW = [
-  {key:"kid", title:"I'm a kid", text:"I'm 8 to 13. I play or watch, and I want it simple."},
-  {key:"new", title:"Brand new", text:"I'm watching but don't really get it yet."},
-  {key:"fan", title:"I watch a lot", text:"I know the basics. I want to know why things happen."},
-  {key:"played", title:"I've played", text:"Talk to me like a teammate or coach."}
+  {key:"kid", title:"I'm a kid", who:"a kid", text:"I'm 8 to 13. I play or watch, and I want it simple."},
+  {key:"new", title:"Brand new", who:"someone brand new", text:"I'm watching but don't really get it yet."},
+  {key:"fan", title:"I watch a lot", who:"someone who watches a lot", text:"I know the basics. I want to know why things happen."},
+  {key:"played", title:"I've played", who:"someone who has played", text:"Talk to me like a teammate or coach."}
 ];
 /* lesson lists for a sport the viewer added. The built-in sports name their own lists ("tabs") and levels in content/<sport>.json. */
 const GOALS_OWN = [

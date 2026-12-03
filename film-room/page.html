@@ -13,6 +13,7 @@
     <button class="brand" id="homeBtn" type="button"><b id="brandWord">Sportifacts Film Room</b></button>
     <div class="crumbs" id="crumbs"></div>
     <div class="grow"></div>
+    <button class="prefs-btn" id="prefsBtn" type="button">Preferences</button>
   </header>
 
   <!-- 1. the hub: pick a sport, or start from your own -->
@@ -43,15 +44,11 @@
     </div>
   </section>
 
-  <!-- 2. one sport on one screen: who you are, the level, and its lessons -->
+  <!-- 2. one sport on one screen: the level of play and its lessons -->
   <section class="screen" id="scrSport" hidden>
     <div class="sp">
       <div class="sp-head"><h1 id="spName"></h1><p id="spHook"></p></div>
-      <div class="sp-side">
-        <div class="grp"><span class="seg-label" id="knowLbl">You</span><div class="pick" id="knowSeg" role="group" aria-labelledby="knowLbl"></div></div>
-        <div class="grp"><span class="seg-label" id="levelLbl">Level</span><div class="pick" id="levelSeg" role="group" aria-labelledby="levelLbl"></div><p class="level-note" id="levelNote" hidden></p></div>
-        <details class="grp more-set" id="moreSet"><summary>More options</summary><div class="persona-line" id="personaLine"></div></details>
-      </div>
+      <div class="sp-level"><span class="seg-label" id="levelLbl">Level</span><div class="pick" id="levelSeg" role="group" aria-labelledby="levelLbl"></div><p class="level-note" id="levelNote" hidden></p></div>
       <div class="sp-main">
         <div class="tabs" id="tabs" role="tablist" aria-label="Lessons"></div>
         <div class="topic-list" id="topicList" role="tabpanel"></div>
@@ -92,9 +89,10 @@
         </div>
         <form class="reader-foot" id="followAsk" autocomplete="off">
           <div class="attach-preview attachPreview" hidden></div>
+          <p class="chat-for" id="chatFor">Claude answers for <a href="#preferences" id="chatForBtn" title="Change this in Preferences"></a></p>
           <div class="ask">
             <button type="button" class="ibtn attachBtn" aria-label="Add a screenshot or video of a play" title="Add a screenshot or video of a play" hidden><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="4.5" width="15" height="11" rx="2"/><circle cx="7.5" cy="9" r="1.5"/><path d="M17.5 13l-4-4-6.5 6.5"/></svg></button>
-            <textarea id="followQ" rows="1" placeholder="Ask a follow-up" aria-label="Ask a follow-up"></textarea>
+            <textarea id="followQ" rows="1" placeholder="Ask Claude about this lesson" aria-label="Ask Claude about this lesson"></textarea>
             <button type="submit" class="send" id="followSend">Ask</button>
           </div>
           <div class="hint availHint"></div>
@@ -103,10 +101,21 @@
     </div>
   </section>
 
+  <!-- preferences: who Claude is talking to. Reached from the header on every screen; Back returns to where you were. -->
+  <section class="screen" id="scrPrefs" hidden>
+    <div class="prefs">
+      <div class="sp-head"><h1>Preferences</h1><p>Claude uses these when you ask it a question. The lessons themselves are the same for everyone.</p></div>
+      <div class="grp"><span class="seg-label" id="knowLbl">You</span><div class="know-list" id="knowSeg" role="group" aria-labelledby="knowLbl"></div></div>
+      <div class="grp"><span class="seg-label" id="lensLbl">Point of view</span><div class="pick" id="lensSeg" role="group" aria-labelledby="lensLbl"></div></div>
+      <div class="grp"><span class="seg-label" id="knowsLbl">A sport you already know</span><label class="pill-sel"><select id="knowsSel" aria-labelledby="knowsLbl"></select></label><p class="level-note">Claude explains a new idea by comparing it to that sport.</p></div>
+      <div class="grp"><span class="seg-label" id="unitsLbl">Units</span><div class="pick" id="unitsSeg" role="group" aria-labelledby="unitsLbl"></div></div>
+    </div>
+  </section>
+
   <footer class="foot" id="foot">
     <span>Built by Dickson Tsai with Claude</span>
     <details class="credits" id="claudeSet"><summary>Claude setting: <span id="claudeSetNow"></span></summary>
-      <p>One setting for everything Claude does on this page: fitting a lesson to you, answering a question and drawing its diagram, and reading a frame you add. More effort means Claude thinks longer before it answers, so the wait is longer. Claude runs on your own usage, and if your plan does not include a model, the nearest one answers instead.</p>
+      <p>One setting for everything Claude does on this page: answering a question and drawing its diagram, and reading a frame you add. More effort means Claude thinks longer before it answers, so the wait is longer. Claude runs on your own usage, and if your plan does not include a model, the nearest one answers instead.</p>
       <div class="setrow"><span class="setlbl" id="claudeModelLbl">Model</span><div class="chips" id="claudeModels" role="group" aria-labelledby="claudeModelLbl"></div></div>
       <div class="setrow"><span class="setlbl" id="claudeEffortLbl">Effort</span><div class="chips" id="claudeEfforts" role="group" aria-labelledby="claudeEffortLbl"></div></div>
       <p>Why this one is recommended: in 15 test questions across the sports, Opus 5.5 at low effort answered and drew its diagram in 17 to 45 seconds, and every diagram passed the checks. The other settings have not been timed on this page yet.</p>

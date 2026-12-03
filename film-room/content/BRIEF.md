@@ -1,6 +1,6 @@
 # Film Room lesson brief
 
-Film Room teaches sports to people watching them. A viewer picks a sport, says who they are (kid, brand new, watches a lot, has played), picks a level of play and opens a lesson: an animated diagram seen from above, with a short explanation beside it. This brief is for whoever writes or changes one sport's lessons.
+Film Room teaches sports to people watching them. A viewer picks a sport, picks a level of play and opens a lesson: an animated diagram seen from above, with a short explanation beside it. Every viewer sees the same lessons. Who they are (kid, brand new, watches a lot, has played) is a preference that only shapes what Claude says when they ask a question in a lesson. This brief is for whoever writes or changes one sport's lessons.
 
 ## What the owner asked for
 
@@ -14,7 +14,7 @@ Film Room teaches sports to people watching them. A viewer picks a sport, says w
 A sport's file names its own levels, its own lesson lists and a line about each level. Nothing about them is shared between sports.
 
 - `levels`: 3 or 4 labels, youngest first. Add a youth level only where the youth game is really its own game (smaller field, different rules).
-- `tabs`: the lesson lists, in the order they show, each `{key, title, text}`. The first is `basics`, shown only to brand-new viewers. Choose the others so a viewer can tell at a glance which list a lesson is in; if two lists would overlap, merge them.
+- `tabs`: the lesson lists, in the order they show, each `{key, title, text}`. The first is `basics`, written for someone new to the sport; every viewer sees every list. Choose the others so a viewer can tell at a glance which list a lesson is in; if two lists would overlap, merge them.
 - `levelNotes`: one line per level, at most 110 characters, saying what marks the game at that level. Each describes only its own level. The page shows it under the level picker.
 
 ## Rule 1: every level is its own film room

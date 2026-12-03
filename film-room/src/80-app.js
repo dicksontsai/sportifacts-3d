@@ -1,24 +1,37 @@
 /* ================= App ================= */
 const App = {};
-const state = {screen:"home", sport:null, know:"fan", goal:null, lens:"Fan", level:null, lesson:null, turns:[], board:null, knows:"", metric:false, tabs:{}};
-try { const s = JSON.parse(localStorage.getItem("filmroom.prefs") || "{}"); if (s && typeof s === "object") { if (KNOW.some(k => k.key === s.know)) state.know = s.know; state.knows = typeof s.knows === "string" ? s.knows : ""; state.metric = !!s.metric; } } catch (e) {}
-function savePrefs(){ try { localStorage.setItem("filmroom.prefs", JSON.stringify({know:state.know, knows:state.knows, metric:state.metric})); } catch (e) {} }
+const state = {screen:"home", sport:null, know:"fan", goal:null, lens:"Fan", level:null, lesson:null, turns:[], board:null, knows:"", metric:false, tabs:{}, levels:{}};
+try { const s = JSON.parse(localStorage.getItem("filmroom.prefs") || "{}"); if (s && typeof s === "object") { if (KNOW.some(k => k.key === s.know)) state.know = s.know; state.knows = typeof s.knows === "string" ? s.knows : ""; state.metric = !!s.metric; if (LENSES.includes(s.lens)) state.lens = s.lens; if (s.levels && typeof s.levels === "object") state.levels = s.levels; } } catch (e) {}
+function savePrefs(){ try { localStorage.setItem("filmroom.prefs", JSON.stringify({know:state.know, lens:state.lens, knows:state.knows, metric:state.metric, levels:state.levels})); } catch (e) {} }
 
-/* Three levels: the hub, a sport, a play. Back always goes up one. */
-const SCREENS = {home:"Home", sport:"Sport", lesson:"Lesson"};
+/* Three levels: the hub, a sport, a play. Back always goes up one. Preferences sits beside them:
+   it opens from the header anywhere, and Back returns to the screen it was opened from, left as it was. */
+const SCREENS = {home:"Home", sport:"Sport", lesson:"Lesson", prefs:"Prefs"};
+let prefsFrom = "home";
 function show(screen){
-  if (state.screen === "lesson" && screen !== "lesson") { setPlaying(false); state.board = null; }
+  const from = state.screen, kept = from === "prefs" && prefsFrom === "lesson";
+  if (from === "lesson" && screen !== "lesson") { setPlaying(false); if (screen !== "prefs") state.board = null; }
+  if (kept && screen !== "lesson") { if (busy && ctl) ctl.abort(); state.board = null; }
+  if (screen === "prefs" && from !== "prefs") prefsFrom = from;
   state.screen = screen;
   Object.entries(SCREENS).forEach(([k, n]) => $("#scr"+n).hidden = k !== screen);
   $("#app").classList.toggle("locked", screen === "lesson");
   $("#backBtn").hidden = screen === "home";
+  $("#prefsBtn").hidden = screen === "prefs";
   $("#foot").hidden = screen === "lesson";
   if (screen === "home") renderHome();
   if (screen === "sport") renderSport();
-  renderCrumbs(); window.scrollTo(0,0);
+  if (screen === "prefs") renderPrefs();
+  if (screen === "lesson") paintChatFor();
+  renderCrumbs(); if (!(kept && screen === "lesson")) window.scrollTo(0,0);
 }
-function back(){ if (busy && ctl) ctl.abort(); show(state.screen === "lesson" ? "sport" : "home"); }
+function back(){
+  if (state.screen === "prefs") return show(prefsFrom);
+  if (busy && ctl) ctl.abort(); show(state.screen === "lesson" ? "sport" : "home");
+}
 $("#backBtn").addEventListener("click", back);
+$("#prefsBtn").addEventListener("click", () => show("prefs"));
+$("#chatForBtn").addEventListener("click", e => { e.preventDefault(); show("prefs"); });
 $("#homeBtn").addEventListener("click", () => { if (busy && ctl) ctl.abort(); show("home"); });
 function renderCrumbs(){
   /* the trail names the levels above this one; the page's own heading says where you are */
@@ -127,19 +140,19 @@ function removeSport(key){
 SPORTS.forEach(s => { const C = CONTENT[s.key]; if (C && Array.isArray(C.levels) && C.levels.length) s.levels = C.levels.slice(); });
 function goalsFor(sp){
   const C = CONTENT[sp.key], own = C && Array.isArray(C.tabs) && C.tabs.length ? C.tabs : GOALS_OWN;
-  /* the basics list is for viewers who are new to the sport */
-  return isNewish() ? own : own.filter(g => g.key !== "basics");
+  /* every list shows to every viewer: who is watching is a matter for Claude's answers, not for the lessons */
+  return own;
 }
 const firstGoal = sp => goalsFor(sp)[0].key;
 const levelIndex = () => { const sp = SPORT[state.sport]; return sp ? Math.max(0, sp.levels.indexOf(state.level)) : 0; };
 /* a diagram is drawn with the lines of the level being viewed (hash marks, the lane, the arc, the pool), unless it names its own */
 const atLevel = (spec, level) => spec && typeof spec === "object" && !spec.lines && spec.visual !== "body" ? {...spec, lines: linesFor(level || state.level)} : spec;
 function setSport(k){
-  if (state.sport !== k) { state.lens = "Fan"; state.level = null; }
+  if (state.sport !== k) state.level = null;
   state.sport = k; state.board = null;
   const sp = SPORT[k];
-  if (!sp.levels.includes(state.level)) state.level = state.know === "kid" ? sp.levels[0] : sp.levels[sp.levels.length-1];
-  if (!sp.lens.includes(state.lens)) state.lens = "Fan";
+  /* the level last picked for this sport, or its top level */
+  if (!sp.levels.includes(state.level)) state.level = sp.levels.includes(state.levels[k]) ? state.levels[k] : sp.levels[sp.levels.length-1];
   state.goal = state.tabs[k] || firstGoal(sp);
 }
 function pickSport(k){ setSport(k); show("sport"); }
@@ -239,24 +252,8 @@ function openMine(m){
 function renderSport(){
   const sp = SPORT[state.sport]; dropThumbJobs(); topicReq++;
   $("#spName").textContent = sp.name; $("#spHook").textContent = sp.custom ? "Added by you. Claude suggests where to start and draws each answer." : sp.hook;
-  pickBtns($("#knowSeg"), KNOW.map(k => k.key), state.know, k => KNOW.find(x => x.key === k).title, k => {
-    const was = isNewish(); state.know = k; if (k === "kid") state.level = sp.levels[0];
-    if (was !== isNewish() && !state.tabs[sp.key]) state.goal = firstGoal(sp);
-    savePrefs(); renderSport(); });
-  pickBtns($("#levelSeg"), sp.levels, state.level, o => o, v => { state.level = v; renderSport(); });
+  pickBtns($("#levelSeg"), sp.levels, state.level, o => o, v => { state.level = v; state.levels[sp.key] = v; savePrefs(); renderSport(); });
   { const notes = CONTENT[sp.key] && CONTENT[sp.key].levelNotes, n = Array.isArray(notes) && typeof notes[levelIndex()] === "string" ? notes[levelIndex()] : ""; $("#levelNote").textContent = n; $("#levelNote").hidden = !n; }
-  const pl = $("#personaLine"); pl.innerHTML = "";
-  const pill = (label, opts, cur, fmt, onPick) => {
-    const w = document.createElement("label"); w.className = "pill-sel";
-    const s = document.createElement("select"); s.setAttribute("aria-label", label);
-    opts.forEach(o => { const op = document.createElement("option"); op.value = o; op.textContent = fmt(o); op.selected = o === cur; s.appendChild(op); });
-    s.addEventListener("change", () => onPick(s.value)); w.appendChild(s); return w;
-  };
-  pl.append(
-    pill("Point of view", sp.lens, state.lens, o => o === "Parent" ? "Parent of a player" : o + " view", v => { state.lens = v; if (v === "Parent") state.level = sp.levels[0]; renderSport(); }),
-    pill("A sport you already know", ["", ...KNOWN_SPORTS.filter(n => n !== sp.name)], state.knows === sp.name ? "" : state.knows, o => o ? "I know " + o.toLowerCase() : "Compare to a sport I know", v => { state.knows = v; if (v && v !== "Basketball" && v !== "Baseball" && v !== "Football") state.metric = true; savePrefs(); renderSport(); }),
-    pill("Units", ["yards", "metric"], state.metric ? "metric" : "yards", o => o === "metric" ? "Metres too" : "Yards and feet", v => { state.metric = v === "metric"; savePrefs(); }));
-  if (!renderSport.sized) { renderSport.sized = true; $("#moreSet").open = innerWidth >= 900; }
   const tabs = tabsFor(sp); if (!tabs.some(t => t.key === state.goal)) state.goal = tabs[0].key;
   const tb = $("#tabs"); tb.innerHTML = "";
   tabs.forEach(t => { const b = document.createElement("button"); b.type = "button"; b.className = "tab"; b.setAttribute("role", "tab"); b.setAttribute("aria-selected", String(t.key === state.goal)); b.textContent = t.title;
@@ -274,7 +271,7 @@ function renderSport(){
     });
   };
   if (state.goal === "mine") renderMine(sp, list); else if (sp.custom) customTopics(sp, drawList); else drawList(topicPool(sp));
-  $("#topicQ").placeholder = {football:"What's a two-high shell?", soccer:"What's a false 9?", basketball:"What's drop coverage?", golf:"Why do pros lead with the hips?", tennis:"Why serve wide on the deuce side?"}[state.sport] || "Ask anything"; if (state.lens === "Parent") $("#topicQ").placeholder = {football:"What's my kid's job on D?", soccer:"Why is my kid offside?", basketball:"Why was that a travel?", baseball:"Why can't my kid steal?", hockey:"What's icing?", volleyball:"Why does my kid sit out?", swimming:"Why was my kid DQ'd?"}[state.sport] || "What should I watch for?"; $("#topicQ").style.height = "";
+  $("#topicQ").placeholder = {football:"What's a two-high shell?", soccer:"What's a false 9?", basketball:"What's drop coverage?", golf:"Why do pros lead with the hips?", tennis:"Why serve wide on the deuce side?"}[state.sport] || "Ask anything"; $("#topicQ").style.height = "";
   const more = $("#moreBlock"); more.innerHTML = ""; more.hidden = true;
   const EXPERIENCES = {football:[{title:"Call plays from the booth", text:"Read the defense and radio the call to your QB.", url:"https://claude.ai/artifact/CYiaBzucbTGV8wUa1jwFa8"},{title:"Call the game on TV", text:"Do play-by-play for a live drive.", url:"https://claude.ai/artifact/MWeNDVQ2hTvWwfKuE9SSci"},{title:"Run the TV truck", text:"Pick the cameras and replays as the producer.", url:"https://claude.ai/artifact/JwVnFKZjiCtkSB7SFDbqhF"}]};
   if (EXPERIENCES[state.sport]) {
@@ -296,9 +293,30 @@ function autoPlay(b, delay){
   playObs.observe(film);
 }
 function lensChips(){
-  const k = KNOW.find(x => x.key === state.know);
-  $("#lessonLens").innerHTML = ""; [state.lens + " view", state.level].forEach(t => { const s = document.createElement("span"); s.textContent = t; $("#lessonLens").appendChild(s); });
+  $("#lessonLens").innerHTML = ""; const s = document.createElement("span"); s.textContent = state.level; $("#lessonLens").appendChild(s);
 }
+/* who Claude is answering in the lesson's chat, in a few words: the same choices Preferences holds */
+function prefsLine(){
+  const sp = SPORT[state.sport], lens = lensName(sp, state.lens);
+  return [KNOW.find(k => k.key === state.know).who, lens === "Fan" ? "" : lens === "Parent" ? "parent of a player" : lens.toLowerCase() + "'s view",
+    state.knows && (!sp || state.knows !== sp.name) ? "knows " + state.knows.toLowerCase() : "", state.metric ? "metric" : ""].filter(Boolean).join(", ");
+}
+function paintChatFor(){ $("#chatForBtn").textContent = prefsLine(); const q = $("#followQ"); q.placeholder = innerWidth < 480 ? "Ask Claude" : "Ask Claude about this lesson"; }
+function renderPrefs(){
+  const box = $("#knowSeg"); box.innerHTML = "";
+  KNOW.forEach(k => {
+    const b = document.createElement("button"); b.type = "button"; b.className = "know"; b.setAttribute("aria-pressed", String(k.key === state.know));
+    const t = document.createElement("b"); t.textContent = k.title; const d = document.createElement("span"); d.textContent = k.text; b.append(t, d);
+    b.addEventListener("click", () => { state.know = k.key; savePrefs(); renderPrefs(); }); box.appendChild(b);
+  });
+  /* a sport has its own word for a player and an official; without a sport open, the plain ones */
+  const sp = SPORT[state.sport];
+  pickBtns($("#lensSeg"), LENSES, state.lens, o => o === "Parent" ? "Parent of a player" : sp ? lensName(sp, o) : o, v => { state.lens = v; savePrefs(); renderPrefs(); });
+  const sel = $("#knowsSel"); sel.innerHTML = "";
+  ["", ...KNOWN_SPORTS].forEach(o => { const op = document.createElement("option"); op.value = o; op.textContent = o || "None"; op.selected = o === state.knows; sel.appendChild(op); });
+  pickBtns($("#unitsSeg"), ["yards", "metric"], state.metric ? "metric" : "yards", o => o === "metric" ? "Metres too" : "Yards and feet", v => { state.metric = v === "metric"; savePrefs(); renderPrefs(); });
+}
+$("#knowsSel").addEventListener("change", e => { state.knows = e.target.value; if (state.knows && !["Basketball","Baseball","Football"].includes(state.knows)) state.metric = true; savePrefs(); renderPrefs(); });
 function buildAny(spec, level){
   if (!spec || typeof spec !== "object") return null;
   const sp = SPORT[state.sport];
@@ -319,13 +337,7 @@ function startLesson(title){
 }
 function openTopic(tp){
   const L = tp.lesson && tp.lesson.text ? tp.lesson : null;
-  const fits = L && !isNewish() && state.lens === "Fan" && !state.knows && !state.metric;
-  if (L && !fits && sampleFn) {
-    startLesson(tp.title);
-    const b = L.board ? buildAny(L.board) : null; if (b) { state.board = b; renderVisual(b); }
-    askClaude(`Teach me: ${tp.title} (${tp.desc}). ${b ? "Start from the diagram on screen and adapt it for me." : ""}\n\nA reference version written for a regular fan, to adapt (keep what's right, change the depth and angle for me):\n${L.text}`, {main:true, seed: b ? L.board : null, sources: L.sources});
-    return;
-  }
+  /* a starter lesson always opens as written; who is watching only shapes what Claude says when asked */
   if (L) {
     startLesson(tp.title);
     $("#lessonBody").innerHTML = md(L.text);

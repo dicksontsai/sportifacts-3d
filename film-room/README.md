@@ -1,6 +1,6 @@
 # Film Room
 
-A single-page lesson viewer with three levels. The hub is a grid of sports, each shown by a still of one of its own plays, with a place to describe a play of your own. A sport's page holds who you are, the level and its lesson lists. A play opens with an animated top-down board (or a stick-figure diagram for technique) and a short lesson beside it; on a phone the board stays at the top while the words scroll under it. Back always goes up one level.
+A single-page lesson viewer with three levels. The hub is a grid of sports, each shown by a still of one of its own plays, with a place to describe a play of your own. A sport's page holds the level of play and its lesson lists. Preferences (who is watching, their point of view, a sport they already know, units) is its own screen, reached from the header; it shapes only what Claude says when asked, never the written lessons. Every lesson has a chat with Claude under it. A play opens with an animated top-down board (or a stick-figure diagram for technique) and a short lesson beside it; on a phone the board stays at the top while the words scroll under it. Back always goes up one level.
 
 The stills on cards and rows are not artwork: the board's own drawing code makes each one and the result is copied into the card (`makeThumb` in `src/80-app.js`), a few at a time between frames.
 
