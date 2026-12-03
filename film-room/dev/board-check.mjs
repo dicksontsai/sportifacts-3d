@@ -59,7 +59,7 @@ export function checkFieldBoard(sport, spec, eng, text = '') {
   const b = eng.buildBoard(spec, sport);
   if (!b.players.length) { say('error', 'empty', 'the board has no players'); return out; }
   const ids = new Set(b.players.map(p => p.id));
-  const R = b.r || F.r;   // golf sizes its dots to the view
+  const R = F.track ? F.r : (b.r || F.r);   // golf sizes its dots to the view; a whole-track picture draws lanes closer than a dot
   const byId = Object.fromEntries(b.players.map(p => [p.id, p]));
 
   // ----- who is on the board
