@@ -76,7 +76,25 @@ function ballAt(i, u){
   const from = ballStatePos(before, i, st.ball.at) || [0,0];
   const to = st.ball.to ? (() => { const p = comp.bounds[i+1][st.ball.to]; const o = ballOffset(); return [p[0]+o[0], p[1]+o[1]]; })() : [st.ball.x, st.ball.y];
   const f = clamp((u - st.ball.at)/(1 - st.ball.at), 0, 1);
+  const ctl = F.ballCurve ? ballCtrl(from, to, st.ball.bend) : null;
+  if (ctl) { const g1 = 1-f; return {p:[g1*g1*from[0]+2*g1*f*ctl[0]+f*f*to[0], g1*g1*from[1]+2*g1*f*ctl[1]+f*f*to[1]], s: 1 + Math.sin(Math.PI*f)*0.8}; }
   return {p:[from[0]+(to[0]-from[0])*f, from[1]+(to[1]-from[1])*f], s: 1 + Math.sin(Math.PI*f)*0.55};
+}
+/* golf: a shot bends to the right of its line for bend > 0 (a fade or slice for a right-hander), left for bend < 0; the ball flies on the drawn curve */
+function ballCtrl(from, to, bend){
+  const dx = to[0]-from[0], dy = to[1]-from[1], len = Math.hypot(dx, dy) || 1, k = len*0.16*num(bend, 0);
+  return [(from[0]+to[0])/2 + dy/len*k, (from[1]+to[1])/2 - dx/len*k];
+}
+/* golf: the relief area, a circle around the reference point with the part nearer the hole cut away */
+function reliefPts(z){
+  const pin = B.hole && B.hole.pin, r = z.w/2, out = [];
+  const d0 = pin ? Math.hypot(z.x-pin[0], z.y-pin[1]) : 0;
+  for (let k = 0; k <= 48; k++) {
+    const a = k/48*2*Math.PI; let x = z.x + r*Math.cos(a), y = z.y + r*Math.sin(a);
+    if (pin) { const d = Math.hypot(x-pin[0], y-pin[1]); if (d < d0 && d > 0) { x = pin[0] + (x-pin[0])*d0/d; y = pin[1] + (y-pin[1])*d0/d; } }
+    out.push([x, y]);
+  }
+  return out;
 }
 function zigzag(pts, amp, wave){
   const out = [pts[0]];
@@ -96,19 +114,26 @@ function trimEnd(pts, by){
 }
 
 function renderField(b){
-  B = b; F = FIELDS[b.sport]; VIEW = b.view; comp = compileField(b);
+  B = b; F = b.r ? {...FIELDS[b.sport], r:b.r, lw:b.r*FIELDS[b.sport].lwRatio} : FIELDS[b.sport]; VIEW = b.view; comp = compileField(b);
   boardEl.className = "board " + F.surface + (F.wide ? " wide" : "");
   const XR = b.xr || F.x, vw = XR[1]-XR[0], vh = VIEW[1]-VIEW[0];
-  svg.setAttribute("viewBox", `${XR[0]} 0 ${vw} ${vh}`);
+  svg.setAttribute("viewBox", F.rot ? `0 0 ${vh} ${vw}` : `${XR[0]} 0 ${vw} ${vh}`);
   defs(F.r, F.lw);
   const G = {field: el("g",null,svg)}; DRAW[b.sport](G.field, b);
   G.zones = el("g",null,svg); G.paths = el("g",null,svg); G.notes = el("g",null,svg); G.tokens = el("g",null,svg); G.ball = el("g",null,svg);
   const dash = `${F.lw*2} ${F.lw*1.6}`;
   zoneEls = b.zones.map(z => {
     const g = el("g",{class:"zone "+z.team}, G.zones); const [cx,cy] = T(z.x,z.y);
-    if (z.shape === "ellipse") el("ellipse",{cx,cy,rx:z.w/2,ry:z.h/2,"stroke-width":F.lw*0.6,"stroke-dasharray":dash},g);
-    else el("rect",{x:cx-z.w/2,y:cy-z.h/2,width:z.w,height:z.h,rx:Math.min(z.w,z.h)*0.08,"stroke-width":F.lw*0.6,"stroke-dasharray":dash},g);
-    if (z.label) { const t = el("text",{x:cx-z.w/2+F.r*0.5, y: z.h < F.r*1.6 ? cy - F.r*0.6 : cy-z.h/2+F.r*1.25, "font-size":F.r*1.05},g); t.textContent = z.label.toUpperCase(); }
+    const zw = F.rot ? z.h : z.w, zh = F.rot ? z.w : z.h;
+    if (z.shape === "ellipse") el("ellipse",{cx,cy,rx:zw/2,ry:zh/2,"stroke-width":F.lw*0.6,"stroke-dasharray":dash},g);
+    else if (z.shape === "line") { el("path",{d:dPath(z.pts), fill:"none", class:"zline", "stroke-width":F.lw*0.7, "stroke-dasharray":dash},g);
+      if (z.label) { const [lx,ly] = T(z.pts[z.pts.length-1][0], z.pts[z.pts.length-1][1]); const t = el("text",{x:lx+F.r*0.6, y:ly, "font-size":F.r*1.05},g); t.textContent = z.label.toUpperCase(); }
+      return {g, it:z}; }
+    else if (z.shape === "relief") { el("path",{d:dPath(reliefPts(z)), "stroke-width":F.lw*0.6, "stroke-dasharray":dash},g);
+      if (z.label) { const t = el("text",{x:cx+z.w/2+F.r*0.4, y:cy, "font-size":F.r*1.05},g); t.textContent = z.label.toUpperCase(); }
+      return {g, it:z}; }
+    else el("rect",{x:cx-zw/2,y:cy-zh/2,width:zw,height:zh,rx:Math.min(zw,zh)*0.08,"stroke-width":F.lw*0.6,"stroke-dasharray":dash},g);
+    if (z.label) { const t = el("text",{x:cx-zw/2+F.r*0.5, y: zh < F.r*1.6 ? cy - F.r*0.6 : cy-zh/2+F.r*1.25, "font-size":F.r*1.05},g); t.textContent = z.label.toUpperCase(); }
     return {g, it:z};
   });
   moveEls = [];
@@ -121,7 +146,10 @@ function renderField(b){
     });
     if (s.ball) {
       const from = ballStatePos(comp.balls[i], i, s.ball.at), to = s.ball.to ? comp.bounds[i+1][s.ball.to] : [s.ball.x, s.ball.y];
-      if (from && to) {
+      const ctl = from && to && F.ballCurve ? ballCtrl(from, to, s.ball.bend) : null;
+      if (ctl) { const [ax,ay] = T(from[0],from[1]), [qx,qy] = T(ctl[0],ctl[1]), [bx,by] = T(to[0],to[1]);
+        moveEls.push({el: el("path",{d:`M${ax},${ay} Q${qx},${qy} ${bx},${by}`, class:"mv pass", "stroke-width":F.lw*1.1}, G.paths), step:i}); }
+      else if (from && to) {
         const [ax,ay] = T(from[0],from[1]), [bx,by] = T(to[0],to[1]);
         const mx = (ax+bx)/2, my = (ay+by)/2, len = Math.hypot(bx-ax, by-ay) || 1, k = Math.min(len*0.14, F.r*5);
         moveEls.push({el: el("path",{d:`M${ax},${ay} Q${mx-(by-ay)/len*k},${my+(bx-ax)/len*k} ${bx},${by}`, class:"mv pass", "stroke-width":F.lw*1.1}, G.paths), step:i});
@@ -151,6 +179,7 @@ function renderField(b){
     else if (b.sport === "basketball") { el("circle",{r:R*0.6, fill:"#E8590C", stroke:"#3B1A06", "stroke-width":F.lw*0.4}, ballEl); el("path",{d:`M${-R*0.6},0 H${R*0.6} M0,${-R*0.6} V${R*0.6}`, stroke:"#3B1A06", "stroke-width":F.lw*0.3}, ballEl); }
     else if (b.sport === "hockey") el("ellipse",{rx:R*0.45, ry:R*0.32, fill:"#111111"}, ballEl);
     else if (b.sport === "tennis") el("circle",{r:R*0.42, fill:"#D7F04A", stroke:"#3B4A0A", "stroke-width":F.lw*0.4}, ballEl);
+    else if (b.sport === "golf") el("circle",{r:R*0.42, fill:"#FFFFFF", stroke:"#111", "stroke-width":F.lw*0.35}, ballEl);
     else { el("circle",{r:R*0.55, fill:"#FFFFFF", stroke:"#111", "stroke-width":F.lw*0.45}, ballEl); el("circle",{r:R*0.2, fill: b.sport === "volleyball" ? "#2C6CA8" : b.sport === "baseball" ? "#C8312B" : "#111"}, ballEl); }
   }
   return {kind:"field", b, steps:b.steps, ...timeline(b.steps), frame:frameField, tagFlash:flashPlayer, legend:fieldLegend};

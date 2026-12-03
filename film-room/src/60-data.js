@@ -9,7 +9,7 @@ const SPORTS = [
   {key:"volleyball", name:"Volleyball", color:"#2C6CA8", hook:"Rotations, sets, blocking", team:true, field:true, levels:["High school","College","Olympic"], lens:["Fan","Parent","Player","Coach","Ref"]},
   {key:"tennis", name:"Tennis", color:"#3A6EA5", hook:"Serves, patterns, scoring", team:false, field:true, levels:["Club","College","Pro tour"], lens:["Fan","Parent","Player","Coach","Umpire"]},
   {key:"rugby", name:"Rugby", color:"#3D7A3E", hook:"Rucks, lineouts, sevens", team:true, field:true, levels:["Club","College","Pro / Olympic sevens"], lens:["Fan","Parent","Player","Coach","Ref"]},
-  {key:"golf", name:"Golf", color:"#4F8A3C", hook:"The swing, course strategy", team:false, field:false, levels:["Weekend golfer","College","Tour"], lens:["Fan","Parent","Golfer","Coach","Rules official"]},
+  {key:"golf", name:"Golf", color:"#4F8A3C", hook:"The swing, course strategy", team:false, field:true, levels:["Weekend golfer","College","Tour"], lens:["Fan","Parent","Golfer","Coach","Rules official"]},
   {key:"track", name:"Track & Field", color:"#B5452A", hook:"Starts, relays, race tactics", team:false, field:false, levels:["High school","College","Olympic"], lens:["Fan","Parent","Athlete","Coach","Official"]},
   {key:"swimming", name:"Swimming", color:"#1F7FA8", hook:"Strokes, turns, pacing", team:false, field:false, levels:["High school","College","Olympic"], lens:["Fan","Parent","Swimmer","Coach","Official"]}
 ];
