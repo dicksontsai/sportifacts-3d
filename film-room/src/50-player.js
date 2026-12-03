@@ -96,8 +96,9 @@ function trimEnd(pts, by){
 }
 
 function renderField(b){
-  B = b; F = FIELDS[b.sport]; VIEW = b.view; comp = compileField(b);
+  B = b; F = FIELDS[b.sport]; if (F.track) F = {...F, r:b.r || F.r, lw:b.lw || F.lw}; VIEW = b.view; comp = compileField(b);
   boardEl.className = "board " + F.surface + (F.wide ? " wide" : "");
+  if (F.track) boardEl.style.setProperty("--surround", "#24352B"); else if (!F.pool) boardEl.style.removeProperty("--surround");
   const XR = b.xr || F.x, vw = XR[1]-XR[0], vh = VIEW[1]-VIEW[0];
   svg.setAttribute("viewBox", `${XR[0]} 0 ${vw} ${vh}`);
   defs(F.r, F.lw);
@@ -106,9 +107,11 @@ function renderField(b){
   const dash = `${F.lw*2} ${F.lw*1.6}`;
   zoneEls = b.zones.map(z => {
     const g = el("g",{class:"zone "+z.team}, G.zones); const [cx,cy] = T(z.x,z.y);
-    if (z.shape === "ellipse") el("ellipse",{cx,cy,rx:z.w/2,ry:z.h/2,"stroke-width":F.lw*0.6,"stroke-dasharray":dash},g);
+    if (z.shape === "band") el("path",{d:dPath(z.pts)+"Z","stroke-width":F.lw*0.6,"stroke-dasharray":dash},g);
+    else if (z.shape === "ellipse") el("ellipse",{cx,cy,rx:z.w/2,ry:z.h/2,"stroke-width":F.lw*0.6,"stroke-dasharray":dash},g);
     else el("rect",{x:cx-z.w/2,y:cy-z.h/2,width:z.w,height:z.h,rx:Math.min(z.w,z.h)*0.08,"stroke-width":F.lw*0.6,"stroke-dasharray":dash},g);
-    if (z.label) { const t = el("text",{x:cx-z.w/2+F.r*0.5, y: z.h < F.r*1.6 ? cy - F.r*0.6 : cy-z.h/2+F.r*1.25, "font-size":F.r*1.05},g); t.textContent = z.label.toUpperCase(); }
+    if (z.label && z.shape === "band") { const t = el("text",{x:cx, y:cy, "font-size":F.r*1.05, "dominant-baseline":"central"},g); t.textContent = z.label.toUpperCase(); }
+    else if (z.label) { const t = el("text",{x:cx-z.w/2+F.r*0.5, y: z.h < F.r*1.6 ? cy - F.r*0.6 : cy-z.h/2+F.r*1.25, "font-size":F.r*1.05},g); t.textContent = z.label.toUpperCase(); }
     return {g, it:z};
   });
   moveEls = [];
@@ -150,6 +153,7 @@ function renderField(b){
     if (b.sport === "football" || b.sport === "rugby") { el("ellipse",{rx:R*0.62, ry:R*0.4, fill: b.sport === "rugby" ? "#F3EEDF" : "#7A3E1B", stroke:"#2A1408", "stroke-width":F.lw*0.4}, ballEl); if (b.sport === "football") el("line",{x1:-R*0.22,y1:0,x2:R*0.22,y2:0,stroke:"#FFFFFF","stroke-width":F.lw*0.45},ballEl); }
     else if (b.sport === "basketball") { el("circle",{r:R*0.6, fill:"#E8590C", stroke:"#3B1A06", "stroke-width":F.lw*0.4}, ballEl); el("path",{d:`M${-R*0.6},0 H${R*0.6} M0,${-R*0.6} V${R*0.6}`, stroke:"#3B1A06", "stroke-width":F.lw*0.3}, ballEl); }
     else if (b.sport === "hockey") el("ellipse",{rx:R*0.45, ry:R*0.32, fill:"#111111"}, ballEl);
+    else if (b.sport === "track") el("rect",{x:-R*0.75, y:-R*0.2, width:R*1.5, height:R*0.4, rx:R*0.12, fill:"#F2C230", stroke:"#3B2A10", "stroke-width":F.lw*0.35}, ballEl);
     else if (b.sport === "tennis") el("circle",{r:R*0.42, fill:"#D7F04A", stroke:"#3B4A0A", "stroke-width":F.lw*0.4}, ballEl);
     else { el("circle",{r:R*0.55, fill:"#FFFFFF", stroke:"#111", "stroke-width":F.lw*0.45}, ballEl); el("circle",{r:R*0.2, fill: b.sport === "volleyball" ? "#2C6CA8" : b.sport === "baseball" ? "#C8312B" : "#111"}, ballEl); }
   }
@@ -182,6 +186,11 @@ function fieldLegend(){
   const sw = inner => `<svg viewBox="0 0 22 12" aria-hidden="true">${inner}</svg>`;
   const items = [[sw(`<circle cx="11" cy="6" r="5" fill="${A}" stroke="#000" stroke-opacity=".4"/>`), nm.a],[sw(`<path d="M11 0.5L16.5 6 11 11.5 5.5 6z" fill="${Bc}" stroke="#C2410C" stroke-opacity=".7"/>`), nm.b]];
   if (B.players.some(p => p.team === "ref")) items.push([sw(`<rect x="6" y="1" width="10" height="10" rx="2" fill="#fff"/><path d="M7.5 1v10M14.5 1v10" stroke="#111" stroke-width="2.5"/>`), nm.ref]);
+  if (F.track) {
+    items.push([sw(`<path d="M1 6H17" stroke="#E9EFE9" stroke-width="1.6"/><path d="M15 2.5L21 6 15 9.5z" fill="#E9EFE9"/>`), "running"]);
+    if (B.ball || B.steps.some(s => s.ball)) items.push([sw(`<rect x="4" y="4" width="14" height="4" rx="1.2" fill="#F2C230" stroke="#3B2A10"/>`), "baton"]);
+    return items;
+  }
   items.push([sw(`<path d="M1 6H17" stroke="#E9EFE9" stroke-width="1.6"/><path d="M15 2.5L21 6 15 9.5z" fill="#E9EFE9"/>`), "run / route"]);
   items.push([sw(`<path d="M1 6H19" stroke="#E9EFE9" stroke-width="1.6"/><path d="M19.5 1.5V10.5" stroke="#E9EFE9" stroke-width="2"/>`), "block / screen"]);
   items.push([sw(`<path d="M1 6H21" stroke="#E9EFE9" stroke-width="1.6" stroke-dasharray="3 2.4"/>`), "drop / shift"]);

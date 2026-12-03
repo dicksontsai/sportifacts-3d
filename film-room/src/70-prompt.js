@@ -54,9 +54,9 @@ FIELD diagram (top-down, for positions, plays, tactics and officials):
 - "ball": {"holder": id} or {"x","y"}; "focus": up to 3 ids to ring; "view": [yMin, yMax] to zoom${Fd.fixedView ? " (not used for this sport)" : ""}.
 - "zones": [{"shape":"rect"|"ellipse","x","y" (center),"w","h","label"(≤18 chars),"team":"a"|"b","step"?,"until"?}]; "notes": [{"x","y","text"(≤14 chars),"step"?,"until"?}].
 - "steps": 1-4 phases. Each {"caption" (≤90 chars), "dur" seconds (default 2.2), "moves":[{"id","path":[[x,y],...] (1-4 waypoints from the player's current spot),"kind","delay"?}], "ball":{"to": id,"at":0-0.9} or {"x","y","at"}}. kinds: route, cut, run, rush, block, screen, drop, motion, dribble. "step"/"until" are 1-based.
-Coordinates (${Fd.unit}): ${Fd.coords}
+Coordinates (${st.sport === "track" ? "metres along the track, and lanes" : Fd.unit}): ${Fd.coords}
 ${presetText(st.sport)}
-Keep it realistic: players cover about ${st.sport === "basketball" ? "12-18 feet" : Fd.unit === "feet" ? "25-45 feet" : Fd.unit === "meters" ? (st.sport === "volleyball" || st.sport === "tennis" ? "4-8 meters" : "10-15 meters") : "10-15 yards"} in a 2-second step. Tokens are about ${Math.round(Fd.r*20)/10} ${Fd.unit} across; keep opponents that far apart unless in contact. Mirror real alignments.
+${st.sport === "track" ? "Keep it realistic: steps are not real time, so a step may cover a whole lap or one part of a race (the start, a bend, the bell lap, the last 100 m). Keep runners in their lanes in laned races; in a pack, runners sit about one stride (2 m) apart and half a lane to a lane apart. Officials stand outside the track (lane 9.5 to 11) or in the infield (lane 0 to -2)." : `Keep it realistic: players cover about ${st.sport === "basketball" ? "12-18 feet" : Fd.unit === "feet" ? "25-45 feet" : Fd.unit === "meters" ? (st.sport === "volleyball" || st.sport === "tennis" ? "4-8 meters" : "10-15 meters") : "10-15 yards"} in a 2-second step. Tokens are about ${Math.round(Fd.r*20)/10} ${Fd.unit} across; keep opponents that far apart unless in contact. Mirror real alignments.`}
 `;
   }
   s += `
