@@ -230,7 +230,7 @@ export function checkTopicText(t, nLv = 3) {
 }
 
 // What every sport file must say about itself: its levels of play, a line about each, and its lesson lists.
-export function checkShape(sport, C) {
+export function checkShape(sport, C, eng) {
   const out = [], say = msg => out.push({ sport, msg });
   const levels = C.levels, tabs = C.tabs, notes = C.levelNotes;
   if (!Array.isArray(levels) || levels.length < 3 || levels.length > 4 || levels.some(l => typeof l !== 'string' || !l.trim())) say('"levels" should name 3 or 4 levels of play');
@@ -241,6 +241,7 @@ export function checkShape(sport, C) {
     if (keys.join() !== lists.join()) say(`tabs (${keys.join(', ')}) and lesson lists (${lists.join(', ')}) should match, in order`);
     if (keys[0] !== 'basics') say('the first list should be "basics", shown to brand-new viewers');
   }
+  if (eng && Array.isArray(levels) && eng.SPORT[sport] && eng.SPORT[sport].levels.join('|') !== levels.join('|')) say(`levels (${levels.join(', ')}) differ from SPORTS in src/60-data.js (${eng.SPORT[sport].levels.join(', ')}), which the tools outside the page use`);
   if (!Array.isArray(notes) || !Array.isArray(levels) || notes.length !== levels.length) say('"levelNotes" needs one line per level');
   else notes.forEach((n, i) => { if (typeof n !== 'string' || !n.trim() || n.length > 120) say(`the note for ${levels[i]} should be one line of at most 120 characters`); });
   return out;
@@ -251,7 +252,7 @@ export function checkAll(eng = loadEngine(), content = loadContent()) {
   const rows = [], lists = [], shape = [];
   for (const sport of Object.keys(content)) {
     const seen = new Set();
-    shape.push(...checkShape(sport, content[sport]));
+    shape.push(...checkShape(sport, content[sport], eng));
     const levels = Array.isArray(content[sport].levels) && content[sport].levels.length ? content[sport].levels : eng.SPORT[sport].levels, nLv = levels.length;
     for (const [list, topics] of Object.entries(content[sport].topics || {})) {
       for (let lv = 0; lv < nLv; lv++) {

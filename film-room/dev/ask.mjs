@@ -1,6 +1,6 @@
 // Tests the drawing instructions with real answers.
 //
-//   node film-room/dev/ask.mjs prompt <sport> <know> <level 0-2> "<question>" > q.txt
+//   node film-room/dev/ask.mjs prompt <sport> <know> <level index> "<question>" > q.txt
 //     prints exactly what the page sends for a first question: the
 //     instructions for that sport and viewer, then the viewer's message.
 //     know is kid, new, fan or played. Give q.txt to a fresh Claude as one
@@ -20,7 +20,7 @@ const [mode, sport, ...rest] = process.argv.slice(2);
 const eng = loadEngine();
 const S = eng.SPORT[sport];
 if (!S || !['prompt', 'check'].includes(mode)) {
-  console.error('usage: ask.mjs prompt <sport> <know> <level 0-2> "<question>"\n       ask.mjs check <sport> <answer.txt> ...\nsports: ' + Object.keys(eng.SPORT).join(', '));
+  console.error('usage: ask.mjs prompt <sport> <know> <level index> "<question>"\n       ask.mjs check <sport> <answer.txt> ...\nsports: ' + Object.keys(eng.SPORT).join(', '));
   process.exit(1);
 }
 
