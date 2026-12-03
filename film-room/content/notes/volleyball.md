@@ -11,7 +11,7 @@
 - **Tabs:** `basics` (How the game works), `receive` (Serve and receive), `attack` (Attack), `defense` (Defense), `rules` (Rules). There is no positions tab: the five jobs are one basics lesson (`b_positions`), and each job shows up where it acts. Tests for the tabs: receive = the picture at the moment of the serve (who stands where, where the server aims); attack = what the team with the ball does after the pass; defense = block and dig shapes, and calls like "Free!" and "Down!"; rules = lines, counts and officials.
 - **Board use:** every board is a top-down moment about where people stand and move. No lesson is about hand or body contact. The old net-touch lesson is gone; the net rule now sits inside the high school officials lesson, shown by who watches the net from where.
 - **No comparisons between levels inside a lesson.** Shared lessons (all levels or several) were checked sentence by sentence to be true at each level they are listed at.
-- **College** lessons follow the NCAA women's rules where men's and women's rules differ, since that is most college volleyball on TV. No sentence is false for the men's game except where a lesson says "women's" or "Division I women's".
+- **College** lessons follow the college rules women's rules where men's and women's rules differ, since that is most college volleyball on TV. No sentence is false for the men's game except where a lesson says "women's" or "Division I women's".
 
 ## Lessons at each level
 
@@ -67,8 +67,8 @@
 
 ## Unconfirmed (left out of the lessons)
 
-- High school: the number of line judges and timeouts per set (the NFHS book is paywalled). The lesson says "line judges" without a number.
-- Whether the FIVB 2025 and 2026 test rules (receivers judged at the toss or the whistle, double contact on the set allowed) became permanent. Only the rulebook rule is taught, plus "in 2026 test events" wording in `intl_overlap`.
+- High school: the number of line judges and timeouts per set (the high school book is paywalled). The lesson says "line judges" without a number.
+- Whether the international body 2025 and 2026 test rules (receivers judged at the toss or the whistle, double contact on the set allowed) became permanent. Only the rulebook rule is taught, plus "in 2026 test events" wording in `intl_overlap`.
 - Current serve-type shares in US youth, high school and college play: no published numbers found, so no lesson gives one.
 - Tactics that rest on coaching consensus rather than a number: middle-up defense at youth level, high school perimeter as the default, college serving specialists, the serve into the setter's lane.
 

@@ -65,12 +65,12 @@ None. Every lesson has a diagram.
 ## Unconfirmed (left out of the lessons)
 
 - Club: the share of points ending on errors vs winners, double-fault rates and net-play rates at league level. Only rally length and unreturned serves were found.
-- Club: the length of the USTA League match tiebreak (the regulations say "match tiebreak"; the ITF allows 7 or 10). The lesson says only "a single long match tiebreak".
+- Club: the length of the national body League match tiebreak (the regulations say "match tiebreak"; the international body allows 7 or 10). The lesson says only "a single long match tiebreak".
 - Club: The Code's serve-call and foot-fault items were read from a 2021 reprint; the 2025 Friend at Court is cited but its Code section was not read line by line.
 - College: measured formation use (I-formation, Australian, serve-and-volley rates) and playing style. Lessons describe the options without numbers.
 - College: the penalty for the receiver's partner standing in the receiver's box (rule found, penalty not checked).
 - Pro tour: no-ad scoring in regular tour doubles, doubles formats at the majors, the full split of a 9-person line crew, and when the shot clock starts.
-- Pro tour: ATP/WTA coaching rules beyond the ITF framework and the majors' coaches' seats.
+- Pro tour: The pro tour/the pro tour coaching rules beyond the international body framework and the majors' coaches' seats.
 - Technique: club and college serve speeds, contact height, split-step landing angles, volley contact distance.
 - Sources from coaching sites (no man's land, recovery position, lob coverage, doubles strategy) are general coaching guidance, not level-specific measurement.
 

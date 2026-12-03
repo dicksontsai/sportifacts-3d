@@ -41,7 +41,7 @@ Level-only share of the non-basics lessons: Youth 15/15, High school 10/15, Coll
 - `counter` moved to College as `c_counter`; youth `y_counter`; pro gets `counter_press` instead.
 - `press` renamed `press_trap` (College, Pro); College adds `c_press_shape` for the setup picture.
 - `second_balls` moved to High school as `hs_long_second` (direct play is the high school habit).
-- `positions_7v7` replaced by `y_shape_7v7`: US Soccer's recommended 7v7 shape is 1-3-2-1, not 2-3-1.
+- `positions_7v7` replaced by `y_shape_7v7`: The national youth body's recommended 7v7 shape is 1-3-2-1, not 2-3-1.
 - `winger` dropped: a one-on-one dribble is a body moment the board can't show; replaced by `hs_cutback`.
 - `keeper` dropped: the keeper's passing is covered in `p_through_press` and `buildout_keeper`.
 - `cb_pair` and `false9` dropped for room (4 per list per level).
@@ -52,7 +52,7 @@ Level-only share of the non-basics lessons: Youth 15/15, High school 10/15, Coll
 - `advantage` dropped: it is a referee's judgment, not a line or a count.
 - `ncaa_clock` became text-only `c_clock` (no stoppage time; ties allowed since 2022).
 - `video_challenge` reframed as `c_challenge`: two challenges, shown by the call the board can show (foul inside or outside the box).
-- `keeper_8s` now listed at High school, College and Pro: all three moved to 8 seconds and a corner kick (IFAB 2025/26, NCAA 2026, NFHS 2026-27).
+- `keeper_8s` now listed at High school, College and Pro: all three moved to 8 seconds and a corner kick (the international body 2025/26, the college rules 2026, the high school rules 2026-27).
 - `dogso` reframed to the four positional tests (distance, direction, defenders, control) and inside versus outside the box.
 - `var` reframed as `var_offside` (lines at the pass; arms don't count).
 - `fouls_cards` reframed around where the foul happened (free kick versus penalty).
@@ -66,10 +66,10 @@ Level-only share of the non-basics lessons: Youth 15/15, High school 10/15, Coll
 ## Unconfirmed (left out of lesson text)
 - 7v7 and 9v9 marking sizes (penalty area, goal area, circle, penalty mark at 10 yd) come from a state appendix; the pitch numbers sent to the app use them.
 - 7v7 and 9v9 free-kick and corner distances: standards say the Laws apply unchanged (implies 10 yd); no number given in lessons.
-- Heading penalty details differ between the small-sided standards (any header) and US Youth Soccer Rule 305 (deliberate only, moved outside the penalty area). The lesson says some leagues only punish a deliberate header.
-- NCAA: which corner the 8-second corner is taken from, whether a successful challenge is kept, and whether NCAA has the 1-yard wall rule (no college wall lesson).
+- Heading penalty details differ between the small-sided standards (any header) and the national youth body Rule 305 (deliberate only, moved outside the penalty area). The lesson says some leagues only punish a deliberate header.
+- The college rules: which corner the 8-second corner is taken from, whether a successful challenge is kept, and whether the college rules has the 1-yard wall rule (no college wall lesson).
 - High school formation frequency (4-4-2 "many teams") and the sweeper come from coaching guidance, not a survey.
-- College pressing as a habit is inferred from the NCAA's substitution data and points of emphasis.
+- College pressing as a habit is inferred from the college rule-makers' substitution data and points of emphasis.
 - High school: when a cautioned player may return (next legal sub opportunity, per a state exam question).
 
 ## Hub play

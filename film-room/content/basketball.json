@@ -93,8 +93,8 @@
         "id": "X1",
         "label": "X1",
         "team": "b",
-        "x": 0.0,
-        "y": 22.0
+        "x": 0,
+        "y": 22
        },
        {
         "id": "X2",
@@ -143,7 +143,7 @@
       "steps": [
        {
         "caption": "1 passes to 3, who steps up to the elbow, the corner of the free-throw line.",
-        "dur": 2.0,
+        "dur": 2,
         "moves": [
          {
           "id": "3",
@@ -221,7 +221,7 @@
        },
        {
         "caption": "Later 2 is fouled on a shot. Line-up: 3 offense with the shooter, 3 defenders.",
-        "dur": 3.0,
+        "dur": 3,
         "moves": [
          {
           "id": "2",
@@ -388,7 +388,7 @@
      },
      "sources": [
       {
-       "name": "USA Basketball youth guidelines: rules and standards",
+       "name": "National youth guidelines: rules and standards",
        "url": "https://www.quickscores.com/downloads/mwrhuachucayouth_USA_Basketball_Youth_Guidelines__Rules_and_Standards.pdf"
       },
       {
@@ -496,7 +496,7 @@
       "steps": [
        {
         "caption": "Bunched up! Coach calls the spots, and all five run to their own.",
-        "dur": 3.0,
+        "dur": 3,
         "moves": [
          {
           "id": "1",
@@ -604,7 +604,7 @@
      },
      "sources": [
       {
-       "name": "USA Basketball Youth Development Guidebook",
+       "name": "National youth Development Guidebook",
        "url": "https://cloud.rampinteractive.com/visionbasketballacademy/files/LTAD%20USA%20Basketball.pdf"
       }
      ],
@@ -667,8 +667,8 @@
         "id": "X1",
         "label": "X1",
         "team": "b",
-        "x": 0.0,
-        "y": 22.0
+        "x": 0,
+        "y": 22
        },
        {
         "id": "X2",
@@ -709,14 +709,14 @@
       "steps": [
        {
         "caption": "1 passes to 2. X2 closes to arm's length; X1 backs off a step.",
-        "dur": 2.0,
+        "dur": 2,
         "moves": [
          {
           "id": "X2",
           "path": [
            [
             11.8,
-            16.0
+            16
            ]
           ],
           "kind": "drop",
@@ -726,8 +726,8 @@
           "id": "X1",
           "path": [
            [
-            0.0,
-            20.0
+            0,
+            20
            ]
           ],
           "kind": "drop",
@@ -741,7 +741,7 @@
        },
        {
         "caption": "2 dribbles toward the corner. X2 slides with him, still on the basket side.",
-        "dur": 2.0,
+        "dur": 2,
         "moves": [
          {
           "id": "2",
@@ -779,14 +779,14 @@
        },
        {
         "caption": "2 passes back to 1. Now X1 closes in and X2 backs off toward the hoop.",
-        "dur": 2.0,
+        "dur": 2,
         "moves": [
          {
           "id": "X1",
           "path": [
            [
-            0.0,
-            22.0
+            0,
+            22
            ]
           ],
           "kind": "drop",
@@ -813,11 +813,11 @@
      },
      "sources": [
       {
-       "name": "USA Basketball Youth Development Guidebook",
+       "name": "National youth Development Guidebook",
        "url": "https://cloud.rampinteractive.com/visionbasketballacademy/files/LTAD%20USA%20Basketball.pdf"
       },
       {
-       "name": "USA Basketball youth guidelines: rules and standards",
+       "name": "National youth guidelines: rules and standards",
        "url": "https://www.quickscores.com/downloads/mwrhuachucayouth_USA_Basketball_Youth_Guidelines__Rules_and_Standards.pdf"
       }
      ],
@@ -979,7 +979,7 @@
           "id": "X1",
           "path": [
            [
-            0.0,
+            0,
             26.5
            ]
           ],
@@ -989,7 +989,7 @@
           "id": "X2",
           "path": [
            [
-            11.0,
+            11,
             15.3
            ]
           ],
@@ -999,7 +999,7 @@
           "id": "X3",
           "path": [
            [
-            -11.0,
+            -11,
             15.3
            ]
           ],
@@ -1029,14 +1029,14 @@
        },
        {
         "caption": "1 passes to 2 on the wing. X2 closes in.",
-        "dur": 2.0,
+        "dur": 2,
         "moves": [
          {
           "id": "X2",
           "path": [
            [
             11.8,
-            16.0
+            16
            ]
           ],
           "kind": "drop",
@@ -1182,11 +1182,11 @@
      },
      "sources": [
       {
-       "name": "USA Basketball youth guidelines: rules and standards",
+       "name": "National youth guidelines: rules and standards",
        "url": "https://www.quickscores.com/downloads/mwrhuachucayouth_USA_Basketball_Youth_Guidelines__Rules_and_Standards.pdf"
       },
       {
-       "name": "USA Basketball Youth Development Guidebook",
+       "name": "National youth Development Guidebook",
        "url": "https://cloud.rampinteractive.com/visionbasketballacademy/files/LTAD%20USA%20Basketball.pdf"
       }
      ],
@@ -1393,7 +1393,7 @@
      },
      "sources": [
       {
-       "name": "NCAA men's rule book 2026-27",
+       "name": "College men's rule book 2026-27",
        "url": "https://ncaaorg.s3.amazonaws.com/championships/sports/basketball/rules/men/PRMBB_RulesBook.pdf"
       },
       {
@@ -1583,7 +1583,7 @@
        },
        {
         "caption": "1 passes to 2 on the wing. X2 steps out to guard the ball.",
-        "dur": 2.0,
+        "dur": 2,
         "moves": [
          {
           "id": "X2",
@@ -1615,7 +1615,7 @@
        },
        {
         "caption": "2 shoots before the shot clock runs out. Players turn to the rim.",
-        "dur": 2.0,
+        "dur": 2,
         "moves": [
          {
           "id": "5",
@@ -1658,7 +1658,7 @@
        },
        {
         "caption": "The shot misses and X5 grabs the rebound: the other team has the ball now.",
-        "dur": 2.0,
+        "dur": 2,
         "moves": [
          {
           "id": "X5",
@@ -1713,7 +1713,7 @@
      },
      "sources": [
       {
-       "name": "NCAA men's rule book 2026-27",
+       "name": "College men's rule book 2026-27",
        "url": "https://ncaaorg.s3.amazonaws.com/championships/sports/basketball/rules/men/PRMBB_RulesBook.pdf"
       },
       {
@@ -1721,7 +1721,7 @@
        "url": "https://official.nba.com/rule-no-7-24-second-clock"
       },
       {
-       "name": "NFHS shot clock guidelines 2025-26",
+       "name": "High school shot clock guidelines 2025-26",
        "url": "https://khsaa.org/common_documents/Rules-Basketball-Rules%20and%20NFHS%20Guidance/2025-26/NFHS%202025-26-NFHS%20Shot%20Clock%20Guidelines.pdf"
       }
      ],
@@ -2128,7 +2128,7 @@
        },
        {
         "caption": "1 shoots. As the ball is released, the lane players step in.",
-        "dur": 2.0,
+        "dur": 2,
         "moves": [
          {
           "id": "X4",
@@ -2225,7 +2225,7 @@
      },
      "sources": [
       {
-       "name": "NCAA men's rule book 2026-27",
+       "name": "College men's rule book 2026-27",
        "url": "https://ncaaorg.s3.amazonaws.com/championships/sports/basketball/rules/men/PRMBB_RulesBook.pdf"
       },
       {
@@ -2233,7 +2233,7 @@
        "url": "https://official.nba.com/rule-no-9-free-throws-and-penalties/"
       },
       {
-       "name": "NFHS basketball rules changes 2023-24",
+       "name": "High school basketball rules changes 2023-24",
        "url": "https://nfhs.org/stories/free-throw-procedures-and-foul-administration-amended-in-2023-24-high-school-basketball-rules-changes"
       }
      ],
@@ -2305,14 +2305,14 @@
         "id": "X2",
         "label": "X2",
         "team": "b",
-        "x": 5.0,
+        "x": 5,
         "y": 19.2
        },
        {
         "id": "X3",
         "label": "X3",
         "team": "b",
-        "x": -5.0,
+        "x": -5,
         "y": 19.2
        },
        {
@@ -2327,7 +2327,7 @@
         "label": "X5",
         "team": "b",
         "x": 2.9,
-        "y": 10.0
+        "y": 10
        }
       ],
       "ball": {
@@ -2452,8 +2452,8 @@
           "id": "X1",
           "path": [
            [
-            0.0,
-            22.0
+            0,
+            22
            ]
           ],
           "kind": "drop"
@@ -2462,7 +2462,7 @@
           "id": "X2",
           "path": [
            [
-            11.0,
+            11,
             15.3
            ]
           ],
@@ -2472,7 +2472,7 @@
           "id": "X3",
           "path": [
            [
-            -11.0,
+            -11,
             15.3
            ]
           ],
@@ -2502,7 +2502,7 @@
        },
        {
         "caption": "Same drive, now with room. X2 leaves 2 to step in front of 1.",
-        "dur": 2.0,
+        "dur": 2,
         "moves": [
          {
           "id": "1",
@@ -2581,7 +2581,7 @@
      },
      "sources": [
       {
-       "name": "USA Basketball Youth Development Guidebook",
+       "name": "National youth Development Guidebook",
        "url": "https://cloud.rampinteractive.com/visionbasketballacademy/files/LTAD%20USA%20Basketball.pdf"
       },
       {
@@ -2660,7 +2660,7 @@
         "label": "X2",
         "team": "b",
         "x": 11.8,
-        "y": 16.0
+        "y": 16
        },
        {
         "id": "X3",
@@ -2711,8 +2711,8 @@
           "id": "X1",
           "path": [
            [
-            0.0,
-            22.0
+            0,
+            22
            ]
           ],
           "kind": "drop",
@@ -2772,7 +2772,7 @@
           "id": "X5",
           "path": [
            [
-            11.0,
+            11,
             15.3
            ]
           ],
@@ -2820,7 +2820,7 @@
      },
      "sources": [
       {
-       "name": "USA Basketball Youth Development Guidebook",
+       "name": "National youth Development Guidebook",
        "url": "https://cloud.rampinteractive.com/visionbasketballacademy/files/LTAD%20USA%20Basketball.pdf"
       },
       {
@@ -2887,8 +2887,8 @@
         "id": "X1",
         "label": "X1",
         "team": "b",
-        "x": 0.0,
-        "y": 22.0
+        "x": 0,
+        "y": 22
        },
        {
         "id": "X2",
@@ -2937,7 +2937,7 @@
           "path": [
            [
             11.8,
-            16.0
+            16
            ]
           ],
           "kind": "drop",
@@ -3090,7 +3090,7 @@
           "path": [
            [
             -0.4,
-            22.0
+            22
            ]
           ],
           "kind": "drop",
@@ -3121,7 +3121,7 @@
        "url": "https://www.breakthroughbasketball.com/offense/motion-offense-youth-basketball"
       },
       {
-       "name": "USA Basketball Youth Development Guidebook",
+       "name": "National youth Development Guidebook",
        "url": "https://cloud.rampinteractive.com/visionbasketballacademy/files/LTAD%20USA%20Basketball.pdf"
       }
      ],
@@ -3192,14 +3192,14 @@
         "label": "X5",
         "team": "b",
         "x": 4.7,
-        "y": 7.0
+        "y": 7
        },
        {
         "id": "X4",
         "label": "X4",
         "team": "b",
         "x": -4.7,
-        "y": 7.0
+        "y": 7
        },
        {
         "id": "X2",
@@ -3392,7 +3392,7 @@
      },
      "sources": [
       {
-       "name": "USA Basketball Youth Development Guidebook",
+       "name": "National youth Development Guidebook",
        "url": "https://cloud.rampinteractive.com/visionbasketballacademy/files/LTAD%20USA%20Basketball.pdf"
       },
       {
@@ -3984,7 +3984,7 @@
      },
      "sources": [
       {
-       "name": "NFHS: the shot clock in high school basketball (2025)",
+       "name": "High school: the shot clock in high school basketball (2025)",
        "url": "https://nfhs.org/stories/around-the-nation-an-updated-look-at-the-shot-clock-in-high-school-basketball"
       },
       {
@@ -4455,7 +4455,7 @@
        "url": "https://www.breakthroughbasketball.com/plays/baseline-box-plays"
       },
       {
-       "name": "NFHS basketball rules changes 2023-24",
+       "name": "High school basketball rules changes 2023-24",
        "url": "https://nfhs.org/stories/free-throw-procedures-and-foul-administration-amended-in-2023-24-high-school-basketball-rules-changes"
       },
       {
@@ -4614,7 +4614,7 @@
        },
        {
         "caption": "2 swings it back to 1 at the top while 4 screens down on the left.",
-        "dur": 2.0,
+        "dur": 2,
         "moves": [
          {
           "id": "4",
@@ -4705,7 +4705,7 @@
        },
        {
         "caption": "X4 stepped out to slow 3, so 4 slips to the rim for a pass from 3.",
-        "dur": 2.0,
+        "dur": 2,
         "moves": [
          {
           "id": "4",
@@ -4752,7 +4752,7 @@
        "url": "https://www.coachesclipboard.net/BlockerMoverOffense.html"
       },
       {
-       "name": "NCAA major rules differences 2026-27",
+       "name": "College major rules differences 2026-27",
        "url": "https://ncaaorg.s3.amazonaws.com/championships/sports/basketball/rules/common/2026-27PRXBB_MajorRulesDifferences.pdf"
       }
      ],
@@ -4855,7 +4855,7 @@
       "steps": [
        {
         "caption": "Horns: bigs at both elbows, shooters in the corners. 5 steps up to screen.",
-        "dur": 2.0,
+        "dur": 2,
         "moves": [
          {
           "id": "1",
@@ -5013,7 +5013,7 @@
        "url": "https://www.thehoopsgeek.com/basketball-horns-offense/"
       },
       {
-       "name": "NCAA men's rule book 2026-27",
+       "name": "College men's rule book 2026-27",
        "url": "https://ncaaorg.s3.amazonaws.com/championships/sports/basketball/rules/men/PRMBB_RulesBook.pdf"
       }
      ],
@@ -5235,7 +5235,7 @@
        },
        {
         "caption": "4 finds 5 in the short corner. X5 steps up and X3 drops into the lane.",
-        "dur": 2.0,
+        "dur": 2,
         "moves": [
          {
           "id": "X5",
@@ -5305,7 +5305,7 @@
        "url": "https://www.coachesclipboard.net/131zoneoffense.html"
       },
       {
-       "name": "NCAA men's rule book 2026-27",
+       "name": "College men's rule book 2026-27",
        "url": "https://ncaaorg.s3.amazonaws.com/championships/sports/basketball/rules/men/PRMBB_RulesBook.pdf"
       }
      ],
@@ -5422,7 +5422,7 @@
       "steps": [
        {
         "caption": "0:42 left. 1 pushes the ball up instead of walking it.",
-        "dur": 2.0,
+        "dur": 2,
         "moves": [
          {
           "id": "1",
@@ -5683,11 +5683,11 @@
      },
      "sources": [
       {
-       "name": "NCAA major rules differences 2026-27",
+       "name": "College major rules differences 2026-27",
        "url": "https://ncaaorg.s3.amazonaws.com/championships/sports/basketball/rules/common/2026-27PRXBB_MajorRulesDifferences.pdf"
       },
       {
-       "name": "NCAA men's rule book 2026-27",
+       "name": "College men's rule book 2026-27",
        "url": "https://ncaaorg.s3.amazonaws.com/championships/sports/basketball/rules/men/PRMBB_RulesBook.pdf"
       }
      ],
@@ -6352,7 +6352,7 @@
        },
        {
         "caption": "1 turns the corner left. 4 plants a back screen on X5 as 5 starts to roll.",
-        "dur": 2.0,
+        "dur": 2,
         "moves": [
          {
           "id": "1",
@@ -6426,7 +6426,7 @@
        },
        {
         "caption": "X5 is pinned, so 5 rolls free. X4 has to stop him, and 4 pops out to the arc.",
-        "dur": 2.0,
+        "dur": 2,
         "moves": [
          {
           "id": "5",
@@ -6615,7 +6615,7 @@
       "steps": [
        {
         "caption": "1 calls 3 up to screen, picking on X3.",
-        "dur": 2.0,
+        "dur": 2,
         "moves": [
          {
           "id": "3",
@@ -6650,7 +6650,7 @@
        },
        {
         "caption": "The defense switches: X3 picks up 1, and X1 goes with 3 as he slips right.",
-        "dur": 2.0,
+        "dur": 2,
         "moves": [
          {
           "id": "1",
@@ -6711,7 +6711,7 @@
        },
        {
         "caption": "Everyone else clears to the right, leaving 1 alone with X3 on the left.",
-        "dur": 2.0,
+        "dur": 2,
         "moves": [
          {
           "id": "5",
@@ -6767,7 +6767,7 @@
        },
        {
         "caption": "1 attacks X3 one-on-one, and the nearest help is a full lane away.",
-        "dur": 2.0,
+        "dur": 2,
         "moves": [
          {
           "id": "1",
@@ -6889,22 +6889,22 @@
         "id": "X1",
         "label": "X1",
         "team": "b",
-        "x": 0.0,
-        "y": 22.0
+        "x": 0,
+        "y": 22
        },
        {
         "id": "X2",
         "label": "X2",
         "team": "b",
         "x": 11.8,
-        "y": 16.0
+        "y": 16
        },
        {
         "id": "X3",
         "label": "X3",
         "team": "b",
         "x": -11.8,
-        "y": 16.0
+        "y": 16
        },
        {
         "id": "X4",
@@ -6988,14 +6988,14 @@
        },
        {
         "caption": "1 passes to 2. X1 and X5 deny the next pass; X3 and X4 sink to the middle.",
-        "dur": 2.0,
+        "dur": 2,
         "moves": [
          {
           "id": "X2",
           "path": [
            [
             11.8,
-            16.0
+            16
            ]
           ],
           "kind": "drop"
@@ -7048,14 +7048,14 @@
        },
        {
         "caption": "2 passes back to 1. Everyone shifts back.",
-        "dur": 2.0,
+        "dur": 2,
         "moves": [
          {
           "id": "X1",
           "path": [
            [
-            0.0,
-            22.0
+            0,
+            22
            ]
           ],
           "kind": "drop"
@@ -7108,14 +7108,14 @@
        },
        {
         "caption": "1 swings it to 3. The whole shape flips to the other side.",
-        "dur": 2.0,
+        "dur": 2,
         "moves": [
          {
           "id": "X3",
           "path": [
            [
             -11.8,
-            16.0
+            16
            ]
           ],
           "kind": "drop"
@@ -7174,7 +7174,7 @@
        "url": "https://www.breakthroughbasketball.com/defense/help-positioning"
       },
       {
-       "name": "USA Basketball Youth Development Guidebook",
+       "name": "National youth Development Guidebook",
        "url": "https://cloud.rampinteractive.com/visionbasketballacademy/files/LTAD%20USA%20Basketball.pdf"
       }
      ],
@@ -7245,7 +7245,7 @@
         "label": "X2",
         "team": "b",
         "x": 11.8,
-        "y": 16.0
+        "y": 16
        },
        {
         "id": "X3",
@@ -7296,8 +7296,8 @@
           "id": "X1",
           "path": [
            [
-            0.0,
-            22.0
+            0,
+            22
            ]
           ],
           "kind": "drop",
@@ -7357,7 +7357,7 @@
           "id": "X5",
           "path": [
            [
-            11.0,
+            11,
             15.3
            ]
           ],
@@ -7400,7 +7400,7 @@
           "path": [
            [
             11.8,
-            16.0
+            16
            ]
           ],
           "kind": "drop",
@@ -7491,7 +7491,7 @@
         "label": "X2",
         "team": "b",
         "x": 11.8,
-        "y": 16.0
+        "y": 16
        },
        {
         "id": "X3",
@@ -7592,7 +7592,7 @@
        },
        {
         "caption": "2 passes out to 1. X1 races back to 1; X2 catches up to 2.",
-        "dur": 2.0,
+        "dur": 2,
         "moves": [
          {
           "id": "X1",
@@ -7645,7 +7645,7 @@
        "url": "https://www.breakthroughbasketball.com/defense/help-positioning"
       },
       {
-       "name": "USA Basketball youth guidelines: rules and standards",
+       "name": "National youth guidelines: rules and standards",
        "url": "https://www.quickscores.com/downloads/mwrhuachucayouth_USA_Basketball_Youth_Guidelines__Rules_and_Standards.pdf"
       },
       {
@@ -7720,7 +7720,7 @@
         "label": "X2",
         "team": "b",
         "x": 11.8,
-        "y": 16.0
+        "y": 16
        },
        {
         "id": "X3",
@@ -7754,7 +7754,7 @@
       "steps": [
        {
         "caption": "2 shoots. Every defender turns to find his own player.",
-        "dur": 2.0,
+        "dur": 2,
         "moves": [
          {
           "id": "4",
@@ -7907,7 +7907,7 @@
        },
        {
         "caption": "X4 has it. He passes out to X1 to start the other way.",
-        "dur": 2.0,
+        "dur": 2,
         "moves": [
          {
           "id": "X1",
@@ -7955,7 +7955,7 @@
        "url": "https://www.coachesclipboard.net/youth/Rebounding.html"
       },
       {
-       "name": "USA Basketball Youth Development Guidebook",
+       "name": "National youth Development Guidebook",
        "url": "https://cloud.rampinteractive.com/visionbasketballacademy/files/LTAD%20USA%20Basketball.pdf"
       }
      ],
@@ -9078,7 +9078,7 @@
        "url": "https://www.basketballforcoaches.com/2-2-1-press/"
       },
       {
-       "name": "State association: NCAA and NFHS rules differences 2024-25",
+       "name": "State association: College and High school rules differences 2024-25",
        "url": "https://khsaa.org/common_documents/Rules-Basketball-Rules%20and%20NFHS%20Guidance/NCAA%20and%20NFHS%20Major%20Basketball%20Rules%20Differences%20-%202024-25.pdf"
       }
      ],
@@ -9209,7 +9209,7 @@
        },
        {
         "caption": "1 passes to 2. X2 closes out and X1 drops back inside the line.",
-        "dur": 2.0,
+        "dur": 2,
         "moves": [
          {
           "id": "X2",
@@ -9274,7 +9274,7 @@
        },
        {
         "caption": "X2 forces 2 to the middle, straight into X1, already waiting in the gap.",
-        "dur": 2.0,
+        "dur": 2,
         "moves": [
          {
           "id": "2",
@@ -9316,7 +9316,7 @@
        },
        {
         "caption": "The pack line's weakness: the kick-out. 2 passes back to 1; X1 closes out from deep.",
-        "dur": 2.0,
+        "dur": 2,
         "moves": [
          {
           "id": "X1",
@@ -9343,7 +9343,7 @@
        "url": "https://www.coachesclipboard.net/youth/BasketballPackLineDefense.html"
       },
       {
-       "name": "NCAA men's rule book 2026-27",
+       "name": "College men's rule book 2026-27",
        "url": "https://ncaaorg.s3.amazonaws.com/championships/sports/basketball/rules/men/PRMBB_RulesBook.pdf"
       }
      ],
@@ -9615,7 +9615,7 @@
        "url": "https://www.coachesclipboard.net/MatchUpZone.html"
       },
       {
-       "name": "NCAA men's rule book 2026-27",
+       "name": "College men's rule book 2026-27",
        "url": "https://ncaaorg.s3.amazonaws.com/championships/sports/basketball/rules/men/PRMBB_RulesBook.pdf"
       }
      ],
@@ -9728,7 +9728,7 @@
       "steps": [
        {
         "caption": "5 steps up to screen. X5 stays home in the lane, with no count running.",
-        "dur": 2.0,
+        "dur": 2,
         "moves": [
          {
           "id": "5",
@@ -9871,7 +9871,7 @@
      },
      "sources": [
       {
-       "name": "NCAA men's rule book 2026-27",
+       "name": "College men's rule book 2026-27",
        "url": "https://ncaaorg.s3.amazonaws.com/championships/sports/basketball/rules/men/PRMBB_RulesBook.pdf"
       },
       {
@@ -9980,7 +9980,7 @@
       "steps": [
        {
         "caption": "X1 shades the inbounder, so the throw-in goes to 2 near the corner.",
-        "dur": 2.0,
+        "dur": 2,
         "moves": [
          {
           "id": "2",
@@ -10113,7 +10113,7 @@
        },
        {
         "caption": "Trapped, 2 throws long toward 5. X5 read it and steps in front.",
-        "dur": 2.0,
+        "dur": 2,
         "moves": [
          {
           "id": "5",
@@ -10150,11 +10150,11 @@
        "url": "https://www.basketballforcoaches.com/1-2-1-1-diamond-press/"
       },
       {
-       "name": "NCAA men's rule book 2026-27",
+       "name": "College men's rule book 2026-27",
        "url": "https://ncaaorg.s3.amazonaws.com/championships/sports/basketball/rules/men/PRMBB_RulesBook.pdf"
       },
       {
-       "name": "NCAA men's rules committee report, May 2026",
+       "name": "College men's rules committee report, May 2026",
        "url": "https://ncaaorg.s3.amazonaws.com/championships/sports/basketball/rules/men/May2026PRMBB_AnnualJointMeetingReport.pdf"
       }
      ],
@@ -10548,7 +10548,7 @@
        },
        {
         "caption": "5 rolls and seals X1 behind him near the rim. 1 swings the ball to 2.",
-        "dur": 2.0,
+        "dur": 2,
         "moves": [
          {
           "id": "5",
@@ -10598,7 +10598,7 @@
        },
        {
         "caption": "Ball's away: X4 runs in to take 5, and X1 sprints out to 4 in the corner.",
-        "dur": 2.0,
+        "dur": 2,
         "moves": [
          {
           "id": "X1",
@@ -10739,7 +10739,7 @@
       "steps": [
        {
         "caption": "5 comes to screen above 2. X2 jumps to the top side; X5 drops low.",
-        "dur": 2.0,
+        "dur": 2,
         "moves": [
          {
           "id": "5",
@@ -10872,7 +10872,7 @@
        },
        {
         "caption": "No middle, and the roll is covered. 2 dribbles back out and passes to 1.",
-        "dur": 2.0,
+        "dur": 2,
         "moves": [
          {
           "id": "2",
@@ -11452,7 +11452,7 @@
      },
      "sources": [
       {
-       "name": "USA Basketball Youth Development Guidebook",
+       "name": "National youth Development Guidebook",
        "url": "https://cloud.rampinteractive.com/visionbasketballacademy/files/LTAD%20USA%20Basketball.pdf"
       },
       {
@@ -11526,14 +11526,14 @@
         "id": "X2",
         "label": "X2",
         "team": "b",
-        "x": 11.0,
+        "x": 11,
         "y": 15.3
        },
        {
         "id": "X3",
         "label": "X3",
         "team": "b",
-        "x": -11.0,
+        "x": -11,
         "y": 15.3
        },
        {
@@ -11588,8 +11588,8 @@
           "id": "X1",
           "path": [
            [
-            0.0,
-            24.0
+            0,
+            24
            ]
           ],
           "kind": "drop",
@@ -11606,7 +11606,7 @@
           "path": [
            [
             11.8,
-            16.0
+            16
            ]
           ],
           "kind": "drop",
@@ -11724,11 +11724,11 @@
      },
      "sources": [
       {
-       "name": "USA Basketball youth guidelines: rules and standards",
+       "name": "National youth guidelines: rules and standards",
        "url": "https://www.quickscores.com/downloads/mwrhuachucayouth_USA_Basketball_Youth_Guidelines__Rules_and_Standards.pdf"
       },
       {
-       "name": "USA Basketball Youth Development Guidebook",
+       "name": "National youth Development Guidebook",
        "url": "https://cloud.rampinteractive.com/visionbasketballacademy/files/LTAD%20USA%20Basketball.pdf"
       }
      ],
@@ -11799,7 +11799,7 @@
         "label": "X2",
         "team": "b",
         "x": 11.8,
-        "y": 16.0
+        "y": 16
        },
        {
         "id": "X3",
@@ -11897,7 +11897,7 @@
        },
        {
         "caption": "Age 12 and up: X2 drops down to double, so 5 kicks it out to 2.",
-        "dur": 2.0,
+        "dur": 2,
         "moves": [
          {
           "id": "X2",
@@ -11929,11 +11929,11 @@
      },
      "sources": [
       {
-       "name": "USA Basketball youth guidelines: rules and standards",
+       "name": "National youth guidelines: rules and standards",
        "url": "https://www.quickscores.com/downloads/mwrhuachucayouth_USA_Basketball_Youth_Guidelines__Rules_and_Standards.pdf"
       },
       {
-       "name": "USA Basketball Youth Development Guidebook",
+       "name": "National youth Development Guidebook",
        "url": "https://cloud.rampinteractive.com/visionbasketballacademy/files/LTAD%20USA%20Basketball.pdf"
       }
      ],
@@ -12004,7 +12004,7 @@
         "label": "X2",
         "team": "b",
         "x": 11.8,
-        "y": 16.0
+        "y": 16
        },
        {
         "id": "X3",
@@ -12238,7 +12238,7 @@
        "url": "https://www.coachesclipboard.net/youth/Rebounding.html"
       },
       {
-       "name": "USA Basketball Youth Development Guidebook",
+       "name": "National youth Development Guidebook",
        "url": "https://cloud.rampinteractive.com/visionbasketballacademy/files/LTAD%20USA%20Basketball.pdf"
       }
      ],
@@ -12531,7 +12531,7 @@
        "url": "https://www.breakthroughbasketball.com/offense/flex-offense"
       },
       {
-       "name": "NFHS: the shot clock in high school basketball (2025)",
+       "name": "High school: the shot clock in high school basketball (2025)",
        "url": "https://nfhs.org/stories/around-the-nation-an-updated-look-at-the-shot-clock-in-high-school-basketball"
       }
      ],
@@ -13375,7 +13375,7 @@
       "steps": [
        {
         "caption": "1 passes to 2 on the wing. The zone slides; X5 moves toward the ball-side block.",
-        "dur": 2.0,
+        "dur": 2,
         "moves": [
          {
           "id": "X2",
@@ -13531,7 +13531,7 @@
        "url": "https://www.breakthroughbasketball.com/defense/2-3zone.html"
       },
       {
-       "name": "NCAA men's rule book 2026-27",
+       "name": "College men's rule book 2026-27",
        "url": "https://ncaaorg.s3.amazonaws.com/championships/sports/basketball/rules/men/PRMBB_RulesBook.pdf"
       }
      ],
@@ -13669,7 +13669,7 @@
        },
        {
         "caption": "The left side of the lane is empty. 1 drives into it.",
-        "dur": 2.0,
+        "dur": 2,
         "moves": [
          {
           "id": "1",
@@ -13751,7 +13751,7 @@
        "url": "https://en.wikipedia.org/wiki/Stretch_four"
       },
       {
-       "name": "NCAA men's rule book 2026-27",
+       "name": "College men's rule book 2026-27",
        "url": "https://ncaaorg.s3.amazonaws.com/championships/sports/basketball/rules/men/PRMBB_RulesBook.pdf"
       }
      ],
@@ -14257,7 +14257,7 @@
        },
        {
         "caption": "X5 is back on 5, so X4 sprints out as 1 kicks to 4, and gets there in time.",
-        "dur": 2.0,
+        "dur": 2,
         "moves": [
          {
           "id": "X5",
@@ -14438,7 +14438,7 @@
        },
        {
         "caption": "2 runs off the screen to the wing. X2 chases on his hip, over the screen.",
-        "dur": 2.0,
+        "dur": 2,
         "moves": [
          {
           "id": "2",
@@ -14628,7 +14628,7 @@
       "steps": [
        {
         "caption": "1 beats X1 off the dribble and heads down the left side of the lane.",
-        "dur": 2.0,
+        "dur": 2,
         "moves": [
          {
           "id": "1",
@@ -14729,7 +14729,7 @@
        },
        {
         "caption": "No clean shot, so 1 kicks it out to 2. X5 gets back out of the lane to 5.",
-        "dur": 2.0,
+        "dur": 2,
         "moves": [
          {
           "id": "X2",
@@ -15079,8 +15079,8 @@
         "id": "X1",
         "label": "X1",
         "team": "b",
-        "x": 0.0,
-        "y": 22.0
+        "x": 0,
+        "y": 22
        },
        {
         "id": "X2",
@@ -15128,7 +15128,7 @@
           "path": [
            [
             11.8,
-            16.0
+            16
            ]
           ],
           "kind": "drop",
@@ -15227,7 +15227,7 @@
           "id": "X4",
           "path": [
            [
-            -11.0,
+            -11,
             15.3
            ]
           ],
@@ -15240,7 +15240,7 @@
      },
      "sources": [
       {
-       "name": "USA Basketball youth guidelines: rules and standards",
+       "name": "National youth guidelines: rules and standards",
        "url": "https://www.quickscores.com/downloads/mwrhuachucayouth_USA_Basketball_Youth_Guidelines__Rules_and_Standards.pdf"
       },
       {
@@ -15427,7 +15427,7 @@
        },
        {
         "caption": "Next trip, 4th quarter: the defense may now meet them at half court and beyond.",
-        "dur": 3.0,
+        "dur": 3,
         "moves": [
          {
           "id": "1",
@@ -15607,7 +15607,7 @@
      },
      "sources": [
       {
-       "name": "USA Basketball youth guidelines: rules and standards",
+       "name": "National youth guidelines: rules and standards",
        "url": "https://www.quickscores.com/downloads/mwrhuachucayouth_USA_Basketball_Youth_Guidelines__Rules_and_Standards.pdf"
       },
       {
@@ -15932,7 +15932,7 @@
      },
      "sources": [
       {
-       "name": "USA Basketball youth guidelines: rules and standards",
+       "name": "National youth guidelines: rules and standards",
        "url": "https://www.quickscores.com/downloads/mwrhuachucayouth_USA_Basketball_Youth_Guidelines__Rules_and_Standards.pdf"
       },
       {
@@ -16075,7 +16075,7 @@
        },
        {
         "caption": "Up 10 (in one league): every defender must stay inside the 3-point line.",
-        "dur": 2.0,
+        "dur": 2,
         "moves": [
          {
           "id": "X1",
@@ -16259,7 +16259,7 @@
        "url": "https://www.kershaw.sc.gov/home/showpublisheddocument/17307/639011528627870000"
       },
       {
-       "name": "USA Basketball youth guidelines: rules and standards",
+       "name": "National youth guidelines: rules and standards",
        "url": "https://www.quickscores.com/downloads/mwrhuachucayouth_USA_Basketball_Youth_Guidelines__Rules_and_Standards.pdf"
       }
      ],
@@ -16427,15 +16427,15 @@
      },
      "sources": [
       {
-       "name": "State association: block/charge, getting it right (NFHS 4-23)",
+       "name": "State association: block/charge, getting it right (High school 4-23)",
        "url": "https://www.osaa.org/docs/bbx/Block-Charge%20Getting%20it%20Right%20Part%202.pdf"
       },
       {
-       "name": "NFHS: how guarding is coached and called",
+       "name": "High school: how guarding is coached and called",
        "url": "https://nfhs.org/stories/how-its-coached-and-how-its-called-basketball-guarding"
       },
       {
-       "name": "State association: NCAA and NFHS rules differences 2024-25",
+       "name": "State association: College and High school rules differences 2024-25",
        "url": "https://khsaa.org/common_documents/Rules-Basketball-Rules%20and%20NFHS%20Guidance/NCAA%20and%20NFHS%20Major%20Basketball%20Rules%20Differences%20-%202024-25.pdf"
       }
      ],
@@ -16662,11 +16662,11 @@
      },
      "sources": [
       {
-       "name": "NFHS basketball rules changes 2024-25",
+       "name": "High school basketball rules changes 2024-25",
        "url": "https://nfhs.org/resources/sports/basketball-rules-changes-2024-25"
       },
       {
-       "name": "NFHS: how guarding is coached and called",
+       "name": "High school: how guarding is coached and called",
        "url": "https://nfhs.org/stories/how-its-coached-and-how-its-called-basketball-guarding"
       },
       {
@@ -16903,11 +16903,11 @@
      },
      "sources": [
       {
-       "name": "NFHS basketball rules changes 2023-24",
+       "name": "High school basketball rules changes 2023-24",
        "url": "https://nfhs.org/stories/free-throw-procedures-and-foul-administration-amended-in-2023-24-high-school-basketball-rules-changes"
       },
       {
-       "name": "NFHS basketball rules changes 2025-26",
+       "name": "High school basketball rules changes 2025-26",
        "url": "https://nfhs.org/resources/sports/basketball-rules-changes-2025-26"
       },
       {
@@ -17325,7 +17325,7 @@
       "steps": [
        {
         "caption": "2 beats X2 off the dribble. X5 leaves 5 to help.",
-        "dur": 2.0,
+        "dur": 2,
         "moves": [
          {
           "id": "2",
@@ -17431,15 +17431,15 @@
      },
      "sources": [
       {
-       "name": "NCAA men's rule book 2026-27",
+       "name": "College men's rule book 2026-27",
        "url": "https://ncaaorg.s3.amazonaws.com/championships/sports/basketball/rules/men/PRMBB_RulesBook.pdf"
       },
       {
-       "name": "NCAA men's appeals and challenges 2026-27",
+       "name": "College men's appeals and challenges 2026-27",
        "url": "https://ncaaorg.s3.amazonaws.com/championships/sports/basketball/rules/common/2026-27PRXBB_CoachesAppeals.pdf"
       },
       {
-       "name": "NCAA women's rule book 2025-27",
+       "name": "College women's rule book 2025-27",
        "url": "https://ncaaorg.s3.amazonaws.com/championships/sports/basketball/rules/women/PRWBB_RulesBook.pdf"
       }
      ],
@@ -17679,15 +17679,15 @@
      },
      "sources": [
       {
-       "name": "NCAA men's rule book 2026-27",
+       "name": "College men's rule book 2026-27",
        "url": "https://ncaaorg.s3.amazonaws.com/championships/sports/basketball/rules/men/PRMBB_RulesBook.pdf"
       },
       {
-       "name": "NCAA women's rule book 2025-27",
+       "name": "College women's rule book 2025-27",
        "url": "https://ncaaorg.s3.amazonaws.com/championships/sports/basketball/rules/women/PRWBB_RulesBook.pdf"
       },
       {
-       "name": "NCAA women's rules changes 2025-26",
+       "name": "College women's rules changes 2025-26",
        "url": "https://ncaaorg.s3.amazonaws.com/championships/sports/basketball/rules/women/2025-26PRWBB_RulesChanges.pdf"
       }
      ],
@@ -17797,7 +17797,7 @@
       "steps": [
        {
         "caption": "0:20 left, ball in the backcourt: timeout. 1 takes the ball to the 28-foot mark.",
-        "dur": 3.0,
+        "dur": 3,
         "moves": [
          {
           "id": "1",
@@ -17912,7 +17912,7 @@
        },
        {
         "caption": "2 comes off 5's screen toward the ball and catches the throw-in.",
-        "dur": 2.0,
+        "dur": 2,
         "moves": [
          {
           "id": "2",
@@ -17995,11 +17995,11 @@
      },
      "sources": [
       {
-       "name": "NCAA women's rule book 2025-27",
+       "name": "College women's rule book 2025-27",
        "url": "https://ncaaorg.s3.amazonaws.com/championships/sports/basketball/rules/women/PRWBB_RulesBook.pdf"
       },
       {
-       "name": "NCAA major rules differences 2026-27",
+       "name": "College major rules differences 2026-27",
        "url": "https://ncaaorg.s3.amazonaws.com/championships/sports/basketball/rules/common/2026-27PRXBB_MajorRulesDifferences.pdf"
       }
      ],
@@ -18130,7 +18130,7 @@
       "steps": [
        {
         "caption": "Ball on the left: Lead and Trail on that side, Center across. 2 passes to 1.",
-        "dur": 2.0,
+        "dur": 2,
         "moves": [
          {
           "id": "X2",
@@ -18280,7 +18280,7 @@
      },
      "sources": [
       {
-       "name": "NCAA men's rule book 2026-27",
+       "name": "College men's rule book 2026-27",
        "url": "https://ncaaorg.s3.amazonaws.com/championships/sports/basketball/rules/men/PRMBB_RulesBook.pdf"
       },
       {
@@ -18401,7 +18401,7 @@
       "steps": [
        {
         "caption": "5 drifts to the corner. X5 stays in the lane to help, so his count starts.",
-        "dur": 2.0,
+        "dur": 2,
         "moves": [
          {
           "id": "5",
@@ -18448,7 +18448,7 @@
        },
        {
         "caption": "2 drives baseline. X5 steps back in to meet him: guarding the driver is legal.",
-        "dur": 2.0,
+        "dur": 2,
         "moves": [
          {
           "id": "2",
@@ -18602,7 +18602,7 @@
       "steps": [
        {
         "caption": "1 beats his own defender, X1, and drives straight at the rim.",
-        "dur": 2.0,
+        "dur": 2,
         "moves": [
          {
           "id": "1",
@@ -18951,7 +18951,7 @@
        },
        {
         "caption": "X1 steps up to stop the ball. 3 throws ahead to 1, and nobody is in front of him.",
-        "dur": 2.0,
+        "dur": 2,
         "moves": [
          {
           "id": "3",

@@ -162,6 +162,12 @@ a.exp small{color:var(--click);font-weight:600}
 .hint{font:600 12.5px/1.4 var(--f-label);color:var(--muted)}
 .err{font-size:14px;color:var(--accent)}
 .note{font-size:13px;color:var(--muted)}
+.level-note{margin:8px 0 0;font-size:13.5px;line-height:1.4;color:var(--muted);max-width:44ch}
+.sources{margin:18px 0 0;padding-top:10px;border-top:1px solid var(--line);font-size:12.5px;line-height:1.5;color:var(--muted)}
+.sources a{color:var(--click);text-decoration:underline;text-decoration-color:color-mix(in srgb,var(--click) 40%,transparent);text-underline-offset:2px}
+/* a lesson told in words: no empty board, the text takes the room */
+.lesson.textonly{grid-template-columns:minmax(0,760px);justify-content:center}
+.lesson.textonly .film{display:none}
 
 /* lesson */
 .lesson{flex:1;display:grid;grid-template-columns:minmax(0,1fr) minmax(320px,430px);gap:16px;min-height:0}

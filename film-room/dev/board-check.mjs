@@ -17,7 +17,7 @@ const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 export function loadEngine() {
   const parts = ['00-util.js', '10-fields.js', '20-board.js', '40-body.js', '60-data.js', '70-prompt.js'];
   const code = parts.map(f => readFileSync(join(root, 'src', f), 'utf8')).join('\n') +
-    '\n;({ FIELDS, fieldFor, KINDS, buildBoard, buildBody, BODY_PRESETS, SPORTS, SPORT, KNOW, LESSONS, TOPICS, READ_GAME, instructions, splitAnswer, parseBlock })';
+    '\n;({ FIELDS, fieldFor, KINDS, buildBoard, buildBody, BODY_PRESETS, SPORTS, SPORT, KNOW, LINES, linesFor, instructions, splitAnswer, parseBlock })';
   const noop = () => null;
   const sandbox = {
     document: { querySelector: noop, querySelectorAll: () => [], createElementNS: () => ({ setAttribute: noop }) },
@@ -78,7 +78,8 @@ export function checkFieldBoard(sport, spec, eng, text = '') {
   b.players.forEach(p => { if (p.team !== 'ref') (labels[p.team + ':' + p.id] ||= []).push(p.id); });
 
   // ----- off the field: the board builder silently pulls these back in
-  const inField = (x, y) => x >= F.x[0] + 0.6 * F.r - 0.02 && x <= F.x[1] - 0.6 * F.r + 0.02 && y >= F.yLim[0] - 0.02 && y <= F.yLim[1] + 0.02;
+  const yTop = spec.full && F.full ? F.full.yMax : F.yLim[1];   // a whole-court board reaches the far baseline
+  const inField = (x, y) => x >= F.x[0] + 0.6 * F.r - 0.02 && x <= F.x[1] - 0.6 * F.r + 0.02 && y >= F.yLim[0] - 0.02 && y <= yTop + 0.02;
   (spec.players || []).forEach(p => {
     if (!p || p.id == null || !byId[String(p.id)] || p.x == null || p.y == null) return;
     if (!F.track && !inField(Number(p.x), Number(p.y))) say('warn', 'off_field', `${p.id} is placed at (${p.x}, ${p.y}), outside the field`);
@@ -228,29 +229,55 @@ export function checkTopicText(t, nLv = 3) {
   return out;
 }
 
+// What every sport file must say about itself: its levels of play, a line about each, and its lesson lists.
+export function checkShape(sport, C) {
+  const out = [], say = msg => out.push({ sport, msg });
+  const levels = C.levels, tabs = C.tabs, notes = C.levelNotes;
+  if (!Array.isArray(levels) || levels.length < 3 || levels.length > 4 || levels.some(l => typeof l !== 'string' || !l.trim())) say('"levels" should name 3 or 4 levels of play');
+  if (!Array.isArray(tabs) || !tabs.length) say('"tabs" should name the lesson lists');
+  else {
+    const keys = tabs.map(t => t && t.key), lists = Object.keys(C.topics || {});
+    if (tabs.some(t => !t || typeof t.key !== 'string' || typeof t.title !== 'string' || !t.title.trim())) say('every tab needs a key and a title');
+    if (keys.join() !== lists.join()) say(`tabs (${keys.join(', ')}) and lesson lists (${lists.join(', ')}) should match, in order`);
+    if (keys[0] !== 'basics') say('the first list should be "basics", shown to brand-new viewers');
+  }
+  if (!Array.isArray(notes) || !Array.isArray(levels) || notes.length !== levels.length) say('"levelNotes" needs one line per level');
+  else notes.forEach((n, i) => { if (typeof n !== 'string' || !n.trim() || n.length > 120) say(`the note for ${levels[i]} should be one line of at most 120 characters`); });
+  return out;
+}
+
 // Every starter lesson, as [{ sport, list, id, title, findings }].
 export function checkAll(eng = loadEngine(), content = loadContent()) {
-  const rows = [], lists = [];
+  const rows = [], lists = [], shape = [];
   for (const sport of Object.keys(content)) {
     const seen = new Set();
+    shape.push(...checkShape(sport, content[sport]));
+    const levels = Array.isArray(content[sport].levels) && content[sport].levels.length ? content[sport].levels : eng.SPORT[sport].levels, nLv = levels.length;
     for (const [list, topics] of Object.entries(content[sport].topics || {})) {
-      const nLv = Array.isArray(content[sport].levels) ? content[sport].levels.length : 3;
       for (let lv = 0; lv < nLv; lv++) {
-        const n = topics.filter(t => !Array.isArray(t.levels) || t.levels.includes(lv)).length;
-        if (n < 3 || n > 4) lists.push({ sport, list, level: lv, n });
+        const at = topics.filter(t => !Array.isArray(t.levels) || t.levels.includes(lv));
+        if (at.length < 3 || at.length > 4) lists.push({ sport, list, level: lv, n: at.length });
+        const words = at.filter(t => t.lesson && !t.lesson.board).length;
+        if (words > 1) shape.push({ sport, msg: `${list}, ${levels[lv]}: ${words} lessons have no diagram (one at most)` });
       }
       for (const t of topics) {
         const findings = checkTopicText(t, nLv);
         if (!t.id || seen.has(t.id)) findings.push({ level: 'error', code: 'id', msg: `missing or repeated id "${t.id}"` });
         seen.add(t.id);
+        const src = t.lesson && t.lesson.sources;
+        if (src != null && (!Array.isArray(src) || src.length > 3 || src.some(x => !x || typeof x.name !== 'string' || !x.name.trim() || !/^https:\/\//.test(x.url || ''))))
+          findings.push({ level: 'error', code: 'sources', msg: 'sources should be up to 3 of {name, url}, with an https address' });
         let top = 0;
         if (t.lesson && t.lesson.board) {
-          try { const f = checkBoard(sport, t.lesson.board, eng, t.lesson.text || ''); top = f.top || 0; findings.push(...f); }
+          /* a board is drawn with the lines of the level it is listed at, as the page draws it */
+          const b0 = t.lesson.board, label = levels[Array.isArray(t.levels) && t.levels.length ? t.levels[0] : nLv - 1];
+          const spec = b0.lines || b0.visual === 'body' ? b0 : { ...b0, lines: eng.linesFor(label) };
+          try { const f = checkBoard(sport, spec, eng, t.lesson.text || ''); top = f.top || 0; findings.push(...f); }
           catch (e) { findings.push({ level: 'error', code: 'threw', msg: `the board builder threw: ${e.message}` }); }
         } else if (t.lesson) findings.push({ level: 'info', code: 'no_board', msg: 'lesson has no diagram' });
         rows.push({ sport, list, id: t.id, title: t.title, findings, top });
       }
     }
   }
-  return { rows, lists };
+  return { rows, lists, shape };
 }

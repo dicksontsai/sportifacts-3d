@@ -25,7 +25,7 @@ const FIELDS = {
     },
     refs:P([["R","R",31,-12],["U","U",22,-12],["DJ","DJ",-1.6,0],["LJ","LJ",54.9,0],["SJ","SJ",-1.6,20],["FJ","FJ",54.9,20],["BJ","BJ",26.67,25]]),
     ball:"C",
-    coords:"x runs across the field from the offense's left sideline (0) to the right sideline (53.3); the ball is at x 26.7; hash marks at x 23.6 and 29.8; officials may stand just outside at x -1.6 or 54.9. y is yards from the line of scrimmage: negative is the offense's backfield, positive is downfield. Team a = offense (moving up the screen), team b = defense. Defender ids ending L/R mean screen left/right. Extra fields: los = absolute yard line of the line of scrimmage (35 = own 35, 80 = opponent 20; default 35), ltg = yards to the first-down line (default 10). Set \"refs\": true to add the officials."
+    coords:"x runs across the field from the offense's left sideline (0) to the right sideline (53.3); the ball is at x 26.7; hash marks are drawn for the level of play (pro: x 23.6 and 29.8); officials may stand just outside at x -1.6 or 54.9. y is yards from the line of scrimmage: negative is the offense's backfield, positive is downfield. Team a = offense (moving up the screen), team b = defense. Defender ids ending L/R mean screen left/right. Extra fields: los = absolute yard line of the line of scrimmage (35 = own 35, 80 = opponent 20; default 35), ltg = yards to the first-down line (default 10). Set \"refs\": true to add the officials."
   },
   soccer: {
     unit:"meters", r:1.6, lw:0.42, x:[-4,72], view:[-4,109], flip:true, yLim:[-3,108], minView:25, surface:"dark", mirror:[68,105],
@@ -40,7 +40,7 @@ const FIELDS = {
     coords:"Full pitch in meters. x runs from team a's left touchline (0) to the right touchline (68); y from team a's goal line (0) to team b's goal line (105). Team a attacks up the screen; team b attacks down. Penalty areas reach y 16.5 and 88.5; halfway line y 52.5. Team b presets are team a's mirrored (x' = 68 - x, y' = 105 - y) with ids prefixed b (bGK, bLB...); bLB stands on the screen's right."
   },
   basketball: {
-    unit:"feet", r:1.35, lw:0.36, x:[-27,27], view:[-2,49], flip:false, yLim:[-1.5,48], minView:51, surface:"light", fixedView:true,
+    unit:"feet", r:1.35, lw:0.36, x:[-27,27], view:[-2,49], flip:false, yLim:[-1.5,48], minView:51, surface:"light", fixedView:true, lwRatio:0.27, full:{view:[-2,96], yMax:95.5, grow:1.4},
     teamName:{a:"Offense", b:"Defense", ref:"Official"},
     a:{
       five_out:P([["1","1",0,30],["2","2",17,21],["3","3",-17,21],["4","4",-22,3],["5","5",22,3]]),
@@ -52,7 +52,7 @@ const FIELDS = {
       zone_23:P([["X1","X1",-6,21],["X2","X2",6,21],["X3","X3",-14,8],["X4","X4",14,8],["X5","X5",0,6]]),
       zone_32:P([["X1","X1",0,26],["X2","X2",-13,18],["X3","X3",13,18],["X4","X4",-7,8],["X5","X5",7,8]]) },
     refs:null, ball:"1",
-    coords:"Half court in feet. x runs from the offense's left sideline (-25) to the right (25). y is feet from the baseline (0) out to half court (47); the hoop is at (0, 5.25) and the offense (team a, ids 1-5) attacks toward y 0, drawn at the top. Free-throw line y 19, lane x -8 to 8, three-point line 22 ft in the corners and a 23.75 ft arc. Defenders are X1-X5 (team b). To shoot, send the ball to {\"x\":0,\"y\":5.25}."
+    coords:"Half court in feet. x runs from the offense's left sideline (-25) to the right (25). y is feet from the baseline (0) out to half court (47); the hoop is at (0, 5.25) and the offense (team a, ids 1-5) attacks toward y 0, drawn at the top. Free-throw line y 19; the lane, the three-point line and the arc under the hoop are drawn for the level of play (pro: lane x -8 to 8, three-point line 22 ft in the corners and a 23.75 ft arc). Defenders are X1-X5 (team b). To shoot, send the ball to {\"x\":0,\"y\":5.25}. For a press, a backcourt count or anything that needs both ends, set \"full\": true: y then runs on to the far baseline at 94, with the far hoop at (0, 88.75), and the offense starts near the bottom of the screen."
   },
   baseball: {
     unit:"feet", r:7.5, lw:1.2, x:[-245,245], view:[-28,168], flip:true, yLim:[-30,420], minView:100, surface:"dark", xFit:1.3,
@@ -140,9 +140,25 @@ FIELDS.baseball60 = (() => {
     a: Object.fromEntries(Object.entries(each(B.a)).map(([n, l]) => [n, l.map(p => ({...p, ...({R1:{x:42.4,y:42.4}, R2:{x:0,y:84.9}, R3:{x:-42.4,y:42.4}}[p.id] || {})}))])), b: each(B.b), refs: shrink(B.refs).map(p => p.id === "HP" ? {...p, y:-15} : p),
     coords:"Feet, top-down, on a 60-ft youth diamond: home plate at (0,0), first base (42.4,42.4), second (0,84.9), third (-42.4,42.4), pitcher's rubber (0,46). Foul lines run at 45 degrees; the fence is about 200 ft away. Team a = batting team (batter B, runners R1-R3), team b = fielders. Set \"refs\": true for umpires."};
 })();
+/* Markings that differ by level of play. A sport names its own levels; these three sets of lines cover them. */
+const LINES = ["hs","college","pro"];
+const linesFor = label => /youth|high school|club|weekend|beginner/i.test(label || "") ? "hs" : /college/i.test(label || "") ? "college" : "pro";
+/* what the prompt tells Claude about the lines at the viewer's level, where they are not the pro ones */
+FIELDS.football.linesText = {hs:"At this level the hash marks split the field in thirds: x 17.8 and 35.6.", college:"At this level the hash marks are at x 20 and 33.3."};
+FIELDS.basketball.linesText = {hs:"At this level the lane is 12 ft wide (x -6 to 6), the three-point line is a 19.75 ft arc and there is no arc under the hoop.", college:"At this level the lane is 12 ft wide (x -6 to 6), the three-point line is a 22.15 ft arc (21.65 ft in the corners) and there is a 4 ft arc under the hoop."};
+/* soccer on a small-sided youth pitch: a board sets "pitch": "7v7" or "9v9" and writes real meters on the smaller field.
+   Dots and lines shrink with the pitch, so a board looks the same size on screen. */
+FIELDS.soccer.pitch = {w:68, l:105, pa:[40.32,16.5], ga:[18.32,5.5], goal:7.32, mark:11, circle:9.15, arc:9.15, buildOut:null};
+const smallPitch = (P, what) => { const k = P.w/68, S = FIELDS.soccer;
+  return {...S, pitch:P, r:Math.round(S.r*k*100)/100, lw:Math.round(S.lw*k*100)/100, x:[-4*k, P.w+4*k], view:[-4*k, P.l+4*k], yLim:[-3*k, P.l+3*k], minView:Math.round(25*k), mirror:[P.w,P.l], a:{}, b:{},
+    coords:`A small-sided youth pitch (${what}) in meters. x runs from team a's left touchline (0) to the right touchline (${P.w}); y from team a's goal line (0) to team b's goal line (${P.l}). Team a attacks up the screen; team b attacks down. Penalty areas reach y ${P.pa[1]} and ${Math.round((P.l-P.pa[1])*10)/10}; halfway line y ${P.l/2}.${P.buildOut ? ` Build-out lines at y ${P.buildOut[0]} and ${P.buildOut[1]}.` : ""} There are no presets on this pitch: place every player with x and y.`}; };
+FIELDS.soccer7 = smallPitch({w:36, l:55, pa:[22,11], ga:[7.3,3.7], goal:3.7, mark:9.1, circle:7.3, arc:0, buildOut:[19.25,35.75]}, "7 a side");
+FIELDS.soccer9 = smallPitch({w:46, l:69, pa:[33,12.8], ga:[11,4.6], goal:5.6, mark:9.1, circle:7.3, arc:0, buildOut:null}, "9 a side");
 /* the field a board is drawn on: FIELDS[sport], or a variant the board asks for */
 function fieldFor(sportKey, spec){
   if (sportKey === "baseball" && spec && Number(spec.diamond) === 60) return FIELDS.baseball60;
+  if (sportKey === "soccer" && spec && spec.pitch === "7v7") return FIELDS.soccer7;
+  if (sportKey === "soccer" && spec && spec.pitch === "9v9") return FIELDS.soccer9;
   return FIELDS[sportKey];
 }
 

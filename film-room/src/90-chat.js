@@ -107,8 +107,9 @@ async function askClaude(text, opts){
     if (board) {
       state.board = board; renderVisual(board); autoPlay(board, 350);
       if (!opts.main) holder.appendChild(boardCard(board));
-    } else if (opts.main) showEmptyVisual(sp.json && !block ? "The diagram came back garbled. Ask “draw that” below to try again." : "No diagram for this one.");
+    } else if (opts.main) showEmptyVisual(sp.json && !block ? "The diagram came back garbled. Ask “draw that” below to try again." : "", false, !(sp.json && !block));
     { const fu = (block && Array.isArray(block.followups) ? block.followups : []).filter(q => typeof q === "string" && q.trim()).map(q => q.trim().slice(0,110)).slice(0,3); const cn = chipsFor(fu); if (cn) holder.appendChild(cn); }
+    if (opts.sources) { const sn = sourcesNode(opts.sources); if (sn) holder.appendChild(sn); }
     if (res.truncated) { const n = document.createElement("p"); n.className = "note"; n.textContent = "This answer was cut short. Ask for less at a time."; holder.appendChild(n); }
   } catch (e) {
     const code = e && e.code; const kept = e && e.text ? splitAnswer(e.text).prose : shown;
@@ -176,9 +177,9 @@ paintClaudeSet();
 
 /* boot */
 show("home");
-window.__filmroom = {state, pickSport, openTopic, instructions, buildAny, LESSONS,
+window.__filmroom = {state, pickSport, openTopic, instructions, buildAny, CONTENT,
   /* for the dev tools: jump the diagram to a time, and say how long it runs */
   seek:t => { if (!V) return; clock.pause(); clock.seek(t); },
   visual:() => V ? {kind:V.kind, total:V.total, starts:V.starts.slice(), durs:V.steps.map(s => s.dur), captions:V.steps.map(s => s.caption)} : null,
   thumbsLeft:() => thumbJobs.length,
-  preview:(sport, spec) => { setSport(sport); state.goal = "strategy"; state.level = SPORT[sport].levels[2]; startLesson(spec.title || "Preview"); const b = buildAny(spec); state.board = b; renderVisual(b); if (V) { clock.pause(); clock.seek(V.total); } }};
+  preview:(sport, spec, lv) => { setSport(sport); state.level = SPORT[sport].levels[Number.isInteger(lv) && SPORT[sport].levels[lv] ? lv : SPORT[sport].levels.length - 1]; startLesson(spec.title || "Preview"); const b = buildAny(spec); state.board = b; renderVisual(b); if (V) { clock.pause(); clock.seek(V.total); } }};

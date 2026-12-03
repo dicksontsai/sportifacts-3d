@@ -13,6 +13,8 @@ function arcW(g, cx0, cy0, r, a0, a1, attrs){
   return pathW(g, pts, attrs);
 }
 
+/* inbounds lines (hash marks), yards from the left sideline: high school splits the field in thirds (53 ft 4 in from each sideline), college is 60 ft in, the pro game 70 ft 9 in */
+const HASH = {hs:[[17.45,18.1],[35.23,35.88]], college:[[19.67,20.33],[33,33.66]], pro:[[23.25,23.9],[29.43,30.08]]};
 function drawFootball(g, b){
   const [y0,y1] = b.view, los = b.los;
   rectW(g, F.x[0], y0-2, F.x[1], y1+2, {fill:"#234B2C"});
@@ -27,7 +29,7 @@ function drawFootball(g, b){
   for (let a = Math.max(0, Math.ceil(los+y0)); a <= Math.min(100, Math.floor(los+y1)); a++) {
     const y = a - los;
     if (a % 5 === 0) line(g, 0, y, 53.33, y, {...W, "stroke-width": a % 50 === 0 || a === 0 || a === 100 ? 0.3 : 0.14});
-    else [[0.25,0.95],[52.38,53.08],[23.25,23.9],[29.43,30.08]].forEach(([p,q]) => line(g, p, y, q, y, {...W, "stroke-width":0.12, "stroke-opacity":0.7}));
+    else [[0.25,0.95],[52.38,53.08],...HASH[b.lines]].forEach(([p,q]) => line(g, p, y, q, y, {...W, "stroke-width":0.12, "stroke-opacity":0.7}));
     if (a % 10 === 0 && a > 0 && a < 100) {
       const n = a <= 50 ? a : 100 - a;
       [[9.6,90],[43.73,-90]].forEach(([x,rot]) => {
@@ -44,35 +46,53 @@ function drawFootball(g, b){
   if (b.ltg > 0 && los + b.ltg <= 100) line(g, 0, b.ltg, 53.33, b.ltg, {stroke:"#F5D34A","stroke-width":0.26});
 }
 function drawSoccer(g, b){
-  const [y0,y1] = b.view;
+  const [y0,y1] = b.view, P = F.pitch, k = P.w/68, cx = P.w/2, band = P.l/12.7;
   rectW(g, F.x[0], y0-2, F.x[1], y1+2, {fill:"#22502D"});
-  for (let i = 0; i < 14; i++) { const a = -3.5 + i*8.25; rectW(g, -2.5, a, 70.5, Math.min(a+8.25, 108.5), {fill: i % 2 ? "#2C6A3B" : "#2F7040"}); }
-  const L = {fill:"none", stroke:"#FFFFFF", "stroke-opacity":0.85, "stroke-width":0.2};
-  rectW(g, 0, 0, 68, 105, L); line(g, 0, 52.5, 68, 52.5, L);
-  circ(g,34,52.5,9.15,L); circ(g,34,52.5,0.3,{fill:"#FFFFFF"});
-  [[0,1],[105,-1]].forEach(([gl,d]) => {
-    rectW(g, 13.84, gl, 54.16, gl+d*16.5, L); rectW(g, 24.84, gl, 43.16, gl+d*5.5, L);
-    rectW(g, 30.34, gl, 37.66, gl-d*1.6, {...L, "stroke-width":0.3, fill:"rgba(255,255,255,.12)"});
-    circ(g, 34, gl+d*11, 0.3, {fill:"#FFFFFF"});
-    const ang = Math.acos(5.5/9.15)*180/Math.PI;
-    if (d === 1) arcW(g, 34, 11, 9.15, 90-ang, 90+ang, L); else arcW(g, 34, 94, 9.15, -90-ang, -90+ang, L);
+  for (let i = 0; i < 14; i++) { const a = -3.5*k + i*band; rectW(g, -2.5*k, a, P.w+2.5*k, Math.min(a+band, P.l+3.5*k), {fill: i % 2 ? "#2C6A3B" : "#2F7040"}); }
+  const L = {fill:"none", stroke:"#FFFFFF", "stroke-opacity":0.85, "stroke-width":0.2*k};
+  rectW(g, 0, 0, P.w, P.l, L); line(g, 0, P.l/2, P.w, P.l/2, L);
+  circ(g, cx, P.l/2, P.circle, L); circ(g, cx, P.l/2, 0.3*k, {fill:"#FFFFFF"});
+  [[0,1],[P.l,-1]].forEach(([gl,d]) => {
+    rectW(g, cx-P.pa[0]/2, gl, cx+P.pa[0]/2, gl+d*P.pa[1], L); rectW(g, cx-P.ga[0]/2, gl, cx+P.ga[0]/2, gl+d*P.ga[1], L);
+    rectW(g, cx-P.goal/2, gl, cx+P.goal/2, gl-d*1.6*k, {...L, "stroke-width":0.3*k, fill:"rgba(255,255,255,.12)"});
+    circ(g, cx, gl+d*P.mark, 0.3*k, {fill:"#FFFFFF"});
+    if (P.arc) { const ang = Math.acos((P.pa[1]-P.mark)/P.arc)*180/Math.PI;
+      if (d === 1) arcW(g, cx, P.mark, P.arc, 90-ang, 90+ang, L); else arcW(g, cx, P.l-P.mark, P.arc, -90-ang, -90+ang, L); }
   });
+  /* build-out lines: where the other team waits while the keeper plays out */
+  if (P.buildOut) P.buildOut.forEach(y => line(g, 0, y, P.w, y, {stroke:"#FFFFFF", "stroke-opacity":0.75, "stroke-width":0.2*k, "stroke-dasharray":`${1.2*k} ${0.9*k}`}));
 }
-function drawBasketball(g){
-  rectW(g, F.x[0], -3, F.x[1], 50, {fill:"#7B5230"});
-  rectW(g, -25, 0, 25, 47, {fill:"#DDAE74"});
-  for (let x = -24; x < 25; x += 2.4) line(g, x, 0, x, 47, {stroke:"#9A6A3A","stroke-opacity":0.16,"stroke-width":0.08});
-  rectW(g, -8, 0, 8, 19, {fill:"#1E5C50"});
+/* Court lines by level: high school has a 12 ft lane, a 19 ft 9 in arc and no restricted arc; college a 12 ft lane, a 22 ft 1 3/4 in arc
+   (21 ft 7 7/8 in in the corners) and a 4 ft restricted arc; the pro game a 16 ft lane, a 23 ft 9 in arc (22 ft in the corners) and a 4 ft restricted arc. */
+const COURT = {hs:{lane:6, arc:19.75, corner:19.75, ra:0}, college:{lane:6, arc:22.146, corner:21.66, ra:4}, pro:{lane:8, arc:23.75, corner:22, ra:4}};
+function drawBasketball(g, b){
+  const C = COURT[b.lines] || COURT.pro, end = b.full ? 94 : 47;
+  rectW(g, F.x[0], -3, F.x[1], end+3, {fill:"#7B5230"});
+  rectW(g, -25, 0, 25, end, {fill:"#DDAE74"});
+  for (let x = -24; x < 25; x += 2.4) line(g, x, 0, x, end, {stroke:"#9A6A3A","stroke-opacity":0.16,"stroke-width":0.08});
   const L = {fill:"none", stroke:"#16233D", "stroke-opacity":0.9, "stroke-width":0.17};
   const W = {fill:"none", stroke:"#F5F2E7", "stroke-opacity":0.9, "stroke-width":0.17};
-  rectW(g, -25, 0, 25, 47, L); rectW(g, -8, 0, 8, 19, W);
-  arcW(g,0,19,6,0,180,L); arcW(g,0,19,6,180,360,{...W,"stroke-dasharray":"1 0.8"});
-  line(g,-22,0,-22,14.2,L); line(g,22,0,22,14.2,L);
-  const a3 = Math.atan2(8.95,22)*180/Math.PI; arcW(g,0,5.25,23.75,a3,180-a3,L);
-  arcW(g,0,5.25,4,0,180,W);
-  line(g,-25,47,25,47,L); arcW(g,0,47,6,180,360,L);
-  line(g,-3,4,3,4,{stroke:"#F5F2E7","stroke-width":0.35});
-  circ(g,0,5.25,0.75,{fill:"none",stroke:"#E8590C","stroke-width":0.22});
+  /* one end of the court; the far end is the same picture turned around */
+  const half = far => {
+    const Y = y => far ? 94 - y : y, A = (a0, a1) => far ? [-a0, -a1] : [a0, a1];
+    rectW(g, -C.lane, Y(0), C.lane, Y(19), {fill:"#1E5C50"}); rectW(g, -C.lane, Y(0), C.lane, Y(19), W);
+    arcW(g, 0, Y(19), 6, ...A(0,180), L); arcW(g, 0, Y(19), 6, ...A(180,360), {...W,"stroke-dasharray":"1 0.8"});
+    const dy = Math.sqrt(Math.max(0, C.arc*C.arc - C.corner*C.corner)), a3 = Math.atan2(dy, C.corner)*180/Math.PI;
+    line(g, -C.corner, Y(0), -C.corner, Y(5.25+dy), L); line(g, C.corner, Y(0), C.corner, Y(5.25+dy), L);
+    arcW(g, 0, Y(5.25), C.arc, ...A(a3, 180-a3), L);
+    if (C.ra) arcW(g, 0, Y(5.25), C.ra, ...A(0,180), W);
+    /* lane spaces for free throws: the block, then three hashes up each side */
+    [-1, 1].forEach(sd => {
+      rectW(g, sd*C.lane, Y(7), sd*(C.lane+0.7), Y(8), {fill:"#F5F2E7","fill-opacity":0.9});
+      [11, 14, 17].forEach(y => line(g, sd*C.lane, Y(y), sd*(C.lane+0.7), Y(y), W));
+    });
+    line(g, -3, Y(4), 3, Y(4), {stroke:"#F5F2E7","stroke-width":0.35});
+    circ(g, 0, Y(5.25), 0.75, {fill:"none",stroke:"#E8590C","stroke-width":0.22});
+  };
+  rectW(g, -25, 0, 25, end, L);
+  half(false);
+  line(g, -25, 47, 25, 47, L);
+  if (b.full) { arcW(g, 0, 47, 6, 0, 360, L); half(true); } else arcW(g, 0, 47, 6, 180, 360, L);
 }
 function drawBaseball(g, b){
   const [y0,y1] = b.view, k = (F.base || 90)/90, rub = F.rubber || 60.5, [fr, fb] = F.fence || [330, 70];

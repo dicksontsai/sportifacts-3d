@@ -1,5 +1,10 @@
 {
  "sport": "track",
+ "levels": [
+  "High school",
+  "College",
+  "Olympic"
+ ],
  "levelNotes": [
   "Dual meets and invitationals build to a state meet; athletes enter about four events and score team points.",
   "Team titles scored to eighth place, an indoor season on 200 m tracks, and rounds that cut fields to a final.",
@@ -153,11 +158,11 @@
      },
      "sources": [
       {
-       "name": "MSHSAA: track and field manual",
+       "name": "State association: track and field manual",
        "url": "https://www.mshsaa.org/resources/Activities/TrackandField/Manual.pdf"
       },
       {
-       "name": "World Athletics track facilities manual: 400 m track marking plan",
+       "name": "International track facilities manual: 400 m track marking plan",
        "url": "https://www.atletiek.be/admin/storage/main/iaaf-track-and-field-facilities-manual-2008-edition-marking-plan-400m-standard-track.pdf"
       }
      ],
@@ -293,11 +298,11 @@
      },
      "sources": [
       {
-       "name": "World Athletics track facilities manual: 400 m track marking plan",
+       "name": "International track facilities manual: 400 m track marking plan",
        "url": "https://www.atletiek.be/admin/storage/main/iaaf-track-and-field-facilities-manual-2008-edition-marking-plan-400m-standard-track.pdf"
       },
       {
-       "name": "NCAA Division I outdoor championships technical manual, 2026",
+       "name": "College outdoor championships technical manual, 2026",
        "url": "https://ncaaorg.s3.amazonaws.com/championships/sports/crosstrack/d1/outdoortf/2025-26D1XTO_TechnicalManual.pdf"
       }
      ],
@@ -676,7 +681,7 @@
      },
      "sources": [
       {
-       "name": "World Athletics track facilities manual: 400 m track marking plan",
+       "name": "International track facilities manual: 400 m track marking plan",
        "url": "https://www.atletiek.be/admin/storage/main/iaaf-track-and-field-facilities-manual-2008-edition-marking-plan-400m-standard-track.pdf"
       }
      ],
@@ -850,15 +855,15 @@
      },
      "sources": [
       {
-       "name": "World Athletics: competition rule amendments (30 m relay zones)",
+       "name": "International: competition rule amendments (30 m relay zones)",
        "url": "https://worldathletics.org/news/iaaf-news/competition-rule-amendments-june-2018"
       },
       {
-       "name": "WIAA: 30 m exchange zones adopted",
+       "name": "State association: 30 m exchange zones adopted",
        "url": "https://www.wiaawi.org/assisting-injured-expanding-exchange-zones-among-track-fieldcross-country-rule-changes"
       },
       {
-       "name": "NCAA track and field rules book",
+       "name": "College track and field rules book",
        "url": "https://ncaaorg.s3.amazonaws.com/championships/sports/crosstrack/rules/PRXTF_RulesBook.pdf"
       }
      ],
@@ -1076,11 +1081,11 @@
      },
      "sources": [
       {
-       "name": "Section XI handbook: dual meet scoring",
+       "name": "State association handbook: dual meet scoring",
        "url": "https://sectionxi.org/handbook/spring-track-and-field/"
       },
       {
-       "name": "WIAA: 2024 NFHS track and field rule changes",
+       "name": "State association: 2024 High school track and field rule changes",
        "url": "https://www.wiaawi.org/about-wiaa/news/2024-track-field-nfhs-rule-changes"
       }
      ],
@@ -1409,11 +1414,11 @@
      },
      "sources": [
       {
-       "name": "NCAA track and field rules book",
+       "name": "College track and field rules book",
        "url": "https://ncaaorg.s3.amazonaws.com/championships/sports/crosstrack/rules/PRXTF_RulesBook.pdf"
       },
       {
-       "name": "NCAA Division I outdoor championships technical manual, 2026",
+       "name": "College outdoor championships technical manual, 2026",
        "url": "https://ncaaorg.s3.amazonaws.com/championships/sports/crosstrack/d1/outdoortf/2025-26D1XTO_TechnicalManual.pdf"
       }
      ],
@@ -1684,15 +1689,15 @@
      },
      "sources": [
       {
-       "name": "World Athletics results: Olympic 100 m semifinals",
+       "name": "International results: Olympic 100 m semifinals",
        "url": "https://worldathletics.org/results/olympic-games/2021/the-xxxii-olympic-games-athletics-6568/men/100-metres/semi-finals/result"
       },
       {
-       "name": "World Athletics: what's new at the 2023 world championships",
+       "name": "International: what's new at the 2023 world championships",
        "url": "https://worldathletics.org/competitions/world-athletics-championships/budapest23/news/news/whats-new-championships-budapest-23"
       },
       {
-       "name": "Northern Athletics: World Athletics seeding and lane draws",
+       "name": "Regional association: International seeding and lane draws",
        "url": "https://www.northernathletics.co.uk/wp-content/uploads/2025/04/WA-Seeding-Draws-and-Qualifications.pdf"
       }
      ],
@@ -1861,7 +1866,7 @@
        "url": "https://www.iahsaa.org/wp-content/uploads/2025/01/25IATO_Procedures_Manual12.10.24.pdf"
       },
       {
-       "name": "WIAA: 2024 NFHS track and field rule changes",
+       "name": "State association: 2024 High school track and field rule changes",
        "url": "https://www.wiaawi.org/about-wiaa/news/2024-track-field-nfhs-rule-changes"
       }
      ],
@@ -2039,7 +2044,7 @@
        "url": "https://www.mhsaa.com/sites/default/files/Track%20Field-Boys/2026/TR-2-Off-Pal-HS-2026.pdf"
       },
       {
-       "name": "NFHS: rules comparison, 2024-25",
+       "name": "High school: rules comparison, 2024-25",
        "url": "https://assets.nfhs.org/umbraco/media/7213496/rule-comparison-document-24-25-final-v2.pdf"
       }
      ],
@@ -2226,7 +2231,7 @@
        "url": "https://www.mhsaa.com/sites/default/files/Track%20Field-Boys/2026/2026-QUICK-REFERENCE-03052026.pdf"
       },
       {
-       "name": "NFHS: rules comparison, 2024-25",
+       "name": "High school: rules comparison, 2024-25",
        "url": "https://assets.nfhs.org/umbraco/media/7213496/rule-comparison-document-24-25-final-v2.pdf"
       }
      ],
@@ -2422,11 +2427,11 @@
      },
      "sources": [
       {
-       "name": "NJSIAA: NFHS track and field rule changes, 2026",
+       "name": "NJSIAA: High school track and field rule changes, 2026",
        "url": "https://www.njsiaa.org/sites/default/files/documents/2025-09/nfhs-track-and-field-rules-changes-2026.pdf"
       },
       {
-       "name": "NFHS: rules comparison, 2024-25",
+       "name": "High school: rules comparison, 2024-25",
        "url": "https://assets.nfhs.org/umbraco/media/7213496/rule-comparison-document-24-25-final-v2.pdf"
       }
      ],
@@ -2600,7 +2605,7 @@
      },
      "sources": [
       {
-       "name": "NCAA track and field rules book",
+       "name": "College track and field rules book",
        "url": "https://ncaaorg.s3.amazonaws.com/championships/sports/crosstrack/rules/PRXTF_RulesBook.pdf"
       }
      ],
@@ -2805,11 +2810,11 @@
      },
      "sources": [
       {
-       "name": "NCAA track and field rules book",
+       "name": "College track and field rules book",
        "url": "https://ncaaorg.s3.amazonaws.com/championships/sports/crosstrack/rules/PRXTF_RulesBook.pdf"
       },
       {
-       "name": "World Athletics track facilities manual: 400 m track marking plan",
+       "name": "International track facilities manual: 400 m track marking plan",
        "url": "https://www.atletiek.be/admin/storage/main/iaaf-track-and-field-facilities-manual-2008-edition-marking-plan-400m-standard-track.pdf"
       }
      ],
@@ -3010,7 +3015,7 @@
      },
      "sources": [
       {
-       "name": "NCAA track and field rules book",
+       "name": "College track and field rules book",
        "url": "https://ncaaorg.s3.amazonaws.com/championships/sports/crosstrack/rules/PRXTF_RulesBook.pdf"
       }
      ],
@@ -3129,7 +3134,7 @@
      },
      "sources": [
       {
-       "name": "NCAA Division I indoor championships technical manual, 2026",
+       "name": "College indoor championships technical manual, 2026",
        "url": "https://ncaaorg.s3.amazonaws.com/championships/sports/crosstrack/d1/indoortf/2025-26D1XTI_TechnicalManual.pdf"
       }
      ],
@@ -3454,7 +3459,7 @@
      },
      "sources": [
       {
-       "name": "World Athletics track facilities manual: 400 m track marking plan",
+       "name": "International track facilities manual: 400 m track marking plan",
        "url": "https://www.atletiek.be/admin/storage/main/iaaf-track-and-field-facilities-manual-2008-edition-marking-plan-400m-standard-track.pdf"
       },
       {
@@ -3666,7 +3671,7 @@
      },
      "sources": [
       {
-       "name": "World Athletics technical rules (2021 text)",
+       "name": "International technical rules (2021 text)",
        "url": "https://sports.rainbowschools.ca/pages/watrackrules21.pdf"
       }
      ],
@@ -3827,7 +3832,7 @@
      },
      "sources": [
       {
-       "name": "Northern Athletics: World Athletics seeding and lane draws",
+       "name": "Regional association: International seeding and lane draws",
        "url": "https://www.northernathletics.co.uk/wp-content/uploads/2025/04/WA-Seeding-Draws-and-Qualifications.pdf"
       }
      ],
@@ -4179,7 +4184,7 @@
      },
      "sources": [
       {
-       "name": "NFHS: the advanced high school 800 m race",
+       "name": "High school: the advanced high school 800 m race",
        "url": "https://nfhs.org/stories/the-advanced-high-school-800m-race"
       }
      ],
@@ -4459,7 +4464,7 @@
      },
      "sources": [
       {
-       "name": "MSHSAA: track and field manual",
+       "name": "State association: track and field manual",
        "url": "https://www.mshsaa.org/resources/Activities/TrackandField/Manual.pdf"
       },
       {
@@ -4467,7 +4472,7 @@
        "url": "https://www.uiltexas.org/track-field/manual/track-field-post-season-information"
       },
       {
-       "name": "WIAA: track and field tournament regulations",
+       "name": "State association: track and field tournament regulations",
        "url": "https://www.wiaawi.org/sites/default/files/2026-07/tracktournregs.pdf"
       }
      ],
@@ -4490,11 +4495,11 @@
      "board": null,
      "sources": [
       {
-       "name": "WIAA: 2024 NFHS track and field rule changes",
+       "name": "State association: 2024 High school track and field rule changes",
        "url": "https://www.wiaawi.org/about-wiaa/news/2024-track-field-nfhs-rule-changes"
       },
       {
-       "name": "WIAA: track and field tournament regulations",
+       "name": "State association: track and field tournament regulations",
        "url": "https://www.wiaawi.org/sites/default/files/2026-07/tracktournregs.pdf"
       },
       {
@@ -4661,7 +4666,7 @@
      },
      "sources": [
       {
-       "name": "WIAA: 30 m exchange zones adopted",
+       "name": "State association: 30 m exchange zones adopted",
        "url": "https://www.wiaawi.org/assisting-injured-expanding-exchange-zones-among-track-fieldcross-country-rule-changes"
       },
       {
@@ -4688,15 +4693,15 @@
      "board": null,
      "sources": [
       {
-       "name": "NCAA track and field rules book",
+       "name": "College track and field rules book",
        "url": "https://ncaaorg.s3.amazonaws.com/championships/sports/crosstrack/rules/PRXTF_RulesBook.pdf"
       },
       {
-       "name": "NCAA Division I outdoor pre-championships manual",
+       "name": "College outdoor pre-championships manual",
        "url": "https://ncaaorg.s3.amazonaws.com/championships/sports/crosstrack/d1/outdoortf/2024-25D1XTO_PreChampsManual.pdf"
       },
       {
-       "name": "NCAA Division I outdoor championships technical manual, 2026",
+       "name": "College outdoor championships technical manual, 2026",
        "url": "https://ncaaorg.s3.amazonaws.com/championships/sports/crosstrack/d1/outdoortf/2025-26D1XTO_TechnicalManual.pdf"
       }
      ],
@@ -5207,11 +5212,11 @@
      },
      "sources": [
       {
-       "name": "NCAA Division I outdoor championships technical manual, 2026",
+       "name": "College outdoor championships technical manual, 2026",
        "url": "https://ncaaorg.s3.amazonaws.com/championships/sports/crosstrack/d1/outdoortf/2025-26D1XTO_TechnicalManual.pdf"
       },
       {
-       "name": "World Athletics track facilities manual: 400 m track marking plan",
+       "name": "International track facilities manual: 400 m track marking plan",
        "url": "https://www.atletiek.be/admin/storage/main/iaaf-track-and-field-facilities-manual-2008-edition-marking-plan-400m-standard-track.pdf"
       }
      ],
@@ -5467,11 +5472,11 @@
      },
      "sources": [
       {
-       "name": "NCAA track and field rules book",
+       "name": "College track and field rules book",
        "url": "https://ncaaorg.s3.amazonaws.com/championships/sports/crosstrack/rules/PRXTF_RulesBook.pdf"
       },
       {
-       "name": "NCAA Division I indoor championships technical manual, 2026",
+       "name": "College indoor championships technical manual, 2026",
        "url": "https://ncaaorg.s3.amazonaws.com/championships/sports/crosstrack/d1/indoortf/2025-26D1XTI_TechnicalManual.pdf"
       }
      ],
@@ -5674,11 +5679,11 @@
      },
      "sources": [
       {
-       "name": "NCAA track and field rules book",
+       "name": "College track and field rules book",
        "url": "https://ncaaorg.s3.amazonaws.com/championships/sports/crosstrack/rules/PRXTF_RulesBook.pdf"
       },
       {
-       "name": "NCAA Division I indoor championships technical manual, 2026",
+       "name": "College indoor championships technical manual, 2026",
        "url": "https://ncaaorg.s3.amazonaws.com/championships/sports/crosstrack/d1/indoortf/2025-26D1XTI_TechnicalManual.pdf"
       }
      ],
@@ -6004,7 +6009,7 @@
      },
      "sources": [
       {
-       "name": "World Athletics track facilities manual: 400 m track marking plan",
+       "name": "International track facilities manual: 400 m track marking plan",
        "url": "https://www.atletiek.be/admin/storage/main/iaaf-track-and-field-facilities-manual-2008-edition-marking-plan-400m-standard-track.pdf"
       },
       {
@@ -6316,11 +6321,11 @@
      },
      "sources": [
       {
-       "name": "World Athletics technical rules (2021 text)",
+       "name": "International technical rules (2021 text)",
        "url": "https://sports.rainbowschools.ca/pages/watrackrules21.pdf"
       },
       {
-       "name": "World Athletics book of rules",
+       "name": "International book of rules",
        "url": "https://worldathletics.org/about-iaaf/documents/book-of-rules"
       },
       {
@@ -6831,11 +6836,11 @@
      },
      "sources": [
       {
-       "name": "World Athletics: what's new at the 2023 world championships",
+       "name": "International: what's new at the 2023 world championships",
        "url": "https://worldathletics.org/competitions/world-athletics-championships/budapest23/news/news/whats-new-championships-budapest-23"
       },
       {
-       "name": "World Athletics: table of rounds",
+       "name": "International: table of rounds",
        "url": "https://worldathletics.org/download/download?filename=003af90b-2610-4661-a208-6386dbb12d40.pdf&urlslug=C1.2%20WAS%20Regulations%20Appendix%205%20-%20Table%20of%20Rounds"
       }
      ],
@@ -7191,11 +7196,11 @@
      },
      "sources": [
       {
-       "name": "Northern Athletics: World Athletics seeding and lane draws",
+       "name": "Regional association: International seeding and lane draws",
        "url": "https://www.northernathletics.co.uk/wp-content/uploads/2025/04/WA-Seeding-Draws-and-Qualifications.pdf"
       },
       {
-       "name": "World Athletics track facilities manual: 400 m track marking plan",
+       "name": "International track facilities manual: 400 m track marking plan",
        "url": "https://www.atletiek.be/admin/storage/main/iaaf-track-and-field-facilities-manual-2008-edition-marking-plan-400m-standard-track.pdf"
       }
      ],
@@ -7390,7 +7395,7 @@
      },
      "sources": [
       {
-       "name": "OSAA: NFHS pre-meet notes on lane violations",
+       "name": "OSAA: High school pre-meet notes on lane violations",
        "url": "https://osaa.org/docs/btf/23premeet.pdf"
       },
       {
@@ -7556,7 +7561,7 @@
      },
      "sources": [
       {
-       "name": "WIAA: 30 m exchange zones adopted",
+       "name": "State association: 30 m exchange zones adopted",
        "url": "https://www.wiaawi.org/assisting-injured-expanding-exchange-zones-among-track-fieldcross-country-rule-changes"
       },
       {
@@ -7801,7 +7806,7 @@
      },
      "sources": [
       {
-       "name": "NFHS pre-meet notes, 2023",
+       "name": "High school pre-meet notes, 2023",
        "url": "https://assets.nfhs.org/umbraco/media/6892897/nfhs-track-and-field-pre-meet-notes_2023_final.pdf"
       },
       {
@@ -7894,11 +7899,11 @@
      },
      "sources": [
       {
-       "name": "WIAA: 2024 NFHS track and field rule changes",
+       "name": "State association: 2024 High school track and field rule changes",
        "url": "https://www.wiaawi.org/about-wiaa/news/2024-track-field-nfhs-rule-changes"
       },
       {
-       "name": "NFHS pre-meet notes, 2025",
+       "name": "High school pre-meet notes, 2025",
        "url": "https://a-us.storyblok.com/f/1022696/x/fd3e3572fe/2025-nfhs-pre-meet-notes-for-usatf.pdf"
       }
      ],
@@ -8150,11 +8155,11 @@
      },
      "sources": [
       {
-       "name": "NCAA track and field rules book",
+       "name": "College track and field rules book",
        "url": "https://ncaaorg.s3.amazonaws.com/championships/sports/crosstrack/rules/PRXTF_RulesBook.pdf"
       },
       {
-       "name": "NCAA track and field major rules changes, 2025-26",
+       "name": "College track and field major rules changes, 2025-26",
        "url": "https://ncaaorg.s3.amazonaws.com/championships/sports/crosstrack/rules/2025-26PRXTF_MajorRulesChanges.pdf"
       }
      ],
@@ -8338,7 +8343,7 @@
      },
      "sources": [
       {
-       "name": "NCAA track and field rules book",
+       "name": "College track and field rules book",
        "url": "https://ncaaorg.s3.amazonaws.com/championships/sports/crosstrack/rules/PRXTF_RulesBook.pdf"
       }
      ],
@@ -8704,11 +8709,11 @@
      },
      "sources": [
       {
-       "name": "NCAA Division I indoor championships technical manual, 2026",
+       "name": "College indoor championships technical manual, 2026",
        "url": "https://ncaaorg.s3.amazonaws.com/championships/sports/crosstrack/d1/indoortf/2025-26D1XTI_TechnicalManual.pdf"
       },
       {
-       "name": "NCAA track and field rules book",
+       "name": "College track and field rules book",
        "url": "https://ncaaorg.s3.amazonaws.com/championships/sports/crosstrack/rules/PRXTF_RulesBook.pdf"
       }
      ],
@@ -8731,7 +8736,7 @@
      "board": null,
      "sources": [
       {
-       "name": "NCAA track and field rules book",
+       "name": "College track and field rules book",
        "url": "https://ncaaorg.s3.amazonaws.com/championships/sports/crosstrack/rules/PRXTF_RulesBook.pdf"
       }
      ],
@@ -8806,11 +8811,11 @@
      },
      "sources": [
       {
-       "name": "World Athletics technical rules (2021 text)",
+       "name": "International technical rules (2021 text)",
        "url": "https://sports.rainbowschools.ca/pages/watrackrules21.pdf"
       },
       {
-       "name": "World Athletics: what's new at the 2023 world championships",
+       "name": "International: what's new at the 2023 world championships",
        "url": "https://worldathletics.org/competitions/world-athletics-championships/budapest23/news/news/whats-new-championships-budapest-23"
       }
      ],
@@ -8999,7 +9004,7 @@
      },
      "sources": [
       {
-       "name": "World Athletics: competition rule changes, November 2021",
+       "name": "International: competition rule changes, November 2021",
        "url": "https://worldathletics.org/news/news/competition-rule-changes-november-2021"
       }
      ],
@@ -9240,11 +9245,11 @@
      },
      "sources": [
       {
-       "name": "World Athletics: 4x400 metres relay",
+       "name": "International: 4x400 metres relay",
        "url": "https://worldathletics.org/disciplines/relays/4x400-metres-relay"
       },
       {
-       "name": "World Athletics: competition rule amendments (30 m relay zones)",
+       "name": "International: competition rule amendments (30 m relay zones)",
        "url": "https://worldathletics.org/news/iaaf-news/competition-rule-amendments-june-2018"
       }
      ],
@@ -9798,11 +9803,11 @@
      },
      "sources": [
       {
-       "name": "World Athletics technical rules (2021 text)",
+       "name": "International technical rules (2021 text)",
        "url": "https://sports.rainbowschools.ca/pages/watrackrules21.pdf"
       },
       {
-       "name": "World Athletics track facilities manual: 400 m track marking plan",
+       "name": "International track facilities manual: 400 m track marking plan",
        "url": "https://www.atletiek.be/admin/storage/main/iaaf-track-and-field-facilities-manual-2008-edition-marking-plan-400m-standard-track.pdf"
       }
      ],

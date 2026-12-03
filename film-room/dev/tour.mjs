@@ -1,7 +1,7 @@
 // A first-time viewer's walk through the page, on a desktop and on a phone.
 //   NODE_PATH=$(npm root -g) node film-room/dev/tour.mjs [outdir] [sport ...]
-// For each sport: the hub, the sport's page as "I watch a lot", every list
-// on it, every lesson in the list. It opens each lesson, checks what a viewer
+// For each sport: the hub, the sport's page as "I watch a lot", every level
+// of play, every list at that level, every lesson in the list. It opens each lesson, checks what a viewer
 // would notice (something off the side of the screen, cut-off text, a diagram
 // that is not in view, a card with no picture, a small tap target, a back
 // button that skips a level) and, for the first lesson of each list, watches
@@ -69,7 +69,7 @@ for (const phone of [false, true]) {
     const out = [], n = document.querySelectorAll('[data-sport]').length;
     if (n < 11) out.push(`only ${n} sports to pick`);
     document.querySelectorAll('#sportGrid .sport').forEach(c => { if (!c.querySelector('.art .thumb svg')) out.push(`no play drawn on the ${c.dataset.sport} card`); });
-    if (document.querySelectorAll('#sportGrid .sport').length < 8) out.push('fewer than 8 sports shown by a play');
+    if (document.querySelectorAll('#sportGrid .sport').length < 11) out.push('fewer than 11 sports shown by a play');
     return out;
   }));
   await shot('1-home');
@@ -80,24 +80,34 @@ for (const phone of [false, true]) {
     await page.locator(`[data-sport="${sport}"]`).click();
     note(sport, await screenIs('sport'));
     await page.locator('#knowSeg .chip', { hasText: 'I watch a lot' }).click();
+    const levels = await page.locator('#levelSeg .chip').allTextContents();
+    if (levels.length < 3) note(sport, [`only ${levels.length} levels`]);
+    for (let lv = 0; lv < levels.length; lv++) {
+    const top = lv === levels.length - 1;
+    await page.locator('#levelSeg .chip').nth(lv).click();
+    if (!(await page.locator('#levelNote').textContent()).trim() || !(await page.locator('#levelNote').isVisible())) note(`${sport} · ${levels[lv]}`, ['no line saying what this level is like']);
     const goals = await page.locator('#tabs .tab').allTextContents();
-    if (goals.length < 4) note(sport, [`only ${goals.length} lists`]);
+    if (goals.length < 3) note(sport, [`only ${goals.length} lists`]);
     for (let g = 0; g < goals.length; g++) {
-      const here = `${sport} · ${goals[g]}`;
+      const here = `${sport} · ${levels[lv]} · ${goals[g]}`;
       await page.locator('#tabs .tab').nth(g).click();
       await settle();
       note(here, await page.evaluate(lookAround, phone));
       note(here, await page.evaluate(() => {
         const out = [];
-        document.querySelectorAll('#topicList .topic').forEach(r => {
+        const rows = [...document.querySelectorAll('#topicList .topic')];
+        rows.forEach(r => {
           const name = r.querySelector('b').textContent;
+          if (r.classList.contains('plain')) { if (r.querySelector('small').textContent !== 'Words only') out.push(`a row with no picture that does not say so: "${name}"`); return; }
           if (!r.querySelector('.art .thumb svg')) out.push(`no picture on the row "${name}"`);
           if (!/\d+ steps? · \d+ s/.test(r.querySelector('small').textContent)) out.push(`no length on the row "${name}"`);
         });
+        if (rows.filter(r => r.classList.contains('plain')).length > 1) out.push('more than one lesson in this list has no picture');
         return out;
       }));
-      if (first && g === 0) await shot('2-sport');
+      if (first && top && g === 0) await shot('2-sport');
       const topics = await page.locator('#topicList .topic b').allTextContents();
+      const plain = await page.locator('#topicList .topic').evaluateAll(rows => rows.map(r => r.classList.contains('plain')));
       if (topics.length < 3) note(here, [`only ${topics.length} lessons listed`]);
       for (let t = 0; t < topics.length; t++) {
         const at = `${here} · ${topics[t]}`;
@@ -105,9 +115,16 @@ for (const phone of [false, true]) {
         note(at, await screenIs('lesson'));
         await page.waitForTimeout(80);
         note(at, await page.evaluate(lookAround, phone));
-        note(at, await page.evaluate(phone => {
+        note(at, await page.evaluate(([phone, wordsOnly]) => {
           const out = [], v = window.__filmroom.visual();
           if (!document.querySelector('#lessonBody').textContent.trim()) out.push('the lesson has no text');
+          if (wordsOnly) {
+            // a lesson told in words: no empty board panel, and the words start near the top
+            if (v) out.push('a words-only row opened a diagram');
+            const film = document.querySelector('.film'); if (film.getBoundingClientRect().height > 0) out.push('an empty board panel shows on a words-only lesson');
+            if (document.querySelector('#lessonBody').getBoundingClientRect().top > innerHeight * 0.5) out.push('the words start more than halfway down the screen');
+            return out;
+          }
           if (!v) { out.push('no diagram'); return out; }
           const r = document.querySelector('#board').getBoundingClientRect();
           if (r.width < 200 || r.height < 120) out.push(`the diagram is tiny (${Math.round(r.width)}×${Math.round(r.height)})`);
@@ -123,9 +140,10 @@ for (const phone of [false, true]) {
           if (!document.querySelector('#controls .pb input[type=range]')) out.push('no timeline to scrub');
           if (document.querySelectorAll('#controls .spd button').length < 3) out.push('no slow-motion speeds');
           return out;
-        }, phone));
-        if (first && g === 0 && t === 0) await shot('3-play');
-        if (t === 0) {
+        }, [phone, plain[t]]));
+        if (first && top && g === 0 && t === 0) await shot('3-play');
+        if (outdir && plain[t] && !shot.words) { shot.words = true; await shot('5-words-only'); }
+        if (t === 0 && top) {
           // watch it through at real speed: it starts by itself, the caption follows the steps, it stops at the end
           const v = await page.evaluate(() => window.__filmroom.visual());
           if (v) {
@@ -143,6 +161,7 @@ for (const phone of [false, true]) {
               await page.evaluate(() => scrollTo(0, 400)); await page.waitForTimeout(120);
               note(at, await page.evaluate(() => { const r = document.querySelector('#board').getBoundingClientRect(); return scrollY > 50 && (r.top < -1 || r.bottom > innerHeight) ? ['the board scrolls away with the words'] : []; }));
               if (first && g === 0) await shot('4-play-reading');
+              await page.evaluate(() => scrollTo(0, 0));
             }
           }
         }
@@ -155,7 +174,7 @@ for (const phone of [false, true]) {
         if (again.join('|') !== topics.join('|')) note(at + ' · Back', ['the list changed after coming back']);
       }
       // from a lesson, the sport in the header goes up to its page; from there, Back goes to the hub
-      if (g === 0 && topics.length) {
+      if (g === 0 && top && topics.length) {
         await page.locator('#topicList .topic').first().click();
         if (!phone && !(await page.locator('#crumbs .crumb.hide-sm').isVisible())) note(here, ['no link in the header back to the list']);
         await page.locator('#crumbs .crumb.up').click();
@@ -165,6 +184,7 @@ for (const phone of [false, true]) {
         if (await page.locator('#backBtn').isVisible()) note('home', ['a back button on the hub, with nowhere to go']);
         await page.locator(`[data-sport="${sport}"]`).click();
       }
+    }
     }
   }
   await page.close();

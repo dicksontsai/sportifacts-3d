@@ -44,7 +44,7 @@ There is no Formations or Positions list: in rugby the set piece is the formatio
 - rush: kept, Fifteens only, with the rush-and-fold idea.
 - ruck_rules: rewritten as ruck_offside (the line through the hindmost point, joining from behind).
 - knock_on: dropped as its own lesson. A knock forward or forward pass depends on hands and arms, which the board can't show; the definition sits in pass_back and restarts.
-- tackle_height and high_tackle: dropped. Both are about bodies and contact. (Fact for later: World Rugby lowered the community tackle height to the waist or the base of the sternum from 1 July 2026; elite rugby keeps the shoulder line.)
+- tackle_height and high_tackle: dropped. Both are about bodies and contact. (Fact for later: The international body lowered the community tackle height to the waist or the base of the sternum from 1 July 2026; elite rugby keeps the shoulder line.)
 - scrum_rules: replaced by scrum (Fifteens) and scrum_youth (Youth), both about the 5 m offside lines rather than collapses.
 - sevens_rules: split into scoring_7s, kickoff_7s, man_down_7s and held_up_7s.
 
@@ -57,7 +57,7 @@ None. Every lesson has a top-down board.
 - The exact age at which each union starts tackling, contested scrums, lifting and contested lineouts. The English union's flyer lists the stages but its columns did not extract cleanly, so lessons give the order, not the ages, and tell parents to check their union.
 - Whether the 50:22 applies in sevens: the sevens variation shows that row struck through, which suggests it does not. No sevens lesson mentions it.
 - The scrum zone's distance from touch and the try line in the current law text (the old law said 5 m). Boards keep scrums well away from both.
-- Whether assistant referees formally stand on the ruck offside line. The officials lesson only uses the lineout and scrum positions from World Rugby's assistant referee course.
+- Whether assistant referees formally stand on the ruck offside line. The officials lesson only uses the lineout and scrum positions from the international body's assistant referee course.
 - Typical pod widths and depths in metres, sevens spacing and sweeper depth in metres. Boards use realistic spacing but the text gives no numbers.
 
 ## Hub play

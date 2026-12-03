@@ -1,11 +1,16 @@
 {
  "sport": "hockey",
+ "levels": [
+  "Youth",
+  "College",
+  "Pro"
+ ],
  "levelNotes": [
   "No body checks before 14U, offside whistled at once, icing at the goal line, and two officials.",
   "Older, structured teams: fights mean ejection, 3-on-3 then ties, and a new goalie trapezoid for men.",
   "The fastest game: hybrid icing, coach’s challenges, late goalie pulls and keep-away 3-on-3 overtime."
  ],
- "lists": [
+ "tabs": [
   {
    "key": "basics",
    "title": "How the game works",
@@ -382,7 +387,7 @@
      },
      "sources": [
       {
-       "name": "USA Hockey Playing Rules 2025-29",
+       "name": "National youth Playing Rules 2025-29",
        "url": "https://cdn1.sportngin.com/attachments/document/945a-3442848/2025-29_USAH_Playing_Rules.pdf"
       },
       {
@@ -679,7 +684,7 @@
        "url": "https://media.nhl.com/site/asset/public/ext/2026-27/2026-27Rules.pdf"
       },
       {
-       "name": "USA Hockey Playing Rules 2025-29",
+       "name": "National youth Playing Rules 2025-29",
        "url": "https://cdn1.sportngin.com/attachments/document/945a-3442848/2025-29_USAH_Playing_Rules.pdf"
       }
      ],
@@ -872,7 +877,7 @@
        "url": "https://media.nhl.com/site/asset/public/ext/2026-27/2026-27Rules.pdf"
       },
       {
-       "name": "NCAA Ice Hockey Rules and Interpretations",
+       "name": "College Ice Hockey Rules and Interpretations",
        "url": "https://ncaaorg.s3.amazonaws.com/championships/sports/icehockey/rules/PRXIH_RulesBook.pdf"
       }
      ],
@@ -1046,7 +1051,7 @@
      0
     ],
     "lesson": {
-     "text": "When a player breaks a rule, they sit in the **penalty box** and their team plays a skater short. The other team is on the **power play**, five skaters against four.\n\nIn USA Hockey youth games, how long a **minor penalty** lasts depends on the length of the periods:\n\n- periods of 12 minutes or less: **1 minute**\n- longer than 12 and shorter than 17 minutes: **1 minute 30 seconds**\n- 17 to 20 minutes: **2 minutes**\n\nSo a power play can be over before a young team even sets up. Here the power play moves it quickly: [[LD]] to [[C]] on the side wall, then across to [[LW]] for the shot. If the power play scores, a minor ends right away and [[bX]] skates out of the box.\n\nA player's **fourth penalty** in one game is a game misconduct: they're done for the day.",
+     "text": "When a player breaks a rule, they sit in the **penalty box** and their team plays a skater short. The other team is on the **power play**, five skaters against four.\n\nIn youth games, how long a **minor penalty** lasts depends on the length of the periods:\n\n- periods of 12 minutes or less: **1 minute**\n- longer than 12 and shorter than 17 minutes: **1 minute 30 seconds**\n- 17 to 20 minutes: **2 minutes**\n\nSo a power play can be over before a young team even sets up. Here the power play moves it quickly: [[LD]] to [[C]] on the side wall, then across to [[LW]] for the shot. If the power play scores, a minor ends right away and [[bX]] skates out of the box.\n\nA player's **fourth penalty** in one game is a game misconduct: they're done for the day.",
      "board": {
       "title": "A one-minute power play",
       "a": "power_play_umbrella",
@@ -1236,7 +1241,7 @@
      },
      "sources": [
       {
-       "name": "USA Hockey Playing Rules 2025-29",
+       "name": "National youth Playing Rules 2025-29",
        "url": "https://cdn1.sportngin.com/attachments/document/945a-3442848/2025-29_USAH_Playing_Rules.pdf"
       }
      ],
@@ -1255,7 +1260,7 @@
      0
     ],
     "lesson": {
-     "text": "At 8U (8 and under), USA Hockey games aren't played on the full rink. The sheet is split at the blue lines into **three small rinks**, or two games plus a skills station in the middle, and each one hosts a **4-on-4** game played across the ice.\n\n- **Small nets** and a lighter **blue puck**.\n- A **running clock with a buzzer**: about every 60 seconds, everyone changes.\n- No standings, and scores aren't recorded.\n\nWhy? On a full sheet, young players touch the puck for only a few seconds a game. In a small space the puck is never far away: when USA Hockey compared the same teams playing cross-ice and full-ice, the cross-ice games had several times more passes and shots.\n\nWatch the give-and-go: [[A1]] draws the defender [[b1]], slips it to [[A2]], and the shot comes from close range. That quick read is exactly what the small game is built to teach. Formal full-ice games start at 10U.",
+     "text": "At 8U (8 and under), games aren't played on the full rink. The sheet is split at the blue lines into **three small rinks**, or two games plus a skills station in the middle, and each one hosts a **4-on-4** game played across the ice.\n\n- **Small nets** and a lighter **blue puck**.\n- A **running clock with a buzzer**: about every 60 seconds, everyone changes.\n- No standings, and scores aren't recorded.\n\nWhy? On a full sheet, young players touch the puck for only a few seconds a game. In a small space the puck is never far away: when youth hockey compared the same teams playing cross-ice and full-ice, the cross-ice games had several times more passes and shots.\n\nWatch the give-and-go: [[A1]] draws the defender [[b1]], slips it to [[A2]], and the shot comes from close range. That quick read is exactly what the small game is built to teach. Formal full-ice games start at 10U.",
      "board": {
       "title": "One rink, three games",
       "view": [
@@ -1488,15 +1493,15 @@
      },
      "sources": [
       {
-       "name": "USA Hockey 8U implementation guide",
+       "name": "National youth 8U implementation guide",
        "url": "https://cdn4.sportngin.com/attachments/document/0042/7989/USA120003_8U_ImplementationGuide-3.pdf"
       },
       {
-       "name": "USA Hockey recommended youth program structure",
+       "name": "National youth recommended youth program structure",
        "url": "https://portal.usahockey.com/cx/president/hockey-devlopment/recommended_youth_hockey_program_structure.pdf"
       },
       {
-       "name": "USA Hockey: cross-ice and full-ice compared",
+       "name": "National youth: cross-ice and full-ice compared",
        "url": "https://www.usahockey.com/news_article/show/1072320"
       }
      ],
@@ -1987,7 +1992,7 @@
      0
     ],
     "lesson": {
-     "text": "Below 14U in USA Hockey, **body checking isn't allowed**. Players still compete for the puck with their bodies, and the main skill is **angling**: skating a curved path that steers the puck carrier where you want them to go.\n\nWatch [[bLD]]. Instead of charging straight at [[RW]], they stay **inside**, between the carrier and the net, and close the gap at an angle. [[RW]] has only one way to go: toward the boards, where there's no good shot. Then [[bLD]] uses stick and body position to pin [[RW]] on the wall and win the puck, while [[bC]] comes in to collect it.\n\nLegal at these ages: angling, leaning into an opponent while both chase the puck, holding your position, and battling along the boards, as long as you're playing the puck and not holding with hands or arms. Hitting someone just to hit them, or any contact to the head, is a penalty.",
+     "text": "Below 14U, **body checking isn't allowed**. Players still compete for the puck with their bodies, and the main skill is **angling**: skating a curved path that steers the puck carrier where you want them to go.\n\nWatch [[bLD]]. Instead of charging straight at [[RW]], they stay **inside**, between the carrier and the net, and close the gap at an angle. [[RW]] has only one way to go: toward the boards, where there's no good shot. Then [[bLD]] uses stick and body position to pin [[RW]] on the wall and win the puck, while [[bC]] comes in to collect it.\n\nLegal at these ages: angling, leaning into an opponent while both chase the puck, holding your position, and battling along the boards, as long as you're playing the puck and not holding with hands or arms. Hitting someone just to hit them, or any contact to the head, is a penalty.",
      "board": {
       "title": "Angle, pin, win the puck",
       "view": [
@@ -2190,11 +2195,11 @@
      },
      "sources": [
       {
-       "name": "USA Hockey ADM: body checking and competitive contact",
+       "name": "National youth development model: body checking and competitive contact",
        "url": "https://www.admkids.com/news_article/show/908781"
       },
       {
-       "name": "USA Hockey Declaration of Player Safety",
+       "name": "National youth Declaration of Player Safety",
        "url": "https://cdn2.sportngin.com/attachments/document/46f4-3383428/USAH_Playing_Rules_Declaration_of_Player_Safety_2025-29.pdf"
       }
      ],
@@ -4057,7 +4062,7 @@
      0
     ],
     "lesson": {
-     "text": "In USA Hockey games at 14U and younger, a team that's a player short **may not ice the puck**. If [[bLD]] fires it from their own half all the way past the far goal line, the whistle blows and the faceoff comes back to their own end, just as at even strength.\n\nThe rule is there so young penalty killers learn to make plays instead of firing the puck away. So watch what a good penalty kill does instead:\n\n- **Win the puck**, then pass it to a teammate moving up ice, here [[bC]].\n- **Carry** it over the red line at center.\n- Once past the red line, **dump it deep**. That's legal, and the power play, [[LD]] and [[RD]] included, has to go all the way back for it.\n\nWatch [[bC]]'s skates at the red line: a dump a stride too early is icing, and the power play gets a faceoff in the best spot on the ice.",
+     "text": "In games at 14U and younger, a team that's a player short **may not ice the puck**. If [[bLD]] fires it from their own half all the way past the far goal line, the whistle blows and the faceoff comes back to their own end, just as at even strength.\n\nThe rule is there so young penalty killers learn to make plays instead of firing the puck away. So watch what a good penalty kill does instead:\n\n- **Win the puck**, then pass it to a teammate moving up ice, here [[bC]].\n- **Carry** it over the red line at center.\n- Once past the red line, **dump it deep**. That's legal, and the power play, [[LD]] and [[RD]] included, has to go all the way back for it.\n\nWatch [[bC]]'s skates at the red line: a dump a stride too early is icing, and the power play gets a faceoff in the best spot on the ice.",
      "board": {
       "title": "Carry it out, then dump it",
       "a": "power_play_umbrella",
@@ -4202,15 +4207,15 @@
      },
      "sources": [
       {
-       "name": "USA Hockey: shorthanded icing at 10U",
+       "name": "National youth: shorthanded icing at 10U",
        "url": "https://www.usahockey.com/news_article/show/1241870"
       },
       {
-       "name": "USA Hockey 2025-29 rule changes explained",
+       "name": "National youth 2025-29 rule changes explained",
        "url": "https://hockeyjournal.com/shorthanded-icing-automatic-offside-headline-pending-usa-hockey-rule-changes/"
       },
       {
-       "name": "USA Hockey and Hockey Canada rules agreement 2025",
+       "name": "National youth and Canadian youth rules agreement 2025",
        "url": "https://cdn4.sportngin.com/attachments/document/4ca7-3465687/USAH-HC_Rules_Agreement_18.Sept.2025.pdf"
       }
      ],
@@ -4600,7 +4605,7 @@
        "url": "https://media.nhl.com/site/asset/public/ext/2026-27/2026-27Rules.pdf"
       },
       {
-       "name": "USA Hockey Playing Rules 2025-29",
+       "name": "National youth Playing Rules 2025-29",
        "url": "https://cdn1.sportngin.com/attachments/document/945a-3442848/2025-29_USAH_Playing_Rules.pdf"
       }
      ],
@@ -5058,11 +5063,11 @@
      },
      "sources": [
       {
-       "name": "NCAA Ice Hockey Rules and Interpretations",
+       "name": "College Ice Hockey Rules and Interpretations",
        "url": "https://ncaaorg.s3.amazonaws.com/championships/sports/icehockey/rules/PRXIH_RulesBook.pdf"
       },
       {
-       "name": "NCAA ice hockey rule changes, 2020-21",
+       "name": "College ice hockey rule changes, 2020-21",
        "url": "https://ncaaorg.s3.amazonaws.com/championships/sports/icehockey/rules/2020-2021PRXIH_MajorRulesChanges.pdf"
       }
      ],
@@ -5278,11 +5283,11 @@
      },
      "sources": [
       {
-       "name": "NCAA Ice Hockey Rules and Interpretations",
+       "name": "College Ice Hockey Rules and Interpretations",
        "url": "https://ncaaorg.s3.amazonaws.com/championships/sports/icehockey/rules/PRXIH_RulesBook.pdf"
       },
       {
-       "name": "NCAA ice hockey rule changes, 2025-26",
+       "name": "College ice hockey rule changes, 2025-26",
        "url": "https://ncaaorg.s3.amazonaws.com/championships/sports/icehockey/rules/2025-26PRXIH_RulesChanges.pdf"
       }
      ],
@@ -7030,7 +7035,7 @@
      },
      "sources": [
       {
-       "name": "NCAA Ice Hockey Rules and Interpretations",
+       "name": "College Ice Hockey Rules and Interpretations",
        "url": "https://ncaaorg.s3.amazonaws.com/championships/sports/icehockey/rules/PRXIH_RulesBook.pdf"
       }
      ],
@@ -8159,7 +8164,7 @@
      0
     ],
     "lesson": {
-     "text": "**Offside** means an attacker entered the offensive zone ahead of the puck. A player is offside when **both skates** are completely over the blue line before the puck crosses it.\n\nIn USA Hockey games at 14U and younger, it's called **immediately**. There's no tag-up: the moment [[LW]]'s skates are over the line ahead of the puck, the whistle blows and the faceoff moves to a dot just outside the zone. The attack is over.\n\nWatch [[R2]], the official on the blue line. With two officials, one stays deep near the goal line while the other holds the blue line just outside the zone to judge offside.\n\nHere [[LW]] is skating faster than the puck carrier [[C]] and gets there first. The fix coaches teach: **slow down or skate along the line** until [[C]] carries the puck in, then go. One skate still touching the line keeps you onside.",
+     "text": "**Offside** means an attacker entered the offensive zone ahead of the puck. A player is offside when **both skates** are completely over the blue line before the puck crosses it.\n\nIn games at 14U and younger, it's called **immediately**. There's no tag-up: the moment [[LW]]'s skates are over the line ahead of the puck, the whistle blows and the faceoff moves to a dot just outside the zone. The attack is over.\n\nWatch [[R2]], the official on the blue line. With two officials, one stays deep near the goal line while the other holds the blue line just outside the zone to judge offside.\n\nHere [[LW]] is skating faster than the puck carrier [[C]] and gets there first. The fix coaches teach: **slow down or skate along the line** until [[C]] carries the puck in, then go. One skate still touching the line keeps you onside.",
      "board": {
       "title": "Early by a stride",
       "view": [
@@ -8363,15 +8368,15 @@
      },
      "sources": [
       {
-       "name": "USA Hockey 2025-29 rule changes explained",
+       "name": "National youth 2025-29 rule changes explained",
        "url": "https://hockeyjournal.com/shorthanded-icing-automatic-offside-headline-pending-usa-hockey-rule-changes/"
       },
       {
-       "name": "USA Hockey and Hockey Canada rules agreement 2025",
+       "name": "National youth and Canadian youth rules agreement 2025",
        "url": "https://cdn4.sportngin.com/attachments/document/4ca7-3465687/USAH-HC_Rules_Agreement_18.Sept.2025.pdf"
       },
       {
-       "name": "USA Hockey Playing Rules 2025-29",
+       "name": "National youth Playing Rules 2025-29",
        "url": "https://cdn1.sportngin.com/attachments/document/945a-3442848/2025-29_USAH_Playing_Rules.pdf"
       }
      ],
@@ -8390,7 +8395,7 @@
      0
     ],
     "lesson": {
-     "text": "**Icing** is when a team shoots the puck from its own side of the red line all the way across the other team's goal line, and nobody touches it. Play stops, and the faceoff comes back to the end of the team that iced it.\n\nIn USA Hockey youth games icing is **no-touch**: the whistle blows the instant the puck crosses the goal line. Nobody has to race for the puck, which keeps players out of dangerous crashes into the end boards. It isn't waved off when the goalie comes out of the crease, either.\n\nTwo more youth twists:\n\n- At **14U and younger**, a team that's short a player **can't ice it** either.\n- With **two officials**, the one behind the play, [[R2]], judges whether the puck was shot from behind the red line, and the one ahead, [[R1]], decides whether it crossed the goal line and blows the whistle.\n\nHere [[bLD]] fires it from behind center and it slides past [[LD]] and over the line: icing.",
+     "text": "**Icing** is when a team shoots the puck from its own side of the red line all the way across the other team's goal line, and nobody touches it. Play stops, and the faceoff comes back to the end of the team that iced it.\n\nIn youth games icing is **no-touch**: the whistle blows the instant the puck crosses the goal line. Nobody has to race for the puck, which keeps players out of dangerous crashes into the end boards. It isn't waved off when the goalie comes out of the crease, either.\n\nTwo more youth twists:\n\n- At **14U and younger**, a team that's short a player **can't ice it** either.\n- With **two officials**, the one behind the play, [[R2]], judges whether the puck was shot from behind the red line, and the one ahead, [[R1]], decides whether it crossed the goal line and blows the whistle.\n\nHere [[bLD]] fires it from behind center and it slides past [[LD]] and over the line: icing.",
      "board": {
       "title": "No-touch icing",
       "view": [
@@ -8574,15 +8579,15 @@
      },
      "sources": [
       {
-       "name": "NFHS: NCAA, high school and USA Hockey rules compared",
+       "name": "High school: College, high school and National youth rules compared",
        "url": "https://assets.nfhs.org/umbraco/media/1020479/ncaa-nfhs-usah-rules-comparison_2024-25.pdf"
       },
       {
-       "name": "USA Hockey: shorthanded icing at 10U",
+       "name": "National youth: shorthanded icing at 10U",
        "url": "https://www.usahockey.com/news_article/show/1241870"
       },
       {
-       "name": "USA Hockey Basic Officials Manual 2025",
+       "name": "National youth Basic Officials Manual 2025",
        "url": "https://cdn1.sportngin.com/attachments/document/6583-3383264/Basic_Officials_Manual_2025.pdf"
       }
      ],
@@ -8820,11 +8825,11 @@
      },
      "sources": [
       {
-       "name": "USA Hockey Basic Officials Manual 2025",
+       "name": "National youth Basic Officials Manual 2025",
        "url": "https://cdn1.sportngin.com/attachments/document/6583-3383264/Basic_Officials_Manual_2025.pdf"
       },
       {
-       "name": "USA Hockey officiating system guidelines",
+       "name": "National youth officiating system guidelines",
        "url": "https://cdn1.sportngin.com/attachments/document/32d4-3383275/USAH_Officiating_System_Guidelines.pdf"
       }
      ],
@@ -8843,19 +8848,19 @@
      0
     ],
     "lesson": {
-     "text": "In USA Hockey, **body checking** is allowed only from **14U** (ages 13 and 14), and only in boys' and coed hockey. Girls' hockey doesn't allow it at any age. In Canada, checking starts at U15 in most competitive leagues.\n\nBelow 14U, the rules call for **competitive contact** instead. Legal:\n\n- **angling** an opponent toward the boards,\n- **leaning** into an opponent while both chase the puck,\n- **holding your position** and battling along the boards and in front of the net,\n\nas long as you're playing the puck and not holding with hands or arms.\n\nA body check at a non-checking age is a penalty, from a minor up to a major plus a game misconduct. **Contact to the head** is penalized at every age.\n\nThe idea is to learn angling and positioning first, so that when checking arrives, players already know how to take away space, and how to protect themselves along the boards. Watch for a whistle when a player is driven into the boards without going for the puck.",
+     "text": "In youth hockey, **body checking** is allowed only from **14U** (ages 13 and 14), and only in boys' and coed hockey. Girls' hockey doesn't allow it at any age. In Canada, checking starts at U15 in most competitive leagues.\n\nBelow 14U, the rules call for **competitive contact** instead. Legal:\n\n- **angling** an opponent toward the boards,\n- **leaning** into an opponent while both chase the puck,\n- **holding your position** and battling along the boards and in front of the net,\n\nas long as you're playing the puck and not holding with hands or arms.\n\nA body check at a non-checking age is a penalty, from a minor up to a major plus a game misconduct. **Contact to the head** is penalized at every age.\n\nThe idea is to learn angling and positioning first, so that when checking arrives, players already know how to take away space, and how to protect themselves along the boards. Watch for a whistle when a player is driven into the boards without going for the puck.",
      "board": null,
      "sources": [
       {
-       "name": "USA Hockey ADM: body checking and competitive contact",
+       "name": "National youth development model: body checking and competitive contact",
        "url": "https://www.admkids.com/news_article/show/908781"
       },
       {
-       "name": "USA Hockey Declaration of Player Safety",
+       "name": "National youth Declaration of Player Safety",
        "url": "https://cdn2.sportngin.com/attachments/document/46f4-3383428/USAH_Playing_Rules_Declaration_of_Player_Safety_2025-29.pdf"
       },
       {
-       "name": "Hockey Canada: checking progression",
+       "name": "Canadian youth: checking progression",
        "url": "https://www.hockeycanada.ca/Hockey-Programs/Coaching/Checking"
       }
      ],
@@ -9077,11 +9082,11 @@
      },
      "sources": [
       {
-       "name": "NCAA Ice Hockey Rules and Interpretations",
+       "name": "College Ice Hockey Rules and Interpretations",
        "url": "https://ncaaorg.s3.amazonaws.com/championships/sports/icehockey/rules/PRXIH_RulesBook.pdf"
       },
       {
-       "name": "NCAA ice hockey rule changes, 2026",
+       "name": "College ice hockey rule changes, 2026",
        "url": "https://ncaaorg.s3.amazonaws.com/championships/sports/icehockey/rules/2026PRXIH_RulesChangesSummary.pdf"
       }
      ],
@@ -9304,7 +9309,7 @@
      },
      "sources": [
       {
-       "name": "NCAA Ice Hockey Rules and Interpretations",
+       "name": "College Ice Hockey Rules and Interpretations",
        "url": "https://ncaaorg.s3.amazonaws.com/championships/sports/icehockey/rules/PRXIH_RulesBook.pdf"
       }
      ],
@@ -9516,11 +9521,11 @@
      },
      "sources": [
       {
-       "name": "NCAA Ice Hockey Rules and Interpretations",
+       "name": "College Ice Hockey Rules and Interpretations",
        "url": "https://ncaaorg.s3.amazonaws.com/championships/sports/icehockey/rules/PRXIH_RulesBook.pdf"
       },
       {
-       "name": "NCAA ice hockey rule changes, 2026",
+       "name": "College ice hockey rule changes, 2026",
        "url": "https://ncaaorg.s3.amazonaws.com/championships/sports/icehockey/rules/2026PRXIH_RulesChangesSummary.pdf"
       }
      ],
@@ -9871,7 +9876,7 @@
      },
      "sources": [
       {
-       "name": "NCAA Ice Hockey Rules and Interpretations",
+       "name": "College Ice Hockey Rules and Interpretations",
        "url": "https://ncaaorg.s3.amazonaws.com/championships/sports/icehockey/rules/PRXIH_RulesBook.pdf"
       }
      ],

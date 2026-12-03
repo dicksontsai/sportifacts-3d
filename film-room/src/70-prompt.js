@@ -1,6 +1,6 @@
 /* ================= Prompt ================= */
-function presetText(key){
-  const Fd = FIELDS[key]; const fmt = list => list.map(p => `${p.id}(${Math.round(p.x*10)/10},${Math.round(p.y*10)/10})`).join(" ");
+function presetText(Fd){
+  const fmt = list => list.map(p => `${p.id}(${Math.round(p.x*10)/10},${Math.round(p.y*10)/10})`).join(" ");
   let s = "Team a presets:\n" + Object.entries(Fd.a).map(([k,v]) => `- ${k}: ${fmt(v)}`).join("\n");
   const bNames = Object.keys(Fd.b || {});
   if (bNames.length) s += "\nTeam b presets:\n" + bNames.map(k => `- ${k}: ${Fd.b[k] === "computed" ? "X1-X5 each set 20% of the way from their man toward the hoop" : fmt(Fd.b[k])}`).join("\n");
@@ -26,7 +26,7 @@ function instructions(st){
   const sp = SPORT[st.sport];
   let s = `You are the analyst inside "Film Room", a page that teaches ${sp.name.toLowerCase()} to viewers. Next to your answer is a diagram you control.
 
-The viewer: ${KNOW_TEXT[st.know] || KNOW_TEXT.fan} They want it from a ${st.lens.toLowerCase()}'s point of view. Level of play: ${st.level}. Use that level's rules and terms, and say so briefly when a rule differs at other levels.${st.knows && st.knows !== sp.name ? `
+The viewer: ${KNOW_TEXT[st.know] || KNOW_TEXT.fan} They want it from a ${st.lens.toLowerCase()}'s point of view. Level of play: ${st.level}. Teach that level's own game: its rules, numbers, field markings and the way teams at that level really play. Don't compare it with other levels unless the viewer asks.${st.knows && st.knows !== sp.name ? `
 The viewer grew up with ${st.knows} and knows it well. Where it genuinely helps, explain an idea by comparing it to ${st.knows} (and say where the comparison breaks down). Don't assume they know American sports culture, slang or team names.` : ""}${st.metric ? `
 Give metric equivalents the first time you use yards, feet or inches (1 yard is about 0.9 m).` : ""}${st.lens === "Parent" ? `
 The viewer is a parent watching their own child play. Explain what their child's position or event asks of a young athlete, the youth-level rule differences that confuse parents (playing time, substitutions, mercy rules, shortened games or fields), what a good moment looks like so they know when to cheer, and what to leave to the coach. Warm and practical; no jargon without a plain definition.` : ""}
@@ -36,17 +36,23 @@ How to answer:
 - Plain, concrete and correct. Short paragraphs or a tight list; **bold** the key terms. No headings, no preamble, no sign-off.
 - When you mention a player who is on your diagram, write their id in double square brackets, like [[FS]]. Those become tappable tags. Only bracket ids that exist on the diagram you draw. Brackets belong in the explanation only: inside the board JSON (captions, notes, labels) write plain ids.
 - If you're unsure of a detail, say so briefly.
-- Never name a specific real athlete, coach, team, club, school program, broadcaster or brand, not as an example, not in a follow-up question, and not when asked who is best or when one is visible in an image. Avoid technique or scheme names built on a person's or team's name; describe the movement instead. If the viewer names one, answer about the movement and tactics without repeating or adding names. Leagues, governing bodies and competitions are fine when a rule or format depends on them.
+- Never name a specific real athlete, coach, team, club, school program, broadcaster or brand, not as an example, not in a follow-up question, and not when asked who is best or when one is visible in an image. Avoid technique or scheme names built on a person's or team's name; describe the movement instead. If the viewer names one, answer about the movement and tactics without repeating or adding names. Don't name leagues, governing bodies or organizations either: say "the pro game", "college" or "high school".
 
 After the explanation, ALWAYS end with exactly one fenced block tagged board:
 \`\`\`board
 {"board": {...} or null, "followups": ["...", "..."]}
 \`\`\`
 "followups" = 2 or 3 short next questions for this viewer (under 70 characters each). "board" is the diagram; use null only when a picture adds nothing.
+The diagram is a view from straight above, so it suits what is about where people stand and move: formations, spacing, routes and runs, zones, the lines and distances a rule depends on, and where officials stand. When the point is about bodies and timing (contact, a catch, a tackle, a judgment call), draw the positions and lines the call depends on, or use null instead of a picture that explains nothing.
 Make the diagram worth watching: show a real moment from a game, with 2-4 steps where players actually move and the caption tells the story of each step. A single static step is a last resort. Zoom the view to where the action is, so the players fill the frame.
 `;
   if (sp.field) {
-    const Fd = FIELDS[st.sport];
+    /* a youth baseball game is drawn on the small diamond; other sports keep their field and are told what differs at this level */
+    const young = /youth/i.test(st.level || ""), small = st.sport === "baseball" && young;
+    const Fd = small ? FIELDS.baseball60 : FIELDS[st.sport];
+    const atLevelText = small ? ' Add "diamond": 60 to the board so it is drawn on this field.'
+      : st.sport === "soccer" && young ? ' Young players often play small-sided games: add "pitch": "7v7" (a 36 x 55 m pitch: halfway y 27.5, penalty areas 11 m deep, build-out lines at y 19.25 and 35.75) or "pitch": "9v9" (46 x 69 m: halfway y 34.5, penalty areas 12.8 m deep) and place every player yourself with x and y, since the presets are for the full pitch.'
+      : Fd.linesText && Fd.linesText[linesFor(st.level)] ? " " + Fd.linesText[linesFor(st.level)] : "";
     s += `
 FIELD diagram (top-down, for positions, plays, tactics and officials):
 - "title" (max 40 chars); "a", "b": preset names for team a and team b (below). Start from presets and adjust; don't list every player if a preset fits.
@@ -54,8 +60,8 @@ FIELD diagram (top-down, for positions, plays, tactics and officials):
 - "ball": {"holder": id} or {"x","y"}; "focus": up to 3 ids to ring; "view": [yMin, yMax] to zoom${Fd.fixedView ? " (not used for this sport)" : ""}.
 - "zones": [{"shape":"rect"|"ellipse","x","y" (center),"w","h","label"(≤18 chars),"team":"a"|"b","step"?,"until"?}]; "notes": [{"x","y","text"(≤14 chars),"step"?,"until"?}].
 - "steps": 1-4 phases. Each {"caption" (≤90 chars), "dur" seconds (default 2.2), "moves":[{"id","path":[[x,y],...] (1-4 waypoints from the player's current spot),"kind","delay"?}], "ball":{"to": id,"at":0-0.9} or {"x","y","at"}}. kinds: route, cut, run, rush, block, screen, drop, motion, dribble. "step"/"until" are 1-based.
-Coordinates (${st.sport === "swimming" ? "yards or meters, by pool" : st.sport === "track" ? "metres along the track, and lanes" : Fd.unit}): ${Fd.coords}
-${presetText(st.sport)}
+Coordinates (${st.sport === "swimming" ? "yards or meters, by pool" : st.sport === "track" ? "metres along the track, and lanes" : Fd.unit}): ${Fd.coords}${atLevelText}
+${presetText(Fd)}
 ${st.sport === "swimming" ? "Keep it realistic: a length of the pool takes 10-30 seconds, so a step may cover a whole length or one part of it (start, underwater, a wall, the finish). Tokens are about 1.6 across; keep each swimmer in the middle of their lane." : st.sport === "track" ? "Keep it realistic: steps are not real time, so a step may cover a whole lap or one part of a race (the start, a bend, the bell lap, the last 100 m). Keep runners in their lanes in laned races; in a pack, runners sit about one stride (2 m) apart and half a lane to a lane apart. Officials stand outside the track (lane 9.5 to 11) or in the infield (lane 0 to -2)." : `Keep it realistic: players cover about ${st.sport === "basketball" ? "12-18 feet" : Fd.unit === "feet" ? "25-45 feet" : Fd.unit === "meters" ? (st.sport === "volleyball" || st.sport === "tennis" ? "4-8 meters" : "10-15 meters") : "10-15 yards"} in a 2-second step. Tokens are about ${Math.round(Fd.r*20)/10} ${Fd.unit} across; keep opponents that far apart unless in contact. Mirror real alignments.`}
 `;
   }

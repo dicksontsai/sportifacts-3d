@@ -53,12 +53,12 @@ Non-basics lessons listed at one level only: high school 11 of 16, college 10 of
 
 ## Unconfirmed (left out of the lessons)
 
-- The NFHS lane order for seeding a 6-lane timed final (hs_state only says the fastest is in a middle lane).
-- NFHS rule numbers (no lesson quotes one).
-- NFHS relay takeoff pad tolerance (relay_hs covers only the two-judge rule).
-- NCAA dual meets: whether a team's non-scoring fourth swimmer is skipped so the next place gets that place's points. The rulebook says only a team's best three score; ncaa_dual no longer says what happens to the points for that place.
-- Exact deck positions of NCAA officials (false_start_ncaa places the starter and referee as in other levels).
-- The -0.03 s figure seen in some sources is a device tolerance; the lessons use the NCAA book's -0.09 to +0.09 equipment window and -0.04 as an example.
+- The high school rules lane order for seeding a 6-lane timed final (hs_state only says the fastest is in a middle lane).
+- The high school rules rule numbers (no lesson quotes one).
+- The high school rules relay takeoff pad tolerance (relay_hs covers only the two-judge rule).
+- The college rules dual meets: whether a team's non-scoring fourth swimmer is skipped so the next place gets that place's points. The rulebook says only a team's best three score; ncaa_dual no longer says what happens to the points for that place.
+- Exact deck positions of college officials (false_start_ncaa places the starter and referee as in other levels).
+- The -0.03 s figure seen in some sources is a device tolerance; the lessons use the college book's -0.09 to +0.09 equipment window and -0.04 as an example.
 
 ## Hub play
 

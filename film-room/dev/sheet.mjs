@@ -43,8 +43,9 @@ const esc = s => String(s).replace(/[&<>]/g, c => ({ '&': '&amp;', '<': '&lt;', 
 const tileW = +(process.env.TILE || (phone ? 220 : 300));
 
 // one row: the board at its start and at the end of each step
-async function tilesFor(sport, board) {
-  await page.evaluate(([s, b]) => window.__filmroom.preview(s, b), [sport, board]);
+async function tilesFor(sport, board, level) {
+  // drawn at the level the lesson is listed at, so the lines are that level's
+  await page.evaluate(([s, b, lv]) => window.__filmroom.preview(s, b, lv), [sport, board, level == null ? null : level]);
   const v = await page.evaluate(() => window.__filmroom.visual());
   const tiles = [];
   if (!v) return tiles;
@@ -87,7 +88,7 @@ if (files.length) {
     for (let k = 0; k < picked.length; k += perSheet) {
       const rows = [];
       for (const t of picked.slice(k, k + perSheet))
-        rows.push({ t, head: `${sport}/${list}/${t.id} · ${t.title}${Array.isArray(t.levels) ? ' · levels ' + t.levels.join(',') : ''}`, tiles: await tilesFor(sport, t.lesson.board) });
+        rows.push({ t, head: `${sport}/${list}/${t.id} · ${t.title}${Array.isArray(t.levels) ? ' · levels ' + t.levels.join(',') : ''}`, tiles: await tilesFor(sport, t.lesson.board, Array.isArray(t.levels) ? t.levels[0] : null) });
       const name = `${sport}-${list}-${String(k / perSheet + 1).padStart(2, '0')}${phone ? '-phone' : ''}.png`;
       await writeSheet(name, rows);
       console.log(name, rows.map(r => r.t.id).join(' '));

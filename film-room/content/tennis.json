@@ -1,9 +1,41 @@
 {
  "sport": "tennis",
+ "levels": [
+  "Club",
+  "College",
+  "Pro tour"
+ ],
  "levelNotes": [
   "Mostly doubles with no umpire: players call their own lines, and the serve gives the server little edge.",
   "Team duals: three doubles, six singles. One deciding point at 40-40, no lets, coaching between points.",
   "Big serves decide short points. Cameras call the lines at most events; men play best of five at the majors."
+ ],
+ "tabs": [
+  {
+   "key": "basics",
+   "title": "How tennis works",
+   "text": "Scoring, serving and how a match is won."
+  },
+  {
+   "key": "formations",
+   "title": "Court positions",
+   "text": "Where players stand in singles and doubles, and why."
+  },
+  {
+   "key": "plays",
+   "title": "Point patterns",
+   "text": "The patterns players use to build and finish a point."
+  },
+  {
+   "key": "technique",
+   "title": "Strokes",
+   "text": "How the shots are hit, step by step."
+  },
+  {
+   "key": "rules",
+   "title": "Rules and officials",
+   "text": "Lines, lets and faults, and who makes the call."
+  }
  ],
  "topics": {
   "basics": [
@@ -34,14 +66,14 @@
       "steps": [
        {
         "caption": "30-15, server first. A serves crosscourt into the box; B gets it back.",
-        "dur": 2.0,
+        "dur": 2,
         "moves": [
          {
           "id": "B",
           "path": [
            [
-            2.0,
-            24.0
+            2,
+            24
            ]
           ],
           "kind": "run"
@@ -65,7 +97,7 @@
        },
        {
         "caption": "The rally: any ball that bounces once inside the lines is still in play.",
-        "dur": 2.0,
+        "dur": 2,
         "moves": [
          {
           "id": "A",
@@ -96,7 +128,7 @@
        },
        {
         "caption": "A hits to the open corner. Two bounces before B gets there: 40-15.",
-        "dur": 2.0,
+        "dur": 2,
         "moves": [
          {
           "id": "B",
@@ -113,7 +145,7 @@
           "id": "A",
           "path": [
            [
-            5.0,
+            5,
             -0.6
            ]
           ],
@@ -131,7 +163,7 @@
      },
      "sources": [
       {
-       "name": "ITF Rules of Tennis 2026",
+       "name": "International Rules of Tennis 2026",
        "url": "https://www.world.tennis/media/7221/2026-rules-of-tennis-english.pdf"
       }
      ],
@@ -167,8 +199,8 @@
       ],
       "notes": [
        {
-        "x": 13.0,
-        "y": 1.0,
+        "x": 13,
+        "y": 1,
         "text": "40-40",
         "until": 2
        }
@@ -202,7 +234,7 @@
        },
        {
         "caption": "A serves into the ad box. B's return lands deep.",
-        "dur": 2.0,
+        "dur": 2,
         "moves": [
          {
           "id": "B",
@@ -233,7 +265,7 @@
        },
        {
         "caption": "A's reply goes long. Game to B on a single point.",
-        "dur": 2.0,
+        "dur": 2,
         "moves": [
          {
           "id": "B",
@@ -255,11 +287,11 @@
      },
      "sources": [
       {
-       "name": "ITA Rulebook 2025-26",
+       "name": "College Rulebook 2025-26",
        "url": "https://ncaaorg.s3.amazonaws.com/championships/sports/tennis/rules/2025-26PRXTE_ITARulebook.pdf"
       },
       {
-       "name": "ITF Rules of Tennis 2026",
+       "name": "International Rules of Tennis 2026",
        "url": "https://www.world.tennis/media/7221/2026-rules-of-tennis-english.pdf"
       }
      ],
@@ -336,7 +368,7 @@
       "steps": [
        {
         "caption": "The serve must land in the diagonal service box. The alley doesn't count yet.",
-        "dur": 2.0,
+        "dur": 2,
         "moves": [
          {
           "id": "B",
@@ -356,17 +388,17 @@
        },
        {
         "caption": "After the serve, the alley is in. B's return lands beside the singles line.",
-        "dur": 2.0,
+        "dur": 2,
         "moves": [
          {
           "id": "A",
           "path": [
            [
-            9.0,
-            1.0
+            9,
+            1
            ],
            [
-            10.0,
+            10,
             2.6
            ]
           ],
@@ -376,7 +408,7 @@
           "id": "A2",
           "path": [
            [
-            4.0,
+            4,
             8.6
            ]
           ],
@@ -390,14 +422,14 @@
        },
        {
         "caption": "A stretches and goes down the line; B2 slides across to cover it.",
-        "dur": 2.0,
+        "dur": 2,
         "moves": [
          {
           "id": "B2",
           "path": [
            [
             8.6,
-            17.0
+            17
            ]
           ],
           "kind": "run"
@@ -406,7 +438,7 @@
           "id": "A",
           "path": [
            [
-            8.0,
+            8,
             1.2
            ]
           ],
@@ -423,7 +455,7 @@
      },
      "sources": [
       {
-       "name": "ITF Rules of Tennis 2026",
+       "name": "International Rules of Tennis 2026",
        "url": "https://www.world.tennis/media/7221/2026-rules-of-tennis-english.pdf"
       }
      ],
@@ -483,7 +515,7 @@
           "path": [
            [
             2.4,
-            24.0
+            24
            ]
           ],
           "kind": "run"
@@ -497,7 +529,7 @@
        },
        {
         "caption": "Second serve: slower, with more spin, safely into the deuce box.",
-        "dur": 2.0,
+        "dur": 2,
         "moves": [
          {
           "id": "B",
@@ -550,7 +582,7 @@
      },
      "sources": [
       {
-       "name": "ITF Rules of Tennis 2026",
+       "name": "International Rules of Tennis 2026",
        "url": "https://www.world.tennis/media/7221/2026-rules-of-tennis-english.pdf"
       }
      ],
@@ -591,7 +623,7 @@
           "path": [
            [
             2.2,
-            24.0
+            24
            ]
           ],
           "kind": "run"
@@ -756,15 +788,15 @@
      },
      "sources": [
       {
-       "name": "USTA League National Regulations 2026",
+       "name": "National League National Regulations 2026",
        "url": "https://www.usta.com/content/dam/usta/sections/eastern/article/2026-pdfs/nationalregulations26.pdf"
       },
       {
-       "name": "USTA Friend at Court 2025 (The Code)",
+       "name": "National Friend at Court 2025 (The Code)",
        "url": "https://education.delaware.gov/diaa/wp-content/uploads/sites/2/2025/03/2025-friend-at-court.pdf"
       },
       {
-       "name": "ITF Rules of Tennis 2026",
+       "name": "International Rules of Tennis 2026",
        "url": "https://www.world.tennis/media/7221/2026-rules-of-tennis-english.pdf"
       }
      ],
@@ -801,7 +833,7 @@
       "steps": [
        {
         "caption": "A serves and runs in behind it; A2 holds the net.",
-        "dur": 2.0,
+        "dur": 2,
         "moves": [
          {
           "id": "A",
@@ -832,7 +864,7 @@
        },
        {
         "caption": "B dips the return at A's feet. A splits and plays a low volley deep.",
-        "dur": 2.0,
+        "dur": 2,
         "moves": [
          {
           "id": "A",
@@ -852,13 +884,13 @@
        },
        {
         "caption": "Both A players are now at the net. The next ball goes between B and B2.",
-        "dur": 2.0,
+        "dur": 2,
         "moves": [
          {
           "id": "A",
           "path": [
            [
-            7.0,
+            7,
             8.4
            ]
           ],
@@ -886,7 +918,7 @@
      },
      "sources": [
       {
-       "name": "ITA Rulebook 2025-26",
+       "name": "College Rulebook 2025-26",
        "url": "https://ncaaorg.s3.amazonaws.com/championships/sports/tennis/rules/2025-26PRXTE_ITARulebook.pdf"
       }
      ],
@@ -923,7 +955,7 @@
       "notes": [
        {
         "x": 13.2,
-        "y": 1.0,
+        "y": 1,
         "text": "9-8",
         "until": 1
        }
@@ -979,7 +1011,7 @@
           "path": [
            [
             1.6,
-            24.0
+            24
            ]
           ],
           "kind": "run",
@@ -993,7 +1025,7 @@
        },
        {
         "caption": "Volley into the open court. 10-8: game, set and match.",
-        "dur": 2.0,
+        "dur": 2,
         "moves": [
          {
           "id": "B",
@@ -1017,15 +1049,15 @@
      },
      "sources": [
       {
-       "name": "Grand Slam Rulebook 2026",
+       "name": "Major tournament Rulebook 2026",
        "url": "https://www.world.tennis/media/5986/grand-slam-rulebook-2026-f2.pdf"
       },
       {
-       "name": "ITF Rules of Tennis 2026",
+       "name": "International Rules of Tennis 2026",
        "url": "https://www.world.tennis/media/7221/2026-rules-of-tennis-english.pdf"
       },
       {
-       "name": "ATP: electronic line calling at all events",
+       "name": "Pro tour: electronic line calling at all events",
        "url": "https://www.atptour.com/en/news/electronic-line-calling-release-april-2023"
       }
      ],
@@ -1054,7 +1086,7 @@
       "players": [
        {
         "id": "A",
-        "x": 6.0,
+        "x": 6,
         "y": -0.4
        },
        {
@@ -1122,7 +1154,7 @@
        },
        {
         "caption": "A serves. B's crosscourt return now passes right by A2's racket.",
-        "dur": 2.0,
+        "dur": 2,
         "moves": [
          {
           "id": "B",
@@ -1155,11 +1187,11 @@
      },
      "sources": [
       {
-       "name": "LTA: four fixes for doubles",
+       "name": "National federation: four fixes for doubles",
        "url": "https://www.lta.org.uk/advantage-home/content/four-easy-fixes-to-help-you-win-more-doubles-matches/"
       },
       {
-       "name": "LTA: doubles tactics and hand signals",
+       "name": "National federation: doubles tactics and hand signals",
        "url": "https://www.lta.org.uk/play/tennis-tips-and-techniques/essential-doubles-tactics-and-hand-signals"
       }
      ],
@@ -1197,7 +1229,7 @@
        {
         "shape": "rect",
         "x": 5.49,
-        "y": 21.0,
+        "y": 21,
         "w": 10.97,
         "h": 5.4,
         "label": "No man's land",
@@ -1217,8 +1249,8 @@
             23.6
            ],
            [
-            3.0,
-            21.0
+            3,
+            21
            ]
           ],
           "kind": "run"
@@ -1278,7 +1310,7 @@
           "id": "B2",
           "path": [
            [
-            7.0,
+            7,
             15.8
            ]
           ],
@@ -1294,7 +1326,7 @@
        "url": "https://newyorktennismagazine.com/?p=14712"
       },
       {
-       "name": "LTA: four fixes for doubles",
+       "name": "National federation: four fixes for doubles",
        "url": "https://www.lta.org.uk/advantage-home/content/four-easy-fixes-to-help-you-win-more-doubles-matches/"
       }
      ],
@@ -1364,13 +1396,13 @@
       "steps": [
        {
         "caption": "A hits a crosscourt forehand that pulls B wide of the singles line.",
-        "dur": 2.0,
+        "dur": 2,
         "moves": [
          {
           "id": "B",
           "path": [
            [
-            1.0,
+            1,
             24.4
            ]
           ],
@@ -1406,7 +1438,7 @@
           "id": "A",
           "path": [
            [
-            3.0,
+            3,
             0.2
            ]
           ],
@@ -1470,8 +1502,8 @@
       ],
       "notes": [
        {
-        "x": 13.0,
-        "y": 1.0,
+        "x": 13,
+        "y": 1,
         "text": "40-40",
         "until": 2
        }
@@ -1511,7 +1543,7 @@
           "id": "A",
           "path": [
            [
-            3.0,
+            3,
             -0.4
            ]
           ],
@@ -1531,7 +1563,7 @@
        },
        {
         "caption": "A serves to B2's chosen side. One point decides the game.",
-        "dur": 2.0,
+        "dur": 2,
         "moves": [
          {
           "id": "B2",
@@ -1553,11 +1585,11 @@
      },
      "sources": [
       {
-       "name": "ITA Rulebook 2025-26",
+       "name": "College Rulebook 2025-26",
        "url": "https://ncaaorg.s3.amazonaws.com/championships/sports/tennis/rules/2025-26PRXTE_ITARulebook.pdf"
       },
       {
-       "name": "ITF Rules of Tennis 2026",
+       "name": "International Rules of Tennis 2026",
        "url": "https://www.world.tennis/media/7221/2026-rules-of-tennis-english.pdf"
       },
       {
@@ -1627,7 +1659,7 @@
           "id": "A2",
           "path": [
            [
-            7.0,
+            7,
             9.8
            ]
           ],
@@ -1660,7 +1692,7 @@
           "path": [
            [
             7.4,
-            10.0
+            10
            ]
           ],
           "kind": "run"
@@ -1688,7 +1720,7 @@
          }
         ],
         "ball": {
-         "x": 5.0,
+         "x": 5,
          "y": 19.5,
          "at": 0.05
         }
@@ -1697,11 +1729,11 @@
      },
      "sources": [
       {
-       "name": "ITF Rules of Tennis 2026",
+       "name": "International Rules of Tennis 2026",
        "url": "https://www.world.tennis/media/7221/2026-rules-of-tennis-english.pdf"
       },
       {
-       "name": "LTA: doubles tactics and hand signals",
+       "name": "National federation: doubles tactics and hand signals",
        "url": "https://www.lta.org.uk/play/tennis-tips-and-techniques/essential-doubles-tactics-and-hand-signals"
       }
      ],
@@ -1752,9 +1784,9 @@
        {
         "shape": "ellipse",
         "x": 7.6,
-        "y": 6.0,
-        "w": 4.0,
-        "h": 4.0,
+        "y": 6,
+        "w": 4,
+        "h": 4,
         "label": "Crosscourt lane",
         "team": "a",
         "until": 1
@@ -1763,7 +1795,7 @@
       "steps": [
        {
         "caption": "A2 stands on the server's side, right in the crosscourt lane.",
-        "dur": 2.0,
+        "dur": 2,
         "moves": [
          {
           "id": "B",
@@ -1794,14 +1826,14 @@
        },
        {
         "caption": "B can't go crosscourt, so tries down the line. A is already there.",
-        "dur": 2.0,
+        "dur": 2,
         "moves": [
          {
           "id": "A",
           "path": [
            [
             2.6,
-            1.0
+            1
            ]
           ],
           "kind": "run"
@@ -1814,7 +1846,7 @@
        },
        {
         "caption": "A drives it back crosscourt; A2 waits for a weak reply.",
-        "dur": 2.0,
+        "dur": 2,
         "moves": [
          {
           "id": "A2",
@@ -1831,7 +1863,7 @@
           "path": [
            [
             6.6,
-            18.0
+            18
            ]
           ],
           "kind": "run"
@@ -1847,7 +1879,7 @@
      },
      "sources": [
       {
-       "name": "USTA: the Australian formation",
+       "name": "National: the Australian formation",
        "url": "https://www.usta.com/en/home/improve/tips-and-instruction/national/improve-your-tennis-game--australian-formation-doubles.html"
       },
       {
@@ -1914,14 +1946,14 @@
           "path": [
            [
             2.4,
-            27.0
+            27
            ]
           ],
           "kind": "run"
          }
         ],
         "ball": {
-         "x": 3.0,
+         "x": 3,
          "y": 19.4,
          "at": 0.1
         }
@@ -1955,7 +1987,7 @@
           "path": [
            [
             2.9,
-            23.0
+            23
            ]
           ],
           "kind": "run"
@@ -1974,8 +2006,8 @@
           "id": "A",
           "path": [
            [
-            6.0,
-            -1.0
+            6,
+            -1
            ]
           ],
           "kind": "drop"
@@ -2005,7 +2037,7 @@
        "url": "https://skoval.github.io/2020/11/28/return-impact/"
       },
       {
-       "name": "ATP: serve effectiveness",
+       "name": "Pro tour: serve effectiveness",
        "url": "https://www.atptour.com/en/news/insights-serve-effectiveness"
       }
      ],
@@ -2049,7 +2081,7 @@
       "steps": [
        {
         "caption": "First serve. B returns; A2 poaches the floated ball.",
-        "dur": 2.0,
+        "dur": 2,
         "moves": [
          {
           "id": "B",
@@ -2065,7 +2097,7 @@
           "id": "A2",
           "path": [
            [
-            5.0,
+            5,
             9.6
            ]
           ],
@@ -2126,7 +2158,7 @@
           "id": "B",
           "path": [
            [
-            2.0,
+            2,
             24.4
            ]
           ],
@@ -2201,7 +2233,7 @@
           "path": [
            [
             2.6,
-            24.0
+            24
            ]
           ],
           "kind": "run"
@@ -2214,7 +2246,7 @@
        },
        {
         "caption": "B's return lands deep down the middle. A has to back up.",
-        "dur": 2.0,
+        "dur": 2,
         "moves": [
          {
           "id": "A",
@@ -2245,13 +2277,13 @@
        },
        {
         "caption": "A's reply lands short. B steps in and hits to the open corner.",
-        "dur": 2.0,
+        "dur": 2,
         "moves": [
          {
           "id": "B",
           "path": [
            [
-            5.0,
+            5,
             20.8
            ]
           ],
@@ -2326,7 +2358,7 @@
         "shape": "ellipse",
         "x": 5.5,
         "y": 11.9,
-        "w": 4.0,
+        "w": 4,
         "h": 1.4,
         "label": "Net lowest",
         "team": "a",
@@ -2342,7 +2374,7 @@
           "id": "B",
           "path": [
            [
-            2.0,
+            2,
             24.9
            ]
           ],
@@ -2398,7 +2430,7 @@
        },
        {
         "caption": "Change of direction: down the line into the empty side. B is too far away.",
-        "dur": 2.0,
+        "dur": 2,
         "moves": [
          {
           "id": "B",
@@ -2422,7 +2454,7 @@
      },
      "sources": [
       {
-       "name": "ITF Rules of Tennis 2026",
+       "name": "International Rules of Tennis 2026",
        "url": "https://www.world.tennis/media/7221/2026-rules-of-tennis-english.pdf"
       }
      ],
@@ -2510,7 +2542,7 @@
           "path": [
            [
             3.6,
-            24.0
+            24
            ]
           ],
           "kind": "run",
@@ -2521,7 +2553,7 @@
           "path": [
            [
             6.8,
-            24.0
+            24
            ]
           ],
           "kind": "run",
@@ -2624,7 +2656,7 @@
           "path": [
            [
             3.4,
-            9.0
+            9
            ]
           ],
           "kind": "run",
@@ -2654,7 +2686,7 @@
           "id": "A",
           "path": [
            [
-            5.0,
+            5,
             0.4
            ],
            [
@@ -2679,11 +2711,11 @@
           "path": [
            [
             2.8,
-            19.0
+            19
            ],
            [
             3.4,
-            16.0
+            16
            ]
           ],
           "kind": "rush"
@@ -2703,7 +2735,7 @@
           "path": [
            [
             7.2,
-            1.0
+            1
            ]
           ],
           "kind": "run"
@@ -2775,7 +2807,7 @@
           "id": "A",
           "path": [
            [
-            7.0,
+            7,
             0.8
            ]
           ],
@@ -2840,7 +2872,7 @@
          }
         ],
         "ball": {
-         "x": 7.0,
+         "x": 7,
          "y": 16.6,
          "at": 0.05
         }
@@ -2849,7 +2881,7 @@
      },
      "sources": [
       {
-       "name": "LTA: doubles tactics and hand signals",
+       "name": "National federation: doubles tactics and hand signals",
        "url": "https://www.lta.org.uk/play/tennis-tips-and-techniques/essential-doubles-tactics-and-hand-signals"
       },
       {
@@ -2881,7 +2913,7 @@
        {
         "id": "A",
         "x": 7.8,
-        "y": 2.0
+        "y": 2
        },
        {
         "id": "A2",
@@ -2908,7 +2940,7 @@
       "steps": [
        {
         "caption": "A hits a deep crosscourt ball and moves in level with A2.",
-        "dur": 2.0,
+        "dur": 2,
         "moves": [
          {
           "id": "A",
@@ -2971,7 +3003,7 @@
           "id": "A",
           "path": [
            [
-            5.0,
+            5,
             8.6
            ]
           ],
@@ -2982,7 +3014,7 @@
           "path": [
            [
             6.8,
-            22.0
+            22
            ]
           ],
           "kind": "run",
@@ -2998,11 +3030,11 @@
      },
      "sources": [
       {
-       "name": "LTA: doubles tactics and hand signals",
+       "name": "National federation: doubles tactics and hand signals",
        "url": "https://www.lta.org.uk/play/tennis-tips-and-techniques/essential-doubles-tactics-and-hand-signals"
       },
       {
-       "name": "LTA: four fixes for doubles",
+       "name": "National federation: four fixes for doubles",
        "url": "https://www.lta.org.uk/advantage-home/content/four-easy-fixes-to-help-you-win-more-doubles-matches/"
       }
      ],
@@ -3040,7 +3072,7 @@
       "steps": [
        {
         "caption": "A serves and runs in behind it. B swings at the return.",
-        "dur": 2.0,
+        "dur": 2,
         "moves": [
          {
           "id": "A",
@@ -3077,7 +3109,7 @@
           "id": "A",
           "path": [
            [
-            7.0,
+            7,
             5.6
            ]
           ],
@@ -3098,7 +3130,7 @@
           "path": [
            [
             6.2,
-            15.0
+            15
            ]
           ],
           "kind": "cut"
@@ -3117,7 +3149,7 @@
        "url": "https://thetennistribe.com/tennis-doubles-strategy/"
       },
       {
-       "name": "LTA: four fixes for doubles",
+       "name": "National federation: four fixes for doubles",
        "url": "https://www.lta.org.uk/advantage-home/content/four-easy-fixes-to-help-you-win-more-doubles-matches/"
       }
      ],
@@ -3172,7 +3204,7 @@
           "id": "B",
           "path": [
            [
-            1.0,
+            1,
             23.6
            ],
            [
@@ -3190,13 +3222,13 @@
        },
        {
         "caption": "The return comes back to the middle. A is already set for a forehand.",
-        "dur": 2.0,
+        "dur": 2,
         "moves": [
          {
           "id": "A",
           "path": [
            [
-            6.0,
+            6,
             0.6
            ]
           ],
@@ -3207,7 +3239,7 @@
           "path": [
            [
             1.8,
-            24.0
+            24
            ]
           ],
           "kind": "run",
@@ -3221,7 +3253,7 @@
        },
        {
         "caption": "The +1: forehand into the open court. B can't recover in time.",
-        "dur": 2.0,
+        "dur": 2,
         "moves": [
          {
           "id": "B",
@@ -3237,7 +3269,7 @@
         ],
         "ball": {
          "x": 8.6,
-         "y": 21.0,
+         "y": 21,
          "at": 0.1
         }
        }
@@ -3245,7 +3277,7 @@
      },
      "sources": [
       {
-       "name": "ATP: serve effectiveness",
+       "name": "Pro tour: serve effectiveness",
        "url": "https://www.atptour.com/en/news/insights-serve-effectiveness"
       },
       {
@@ -3315,7 +3347,7 @@
           "path": [
            [
             3.6,
-            24.0
+            24
            ]
           ],
           "kind": "run"
@@ -3366,7 +3398,7 @@
           "path": [
            [
             10.6,
-            23.0
+            23
            ]
           ],
           "kind": "run"
@@ -3382,7 +3414,7 @@
      },
      "sources": [
       {
-       "name": "ATP: serving to the forehand",
+       "name": "Pro tour: serving to the forehand",
        "url": "https://www.atptour.com/en/news/players-find-success-serving-to-forehand"
       }
      ],
@@ -3419,10 +3451,10 @@
       "zones": [
        {
         "shape": "rect",
-        "x": 8.0,
+        "x": 8,
         "y": 2.5,
-        "w": 3.0,
-        "h": 5.0,
+        "w": 3,
+        "h": 5,
         "label": "Open corner",
         "team": "b",
         "step": 2,
@@ -3432,7 +3464,7 @@
       "steps": [
        {
         "caption": "B hits to A's backhand corner. A runs around it to hit a forehand.",
-        "dur": 2.0,
+        "dur": 2,
         "moves": [
          {
           "id": "A",
@@ -3456,7 +3488,7 @@
        },
        {
         "caption": "Inside-out forehand to B's backhand. A stays left, ready for another.",
-        "dur": 2.0,
+        "dur": 2,
         "moves": [
          {
           "id": "B",
@@ -3467,7 +3499,7 @@
            ],
            [
             8.6,
-            25.0
+            25
            ]
           ],
           "kind": "run"
@@ -3537,7 +3569,7 @@
          }
         ],
         "ball": {
-         "x": 2.0,
+         "x": 2,
          "y": 21.4,
          "at": 0.1
         }
@@ -3604,7 +3636,7 @@
       "steps": [
        {
         "caption": "A short ball. A approaches down the line to B's backhand corner.",
-        "dur": 2.0,
+        "dur": 2,
         "moves": [
          {
           "id": "B",
@@ -3641,7 +3673,7 @@
           "id": "A",
           "path": [
            [
-            7.0,
+            7,
             9.4
            ]
           ],
@@ -3771,7 +3803,7 @@
         },
         "ball": {
          "x": 0.5,
-         "y": 3.0,
+         "y": 3,
          "at": 0.3
         }
        },
@@ -3887,7 +3919,7 @@
         "ball": {
          "x": 2.4,
          "y": 2.2,
-         "at": 0.0
+         "at": 0
         }
        }
       ]
@@ -3898,7 +3930,7 @@
        "url": "https://frontiersin.org/articles/10.3389/fspor.2024.1451174/full"
       },
       {
-       "name": "USTA: the continental grip",
+       "name": "National: the continental grip",
        "url": "https://www.usta.com/en/home/improve/tips-and-instruction/national/improve-your-tennis-game--the-continental-grip.html"
       }
      ],
@@ -3955,7 +3987,7 @@
       "steps": [
        {
         "caption": "Ready: feet a bit wider than the hips, weight on the balls of the feet.",
-        "dur": 1.0,
+        "dur": 1,
         "pose": {
          "torso": 0,
          "arm1": [
@@ -4186,14 +4218,14 @@
         "ball": {
          "x": -1.6,
          "y": 1.6,
-         "at": 0.0
+         "at": 0
         }
        }
       ]
      },
      "sources": [
       {
-       "name": "USTA: the continental grip",
+       "name": "National: the continental grip",
        "url": "https://www.usta.com/en/home/improve/tips-and-instruction/national/improve-your-tennis-game--the-continental-grip.html"
       }
      ],
@@ -4254,7 +4286,7 @@
       "steps": [
        {
         "caption": "Unit turn: shoulders and racket turn back together; free hand stays out front.",
-        "dur": 1.0,
+        "dur": 1,
         "pose": {
          "torso": 3,
          "head": 20,
@@ -4368,7 +4400,7 @@
         },
         "ball": {
          "x": 3.2,
-         "y": 2.0,
+         "y": 2,
          "at": 0.05
         }
        }
@@ -4540,7 +4572,7 @@
          "tool": 15,
          "air": true,
          "y": 1.05,
-         "x": 0.0
+         "x": 0
         },
         "ball": {
          "x": 0.25,
@@ -4577,7 +4609,7 @@
         "ball": {
          "x": 2.4,
          "y": 2.2,
-         "at": 0.0
+         "at": 0
         }
        }
       ]
@@ -4757,7 +4789,7 @@
         "ball": {
          "x": -0.6,
          "y": 1.7,
-         "at": 0.0
+         "at": 0
         }
        }
       ]
@@ -4790,7 +4822,7 @@
       "backdrop": "floor",
       "ball": {
        "x": 2.4,
-       "y": 2.0
+       "y": 2
       },
       "figures": [
        {
@@ -4833,7 +4865,7 @@
          "tool": 60
         },
         "ball": {
-         "x": 2.0,
+         "x": 2,
          "y": 1.9,
          "at": 0.2
         }
@@ -4926,7 +4958,7 @@
         "ball": {
          "x": -1.3,
          "y": 1.6,
-         "at": 0.0
+         "at": 0
         }
        }
       ]
@@ -5018,7 +5050,7 @@
         },
         "ball": {
          "x": 0.5,
-         "y": 3.0,
+         "y": 3,
          "at": 0.3
         }
        },
@@ -5135,7 +5167,7 @@
         "ball": {
          "x": 2.4,
          "y": 2.2,
-         "at": 0.0
+         "at": 0
         }
        }
       ]
@@ -5150,7 +5182,7 @@
        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4096092"
       },
       {
-       "name": "ITF State of the Game report",
+       "name": "International State of the Game report",
        "url": "https://m.itftennis.com/media/2239/2018-itf-state-of-the-game-report.pdf"
       }
      ],
@@ -5175,7 +5207,7 @@
       "title": "The return, side-on",
       "backdrop": "floor",
       "ball": {
-       "x": 3.0,
+       "x": 3,
        "y": 1.5
       },
       "figures": [
@@ -5303,7 +5335,7 @@
         "ball": {
          "x": 3.2,
          "y": 1.6,
-         "at": 0.0
+         "at": 0
         }
        }
       ]
@@ -5314,7 +5346,7 @@
        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5304278"
       },
       {
-       "name": "ITF State of the Game report",
+       "name": "International State of the Game report",
        "url": "https://m.itftennis.com/media/2239/2018-itf-state-of-the-game-report.pdf"
       }
      ],
@@ -5375,7 +5407,7 @@
       "steps": [
        {
         "caption": "Unit turn: shoulders and racket turn back together; free hand stays out front.",
-        "dur": 1.0,
+        "dur": 1,
         "pose": {
          "torso": 3,
          "head": 20,
@@ -5489,7 +5521,7 @@
         },
         "ball": {
          "x": 3.2,
-         "y": 2.0,
+         "y": 2,
          "at": 0.05
         }
        }
@@ -5584,7 +5616,7 @@
       "steps": [
        {
         "caption": "Turn: both turn their shoulders sideways; the racket goes back early.",
-        "dur": 1.0,
+        "dur": 1,
         "poses": {
          "two_hander": {
           "torso": 0,
@@ -5827,7 +5859,7 @@
           "path": [
            [
             2.4,
-            24.0
+            24
            ]
           ],
           "kind": "run"
@@ -5876,7 +5908,7 @@
         ],
         "ball": {
          "x": 1.45,
-         "y": 16.0,
+         "y": 16,
          "at": 0.15
         }
        }
@@ -5884,7 +5916,7 @@
      },
      "sources": [
       {
-       "name": "USTA Friend at Court 2025 (The Code)",
+       "name": "National Friend at Court 2025 (The Code)",
        "url": "https://education.delaware.gov/diaa/wp-content/uploads/sites/2/2025/03/2025-friend-at-court.pdf"
       }
      ],
@@ -5924,7 +5956,7 @@
         "x": 8.23,
         "y": -1.6,
         "w": 5.48,
-        "h": 3.0,
+        "h": 3,
         "label": "Doubles server",
         "team": "a",
         "until": 1
@@ -5934,7 +5966,7 @@
         "x": 7.54,
         "y": -1.6,
         "w": 4.1,
-        "h": 3.0,
+        "h": 3,
         "label": "Singles server",
         "team": "a",
         "step": 2
@@ -5951,7 +5983,7 @@
       "steps": [
        {
         "caption": "Doubles: anywhere behind the baseline from the center mark to the doubles sideline.",
-        "dur": 2.0,
+        "dur": 2,
         "moves": [
          {
           "id": "A",
@@ -5967,7 +5999,7 @@
        },
        {
         "caption": "Singles: only out to the singles sideline.",
-        "dur": 2.0,
+        "dur": 2,
         "moves": [
          {
           "id": "A",
@@ -6000,7 +6032,7 @@
           "path": [
            [
             2.6,
-            24.0
+            24
            ]
           ],
           "kind": "run"
@@ -6015,15 +6047,15 @@
      },
      "sources": [
       {
-       "name": "ITF Rules of Tennis 2026",
+       "name": "International Rules of Tennis 2026",
        "url": "https://www.world.tennis/media/7221/2026-rules-of-tennis-english.pdf"
       },
       {
-       "name": "ITF 2026 amendments to the Rules of Tennis",
+       "name": "International 2026 amendments to the Rules of Tennis",
        "url": "https://www.world.tennis/media/7224/2026-amendments-to-the-rules-of-tennis-and-beach-tennis.pdf"
       },
       {
-       "name": "USTA Friend at Court 2025 (The Code)",
+       "name": "National Friend at Court 2025 (The Code)",
        "url": "https://education.delaware.gov/diaa/wp-content/uploads/sites/2/2025/03/2025-friend-at-court.pdf"
       }
      ],
@@ -6104,14 +6136,14 @@
         ],
         "ball": {
          "to": "B",
-         "at": 0.0
+         "at": 0
         }
        }
       ]
      },
      "sources": [
       {
-       "name": "ITF Rules of Tennis 2026",
+       "name": "International Rules of Tennis 2026",
        "url": "https://www.world.tennis/media/7221/2026-rules-of-tennis-english.pdf"
       }
      ],
@@ -6138,8 +6170,8 @@
       "players": [
        {
         "id": "A",
-        "x": 7.0,
-        "y": 1.0
+        "x": 7,
+        "y": 1
        }
       ],
       "ball": {
@@ -6154,15 +6186,15 @@
       ],
       "notes": [
        {
-        "x": 2.0,
-        "y": 5.0,
+        "x": 2,
+        "y": 5,
         "text": "\"Mine!\"",
         "step": 1,
         "until": 1
        },
        {
-        "x": 2.0,
-        "y": 5.0,
+        "x": 2,
+        "y": 5,
         "text": "Quiet",
         "step": 2
        }
@@ -6196,8 +6228,8 @@
           "id": "B2",
           "path": [
            [
-            7.0,
-            17.0
+            7,
+            17
            ]
           ],
           "kind": "run"
@@ -6212,7 +6244,7 @@
      },
      "sources": [
       {
-       "name": "USTA Friend at Court 2025 (The Code)",
+       "name": "National Friend at Court 2025 (The Code)",
        "url": "https://education.delaware.gov/diaa/wp-content/uploads/sites/2/2025/03/2025-friend-at-court.pdf"
       }
      ],
@@ -6265,7 +6297,7 @@
           "path": [
            [
             2.4,
-            24.0
+            24
            ]
           ],
           "kind": "run"
@@ -6285,12 +6317,12 @@
           "id": "B",
           "path": [
            [
-            3.0,
+            3,
             19.6
            ],
            [
             3.4,
-            16.0
+            16
            ]
           ],
           "kind": "run"
@@ -6304,7 +6336,7 @@
        },
        {
         "caption": "B scoops it back crosscourt; A has to come forward for it.",
-        "dur": 2.0,
+        "dur": 2,
         "moves": [
          {
           "id": "A",
@@ -6330,7 +6362,7 @@
      },
      "sources": [
       {
-       "name": "ITA Rulebook 2025-26",
+       "name": "College Rulebook 2025-26",
        "url": "https://ncaaorg.s3.amazonaws.com/championships/sports/tennis/rules/2025-26PRXTE_ITARulebook.pdf"
       }
      ],
@@ -6393,7 +6425,7 @@
           "path": [
            [
             2.4,
-            24.0
+            24
            ]
           ],
           "kind": "run"
@@ -6428,7 +6460,7 @@
      },
      "sources": [
       {
-       "name": "ITA Rulebook 2025-26",
+       "name": "College Rulebook 2025-26",
        "url": "https://ncaaorg.s3.amazonaws.com/championships/sports/tennis/rules/2025-26PRXTE_ITARulebook.pdf"
       }
      ],
@@ -6516,7 +6548,7 @@
           "path": [
            [
             11.4,
-            4.0
+            4
            ],
            [
             12.2,
@@ -6529,14 +6561,14 @@
        },
        {
         "caption": "The point is played. The roving official watches from the net post.",
-        "dur": 2.0,
+        "dur": 2,
         "moves": [
          {
           "id": "B",
           "path": [
            [
             2.4,
-            24.0
+            24
            ]
           ],
           "kind": "run"
@@ -6551,7 +6583,7 @@
      },
      "sources": [
       {
-       "name": "ITA Rulebook 2025-26",
+       "name": "College Rulebook 2025-26",
        "url": "https://ncaaorg.s3.amazonaws.com/championships/sports/tennis/rules/2025-26PRXTE_ITARulebook.pdf"
       }
      ],
@@ -6618,7 +6650,7 @@
           "id": "B",
           "path": [
            [
-            8.0,
+            8,
             24.4
            ]
           ],
@@ -6627,7 +6659,7 @@
         ],
         "ball": {
          "x": 9.6,
-         "y": 22.0,
+         "y": 22,
          "at": 0.1
         }
        },
@@ -6651,7 +6683,7 @@
      },
      "sources": [
       {
-       "name": "ITA Rulebook 2025-26",
+       "name": "College Rulebook 2025-26",
        "url": "https://ncaaorg.s3.amazonaws.com/championships/sports/tennis/rules/2025-26PRXTE_ITARulebook.pdf"
       }
      ],
@@ -6688,7 +6720,7 @@
         "label": "BL",
         "team": "ref",
         "x": 14.6,
-        "y": 0.0
+        "y": 0
        },
        {
         "id": "SL",
@@ -6709,7 +6741,7 @@
         "label": "CL",
         "team": "ref",
         "x": 5.49,
-        "y": -4.0
+        "y": -4
        }
       ],
       "ball": {
@@ -6732,15 +6764,15 @@
           "path": [
            [
             2.4,
-            24.0
+            24
            ]
           ],
           "kind": "run"
          }
         ],
         "ball": {
-         "x": 3.0,
-         "y": 18.0,
+         "x": 3,
+         "y": 18,
          "at": 0.15
         }
        },
@@ -6766,7 +6798,7 @@
        },
        {
         "caption": "B's return lands by A's sideline. The chair stays out unless it's a clear miss.",
-        "dur": 2.0,
+        "dur": 2,
         "moves": [
          {
           "id": "A",
@@ -6781,7 +6813,7 @@
         ],
         "ball": {
          "x": 9.5,
-         "y": 3.0,
+         "y": 3,
          "at": 0.1
         }
        }
@@ -6789,11 +6821,11 @@
      },
      "sources": [
       {
-       "name": "ITF Duties and Procedures for Officials",
+       "name": "International Duties and Procedures for Officials",
        "url": "https://www.itftennis.com/media/2509/2023-duties-procedures-for-officials.pdf"
       },
       {
-       "name": "ATP: electronic line calling at all events",
+       "name": "Pro tour: electronic line calling at all events",
        "url": "https://www.atptour.com/en/news/electronic-line-calling-release-april-2023"
       }
      ],
@@ -6830,7 +6862,7 @@
         "label": "BL",
         "team": "ref",
         "x": 12.6,
-        "y": 26.0
+        "y": 26
        }
       ],
       "ball": {
@@ -6847,14 +6879,14 @@
       "steps": [
        {
         "caption": "A's ball lands in B's corner, then hits the line umpire: A's point.",
-        "dur": 2.0,
+        "dur": 2,
         "moves": [
          {
           "id": "B",
           "path": [
            [
-            8.0,
-            25.0
+            8,
+            25
            ]
           ],
           "kind": "run"
@@ -6873,7 +6905,7 @@
           "id": "A",
           "path": [
            [
-            3.0,
+            3,
             1.2
            ]
           ],
@@ -6915,7 +6947,7 @@
      },
      "sources": [
       {
-       "name": "ITF Rules of Tennis 2026",
+       "name": "International Rules of Tennis 2026",
        "url": "https://www.world.tennis/media/7221/2026-rules-of-tennis-english.pdf"
       }
      ],
@@ -6942,13 +6974,13 @@
       "players": [
        {
         "id": "A",
-        "x": 3.0,
-        "y": 6.0
+        "x": 3,
+        "y": 6
        },
        {
         "id": "B",
-        "x": 5.0,
-        "y": 21.0
+        "x": 5,
+        "y": 21
        }
       ],
       "ball": {
@@ -6963,7 +6995,7 @@
       ],
       "notes": [
        {
-        "x": 13.0,
+        "x": 13,
         "y": 11.9,
         "text": "Net post",
         "until": 2
@@ -6972,14 +7004,14 @@
       "steps": [
        {
         "caption": "A's sharp crosscourt angle bounces in, then carries out past the sideline.",
-        "dur": 2.0,
+        "dur": 2,
         "moves": [
          {
           "id": "B",
           "path": [
            [
-            9.0,
-            16.0
+            9,
+            16
            ],
            [
             11.6,
@@ -6991,7 +7023,7 @@
         ],
         "ball": {
          "x": 11.4,
-         "y": 14.0,
+         "y": 14,
          "at": 0.1
         }
        },
@@ -7003,7 +7035,7 @@
           "id": "A",
           "path": [
            [
-            4.0,
+            4,
             8.6
            ]
           ],
@@ -7011,8 +7043,8 @@
          }
         ],
         "ball": {
-         "x": 9.0,
-         "y": 2.0,
+         "x": 9,
+         "y": 2,
          "at": 0.1
         }
        },
@@ -7025,7 +7057,7 @@
           "path": [
            [
             6.6,
-            6.0
+            6
            ]
           ],
           "kind": "run"
@@ -7035,7 +7067,7 @@
           "path": [
            [
             9.6,
-            16.0
+            16
            ]
           ],
           "kind": "run"
@@ -7046,7 +7078,7 @@
      },
      "sources": [
       {
-       "name": "ITF Rules of Tennis 2026",
+       "name": "International Rules of Tennis 2026",
        "url": "https://www.world.tennis/media/7221/2026-rules-of-tennis-english.pdf"
       }
      ],
@@ -7073,13 +7105,13 @@
       "players": [
        {
         "id": "A",
-        "x": 5.0,
-        "y": 6.0
+        "x": 5,
+        "y": 6
        },
        {
         "id": "B",
-        "x": 6.0,
-        "y": 21.0
+        "x": 6,
+        "y": 21
        }
       ],
       "ball": {
@@ -7111,7 +7143,7 @@
           "path": [
            [
             5.8,
-            16.0
+            16
            ]
           ],
           "kind": "rush"
@@ -7141,7 +7173,7 @@
         "ball": {
          "x": 5.4,
          "y": 11.4,
-         "at": 0.0
+         "at": 0
         }
        },
        {
@@ -7153,7 +7185,7 @@
           "path": [
            [
             3.8,
-            8.0
+            8
            ]
           ],
           "kind": "run"
@@ -7161,7 +7193,7 @@
         ],
         "ball": {
          "x": 8.2,
-         "y": 7.0,
+         "y": 7,
          "at": 0.15
         }
        }
@@ -7169,7 +7201,7 @@
      },
      "sources": [
       {
-       "name": "ITF Rules of Tennis 2026",
+       "name": "International Rules of Tennis 2026",
        "url": "https://www.world.tennis/media/7221/2026-rules-of-tennis-english.pdf"
       }
      ],

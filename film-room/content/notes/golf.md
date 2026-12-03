@@ -110,6 +110,6 @@ Golf is not a hub card today. If it becomes one, `driver_anyway` or `short_side`
 
 ## Sources
 
-Rules from the R&A Rules of Golf (2023 edition, still in force; the next edition is due 1 January 2028) and Committee Procedures (Model Local Rules E-5, F-23); college format and advice rules from the NCAA 2025-26 Division I documents; launch data from the USGA and R&A; strategy numbers from published strokes-gained research and the tour's statistics pages.
+Rules from the governing bodies' Rules of Golf (2023 edition, still in force; the next edition is due 1 January 2028) and Committee Procedures (Model Local Rules E-5, F-23); college format and advice rules from the college rules 2025-26 Division I documents; launch data from the governing bodies; strategy numbers from published strokes-gained research and the tour's statistics pages.
 
 The lessons are generated from a script; a copy is in the project files under film-room/content-rework/golf/.

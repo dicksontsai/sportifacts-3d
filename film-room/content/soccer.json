@@ -15,28 +15,28 @@
  "tabs": [
   {
    "key": "basics",
-   "label": "How the game works",
-   "test": "Fundamentals for brand-new viewers."
+   "title": "How the game works",
+   "text": "The pitch, the clock, restarts and what a foul is."
   },
   {
    "key": "shape",
-   "label": "Team shape",
-   "test": "The picture: where players stand and what each position is for. Frozen at the first step, the point is already made."
+   "title": "Team shape",
+   "text": "Where players stand, and what each position is for."
   },
   {
    "key": "plays",
-   "label": "Moves",
-   "test": "The point is in the movement: a pattern from start to finish."
+   "title": "Moves",
+   "text": "Patterns from start to finish: combinations, switches and counters."
   },
   {
    "key": "setpieces",
-   "label": "Set pieces",
-   "test": "The ball is dead and placed: how teams line up and run a restart."
+   "title": "Set pieces",
+   "text": "Corners, free kicks and throw-ins: how teams line up and run them."
   },
   {
    "key": "rules",
-   "label": "Rules and officials",
-   "test": "A call an official makes, shown by the line, zone or count it depends on."
+   "title": "Rules and officials",
+   "text": "Offside and the other calls, shown by the line or zone they depend on."
   }
  ],
  "topics": {
@@ -286,11 +286,11 @@
      },
      "sources": [
       {
-       "name": "IFAB Laws of the Game",
+       "name": "International Laws of the Game",
        "url": "https://downloads.theifab.com/downloads/laws-of-the-game-202627-double-pages?l=en"
       },
       {
-       "name": "IFAB Law 3: The Players",
+       "name": "International Law 3: The Players",
        "url": "https://theifab.com/laws/latest/the-players"
       }
      ],
@@ -436,7 +436,7 @@
        },
        {
         "caption": "The passer shapes to play it; the whole back line steps up together.",
-        "dur": 2.0,
+        "dur": 2,
         "moves": [
          {
           "id": "bRB",
@@ -492,7 +492,7 @@
        },
        {
         "caption": "Ball played: the striker was beyond the line at that moment. Flag up.",
-        "dur": 2.0,
+        "dur": 2,
         "moves": [
          {
           "id": "ST",
@@ -514,15 +514,15 @@
      },
      "sources": [
       {
-       "name": "IFAB Law 11: Offside",
+       "name": "International Law 11: Offside",
        "url": "https://theifab.com/laws/latest/offside"
       },
       {
-       "name": "NFHS 2026-27 soccer guide",
+       "name": "High school 2026-27 soccer guide",
        "url": "https://assets.nfhs.org/storyblok/f/1022696/x/fe49ac77ea/2026-27-soccer-guide-final.pdf"
       },
       {
-       "name": "NCAA Soccer Rules 2026-27",
+       "name": "College Soccer Rules 2026-27",
        "url": "https://ncaaorg.s3.amazonaws.com/championships/sports/soccer/rules/PRXSO_RulesBook.pdf"
       }
      ],
@@ -726,7 +726,7 @@
        },
        {
         "caption": "The corner is curled in and the striker attacks the near post.",
-        "dur": 2.0,
+        "dur": 2,
         "moves": [
          {
           "id": "ST",
@@ -773,11 +773,11 @@
      },
      "sources": [
       {
-       "name": "IFAB Laws of the Game",
+       "name": "International Laws of the Game",
        "url": "https://downloads.theifab.com/downloads/laws-of-the-game-202627-double-pages?l=en"
       },
       {
-       "name": "NFHS 2026-27 soccer guide",
+       "name": "High school 2026-27 soccer guide",
        "url": "https://assets.nfhs.org/storyblok/f/1022696/x/fe49ac77ea/2026-27-soccer-guide-final.pdf"
       }
      ],
@@ -888,7 +888,7 @@
       "steps": [
        {
         "caption": "The striker drives at the defense and gets into the penalty area.",
-        "dur": 2.0,
+        "dur": 2,
         "moves": [
          {
           "id": "ST",
@@ -1038,7 +1038,7 @@
      },
      "sources": [
       {
-       "name": "IFAB Laws of the Game",
+       "name": "International Laws of the Game",
        "url": "https://downloads.theifab.com/downloads/laws-of-the-game-202627-double-pages?l=en"
       },
       {
@@ -1046,7 +1046,7 @@
        "url": "https://www.thefa.com/football-rules-governance/lawsandrules/laws/football-11-11/law-14---the-penalty-kick"
       },
       {
-       "name": "NFHS 2026-27 soccer guide",
+       "name": "High school 2026-27 soccer guide",
        "url": "https://assets.nfhs.org/storyblok/f/1022696/x/fe49ac77ea/2026-27-soccer-guide-final.pdf"
       }
      ],
@@ -1182,7 +1182,7 @@
       "steps": [
        {
         "caption": "The keeper rolls it out to a defender. Seven players a side, small goals.",
-        "dur": 2.0,
+        "dur": 2,
         "moves": [
          {
           "id": "LB",
@@ -1295,15 +1295,15 @@
      },
      "sources": [
       {
-       "name": "US Soccer: game formats",
+       "name": "National youth: game formats",
        "url": "https://www.ussoccer.com/us-way/player-development/game/game-formats"
       },
       {
-       "name": "US Soccer 7v7 standards",
+       "name": "National youth 7v7 standards",
        "url": "https://cdn1.sportngin.com/attachments/document/0150/6118/7v7_Standards.pdf"
       },
       {
-       "name": "US Soccer player development initiatives",
+       "name": "National youth player development initiatives",
        "url": "https://www.azsoccerassociation.org/wp-content/uploads/sites/186/2024/08/US-Soccer-Player-Development-Initiatives-PDI.pdf"
       }
      ],
@@ -1440,7 +1440,7 @@
       "steps": [
        {
         "caption": "The midfielder's pass is cut out and deflects off a defender over the sideline.",
-        "dur": 2.0,
+        "dur": 2,
         "moves": [
          {
           "id": "bRB",
@@ -1519,7 +1519,7 @@
      },
      "sources": [
       {
-       "name": "US Soccer 7v7 standards",
+       "name": "National youth 7v7 standards",
        "url": "https://cdn1.sportngin.com/attachments/document/0150/6118/7v7_Standards.pdf"
       },
       {
@@ -1527,7 +1527,7 @@
        "url": "https://www.oksoccer.com/wp-content/uploads/sites/197/2026/07/4v4.pdf"
       },
       {
-       "name": "US Soccer player development initiatives",
+       "name": "National youth player development initiatives",
        "url": "https://www.azsoccerassociation.org/wp-content/uploads/sites/186/2024/08/US-Soccer-Player-Development-Initiatives-PDI.pdf"
       }
      ],
@@ -1676,7 +1676,7 @@
       "steps": [
        {
         "caption": "The forward dribbles at the defense and gets into the box.",
-        "dur": 2.0,
+        "dur": 2,
         "moves": [
          {
           "id": "F",
@@ -1796,7 +1796,7 @@
      },
      "sources": [
       {
-       "name": "US Soccer 7v7 standards",
+       "name": "National youth 7v7 standards",
        "url": "https://cdn1.sportngin.com/attachments/document/0150/6118/7v7_Standards.pdf"
       },
       {
@@ -1804,7 +1804,7 @@
        "url": "https://www.oksoccer.com/wp-content/uploads/sites/197/2026/07/4v4.pdf"
       },
       {
-       "name": "US Youth Soccer heading rule",
+       "name": "National youth heading rule",
        "url": "https://www.pawest-soccer.org/wp-content/uploads/sites/283/2025/10/Heading-Rule.pdf"
       }
      ],
@@ -2078,11 +2078,11 @@
      },
      "sources": [
       {
-       "name": "US Soccer: 7v7 formation",
+       "name": "National youth: 7v7 formation",
        "url": "https://www.ussoccer.com/us-way/player-development/game/formations/u9-u10-7v7"
       },
       {
-       "name": "US Soccer: U7-U8 guide",
+       "name": "National youth: U7-U8 guide",
        "url": "https://www.ussoccer.com/us-way/player-development/environment/age-group-guide/u7-u8"
       }
      ],
@@ -2269,7 +2269,7 @@
       "steps": [
        {
         "caption": "Back three plus the deeper midfielder; the other midfielder plus the front three.",
-        "dur": 2.0,
+        "dur": 2,
         "moves": []
        },
        {
@@ -2320,7 +2320,7 @@
        },
        {
         "caption": "Pass to the wing: their defense has to stretch to the sideline.",
-        "dur": 2.0,
+        "dur": 2,
         "moves": [
          {
           "id": "bRB",
@@ -2392,11 +2392,11 @@
      },
      "sources": [
       {
-       "name": "US Soccer: 9v9 formation",
+       "name": "National youth: 9v9 formation",
        "url": "https://www.ussoccer.com/us-way/player-development/game/formations/u11-u12-9v9"
       },
       {
-       "name": "US Soccer 9v9 standards",
+       "name": "National youth 9v9 standards",
        "url": "https://cdn4.sportngin.com/attachments/document/0150/6120/9v9_Standards.pdf"
       }
      ],
@@ -2664,11 +2664,11 @@
      },
      "sources": [
       {
-       "name": "US Youth Soccer: using build-out lines",
+       "name": "National youth: using build-out lines",
        "url": "https://www.usyouthsoccer.org/wp-content/uploads/sites/160/2023/09/Using-Build-Out-Lines.pdf"
       },
       {
-       "name": "US Soccer: 7v7 formation",
+       "name": "National youth: 7v7 formation",
        "url": "https://www.ussoccer.com/us-way/player-development/game/formations/u9-u10-7v7"
       }
      ],
@@ -2882,7 +2882,7 @@
        },
        {
         "caption": "Goal-side and close together, the defender can stand up the forward.",
-        "dur": 2.0,
+        "dur": 2,
         "moves": [
          {
           "id": "bF",
@@ -2930,11 +2930,11 @@
      },
      "sources": [
       {
-       "name": "US Soccer: 7v7 formation",
+       "name": "National youth: 7v7 formation",
        "url": "https://www.ussoccer.com/us-way/player-development/game/formations/u9-u10-7v7"
       },
       {
-       "name": "US Soccer: U7-U8 guide",
+       "name": "National youth: U7-U8 guide",
        "url": "https://www.ussoccer.com/us-way/player-development/environment/age-group-guide/u7-u8"
       }
      ],
@@ -3027,7 +3027,7 @@
       "steps": [
        {
         "caption": "Two lines of four and two strikers. Each player covers a strip of the field.",
-        "dur": 2.0,
+        "dur": 2,
         "moves": []
        },
        {
@@ -3138,7 +3138,7 @@
        },
        {
         "caption": "The wide midfielder and full-back on the ball side double up on the winger.",
-        "dur": 2.0,
+        "dur": 2,
         "moves": [
          {
           "id": "RM",
@@ -3170,7 +3170,7 @@
      },
      "sources": [
       {
-       "name": "NFHS 2026-27 soccer guide",
+       "name": "High school 2026-27 soccer guide",
        "url": "https://assets.nfhs.org/storyblok/f/1022696/x/fe49ac77ea/2026-27-soccer-guide-final.pdf"
       },
       {
@@ -3260,7 +3260,7 @@
       "steps": [
        {
         "caption": "Four markers face the strikers. One extra defender stays a few yards behind them.",
-        "dur": 2.0,
+        "dur": 2,
         "moves": []
        },
        {
@@ -3300,7 +3300,7 @@
        },
        {
         "caption": "The sweeper was already there: cleared before the striker can reach it.",
-        "dur": 2.0,
+        "dur": 2,
         "moves": [
          {
           "id": "SW",
@@ -3509,7 +3509,7 @@
        },
        {
         "caption": "Won it. One pass forward while their midfield is still upfield.",
-        "dur": 2.0,
+        "dur": 2,
         "moves": [
          {
           "id": "RCM",
@@ -3545,7 +3545,7 @@
      },
      "sources": [
       {
-       "name": "IFAB Law 3: The Players",
+       "name": "International Law 3: The Players",
        "url": "https://theifab.com/laws/latest/the-players"
       }
      ],
@@ -3695,7 +3695,7 @@
       "steps": [
        {
         "caption": "The keeper has it. The striker stands between the center-backs; the 10 marks the 6.",
-        "dur": 2.0,
+        "dur": 2,
         "moves": []
        },
        {
@@ -3750,7 +3750,7 @@
        },
        {
         "caption": "Every option on that side is marked. The only free pass is long and hopeful.",
-        "dur": 2.0,
+        "dur": 2,
         "moves": [
          {
           "id": "LB",
@@ -3778,7 +3778,7 @@
      },
      "sources": [
       {
-       "name": "NCAA 2024 rules changes",
+       "name": "College 2024 rules changes",
        "url": "https://ncaaorg.s3.amazonaws.com/championships/sports/soccer/rules/2024-25PRXSO_MajorRulesChanges.pdf"
       },
       {
@@ -3940,7 +3940,7 @@
       "steps": [
        {
         "caption": "Ten players inside about 25 yards, sitting in the middle third.",
-        "dur": 2.0,
+        "dur": 2,
         "moves": []
        },
        {
@@ -4615,7 +4615,7 @@
        },
        {
         "caption": "Five across the front against a back four: someone is always free.",
-        "dur": 2.0,
+        "dur": 2,
         "moves": [
          {
           "id": "RW",
@@ -4844,7 +4844,7 @@
        },
        {
         "caption": "Ball lost. The two midfielders jump the first pass right away.",
-        "dur": 2.0,
+        "dur": 2,
         "moves": [
          {
           "id": "DM",
@@ -4884,7 +4884,7 @@
        },
        {
         "caption": "Rushed, the midfielder hits it long: three defenders against one striker.",
-        "dur": 2.0,
+        "dur": 2,
         "moves": [
          {
           "id": "bLS",
@@ -5177,7 +5177,7 @@
        },
        {
         "caption": "The full-back went out, so the half-space runner is free behind them.",
-        "dur": 2.0,
+        "dur": 2,
         "moves": [
          {
           "id": "LCM",
@@ -5378,7 +5378,7 @@
        },
        {
         "caption": "Pass to the teammate, then sprint past the defender.",
-        "dur": 2.0,
+        "dur": 2,
         "moves": [
          {
           "id": "DM",
@@ -5443,7 +5443,7 @@
        },
        {
         "caption": "Through, with only the keeper to beat.",
-        "dur": 2.0,
+        "dur": 2,
         "moves": [
          {
           "id": "DM",
@@ -5476,11 +5476,11 @@
      },
      "sources": [
       {
-       "name": "US Soccer: 7v7 formation",
+       "name": "National youth: 7v7 formation",
        "url": "https://www.ussoccer.com/us-way/player-development/game/formations/u9-u10-7v7"
       },
       {
-       "name": "US Youth Soccer: using build-out lines",
+       "name": "National youth: using build-out lines",
        "url": "https://www.usyouthsoccer.org/wp-content/uploads/sites/160/2023/09/Using-Build-Out-Lines.pdf"
       }
      ],
@@ -5754,7 +5754,7 @@
        },
        {
         "caption": "Their defense is still sliding across. Attack the space.",
-        "dur": 2.0,
+        "dur": 2,
         "moves": [
          {
           "id": "RW",
@@ -5802,11 +5802,11 @@
      },
      "sources": [
       {
-       "name": "US Soccer: 9v9 formation",
+       "name": "National youth: 9v9 formation",
        "url": "https://www.ussoccer.com/us-way/player-development/game/formations/u11-u12-9v9"
       },
       {
-       "name": "US Soccer 9v9 standards",
+       "name": "National youth 9v9 standards",
        "url": "https://cdn4.sportngin.com/attachments/document/0150/6120/9v9_Standards.pdf"
       }
      ],
@@ -5981,7 +5981,7 @@
        },
        {
         "caption": "Rolled out to the wing back. Now the opponents may come.",
-        "dur": 2.0,
+        "dur": 2,
         "moves": [
          {
           "id": "bDM",
@@ -6075,11 +6075,11 @@
      },
      "sources": [
       {
-       "name": "US Youth Soccer: using build-out lines",
+       "name": "National youth: using build-out lines",
        "url": "https://www.usyouthsoccer.org/wp-content/uploads/sites/160/2023/09/Using-Build-Out-Lines.pdf"
       },
       {
-       "name": "US Soccer 7v7 standards",
+       "name": "National youth 7v7 standards",
        "url": "https://cdn1.sportngin.com/attachments/document/0150/6118/7v7_Standards.pdf"
       }
      ],
@@ -6267,7 +6267,7 @@
        },
        {
         "caption": "A quick pass wide to the teammate sprinting forward.",
-        "dur": 2.0,
+        "dur": 2,
         "moves": [
          {
           "id": "AM",
@@ -6330,7 +6330,7 @@
      },
      "sources": [
       {
-       "name": "US Soccer: 7v7 formation",
+       "name": "National youth: 7v7 formation",
        "url": "https://www.ussoccer.com/us-way/player-development/game/formations/u9-u10-7v7"
       }
      ],
@@ -6812,7 +6812,7 @@
        },
        {
         "caption": "Speed wins the race. One against the keeper.",
-        "dur": 2.0,
+        "dur": 2,
         "moves": [
          {
           "id": "RS",
@@ -6864,7 +6864,7 @@
        "url": "https://www.soccerhelp.com/Soccer_Tactics_Select_Travel_High_School_Soccer.shtml"
       },
       {
-       "name": "IFAB Law 11: Offside",
+       "name": "International Law 11: Offside",
        "url": "https://theifab.com/laws/latest/offside"
       }
      ],
@@ -7026,7 +7026,7 @@
       "steps": [
        {
         "caption": "The winger drifts inside and drags the full-back along.",
-        "dur": 2.0,
+        "dur": 2,
         "moves": [
          {
           "id": "LW",
@@ -7060,7 +7060,7 @@
        },
        {
         "caption": "The full-back overlaps into the space the winger left.",
-        "dur": 3.0,
+        "dur": 3,
         "moves": [
          {
           "id": "LB",
@@ -7094,7 +7094,7 @@
        },
        {
         "caption": "Cross: runners attack the near post, the spot and the back post.",
-        "dur": 2.0,
+        "dur": 2,
         "moves": [
          {
           "id": "ST",
@@ -7633,7 +7633,7 @@
        },
        {
         "caption": "Trapped on the touchline: the forced ball down the line gets cut out.",
-        "dur": 2.0,
+        "dur": 2,
         "moves": [
          {
           "id": "LB",
@@ -7928,7 +7928,7 @@
        },
        {
         "caption": "Their defense is still sliding across. Attack the space.",
-        "dur": 2.0,
+        "dur": 2,
         "moves": [
          {
           "id": "RB",
@@ -8087,7 +8087,7 @@
       "steps": [
        {
         "caption": "Won it. The first look is forward: straight into the striker's feet.",
-        "dur": 2.0,
+        "dur": 2,
         "moves": [
          {
           "id": "ST",
@@ -8448,7 +8448,7 @@
       "steps": [
        {
         "caption": "The striker comes short; the midfielder drives the pass into their feet.",
-        "dur": 2.0,
+        "dur": 2,
         "moves": [
          {
           "id": "ST",
@@ -8489,7 +8489,7 @@
        },
        {
         "caption": "Every eye is on that duel. A first-time lay-off into the winger's path.",
-        "dur": 2.0,
+        "dur": 2,
         "moves": [
          {
           "id": "LW",
@@ -8520,7 +8520,7 @@
        },
        {
         "caption": "Through on goal: the full-back was watching the ball and is beaten.",
-        "dur": 2.0,
+        "dur": 2,
         "moves": [
          {
           "id": "LW",
@@ -8746,7 +8746,7 @@
        },
        {
         "caption": "Counter-press: the three nearest swarm the ball; others block the passes out.",
-        "dur": 2.0,
+        "dur": 2,
         "moves": [
          {
           "id": "RCM",
@@ -9024,7 +9024,7 @@
        },
        {
         "caption": "One forward can't cover three. The keeper passes to the free center-back.",
-        "dur": 2.0,
+        "dur": 2,
         "moves": [
          {
           "id": "bST",
@@ -9086,7 +9086,7 @@
        },
        {
         "caption": "Out of pressure with the ball under control. Now attack.",
-        "dur": 2.0,
+        "dur": 2,
         "moves": [
          {
           "id": "LCM",
@@ -9118,7 +9118,7 @@
      },
      "sources": [
       {
-       "name": "IFAB Laws of the Game",
+       "name": "International Laws of the Game",
        "url": "https://downloads.theifab.com/downloads/laws-of-the-game-202627-double-pages?l=en"
       },
       {
@@ -9267,7 +9267,7 @@
        },
        {
         "caption": "Runs start as the kick is taken. The ball is whipped toward the near post.",
-        "dur": 2.0,
+        "dur": 2,
         "moves": [
          {
           "id": "F",
@@ -9372,11 +9372,11 @@
      },
      "sources": [
       {
-       "name": "US Soccer: 7v7 formation",
+       "name": "National youth: 7v7 formation",
        "url": "https://www.ussoccer.com/us-way/player-development/game/formations/u9-u10-7v7"
       },
       {
-       "name": "US Soccer 7v7 standards",
+       "name": "National youth 7v7 standards",
        "url": "https://cdn1.sportngin.com/attachments/document/0150/6118/7v7_Standards.pdf"
       }
      ],
@@ -9519,7 +9519,7 @@
        },
        {
         "caption": "The forward runs down the line and takes the defender away; the midfielder checks short.",
-        "dur": 2.0,
+        "dur": 2,
         "moves": [
          {
           "id": "F",
@@ -9608,7 +9608,7 @@
      },
      "sources": [
       {
-       "name": "US Soccer 7v7 standards",
+       "name": "National youth 7v7 standards",
        "url": "https://cdn1.sportngin.com/attachments/document/0150/6118/7v7_Standards.pdf"
       },
       {
@@ -9616,7 +9616,7 @@
        "url": "https://www.oksoccer.com/wp-content/uploads/sites/197/2026/07/4v4.pdf"
       },
       {
-       "name": "IFAB Laws of the Game",
+       "name": "International Laws of the Game",
        "url": "https://downloads.theifab.com/downloads/laws-of-the-game-202627-double-pages?l=en"
       }
      ],
@@ -9824,11 +9824,11 @@
        "url": "https://www.oksoccer.com/wp-content/uploads/sites/197/2026/07/4v4.pdf"
       },
       {
-       "name": "US Soccer 7v7 standards",
+       "name": "National youth 7v7 standards",
        "url": "https://cdn1.sportngin.com/attachments/document/0150/6118/7v7_Standards.pdf"
       },
       {
-       "name": "IFAB Laws of the Game",
+       "name": "International Laws of the Game",
        "url": "https://downloads.theifab.com/downloads/laws-of-the-game-202627-double-pages?l=en"
       }
      ],
@@ -9938,7 +9938,7 @@
       "steps": [
        {
         "caption": "Ball on the mark. Keeper on the line. Everyone else outside the box and the arc.",
-        "dur": 2.0,
+        "dur": 2,
         "moves": []
        },
        {
@@ -10062,11 +10062,11 @@
        "url": "https://www.thefa.com/football-rules-governance/lawsandrules/laws/football-11-11/law-14---the-penalty-kick"
       },
       {
-       "name": "NFHS 2026-27 rules changes",
+       "name": "High school 2026-27 rules changes",
        "url": "https://nfhs.org/stories/new-process-for-distributing-cards-among-13-changes-in-high-school-soccer-rules"
       },
       {
-       "name": "NCAA Soccer Rules 2026-27",
+       "name": "College Soccer Rules 2026-27",
        "url": "https://ncaaorg.s3.amazonaws.com/championships/sports/soccer/rules/PRXSO_RulesBook.pdf"
       }
      ],
@@ -10300,7 +10300,7 @@
      },
      "sources": [
       {
-       "name": "NCAA 2026 points of emphasis",
+       "name": "College 2026 points of emphasis",
        "url": "https://ncaaorg.s3.amazonaws.com/championships/sports/soccer/rules/2026PRXSO_PointsOfEmphasis.pdf"
       },
       {
@@ -10551,7 +10551,7 @@
        "url": "https://www.soccerhelp.com/Soccer_Tactics_Select_Travel_High_School_Soccer.shtml"
       },
       {
-       "name": "FIFA Training Centre: defending corners",
+       "name": "International Training Centre: defending corners",
        "url": "https://www.fifatrainingcentre.com/en/game/game-analysis/set-plays/defending-corners-zonal-or-player-to-player.php"
       }
      ],
@@ -10662,7 +10662,7 @@
       "steps": [
        {
         "caption": "Foul 25 yards out. Defenders build a wall 10 yards from the ball.",
-        "dur": 2.0,
+        "dur": 2,
         "moves": [
          {
           "id": "bRCB",
@@ -10724,7 +10724,7 @@
        },
        {
         "caption": "The attacker peels away as it's struck, opening a lane the keeper couldn't see.",
-        "dur": 2.0,
+        "dur": 2,
         "moves": [
          {
           "id": "ST",
@@ -10747,7 +10747,7 @@
      },
      "sources": [
       {
-       "name": "NFHS 2026-27 soccer guide",
+       "name": "High school 2026-27 soccer guide",
        "url": "https://assets.nfhs.org/storyblok/f/1022696/x/fe49ac77ea/2026-27-soccer-guide-final.pdf"
       },
       {
@@ -10988,11 +10988,11 @@
      },
      "sources": [
       {
-       "name": "IFAB Law 11: Offside",
+       "name": "International Law 11: Offside",
        "url": "https://theifab.com/laws/latest/offside"
       },
       {
-       "name": "FIFA Training Centre: defending corners",
+       "name": "International Training Centre: defending corners",
        "url": "https://www.fifatrainingcentre.com/en/game/game-analysis/set-plays/defending-corners-zonal-or-player-to-player.php"
       }
      ],
@@ -11250,11 +11250,11 @@
      },
      "sources": [
       {
-       "name": "FIFA Training Centre: defending corners",
+       "name": "International Training Centre: defending corners",
        "url": "https://www.fifatrainingcentre.com/en/game/game-analysis/set-plays/defending-corners-zonal-or-player-to-player.php"
       },
       {
-       "name": "IFAB VAR protocol",
+       "name": "International VAR protocol",
        "url": "https://www.theifab.com/laws/2025-26/video-assistant-referee-var-protocol/"
       }
      ],
@@ -11484,7 +11484,7 @@
      },
      "sources": [
       {
-       "name": "FIFA Training Centre: defending corners",
+       "name": "International Training Centre: defending corners",
        "url": "https://www.fifatrainingcentre.com/en/game/game-analysis/set-plays/defending-corners-zonal-or-player-to-player.php"
       }
      ],
@@ -11680,7 +11680,7 @@
        "url": "https://www.thefa.com/football-rules-governance/lawsandrules/laws/football-11-11/law-13---free-kicks"
       },
       {
-       "name": "IFAB Laws of the Game",
+       "name": "International Laws of the Game",
        "url": "https://downloads.theifab.com/downloads/laws-of-the-game-202627-double-pages?l=en"
       }
      ],
@@ -11699,7 +11699,7 @@
      2
     ],
     "lesson": {
-     "text": "In college soccer, corners and long throws are a big source of goals, and one common tactic is to **crowd the goalkeeper**.\n\nOn the board, [[RCB]] and [[ST]] stand on the goal line right beside [[bGK]]. When the corner swings in toward the six-yard box, the keeper wants to come out and catch it, but has to go around them. [[LCB]] gets to the near post first and glances it in.\n\n**Where the line is:** standing in a spot is legal, even if it's next to the keeper. **Holding, pushing, blocking with the arms or wrapping arms around an opponent** is a foul. The NCAA named crowding the keeper, picks and holding on set pieces as points of emphasis for referees in 2026, so expect the whistle more often when it crosses that line.\n\n**What defenders do about it:** put a defender beside the keeper to keep space clear, or move the attackers before the kick.",
+     "text": "In college soccer, corners and long throws are a big source of goals, and one common tactic is to **crowd the goalkeeper**.\n\nOn the board, [[RCB]] and [[ST]] stand on the goal line right beside [[bGK]]. When the corner swings in toward the six-yard box, the keeper wants to come out and catch it, but has to go around them. [[LCB]] gets to the near post first and glances it in.\n\n**Where the line is:** standing in a spot is legal, even if it's next to the keeper. **Holding, pushing, blocking with the arms or wrapping arms around an opponent** is a foul. College rule-makers named crowding the keeper, picks and holding on set pieces as points of emphasis for referees in 2026, so expect the whistle more often when it crosses that line.\n\n**What defenders do about it:** put a defender beside the keeper to keep space clear, or move the attackers before the kick.",
      "board": {
       "title": "Corner: bodies around the keeper",
       "a": "433",
@@ -11889,11 +11889,11 @@
      },
      "sources": [
       {
-       "name": "NCAA 2026 points of emphasis",
+       "name": "College 2026 points of emphasis",
        "url": "https://ncaaorg.s3.amazonaws.com/championships/sports/soccer/rules/2026PRXSO_PointsOfEmphasis.pdf"
       },
       {
-       "name": "FIFA Training Centre: defending corners",
+       "name": "International Training Centre: defending corners",
        "url": "https://www.fifatrainingcentre.com/en/game/game-analysis/set-plays/defending-corners-zonal-or-player-to-player.php"
       }
      ],
@@ -12049,7 +12049,7 @@
       "steps": [
        {
         "caption": "Their defenders step up near halfway. The forward is behind them, short of the line.",
-        "dur": 2.0,
+        "dur": 2,
         "moves": [
          {
           "id": "F",
@@ -12152,7 +12152,7 @@
      },
      "sources": [
       {
-       "name": "US Soccer 7v7 standards",
+       "name": "National youth 7v7 standards",
        "url": "https://cdn1.sportngin.com/attachments/document/0150/6118/7v7_Standards.pdf"
       },
       {
@@ -12160,7 +12160,7 @@
        "url": "https://www.oksoccer.com/wp-content/uploads/sites/197/2026/07/4v4.pdf"
       },
       {
-       "name": "US Soccer player development initiatives",
+       "name": "National youth player development initiatives",
        "url": "https://www.azsoccerassociation.org/wp-content/uploads/sites/186/2024/08/US-Soccer-Player-Development-Initiatives-PDI.pdf"
       }
      ],
@@ -12383,7 +12383,7 @@
        },
        {
         "caption": "The keeper may roll, throw or pass it. A punt would be a free kick to them.",
-        "dur": 2.0,
+        "dur": 2,
         "moves": [
          {
           "id": "bDM",
@@ -12406,11 +12406,11 @@
      },
      "sources": [
       {
-       "name": "US Soccer 7v7 standards",
+       "name": "National youth 7v7 standards",
        "url": "https://cdn1.sportngin.com/attachments/document/0150/6118/7v7_Standards.pdf"
       },
       {
-       "name": "US Youth Soccer: using build-out lines",
+       "name": "National youth: using build-out lines",
        "url": "https://www.usyouthsoccer.org/wp-content/uploads/sites/160/2023/09/Using-Build-Out-Lines.pdf"
       }
      ],
@@ -12547,7 +12547,7 @@
       "steps": [
        {
         "caption": "A high clearance drops toward midfield.",
-        "dur": 2.0,
+        "dur": 2,
         "moves": [
          {
           "id": "DM",
@@ -12642,15 +12642,15 @@
      },
      "sources": [
       {
-       "name": "US Youth Soccer heading rule",
+       "name": "National youth heading rule",
        "url": "https://www.pawest-soccer.org/wp-content/uploads/sites/283/2025/10/Heading-Rule.pdf"
       },
       {
-       "name": "US Soccer player development initiatives",
+       "name": "National youth player development initiatives",
        "url": "https://www.azsoccerassociation.org/wp-content/uploads/sites/186/2024/08/US-Soccer-Player-Development-Initiatives-PDI.pdf"
       },
       {
-       "name": "US Soccer 7v7 standards",
+       "name": "National youth 7v7 standards",
        "url": "https://cdn1.sportngin.com/attachments/document/0150/6118/7v7_Standards.pdf"
       }
      ],
@@ -12673,11 +12673,11 @@
      "board": null,
      "sources": [
       {
-       "name": "US Soccer player development initiatives",
+       "name": "National youth player development initiatives",
        "url": "https://www.azsoccerassociation.org/wp-content/uploads/sites/186/2024/08/US-Soccer-Player-Development-Initiatives-PDI.pdf"
       },
       {
-       "name": "US Soccer 7v7 standards",
+       "name": "National youth 7v7 standards",
        "url": "https://cdn1.sportngin.com/attachments/document/0150/6118/7v7_Standards.pdf"
       }
      ],
@@ -12841,7 +12841,7 @@
       "steps": [
        {
         "caption": "Lead referee on one touchline, level with the last defender. Trail behind the ball.",
-        "dur": 2.0,
+        "dur": 2,
         "moves": [
          {
           "id": "RCM",
@@ -12961,7 +12961,7 @@
      },
      "sources": [
       {
-       "name": "NFHS 2026-27 soccer guide",
+       "name": "High school 2026-27 soccer guide",
        "url": "https://assets.nfhs.org/storyblok/f/1022696/x/fe49ac77ea/2026-27-soccer-guide-final.pdf"
       },
       {
@@ -13108,7 +13108,7 @@
       "steps": [
        {
         "caption": "Their pass goes out over the sideline. It's our throw-in; our sub waits at midfield.",
-        "dur": 2.0,
+        "dur": 2,
         "moves": [
          {
           "id": "bRM",
@@ -13169,7 +13169,7 @@
        },
        {
         "caption": "The fresh player takes the throw. Play on.",
-        "dur": 2.0,
+        "dur": 2,
         "moves": [
          {
           "id": "SUB",
@@ -13191,11 +13191,11 @@
      },
      "sources": [
       {
-       "name": "NFHS 2026-27 soccer guide",
+       "name": "High school 2026-27 soccer guide",
        "url": "https://assets.nfhs.org/storyblok/f/1022696/x/fe49ac77ea/2026-27-soccer-guide-final.pdf"
       },
       {
-       "name": "NFHS 2025-26 rules changes",
+       "name": "High school 2025-26 rules changes",
        "url": "https://nfhs.org/resources/sports/soccer-rules-changes-2025-26"
       }
      ],
@@ -13218,7 +13218,7 @@
      "board": null,
      "sources": [
       {
-       "name": "NFHS 2026-27 soccer guide",
+       "name": "High school 2026-27 soccer guide",
        "url": "https://assets.nfhs.org/storyblok/f/1022696/x/fe49ac77ea/2026-27-soccer-guide-final.pdf"
       }
      ],
@@ -13464,15 +13464,15 @@
      },
      "sources": [
       {
-       "name": "IFAB: goalkeeper time-wasting",
+       "name": "International: goalkeeper time-wasting",
        "url": "https://www.theifab.com/news/the-ifab-tackles-goalkeeper-time-wasting"
       },
       {
-       "name": "NFHS 2026-27 rules changes",
+       "name": "High school 2026-27 rules changes",
        "url": "https://nfhs.org/stories/new-process-for-distributing-cards-among-13-changes-in-high-school-soccer-rules"
       },
       {
-       "name": "NCAA 2026 rules changes",
+       "name": "College 2026 rules changes",
        "url": "https://ncaaorg.s3.amazonaws.com/championships/sports/soccer/rules/2026PRXSO_D1RulesChanges.pdf"
       }
      ],
@@ -13495,11 +13495,11 @@
      "board": null,
      "sources": [
       {
-       "name": "NCAA Soccer Rules 2026-27",
+       "name": "College Soccer Rules 2026-27",
        "url": "https://ncaaorg.s3.amazonaws.com/championships/sports/soccer/rules/PRXSO_RulesBook.pdf"
       },
       {
-       "name": "NCAA 2024 rules changes",
+       "name": "College 2024 rules changes",
        "url": "https://ncaaorg.s3.amazonaws.com/championships/sports/soccer/rules/2024-25PRXSO_MajorRulesChanges.pdf"
       }
      ],
@@ -13601,7 +13601,7 @@
       "steps": [
        {
         "caption": "The striker drives toward the box; the defender lunges at the edge.",
-        "dur": 2.0,
+        "dur": 2,
         "moves": [
          {
           "id": "ST",
@@ -13700,15 +13700,15 @@
      },
      "sources": [
       {
-       "name": "NCAA: two video challenges",
+       "name": "College: two video challenges",
        "url": "https://ncaa.org/news/2026/5/12/media-center-teams-will-have-2-video-challenges-in-mens-and-womens-soccer.aspx"
       },
       {
-       "name": "NCAA Soccer Rules 2026-27",
+       "name": "College Soccer Rules 2026-27",
        "url": "https://ncaaorg.s3.amazonaws.com/championships/sports/soccer/rules/PRXSO_RulesBook.pdf"
       },
       {
-       "name": "NCAA 2026 rules changes",
+       "name": "College 2026 rules changes",
        "url": "https://ncaaorg.s3.amazonaws.com/championships/sports/soccer/rules/2026PRXSO_D1RulesChanges.pdf"
       }
      ],
@@ -13881,7 +13881,7 @@
       "steps": [
        {
         "caption": "Each assistant covers one half on one touchline, level with the second-last defender.",
-        "dur": 2.0,
+        "dur": 2,
         "moves": [
          {
           "id": "RCM",
@@ -14039,11 +14039,11 @@
      },
      "sources": [
       {
-       "name": "IFAB: positioning and teamwork",
+       "name": "International: positioning and teamwork",
        "url": "https://www.theifab.com/laws/latest/guidelines/positioning-movement-and-teamwork/"
       },
       {
-       "name": "NCAA Soccer Rules 2026-27",
+       "name": "College Soccer Rules 2026-27",
        "url": "https://ncaaorg.s3.amazonaws.com/championships/sports/soccer/rules/PRXSO_RulesBook.pdf"
       }
      ],
@@ -14244,11 +14244,11 @@
      },
      "sources": [
       {
-       "name": "IFAB Law 11: Offside",
+       "name": "International Law 11: Offside",
        "url": "https://theifab.com/laws/latest/offside"
       },
       {
-       "name": "IFAB VAR protocol",
+       "name": "International VAR protocol",
        "url": "https://www.theifab.com/laws/2025-26/video-assistant-referee-var-protocol/"
       }
      ],
@@ -14337,7 +14337,7 @@
       "steps": [
        {
         "caption": "Ball over the top. The striker heads straight for goal, one defender left.",
-        "dur": 2.0,
+        "dur": 2,
         "moves": [
          {
           "id": "ST",
@@ -14447,11 +14447,11 @@
      },
      "sources": [
       {
-       "name": "IFAB Laws of the Game",
+       "name": "International Laws of the Game",
        "url": "https://downloads.theifab.com/downloads/laws-of-the-game-202627-double-pages?l=en"
       },
       {
-       "name": "IFAB law changes 2026/27",
+       "name": "International law changes 2026/27",
        "url": "https://theifab.com/law-changes/latest/"
       }
      ],

@@ -2,7 +2,7 @@
 //   node film-room/build.mjs [out.html]
 // The page is one classic script: the files in src/ are fragments of a single
 // function body, joined in name order, with the starter lessons from content/
-// placed between 60-data.js and 65-content-index.js as `const CONTENT`. The
+// placed after 60-data.js as `const CONTENT`. The
 // shared clock, playback bar and Claude setting from ../lib go in before
 // 50-player.js.
 import { readFileSync, writeFileSync, readdirSync, mkdirSync } from 'node:fs';
@@ -16,9 +16,11 @@ export function loadContent() {
   const out = {};
   for (const f of readdirSync(join(here, 'content')).filter(f => f.endsWith('.json')).sort()) {
     const data = JSON.parse(read('content', f));
+    // each sport names its own levels of play, lesson lists (tabs: key, title, one line of text) and a line about each level
     const own = {};
-    for (const k of ['levels', 'tabs', 'levelNotes']) if (Array.isArray(data[k])) own[k] = data[k];
-    out[f.replace(/\.json$/, '')] = { topics: data.topics, ...own };
+    for (const k of ['levels', 'levelNotes']) if (Array.isArray(data[k])) own[k] = data[k];
+    if (Array.isArray(data.tabs)) own.tabs = data.tabs.map(t => ({ key: t.key, title: t.title, text: t.text || '' }));
+    out[f.replace(/\.json$/, '')] = { ...own, topics: data.topics };
   }
   return out;
 }
@@ -50,8 +52,8 @@ export function scriptBody(content = loadContent()) {
   const parts = [];
   for (const f of sourceParts()) {
     if (f === '50-player.js') parts.push(sharedPart());
-    if (f === '65-content-index.js') parts.push(contentLine(content));
     parts.push(read('src', f).replace(/\n$/, ''));
+    if (f === '60-data.js') parts.push(contentLine(content));
   }
   return parts.join('\n');
 }

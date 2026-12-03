@@ -4,6 +4,13 @@ function buildBoard(spec, sportKey){
   const F = fieldFor(sportKey, spec);
   const b = { visual:"field", sport:sportKey, field:F, title:str(spec.title,60) || "Diagram", players:[], zones:[], notes:[], steps:[], focus:[],
     view:F.view.slice(), xr:F.x.slice(), los:35, ltg:10, ball:null, spec };
+  /* markings that differ by level of play (hash marks, lane width, the arc, the pool): "hs", "college" or "pro"; the page fills this in
+     from the level being viewed (linesFor), and it is "pro" when nobody says */
+  b.lines = LINES.includes(spec.lines) ? spec.lines : "pro";
+  /* the whole playing area where the usual picture is one end of it (basketball's full court) */
+  b.full = !!(spec.full && F.full);
+  const yMax = b.full ? F.full.yMax : F.yLim[1];
+  if (b.full) { b.view = F.full.view.slice(); b.r = F.r * F.full.grow; }   // twice the court in the same picture, so the dots grow to stay readable
   const map = new Map();
   const put = (p, team) => { if (map.size >= 40) return; map.set(p.id, {id:p.id, label:p.label, team, x:p.x, y:p.y}); };
   const aList = (typeof spec.a === "string" && F.a[spec.a]) || [];
@@ -36,14 +43,13 @@ function buildBoard(spec, sportKey){
     b.marks = (Array.isArray(spec.marks) ? spec.marks : []).slice(0, 8).map(m => typeof m === "string" ? {mark:m} : m && typeof m === "object" && typeof m.mark === "string" ? {mark:m.mark, x:num(m.x, 0), ahead:clamp(num(m.ahead, 6), 0, 40), lanes: Array.isArray(m.lanes) ? m.lanes.map(Number) : null} : null).filter(Boolean);
     map.forEach(p => { const sv = tS(p.x), yv = tY(p.y); tr.set(p.id, [sv, yv]); [p.x, p.y] = TRACK_XY(O, sv, yv); });
   }
-  const cx = x => clamp(x, F.x[0]+0.6*F.r, F.x[1]-0.6*F.r), cy = y => clamp(y, F.yLim[0], F.yLim[1]);
+  const cx = x => clamp(x, F.x[0]+0.6*F.r, F.x[1]-0.6*F.r), cy = y => clamp(y, F.yLim[0], yMax);
   map.forEach(p => { p.x = cx(p.x); p.y = cy(p.y); });
   b.players = [...map.values()];
   if (sportKey === "football") { b.los = clamp(Math.round(num(spec.los,35)), 1, 99); b.ltg = clamp(num(spec.ltg,10), 0, 99); }
   if (F.pool) {
     /* swimming: the pool comes from the board, or from the level being viewed */
-    const lv = typeof state !== "undefined" && state ? state.level : "";
-    const key = POOLS[spec.pool] ? spec.pool : lv === "High school" ? "25y6" : lv === "College" ? "25y8" : "50m", P0 = POOLS[key];
+    const key = POOLS[spec.pool] ? spec.pool : b.lines === "hs" ? "25y6" : b.lines === "college" ? "25y8" : "50m", P0 = POOLS[key];
     b.pool = key; b.view = [-2.6, P0.lanes.length * LANE_W + 2.6];
     let lo = -4.5, hi = P0.len + 3.5;
     if (Array.isArray(spec.span) && spec.span.length === 2) {

@@ -6,11 +6,12 @@ import { readFileSync } from 'node:fs';
 import { checkAll } from '../dev/board-check.mjs';
 
 const known = JSON.parse(readFileSync(new URL('./known-warnings.json', import.meta.url), 'utf8'));
-const { rows, lists } = checkAll();
+const { rows, lists, shape } = checkAll();
 const all = process.argv.includes('--all');
 let errors = 0, warns = 0, notes = 0, accepted = 0;
 const used = new Set();
 
+for (const x of shape) { errors++; console.log(`FAIL ${x.sport}: ${x.msg}`); }
 for (const l of lists) { errors++; console.log(`FAIL ${l.sport}/${l.list}: level ${l.level} shows ${l.n} topics (3 or 4 wanted)`); }
 for (const r of rows) for (const f of r.findings) {
   const key = `${r.sport}/${r.list}/${r.id}`, where = `${key}: ${f.msg}`;

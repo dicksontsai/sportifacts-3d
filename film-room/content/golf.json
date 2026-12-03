@@ -1,5 +1,10 @@
 {
  "sport": "golf",
+ "levels": [
+  "Weekend golfer",
+  "College",
+  "Tour"
+ ],
  "levelNotes": [
   "Handicaps let anyone play anyone; scrambles, casual local rules and picking up keep rounds moving.",
   "Five play and four count for the team, coaches may advise on the course, and the title ends in match play.",
@@ -104,7 +109,7 @@
      },
      "sources": [
       {
-       "name": "R&A Rules of Golf, Rule 2: the course",
+       "name": "Official Rules of Golf, Rule 2: the course",
        "url": "https://www.randa.org/rog/the-rules-of-golf/rule-2"
       }
      ],
@@ -227,7 +232,7 @@
      },
      "sources": [
       {
-       "name": "R&A Rules of Golf, Rule 6.4: order of play",
+       "name": "Official Rules of Golf, Rule 6.4: order of play",
        "url": "https://www.randa.org/rog/the-rules-of-golf/rule-6"
       }
      ],
@@ -325,7 +330,7 @@
      },
      "sources": [
       {
-       "name": "R&A Rules of Golf, Rule 3.2: match play",
+       "name": "Official Rules of Golf, Rule 3.2: match play",
        "url": "https://www.randa.org/rog/the-rules-of-golf/rule-3"
       }
      ],
@@ -437,7 +442,7 @@
      },
      "sources": [
       {
-       "name": "R&A Rules of Golf, Rule 22 and 23: team formats",
+       "name": "Official Rules of Golf, Rule 22 and 23: team formats",
        "url": "https://www.randa.org/rog/the-rules-of-golf/rule-23"
       }
      ],
@@ -460,7 +465,7 @@
      "board": null,
      "sources": [
       {
-       "name": "NCAA Division I men's golf championship manual, 2025-26",
+       "name": "College men's golf championship manual, 2025-26",
        "url": "https://ncaaorg.s3.amazonaws.com/championships/sports/golf/d1/men/2025-26D1MGO_PreChampsManual.pdf"
       }
      ],
@@ -483,7 +488,7 @@
      "board": null,
      "sources": [
       {
-       "name": "R&A Rules of Golf, Rule 3.3: stroke play",
+       "name": "Official Rules of Golf, Rule 3.3: stroke play",
        "url": "https://www.randa.org/rog/the-rules-of-golf/rule-3"
       }
      ],
@@ -729,11 +734,11 @@
      },
      "sources": [
       {
-       "name": "R&A Rules of Golf, Rule 18: stroke and distance, lost ball, out of bounds",
+       "name": "Official Rules of Golf, Rule 18: stroke and distance, lost ball, out of bounds",
        "url": "https://www.randa.org/rog/the-rules-of-golf/rule-18"
       },
       {
-       "name": "USGA: launch conditions of golfers of different skill levels",
+       "name": "Official: launch conditions of golfers of different skill levels",
        "url": "https://usga.org/content/dam/usga/pdf/Equipment/R22-01%20Launch%20conditions%20of%20male%20and%20female%20golfers%20of%20different%20skill%20levels.pdf"
       }
      ],
@@ -831,7 +836,7 @@
      },
      "sources": [
       {
-       "name": "R&A Rules of Golf, Rule 19: unplayable ball",
+       "name": "Official Rules of Golf, Rule 19: unplayable ball",
        "url": "https://www.randa.org/rog/the-rules-of-golf/rule-19"
       }
      ],
@@ -922,7 +927,7 @@
      },
      "sources": [
       {
-       "name": "R&A Rules of Golf, Rule 17: penalty areas",
+       "name": "Official Rules of Golf, Rule 17: penalty areas",
        "url": "https://www.randa.org/rog/the-rules-of-golf/rule-17"
       }
      ],
@@ -1056,11 +1061,11 @@
      },
      "sources": [
       {
-       "name": "R&A Rules of Golf, Rule 3.2: match play",
+       "name": "Official Rules of Golf, Rule 3.2: match play",
        "url": "https://www.randa.org/rog/the-rules-of-golf/rule-3"
       },
       {
-       "name": "NCAA Division I men's golf championship manual, 2025-26",
+       "name": "College men's golf championship manual, 2025-26",
        "url": "https://ncaaorg.s3.amazonaws.com/championships/sports/golf/d1/men/2025-26D1MGO_PreChampsManual.pdf"
       }
      ],
@@ -1196,7 +1201,7 @@
      },
      "sources": [
       {
-       "name": "NCAA Division I golf: advice and conditions of competition, 2025-26",
+       "name": "College golf: advice and conditions of competition, 2025-26",
        "url": "https://ncaaorg.s3.amazonaws.com/championships/sports/golf/d1/men/2025-26D1MGO_AdviceLocalRule.pdf"
       }
      ],
@@ -1310,7 +1315,7 @@
      },
      "sources": [
       {
-       "name": "USGA: launch conditions of golfers of different skill levels",
+       "name": "Official: launch conditions of golfers of different skill levels",
        "url": "https://usga.org/content/dam/usga/pdf/Equipment/R22-01%20Launch%20conditions%20of%20male%20and%20female%20golfers%20of%20different%20skill%20levels.pdf"
       }
      ],
@@ -1762,7 +1767,7 @@
      },
      "sources": [
       {
-       "name": "R&A Rules of Golf, Rule 3.3: stroke play",
+       "name": "Official Rules of Golf, Rule 3.3: stroke play",
        "url": "https://www.randa.org/rog/the-rules-of-golf/rule-3"
       }
      ],
@@ -1875,7 +1880,7 @@
      },
      "sources": [
       {
-       "name": "USGA: launch conditions of golfers of different skill levels",
+       "name": "Official: launch conditions of golfers of different skill levels",
        "url": "https://usga.org/content/dam/usga/pdf/Equipment/R22-01%20Launch%20conditions%20of%20male%20and%20female%20golfers%20of%20different%20skill%20levels.pdf"
       }
      ],
@@ -2052,7 +2057,7 @@
      },
      "sources": [
       {
-       "name": "USGA: launch conditions of golfers of different skill levels",
+       "name": "Official: launch conditions of golfers of different skill levels",
        "url": "https://usga.org/content/dam/usga/pdf/Equipment/R22-01%20Launch%20conditions%20of%20male%20and%20female%20golfers%20of%20different%20skill%20levels.pdf"
       }
      ],
@@ -2205,7 +2210,7 @@
      },
      "sources": [
       {
-       "name": "PGA of America: bunker fundamentals",
+       "name": "Teaching pros association: bunker fundamentals",
        "url": "https://www.pga.com/story/these-5-bunker-tips-will-instantly-improve-your-sand-shots"
       }
      ],
@@ -2578,7 +2583,7 @@
      },
      "sources": [
       {
-       "name": "USGA: launch conditions of golfers of different skill levels",
+       "name": "Official: launch conditions of golfers of different skill levels",
        "url": "https://usga.org/content/dam/usga/pdf/Equipment/R22-01%20Launch%20conditions%20of%20male%20and%20female%20golfers%20of%20different%20skill%20levels.pdf"
       }
      ],
@@ -2681,7 +2686,7 @@
      },
      "sources": [
       {
-       "name": "USGA: launch conditions of golfers of different skill levels",
+       "name": "Official: launch conditions of golfers of different skill levels",
        "url": "https://usga.org/content/dam/usga/pdf/Equipment/R22-01%20Launch%20conditions%20of%20male%20and%20female%20golfers%20of%20different%20skill%20levels.pdf"
       }
      ],
@@ -2854,7 +2859,7 @@
      },
      "sources": [
       {
-       "name": "USGA: launch conditions of golfers of different skill levels",
+       "name": "Official: launch conditions of golfers of different skill levels",
        "url": "https://usga.org/content/dam/usga/pdf/Equipment/R22-01%20Launch%20conditions%20of%20male%20and%20female%20golfers%20of%20different%20skill%20levels.pdf"
       }
      ],
@@ -2978,7 +2983,7 @@
      },
      "sources": [
       {
-       "name": "USGA: launch conditions of golfers of different skill levels",
+       "name": "Official: launch conditions of golfers of different skill levels",
        "url": "https://usga.org/content/dam/usga/pdf/Equipment/R22-01%20Launch%20conditions%20of%20male%20and%20female%20golfers%20of%20different%20skill%20levels.pdf"
       }
      ],
@@ -3130,11 +3135,11 @@
      },
      "sources": [
       {
-       "name": "USGA: launch conditions of golfers of different skill levels",
+       "name": "Official: launch conditions of golfers of different skill levels",
        "url": "https://usga.org/content/dam/usga/pdf/Equipment/R22-01%20Launch%20conditions%20of%20male%20and%20female%20golfers%20of%20different%20skill%20levels.pdf"
       },
       {
-       "name": "R&A: clubhead speed of golfers by skill level",
+       "name": "Official: clubhead speed of golfers by skill level",
        "url": "https://assets.randa.org/c42c7bf4-dca7-00ea-4f2e-373223f80f76/55727333-c10e-40f7-b40d-a70ee264ca81/R12%20-%20Clubhead%20Speed.pdf"
       }
      ],
@@ -3423,7 +3428,7 @@
      },
      "sources": [
       {
-       "name": "R&A Rules of Golf, Rule 17: penalty areas",
+       "name": "Official Rules of Golf, Rule 17: penalty areas",
        "url": "https://www.randa.org/rog/the-rules-of-golf/rule-17"
       }
      ],
@@ -3563,7 +3568,7 @@
      },
      "sources": [
       {
-       "name": "R&A Rules of Golf, Rule 19: unplayable ball",
+       "name": "Official Rules of Golf, Rule 19: unplayable ball",
        "url": "https://www.randa.org/rog/the-rules-of-golf/rule-19"
       }
      ],
@@ -3701,11 +3706,11 @@
      },
      "sources": [
       {
-       "name": "R&A Committee Procedures: Model Local Rule E-5",
+       "name": "Official Committee Procedures: Model Local Rule E-5",
        "url": "https://www.randa.org/rog/committee-procedures/8"
       },
       {
-       "name": "R&A Rules of Golf, Rule 18: stroke and distance, lost ball, out of bounds",
+       "name": "Official Rules of Golf, Rule 18: stroke and distance, lost ball, out of bounds",
        "url": "https://www.randa.org/rog/the-rules-of-golf/rule-18"
       }
      ],
@@ -3821,7 +3826,7 @@
      },
      "sources": [
       {
-       "name": "R&A Rules of Golf, Rule 16: abnormal course conditions",
+       "name": "Official Rules of Golf, Rule 16: abnormal course conditions",
        "url": "https://www.randa.org/rog/the-rules-of-golf/rule-16"
       }
      ],
@@ -3949,7 +3954,7 @@
      },
      "sources": [
       {
-       "name": "R&A Rules of Golf, Rule 18: stroke and distance, lost ball, out of bounds",
+       "name": "Official Rules of Golf, Rule 18: stroke and distance, lost ball, out of bounds",
        "url": "https://www.randa.org/rog/the-rules-of-golf/rule-18"
       }
      ],
@@ -3972,11 +3977,11 @@
      "board": null,
      "sources": [
       {
-       "name": "R&A Rules of Golf, Rule 24: team competitions",
+       "name": "Official Rules of Golf, Rule 24: team competitions",
        "url": "https://www.randa.org/rog/the-rules-of-golf/rule-24"
       },
       {
-       "name": "NCAA Division I golf: advice and conditions of competition, 2025-26",
+       "name": "College golf: advice and conditions of competition, 2025-26",
        "url": "https://ncaaorg.s3.amazonaws.com/championships/sports/golf/d1/men/2025-26D1MGO_AdviceLocalRule.pdf"
       }
      ],
@@ -4135,7 +4140,7 @@
      },
      "sources": [
       {
-       "name": "R&A Committee Procedures: Model Local Rule F-23",
+       "name": "Official Committee Procedures: Model Local Rule F-23",
        "url": "https://www.randa.org/rog/committee-procedures/8"
       }
      ],
@@ -4259,7 +4264,7 @@
      },
      "sources": [
       {
-       "name": "R&A Rules of Golf, Rule 20: rulings",
+       "name": "Official Rules of Golf, Rule 20: rulings",
        "url": "https://www.randa.org/rog/the-rules-of-golf/rule-20"
       }
      ],

@@ -343,7 +343,7 @@ function renderVisual(b){
   svg.textContent = ""; svg.removeAttribute("viewBox");
   $("#emptyVisual") && $("#emptyVisual").remove();
   if (!b) { V = null; showEmptyVisual(); return; }
-  svg.style.display = "";
+  svg.style.display = ""; $(".lesson").classList.remove("textonly");
   V = b.visual === "body" ? renderBody(b) : renderField(b);
   svg.setAttribute("aria-label", b.title);
   $("#visualTitle").textContent = b.title;
@@ -353,8 +353,10 @@ function renderVisual(b){
   bar.setMarks(V.steps.map((st, i) => ({t:V.starts[i], label:`Step ${i+1}`, short:String(i+1), key:true})));
   $("#controls").hidden = !V.steps.length;
 }
-function showEmptyVisual(msg, loading){
+/* textOnly: a lesson that is told in words, so the film panel steps aside instead of showing an empty board */
+function showEmptyVisual(msg, loading, textOnly){
   V = null; svg.textContent = ""; svg.style.display = "none"; boardEl.className = "board dark";
+  $(".lesson").classList.toggle("textonly", !!textOnly);
   $("#emptyVisual") && $("#emptyVisual").remove();
   const d = document.createElement("div"); d.className = "empty-visual"; d.id = "emptyVisual";
   d.innerHTML = loading ? `<span class="thinking"><i></i><i></i><i></i></span>` : `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M8 15l3-4 3 3 2-2"/></svg>`;

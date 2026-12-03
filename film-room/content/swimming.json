@@ -1,5 +1,10 @@
 {
  "sport": "swimming",
+ "levels": [
+  "High school",
+  "College",
+  "Olympic"
+ ],
  "levelNotes": [
   "Short-course yards: dual meets won on depth, and each swimmer capped at four events, two of them individual.",
   "Eight-lane yards pools, long underwater kicks off every wall, and A and B finals that score 16 deep.",
@@ -189,7 +194,7 @@
      },
      "sources": [
       {
-       "name": "World Aquatics swimming rules reference card",
+       "name": "International swimming rules reference card",
        "url": "https://resources.fina.org/fina/document/2023/03/01/ee885d0b-4baf-4192-b289-9b3a17eed476/Swimming-Reference-Card_01032023.pdf"
       }
      ],
@@ -376,11 +381,11 @@
      },
      "sources": [
       {
-       "name": "NFHS pool depth and start comparison",
+       "name": "High school pool depth and start comparison",
        "url": "https://assets.nfhs.org/umbraco/media/1019094/oki-pool-depth-comparisons-031023new.pdf"
       },
       {
-       "name": "NCAA Swimming and Diving Rules Book 2025-26 and 2026-27",
+       "name": "College Swimming and Diving Rules Book 2025-26 and 2026-27",
        "url": "https://ncaaorg.s3.amazonaws.com/championships/sports/swimdive/rules/PRXSW_RulesBook.pdf"
       }
      ],
@@ -570,11 +575,11 @@
      },
      "sources": [
       {
-       "name": "World Aquatics Competition Regulations (swimming)",
+       "name": "International Competition Regulations (swimming)",
        "url": "https://www.worldaquatics.com/rules/competition-regulations"
       },
       {
-       "name": "Olympic swimming rules explained (IOC)",
+       "name": "Games swimming rules explained",
        "url": "https://olympics.com/en/news/olympics-swimming-rules"
       }
      ],
@@ -908,11 +913,11 @@
      },
      "sources": [
       {
-       "name": "OSAA swimming officials manual (NFHS rules)",
+       "name": "State association swimming officials manual (High school rules)",
        "url": "https://www.osaa.org/docs/bsw/SwimOfficialsManual.pdf"
       },
       {
-       "name": "IHSAA swimming manual (NFHS rules)",
+       "name": "State association swimming manual (High school rules)",
        "url": "https://www.iahsaa.org/manuals/swimming/"
       }
      ],
@@ -931,7 +936,7 @@
     "title": "College meets: duals all season, finals in March",
     "desc": "Dual meets in the fall, then morning prelims and night finals at championships.",
     "lesson": {
-     "text": "College swimming races in **25-yard pools** and has two kinds of meet.\n\n**Dual meets** run through the fall and winter: two teams, individual events scoring **9-4-3-2-1**, relays **11-4-2**.\n\n**Championship meets** (conference meets in February, the NCAA championships in March) use **prelims** in the morning and **finals** at night. The 16 fastest return: 1 to 8 swim the **A final**, 9 to 16 the **B final**. Points run **20-17-16-15-14-13-12-11** in the A final and **9-7-6-5-4-3-2-1** in the B final, and **relays score double**.\n\nOn the board, eight A finalists race for the 20 points that go with a win. With 16 scorers in every event, a team's third-best swimmer finishing 12th still adds 5 points. Team titles are won by depth across all of them.",
+     "text": "College swimming races in **25-yard pools** and has two kinds of meet.\n\n**Dual meets** run through the fall and winter: two teams, individual events scoring **9-4-3-2-1**, relays **11-4-2**.\n\n**Championship meets** (conference meets in February, the national championships in March) use **prelims** in the morning and **finals** at night. The 16 fastest return: 1 to 8 swim the **A final**, 9 to 16 the **B final**. Points run **20-17-16-15-14-13-12-11** in the A final and **9-7-6-5-4-3-2-1** in the B final, and **relays score double**.\n\nOn the board, eight A finalists race for the 20 points that go with a win. With 16 scorers in every event, a team's third-best swimmer finishing 12th still adds 5 points. Team titles are won by depth across all of them.",
      "board": {
       "title": "An A final: points for every place",
       "pool": "25y8",
@@ -1171,17 +1176,17 @@
      },
      "sources": [
       {
-       "name": "NCAA Swimming and Diving Rules Book 2025-26 and 2026-27",
+       "name": "College Swimming and Diving Rules Book 2025-26 and 2026-27",
        "url": "https://ncaaorg.s3.amazonaws.com/championships/sports/swimdive/rules/PRXSW_RulesBook.pdf"
       },
       {
-       "name": "NCAA: changes to the Division I championships",
+       "name": "College: changes to the Division I championships",
        "url": "https://www.ncaa.org/news/2026/6/17/media-center-committee-modifies-di-mens-and-womens-swimming-and-diving-championships.aspx"
       }
      ],
      "followups": [
       "What is a taper?",
-      "How do swimmers qualify for the NCAA meet?",
+      "How do swimmers qualify for the national meet?",
       "Why do relays score double?"
      ]
     }
@@ -1512,11 +1517,11 @@
      },
      "sources": [
       {
-       "name": "Olympic swimming rules explained (IOC)",
+       "name": "Games swimming rules explained",
        "url": "https://olympics.com/en/news/olympics-swimming-rules"
       },
       {
-       "name": "World Aquatics Competition Regulations (swimming)",
+       "name": "International Competition Regulations (swimming)",
        "url": "https://www.worldaquatics.com/rules/competition-regulations"
       }
      ],
@@ -1681,11 +1686,11 @@
      },
      "sources": [
       {
-       "name": "World Aquatics swimming rules reference card",
+       "name": "International swimming rules reference card",
        "url": "https://resources.fina.org/fina/document/2023/03/01/ee885d0b-4baf-4192-b289-9b3a17eed476/Swimming-Reference-Card_01032023.pdf"
       },
       {
-       "name": "NCAA Swimming and Diving Rules Book 2025-26 and 2026-27",
+       "name": "College Swimming and Diving Rules Book 2025-26 and 2026-27",
        "url": "https://ncaaorg.s3.amazonaws.com/championships/sports/swimdive/rules/PRXSW_RulesBook.pdf"
       }
      ],
@@ -1851,7 +1856,7 @@
      },
      "sources": [
       {
-       "name": "US Masters Swimming: flip turns",
+       "name": "Adult swimming: flip turns",
        "url": "https://www.usms.org/fitness-and-training/guides/turns/flip-turns"
       },
       {
@@ -2019,7 +2024,7 @@
      },
      "sources": [
       {
-       "name": "NCAA Swimming and Diving Rules Book 2025-26 and 2026-27",
+       "name": "College Swimming and Diving Rules Book 2025-26 and 2026-27",
        "url": "https://ncaaorg.s3.amazonaws.com/championships/sports/swimdive/rules/PRXSW_RulesBook.pdf"
       },
       {
@@ -2571,11 +2576,11 @@
      },
      "sources": [
       {
-       "name": "NCAA Swimming and Diving Rules Book 2025-26 and 2026-27",
+       "name": "College Swimming and Diving Rules Book 2025-26 and 2026-27",
        "url": "https://ncaaorg.s3.amazonaws.com/championships/sports/swimdive/rules/PRXSW_RulesBook.pdf"
       },
       {
-       "name": "World Aquatics swimming rules reference card",
+       "name": "International swimming rules reference card",
        "url": "https://resources.fina.org/fina/document/2023/03/01/ee885d0b-4baf-4192-b289-9b3a17eed476/Swimming-Reference-Card_01032023.pdf"
       }
      ],
@@ -2733,7 +2738,7 @@
        "url": "https://pubmed.ncbi.nlm.nih.gov/29560605"
       },
       {
-       "name": "OSAA swimming officials manual (NFHS rules)",
+       "name": "State association swimming officials manual (High school rules)",
        "url": "https://www.osaa.org/docs/bsw/SwimOfficialsManual.pdf"
       }
      ],
@@ -3567,11 +3572,11 @@
      },
      "sources": [
       {
-       "name": "Olympic swimming rules explained (IOC)",
+       "name": "Games swimming rules explained",
        "url": "https://olympics.com/en/news/olympics-swimming-rules"
       },
       {
-       "name": "World Aquatics Competition Regulations (swimming)",
+       "name": "International Competition Regulations (swimming)",
        "url": "https://www.worldaquatics.com/rules/competition-regulations"
       }
      ],
@@ -3991,7 +3996,7 @@
      },
      "sources": [
       {
-       "name": "OSAA swimming officials manual (NFHS rules)",
+       "name": "State association swimming officials manual (High school rules)",
        "url": "https://www.osaa.org/docs/bsw/SwimOfficialsManual.pdf"
       },
       {
@@ -4330,11 +4335,11 @@
      },
      "sources": [
       {
-       "name": "IHSAA swimming manual (NFHS rules)",
+       "name": "State association swimming manual (High school rules)",
        "url": "https://www.iahsaa.org/manuals/swimming/"
       },
       {
-       "name": "OSAA swimming officials manual (NFHS rules)",
+       "name": "State association swimming officials manual (High school rules)",
        "url": "https://www.osaa.org/docs/bsw/SwimOfficialsManual.pdf"
       }
      ],
@@ -4508,11 +4513,11 @@
      },
      "sources": [
       {
-       "name": "OSAA swimming officials manual (NFHS rules)",
+       "name": "State association swimming officials manual (High school rules)",
        "url": "https://www.osaa.org/docs/bsw/SwimOfficialsManual.pdf"
       },
       {
-       "name": "IHSAA swimming manual (NFHS rules)",
+       "name": "State association swimming manual (High school rules)",
        "url": "https://www.iahsaa.org/manuals/swimming/"
       }
      ],
@@ -5192,11 +5197,11 @@
      },
      "sources": [
       {
-       "name": "NCAA Swimming and Diving Rules Book 2025-27 (full text)",
-       "url": "https://www.naia.org/wp-content/uploads/2026/06/MW-Swimming-Diving_NCAA-SD-Rules-Book-2025-26-and-2026-27.pdf"
+       "name": "College Swimming and Diving Rules Book 2025-27 (full text)",
+       "url": "https://www.naia.org/wp-content/uploads/2026/06/MW-Swimming-Diving_college-SD-Rules-Book-2025-26-and-2026-27.pdf"
       },
       {
-       "name": "NCAA Swimming and Diving Rules Book 2025-26 and 2026-27",
+       "name": "College Swimming and Diving Rules Book 2025-26 and 2026-27",
        "url": "https://ncaaorg.s3.amazonaws.com/championships/sports/swimdive/rules/PRXSW_RulesBook.pdf"
       }
      ],
@@ -5215,7 +5220,7 @@
     "title": "The B final: win it and you finish ninth",
     "desc": "Morning swims decide which final you're in, and the B final can't win.",
     "lesson": {
-     "text": "At conference meets and the NCAA championships, the morning **prelims** sort swimmers into the evening finals. Places **1 to 8** swim the **A final**; places **9 to 16** swim the **B final**, which at the NCAA meet, from 2027, swims in its own session before the A final.\n\nThe B final can only decide places 9 to 16. Its winner, [[L4]] on the board, is **9th** and scores 9 points, even with a time faster than the swimmer who finishes 8th in the A final (11 points).\n\nThat's why the prelim swim matters so much. A swimmer who eases off in the morning and ends up 9th can't win the event at night, however fast the evening swim is. For a team, getting swimmers into the A final is worth a lot: 8th in the A final pays more than winning the B final.",
+     "text": "At conference meets and the national championships, the morning **prelims** sort swimmers into the evening finals. Places **1 to 8** swim the **A final**; places **9 to 16** swim the **B final**, which at the national meet, from 2027, swims in its own session before the A final.\n\nThe B final can only decide places 9 to 16. Its winner, [[L4]] on the board, is **9th** and scores 9 points, even with a time faster than the swimmer who finishes 8th in the A final (11 points).\n\nThat's why the prelim swim matters so much. A swimmer who eases off in the morning and ends up 9th can't win the event at night, however fast the evening swim is. For a team, getting swimmers into the A final is worth a lot: 8th in the A final pays more than winning the B final.",
      "board": {
       "title": "B final: the winner is 9th",
       "pool": "25y8",
@@ -5446,11 +5451,11 @@
      },
      "sources": [
       {
-       "name": "NCAA: changes to the Division I championships",
+       "name": "College: changes to the Division I championships",
        "url": "https://www.ncaa.org/news/2026/6/17/media-center-committee-modifies-di-mens-and-womens-swimming-and-diving-championships.aspx"
       },
       {
-       "name": "NCAA Swimming and Diving Rules Book 2025-26 and 2026-27",
+       "name": "College Swimming and Diving Rules Book 2025-26 and 2026-27",
        "url": "https://ncaaorg.s3.amazonaws.com/championships/sports/swimdive/rules/PRXSW_RulesBook.pdf"
       }
      ],
@@ -5670,7 +5675,7 @@
        "url": "https://pubmed.ncbi.nlm.nih.gov/30768377/"
       },
       {
-       "name": "NCAA Swimming and Diving Rules Book 2025-26 and 2026-27",
+       "name": "College Swimming and Diving Rules Book 2025-26 and 2026-27",
        "url": "https://ncaaorg.s3.amazonaws.com/championships/sports/swimdive/rules/PRXSW_RulesBook.pdf"
       }
      ],
@@ -5687,13 +5692,13 @@
      1
     ],
     "title": "Qualifying for March: tapering for a spot",
-    "desc": "Few swimmers get to the NCAA meet. Teams choose when to swim fast.",
+    "desc": "Few swimmers get to the national meet. Teams choose when to swim fast.",
     "lesson": {
-     "text": "The NCAA championships take a limited field, and swimmers earn their spots with **times**. A swimmer who doesn't post a fast enough time during the season stays home, however good the team is.\n\nSo teams plan the season around a **taper**: weeks of reduced training before a big meet, so the body is rested and swims its fastest. A team can only taper fully a couple of times a year, and coaches face a choice:\n\n- **Taper in late fall** at a midseason invitational and post qualifying times early. That takes pressure off the conference meet.\n- **Save it for February** and swim the conference championship fully rested, scoring more team points there and qualifying at the same time.\n\nFor the 2027 Division I meet, the NCAA changed the format: B finals return in their own session before the A finals, and all relays swim at night.",
+     "text": "The national championships take a limited field, and swimmers earn their spots with **times**. A swimmer who doesn't post a fast enough time during the season stays home, however good the team is.\n\nSo teams plan the season around a **taper**: weeks of reduced training before a big meet, so the body is rested and swims its fastest. A team can only taper fully a couple of times a year, and coaches face a choice:\n\n- **Taper in late fall** at a midseason invitational and post qualifying times early. That takes pressure off the conference meet.\n- **Save it for February** and swim the conference championship fully rested, scoring more team points there and qualifying at the same time.\n\nFor the 2027 Division I meet, the college changed the format: B finals return in their own session before the A finals, and all relays swim at night.",
      "board": null,
      "sources": [
       {
-       "name": "NCAA: changes to the Division I championships",
+       "name": "College: changes to the Division I championships",
        "url": "https://www.ncaa.org/news/2026/6/17/media-center-committee-modifies-di-mens-and-womens-swimming-and-diving-championships.aspx"
       }
      ],
@@ -5895,11 +5900,11 @@
      },
      "sources": [
       {
-       "name": "World Aquatics Competition Regulations (swimming)",
+       "name": "International Competition Regulations (swimming)",
        "url": "https://www.worldaquatics.com/rules/competition-regulations"
       },
       {
-       "name": "Olympic swimming rules explained (IOC)",
+       "name": "Games swimming rules explained",
        "url": "https://olympics.com/en/news/olympics-swimming-rules"
       },
       {
@@ -6171,7 +6176,7 @@
      },
      "sources": [
       {
-       "name": "World Aquatics Competition Regulations (swimming)",
+       "name": "International Competition Regulations (swimming)",
        "url": "https://www.worldaquatics.com/rules/competition-regulations"
       }
      ],
@@ -6377,11 +6382,11 @@
      },
      "sources": [
       {
-       "name": "World Aquatics Competition Regulations (swimming)",
+       "name": "International Competition Regulations (swimming)",
        "url": "https://www.worldaquatics.com/rules/competition-regulations"
       },
       {
-       "name": "Olympic swimming rules explained (IOC)",
+       "name": "Games swimming rules explained",
        "url": "https://olympics.com/en/news/olympics-swimming-rules"
       }
      ],
@@ -6544,11 +6549,11 @@
      },
      "sources": [
       {
-       "name": "World Aquatics Competition Regulations (swimming)",
+       "name": "International Competition Regulations (swimming)",
        "url": "https://www.worldaquatics.com/rules/competition-regulations"
       },
       {
-       "name": "Olympic swimming rules explained (IOC)",
+       "name": "Games swimming rules explained",
        "url": "https://olympics.com/en/news/olympics-swimming-rules"
       }
      ],
@@ -6723,7 +6728,7 @@
      },
      "sources": [
       {
-       "name": "USA Swimming: teaching racing starts",
+       "name": "National federation: teaching racing starts",
        "url": "https://www.usaswimming.org/docs/default-source/coaching-resourcesdocuments/teaching-racing-starts.pdf"
       },
       {
@@ -6908,7 +6913,7 @@
      },
      "sources": [
       {
-       "name": "US Masters Swimming: flip turns",
+       "name": "Adult swimming: flip turns",
        "url": "https://www.usms.org/fitness-and-training/guides/turns/flip-turns"
       },
       {
@@ -7088,11 +7093,11 @@
      },
      "sources": [
       {
-       "name": "US Masters Swimming: open turns",
+       "name": "Adult swimming: open turns",
        "url": "https://www.usms.org/fitness-and-training/guides/turns/open-turns"
       },
       {
-       "name": "World Aquatics swimming rules reference card",
+       "name": "International swimming rules reference card",
        "url": "https://resources.fina.org/fina/document/2023/03/01/ee885d0b-4baf-4192-b289-9b3a17eed476/Swimming-Reference-Card_01032023.pdf"
       }
      ],
@@ -7273,15 +7278,15 @@
      },
      "sources": [
       {
-       "name": "NFHS: backstroke ledges by state adoption",
+       "name": "High school: backstroke ledges by state adoption",
        "url": "https://nfhs.org/stories/backstroke-ledges-to-be-permitted-by-state-adoption-in-high-school-swimming"
       },
       {
-       "name": "NFHS swimming and diving rules interpretations 2025-26",
+       "name": "High school swimming and diving rules interpretations 2025-26",
        "url": "https://nfhs.org/resources/sports/swimming-and-diving-rules-interpretations-2025-26"
       },
       {
-       "name": "USA Swimming: teaching racing starts",
+       "name": "National federation: teaching racing starts",
        "url": "https://www.usaswimming.org/docs/default-source/coaching-resourcesdocuments/teaching-racing-starts.pdf"
       }
      ],
@@ -7463,11 +7468,11 @@
      },
      "sources": [
       {
-       "name": "NCAA Swimming and Diving Rules Book 2025-26 and 2026-27",
+       "name": "College Swimming and Diving Rules Book 2025-26 and 2026-27",
        "url": "https://ncaaorg.s3.amazonaws.com/championships/sports/swimdive/rules/PRXSW_RulesBook.pdf"
       },
       {
-       "name": "World Aquatics swimming rules reference card",
+       "name": "International swimming rules reference card",
        "url": "https://resources.fina.org/fina/document/2023/03/01/ee885d0b-4baf-4192-b289-9b3a17eed476/Swimming-Reference-Card_01032023.pdf"
       },
       {
@@ -7652,7 +7657,7 @@
        "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC9334501/"
       },
       {
-       "name": "NCAA Swimming and Diving Rules Book 2025-26 and 2026-27",
+       "name": "College Swimming and Diving Rules Book 2025-26 and 2026-27",
        "url": "https://ncaaorg.s3.amazonaws.com/championships/sports/swimdive/rules/PRXSW_RulesBook.pdf"
       }
      ],
@@ -7833,7 +7838,7 @@
        "url": "https://www.frontiersin.org/articles/10.3389/fspor.2022.963578"
       },
       {
-       "name": "World Aquatics swimming rules reference card",
+       "name": "International swimming rules reference card",
        "url": "https://resources.fina.org/fina/document/2023/03/01/ee885d0b-4baf-4192-b289-9b3a17eed476/Swimming-Reference-Card_01032023.pdf"
       }
      ],
@@ -8163,11 +8168,11 @@
      },
      "sources": [
       {
-       "name": "NCAA Swimming and Diving Rules Book 2025-26 and 2026-27",
+       "name": "College Swimming and Diving Rules Book 2025-26 and 2026-27",
        "url": "https://ncaaorg.s3.amazonaws.com/championships/sports/swimdive/rules/PRXSW_RulesBook.pdf"
       },
       {
-       "name": "NFHS swimming and diving rules changes 2025-26",
+       "name": "High school swimming and diving rules changes 2025-26",
        "url": "https://nfhs.org/resources/sports/swimming-and-diving-rules-changes-2025-26"
       }
      ],
@@ -8342,11 +8347,11 @@
      },
      "sources": [
       {
-       "name": "World Aquatics Competition Regulations (swimming)",
+       "name": "International Competition Regulations (swimming)",
        "url": "https://www.worldaquatics.com/rules/competition-regulations"
       },
       {
-       "name": "World Aquatics swimming rules reference card",
+       "name": "International swimming rules reference card",
        "url": "https://resources.fina.org/fina/document/2023/03/01/ee885d0b-4baf-4192-b289-9b3a17eed476/Swimming-Reference-Card_01032023.pdf"
       }
      ],
@@ -8537,11 +8542,11 @@
      },
      "sources": [
       {
-       "name": "NFHS swimming and diving rules interpretations 2025-26",
+       "name": "High school swimming and diving rules interpretations 2025-26",
        "url": "https://nfhs.org/resources/sports/swimming-and-diving-rules-interpretations-2025-26"
       },
       {
-       "name": "OSAA swimming officials manual (NFHS rules)",
+       "name": "State association swimming officials manual (High school rules)",
        "url": "https://www.osaa.org/docs/bsw/SwimOfficialsManual.pdf"
       }
      ],
@@ -8717,11 +8722,11 @@
      },
      "sources": [
       {
-       "name": "NCAA Swimming and Diving Rules Book 2025-27 (full text)",
-       "url": "https://www.naia.org/wp-content/uploads/2026/06/MW-Swimming-Diving_NCAA-SD-Rules-Book-2025-26-and-2026-27.pdf"
+       "name": "College Swimming and Diving Rules Book 2025-27 (full text)",
+       "url": "https://www.naia.org/wp-content/uploads/2026/06/MW-Swimming-Diving_college-SD-Rules-Book-2025-26-and-2026-27.pdf"
       },
       {
-       "name": "NCAA Swimming and Diving Rules Book 2025-26 and 2026-27",
+       "name": "College Swimming and Diving Rules Book 2025-26 and 2026-27",
        "url": "https://ncaaorg.s3.amazonaws.com/championships/sports/swimdive/rules/PRXSW_RulesBook.pdf"
       }
      ],
@@ -8947,7 +8952,7 @@
      },
      "sources": [
       {
-       "name": "World Aquatics Competition Regulations (swimming)",
+       "name": "International Competition Regulations (swimming)",
        "url": "https://www.worldaquatics.com/rules/competition-regulations"
       }
      ],
@@ -9179,11 +9184,11 @@
      },
      "sources": [
       {
-       "name": "OSAA swimming officials manual (NFHS rules)",
+       "name": "State association swimming officials manual (High school rules)",
        "url": "https://www.osaa.org/docs/bsw/SwimOfficialsManual.pdf"
       },
       {
-       "name": "IHSAA swimming manual (NFHS rules)",
+       "name": "State association swimming manual (High school rules)",
        "url": "https://www.iahsaa.org/manuals/swimming/"
       }
      ],
@@ -9438,11 +9443,11 @@
      },
      "sources": [
       {
-       "name": "NCAA Swimming and Diving Rules Book 2025-27 (full text)",
-       "url": "https://www.naia.org/wp-content/uploads/2026/06/MW-Swimming-Diving_NCAA-SD-Rules-Book-2025-26-and-2026-27.pdf"
+       "name": "College Swimming and Diving Rules Book 2025-27 (full text)",
+       "url": "https://www.naia.org/wp-content/uploads/2026/06/MW-Swimming-Diving_college-SD-Rules-Book-2025-26-and-2026-27.pdf"
       },
       {
-       "name": "NCAA Swimming and Diving Rules Book 2025-26 and 2026-27",
+       "name": "College Swimming and Diving Rules Book 2025-26 and 2026-27",
        "url": "https://ncaaorg.s3.amazonaws.com/championships/sports/swimdive/rules/PRXSW_RulesBook.pdf"
       }
      ],
@@ -9653,7 +9658,7 @@
      },
      "sources": [
       {
-       "name": "World Aquatics Competition Regulations (swimming)",
+       "name": "International Competition Regulations (swimming)",
        "url": "https://www.worldaquatics.com/rules/competition-regulations"
       }
      ],
@@ -9806,11 +9811,11 @@
      },
      "sources": [
       {
-       "name": "OSAA swimming officials manual (NFHS rules)",
+       "name": "State association swimming officials manual (High school rules)",
        "url": "https://www.osaa.org/docs/bsw/SwimOfficialsManual.pdf"
       },
       {
-       "name": "IHSAA swimming manual (NFHS rules)",
+       "name": "State association swimming manual (High school rules)",
        "url": "https://www.iahsaa.org/manuals/swimming/"
       }
      ],
@@ -9969,11 +9974,11 @@
      },
      "sources": [
       {
-       "name": "NCAA Swimming and Diving Rules Book 2025-27 (full text)",
-       "url": "https://www.naia.org/wp-content/uploads/2026/06/MW-Swimming-Diving_NCAA-SD-Rules-Book-2025-26-and-2026-27.pdf"
+       "name": "College Swimming and Diving Rules Book 2025-27 (full text)",
+       "url": "https://www.naia.org/wp-content/uploads/2026/06/MW-Swimming-Diving_college-SD-Rules-Book-2025-26-and-2026-27.pdf"
       },
       {
-       "name": "NCAA Swimming and Diving Rules Book 2025-26 and 2026-27",
+       "name": "College Swimming and Diving Rules Book 2025-26 and 2026-27",
        "url": "https://ncaaorg.s3.amazonaws.com/championships/sports/swimdive/rules/PRXSW_RulesBook.pdf"
       }
      ],
@@ -10158,7 +10163,7 @@
      },
      "sources": [
       {
-       "name": "World Aquatics Competition Regulations (swimming)",
+       "name": "International Competition Regulations (swimming)",
        "url": "https://www.worldaquatics.com/rules/competition-regulations"
       }
      ],

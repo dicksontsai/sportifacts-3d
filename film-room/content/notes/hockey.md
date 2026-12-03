@@ -17,7 +17,7 @@ The page needs to read a sport's `lists` when present. Asked of "Build the next 
 
 ## Levels
 
-The level labels are right for hockey, except that the pro level must be labelled "Pro" without the league name (project naming rule). The youth lessons follow USA Hockey, mostly 10U to 14U, with one 8U lesson. Youth really differs: no body checking before 14U, immediate offside, no-touch icing, no shorthanded icing at 14U and under, minors scaled to period length, a two-official system, and cross-ice games at 8U. College differs from pro hockey in rules more than in tactics, so its lessons lean on those rules: the new men's Division I trapezoid, over the glass is not a penalty, video review of every major, 3-on-3 then a tie, a linesperson at the center faceoff, and delayed offside shots.
+The level labels are right for hockey, except that the pro level must be labelled "Pro" without the league name (project naming rule). The youth lessons follow the national youth body, mostly 10U to 14U, with one 8U lesson. Youth really differs: no body checking before 14U, immediate offside, no-touch icing, no shorthanded icing at 14U and under, minors scaled to period length, a two-official system, and cross-ice games at 8U. College differs from pro hockey in rules more than in tactics, so its lessons lean on those rules: the new men's Division I trapezoid, over the glass is not a penalty, video review of every major, 3-on-3 then a tie, a linesperson at the center faceoff, and delayed offside shots.
 
 ### Youth (level 0)
 
@@ -85,12 +85,12 @@ The level labels are right for hockey, except that the pro level must be labelle
 - The pro rule number for the home team's last change (from memory, Rule 82). The lesson states the practice without a rule number.
 - The pro "five feet from the bench" too-many-men distance. The lesson says "right at the bench".
 - Typical goalie-pull times, and whether man-to-man defense is a rising pro trend. Sources disagree, so the lessons say neither.
-- The year NCAA adopted hybrid icing, and how many college rinks are wider than 85 ft. Not used.
-- The exact NCAA trapezoid shape, beyond "6 ft outside each post, 28 ft at the end boards". The board shows the area as a shaded rectangle, because the rink drawing has no trapezoid lines (asked of the main thread).
-- NCAA rule 86.4 (a goal on a delayed-offside shot does not count) was read from the rulebook by research. It is worth a second look before publishing.
-- USA Hockey: exact faceoff location after an immediate offside. The lesson says "a dot just outside the zone".
-- USA Hockey: whether icing is waved off when the goalie leaves the crease. The NFHS comparison says it is not; the primary rule text could not be read.
-- Hockey Canada: exact checking levels ("U15 in most competitive leagues"), and its fighting and icing text.
+- The year the college rules adopted hybrid icing, and how many college rinks are wider than 85 ft. Not used.
+- The exact college trapezoid shape, beyond "6 ft outside each post, 28 ft at the end boards". The board shows the area as a shaded rectangle, because the rink drawing has no trapezoid lines (asked of the main thread).
+- The college rules rule 86.4 (a goal on a delayed-offside shot does not count) was read from the rulebook by research. It is worth a second look before publishing.
+- The national youth body: exact faceoff location after an immediate offside. The lesson says "a dot just outside the zone".
+- The national youth body: whether icing is waved off when the goalie leaves the crease. The high school rules comparison says it is not; the primary rule text could not be read.
+- the Canadian youth body: exact checking levels ("U15 in most competitive leagues"), and its fighting and icing text.
 - The 1-1-3 and 1-3-1 descriptions come from a coaching explainer, not a governing body.
 
 ## Naming

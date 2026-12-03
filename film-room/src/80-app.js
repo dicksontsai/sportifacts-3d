@@ -82,13 +82,15 @@ function renderHome(){
   const g = $("#sportGrid"); g.innerHTML = "";
   const chips = $("#sportChips"); chips.innerHTML = "";
   SPORTS.forEach(sp => {
-    const all = allTopics(sp.key), play = all.find(t => t.id === HUB_PLAY[sp.key]);
-    if (play && play.lesson && play.lesson.board) {
+    /* the card shows the sport's chosen play, or failing that its first play that is drawn from above */
+    const all = allTopics(sp.key), flat = t => t.lesson && t.lesson.board && t.lesson.board.visual !== "body";
+    const play = sp.field ? all.find(t => t.id === HUB_PLAY[sp.key] && flat(t)) || all.find(t => !(CONTENT[sp.key].topics.basics || []).includes(t) && flat(t)) : null;
+    if (play) {
       const b = document.createElement("button"); b.type = "button"; b.className = "sport"; b.dataset.sport = sp.key;
       const art = document.createElement("div"); art.className = "art empty"; art.style.setProperty("--tint", sp.color);
       const t = document.createElement("b"); t.textContent = sp.name; const n = document.createElement("span"); n.textContent = `${all.length} lessons`;
       b.append(art, t, n); b.addEventListener("click", () => pickSport(sp.key)); g.appendChild(b);
-      wantThumb(art, "hub:" + sp.key, sp.key, play.lesson.board);
+      wantThumb(art, "hub:" + sp.key, sp.key, atLevel(play.lesson.board, sp.levels[Array.isArray(play.levels) ? play.levels[0] : sp.levels.length - 1]));
       return;
     }
     const b = document.createElement("button"); b.type = "button"; b.className = "sport-chip"; b.dataset.sport = sp.key; b.textContent = sp.name;
@@ -121,15 +123,24 @@ function removeSport(key){
   lsSet("filmroom.sports", lsGet("filmroom.sports", []).filter(n => n.toLowerCase() !== sp.name.toLowerCase()));
   SPORTS.splice(SPORTS.indexOf(sp), 1); delete SPORT[key]; renderHome();
 }
-/* a sport's content file may set its own levels of play */
+/* each built-in sport names its own levels of play, lesson lists and a line about each level in content/<sport>.json */
 SPORTS.forEach(s => { const C = CONTENT[s.key]; if (C && Array.isArray(C.levels) && C.levels.length) s.levels = C.levels.slice(); });
+function goalsFor(sp){
+  const C = CONTENT[sp.key], own = C && Array.isArray(C.tabs) && C.tabs.length ? C.tabs : GOALS_OWN;
+  /* the basics list is for viewers who are new to the sport */
+  return isNewish() ? own : own.filter(g => g.key !== "basics");
+}
+const firstGoal = sp => goalsFor(sp)[0].key;
+const levelIndex = () => { const sp = SPORT[state.sport]; return sp ? Math.max(0, sp.levels.indexOf(state.level)) : 0; };
+/* a diagram is drawn with the lines of the level being viewed (hash marks, the lane, the arc, the pool), unless it names its own */
+const atLevel = (spec, level) => spec && typeof spec === "object" && !spec.lines && spec.visual !== "body" ? {...spec, lines: linesFor(level || state.level)} : spec;
 function setSport(k){
   if (state.sport !== k) { state.lens = "Fan"; state.level = null; }
   state.sport = k; state.board = null;
   const sp = SPORT[k];
   if (!sp.levels.includes(state.level)) state.level = state.know === "kid" ? sp.levels[0] : sp.levels[sp.levels.length-1];
   if (!sp.lens.includes(state.lens)) state.lens = "Fan";
-  state.goal = state.tabs[k] || (isNewish() ? "basics" : "strategy");
+  state.goal = state.tabs[k] || firstGoal(sp);
 }
 function pickSport(k){ setSport(k); show("sport"); }
 
@@ -174,37 +185,21 @@ function renderMine(sp, list){
   mine.forEach(m => {
     const row = topicRow(m.title, [m.level, m.lens && m.lens !== "Fan" ? m.lens + " view" : ""].filter(Boolean).join(" · "), () => openMine(m));
     const block = parseBlock(splitAnswer(m.text).json);
-    if (block && block.board) wantThumb(row.art, "mine:" + m.id, sp.key, block.board, th => row.meta.textContent = lengthText(th)); else row.b.classList.add("plain");
+    if (block && block.board) wantThumb(row.art, "mine:" + m.id, sp.key, atLevel(block.board, m.level), th => row.meta.textContent = lengthText(th)); else row.b.classList.add("plain");
     const wrap = document.createElement("div"); wrap.className = "topic-wrap"; wrap.appendChild(row.b);
     const x = document.createElement("button"); x.type = "button"; x.className = "topic-x"; x.textContent = "×"; x.setAttribute("aria-label", `Remove “${m.title}”`); x.title = "Remove";
     x.addEventListener("click", () => { lsSet(MINE_KEY, lsGet(MINE_KEY, []).filter(y => y.id !== m.id)); renderSport(); });
     wrap.appendChild(x); list.appendChild(wrap);
   });
 }
-function goalsFor(sp){
-  /* a sport's content file may name its own tabs; "basics" is then for brand-new viewers only */
-  const own = CONTENT[sp.key] && Array.isArray(CONTENT[sp.key].tabs) ? CONTENT[sp.key].tabs : null;
-  if (own) return isNewish() ? own : own.filter(g => g.key !== "basics");
-  const gs = sp.team ? GOALS_TEAM : GOALS_SOLO;
-  if (isNewish()) return gs;
-  return gs.map(g => g.key === "basics" ? {...g, title:"Reading the game", text:"What to watch for that most viewers miss."} : g);
-}
-/* 3. topics */
-function goalListKey(){ return state.goal === "basics" ? (isNewish() ? "basics" : "read") : state.goal; }
-function tupleTopic(tp){
-  const L = tp[2] && LESSON_BY_ID[tp[2]];
-  return {id: tp[2] || tp[0], title: tp[0], desc: tp[1], levels: tp[3], lesson: L ? {text: L.text, board: L.spec, followups: FOLLOW[L.id] || []} : null};
-}
+/* 3. the lessons of a list, at the level being viewed */
 function topicPool(sp){
-  const key = goalListKey(), li = sp.levels.indexOf(state.level);
-  const C = CONTENT[sp.key] && CONTENT[sp.key].topics && CONTENT[sp.key].topics[key];
-  let pool = Array.isArray(C) && C.length ? C
-    : ((key === "read" && READ_GAME[sp.key]) ? READ_GAME[sp.key] : ((TOPICS[sp.key] || {})[state.goal] || [])).map(tupleTopic);
-  return pool.filter(t => !Array.isArray(t.levels) || t.levels.includes(li));
+  const li = sp.levels.indexOf(state.level), C = CONTENT[sp.key] && CONTENT[sp.key].topics && CONTENT[sp.key].topics[state.goal];
+  return (Array.isArray(C) ? C : []).filter(t => !Array.isArray(t.levels) || t.levels.includes(li));
 }
 let topicReq = 0;
 async function customTopics(sp, draw){
-  const key = goalListKey(), cacheKey = `filmroom.topics.${sp.key}.${key}.${state.level}`;
+  const key = state.goal, cacheKey = `filmroom.topics2.${sp.key}.${key}.${state.level}`;
   const cached = lsGet(cacheKey, null);
   if (Array.isArray(cached) && cached.length) return draw(cached);
   const list = $("#topicList"); const my = ++topicReq;
@@ -236,8 +231,8 @@ function openMine(m){
   startLesson(m.title);
   const sp = splitAnswer(m.text);
   $("#lessonBody").innerHTML = md(sp.prose || m.text);
-  const block = parseBlock(sp.json); const board = block && block.board ? buildAny(block.board) : null;
-  if (board) { state.board = board; renderVisual(board); autoPlay(board, 400); } else showEmptyVisual("No diagram for this one.");
+  const block = parseBlock(sp.json); const board = block && block.board ? buildAny(block.board, m.level) : null;
+  if (board) { state.board = board; renderVisual(board); autoPlay(board, 400); } else showEmptyVisual("", false, true);
   state.turns.push({role:"user", content:m.title}, {role:"assistant", content:m.text});
   { const fu = (block && Array.isArray(block.followups) ? block.followups : []).filter(q => typeof q === "string" && q.trim()).slice(0, 3); const cn = chipsFor(fu); if (cn) $("#lessonBody").appendChild(cn); }
 }
@@ -246,9 +241,10 @@ function renderSport(){
   $("#spName").textContent = sp.name; $("#spHook").textContent = sp.custom ? "Added by you. Claude suggests where to start and draws each answer." : sp.hook;
   pickBtns($("#knowSeg"), KNOW.map(k => k.key), state.know, k => KNOW.find(x => x.key === k).title, k => {
     const was = isNewish(); state.know = k; if (k === "kid") state.level = sp.levels[0];
-    if (was !== isNewish() && state.goal === (was ? "basics" : "strategy") && !state.tabs[sp.key]) state.goal = isNewish() ? "basics" : "strategy";
+    if (was !== isNewish() && !state.tabs[sp.key]) state.goal = firstGoal(sp);
     savePrefs(); renderSport(); });
   pickBtns($("#levelSeg"), sp.levels, state.level, o => o, v => { state.level = v; renderSport(); });
+  { const notes = CONTENT[sp.key] && CONTENT[sp.key].levelNotes, n = Array.isArray(notes) && typeof notes[levelIndex()] === "string" ? notes[levelIndex()] : ""; $("#levelNote").textContent = n; $("#levelNote").hidden = !n; }
   const pl = $("#personaLine"); pl.innerHTML = "";
   const pill = (label, opts, cur, fmt, onPick) => {
     const w = document.createElement("label"); w.className = "pill-sel";
@@ -272,8 +268,8 @@ function renderSport(){
     pool.forEach(tp => {
       const row = topicRow(tp.title, tp.desc, () => openTopic(tp));
       const spec = tp.lesson && tp.lesson.board;
-      if (spec) wantThumb(row.art, "t:" + sp.key + ":" + tp.id, sp.key, spec, th => row.meta.textContent = lengthText(th));
-      else { row.b.classList.add("plain"); row.meta.textContent = "Claude draws this one"; }
+      if (spec) wantThumb(row.art, "t:" + sp.key + ":" + tp.id + ":" + linesFor(state.level), sp.key, atLevel(spec), th => row.meta.textContent = lengthText(th));
+      else { row.b.classList.add("plain"); row.meta.textContent = tp.lesson ? "Words only" : "Claude draws this one"; }
       list.appendChild(row.b);
     });
   };
@@ -303,11 +299,19 @@ function lensChips(){
   const k = KNOW.find(x => x.key === state.know);
   $("#lessonLens").innerHTML = ""; [state.lens + " view", state.level].forEach(t => { const s = document.createElement("span"); s.textContent = t; $("#lessonLens").appendChild(s); });
 }
-function buildAny(spec){
+function buildAny(spec, level){
   if (!spec || typeof spec !== "object") return null;
   const sp = SPORT[state.sport];
   if (spec.visual === "body" || !sp.field) { const b = buildBody(spec, state.sport); return b.figures.length ? b : null; }
-  const b = buildBoard(spec, state.sport); return b.players.length ? b : null;
+  const b = buildBoard(atLevel(spec, level), state.sport); return b.players.length ? b : null;
+}
+/* where a starter lesson's rules and numbers come from: the name is shown, the address is only the link */
+function sourcesNode(list){
+  const ok = (Array.isArray(list) ? list : []).filter(x => x && typeof x.name === "string" && x.name.trim() && /^https:\/\//.test(x.url || "")).slice(0, 3);
+  if (!ok.length) return null;
+  const p = document.createElement("p"); p.className = "sources"; p.append(ok.length > 1 ? "Sources: " : "Source: ");
+  ok.forEach((x, i) => { if (i) p.append("; "); const a = document.createElement("a"); a.href = x.url; a.target = "_blank"; a.rel = "noopener"; a.textContent = x.name.trim(); p.appendChild(a); });
+  return p;
 }
 function startLesson(title){
   dropThumbJobs(); state.turns = []; $("#followThread").innerHTML = ""; $("#lessonTitle").textContent = title; lensChips();
@@ -319,16 +323,17 @@ function openTopic(tp){
   if (L && !fits && sampleFn) {
     startLesson(tp.title);
     const b = L.board ? buildAny(L.board) : null; if (b) { state.board = b; renderVisual(b); }
-    askClaude(`Teach me: ${tp.title} (${tp.desc}). ${b ? "Start from the diagram on screen and adapt it for me." : ""}\n\nA reference version written for a regular fan, to adapt (keep what's right, change the depth and angle for me):\n${L.text}`, {main:true, seed: b ? L.board : null});
+    askClaude(`Teach me: ${tp.title} (${tp.desc}). ${b ? "Start from the diagram on screen and adapt it for me." : ""}\n\nA reference version written for a regular fan, to adapt (keep what's right, change the depth and angle for me):\n${L.text}`, {main:true, seed: b ? L.board : null, sources: L.sources});
     return;
   }
   if (L) {
     startLesson(tp.title);
     $("#lessonBody").innerHTML = md(L.text);
     const b = L.board ? buildAny(L.board) : null;
-    if (b) { state.board = b; renderVisual(b); autoPlay(b, 500); } else showEmptyVisual("No diagram for this one.");
+    if (b) { state.board = b; renderVisual(b); autoPlay(b, 500); } else showEmptyVisual("", false, true);
     state.turns.push({role:"user", content:`Teach me: ${tp.title}.`}, {role:"assistant", content: L.text + "\n\n```board\n" + JSON.stringify({board:L.board || null, followups:[]}) + "\n```"});
     const fu = (L.followups || []).filter(q => typeof q === "string").slice(0, 3); { const cn = chipsFor(fu); if (cn) $("#lessonBody").appendChild(cn); }
+    { const sn = sourcesNode(L.sources); if (sn) $("#lessonBody").appendChild(sn); }
     return;
   }
   startLesson(tp.title);
@@ -340,11 +345,4 @@ function openQuestion(q){
   askClaude(q || IMAGE_Q, {main:true, img, save: q || "Reading your frame"});
 }
 const IMAGE_Q = "Read this frame: what's going on, and what should I watch for?";
-const FOLLOW = {
-  cover2:["What changes when the middle linebacker drops deep?","What beats Cover 2 deep?"], shell:["What is Cover 4 (quarters)?","How does a QB read a rotation?"],
-  tackle:["How is a right tackle's job different?","What is a stunt?"], zone:["What is outside zone?","What makes a running back patient?"], refs:["What does the umpire watch?","Who throws the pass interference flag?"],
-  press:["How do teams beat a high press?","What is a press trigger?"], overlap:["What is an underlap?","What does an inverted full-back do?"], offside:["Why isn't it offside from a throw-in?","What is passive offside?"],
-  pnr:["What is hedge coverage?","Why do teams switch instead?"], zone23:["How does a 2-3 zone rotate?","What is a 1-3-1 zone?"], horns:["What is Horns Flare?","Why do teams love Horns?"],
-  golfswing:["What causes a slice?","Why do my hips move first?","What does lag look like?"]
-};
 

@@ -12,6 +12,33 @@
   "Two liberos allowed, slides and back-row attacks, 15 subs a set, and coaches can challenge calls on video.",
   "Only 6 subs a set, the libero never serves, only the receiving team must be in order, two challenges a set."
  ],
+ "tabs": [
+  {
+   "key": "basics",
+   "title": "How the game works",
+   "text": "Rallies, rotations, three touches and scoring."
+  },
+  {
+   "key": "receive",
+   "title": "Serve and receive",
+   "text": "Where teams line up to pass a serve, and where servers aim."
+  },
+  {
+   "key": "attack",
+   "title": "Attack",
+   "text": "Sets, hitters and the plays a setter can call."
+  },
+  {
+   "key": "defense",
+   "title": "Defense",
+   "text": "Blocks and the floor defense behind them."
+  },
+  {
+   "key": "rules",
+   "title": "Rules and officials",
+   "text": "Overlaps, the lines that matter and who watches what."
+  }
+ ],
  "topics": {
   "basics": [
    {
@@ -195,7 +222,7 @@
      },
      "sources": [
       {
-       "name": "FIVB Official Volleyball Rules 2025-2028",
+       "name": "International Official Volleyball Rules 2025-2028",
        "url": "https://www.fivb.com/wp-content/uploads/2025/01/FIVB-Volleyball_Rules2025_2028-EN-v05.pdf"
       }
      ],
@@ -304,11 +331,11 @@
      },
      "sources": [
       {
-       "name": "FIVB Official Volleyball Rules 2025-2028",
+       "name": "International Official Volleyball Rules 2025-2028",
        "url": "https://www.fivb.com/wp-content/uploads/2025/01/FIVB-Volleyball_Rules2025_2028-EN-v05.pdf"
       },
       {
-       "name": "USA Volleyball Indoor Rules 2025-2027",
+       "name": "National club Indoor Rules 2025-2027",
        "url": "https://usavolleyball.org/wp-content/uploads/2025/09/2025-2027-USAV-Abridged-Indoor-Rules-Book_Online-FINAL.pdf"
       }
      ],
@@ -459,7 +486,7 @@
      },
      "sources": [
       {
-       "name": "FIVB Official Volleyball Rules 2025-2028",
+       "name": "International Official Volleyball Rules 2025-2028",
        "url": "https://www.fivb.com/wp-content/uploads/2025/01/FIVB-Volleyball_Rules2025_2028-EN-v05.pdf"
       }
      ],
@@ -670,7 +697,7 @@
      },
      "sources": [
       {
-       "name": "FIVB Official Volleyball Rules 2025-2028",
+       "name": "International Official Volleyball Rules 2025-2028",
        "url": "https://www.fivb.com/wp-content/uploads/2025/01/FIVB-Volleyball_Rules2025_2028-EN-v05.pdf"
       }
      ],
@@ -1039,7 +1066,7 @@
      },
      "sources": [
       {
-       "name": "USA Volleyball: why run a 6-3 or 6-6",
+       "name": "National club: why run a 6-3 or 6-6",
        "url": "https://usavolleyball.org/resource/why-should-i-run-a-6-3-or-6-6/"
       },
       {
@@ -1434,7 +1461,7 @@
      },
      "sources": [
       {
-       "name": "USA Volleyball Indoor Rules 2025-2027",
+       "name": "National club Indoor Rules 2025-2027",
        "url": "https://usavolleyball.org/wp-content/uploads/2025/09/2025-2027-USAV-Abridged-Indoor-Rules-Book_Online-FINAL.pdf"
       },
       {
@@ -1679,7 +1706,7 @@
      },
      "sources": [
       {
-       "name": "NFHS rules comparison: NCAA, NFHS, USAV (2024)",
+       "name": "High school rules comparison: College, High school, National club (2024)",
        "url": "https://assets.nfhs.org/umbraco/media/7213070/2024_rulecomparison_ncaa-nfhs-usav.pdf"
       },
       {
@@ -1901,7 +1928,7 @@
        "url": "https://www.goldmedalsquared.com/post/rotations-breakdown-rotation-3"
       },
       {
-       "name": "Analysis: slide and three-hitter efficiency in NCAA play",
+       "name": "Analysis: slide and three-hitter efficiency in College play",
        "url": "https://smartervolley.substack.com/p/spring-2023-mailbag-part-2"
       }
      ],
@@ -2116,7 +2143,7 @@
      },
      "sources": [
       {
-       "name": "Officials rules comparison: NCAA, NFHS, USAV (2026)",
+       "name": "Officials rules comparison: College, High school, National club (2026)",
        "url": "https://www.whsaa.org/Officials/updates/2026_RuleComparison_NCAA-NFHS-USAV.pdf"
       },
       {
@@ -2290,7 +2317,7 @@
      },
      "sources": [
       {
-       "name": "Study: side-out in NCAA Division I women's volleyball",
+       "name": "Study: side-out in College women's volleyball",
        "url": "https://content.iospress.com/articles/journal-of-sports-analytics/jsa153"
       }
      ],
@@ -2676,11 +2703,11 @@
      },
      "sources": [
       {
-       "name": "Officials rules comparison: NCAA, NFHS, USAV (2026)",
+       "name": "Officials rules comparison: College, High school, National club (2026)",
        "url": "https://www.whsaa.org/Officials/updates/2026_RuleComparison_NCAA-NFHS-USAV.pdf"
       },
       {
-       "name": "NCAA Women's Volleyball Rules 2026 and 2027",
+       "name": "College Women's Volleyball Rules 2026 and 2027",
        "url": "https://ncaaorg.s3.amazonaws.com/championships/sports/volleyball/rules/women/PRWVB_RulesBook.pdf"
       },
       {
@@ -4629,7 +4656,7 @@
      2
     ],
     "lesson": {
-     "text": "The **slide** is a signature play of women's college volleyball. Instead of hitting in front of the setter, the middle [[MB]] runs **behind** the setter [[S]] toward the right sideline and takes off from **one foot**, like a basketball layup, drifting sideways as they hit.\n\nWhy it works: the far middle blocker [[bMB]] has to chase along the net, and a hitter moving sideways is hard to time. Often the blocker arrives late or not at all, and the ball goes into the open middle of the court.\n\nTeams run it most when the opposite is in the back row, so the right side would otherwise be empty. It isn't automatic: in NCAA tournament data the slide scored a little less efficiently than the average attack off the same pass. Its value is that it stretches the block and makes the other hitters' jobs easier.",
+     "text": "The **slide** is a signature play of women's college volleyball. Instead of hitting in front of the setter, the middle [[MB]] runs **behind** the setter [[S]] toward the right sideline and takes off from **one foot**, like a basketball layup, drifting sideways as they hit.\n\nWhy it works: the far middle blocker [[bMB]] has to chase along the net, and a hitter moving sideways is hard to time. Often the blocker arrives late or not at all, and the ball goes into the open middle of the court.\n\nTeams run it most when the opposite is in the back row, so the right side would otherwise be empty. It isn't automatic: in college tournament data the slide scored a little less efficiently than the average attack off the same pass. Its value is that it stretches the block and makes the other hitters' jobs easier.",
      "board": {
       "title": "The slide",
       "a": "serve_receive",
@@ -4780,7 +4807,7 @@
      },
      "sources": [
       {
-       "name": "Analysis: slide and three-hitter efficiency in NCAA play",
+       "name": "Analysis: slide and three-hitter efficiency in College play",
        "url": "https://smartervolley.substack.com/p/spring-2023-mailbag-part-2"
       }
      ],
@@ -4971,7 +4998,7 @@
      },
      "sources": [
       {
-       "name": "Analysis: slide and three-hitter efficiency in NCAA play",
+       "name": "Analysis: slide and three-hitter efficiency in College play",
        "url": "https://smartervolley.substack.com/p/spring-2023-mailbag-part-2"
       }
      ],
@@ -5185,7 +5212,7 @@
      },
      "sources": [
       {
-       "name": "Study: side-out in NCAA Division I women's volleyball",
+       "name": "Study: side-out in College women's volleyball",
        "url": "https://content.iospress.com/articles/journal-of-sports-analytics/jsa153"
       }
      ],
@@ -6271,7 +6298,7 @@
      },
      "sources": [
       {
-       "name": "USA Volleyball Indoor Rules 2025-2027",
+       "name": "National club Indoor Rules 2025-2027",
        "url": "https://usavolleyball.org/wp-content/uploads/2025/09/2025-2027-USAV-Abridged-Indoor-Rules-Book_Online-FINAL.pdf"
       }
      ],
@@ -7651,7 +7678,7 @@
      },
      "sources": [
       {
-       "name": "Study: swing vs. traditional blocking in NCAA Division I women's players",
+       "name": "Study: swing vs. traditional blocking in College women's players",
        "url": "https://www.jssm.org/jssm-13-78.xml-Fulltext"
       }
      ],
@@ -8059,7 +8086,7 @@
      3
     ],
     "lesson": {
-     "text": "Since 2025, the FIVB rules no longer make the **serving team** stand in rotation order. Only the receiving team is checked. So serving teams line up for the defense they're about to play, before the ball is even hit.\n\nHere the setter [[S]] is in the front row, but already stands at **right front**, the setter's blocking spot, instead of starting on the left and running across. The outside [[OH]] starts on the left and the middle [[MB]] in the middle. In the back row, [[L]] and [[OH2]] are already in their digging spots.\n\nThe difference is a step or two, but it matters against the fastest offenses: the first attack after the serve can come less than two seconds after the pass. Under the old rule, the serving team also had to stand in rotation order and could only switch to these spots after the serve was hit.",
+     "text": "Since 2025, the international rules no longer make the **serving team** stand in rotation order. Only the receiving team is checked. So serving teams line up for the defense they're about to play, before the ball is even hit.\n\nHere the setter [[S]] is in the front row, but already stands at **right front**, the setter's blocking spot, instead of starting on the left and running across. The outside [[OH]] starts on the left and the middle [[MB]] in the middle. In the back row, [[L]] and [[OH2]] are already in their digging spots.\n\nThe difference is a step or two, but it matters against the fastest offenses: the first attack after the serve can come less than two seconds after the pass. Under the old rule, the serving team also had to stand in rotation order and could only switch to these spots after the serve was hit.",
      "board": {
       "title": "Already in defense",
       "b": "serve_receive",
@@ -8199,7 +8226,7 @@
      },
      "sources": [
       {
-       "name": "FIVB Official Volleyball Rules 2025-2028",
+       "name": "International Official Volleyball Rules 2025-2028",
        "url": "https://www.fivb.com/wp-content/uploads/2025/01/FIVB-Volleyball_Rules2025_2028-EN-v05.pdf"
       }
      ],
@@ -8407,15 +8434,15 @@
      },
      "sources": [
       {
-       "name": "USA Volleyball Indoor Rules 2025-2027",
+       "name": "National club Indoor Rules 2025-2027",
        "url": "https://usavolleyball.org/wp-content/uploads/2025/09/2025-2027-USAV-Abridged-Indoor-Rules-Book_Online-FINAL.pdf"
       },
       {
-       "name": "NCAA Women's Volleyball Rules 2026 and 2027",
+       "name": "College Women's Volleyball Rules 2026 and 2027",
        "url": "https://ncaaorg.s3.amazonaws.com/championships/sports/volleyball/rules/women/PRWVB_RulesBook.pdf"
       },
       {
-       "name": "NCAA Men's Volleyball rules modifications 2026-27",
+       "name": "College Men's Volleyball rules modifications 2026-27",
        "url": "https://ncaaorg.s3.amazonaws.com/championships/sports/volleyball/rules/men/2026-27PRMVB_RulesModifications.pdf"
       }
      ],
@@ -8577,15 +8604,15 @@
      },
      "sources": [
       {
-       "name": "FIVB Official Volleyball Rules 2025-2028",
+       "name": "International Official Volleyball Rules 2025-2028",
        "url": "https://www.fivb.com/wp-content/uploads/2025/01/FIVB-Volleyball_Rules2025_2028-EN-v05.pdf"
       },
       {
-       "name": "USA Volleyball Indoor Rules 2025-2027",
+       "name": "National club Indoor Rules 2025-2027",
        "url": "https://usavolleyball.org/wp-content/uploads/2025/09/2025-2027-USAV-Abridged-Indoor-Rules-Book_Online-FINAL.pdf"
       },
       {
-       "name": "NCAA Women's Volleyball Rules 2026 and 2027",
+       "name": "College Women's Volleyball Rules 2026 and 2027",
        "url": "https://ncaaorg.s3.amazonaws.com/championships/sports/volleyball/rules/women/PRWVB_RulesBook.pdf"
       }
      ],
@@ -8734,15 +8761,15 @@
      },
      "sources": [
       {
-       "name": "NCAA Women's Volleyball Rules 2026 and 2027",
+       "name": "College Women's Volleyball Rules 2026 and 2027",
        "url": "https://ncaaorg.s3.amazonaws.com/championships/sports/volleyball/rules/women/PRWVB_RulesBook.pdf"
       },
       {
-       "name": "NFHS: libero rules adjusted for 2026-27",
+       "name": "High school: libero rules adjusted for 2026-27",
        "url": "https://nfhs.org/stories/libero-rules-adjusted-in-high-school-volleyball"
       },
       {
-       "name": "USA Volleyball Indoor Rules 2025-2027",
+       "name": "National club Indoor Rules 2025-2027",
        "url": "https://usavolleyball.org/wp-content/uploads/2025/09/2025-2027-USAV-Abridged-Indoor-Rules-Book_Online-FINAL.pdf"
       }
      ],
@@ -8916,11 +8943,11 @@
      },
      "sources": [
       {
-       "name": "USA Volleyball Girls Championship Manual 2026-27",
+       "name": "National club Girls Championship Manual 2026-27",
        "url": "https://usavolleyball.org/wp-content/uploads/2026/11/2026-2027-USAV-Girls-Championship-Manual.pdf"
       },
       {
-       "name": "USA Volleyball Indoor Rules 2025-2027",
+       "name": "National club Indoor Rules 2025-2027",
        "url": "https://usavolleyball.org/wp-content/uploads/2025/09/2025-2027-USAV-Abridged-Indoor-Rules-Book_Online-FINAL.pdf"
       }
      ],
@@ -8943,11 +8970,11 @@
      "board": null,
      "sources": [
       {
-       "name": "USA Volleyball Indoor Rules 2025-2027",
+       "name": "National club Indoor Rules 2025-2027",
        "url": "https://usavolleyball.org/wp-content/uploads/2025/09/2025-2027-USAV-Abridged-Indoor-Rules-Book_Online-FINAL.pdf"
       },
       {
-       "name": "USA Volleyball Simplified Youth Rules",
+       "name": "National club Simplified Youth Rules",
        "url": "https://usavolleyball.org/resource/simplified-youth-rules/"
       }
      ],
@@ -9129,15 +9156,15 @@
      },
      "sources": [
       {
-       "name": "Officials rules comparison: NCAA, NFHS, USAV (2026)",
+       "name": "Officials rules comparison: College, High school, National club (2026)",
        "url": "https://www.whsaa.org/Officials/updates/2026_RuleComparison_NCAA-NFHS-USAV.pdf"
       },
       {
-       "name": "NFHS Volleyball Rules 2025-26 (rules poster)",
+       "name": "High school Volleyball Rules 2025-26 (rules poster)",
        "url": "https://assets.nfhs.org/umbraco/media/7213814/2025-26-volleyball-rules-poster-11x17.pdf"
       },
       {
-       "name": "NFHS: libero rules adjusted for 2026-27",
+       "name": "High school: libero rules adjusted for 2026-27",
        "url": "https://nfhs.org/stories/libero-rules-adjusted-in-high-school-volleyball"
       }
      ],
@@ -9156,7 +9183,7 @@
      2
     ],
     "lesson": {
-     "text": "Where a school or conference uses it, NCAA women's volleyball has a **challenge review**. Only the team that lost the rally may challenge, and the coach signals right away, before the next serve.\n\n- **How many:** two per match. A challenge that wins is kept, and teams get one more chance in the fifth set.\n- **What can be reviewed:** ball in or out, a touch off the block or a player, net and antenna contact, the server's foot fault, a back-row player's take-off, the libero's set in front of the line, and from 2026-27 a foot fully across the centerline.\n- **What can't:** judgment calls on ball handling, like a lift or a double.\n\nHere a spike lands right on the line in the far corner. The line judge [[LJ1]] calls it out, the coach challenges, and the replay shows the ball touching the line: in. Any part of the ball on the line counts.",
+     "text": "Where a school or conference uses it, college women's volleyball has a **challenge review**. Only the team that lost the rally may challenge, and the coach signals right away, before the next serve.\n\n- **How many:** two per match. A challenge that wins is kept, and teams get one more chance in the fifth set.\n- **What can be reviewed:** ball in or out, a touch off the block or a player, net and antenna contact, the server's foot fault, a back-row player's take-off, the libero's set in front of the line, and from 2026-27 a foot fully across the centerline.\n- **What can't:** judgment calls on ball handling, like a lift or a double.\n\nHere a spike lands right on the line in the far corner. The line judge [[LJ1]] calls it out, the coach challenges, and the replay shows the ball touching the line: in. Any part of the ball on the line counts.",
      "board": {
       "title": "In or out? Go to the video",
       "b": "base_defense",
@@ -9320,11 +9347,11 @@
      },
      "sources": [
       {
-       "name": "NCAA Women's Volleyball Challenge Review Manual",
+       "name": "College Women's Volleyball Challenge Review Manual",
        "url": "https://ncaaorg.s3.amazonaws.com/championships/sports/volleyball/rules/women/2025-26PRWVB_CRS-Manual.pdf"
       },
       {
-       "name": "NCAA Women's Volleyball 2026-27 rule changes",
+       "name": "College Women's Volleyball 2026-27 rule changes",
        "url": "https://ncaaorg.s3.amazonaws.com/championships/sports/volleyball/rules/women/2026-27PRWVB_D1RulesChanges.pdf"
       }
      ],
@@ -9343,7 +9370,7 @@
      3
     ],
     "lesson": {
-     "text": "Under the FIVB rules for 2025-2028, the overlap rule applies to **one team only**. When the serve is hit, the **receiving team** must stand in rotation order: each front-row player closer to the net than the back-row player behind them, and each row in left-to-right order with neighbors. The **serving team** may stand anywhere on its own court.\n\nHere the near team receives. The setter [[S]] is in the back row but tucks in behind [[MB]], closer to the net than [[OH]]. That's legal, because only neighbors are compared. Once the serve is hit, both teams may move freely.\n\nThe FIVB has kept testing when exactly receivers are judged. In 2026 test events, receivers had to be in order when the referee whistled for the serve and could move as soon as the server began the service.",
+     "text": "Under the international rules for 2025-2028, the overlap rule applies to **one team only**. When the serve is hit, the **receiving team** must stand in rotation order: each front-row player closer to the net than the back-row player behind them, and each row in left-to-right order with neighbors. The **serving team** may stand anywhere on its own court.\n\nHere the near team receives. The setter [[S]] is in the back row but tucks in behind [[MB]], closer to the net than [[OH]]. That's legal, because only neighbors are compared. Once the serve is hit, both teams may move freely.\n\nThe international federation has kept testing when exactly receivers are judged. In 2026 test events, receivers had to be in order when the referee whistled for the serve and could move as soon as the server began the service.",
      "board": {
       "title": "Receivers in order, servers free",
       "b": "base_defense",
@@ -9530,15 +9557,15 @@
      },
      "sources": [
       {
-       "name": "FIVB Official Volleyball Rules 2025-2028",
+       "name": "International Official Volleyball Rules 2025-2028",
        "url": "https://www.fivb.com/wp-content/uploads/2025/01/FIVB-Volleyball_Rules2025_2028-EN-v05.pdf"
       },
       {
-       "name": "FIVB: rule tests for 2026 competitions",
+       "name": "International: rule tests for 2026 competitions",
        "url": "https://www.fivb.com/fivb-board-of-administration-approves-rule-tests-for-2026-competitions/"
       },
       {
-       "name": "FIVB Refereeing Guidelines and Instructions 2025",
+       "name": "International Refereeing Guidelines and Instructions 2025",
        "url": "https://inside.cev.eu/media/bm4jik3r/new-guidelines-instructions-2025.pdf"
       }
      ],
@@ -9679,7 +9706,7 @@
      },
      "sources": [
       {
-       "name": "FIVB Official Volleyball Rules 2025-2028",
+       "name": "International Official Volleyball Rules 2025-2028",
        "url": "https://www.fivb.com/wp-content/uploads/2025/01/FIVB-Volleyball_Rules2025_2028-EN-v05.pdf"
       }
      ],
@@ -9885,11 +9912,11 @@
      },
      "sources": [
       {
-       "name": "FIVB Official Volleyball Rules 2025-2028",
+       "name": "International Official Volleyball Rules 2025-2028",
        "url": "https://www.fivb.com/wp-content/uploads/2025/01/FIVB-Volleyball_Rules2025_2028-EN-v05.pdf"
       },
       {
-       "name": "FIVB Video Challenge System Regulations 2026",
+       "name": "International Video Challenge System Regulations 2026",
        "url": "https://inside.cev.eu/media/xkre2nzd/vcs-regs-2026-5.pdf"
       }
      ],
