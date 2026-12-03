@@ -4,6 +4,7 @@ function buildBoard(spec, sportKey){
   const F = FIELDS[sportKey];
   const b = { visual:"field", sport:sportKey, title:str(spec.title,60) || "Diagram", players:[], zones:[], notes:[], steps:[], focus:[],
     view:F.view.slice(), xr:F.x.slice(), los:35, ltg:10, ball:null, spec };
+  if (F.setup) F.setup(b, spec);   /* a sport whose field changes with the board (the pool) sets its own frame */
   const map = new Map();
   const put = (p, team) => { if (map.size >= 40) return; map.set(p.id, {id:p.id, label:p.label, team, x:p.x, y:p.y}); };
   const aList = (typeof spec.a === "string" && F.a[spec.a]) || [];

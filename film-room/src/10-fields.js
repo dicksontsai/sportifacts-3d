@@ -128,6 +128,47 @@ const FIELDS = {
 };
 FIELDS.rugby.coords = "Meters. x runs across from the attacking team's left touchline (0) to the right (70). Team a attacks up the screen toward the try line at y 100 (dead-ball line at 110); their own try line is y 0. 22 m lines at y 22 and 78, halfway 50, 10 m lines at 40 and 60. Team a = attack (ids are jersey numbers), team b = defense (ids are b + number).";
 
+/* Swimming: the pool from above, drawn lengthwise so a 50 m pool fills a wide board. The pool differs by level, so a board
+   names one ("pool"), or its "level" picks it. x is the distance from the start wall in the pool's own unit (yards or
+   meters); every lane is 2.5 units wide. */
+const POOLS = {
+  "25y6":{len:25, first:1, n:6, flags:5, m15:16.4},
+  "25y8":{len:25, first:1, n:8, flags:5, m15:16.4},
+  "25m8":{len:25, first:1, n:8, flags:5, m15:15},
+  "50m":{len:50, first:0, n:10, flags:5, m15:15}
+};
+const POOL_BY_LEVEL = ["25y6","25y8","50m"];
+const poolOf = spec => POOLS[spec && spec.pool] ? spec.pool : (spec && POOL_BY_LEVEL[spec.level]) || "25y8";
+/* swimmers race left to right, so lane 1 (lane 0 in the 50 m pool), on their right as they face the course, is at the bottom */
+const laneY = (pool, lane) => 2.5 * (lane - pool.first - (pool.n - 1) / 2);
+const poolRow = (key, lanes, pre, x) => P(lanes.map(k => [pre + k, String(k), x, laneY(POOLS[key], k)]));
+FIELDS.swimming = {
+  unit:"pool units", r:1.0, lw:0.2, x:[-7,54], view:[-13.5,13.5], flip:true, yLim:[-16.5,16.5], minView:8, surface:"dark", surround:"#56646B",
+  teamName:{a:"Swimmer (team A)", b:"Swimmer (team B)", ref:"Official"},
+  a:{
+    heat_6:poolRow("25y6",[1,2,3,4,5,6],"L",-0.95), heat_8:poolRow("25y8",[1,2,3,4,5,6,7,8],"L",-0.95), heat_10:poolRow("50m",[0,1,2,3,4,5,6,7,8,9],"L",-0.95),
+    odd_6:poolRow("25y6",[1,3,5],"A",-0.95), even_6:poolRow("25y6",[2,4,6],"A",-0.95), odd_8:poolRow("25y8",[1,3,5,7],"A",-0.95), even_8:poolRow("25y8",[2,4,6,8],"A",-0.95)
+  },
+  b:{
+    odd_6:poolRow("25y6",[1,3,5],"B",-0.95), even_6:poolRow("25y6",[2,4,6],"B",-0.95), odd_8:poolRow("25y8",[1,3,5,7],"B",-0.95), even_8:poolRow("25y8",[2,4,6,8],"B",-0.95)
+  },
+  refs:null, ball:null,
+  /* the frame follows the pool: all its lanes with the deck beside them, and its whole length unless "span" asks for a stretch */
+  setup(b, spec){
+    const key = poolOf(spec), p = POOLS[key], w = p.n * 1.25 + 3.5; b.pool = key; b.view = [-w, w]; b.xr = [-6.5, p.len + 3.5];
+    if (Array.isArray(spec.span) && spec.span.length === 2) {
+      let lo = clamp(num(spec.span[0], -6.5), -7, p.len + 4), hi = clamp(num(spec.span[1], p.len + 3.5), -7, p.len + 4);
+      if (hi < lo) [lo, hi] = [hi, lo];
+      if (hi - lo < 10) { const m = clamp((lo + hi) / 2, -0.5, p.len - 1); lo = m - 5; hi = m + 5; }
+      b.xr = [lo, hi];
+    }
+  },
+  legend:[["solid","swimming on the surface"],["dash","underwater"]],
+  use:"Use a FIELD diagram (the pool from above) when the point is where swimmers are: lanes and seeding, who is ahead at a wall or a mark, relay order and takeovers, the 15 m mark, the flags, where officials stand, team points in a race. Use a BODY diagram for one swimmer's stroke, start, turn or finish. Never draw stroke mechanics on the pool.",
+  pace:"Time is schematic: a swimmer may cover up to a full length of the pool in one step (use dur 3 to 6 for a length). Keep each swimmer in the middle of their own lane (constant y). Kind \"route\" draws swimming on the surface, \"drop\" draws the underwater part after a start or a turn.",
+  coords:"The pool from above, drawn lengthwise: swimmers start at the left wall and race toward the right. Set \"pool\": \"25y6\" (25 yards, 6 lanes: a typical high school pool), \"25y8\" (25 yards, 8 lanes: college and championship high school meets), \"25m8\" (25 m, 8 lanes) or \"50m\" (50 m, 10 lanes numbered 0 to 9, of which 1 to 8 are raced: Olympic). x is the distance from the start wall in the pool's own unit: start wall x 0, far wall x 25 (or 50). Backstroke flags cross the pool 5 units from each wall. The 15 m marks are at x 16.4 and 8.6 in a yards pool (15 m from each wall), x 15 and 10 in the 25 m pool, x 15 and 35 in the 50 m pool. y: every lane is 2.5 wide, the pool is centred on y 0, and lane numbers rise up the screen (lane 1 is nearest the bottom, on the swimmers' right). Lane centres: 8 lanes (and lanes 1-8 of the 50 m pool) 1: -8.75, 2: -6.25, 3: -3.75, 4: -1.25, 5: 1.25, 6: 3.75, 7: 6.25, 8: 8.75; 50 m pool lane 0: -11.25 and lane 9: 11.25; 6 lanes 1: -6.25, 2: -3.75, 3: -1.25, 4: 1.25, 5: 3.75, 6: 6.25. A swimmer on the starting block stands at x -0.95; relay team-mates waiting behind the block at x -3.1 and -5.2; a swimmer in the water at the start wall (backstroke start, or touching) at x 1; at the far wall x 24 (or 49). The deck is 3.5 wide along each side and beyond the far wall, and 6 deep behind the blocks: put officials there as players with \"team\":\"ref\" (starter at the side near x 3, stroke judges walking the sides, turn judges beyond the far wall, relay takeoff judges beside the blocks). Use teams a and b for two schools in alternate lanes, or team a for the swimmer to follow and team b for rivals. Presets heat_8 and the odd_8/even_8 sets fit the 25y8, 25m8 and 50m pools; heat_6, odd_6 and even_6 fit 25y6; heat_10 fits 50m. To show one stretch of the pool set \"span\": [xMin, xMax] (the start end is [-6.5, 18]); \"view\" zooms on lanes instead. There is no ball."
+};
+
 const KINDS = ["route","run","block","drop","motion","dribble","screen","rush","cut"];
 const ARROW_KINDS = {route:"arr",run:"arr",drop:"arr",motion:"arr",dribble:"arr",rush:"arr",cut:"arr",block:"tee",screen:"tee"};
 

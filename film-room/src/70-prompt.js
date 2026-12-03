@@ -56,12 +56,12 @@ FIELD diagram (top-down, for positions, plays, tactics and officials):
 - "steps": 1-4 phases. Each {"caption" (≤90 chars), "dur" seconds (default 2.2), "moves":[{"id","path":[[x,y],...] (1-4 waypoints from the player's current spot),"kind","delay"?}], "ball":{"to": id,"at":0-0.9} or {"x","y","at"}}. kinds: route, cut, run, rush, block, screen, drop, motion, dribble. "step"/"until" are 1-based.
 Coordinates (${Fd.unit}): ${Fd.coords}
 ${presetText(st.sport)}
-Keep it realistic: players cover about ${st.sport === "basketball" ? "12-18 feet" : Fd.unit === "feet" ? "25-45 feet" : Fd.unit === "meters" ? (st.sport === "volleyball" || st.sport === "tennis" ? "4-8 meters" : "10-15 meters") : "10-15 yards"} in a 2-second step. Tokens are about ${Math.round(Fd.r*20)/10} ${Fd.unit} across; keep opponents that far apart unless in contact. Mirror real alignments.
+Keep it realistic: ${Fd.pace || `players cover about ${st.sport === "basketball" ? "12-18 feet" : Fd.unit === "feet" ? "25-45 feet" : Fd.unit === "meters" ? (st.sport === "volleyball" || st.sport === "tennis" ? "4-8 meters" : "10-15 meters") : "10-15 yards"} in a 2-second step.`} Tokens are about ${Math.round(Fd.r*20)/10} ${Fd.unit} across; keep opponents that far apart unless in contact. Mirror real alignments.
 `;
   }
   s += `
 ${BODY_DOC}
-${sp.field ? "Use a FIELD diagram for positions, plays and officials, and a BODY diagram for technique." : "This sport has no field diagram: use a BODY diagram, or null."}
+${sp.field ? FIELDS[st.sport].use || "Use a FIELD diagram for positions, plays and officials, and a BODY diagram for technique." : "This sport has no field diagram: use a BODY diagram, or null."}
 
 The viewer's message includes the diagram currently on screen as JSON. When the follow-up is about it, build on it instead of starting over.
 If an image is attached, it's a frame from a broadcast or phone video: say what you can see, what one frame can't tell you, and rebuild it as a diagram as faithfully as you can.`;

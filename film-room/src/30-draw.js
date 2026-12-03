@@ -144,5 +144,46 @@ function drawRugby(g, b){
   [5,15,55,65].forEach(x => line(g,x,0,x,100,{...L,"stroke-opacity":0.35,"stroke-dasharray":"0.8 4"}));
   [0,100].forEach(y => { line(g,32.2,y,37.8,y,{stroke:"#F5F2E7","stroke-width":0.5}); circ(g,32.2,y,0.5,{fill:"#F5F2E7"}); circ(g,37.8,y,0.5,{fill:"#F5F2E7"}); });
 }
-const DRAW = {football:drawFootball, soccer:drawSoccer, basketball:drawBasketball, baseball:drawBaseball, hockey:drawHockey, volleyball:drawVolleyball, tennis:drawTennis, rugby:drawRugby};
+function drawPool(g, b){
+  const p = POOLS[b.pool] || POOLS["25y8"], W = p.n * 1.25, L = p.len, [y0,y1] = b.view, XR = b.xr || F.x;
+  rectW(g, XR[0]-2, y0-2, XR[1]+2, y1+2, {fill:"#56646B"});
+  rectW(g, -0.4, -W-0.4, L+0.4, W+0.4, {fill:"#D9DEDC"});
+  rectW(g, 0, -W, L, W, {fill:"#1B74A6"});
+  const lanes = []; for (let i = 0; i < p.n; i++) lanes.push({n:p.first + i, y:laneY(p, p.first + i)});
+  /* the 50 m pool races lanes 1 to 8: the two outside lanes are left empty */
+  if (p.n === 10) { rectW(g, 0, -W, L, -W+2.5, {fill:"#0E2E44","fill-opacity":0.25}); rectW(g, 0, W-2.5, L, W, {fill:"#0E2E44","fill-opacity":0.25}); }
+  const floor = {stroke:"#0C3F63","stroke-opacity":0.5,"stroke-width":0.28};
+  lanes.forEach(l => { line(g, 2, l.y, L-2, l.y, floor); line(g, 2, l.y-0.5, 2, l.y+0.5, floor); line(g, L-2, l.y-0.5, L-2, l.y+0.5, floor); });
+  /* 15 m from each wall: the limit for swimming underwater */
+  const marks = [p.m15, L - p.m15], mid = L === 50 ? [25] : [];
+  marks.forEach(x => line(g, x, -W, x, W, {stroke:"#FFD34A","stroke-opacity":0.8,"stroke-width":0.12,"stroke-dasharray":"0.5 0.4"}));
+  /* lane ropes: red for the last 5 from each wall, a yellow float at each 15 m mark */
+  const rope = {"stroke-width":0.18,"stroke-dasharray":"0.34 0.16"};
+  for (let i = 1; i < p.n; i++) {
+    const y = -W + 2.5*i;
+    line(g, 5, y, L-5, y, {stroke:"#F2F5F3","stroke-opacity":0.8, ...rope});
+    line(g, 0, y, 5, y, {stroke:"#E86A55", ...rope}); line(g, L-5, y, L, y, {stroke:"#E86A55", ...rope});
+    marks.concat(mid).forEach(x => circ(g, x, y, 0.22, {fill:"#FFD34A"}));
+  }
+  /* backstroke flags: a line of pennants over the pool */
+  [p.flags, L - p.flags].forEach(x => {
+    line(g, x, -W-0.9, x, W+0.9, {stroke:"#F2F5F3","stroke-width":0.07});
+    circ(g, x, -W-0.9, 0.16, {fill:"#2A3338"}); circ(g, x, W+0.9, 0.16, {fill:"#2A3338"});
+    for (let k = 0, y = -W + 0.3; y < W - 0.3; y += 0.62, k++) { const [ax,ay] = T(x, y), [bx,by] = T(x, y+0.44); el("polygon",{points:`${r2(ax)},${r2(ay)} ${r2(bx)},${r2(by)} ${r2(ax+0.46)},${r2((ay+by)/2)}`, fill: k % 2 ? "#F2F5F3" : "#E0523F", "fill-opacity":0.92}, g); }
+  });
+  /* walls, touchpads, blocks and lane numbers */
+  rectW(g, 0, -W, L, W, {fill:"none", stroke:"#F2F5F3","stroke-width":0.14});
+  const font = {"font-family":"Barlow Condensed, Arial Narrow, sans-serif","font-weight":600,"text-anchor":"middle","dominant-baseline":"central"};
+  lanes.forEach(l => {
+    rectW(g, 0, l.y-1.0, 0.16, l.y+1.0, {fill:"#FFD34A"}); rectW(g, L-0.16, l.y-1.0, L, l.y+1.0, {fill:"#FFD34A"});
+    rectW(g, -1.5, l.y-0.62, -0.42, l.y+0.62, {fill:"#EEF1EF", stroke:"#2A3338","stroke-width":0.08, rx:0.12});
+    const [sx,sy] = T(-0.96, l.y), [tx,ty] = T(L + 1.2, l.y);
+    el("text",{x:sx, y:sy, "font-size":0.8, fill:"#2A3338", ...font}, g).textContent = String(l.n);
+    el("text",{x:tx, y:ty, "font-size":1.0, fill:"#F2F5F3","fill-opacity":0.9, ...font}, g).textContent = String(l.n);
+  });
+  /* what the lines are, on the deck */
+  const tag = (x, t) => { const [sx,sy] = T(x, -W - 1.75); el("text",{x:sx, y:sy, "font-size":0.78, fill:"#F2F5F3","fill-opacity":0.92,"letter-spacing":0.04, ...font}, g).textContent = t; };
+  marks.forEach(x => tag(x, "15 M")); [p.flags, L - p.flags].forEach(x => tag(x, "FLAGS")); mid.forEach(x => tag(x, "25 M"));
+}
+const DRAW = {football:drawFootball, soccer:drawSoccer, basketball:drawBasketball, baseball:drawBaseball, hockey:drawHockey, volleyball:drawVolleyball, tennis:drawTennis, rugby:drawRugby, swimming:drawPool};
 
