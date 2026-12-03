@@ -130,6 +130,8 @@ a.exp small{color:var(--click);font-weight:600}
 .know[aria-pressed="true"]{background:var(--click-soft);border-color:var(--click)}
 .chat-for{margin:0;font-size:13.5px;line-height:1.35;color:var(--muted)}
 .chat-for a{font-weight:600;color:var(--click);text-decoration:underline;text-underline-offset:2px}
+/* links inside a line of text get a taller place to tap without moving the line */
+.chat-for a,.sources a{padding-block:9px}
 .tabs{display:flex;gap:4px;border-bottom:1px solid var(--line);overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
 .tabs::-webkit-scrollbar{display:none}
 .tab{border:0;background:none;padding:10px 12px 11px;font-weight:600;font-size:15.5px;color:var(--muted);white-space:nowrap;border-bottom:3px solid transparent;margin-bottom:-1px;min-height:44px;flex:none}
