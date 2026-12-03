@@ -62,15 +62,35 @@ Level-only share of the regular-viewer lists: Club 14 of 15, College 11 of 14, P
 
 None. Every lesson has a diagram.
 
+## Second pass: rulebook check (3 December 2026)
+
+Every rule and number in the lessons was reread against the current rulebooks. Changes made:
+
+- `college_line_calls`: overrule penalties follow the 2026-27 college rulebook (first a warning, second a point, then point, game, match). The "Are you sure?" query applies when no official is at the court.
+- `college_partner_box`: penalty added (a warning first, then the point penalty system).
+- `club_format`: the match tiebreak is first to 10, ahead by two.
+- `serve_plus_one`: the share of points ending within four shots is given as a range (over half in a study of three majors, about 70% in the single-event count), with the study added as a source.
+- `pro_return_depth`: retitled; ball tracking puts most first-serve returns within 2 m of the baseline, with 4 m the deep end, mostly on clay. Tracking study added as a source.
+- All college lessons now cite the 2026-27 college rulebook. Coach positions, no service lets, the receiver's choice on a deciding point and partner disagreement read the same in it.
+- Club lessons cite the 2026 edition of the national handbook. The Code's paragraph numbers and titles match its contents page, and its change summary lists no changes to The Code.
+
+Confirmed but not yet in a lesson:
+
+- Pro tour: men's tour doubles uses no-ad scoring and a 10-point match tiebreak at one set all. Doubles at the majors is best of three sets with a 10-point tiebreak at 6-6 in the final set, and no no-ad.
+- Pro tour: the serve clock allows 25 seconds from the ball going out of play to the next serve being struck. First violation is a warning; after that the server gets a fault and the receiver a point penalty.
+- Pro tour: with line umpires on clay, only a player may ask for a mark inspection, on a point-ending shot or after stopping play; the chair umpire goes down only if unable to rule from the chair; an unreadable mark leaves the call standing. Where clay events use electronic calling there are no mark inspections.
+- Pro tour: coaching from the coach's seat is allowed between points, in a few words, never during a point.
+- College: players may not call foot faults on an opponent; only an official can. Once a dual match is decided in the regular season, matches in the first or second set play a 10-point tiebreak in place of a third set. At the national championships play stops at four points.
+- Club: ball rolling in from the next court: any affected player may call a let at once, and the whole point is replayed from a first serve.
+
 ## Unconfirmed (left out of the lessons)
 
 - Club: the share of points ending on errors vs winners, double-fault rates and net-play rates at league level. Only rally length and unreturned serves were found.
-- Club: the length of the national body League match tiebreak (the regulations say "match tiebreak"; the international body allows 7 or 10). The lesson says only "a single long match tiebreak".
-- Club: The Code's serve-call and foot-fault items were read from a 2021 reprint; the 2025 Friend at Court is cited but its Code section was not read line by line.
+- Club: whether the alternative change of ends in a tiebreak (after the first point, then every four) is required at national league championships. Some regional sections require it.
 - College: measured formation use (I-formation, Australian, serve-and-volley rates) and playing style. Lessons describe the options without numbers.
-- College: the penalty for the receiver's partner standing in the receiver's box (rule found, penalty not checked).
-- Pro tour: no-ad scoring in regular tour doubles, doubles formats at the majors, the full split of a 9-person line crew, and when the shot clock starts.
-- Pro tour: The pro tour/the pro tour coaching rules beyond the international body framework and the majors' coaches' seats.
+- Pro tour: the women's tour rulebook was not read: its doubles format, electronic calling requirement and coaching rule are unchecked.
+- Pro tour: the number of line umpires in a full crew (it appears only in a diagram; reduced crews of 7, 6 and 5 are defined) and the exact moment the serve clock starts.
+- Pro tour: `pro_officials` cites the 2023 officials' procedures; a 2026 edition exists and its seating distances were not rechecked.
 - Technique: club and college serve speeds, contact height, split-step landing angles, volley contact distance.
 - Sources from coaching sites (no man's land, recovery position, lob coverage, doubles strategy) are general coaching guidance, not level-specific measurement.
 
