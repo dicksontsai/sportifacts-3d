@@ -30,7 +30,11 @@
         <div class="own-grid">
           <button class="own-card" id="ownDescribe" type="button" aria-expanded="false" aria-controls="ownForm"><small>Build with Claude</small><b>Describe a play, get it drawn</b><span>Claude places every player and times every step.</span></button>
           <button class="own-card" id="ownFrame" type="button" aria-controls="ownForm"><small>From your video</small><b>Read a moment from a clip</b><span>Pick one frame of a video, or a screenshot. Claude reads it and draws what is happening.</span></button>
+          <button class="own-card" id="ownMake" type="button" aria-expanded="false" aria-controls="makeForm"><small>Build it yourself</small><b>Make your own lesson</b><span>Place the players, draw their moves and write the words. Claude can help if you want.</span></button>
         </div>
+        <form class="own-form" id="makeForm" autocomplete="off" hidden>
+          <div class="own-row"><span class="seg-label" id="makeSportLbl">Sport</span><label class="pill-sel"><select id="makeSport" aria-labelledby="makeSportLbl"></select></label><button type="submit" class="mk-go">Start building</button></div>
+        </form>
         <form class="own-form" id="ownForm" autocomplete="off" hidden>
           <div class="own-row"><span class="seg-label" id="ownSportLbl">Sport</span><label class="pill-sel"><select id="ownSport" aria-labelledby="ownSportLbl"></select></label></div>
           <div class="attach-preview attachPreview" hidden></div>
@@ -62,6 +66,10 @@
           <div class="attach-preview attachPreview" hidden></div>
           <div class="hint availHint"></div>
         </div>
+        <div class="q-block" id="makeBlock" hidden>
+          <h2>Or make your own lesson</h2>
+          <button class="own-card" id="makeOpen" type="button"><small>Build it yourself</small><b>Place the players and draw the play</b><span>Drag players on the board, add steps and captions, and write the words. Claude can help if you want.</span></button>
+        </div>
         <div class="more" id="moreBlock" hidden></div>
       </div>
     </div>
@@ -71,7 +79,7 @@
   <section class="screen" id="scrLesson" hidden>
     <div class="lesson">
       <div class="film">
-        <div class="film-head"><h3 id="visualTitle"></h3><button class="keybtn" id="keyBtn" type="button" aria-expanded="false">Key</button></div>
+        <div class="film-head"><h3 id="visualTitle"></h3><button class="keybtn" id="copyBtn" type="button" hidden>Edit a copy</button><button class="keybtn" id="keyBtn" type="button" aria-expanded="false">Key</button></div>
         <div class="board-area" id="boardArea">
           <div class="board dark" id="board"><svg id="svg" role="img" aria-label="Diagram"></svg></div>
           <div class="caption" aria-live="polite"><div class="cap" id="caption"></div></div>
@@ -98,6 +106,8 @@
           <div class="hint availHint"></div>
         </form>
       </article>
+      <!-- the lesson maker takes the words' place beside the board -->
+      <aside class="maker" id="makerPane" aria-label="Lesson maker" hidden></aside>
     </div>
   </section>
 

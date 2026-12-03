@@ -7,27 +7,32 @@ function savePrefs(){ try { localStorage.setItem("filmroom.prefs", JSON.stringif
 /* Three levels: the hub, a sport, a play. Back always goes up one. Preferences sits beside them:
    it opens from the header anywhere, and Back returns to the screen it was opened from, left as it was. */
 const SCREENS = {home:"Home", sport:"Sport", lesson:"Lesson", prefs:"Prefs"};
+/* the lesson maker ("make") sits at a play's level and uses the play's screen and board, with its own panel in place of the words */
+const onBoard = s => s === "lesson" || s === "make";
 let prefsFrom = "home";
 function show(screen){
-  const from = state.screen, kept = from === "prefs" && prefsFrom === "lesson";
-  if (from === "lesson" && screen !== "lesson") { setPlaying(false); if (screen !== "prefs") state.board = null; }
-  if (kept && screen !== "lesson") { if (busy && ctl) ctl.abort(); state.board = null; }
+  const from = state.screen, kept = from === "prefs" && onBoard(prefsFrom);
+  if (onBoard(from) && screen !== from) { setPlaying(false); if (screen !== "prefs") state.board = null; }
+  if (kept && screen !== prefsFrom) { if (busy && ctl) ctl.abort(); state.board = null; }
+  /* the maker closes (and saves) when the viewer leaves it for anywhere but Preferences */
+  if (screen !== "make" && (from === "make" ? screen !== "prefs" : from === "prefs" && prefsFrom === "make")) mkLeave();
   if (screen === "prefs" && from !== "prefs") prefsFrom = from;
   state.screen = screen;
-  Object.entries(SCREENS).forEach(([k, n]) => $("#scr"+n).hidden = k !== screen);
-  $("#app").classList.toggle("locked", screen === "lesson");
+  Object.entries(SCREENS).forEach(([k, n]) => $("#scr"+n).hidden = k !== (screen === "make" ? "lesson" : screen));
+  $("#app").classList.toggle("locked", onBoard(screen));
   $("#backBtn").hidden = screen === "home";
   $("#prefsBtn").hidden = screen === "prefs";
-  $("#foot").hidden = screen === "lesson";
+  $("#foot").hidden = onBoard(screen);
+  mkMode(screen === "make");
   if (screen === "home") renderHome();
   if (screen === "sport") renderSport();
   if (screen === "prefs") renderPrefs();
   if (screen === "lesson") paintChatFor();
-  renderCrumbs(); if (!(kept && screen === "lesson")) window.scrollTo(0,0);
+  renderCrumbs(); if (!(kept && screen === prefsFrom)) window.scrollTo(0,0);
 }
 function back(){
   if (state.screen === "prefs") return show(prefsFrom);
-  if (busy && ctl) ctl.abort(); show(state.screen === "lesson" ? "sport" : "home");
+  if (busy && ctl) ctl.abort(); show(onBoard(state.screen) ? "sport" : "home");
 }
 $("#backBtn").addEventListener("click", back);
 $("#prefsBtn").addEventListener("click", () => show("prefs"));
@@ -37,7 +42,7 @@ function renderCrumbs(){
   /* the trail names the levels above this one; the page's own heading says where you are */
   const c = $("#crumbs"); c.innerHTML = "";
   $("#homeBtn").disabled = state.screen === "home";
-  if (state.screen !== "lesson" || !state.sport) return;
+  if (!onBoard(state.screen) || !state.sport) return;
   const sp = SPORT[state.sport];
   const add = (text, title, cls) => {
     const sl = document.createElement("span"); sl.className = "sep " + cls; sl.textContent = "/"; sl.setAttribute("aria-hidden", "true");
@@ -76,7 +81,7 @@ function wantThumb(host, key, sport, spec, done){
 }
 function pumpThumbs(){
   thumbTimer = 0;
-  if (state.screen === "lesson") { thumbJobs.length = 0; return; }
+  if (onBoard(state.screen)) { thumbJobs.length = 0; return; }
   const t0 = performance.now();
   while (thumbJobs.length && performance.now() - t0 < 10) {
     const j = thumbJobs.shift();
@@ -181,7 +186,8 @@ function pickBtns(box, opts, cur, label, onPick){
   opts.forEach(o => { const b = document.createElement("button"); b.type = "button"; b.className = "chip"; b.textContent = label(o); b.setAttribute("aria-pressed", String(o === cur)); b.addEventListener("click", () => onPick(o)); box.appendChild(b); });
 }
 const mineFor = sp => lsGet(MINE_KEY, []).filter(x => x && x.sport === sp.key && typeof x.text === "string" && typeof x.title === "string").slice(0, 12);
-function tabsFor(sp){ const t = goalsFor(sp).slice(); if (state.goal === "mine" || mineFor(sp).length) t.push({key:"mine", title: sp.field ? "My plays" : "My questions"}); return t; }
+/* the viewer's own list: lessons they made (where the sport has a board to make them on) and answers Claude drew for them */
+function tabsFor(sp){ const t = goalsFor(sp).slice(); if (state.goal === "mine" || mineFor(sp).length || canMake(sp.key)) t.push({key:"mine", title: canMake(sp.key) ? "My lessons" : sp.field ? "My plays" : "My questions"}); return t; }
 const lengthText = th => th.steps ? `${th.steps} ${th.steps === 1 ? "step" : "steps"} · ${Math.round(th.total)} s` : "";
 function topicRow(title, desc, onOpen){
   const b = document.createElement("button"); b.type = "button"; b.className = "topic";
@@ -193,7 +199,9 @@ function topicRow(title, desc, onOpen){
   return {b, art, meta};
 }
 function renderMine(sp, list){
-  const mine = mineFor(sp);
+  const mine = mineFor(sp), made = mkList(sp, list);
+  if (made && mine.length) list.appendChild(mkListHead("Drawn by Claude for you"));
+  if (!mine.length && made) return;
   if (!mine.length) { const p = document.createElement("p"); p.className = "note"; p.textContent = "Nothing saved yet. Ask a question below and the answer is kept here, in this browser."; list.appendChild(p); return; }
   mine.forEach(m => {
     const row = topicRow(m.title, [m.level, m.lens && m.lens !== "Fan" ? m.lens + " view" : ""].filter(Boolean).join(" · "), () => openMine(m));
@@ -272,6 +280,7 @@ function renderSport(){
   };
   if (state.goal === "mine") renderMine(sp, list); else if (sp.custom) customTopics(sp, drawList); else drawList(topicPool(sp));
   $("#topicQ").placeholder = {football:"What's a two-high shell?", soccer:"What's a false 9?", basketball:"What's drop coverage?", golf:"Why do pros lead with the hips?", tennis:"Why serve wide on the deuce side?"}[state.sport] || "Ask anything"; $("#topicQ").style.height = "";
+  $("#makeBlock").hidden = !canMake(sp.key) || state.goal === "mine";   // My lessons has its own Make a lesson button
   const more = $("#moreBlock"); more.innerHTML = ""; more.hidden = true;
   const EXPERIENCES = {football:[{title:"Call plays from the booth", text:"Read the defense and radio the call to your QB.", url:"https://claude.ai/artifact/CYiaBzucbTGV8wUa1jwFa8"},{title:"Call the game on TV", text:"Do play-by-play for a live drive.", url:"https://claude.ai/artifact/MWeNDVQ2hTvWwfKuE9SSci"},{title:"Run the TV truck", text:"Pick the cameras and replays as the producer.", url:"https://claude.ai/artifact/JwVnFKZjiCtkSB7SFDbqhF"}]};
   if (EXPERIENCES[state.sport]) {
@@ -332,7 +341,7 @@ function sourcesNode(list){
   return p;
 }
 function startLesson(title){
-  dropThumbJobs(); state.turns = []; $("#followThread").innerHTML = ""; $("#lessonTitle").textContent = title; lensChips();
+  dropThumbJobs(); state.turns = []; state.made = null; $("#followThread").innerHTML = ""; $("#lessonTitle").textContent = title; lensChips();
   show("lesson"); $("#readerScroll").scrollTop = 0;
 }
 function openTopic(tp){

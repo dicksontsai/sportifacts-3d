@@ -412,6 +412,7 @@ $("#controls").insertAdjacentHTML("afterend", '<p class="keyhint" aria-hidden="t
 /* player popover (field only) */
 const pop = $("#pop");
 function showPop(p, g){
+  if (Maker.on) return;   // in the lesson maker a tap picks the player up instead
   const br = $("#boardArea").getBoundingClientRect(), tr = g.getBoundingClientRect();
   pop.innerHTML = "";
   const b = document.createElement("b"); b.textContent = playerName(p);

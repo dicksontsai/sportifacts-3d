@@ -119,7 +119,8 @@ for (const phone of [false, true]) {
       if (first && top && g === 0) await shot('2-sport');
       const topics = await page.locator('#topicList .topic b').allTextContents();
       const plain = await page.locator('#topicList .topic').evaluateAll(rows => rows.map(r => r.classList.contains('plain')));
-      if (topics.length < 3) note(here, [`only ${topics.length} lessons listed`]);
+      /* the viewer's own list starts empty: it holds only what they make or ask Claude to draw */
+      if (topics.length < 3 && goals[g] !== 'My lessons') note(here, [`only ${topics.length} lessons listed`]);
       for (let t = 0; t < topics.length; t++) {
         const at = `${here} · ${topics[t]}`;
         await page.locator('#topicList .topic').nth(t).click();
