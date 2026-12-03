@@ -145,5 +145,32 @@ function drawRugby(g, b){
   [5,15,55,65].forEach(x => line(g,x,0,x,100,{...L,"stroke-opacity":0.35,"stroke-dasharray":"0.8 4"}));
   [0,100].forEach(y => { line(g,32.2,y,37.8,y,{stroke:"#F5F2E7","stroke-width":0.5}); circ(g,32.2,y,0.5,{fill:"#F5F2E7"}); circ(g,37.8,y,0.5,{fill:"#F5F2E7"}); });
 }
-const DRAW = {football:drawFootball, soccer:drawSoccer, basketball:drawBasketball, baseball:drawBaseball, hockey:drawHockey, volleyball:drawVolleyball, tennis:drawTennis, rugby:drawRugby};
+function drawPool(g, b){
+  const P0 = POOLS[b.pool] || POOLS["50m"], L = P0.len, n = P0.lanes.length, W = n * LANE_W;
+  const [y0,y1] = b.view, [xa,xb] = b.xr || F.x;
+  rectW(g, xa-3, y0-3, xb+3, y1+3, {fill:"#2B3A44"});
+  for (let x = Math.floor(xa-3); x < xb+3; x += 1) line(g, x, y0-3, x, y1+3, {stroke:"#FFFFFF","stroke-opacity":0.035,"stroke-width":0.05});
+  rectW(g, 0, 0, L, W, {fill:"#1D78AA"});
+  P0.lanes.forEach((ln, k) => {
+    const yc = (k + 0.5) * LANE_W;
+    rectW(g, 0, yc - LANE_W/2, L, yc + LANE_W/2, {fill: k % 2 ? "#1F7DB0" : "#1B73A4"});
+    line(g, 2, yc, L-2, yc, {stroke:"#0D2F45","stroke-width":0.3,"stroke-opacity":0.8});
+    [2, L-2].forEach(x => line(g, x, yc-0.5, x, yc+0.5, {stroke:"#0D2F45","stroke-width":0.3,"stroke-opacity":0.8}));
+    rectW(g, -0.95, yc-0.75, 0, yc+0.75, {fill:"#D7DEE2", stroke:"#8B979E", "stroke-width":0.06});
+    [[-3.3, ln], [L+2.3, ln]].forEach(([x]) => { const [sx,sy] = T(x, yc); const t = el("text",{x:sx,y:sy,"font-size":1.15,fill:"#E6EEF2","fill-opacity":0.8,"text-anchor":"middle","dominant-baseline":"central","font-family":"Barlow Condensed, Arial Narrow, sans-serif","font-weight":600},g); t.textContent = String(ln); });
+  });
+  for (let k = 1; k < n; k++) {
+    const y = k * LANE_W;
+    line(g, 0, y, L, y, {stroke:"#E8F1F5","stroke-width":0.2,"stroke-dasharray":"0.35 0.25","stroke-opacity":0.85});
+    line(g, 0, y, 5, y, {stroke:"#D9443A","stroke-width":0.24}); line(g, L-5, y, L, y, {stroke:"#D9443A","stroke-width":0.24});
+    [P0.mark15, L - P0.mark15].forEach(x => line(g, x-0.35, y, x+0.35, y, {stroke:"#F2C230","stroke-width":0.3}));
+  }
+  const label = (x, y, text) => { const [sx,sy] = T(x, y); const t = el("text",{x:sx,y:sy,"font-size":0.85,fill:"#C9D6DD","fill-opacity":0.85,"text-anchor":"middle","dominant-baseline":"central","font-family":"Barlow Condensed, Arial Narrow, sans-serif","font-weight":600,"letter-spacing":0.04},g); t.textContent = text; };
+  [P0.mark15, L - P0.mark15].forEach(x => { line(g, x, -0.15, x, W+0.15, {stroke:"#F2C230","stroke-width":0.08,"stroke-opacity":0.55,"stroke-dasharray":"0.5 0.5"}); label(x, W+1.0, "15 M"); });
+  [5, L-5].forEach(x => { line(g, x, -0.9, x, W+1.5, {stroke:"#F7E9A8","stroke-width":0.1,"stroke-dasharray":"0.12 0.38","stroke-linecap":"round","stroke-opacity":0.9}); label(x, W+1.9, "FLAGS"); });
+  rectW(g, 0, 0, L, W, {fill:"none", stroke:"#E3ECF0", "stroke-width":0.22});
+  line(g, 0.12, 0, 0.12, W, {stroke:"#1A1F24","stroke-width":0.24,"stroke-opacity":0.7}); line(g, L-0.12, 0, L-0.12, W, {stroke:"#1A1F24","stroke-width":0.24,"stroke-opacity":0.7});
+  label(L/2, -1.5, P0.unit === "yards" ? `${L} YARDS` : `${L} METERS`);
+}
+const DRAW = {football:drawFootball, soccer:drawSoccer, basketball:drawBasketball, baseball:drawBaseball, hockey:drawHockey, volleyball:drawVolleyball, tennis:drawTennis, rugby:drawRugby, swimming:drawPool};
 
