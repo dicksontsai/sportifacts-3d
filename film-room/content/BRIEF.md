@@ -1,47 +1,105 @@
-# Film Room starter content brief
+# Film Room lesson brief (rework of December 2026)
 
-Film Room is a claude.ai artifact that teaches sports to TV viewers. A viewer picks a sport, says how well they know it, picks a goal, then picks a topic. The topic opens a lesson: a short written explanation on the left and an animated diagram on the right (top-down field board for team/court sports, or a stick-figure "body" diagram for technique). Viewers can also pick a point of view (fan/player/coach/ref) and a level (3 levels per sport). The pre-written lessons you write are shown as-is to a viewer who "watches a lot" with the Fan view; other personas get Claude rewriting your lesson live from your diagram. So your lesson is the canonical version.
+Film Room teaches sports to people watching them. A viewer picks a sport, says who they are (kid, brand new, watches a lot, has played), picks a level (three per sport) and opens a lesson: an animated diagram with a short explanation beside it. This brief is for a thread that owns ONE sport's lessons.
 
-Feedback so far (follow it):
-- A casual viewer must not get lost. Plain, concrete language. No jargon without a quick definition.
-- A viewer who "watches a lot" must NOT be taught basics (downs and distance, how scoring works).
-- Content must make sense for the level. Example of a mistake: "Beating a 2-3 zone" shown at NBA level. Zone is a change-up in the NBA; that's a high school/college topic.
-- Headlines should say directly what teams/players do, not be meta. Bad: "Why zones are rare in the pros". Good: "How NBA teams guard the pick-and-roll", "Drop coverage: daring the big man's man to shoot".
-- Diagrams should show a real game moment with 2-4 animated steps where players actually move, zoomed in on the action. A static single step is a last resort.
+## Why the lessons are being reworked
 
-## Your job
-Research (use web search to verify rules and current practice, especially anything that differs by level or changed recently) and write the starter topics for ONE sport. Write the result to film-room/content/<sport>.json and run the checker until it reports no errors and no new warnings:
+The owner's feedback on the current lessons, in his words:
 
-    node film-room/test/content.test.js
+- "High school, college, and pro content isn't sufficiently differentiated."
+- "If you cover differences between the levels in each level, wouldn't the content be redundant?"
+- "Using the playbook schematic to explain pass interference doesn't make sense. You should be using it for formations, ineligible downfield, intentional grounding, defensive holding / illegal contact that depends on when the ball is tipped, etc. Meaning, explain concepts that are best illustrated in 2D vs 3D."
+- He asked for subagents to do more research. Use them for the research step.
 
-Read film-room/src/70-prompt.js and film-room/src/10-fields.js first. They hold the drawing instructions the live page gives Claude for each sport: the board JSON (coordinates, presets, zones, steps, move kinds) and the body JSON. Your boards must follow them exactly. Study the lessons already in film-room/content/ for tone, length and board style. To look at your diagrams, draw contact sheets:
+Today 146 of 294 lessons name two or more levels in their text, and about half are listed at every level.
 
-    NODE_PATH=$(npm root -g) node film-room/dev/sheet.mjs <outdir> <sport>
+## Where things are
 
-## Output format
+- Source of truth: repository `dicksontsai/sportifacts-3d`, branch `claude/project-thread-u2zvy7`, file `film-room/content/<sport>.json`. The folder `film-room/` is NOT on main yet. Copies under `/mnt/project-files/film-room/content/` are old: do not use them. The old `validate.js` is gone; the checker is `node film-room/test/content.test.js`.
+- Start: `git fetch origin claude/project-thread-u2zvy7`, then start your own branch from `FETCH_HEAD`.
+- You may change only `film-room/content/<sport>.json` and `film-room/content/notes/<sport>.md`. Not `src/`, `dev/`, `test/`, the page, other sports, or this brief. If the board cannot draw something you need, message the thread "Build the next Film Room" with the exact need.
+- Hand back: commit on your own branch, push it, and message the thread "Build the next Film Room" with the branch name. No pull request, no merge, no publishing. That thread integrates every sport and publishes.
+- Before your last check, fetch `claude/project-thread-u2zvy7` again and merge it: the checker is gaining rules for this rework (a lesson that names another level, lists that are too alike).
+- A compact listing of your sport's current lessons: `/mnt/project-files/film-room/content-rework/digests/digest-<sport>.md`.
+
+## Rule 1: every level is its own film room
+
+- The three levels of your sport are in `film-room/src/60-data.js` (`SPORTS`, field `levels`). Do not change them; if a label is wrong for the sport, say so in your notes.
+- A lesson is written for the level it is listed at. Its text never compares levels and never names another level ("in college it is 3 yards, in the pros 1" is out). Teach the rule or the habit as it is at this level, once.
+- Where a rule or number differs by level, write one lesson per level, each with its own diagram drawn to that level's rule (its own distances, lines, counts of officials, clocks).
+- A lesson may be listed at more than one level only if every sentence and every step of its diagram is true at each of them. Then it names no level.
+- At each level, each list shows 4 lessons (3 at the very least). Of the 16 lessons a regular viewer sees at a level (the four lists other than `basics`), aim for at least 8 that are listed at that level only. `basics` (for brand-new viewers) may be shared where the game really is the same.
+- Do not invent differences. Where the rules are the same at two levels, differentiate by what is really typical there: what teams actually run, the speed and spacing, the usual mistakes, how the event is officiated. Back that with a source too.
+- Add a top-level `"levelNotes": ["...", "...", "..."]` to your file: one sentence per level, at most 110 characters, saying what marks the game at that level. Each describes only its own level. The page shows it under the level picker.
+
+## Rule 2: the board only for what reads best from above
+
+Ask of every lesson: would a coach draw this on a whiteboard from above? Use the top-down board when the point is where people are and when they move:
+
+- formations and whether they are legal; who is eligible, onside, in or out of a zone
+- lines and areas that rules hang on (a neutral zone, a restricted arc, an exchange zone, a tackle box, a crease)
+- spacing, rotations, coverage shapes, pursuit and passing angles, who goes where in what order
+- where officials stand and what each one watches
+- rules that depend on where the ball or a player was when something happened (behind or beyond a line, before or after the ball was touched)
+
+Do not use the top-down board when the call depends on bodies, hands, height or the quality of contact: a grab, a push in the back, a hit to the head, whether a catch was controlled, a high stick, a stroke's mechanics. For each such lesson, in this order of preference:
+
+1. Reframe it to the part of the rule that IS about position and timing, if there is a real one (for interference: where it cannot be called, and what changes once the ball is touched).
+2. Replace it with a different concept that the board shows well.
+3. As a last resort keep it as text only (`"board": null`), at most one per list per level.
+
+The stick-figure visual (`"visual": "body"`) is a side view of up to three figures. Use it only for one athlete's technique that reads in a single plane from the side. It is not a way to show contact between two players. No other visual types exist, with one addition: top-down fields for a running track, a pool and a golf hole are being added now for those three sports. Golf, track and swimming threads: plan your lessons now, and ask "Build the next Film Room" for the field coordinates before you draw those boards.
+
+## Research
+
+- Verify every rule, number and level-specific habit against the current rulebook or the governing body for that level. Rules change yearly; do not trust memory or the existing lessons.
+- Record sources on the lesson: `"sources": [{"name": "...", "url": "https://..."}]`, 1 to 3 per lesson, required for any lesson that states a rule or a number. Prefer the rulebook or governing body itself. The page will list them under the lesson.
+- Put anything you could not confirm in your notes file under "Unconfirmed", and leave it out of the lesson.
+
+## Naming rule (copyright)
+
+Never name athletes, coaches, teams, clubs, broadcasters, networks, brands or sponsor-named events and tournaments, anywhere: lesson text, captions, titles, sources' display names aside from the governing body, notes, commit messages, branch names. Leagues and governing bodies may be named where the level or the rule needs it. Describe only the play or the motion. Commit messages also carry no session links and no model names.
+
+## Format
+
+```
 {
   "sport": "<key>",
+  "levelNotes": ["...", "...", "..."],
   "topics": {
-    "basics":   [topic, ...],   // "How the game works" for BRAND-NEW viewers: fundamentals
-    "read":     [topic, ...],   // "Reading the game" for viewers who watch a lot: what most viewers miss
-    "roles":    [topic, ...],   // team sports: "Positions and roles"   (solo sports use "technique" instead: how the movement works, step by step)
-    "strategy": [topic, ...],   // "Plays and strategy" (solo: "Strategy")
-    "rules":    [topic, ...]    // "Rules and refs/officials"
+    "basics":   [topic, ...],   // "How the game works", for brand-new viewers
+    "read":     [topic, ...],   // "Reading the game": what most viewers miss
+    "roles":    [topic, ...],   // team sports: "Positions and roles" (solo sports use "technique")
+    "strategy": [topic, ...],   // "Plays and strategy"
+    "rules":    [topic, ...]    // "Rules and refs"
   }
 }
 topic = {
-  "id": "short_snake_id",               // unique within the file
-  "title": "≤48 chars, direct headline",
-  "desc": "≤80 chars, one-line hook",
-  "levels": [0,1,2],                     // which levels this topic shows at (indices into the sport's level list). Omit for all levels.
+  "id": "short_snake_id",        // unique within the file; you may add, remove, reorder and rename freely
+  "title": "at most 48 characters, a direct headline of what players or teams do",
+  "desc": "at most 80 characters, a one-line hook",
+  "levels": [0],                 // level indices this lesson is listed at; omit only if it is true at all three
   "lesson": {
-    "text": "80-200 words of markdown: short paragraphs or a tight list, **bold** key terms, no headings. Reference players on the board as [[ID]] (only ids that exist on your board).",
-    "board": { ...board JSON per the spec... },   // null only if a picture truly adds nothing (rare)
-    "followups": ["2-3 short next questions, under 70 chars each"]
+    "text": "80 to 200 words of markdown: short paragraphs or a tight list, **bold** key terms, no headings. Refer to players on the board as [[ID]], using only ids on your board. No [[ID]] inside the board JSON.",
+    "board": { ... },            // per the drawing instructions; null only as described above
+    "sources": [{"name": "...", "url": "https://..."}],
+    "followups": ["2 or 3 next questions, under 70 characters each"]
   }
 }
-Rules for lists: at EVERY level index 0, 1 and 2, each goal list must show 3 or 4 topics (4 preferred). Use "levels" to swap in level-specific topics (e.g. a high school version and an NBA version) rather than showing a topic where it doesn't apply. Write for the level(s) the topic shows at, and when it shows at several levels mention briefly where rules differ.
+```
 
-Quality bar: correct (verify rules with sources), specific (real terminology, real alignments and coordinates that mirror how it's actually played), and interesting to a TV viewer. Keep the diagram consistent with the text: if the text says the safety rotates down, the board shows that in a step. Captions ≤90 chars tell the story of each step.
+Read `film-room/src/70-prompt.js` and `film-room/src/10-fields.js` before drawing: they hold the coordinates, presets, move kinds and limits for each sport. A diagram shows a real moment with 2 to 4 steps in which players actually move, zoomed in on the action, and matches the text step for step. Captions are at most 90 characters; notes on the board at most 22.
 
-Only write your own sport's file. When done, report: the topic titles per list, any facts you were unsure of (add them to facts-to-check.md), and the checker's final output.
+The hub shows one play per sport on its card. Today's ids: football `rpo`, basketball `pnr_basics`, soccer `overlap`, hockey `pp_131`, baseball `hit_and_run`, volleyball `s_slide`, tennis `poach`, rugby `pods`. If you remove or rename yours, name in your notes the id of the best-looking top-down play to use instead.
+
+## Tone
+
+- A casual viewer must not get lost: plain, concrete language, no jargon without a quick definition.
+- A viewer who watches a lot is not taught basics outside the `basics` list.
+- Headlines say what happens, not what the lesson is about.
+
+## Checks before you hand back
+
+- `node film-room/test/content.test.js` reports no errors and no new warnings for your sport.
+- Draw contact sheets and look at every diagram: `NODE_PATH=$(npm root -g) node film-room/dev/sheet.mjs <outdir> <sport>`.
+- `film-room/content/notes/<sport>.md` holds: a table of the lessons listed at each level per list; what you dropped or reframed and why (one line each); which lessons are text only; "Unconfirmed" facts; the hub play id.
