@@ -29,7 +29,7 @@ function customSport(name, i){
 lsGet("filmroom.sports", []).filter(n => typeof n === "string" && n.trim()).slice(0, 12).forEach((n, i) => { const c = customSport(n.trim().slice(0, 30), i); if (!SPORTS.some(x => x.key === c.key)) SPORTS.push(c); });
 const SPORT = Object.fromEntries(SPORTS.map(s => [s.key, s]));
 /* the play that stands for each sport on the hub: a starter lesson, drawn as it looks at the end of its second step */
-const HUB_PLAY = {football:"rpo", basketball:"pnr_basics", soccer:"overlap", hockey:"pp_131", baseball:"hit_and_run", volleyball:"s_slide", tennis:"poach", rugby:"pods", golf:"short_side", track:"b_relay", swimming:"race_yards"};
+const HUB_PLAY = {football:"p_boot", basketball:"pnr_basics", soccer:"overlap", hockey:"pp_131", baseball:"hit_and_run", volleyball:"s_slide", tennis:"poach", rugby:"pods", golf:"short_side", track:"b_relay", swimming:"race_yards"};
 
 /* sports a viewer may already know, for comparisons */
 const KNOWN_SPORTS = ["Soccer","Rugby","Cricket","Basketball","Hockey","Baseball","Football","Volleyball","Tennis","Australian rules","Handball"];
