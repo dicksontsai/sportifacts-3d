@@ -1,5 +1,42 @@
 {
  "sport": "football",
+ "levels": [
+  "High school",
+  "College",
+  "Pro"
+ ],
+ "levelNotes": [
+  "Friday nights: wide hash marks, run-heavy offenses and players who often play both ways.",
+  "Tempo and spread offenses, wide hashes, and overtime played from the 25-yard line.",
+  "Narrow hash marks, two feet for a catch, and matchups decided before the snap."
+ ],
+ "tabs": [
+  {
+   "key": "basics",
+   "title": "How the game works",
+   "text": "Downs, scoring and what happens on a play."
+  },
+  {
+   "key": "read",
+   "title": "Reading the game",
+   "text": "What to watch for before and after the snap."
+  },
+  {
+   "key": "roles",
+   "title": "Positions",
+   "text": "One position's job, and why it matters."
+  },
+  {
+   "key": "strategy",
+   "title": "Plays and strategy",
+   "text": "Runs, pass concepts and the calls coaches make."
+  },
+  {
+   "key": "rules",
+   "title": "Rules and refs",
+   "text": "Calls, penalties and where officials stand."
+  }
+ ],
  "topics": {
   "basics": [
    {
@@ -331,7 +368,7 @@
     "title": "How teams score: 6, 3, 2 and 1",
     "desc": "Touchdowns, field goals, the extra point and the two-point try.",
     "lesson": {
-     "text": "- **Touchdown, 6 points:** carry the ball into the **end zone**, or catch it there. A runner only has to get the ball over the front edge of the goal line (the **plane**), even for an instant.\n- **The try after a touchdown:** kick it through the uprights for **1 point**, or run or pass it in again for **2**. The NFL snaps two-point tries from the 2-yard line and kicks from the 15; college and high school snap both from the 3.\n- **Field goal, 3 points:** kick it through the uprights on any down, usually fourth.\n- **Safety, 2 points:** the defense tackles the ball carrier in his own end zone, and also gets the ball back by kick.\n\nHere the running back [[RB]] follows his fullback [[FB]] and stretches the ball across the line before [[MIKE]] can stop him.",
+     "text": "- **Touchdown, 6 points:** carry the ball into the **end zone**, or catch it there. A runner only has to get the ball over the front edge of the goal line (the **plane**), even for an instant.\n- **The try after a touchdown:** kick it through the uprights for **1 point**, or run or pass it in again for **2**. The pro game snaps two-point tries from the 2-yard line and kicks from the 15; college and high school snap both from the 3.\n- **Field goal, 3 points:** kick it through the uprights on any down, usually fourth.\n- **Safety, 2 points:** the defense tackles the ball carrier in his own end zone, and also gets the ball back by kick.\n\nHere the running back [[RB]] follows his fullback [[FB]] and stretches the ball across the line before [[MIKE]] can stop him.",
      "board": {
       "title": "Goal line: breaking the plane",
       "a": "i_form",
@@ -614,7 +651,7 @@
      },
      "followups": [
       "When should a team go for two?",
-      "Why is the NFL extra point kicked from the 15?",
+      "Why is the pro game extra point kicked from the 15?",
       "How does a safety happen?"
      ]
     }
@@ -624,7 +661,7 @@
     "title": "What happens on one play, snap to whistle",
     "desc": "The huddle, the snap, the three seconds that decide it, and the whistle.",
     "lesson": {
-     "text": "Football is a string of short plays with breaks between them.\n\n1. **Between plays** the offense picks a play and lines up before the **play clock** runs out (40 seconds in the NFL and college; often 25 in high school).\n2. **The snap:** the center [[C]] hands or tosses the ball back to the quarterback [[QB]]. Everyone moves at once.\n3. **The middle:** the linemen block, the receivers run their routes, and the QB has about **three seconds** to throw before rushers arrive.\n4. **The whistle:** the play ends when the ball carrier is tackled to the ground, runs out of bounds, scores, or a pass hits the ground.\n\nHere [[QB]] throws to [[Z]] on a curl, and [[CBR]] makes the tackle. The ball is placed where he went down, and the next play starts from there.",
+     "text": "Football is a string of short plays with breaks between them.\n\n1. **Between plays** the offense picks a play and lines up before the **play clock** runs out (40 seconds in the pro game and college; often 25 in high school).\n2. **The snap:** the center [[C]] hands or tosses the ball back to the quarterback [[QB]]. Everyone moves at once.\n3. **The middle:** the linemen block, the receivers run their routes, and the QB has about **three seconds** to throw before rushers arrive.\n4. **The whistle:** the play ends when the ball carrier is tackled to the ground, runs out of bounds, scores, or a pass hits the ground.\n\nHere [[QB]] throws to [[Z]] on a curl, and [[CBR]] makes the tackle. The ball is placed where he went down, and the next play starts from there.",
      "board": {
       "title": "One pass play, start to finish",
       "a": "shotgun_2x2",
@@ -968,7 +1005,7 @@
     "title": "Fourth down: punt, kick or go for it",
     "desc": "Why teams give the ball away on purpose, and when they don't.",
     "lesson": {
-     "text": "On **fourth down** the offense has three choices:\n\n- **Go for it.** Gain the yards and keep the ball; fail and the other team takes over right there.\n- **Field goal.** If close enough (roughly inside the opponent's 35 in the NFL, closer in high school), kick for 3 points.\n- **Punt.** Kick the ball far downfield so the other team starts deep in its own territory. This is the safe choice when the offense is far from the goal.\n\nOn a punt, the **punter** [[P]] stands about 14 yards behind the line. The **gunners** [[X]] and [[Z]] sprint downfield to tackle the **returner** [[PR]], who can run it back or wave for a **fair catch** (no return, nobody may hit him).\n\nTeams go for it more often than they used to, because the math says a short fourth down is often worth the risk.",
+     "text": "On **fourth down** the offense has three choices:\n\n- **Go for it.** Gain the yards and keep the ball; fail and the other team takes over right there.\n- **Field goal.** If close enough (roughly inside the opponent's 35 in the pro game, closer in high school), kick for 3 points.\n- **Punt.** Kick the ball far downfield so the other team starts deep in its own territory. This is the safe choice when the offense is far from the goal.\n\nOn a punt, the **punter** [[P]] stands about 14 yards behind the line. The **gunners** [[X]] and [[Z]] sprint downfield to tackle the **returner** [[PR]], who can run it back or wave for a **fair catch** (no return, nobody may hit him).\n\nTeams go for it more often than they used to, because the math says a short fourth down is often worth the risk.",
      "board": {
       "title": "4th and 7: the punt",
       "a": "shotgun_2x2",
@@ -1422,7 +1459,7 @@
     "title": "Motion: the tell for man or zone",
     "desc": "Watch who follows the moving receiver before the snap.",
     "lesson": {
-     "text": "Before the snap, offenses often send a receiver across the formation in **motion**. It isn't just for show. It's a question to the defense: *who's covering this guy?*\n\n- If one defender runs across with him, here the nickel [[NB]] trailing [[H]], that's a strong hint of **man coverage**.\n- If the defenders just shuffle over a step and hand him off to whoever is on that side, it's likely **zone**.\n\nThe quarterback [[QB]] reads that and picks his throw. Against man, routes that cross or run away from a trailing defender win, like the flat route [[H]] runs here.\n\nGood defenses know this and disguise it: in college and the NFL they often **bump** (pass him off) even in man coverage, so the tell isn't perfect. Only one player may be in motion at the snap, and he can't be moving toward the line.",
+     "text": "Before the snap, offenses often send a receiver across the formation in **motion**. It isn't just for show. It's a question to the defense: *who's covering this guy?*\n\n- If one defender runs across with him, here the nickel [[NB]] trailing [[H]], that's a strong hint of **man coverage**.\n- If the defenders just shuffle over a step and hand him off to whoever is on that side, it's likely **zone**.\n\nThe quarterback [[QB]] reads that and picks his throw. Against man, routes that cross or run away from a trailing defender win, like the flat route [[H]] runs here.\n\nGood defenses know this and disguise it: in college and the pro game they often **bump** (pass him off) even in man coverage, so the tell isn't perfect. Only one player may be in motion at the snap, and he can't be moving toward the line.",
      "board": {
       "title": "Motion reveals man coverage",
       "a": "shotgun_2x2",
@@ -1723,7 +1760,7 @@
      "followups": [
       "How do defenses disguise man coverage?",
       "What is jet motion?",
-      "Why do NFL teams use so much motion?"
+      "Why do pro teams use so much motion?"
      ]
     }
    },
@@ -1732,7 +1769,7 @@
     "title": "Play-action: watch the linebackers' feet",
     "desc": "One fake handoff pulls defenders forward and opens the space behind them.",
     "lesson": {
-     "text": "On **play-action** the quarterback [[QB]] fakes a handoff to the running back [[RB]] before throwing. The goal is to freeze or pull forward the **linebackers**, [[MIKE]] and [[WILL]], whose job is to stop the run.\n\nThe tell is their **first two steps**. If they come forward toward the line (\"**bite**\"), the zone behind them, 10 to 18 yards downfield in the middle, is suddenly empty. That's where the **dig** or crossing route lands, like [[Z]] here.\n\nWhy it works: the offense ran that same handoff for real earlier, so linebackers who sit back get gashed. It works best for teams that run the ball well and in **second-and-short**, when the defense expects a run.\n\nWatch the linemen too: they can't drift far downfield on a pass (1 yard in the NFL, 2 in high school, 3 in college), so the fake has to sell fast.",
+     "text": "On **play-action** the quarterback [[QB]] fakes a handoff to the running back [[RB]] before throwing. The goal is to freeze or pull forward the **linebackers**, [[MIKE]] and [[WILL]], whose job is to stop the run.\n\nThe tell is their **first two steps**. If they come forward toward the line (\"**bite**\"), the zone behind them, 10 to 18 yards downfield in the middle, is suddenly empty. That's where the **dig** or crossing route lands, like [[Z]] here.\n\nWhy it works: the offense ran that same handoff for real earlier, so linebackers who sit back get gashed. It works best for teams that run the ball well and in **second-and-short**, when the defense expects a run.\n\nWatch the linemen too: they can't drift far downfield on a pass (1 yard in the pro game, 2 in high school, 3 in college), so the fake has to sell fast.",
      "board": {
       "title": "Play-action: the linebackers bite",
       "a": "singleback_12",
@@ -2459,7 +2496,7 @@
      0
     ],
     "lesson": {
-     "text": "On the **read option** (or **zone read**), the offense leaves one defender **unblocked on purpose**, usually the defensive end on the back side, [[DER]].\n\nThe quarterback [[QB]] puts the ball in the running back's belly (the **mesh**) and watches that end:\n\n- If the end chases the running back [[RB]], the QB **pulls** the ball and runs where the end used to be.\n- If the end stays home to wait for the QB, he hands off and the back runs inside.\n\nEither way the end is wrong. Leaving one man unblocked frees a blocker to go up to a linebacker, so the offense wins the numbers game.\n\nIt's a staple of high school and college football, where quarterbacks run a lot. NFL teams use it less often, mainly to protect their QB from hits.",
+     "text": "On the **read option** (or **zone read**), the offense leaves one defender **unblocked on purpose**, usually the defensive end on the back side, [[DER]].\n\nThe quarterback [[QB]] puts the ball in the running back's belly (the **mesh**) and watches that end:\n\n- If the end chases the running back [[RB]], the QB **pulls** the ball and runs where the end used to be.\n- If the end stays home to wait for the QB, he hands off and the back runs inside.\n\nEither way the end is wrong. Leaving one man unblocked frees a blocker to go up to a linebacker, so the offense wins the numbers game.\n\nIt's a staple of high school and college football, where quarterbacks run a lot. Pro teams use it less often, mainly to protect their QB from hits.",
      "board": {
       "title": "Zone read: the end crashes",
       "a": "shotgun_2x2",
@@ -2755,7 +2792,7 @@
      "followups": [
       "How does a defense stop the read option?",
       "What's the difference between read option and RPO?",
-      "Why don't NFL teams run it more?"
+      "Why don't pro teams run it more?"
      ]
     }
    },
@@ -2768,7 +2805,7 @@
      2
     ],
     "lesson": {
-     "text": "The **shell** is what the safeties show before the snap. **Two-high** (both safeties 12 to 15 yards deep) usually means Cover 2, Cover 4 (quarters) or Cover 6. **One-high** (a single safety in the middle) usually means Cover 1 or Cover 3, with an extra defender near the line for the run.\n\nQuarterbacks read this, so defenses **rotate late**: show two-high, then at the snap the [[SS]] drops down toward the line and the [[FS]] spins to the middle. A throw the QB picked against Cover 2 now goes into Cover 3. That's why analysts talk about a QB's **post-snap** read.\n\nNFL defenses disguise more than anyone and rotate on most passing downs; in college, watch for it on third down.",
+     "text": "The **shell** is what the safeties show before the snap. **Two-high** (both safeties 12 to 15 yards deep) usually means Cover 2, Cover 4 (quarters) or Cover 6. **One-high** (a single safety in the middle) usually means Cover 1 or Cover 3, with an extra defender near the line for the run.\n\nQuarterbacks read this, so defenses **rotate late**: show two-high, then at the snap the [[SS]] drops down toward the line and the [[FS]] spins to the middle. A throw the QB picked against Cover 2 now goes into Cover 3. That's why analysts talk about a QB's **post-snap** read.\n\nPro defenses disguise more than anyone and rotate on most passing downs; in college, watch for it on third down.",
      "board": {
       "title": "Two-high shell rotates to one-high",
       "a": "shotgun_2x2",
@@ -2914,7 +2951,7 @@
      "followups": [
       "How do QBs spot a late rotation?",
       "What is Cover 4 (quarters)?",
-      "Why do NFL teams play so much two-high?"
+      "Why do pro teams play so much two-high?"
      ]
     }
    },
@@ -2926,7 +2963,7 @@
      2
     ],
     "lesson": {
-     "text": "NFL defenses love **simulated pressure**: they crowd six defenders at the line like an all-out blitz, then rush only **four**. The twist is *which* four.\n\nHere the linebacker [[MIKE]] blitzes up the middle while the defensive end [[DER]] drops back into coverage. The offensive line set its protection for the end, so the center is left guessing and [[MIKE]] comes in free.\n\nIt gives the defense the surprise of a blitz while still keeping **seven in coverage**. The quarterback's quick **hot** throw to [[TE]] runs right into the dropping end.\n\nWhat to watch: before the snap, count bodies at the line. After the snap, look for a big defensive lineman backpedaling into coverage. That's sim pressure, and it's why NFL offensive lines and QBs spend so much time calling protections before the snap.",
+     "text": "Pro defenses love **simulated pressure**: they crowd six defenders at the line like an all-out blitz, then rush only **four**. The twist is *which* four.\n\nHere the linebacker [[MIKE]] blitzes up the middle while the defensive end [[DER]] drops back into coverage. The offensive line set its protection for the end, so the center is left guessing and [[MIKE]] comes in free.\n\nIt gives the defense the surprise of a blitz while still keeping **seven in coverage**. The quarterback's quick **hot** throw to [[TE]] runs right into the dropping end.\n\nWhat to watch: before the snap, count bodies at the line. After the snap, look for a big defensive lineman backpedaling into coverage. That's sim pressure, and it's why pro offensive lines and QBs spend so much time calling protections before the snap.",
      "board": {
       "title": "Sim pressure: the end drops",
       "a": "shotgun_2x2",
@@ -3267,7 +3304,7 @@
     "title": "Left tackle: guarding the quarterback's back",
     "desc": "The kick slide, the speed rush, and the pocket.",
     "lesson": {
-     "text": "The **left tackle** [[LT]] protects a right-handed quarterback's **blind side**, the side he can't see while throwing, so he usually faces the defense's best edge rusher [[DEL]].\n\n**His jobs:**\n- **Pass protection:** kick-slide back and out to meet the rusher, keep his hands inside on the chest, and push the rusher past the spot where the QB sets up (the **launch point**).\n- **Run blocking:** step and seal the defender in front of him, or cut off the back side on runs away.\n- **Communication:** pass off stunts with the left guard, and know when a back or tight end is helping.\n\nIf he wins, the QB can step up into a clean pocket. In the NFL left tackles are among the highest-paid players; in high school, it's usually where coaches put their best lineman.",
+     "text": "The **left tackle** [[LT]] protects a right-handed quarterback's **blind side**, the side he can't see while throwing, so he usually faces the defense's best edge rusher [[DEL]].\n\n**His jobs:**\n- **Pass protection:** kick-slide back and out to meet the rusher, keep his hands inside on the chest, and push the rusher past the spot where the QB sets up (the **launch point**).\n- **Run blocking:** step and seal the defender in front of him, or cut off the back side on runs away.\n- **Communication:** pass off stunts with the left guard, and know when a back or tight end is helping.\n\nIf he wins, the QB can step up into a clean pocket. In the pro game left tackles are among the highest-paid players; in high school, it's usually where coaches put their best lineman.",
      "board": {
       "title": "Left tackle vs. speed rush",
       "a": "shotgun_2x2",
@@ -4247,7 +4284,7 @@
      2
     ],
     "lesson": {
-     "text": "Much of a quarterback's work is done before the ball is snapped.\n\n1. **Get the play.** In the NFL and now big-time college, the play call comes through a speaker in his helmet, which cuts off with 15 seconds left on the play clock.\n2. **Set the protection.** He (or the center) points out the **Mike**, the linebacker the blocking scheme counts from. That tells every lineman and the back [[RB]] who to block.\n3. **Count the box.** Many plays are called as a run with a pass option. If the defense has more men near the line than he has blockers, like when [[SS]] creeps down here, he **checks** out of the run.\n4. **Read the shell.** One safety or two tells him where the throw should go.\n\nHere [[QB]] sees seven in the box against six blockers, checks to a quick slant, and hits [[X]] where [[SS]] just left.",
+     "text": "Much of a quarterback's work is done before the ball is snapped.\n\n1. **Get the play.** In the pro game and now big-time college, the play call comes through a speaker in his helmet, which cuts off with 15 seconds left on the play clock.\n2. **Set the protection.** He (or the center) points out the **Mike**, the linebacker the blocking scheme counts from. That tells every lineman and the back [[RB]] who to block.\n3. **Count the box.** Many plays are called as a run with a pass option. If the defense has more men near the line than he has blockers, like when [[SS]] creeps down here, he **checks** out of the run.\n4. **Read the shell.** One safety or two tells him where the throw should go.\n\nHere [[QB]] sees seven in the box against six blockers, checks to a quick slant, and hits [[X]] where [[SS]] just left.",
      "board": {
       "title": "Seven in the box: checking to a pass",
       "a": "shotgun_2x2",
@@ -4544,12 +4581,12 @@
    {
     "id": "nickel",
     "title": "The nickel back: a starter in all but name",
-    "desc": "NFL defenses use a fifth defensive back on most snaps. Here's his job.",
+    "desc": "Pro defenses use a fifth defensive back on most snaps. Here's his job.",
     "levels": [
      2
     ],
     "lesson": {
-     "text": "Most NFL plays use three wide receivers, so defenses answer by swapping a linebacker for a fifth defensive back: the **nickel** [[NB]] (five DBs, like five cents).\n\nNickel is now the NFL's most common defense, so he plays more snaps than the \"base\" linebacker he replaced. His job is a hybrid:\n\n- **Cover the slot receiver** [[H]], who is quicker than outside receivers and has room to cut either way.\n- **Play the run like a linebacker.** Runs and screens come right at him, and he has to beat blocks from bigger players.\n- **Blitz** from the slot, where the offense often has no one assigned to him.\n\nHere the offense runs outside to his side. [[H]] tries to block him, but [[NB]] slips inside the block and tackles [[RB]] for a short gain. A nickel who can't tackle gets picked on all game.",
+     "text": "Most pro plays use three wide receivers, so defenses answer by swapping a linebacker for a fifth defensive back: the **nickel** [[NB]] (five DBs, like five cents).\n\nNickel is now the pro game's most common defense, so he plays more snaps than the \"base\" linebacker he replaced. His job is a hybrid:\n\n- **Cover the slot receiver** [[H]], who is quicker than outside receivers and has room to cut either way.\n- **Play the run like a linebacker.** Runs and screens come right at him, and he has to beat blocks from bigger players.\n- **Blitz** from the slot, where the offense often has no one assigned to him.\n\nHere the offense runs outside to his side. [[H]] tries to block him, but [[NB]] slips inside the block and tackles [[RB]] for a short gain. A nickel who can't tackle gets picked on all game.",
      "board": {
       "title": "Nickel vs. the outside run",
       "a": "shotgun_2x2",
@@ -4856,7 +4893,7 @@
      2
     ],
     "lesson": {
-     "text": "On many pass plays the running back [[RB]] doesn't run a route. He stays in to **block**, and it's one of the hardest jobs on the field.\n\nThe five linemen can block five rushers. If the defense sends a sixth, like the linebacker [[WILL]] here, someone has to pick him up. The back checks his assignment at the snap, finds the blitzer, and steps up into the gap to meet him **square**: low pads, hands inside, feet wide.\n\nMiss him and the quarterback [[QB]] gets sacked. Stop him and the QB has a clean pocket with a blitzing defense short on coverage, which is how big plays happen.\n\nWatch who's on the field on third down: many backs who run well get benched on passing downs because coaches don't trust their **pass protection**. It's the first thing young backs have to learn, in high school and the NFL alike.",
+     "text": "On many pass plays the running back [[RB]] doesn't run a route. He stays in to **block**, and it's one of the hardest jobs on the field.\n\nThe five linemen can block five rushers. If the defense sends a sixth, like the linebacker [[WILL]] here, someone has to pick him up. The back checks his assignment at the snap, finds the blitzer, and steps up into the gap to meet him **square**: low pads, hands inside, feet wide.\n\nMiss him and the quarterback [[QB]] gets sacked. Stop him and the QB has a clean pocket with a blitzing defense short on coverage, which is how big plays happen.\n\nWatch who's on the field on third down: many backs who run well get benched on passing downs because coaches don't trust their **pass protection**. It's the first thing young backs have to learn, in high school and the pro game alike.",
      "board": {
       "title": "Blitz pickup",
       "a": "shotgun_2x2",
@@ -5193,7 +5230,7 @@
     "title": "Inside zone: the line moves as one",
     "desc": "The whole line steps together; the back finds the crease.",
     "lesson": {
-     "text": "**Inside zone** is the most common run in football, from high school to the NFL. Every lineman takes the same **zone step** to the play side and blocks whoever shows up in his area, so the line moves as one unit.\n\n**Double teams** (combos) are the engine: two linemen hit a defensive tackle together, then one climbs to a linebacker. Here [[RG]] climbs to the [[MIKE]] and [[LG]] climbs to the [[WILL]].\n\nThe running back [[RB]] aims at the play-side guard and reads the first defensive lineman past the center. If it stays clean he hits it front-side; if the defense flows hard, he **cuts back** against the grain.\n\nWatch the back's patience: the good ones press the line and wait a beat for the combos to open the lane.",
+     "text": "**Inside zone** is the most common run in football, from high school to the pro game. Every lineman takes the same **zone step** to the play side and blocks whoever shows up in his area, so the line moves as one unit.\n\n**Double teams** (combos) are the engine: two linemen hit a defensive tackle together, then one climbs to a linebacker. Here [[RG]] climbs to the [[MIKE]] and [[LG]] climbs to the [[WILL]].\n\nThe running back [[RB]] aims at the play-side guard and reads the first defensive lineman past the center. If it stays clean he hits it front-side; if the defense flows hard, he **cuts back** against the grain.\n\nWatch the back's patience: the good ones press the line and wait a beat for the combos to open the lane.",
      "board": {
       "title": "Inside zone right",
       "a": "singleback_12",
@@ -6405,7 +6442,7 @@
     "title": "The RPO: one defender decides run or pass",
     "desc": "The line blocks a run, but the QB can still throw. One read decides.",
     "lesson": {
-     "text": "On a **run-pass option (RPO)**, the line blocks a run and the back [[RB]] takes a handoff path, but the quarterback [[QB]] watches one defender, here the nickel [[NB]], before he lets go of the ball.\n\n- If [[NB]] steps in to stop the run, he's left the space behind him. The QB pulls the ball and throws a quick slant to [[H]] in that space.\n- If [[NB]] stays back in coverage, the QB hands off and the run has one fewer defender to beat.\n\nThe defender is wrong either way. The catch: linemen are run blocking and moving forward, and on a pass they can't be far downfield. The limit is 1 yard in the NFL, 2 in high school and 3 in college. That extra room is a big reason RPOs took over college and high school offenses first.",
+     "text": "On a **run-pass option (RPO)**, the line blocks a run and the back [[RB]] takes a handoff path, but the quarterback [[QB]] watches one defender, here the nickel [[NB]], before he lets go of the ball.\n\n- If [[NB]] steps in to stop the run, he's left the space behind him. The QB pulls the ball and throws a quick slant to [[H]] in that space.\n- If [[NB]] stays back in coverage, the QB hands off and the run has one fewer defender to beat.\n\nThe defender is wrong either way. The catch: linemen are run blocking and moving forward, and on a pass they can't be far downfield. The limit is 1 yard in the pro game, 2 in high school and 3 in college. That extra room is a big reason RPOs took over college and high school offenses first.",
      "board": {
       "title": "RPO: reading the nickel",
       "a": "shotgun_2x2",
@@ -6725,7 +6762,7 @@
      2
     ],
     "lesson": {
-     "text": "Many NFL offenses build around two plays that look the same for the first second.\n\n**Outside zone:** the whole line runs sideways together and the back [[RB]] aims wide, looking for a lane to cut up. Run it enough and the linebackers [[MIKE]] and [[WILL]] learn to sprint to the side the line moves.\n\n**The bootleg:** same start, but the QB [[QB]] fakes the handoff and rolls out the **other** way, often with nobody blocking for him. The tight end [[TE2]] slips across the field on a crossing route, and the linebackers who flowed with the fake are running the wrong way.\n\nThe bootleg also moves the launch point, so the pass rush has to chase, and it gives the QB an easy run-or-throw read on the move.",
+     "text": "Many pro offenses build around two plays that look the same for the first second.\n\n**Outside zone:** the whole line runs sideways together and the back [[RB]] aims wide, looking for a lane to cut up. Run it enough and the linebackers [[MIKE]] and [[WILL]] learn to sprint to the side the line moves.\n\n**The bootleg:** same start, but the QB [[QB]] fakes the handoff and rolls out the **other** way, often with nobody blocking for him. The tight end [[TE2]] slips across the field on a crossing route, and the linebackers who flowed with the fake are running the wrong way.\n\nThe bootleg also moves the launch point, so the pass rush has to chase, and it gives the QB an easy run-or-throw read on the move.",
      "board": {
       "title": "Outside zone left, bootleg right",
       "a": "singleback_12",
@@ -7121,13 +7158,13 @@
   "rules": [
    {
     "id": "refs",
-    "title": "Where the NFL's seven officials stand",
+    "title": "Where the pro game's seven officials stand",
     "desc": "Seven officials, each with a key at the snap. What the field judge does.",
     "levels": [
      2
     ],
     "lesson": {
-     "text": "An NFL crew has seven officials, and each one has a **key** at the snap.\n\n- **Referee** ([[R]]): behind the backfield, watches the QB and roughing calls.\n- **Umpire** ([[U]]): in the NFL he stands in the offensive backfield; he watches the interior line for holding.\n- **Down judge** and **line judge** ([[DJ]], [[LJ]]): on the line of scrimmage at each sideline. Offside, false starts, the spot of the ball.\n- **Side judge** and **field judge** ([[SJ]], [[FJ]]): about 20 yards deep on each sideline. They take the receivers on their side: catches, pass interference, sideline calls.\n- **Back judge** ([[BJ]]): the deepest, in the middle, for deep passes and the tight end and backs.\n\nThe **field judge** also stands under the goal posts with the back judge to rule on field goals and extra points.",
+     "text": "A pro crew has seven officials, and each one has a **key** at the snap.\n\n- **Referee** ([[R]]): behind the backfield, watches the QB and roughing calls.\n- **Umpire** ([[U]]): in the pro game he stands in the offensive backfield; he watches the interior line for holding.\n- **Down judge** and **line judge** ([[DJ]], [[LJ]]): on the line of scrimmage at each sideline. Offside, false starts, the spot of the ball.\n- **Side judge** and **field judge** ([[SJ]], [[FJ]]): about 20 yards deep on each sideline. They take the receivers on their side: catches, pass interference, sideline calls.\n- **Back judge** ([[BJ]]): the deepest, in the middle, for deep passes and the tight end and backs.\n\nThe **field judge** also stands under the goal posts with the back judge to rule on field goals and extra points.",
      "board": {
       "title": "Officials on a deep pass",
       "a": "i_form",
@@ -7339,7 +7376,7 @@
      },
      "followups": [
       "Who throws the holding flags?",
-      "How does replay review work in the NFL?",
+      "How does replay review work in the pro game?",
       "Who decides where the ball is spotted?"
      ]
     }
@@ -7352,7 +7389,7 @@
      1
     ],
     "lesson": {
-     "text": "Major college games use **eight officials**, one more than the NFL.\n\n- **Referee** [[R]] and **center judge** [[CJ]]: both in the offensive backfield. The referee is the crew chief and watches the quarterback; the center judge, the eighth official, helps with the line, spots the ball and keeps an eye on the play clock between snaps.\n- **Umpire** [[U]]: unlike the NFL, he usually stands on the **defensive** side, about 5 to 7 yards behind the line among the linebackers, watching the interior line for holding.\n- **Linesman** [[DJ]] and **line judge** [[LJ]]: on the sidelines at the line of scrimmage, for offside and the spot.\n- **Side judge** [[SJ]], **field judge** [[FJ]] and **back judge** [[BJ]]: deep, covering receivers and long passes.\n\nWith the umpire so close to the action, watch him dodge players on runs up the middle.",
+     "text": "Major college games use **eight officials**, one more than the pro game.\n\n- **Referee** [[R]] and **center judge** [[CJ]]: both in the offensive backfield. The referee is the crew chief and watches the quarterback; the center judge, the eighth official, helps with the line, spots the ball and keeps an eye on the play clock between snaps.\n- **Umpire** [[U]]: unlike the pro game, he usually stands on the **defensive** side, about 5 to 7 yards behind the line among the linebackers, watching the interior line for holding.\n- **Linesman** [[DJ]] and **line judge** [[LJ]]: on the sidelines at the line of scrimmage, for offside and the spot.\n- **Side judge** [[SJ]], **field judge** [[FJ]] and **back judge** [[BJ]]: deep, covering receivers and long passes.\n\nWith the umpire so close to the action, watch him dodge players on runs up the middle.",
      "board": {
       "title": "A college crew on a pass play",
       "a": "i_form",
@@ -8059,9 +8096,9 @@
    {
     "id": "catch",
     "title": "One foot or two: what counts as a catch",
-    "desc": "Two feet in the NFL, one foot in college and high school.",
+    "desc": "Two feet in the pro game, one foot in college and high school.",
     "lesson": {
-     "text": "A catch needs three things: **control** of the ball, **inbounds**, and holding it long enough.\n\n- **NFL:** the receiver must get **two feet** (or a knee or other body part) down inbounds with control, and keep control long enough to make a **football move**, like a third step or reaching the ball forward. If he's going to the ground, he must hold it through contact with the ground.\n- **College and high school:** **one foot** inbounds with control is enough.\n\nThat's why sideline catches look so different on Saturday and Sunday. Here [[Z]] catches the out route at the sideline and gets one foot down before his momentum carries him out. In college or high school, that's a catch. In the NFL it's **incomplete** unless he drags the second foot in too, which is why NFL receivers practice the **toe-tap**.",
+     "text": "A catch needs three things: **control** of the ball, **inbounds**, and holding it long enough.\n\n- **Pro:** the receiver must get **two feet** (or a knee or other body part) down inbounds with control, and keep control long enough to make a **football move**, like a third step or reaching the ball forward. If he's going to the ground, he must hold it through contact with the ground.\n- **College and high school:** **one foot** inbounds with control is enough.\n\nThat's why sideline catches look so different on Saturday and Sunday. Here [[Z]] catches the out route at the sideline and gets one foot down before his momentum carries him out. In college or high school, that's a catch. In the pro game it's **incomplete** unless he drags the second foot in too, which is why pro receivers practice the **toe-tap**.",
      "board": {
       "title": "Sideline catch: one foot or two?",
       "a": "shotgun_2x2",
@@ -8304,7 +8341,7 @@
         }
        },
        {
-        "caption": "One foot lands in, then he drifts out: catch in college and HS, incomplete in the NFL.",
+        "caption": "One foot lands in, then he drifts out: catch in college and HS, incomplete in the pros.",
         "dur": 1.6,
         "moves": [
          {
@@ -8336,7 +8373,7 @@
       ]
      },
      "followups": [
-      "Why did the NFL keep the two-feet rule?",
+      "Why did the pro game keep the two-feet rule?",
       "What is a football move?",
       "Can a receiver be forced out?"
      ]
@@ -8347,7 +8384,7 @@
     "title": "Pass interference: when contact becomes a flag",
     "desc": "Both players can play the ball. Grabbing an arm before it arrives is a foul.",
     "lesson": {
-     "text": "Once the pass is in the air, neither the receiver nor the defender may **hinder** the other's chance to catch it. Both can play the ball, and incidental contact is fine. A flag comes for grabbing an arm, pulling the jersey, cutting the receiver off without looking for the ball, or arm-barring before it arrives.\n\nHere [[CBL]] is beaten, so he grabs [[X]]'s arm before the ball comes down. That's **defensive pass interference**.\n\nThe penalty is where the levels differ most:\n- **NFL:** a **spot foul**, so the ball goes where the foul happened, plus a first down. A 40-yard penalty is possible.\n- **College:** 15 yards from the previous spot (or the spot, if closer), plus a first down.\n- **High school:** 15 yards, with **no** automatic first down.",
+     "text": "Once the pass is in the air, neither the receiver nor the defender may **hinder** the other's chance to catch it. Both can play the ball, and incidental contact is fine. A flag comes for grabbing an arm, pulling the jersey, cutting the receiver off without looking for the ball, or arm-barring before it arrives.\n\nHere [[CBL]] is beaten, so he grabs [[X]]'s arm before the ball comes down. That's **defensive pass interference**.\n\nThe penalty is where the levels differ most:\n- **Pro:** a **spot foul**, so the ball goes where the foul happened, plus a first down. A 40-yard penalty is possible.\n- **College:** 15 yards from the previous spot (or the spot, if closer), plus a first down.\n- **High school:** 15 yards, with **no** automatic first down.",
      "board": {
       "title": "Deep ball: the arm grab",
       "a": "shotgun_2x2",
@@ -8636,7 +8673,7 @@
     "title": "Holding: why it isn't called on every play",
     "desc": "Hands inside are legal. Grabbing outside and pulling him down is a flag.",
     "lesson": {
-     "text": "Offensive linemen can use their hands, as long as they stay **inside** the defender's frame, on the chest. Grabbing and twisting is legal-looking chaos; officials flag holding when the blocker **restricts** the defender in a way that changes the play.\n\n**Usually a flag:** the hands slide outside the shoulders, the defender is turned or yanked to the ground, the jersey stretches, or a hold stops a sack. Here [[DEL]] beats [[LT]] around the edge, so the tackle hooks his shoulder and pulls him down.\n\n**Usually not:** tight hands inside, even if a rusher can't get free.\n\nOffensive holding is **10 yards** at every level. **Defensive** holding differs: 5 yards and an automatic first down in the NFL, 10 yards and a first down in college, 10 yards with no automatic first down in high school.",
+     "text": "Offensive linemen can use their hands, as long as they stay **inside** the defender's frame, on the chest. Grabbing and twisting is legal-looking chaos; officials flag holding when the blocker **restricts** the defender in a way that changes the play.\n\n**Usually a flag:** the hands slide outside the shoulders, the defender is turned or yanked to the ground, the jersey stretches, or a hold stops a sack. Here [[DEL]] beats [[LT]] around the edge, so the tackle hooks his shoulder and pulls him down.\n\n**Usually not:** tight hands inside, even if a rusher can't get free.\n\nOffensive holding is **10 yards** at every level. **Defensive** holding differs: 5 yards and an automatic first down in the pro game, 10 yards and a first down in college, 10 yards with no automatic first down in high school.",
      "board": {
       "title": "Beaten around the edge",
       "a": "shotgun_2x2",
