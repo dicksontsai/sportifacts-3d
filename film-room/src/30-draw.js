@@ -205,5 +205,73 @@ function drawGolf(g, b){
     el("path",{d:`M${px},${py-s*1.9} L${px+s*1.05},${py-s*1.6} L${px},${py-s*1.3} Z`, fill:"#E0403A"}, g);
   }
 }
-const DRAW = {golf:drawGolf, football:drawFootball, soccer:drawSoccer, basketball:drawBasketball, baseball:drawBaseball, hockey:drawHockey, volleyball:drawVolleyball, tennis:drawTennis, rugby:drawRugby, swimming:drawPool};
+function drawTrack(g, b){
+  const O = OVALS[b.oval] || OVALS["400"], n = O.lanes, [y0,y1] = b.view, [xa,xb] = b.xr || F.x, lw = Math.max(0.05, F.r*0.09);
+  const XY = (sv, yv) => TRACK_XY(O, sv, yv), B = OVAL_B(O);
+  const loop = yv => { const pts = []; for (let sv = 0; sv <= O.len; sv += 2) pts.push(XY(Math.min(sv, O.len - 0.01), yv)); return pts; };
+  const along = (s0, s1, yv) => { const pts = [], k = Math.max(2, Math.ceil(Math.abs(s1-s0)/2)); for (let i = 0; i <= k; i++) pts.push(XY(s0 + (s1-s0)*i/k, yv)); return pts; };
+  const across = (sv, ya, yb, attrs) => pathW(g, [XY(sv, ya), XY(sv, yb)], attrs);
+  const label = (x, y, text, size, fill) => { const [sx,sy] = T(x, y); const t = el("text",{x:sx,y:sy,"font-size":size,fill:fill || "#F3E7DA","fill-opacity":0.85,"text-anchor":"middle","dominant-baseline":"central","font-family":"Barlow Condensed, Arial Narrow, sans-serif","font-weight":600,"letter-spacing":0.04},g); t.textContent = text; };
+  const RED = "#A8442D", Wt = {stroke:"#F7F1EA", fill:"none"};
+  rectW(g, xa-5, y0-5, xb+5, y1+5, {fill:"#24352B"});
+  pathW(g, loop(n + 0.5), {fill:RED});
+  const yIn = -O.R, yOut = -(O.R + O.lw*n);
+  if (O.chute) rectW(g, O.S/2 - O.S - O.chute, yOut, -O.S/2 + 0.5, yIn, {fill:RED});
+  if (O.run) rectW(g, O.S/2 - 0.5, yOut, O.S/2 + O.run, yIn, {fill:RED});
+  pathW(g, loop(0.5), {fill:"#2F6B3C"});
+  for (let k = 0; k <= n; k++) {
+    const yv = k + 0.5, at = {...Wt, "stroke-width": k === 0 ? lw*1.8 : lw, "stroke-opacity": k === 0 ? 0.95 : 0.7};
+    pathW(g, loop(yv), at);
+    if (O.chute) pathW(g, along(-(O.S + O.chute), -O.S, yv), at);
+    if (O.run) pathW(g, along(0, 0, yv).concat([[O.S/2 + O.run, -(O.R + O.lw*(yv-0.5))]]), at);
+  }
+  across(0, 0.5, n + 0.5, {...Wt, "stroke-width":lw*3.2});
+  const fin = XY(0, n + 1.6); label(fin[0], fin[1], "FINISH", Math.max(0.9, F.r*1.0));
+  for (let k = 1; k <= n; k++) { const p = XY(-4, k); label(p[0], p[1], String(k), O.lw*0.72); }
+  const laneTick = (sv, k, attrs) => across(sv, k - 0.5, k + 0.5, attrs);
+  const band = (sa, sb, ya, yb, attrs) => { const pts = along(sa, sb, ya).concat(along(sb, sa, yb)); return el("path",{d:pts.map((p,i)=>{const [x,y]=T(p[0],p[1]); return (i?"L":"M")+r2(x)+","+r2(y);}).join(" ")+"Z", ...attrs}, g); };
+  const ORA = "#F2C230", BLU = "#7CC4F2", GRN = "#5BD68A";
+  (b.marks || []).forEach(m => {
+    const kind = m.mark, lanesOf = () => Array.from({length:n}, (_, i) => i + 1).filter(k => !m.lanes || m.lanes.includes(k));
+    if (/^stagger(200|400|800|4x400)$/.test(kind) && b.oval === "400") {
+      const race = kind === "stagger4x400" ? "4x400" : Number(kind.slice(7));
+      lanesOf().forEach(k => laneTick(TRACK_START(O, k, race), k, {...Wt, "stroke-width":lw*2.4}));
+    } else if (kind === "zones4x100" && b.oval === "400") {
+      lanesOf().forEach(k => { const f0 = OVAL_LAP(O, k) - 400;
+        [100, 200, 300].forEach(d => { const sa = TRACK_LANE_S(O, k, f0 + d - 20), sb = TRACK_LANE_S(O, k, f0 + d + 10);
+          band(sa, sb, k - 0.5, k + 0.5, {fill:ORA, "fill-opacity":0.12, stroke:"none"});
+          [sa, sb].forEach(sv => laneTick(sv, k, {stroke:ORA, "stroke-width":lw*1.8}));
+          laneTick(TRACK_LANE_S(O, k, f0 + d), k, {stroke:ORA, "stroke-width":lw*0.8, "stroke-dasharray":`${lw*2} ${lw*2}`}); }); });
+    } else if (kind === "zones4x400" && b.oval === "400") {
+      lanesOf().forEach(k => { const f = (STAGGER_4X400[k] || 0) + 400, sa = TRACK_LANE_S(O, k, f - 10), sb = TRACK_LANE_S(O, k, f + 10);
+        band(sa, sb, k - 0.5, k + 0.5, {fill:BLU, "fill-opacity":0.15, stroke:"none"}); [sa, sb].forEach(sv => laneTick(sv, k, {stroke:BLU, "stroke-width":lw*1.8})); });
+      band(-10, 10, 0.5, n + 0.5, {fill:BLU, "fill-opacity":0.12, stroke:"none"});
+      [-10, 10].forEach(sv => across(sv, 0.5, n + 0.5, {stroke:BLU, "stroke-width":lw*1.8}));
+    } else if (kind === "break") {
+      const sv = b.oval === "200" ? 2*B + O.S : B;
+      across(sv, 1.5, n + 0.5, {stroke:GRN, "stroke-width":lw*2.6});
+      const p = XY(sv, n + 1.5); label(p[0], p[1], "BREAK", Math.max(0.9, F.r*0.9), GRN);
+    } else if (/^hurdles(110|100|400|300)$/.test(kind) && b.oval === "400") {
+      const ev = Number(kind.slice(7));
+      lanesOf().forEach(k => {
+        const list = ev === 110 ? Array.from({length:10}, (_, i) => -110 + 13.72 + 9.14*i) : ev === 100 ? Array.from({length:10}, (_, i) => -100 + 13 + 8.5*i)
+          : Array.from({length: ev === 400 ? 10 : 8}, (_, i) => TRACK_LANE_S(O, k, OVAL_LAP(O, k) - ev + 45 + 35*i));
+        list.forEach(sv => across(sv, k - 0.38, k + 0.38, {stroke:"#FFFFFF", "stroke-width":lw*2.2, "stroke-linecap":"round"}));
+      });
+    } else if (kind === "waterfall" || kind === "group") {
+      const s0 = m.x || 0, ahead = yv => 0.55*(yv - 0.5)*O.lw*Math.PI/2;
+      const curve = (ya, yb, sh) => { const pts = []; for (let yv = ya; yv <= yb + 0.001; yv += 0.25) pts.push(XY(s0 + sh + ahead(yv), yv)); pathW(g, pts, {...Wt, "stroke-width":lw*2.4}); };
+      if (kind === "waterfall") curve(0.5, n + 0.5, 0);
+      else {
+        const half = Math.floor(n/2) + 0.5, ah = m.ahead == null ? 6 : m.ahead; curve(0.5, half, 0); curve(half, n + 0.5, ah);
+        /* group 2 keeps to the outer half to the end of the first bend (on a 200 m track, to the break line after two bends) */
+        const base = ((s0 % O.len) + O.len) % O.len, ends = b.oval === "200" ? [2*B + O.S, 2*B + O.S + O.len] : [B, 2*B + O.S, B + O.len, 2*B + O.S + O.len];
+        const cut = ends.find(e => e > base + ah + 1) + (s0 - base);
+        pathW(g, along(s0 + ah, cut, half), {stroke:GRN, "stroke-width":lw*1.4, "stroke-dasharray":`${lw*3} ${lw*3}`, fill:"none"});
+        across(cut, half - 0.45, half + 0.45, {stroke:GRN, "stroke-width":lw*3});
+      }
+    }
+  });
+}
+const DRAW = {golf:drawGolf, football:drawFootball, soccer:drawSoccer, basketball:drawBasketball, baseball:drawBaseball, hockey:drawHockey, volleyball:drawVolleyball, tennis:drawTennis, rugby:drawRugby, swimming:drawPool, track:drawTrack};
 

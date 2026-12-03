@@ -167,6 +167,58 @@ FIELDS.swimming = {
   coords:"A pool seen from above, turned sideways: swimmers start at the left wall and race to the right. Pick the pool with \"pool\": \"25y6\" (25 yards, 6 lanes numbered 1-6), \"25y8\" (25 yards, lanes 1-8) or \"50m\" (50 meters, lanes 0-9). Match the level: high school and college race in 25-yard pools, the Olympics in a 50 m pool. x is distance from the start wall in the pool's own unit (0 to 25 or 0 to 50; the deck behind the blocks goes to x -4.5, beyond the far wall to len + 3.5). y runs across the pool: each lane is 2.5 wide and the lane at the bottom of the screen is the lowest number. Lane centres: y = 1.25 + 2.5 * k, where k counts lanes from the lowest number (25-yard pools: lane 1 at y 1.25, lane 4 at 8.75, lane 6 at 13.75, lane 8 at 18.75; 50 m: lane 0 at 1.25, lane 4 at 11.25, lane 9 at 23.75). The deck runs 2.6 below y 0 and 2.6 above the last lane: officials stand there (team \"ref\"). Drawn for you: lane ropes, the 15 m marks (x 15 and 35 in the 50 m pool; x 16.4 and 8.6 in a 25-yard pool), backstroke flags 5 from each wall, touchpads and blocks. A swimmer on a block stands at x -1.1; in the water x 0 to len. \"span\": [xMin, xMax] zooms along the pool (at least 8 long), e.g. [-4.5, 18] for the start and the first 15 m; \"view\": [yMin, yMax] zooms across to some lanes. Moves: kind \"route\" (solid) = swimming on the surface, \"drop\" (dashed) = underwater off a start or a wall, \"motion\" = walking on deck. Steps are not real time: a step may cover a whole length. No ball."
 };
 
+/* Track: a running track seen from above, the way a stadium camera on the roof sees it. The home straight is at the bottom and runners go
+   anticlockwise, so they run left to right along the home straight into the finish line at its right end. Boards are written in TRACK
+   coordinates, not x/y: "x" is metres run along lane 1 from the finish line (0 = finish, 100 = end of the first bend, 200 = the 200 m start,
+   400 = back at the finish; negative = the home straight before the finish and the chute behind it, down to -130), "y" is the lane
+   (1 = middle of lane 1, 8 = middle of lane 8, 0.5 = the inside kerb, 8.5 = the outside edge; below 0.5 is the infield, above 8.5 outside
+   the track). A runner at the same x in another lane stands level with lane 1 across the track. buildBoard turns these into
+   world metres (TRACK_XY) and bends every path around the curves. */
+const OVALS = {
+  "400": {len:400, S:84.39, R:36.5, lw:1.22, lanes:8, m1:0.3, chute:130, run:18},
+  "200": {len:200, S:45.02, R:17.2, lw:1.0, lanes:6, m1:0.3, chute:0, run:0}
+};
+const OVAL_B = o => Math.PI * (o.R + o.m1);                       // a bend, measured along lane 1
+const OVAL_RM = (o, k) => o.R + o.lw*(k-1) + (k === 1 ? o.m1 : 0.2);   // the measurement line of lane k
+function TRACK_XY(o, s, y){
+  const B = OVAL_B(o), S = o.S, r = o.R + o.lw*(y - 0.5);
+  if (s < 0 && s >= -(S + o.chute)) return [S/2 + s, -r];          // home straight and the chute behind it
+  s = ((s % o.len) + o.len) % o.len;
+  if (s < B) { const a = -Math.PI/2 + s/B*Math.PI; return [S/2 + r*Math.cos(a), r*Math.sin(a)]; }
+  if (s < B + S) return [S/2 - (s - B), r];
+  if (s < 2*B + S) { const a = Math.PI/2 + (s - B - S)/B*Math.PI; return [-S/2 + r*Math.cos(a), r*Math.sin(a)]; }
+  return [-S/2 + (s - 2*B - S), -r];
+}
+/* where a runner stands who has run f metres along lane k's own measurement line from the finish line (wraps each lap of that lane) */
+function TRACK_LANE_S(o, k, f){
+  const Bk = Math.PI*OVAL_RM(o,k), B = OVAL_B(o), S = o.S, Lk = 2*S + 2*Bk;
+  f = ((f % Lk) + Lk) % Lk;
+  if (f < Bk) return f/Bk*B;
+  if (f < Bk + S) return B + (f - Bk);
+  if (f < 2*Bk + S) return B + S + (f - Bk - S)/Bk*B;
+  return 2*B + S + (f - 2*Bk - S);
+}
+const OVAL_LAP = (o, k) => 2*o.S + 2*Math.PI*OVAL_RM(o,k);
+/* published staggers (metres ahead of lane 1 along each lane) for starts whose runners do not stay in lanes the whole lap */
+const STAGGER_800 = [0, 0, 3.526, 7.384, 11.260, 15.151, 19.061, 22.989, 26.933];
+const STAGGER_4X400 = [0, 0, 10.564, 22.088, 33.630, 45.185, 56.761, 68.355, 79.965];
+/* where each lane starts for a race of this length (track x), on the outdoor track */
+function TRACK_START(o, k, race){
+  if (race === 800) return TRACK_LANE_S(o, k, STAGGER_800[k] || 0);
+  if (race === "4x400") return TRACK_LANE_S(o, k, STAGGER_4X400[k] || 0);
+  if (race === 100) return -100;
+  if (race === 110) return -110;
+  return TRACK_LANE_S(o, k, OVAL_LAP(o,k) - race);   // 200, 300, 400: in lanes all the way
+}
+const TRACK_P = (race, n, pre) => Array.from({length:n}, (_, i) => { const k = i + 1; return {id:(pre || "L") + k, label:String(k), x:TRACK_START(OVALS["400"], k, race), y:k}; });
+FIELDS.track = {
+  unit:"meters", r:1.0, lw:0.3, x:[-100,100], view:[-56,56], flip:true, yLim:[-60,60], minView:10, surface:"dark", track:true, fixedView:true,
+  teamName:{a:"Runner", b:"Other runners", ref:"Official"},
+  a:{ start100:TRACK_P(100, 8), start200:TRACK_P(200, 8), start400:TRACK_P(400, 8), start800:TRACK_P(800, 8), start4x400:TRACK_P("4x400", 8) },
+  b:{}, refs:null, ball:null,
+  coords:"A 400 m track seen from above. The home straight is at the bottom; runners go anticlockwise, left to right along the home straight into the finish line at its right end. Write every position in TRACK coordinates: x = metres run along lane 1 from the finish line (0 finish, 0-115.6 the first bend, 115.6-200 the back straight, 200 the 200 m start where the second bend begins, 200-315.6 the second bend, 315.6-400 the home straight; negative = before the finish on the home straight, -100 the 100 m start, -110 the 110 m hurdles start, down to -130 in the chute). x may go past 400 for later laps. y = lane: 1 to 8 is the middle of each lane, 0.5 the inside kerb, 8.5 the outside edge, below 0.5 the infield, 9 to 11 outside the track where officials stand. A runner in lane 6 at x 50 is level with lane 1's x 50. Paths are bent around the curves for you, so a path [[0,1],[400,1]] runs one lap. Lane starts as track x for lanes 1 to 8 (staggered, so each lane runs the same distance): 200 m 200, 203.4, 206.9, 210.2, 213.3, 216.2, 219.0, 221.6; 400 m 0, 6.8, 13.8, 20.4, 26.6, 32.4, 37.9, 43.1; 800 m 0, 3.4, 6.9, 10.3, 13.4, 16.4, 19.2, 21.9; 4x400 leg 1 0, 10.3, 20.8, 30.7, 40.0, 48.8, 57.1, 65.0. Presets for team a: start100, start200, start400, start800, start4x400 (ids L1-L8, labelled 1-8). \"span\": [xFrom, xTo] zooms to that stretch of track (default: everyone on the board); [-20, 420] shows the whole track. \"marks\": a list of lines to draw: \"stagger200\", \"stagger400\", \"stagger800\", \"stagger4x400\", \"zones4x100\" (30 m exchange zones), \"zones4x400\", \"break\" (the 800 m and 4x400 break line), \"hurdles110\", \"hurdles100\", \"hurdles400\", \"hurdles300\", or {\"mark\":\"waterfall\",\"x\":start} and {\"mark\":\"group\",\"x\":start,\"ahead\":metres} for a curved distance start and a two-group start (the outer group starts \"ahead\" metres further on, default 6). \"oval\": \"200\" draws a 200 m indoor track with 6 lanes instead (the same coordinates, one lap is 200; the break line comes after two bends). Any mark can be written {\"mark\":name,\"lanes\":[4]} to draw it in some lanes only. Zones: x and y are the middle in track coordinates, w is metres along the track, h is lanes. The ball is the baton."
+};
+
 const KINDS = ["route","run","block","drop","motion","dribble","screen","rush","cut"];
 const ARROW_KINDS = {route:"arr",run:"arr",drop:"arr",motion:"arr",dribble:"arr",rush:"arr",cut:"arr",block:"tee",screen:"tee"};
 

@@ -115,9 +115,9 @@ function trimEnd(pts, by){
 
 function renderField(b){
   const F0 = b.field || FIELDS[b.sport];
-  B = b; F = b.r ? {...F0, r:b.r, lw:b.r*F0.lwRatio} : F0; VIEW = b.view; comp = compileField(b);
+  B = b; F = F0.track ? {...F0, r:b.r || F0.r, lw:b.lw || F0.lw} : b.r ? {...F0, r:b.r, lw:b.r*F0.lwRatio} : F0; VIEW = b.view; comp = compileField(b);
   boardEl.className = "board " + F.surface + (F.wide ? " wide" : "");
-  if (F.pool) boardEl.style.setProperty("--surround", "#2B3A44"); else boardEl.style.removeProperty("--surround");
+  if (F.pool) boardEl.style.setProperty("--surround", "#2B3A44"); else if (F.track) boardEl.style.setProperty("--surround", "#24352B"); else boardEl.style.removeProperty("--surround");
   const XR = b.xr || F.x, vw = XR[1]-XR[0], vh = VIEW[1]-VIEW[0];
   svg.setAttribute("viewBox", F.rot ? `0 0 ${vh} ${vw}` : `${XR[0]} 0 ${vw} ${vh}`);
   defs(F.r, F.lw);
@@ -126,6 +126,9 @@ function renderField(b){
   const dash = `${F.lw*2} ${F.lw*1.6}`;
   zoneEls = b.zones.map(z => {
     const g = el("g",{class:"zone "+z.team}, G.zones); const [cx,cy] = T(z.x,z.y);
+    if (z.shape === "band") { el("path",{d:dPath(z.pts)+"Z","stroke-width":F.lw*0.6,"stroke-dasharray":dash},g);
+      if (z.label) { const t = el("text",{x:cx, y:cy, "font-size":F.r*1.05, "dominant-baseline":"central"},g); t.textContent = z.label.toUpperCase(); }
+      return {g, it:z}; }
     const zw = F.rot ? z.h : z.w, zh = F.rot ? z.w : z.h;
     if (z.shape === "ellipse") el("ellipse",{cx,cy,rx:zw/2,ry:zh/2,"stroke-width":F.lw*0.6,"stroke-dasharray":dash},g);
     else if (z.shape === "line") { el("path",{d:dPath(z.pts), fill:"none", class:"zline", "stroke-width":F.lw*0.7, "stroke-dasharray":dash},g);
@@ -180,6 +183,7 @@ function renderField(b){
     if (b.sport === "football" || b.sport === "rugby") { el("ellipse",{rx:R*0.62, ry:R*0.4, fill: b.sport === "rugby" ? "#F3EEDF" : "#7A3E1B", stroke:"#2A1408", "stroke-width":F.lw*0.4}, ballEl); if (b.sport === "football") el("line",{x1:-R*0.22,y1:0,x2:R*0.22,y2:0,stroke:"#FFFFFF","stroke-width":F.lw*0.45},ballEl); }
     else if (b.sport === "basketball") { el("circle",{r:R*0.6, fill:"#E8590C", stroke:"#3B1A06", "stroke-width":F.lw*0.4}, ballEl); el("path",{d:`M${-R*0.6},0 H${R*0.6} M0,${-R*0.6} V${R*0.6}`, stroke:"#3B1A06", "stroke-width":F.lw*0.3}, ballEl); }
     else if (b.sport === "hockey") el("ellipse",{rx:R*0.45, ry:R*0.32, fill:"#111111"}, ballEl);
+    else if (b.sport === "track") el("rect",{x:-R*0.75, y:-R*0.2, width:R*1.5, height:R*0.4, rx:R*0.12, fill:"#F2C230", stroke:"#3B2A10", "stroke-width":F.lw*0.35}, ballEl);
     else if (b.sport === "tennis") el("circle",{r:R*0.42, fill:"#D7F04A", stroke:"#3B4A0A", "stroke-width":F.lw*0.4}, ballEl);
     else if (b.sport === "golf") el("circle",{r:R*0.42, fill:"#FFFFFF", stroke:"#111", "stroke-width":F.lw*0.35}, ballEl);
     else { el("circle",{r:R*0.55, fill:"#FFFFFF", stroke:"#111", "stroke-width":F.lw*0.45}, ballEl); el("circle",{r:R*0.2, fill: b.sport === "volleyball" ? "#2C6CA8" : b.sport === "baseball" ? "#C8312B" : "#111"}, ballEl); }
@@ -216,6 +220,11 @@ function fieldLegend(){
   if (F.pool) {
     items.push([sw(`<path d="M1 6H17" stroke="#E9EFE9" stroke-width="1.6"/><path d="M15 2.5L21 6 15 9.5z" fill="#E9EFE9"/>`), "swimming"]);
     items.push([sw(`<path d="M1 6H21" stroke="#E9EFE9" stroke-width="1.6" stroke-dasharray="3 2.4"/>`), "underwater"]);
+    return items;
+  }
+  if (F.track) {
+    items.push([sw(`<path d="M1 6H17" stroke="#E9EFE9" stroke-width="1.6"/><path d="M15 2.5L21 6 15 9.5z" fill="#E9EFE9"/>`), "running"]);
+    if (B.ball || B.steps.some(s => s.ball)) items.push([sw(`<rect x="4" y="4" width="14" height="4" rx="1.2" fill="#F2C230" stroke="#3B2A10"/>`), "baton"]);
     return items;
   }
   items.push([sw(`<path d="M1 6H17" stroke="#E9EFE9" stroke-width="1.6"/><path d="M15 2.5L21 6 15 9.5z" fill="#E9EFE9"/>`), "run / route"]);

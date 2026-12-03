@@ -81,7 +81,7 @@ export function checkFieldBoard(sport, spec, eng, text = '') {
   const inField = (x, y) => x >= F.x[0] + 0.6 * F.r - 0.02 && x <= F.x[1] - 0.6 * F.r + 0.02 && y >= F.yLim[0] - 0.02 && y <= F.yLim[1] + 0.02;
   (spec.players || []).forEach(p => {
     if (!p || p.id == null || !byId[String(p.id)] || p.x == null || p.y == null) return;
-    if (!inField(Number(p.x), Number(p.y))) say('warn', 'off_field', `${p.id} is placed at (${p.x}, ${p.y}), outside the field`);
+    if (!F.track && !inField(Number(p.x), Number(p.y))) say('warn', 'off_field', `${p.id} is placed at (${p.x}, ${p.y}), outside the field`);
   });
 
   // ----- steps
@@ -100,7 +100,7 @@ export function checkFieldBoard(sport, spec, eng, text = '') {
       if (m.path.length > 6) say('warn', 'path_cut', `step ${n}: ${m.id} has ${m.path.length} path points, only 6 are used`);
       if (m.kind && !eng.KINDS.includes(m.kind)) say('warn', 'move_kind', `step ${n}: ${m.id} has unknown kind "${m.kind}", drawn as a route`);
       m.path.slice(0, 6).forEach(pt => {
-        if (Array.isArray(pt) && !inField(Number(pt[0]), Number(pt[1]))) say('warn', 'off_field', `step ${n}: ${m.id} is sent to (${pt[0]}, ${pt[1]}), outside the field`);
+        if (Array.isArray(pt) && !F.track && !inField(Number(pt[0]), Number(pt[1]))) say('warn', 'off_field', `step ${n}: ${m.id} is sent to (${pt[0]}, ${pt[1]}), outside the field`);
       });
     });
     const dup = (s.moves || []).map(m => m && String(m.id)).filter((id, k, a) => id && a.indexOf(id) !== k);

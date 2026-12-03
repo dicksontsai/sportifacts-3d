@@ -10,7 +10,7 @@ const SPORTS = [
   {key:"tennis", name:"Tennis", color:"#3A6EA5", hook:"Serves, patterns, scoring", team:false, field:true, levels:["Club","College","Pro tour"], lens:["Fan","Parent","Player","Coach","Umpire"]},
   {key:"rugby", name:"Rugby", color:"#3D7A3E", hook:"Rucks, lineouts, sevens", team:true, field:true, levels:["Club","College","Pro / Olympic sevens"], lens:["Fan","Parent","Player","Coach","Ref"]},
   {key:"golf", name:"Golf", color:"#4F8A3C", hook:"The swing, course strategy", team:false, field:true, levels:["Weekend golfer","College","Tour"], lens:["Fan","Parent","Golfer","Coach","Rules official"]},
-  {key:"track", name:"Track & Field", color:"#B5452A", hook:"Starts, relays, race tactics", team:false, field:false, levels:["High school","College","Olympic"], lens:["Fan","Parent","Athlete","Coach","Official"]},
+  {key:"track", name:"Track & Field", color:"#B5452A", hook:"Starts, relays, race tactics", team:false, field:true, levels:["High school","College","Olympic"], lens:["Fan","Parent","Athlete","Coach","Official"]},
   {key:"swimming", name:"Swimming", color:"#1F7FA8", hook:"Strokes, turns, pacing", team:false, field:true, levels:["High school","College","Olympic"], lens:["Fan","Parent","Swimmer","Coach","Official"]}
 ];
 /* kids get the brand-new path (basics first, nothing assumed) plus a kid's voice from Claude, at the youngest level of play */
