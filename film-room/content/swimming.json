@@ -5717,7 +5717,7 @@
     "title": "Lane 4 for the fastest, then out to the edges",
     "desc": "How the final is lined up, and why the middle lanes win more medals.",
     "lesson": {
-     "text": "Lanes in an Olympic final aren't drawn: they're earned in the semifinals or heats. The fastest qualifier gets **lane 4**, the second-fastest **lane 5**, then **3, 6, 2, 7, 1, 8**, working out from the middle. The pool has ten lanes; at the Olympics, **lanes 0 and 9** stay empty in finals except to settle ties.\n\nWhy it matters:\n\n- **Seeing the race.** From lanes 4 and 5 a swimmer can see the main rivals on both sides. From lane 8 the leaders are far away.\n- **Water.** Outside lanes sit next to the pool wall, where waves bounce back. Modern pools absorb most of this, but not all.\n- **Results.** A study of world championships from 2013 to 2023 found lanes 4 and 5 produced the most top-three finishes and the outside lanes the fewest, especially in distance races. Most of that is because faster swimmers are in the middle.",
+     "text": "Lanes in an Olympic final aren't drawn: they're earned in the semifinals or heats. The fastest qualifier gets **lane 4**, the second-fastest **lane 5**, then **3, 6, 2, 7, 1, 8**, working out from the middle. The pool has ten lanes; at the Olympics, **lanes 0 and 9** stay empty in finals except to settle ties.\n\nWhy it matters:\n\n- **Seeing the race.** From lanes 4 and 5 a swimmer can see the main rivals on both sides. From lane 8 the leaders are far away.\n- **Water.** The middle of the pool is the calmest. That's one reason the two lanes beside the walls are left empty.\n- **Results.** A study of world championships from 2013 to 2023 found lanes 4 and 5 produced the most top-three finishes and the outside lanes the fewest, especially in distance races. Most of that is because faster swimmers are in the middle.",
      "board": {
       "title": "Filling the final from the middle",
       "pool": "50m",
@@ -8826,7 +8826,7 @@
        {
         "x": 8,
         "y": 7.55,
-        "text": "-0.02: DQ",
+        "text": "-0.06: DQ",
         "step": 2
        }
       ],
@@ -8868,7 +8868,7 @@
         ]
        },
        {
-        "caption": "L3 goes two hundredths early. The pads catch it; the referee rules.",
+        "caption": "L3 goes six hundredths early. The pads catch it; the referee rules.",
         "dur": 1.8,
         "moves": [
          {
