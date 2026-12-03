@@ -386,7 +386,7 @@
        "url": "https://cdn1.sportngin.com/attachments/document/945a-3442848/2025-29_USAH_Playing_Rules.pdf"
       },
       {
-       "name": "NHL Official Rules 2026-27",
+       "name": "Pro league official rules, 2026-27",
        "url": "https://media.nhl.com/site/asset/public/ext/2026-27/2026-27Rules.pdf"
       }
      ],
@@ -675,7 +675,7 @@
      },
      "sources": [
       {
-       "name": "NHL Official Rules 2026-27",
+       "name": "Pro league official rules, 2026-27",
        "url": "https://media.nhl.com/site/asset/public/ext/2026-27/2026-27Rules.pdf"
       },
       {
@@ -868,7 +868,7 @@
      },
      "sources": [
       {
-       "name": "NHL Official Rules 2026-27",
+       "name": "Pro league official rules, 2026-27",
        "url": "https://media.nhl.com/site/asset/public/ext/2026-27/2026-27Rules.pdf"
       },
       {
@@ -3412,7 +3412,7 @@
      2
     ],
     "lesson": {
-     "text": "In their own end, most NHL teams mix two ideas:\n\n- **Up high**, the wingers play **man-to-man**: [[bLW]] and [[bRW]] each stick with one of the other team's defensemen, [[RD]] and [[LD]], wherever they skate along the blue line.\n- **Down low**, the defensemen and center play **zone**: [[bLD]] takes whoever is in the strong-side corner, [[bRD]] owns the front of the net, and [[bC]] the low slot.\n\nWhy mix? Point shots through traffic are dangerous, so the wingers deny those shooters the puck. But chasing behind the net pulls defenders out of the slot, so the low three hold their areas and hand attackers off to each other.\n\nWatch [[LD]] slide along the blue line toward the middle: [[bRW]] follows step for step. When the puck goes low to [[RW]], [[bLD]] takes them and [[bRD]] stays in front. The opening comes when attackers rotate, as [[C]] and [[RD]] do here, and two defenders hesitate over who takes whom.",
+     "text": "In their own end, most pro teams mix two ideas:\n\n- **Up high**, the wingers play **man-to-man**: [[bLW]] and [[bRW]] each stick with one of the other team's defensemen, [[RD]] and [[LD]], wherever they skate along the blue line.\n- **Down low**, the defensemen and center play **zone**: [[bLD]] takes whoever is in the strong-side corner, [[bRD]] owns the front of the net, and [[bC]] the low slot.\n\nWhy mix? Point shots through traffic are dangerous, so the wingers deny those shooters the puck. But chasing behind the net pulls defenders out of the slot, so the low three hold their areas and hand attackers off to each other.\n\nWatch [[LD]] slide along the blue line toward the middle: [[bRW]] follows step for step. When the puck goes low to [[RW]], [[bLD]] takes them and [[bRD]] stays in front. The opening comes when attackers rotate, as [[C]] and [[RD]] do here, and two defenders hesitate over who takes whom.",
      "board": {
       "title": "Man up high, zone down low",
       "a": "offensive_zone",
@@ -3859,11 +3859,11 @@
      },
      "sources": [
       {
-       "name": "NHL Official Rules 2026-27",
+       "name": "Pro league official rules, 2026-27",
        "url": "https://media.nhl.com/site/asset/public/ext/2026-27/2026-27Rules.pdf"
       },
       {
-       "name": "NHL: rule changes for 2019-20",
+       "name": "Pro league rule changes, 2019-20",
        "url": "https://nhl.com/news/nhl-announces-rule-changes-for-2019-20-season-307949196"
       }
      ],
@@ -4596,7 +4596,7 @@
      },
      "sources": [
       {
-       "name": "NHL Official Rules 2026-27",
+       "name": "Pro league official rules, 2026-27",
        "url": "https://media.nhl.com/site/asset/public/ext/2026-27/2026-27Rules.pdf"
       },
       {
@@ -5301,7 +5301,7 @@
      2
     ],
     "lesson": {
-     "text": "Trailing late, NHL teams pull the goalie for a sixth attacker, and lately those 6-on-5 goals have come at a near-record pace.\n\nThe attack usually runs its **power-play setup** plus one: [[LD]] at the top, [[RD]] and [[LW]] on the half-walls, [[C]] in the slot, [[RW]] screening, and the extra attacker [[X]] low on the far side.\n\nThe defense has five to cover six, so it plays a compact **diamond** around the slot and gives up the outside. Coaches say the spot it most often loses is the **back post**: the side of the net away from the puck. As [[RD]] walks down the wall, [[bRD]] has to shade toward the puck, and [[X]] sneaks in behind for a pass across the crease.\n\nWatch where the extra attacker goes. If they drift to the back door and nobody follows, the tying goal is one pass away. And if the defense wins the puck, the empty net is 180 feet away and wide open.",
+     "text": "Trailing late, pro teams pull the goalie for a sixth attacker, and lately those 6-on-5 goals have come at a near-record pace.\n\nThe attack usually runs its **power-play setup** plus one: [[LD]] at the top, [[RD]] and [[LW]] on the half-walls, [[C]] in the slot, [[RW]] screening, and the extra attacker [[X]] low on the far side.\n\nThe defense has five to cover six, so it plays a compact **diamond** around the slot and gives up the outside. Coaches say the spot it most often loses is the **back post**: the side of the net away from the puck. As [[RD]] walks down the wall, [[bRD]] has to shade toward the puck, and [[X]] sneaks in behind for a pass across the crease.\n\nWatch where the extra attacker goes. If they drift to the back door and nobody follows, the tying goal is one pass away. And if the defense wins the puck, the empty net is 180 feet away and wide open.",
      "board": {
       "title": "Six on five",
       "view": [
@@ -5528,7 +5528,7 @@
      },
      "sources": [
       {
-       "name": "NHL coaches on 6-on-5 play",
+       "name": "Pro coaches on 6-on-5 play",
        "url": "https://www.nhl.com/news/coaches-room-6-on-5-scoring-comebacks-on-rise-in-nhl-this-season"
       }
      ],
@@ -5547,7 +5547,7 @@
      2
     ],
     "lesson": {
-     "text": "Regular-season NHL overtime is **3-on-3** for five minutes, then a **shootout** if it's still tied.\n\nWith so much open ice, losing the puck usually means a breakaway or a 2-on-1 against. So most teams now play **keep-away**: possession matters more than a quick shot.\n\nWatch [[C]]. Carrying into the zone with all three defenders back, there's no lane, so instead of forcing a shot, [[C]] **circles back** toward center. That regroup buys time for a **line change on the fly**: [[LW]] goes to the bench and the fresh [[nLW]] jumps on. Now [[C]] attacks again with a rested teammate flying up the wing against tired defenders.\n\nPenalties add skaters: one makes it **4-on-3**. And a team that pulls its goalie in overtime and gives up a goal loses the point it already earned for the tie, unless the goalie came off for a delayed penalty.",
+     "text": "Regular-season pro overtime is **3-on-3** for five minutes, then a **shootout** if it's still tied.\n\nWith so much open ice, losing the puck usually means a breakaway or a 2-on-1 against. So most teams now play **keep-away**: possession matters more than a quick shot.\n\nWatch [[C]]. Carrying into the zone with all three defenders back, there's no lane, so instead of forcing a shot, [[C]] **circles back** toward center. That regroup buys time for a **line change on the fly**: [[LW]] goes to the bench and the fresh [[nLW]] jumps on. Now [[C]] attacks again with a rested teammate flying up the wing against tired defenders.\n\nPenalties add skaters: one makes it **4-on-3**. And a team that pulls its goalie in overtime and gives up a goal loses the point it already earned for the tie, unless the goalie came off for a delayed penalty.",
      "board": {
       "title": "Regroup and change",
       "view": [
@@ -5800,7 +5800,7 @@
      },
      "sources": [
       {
-       "name": "NHL Official Rules 2026-27",
+       "name": "Pro league official rules, 2026-27",
        "url": "https://media.nhl.com/site/asset/public/ext/2026-27/2026-27Rules.pdf"
       }
      ],
@@ -7424,7 +7424,7 @@
      2
     ],
     "lesson": {
-     "text": "Tracking studies of NHL zone entries found that carrying the puck into the zone produces roughly **twice** the shots and goals of dumping it in. That's why skilled teams try to enter with **control** first.\n\nThe key is the defense's choice. When [[C]] arrives at the blue line with speed and support, [[bLD]] and [[bRD]] have to back up to protect the net. Once [[C]] is in the zone with the puck, they keep backing off, and [[LW]] finds open ice in the circle.\n\nDumping it in turns the puck over and starts a race. Teams still do it when the line is clogged, when they need a line change, or when they're protecting a lead.\n\nWatch the blue line on every rush: does the carrier keep the puck, pass it in, or chip it deep? You'll start to see which teams create chances and which spend their night chasing.",
+     "text": "Tracking studies of pro zone entries found that carrying the puck into the zone produces roughly **twice** the shots and goals of dumping it in. That's why skilled teams try to enter with **control** first.\n\nThe key is the defense's choice. When [[C]] arrives at the blue line with speed and support, [[bLD]] and [[bRD]] have to back up to protect the net. Once [[C]] is in the zone with the puck, they keep backing off, and [[LW]] finds open ice in the circle.\n\nDumping it in turns the puck over and starts a race. Teams still do it when the line is clogged, when they need a line change, or when they're protecting a lead.\n\nWatch the blue line on every rush: does the carrier keep the puck, pass it in, or chip it deep? You'll start to see which teams create chances and which spend their night chasing.",
      "board": {
       "title": "Entry with control",
       "view": [
@@ -7895,7 +7895,7 @@
      },
      "sources": [
       {
-       "name": "NHL Official Rules 2026-27",
+       "name": "Pro league official rules, 2026-27",
        "url": "https://media.nhl.com/site/asset/public/ext/2026-27/2026-27Rules.pdf"
       }
      ],
@@ -9890,7 +9890,7 @@
      2
     ],
     "lesson": {
-     "text": "**Icing** is when a team shoots the puck from its own side of the red line all the way across the other team's goal line untouched. The NHL uses **hybrid icing**: it's a race, but a short one.\n\nWhen the puck crosses the goal line, the linesperson [[L]] watches the two skaters chasing it, here [[LD]] and [[bRW]]. Whoever is ahead when the first of them reaches the **end-zone faceoff dots** decides it. If the defending player, [[LD]], leads, it's icing and the whistle blows. If the attacker, [[bRW]], leads, icing is waved off and play continues. Too close to call: icing.\n\nEnding the race at the dots keeps players from crashing into the end boards at full speed.\n\nIcing also costs the team that did it: its players **can't change** for the faceoff and can't use their timeout to rest, and the other team picks the faceoff dot in that end. Shorthanded teams are allowed to ice it.",
+     "text": "**Icing** is when a team shoots the puck from its own side of the red line all the way across the other team's goal line untouched. Pro hockey uses **hybrid icing**: it's a race, but a short one.\n\nWhen the puck crosses the goal line, the linesperson [[L]] watches the two skaters chasing it, here [[LD]] and [[bRW]]. Whoever is ahead when the first of them reaches the **end-zone faceoff dots** decides it. If the defending player, [[LD]], leads, it's icing and the whistle blows. If the attacker, [[bRW]], leads, icing is waved off and play continues. Too close to call: icing.\n\nEnding the race at the dots keeps players from crashing into the end boards at full speed.\n\nIcing also costs the team that did it: its players **can't change** for the faceoff and can't use their timeout to rest, and the other team picks the faceoff dot in that end. Shorthanded teams are allowed to ice it.",
      "board": {
       "title": "Race to the dots",
       "view": [
@@ -10075,16 +10075,16 @@
      },
      "sources": [
       {
-       "name": "NHL Official Rules 2026-27",
+       "name": "Pro league official rules, 2026-27",
        "url": "https://media.nhl.com/site/asset/public/ext/2026-27/2026-27Rules.pdf"
       },
       {
-       "name": "NHL: rule changes for 2019-20",
+       "name": "Pro league rule changes, 2019-20",
        "url": "https://nhl.com/news/nhl-announces-rule-changes-for-2019-20-season-307949196"
       }
      ],
      "followups": [
-      "Why did the NHL change to hybrid icing?",
+      "Why did pro hockey switch to hybrid icing?",
       "Can a shorthanded team ice it?",
       "Why can't the icing team change?"
      ]
@@ -10284,7 +10284,7 @@
      },
      "sources": [
       {
-       "name": "NHL Official Rules 2026-27",
+       "name": "Pro league official rules, 2026-27",
        "url": "https://media.nhl.com/site/asset/public/ext/2026-27/2026-27Rules.pdf"
       },
       {
@@ -10292,7 +10292,7 @@
        "url": "https://scoutingtherefs.com/2020/12/30119/nhl-modifies-offside-rule-to-extend-blueline-to-vertical-plane/"
       },
       {
-       "name": "NHL: rule changes for 2019-20",
+       "name": "Pro league rule changes, 2019-20",
        "url": "https://nhl.com/news/nhl-announces-rule-changes-for-2019-20-season-307949196"
       }
      ],
@@ -10542,11 +10542,11 @@
      },
      "sources": [
       {
-       "name": "NHL Official Rules 2026-27",
+       "name": "Pro league official rules, 2026-27",
        "url": "https://media.nhl.com/site/asset/public/ext/2026-27/2026-27Rules.pdf"
       },
       {
-       "name": "NHL: rule changes for 2024-25",
+       "name": "Pro league rule changes, 2024-25",
        "url": "https://nhl.com/news/nhl-announces-rule-changes-for-next-season"
       }
      ],
@@ -10742,11 +10742,11 @@
      },
      "sources": [
       {
-       "name": "NHL Official Rules 2026-27",
+       "name": "Pro league official rules, 2026-27",
        "url": "https://media.nhl.com/site/asset/public/ext/2026-27/2026-27Rules.pdf"
       },
       {
-       "name": "NHL rule book updates, 2025-26",
+       "name": "Pro rule book updates, 2025-26",
        "url": "https://scoutingtherefs.com/2025/09/49364/nhl-rule-book-updates-for-2025-26/"
       }
      ],

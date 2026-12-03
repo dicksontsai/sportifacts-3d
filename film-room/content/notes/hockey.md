@@ -1,7 +1,7 @@
 # Hockey lessons: notes
 
 Rework of December 2026. 48 lessons. Every list shows 4 lessons at every level.
-Of the 16 lessons a regular viewer sees at a level (everything except "How the game works"), 15 are youth-only, 11 are college-only and 11 are NHL-only.
+Of the 16 lessons a regular viewer sees at a level (everything except "How the game works"), 15 are youth-only, 11 are college-only and 11 are pro-only.
 
 ## Lists (needs an app change)
 
@@ -17,7 +17,7 @@ The page needs to read a sport's `lists` when present. Asked of "Build the next 
 
 ## Levels
 
-The labels Youth, College and NHL are right for hockey. The youth lessons follow USA Hockey, mostly 10U to 14U, with one 8U lesson. Youth really differs: no body checking before 14U, immediate offside, no-touch icing, no shorthanded icing at 14U and under, minors scaled to period length, a two-official system, and cross-ice games at 8U. College differs from the NHL in rules more than in tactics, so its lessons lean on those rules: the new men's Division I trapezoid, over the glass is not a penalty, video review of every major, 3-on-3 then a tie, a linesperson at the center faceoff, and delayed offside shots.
+The level labels are right for hockey, except that the pro level must be labelled "Pro" without the league name (project naming rule). The youth lessons follow USA Hockey, mostly 10U to 14U, with one 8U lesson. Youth really differs: no body checking before 14U, immediate offside, no-touch icing, no shorthanded icing at 14U and under, minors scaled to period length, a two-official system, and cross-ice games at 8U. College differs from pro hockey in rules more than in tactics, so its lessons lean on those rules: the new men's Division I trapezoid, over the glass is not a penalty, video review of every major, 3-on-3 then a tie, a linesperson at the center faceoff, and delayed offside shots.
 
 ### Youth (level 0)
 
@@ -39,7 +39,7 @@ The labels Youth, College and NHL are right for hockey. The youth lessons follow
 | Plays | The breakout: D-to-D and up the weak side (`breakout`, shared)<br>Dump and chase: chip it where goalies can’t go (`c_dump_chase`)<br>Three-on-two: drive the middle, hit the trailer (`c_3on2`)<br>The pinch: a defenseman gambles to keep it in (`c_pinch`) |
 | Rules | The trapezoid: where the goalie may play it (`c_trapezoid`)<br>Over the glass: no penalty, but no change (`c_over_glass`)<br>Delayed offside: shoot now and it won’t count (`c_delayed_offside`)<br>Four officials: lead, trail and two linespersons (`c_officials`) |
 
-### NHL (level 2)
+### Pro (level 2)
 
 | List | Lessons |
 |---|---|
@@ -55,14 +55,14 @@ The labels Youth, College and NHL are right for hockey. The youth lessons follow
 - Lists "read", "roles" and "strategy" are gone. Every lesson now sits in one of the five lists above.
 - `dump_chase` became `c_dump_chase` (college plays), tied to the new college trapezoid.
 - `gap_control` was dropped. Its idea lives on in `n_carry_in` (defenders backing off) and `y_regroup`.
-- `pull_goalie` became `n_6on5` (NHL special teams), now about the back post.
-- `line_matching` became `n_line_match` (NHL systems), about icing and the last change.
+- `pull_goalie` became `n_6on5` (pro special teams), now about the back post.
+- `line_matching` became `n_line_match` (pro systems), about icing and the last change.
 - `cycle` became `y_cycle` (youth plays).
 - `center` was dropped. A center's job shows up in `y_dzone` and `n_hybrid`.
 - `defensemen` became `c_pinch` (college plays).
 - `wingers` became `y_breakout_wall` (youth plays). Its caption no longer says "hit", because there's no checking below 14U.
 - `goalie` was dropped. Angles and rebound control are body and positioning moves, and the board can't show them well.
-- `breakout`, `forecheck_212` and `pp_131` were kept, shared by college and the NHL. Their text no longer names a level.
+- `breakout`, `forecheck_212` and `pp_131` were kept, shared by college and pro. Their text no longer names a level.
 - `pk_box` became `y_pk_box` (youth). It now clears to center instead of icing it.
 - `offside` was split into three level lessons: `y_offside` (immediate), `c_delayed_offside` (a shot while the arm is up), and `n_offside_challenge` (the plane and the challenge).
 - `icing` was split into `y_icing` (no-touch, two officials) and `n_hybrid_icing` (the race to the dots).
@@ -82,9 +82,9 @@ The labels Youth, College and NHL are right for hockey. The youth lessons follow
 
 ## Unconfirmed (left out of the lessons or written around)
 
-- The NHL rule number for the home team's last change (from memory, Rule 82). The lesson states the practice without a rule number.
-- The NHL "five feet from the bench" too-many-men distance. The lesson says "right at the bench".
-- Typical goalie-pull times, and whether man-to-man defense is a rising NHL trend. Sources disagree, so the lessons say neither.
+- The pro rule number for the home team's last change (from memory, Rule 82). The lesson states the practice without a rule number.
+- The pro "five feet from the bench" too-many-men distance. The lesson says "right at the bench".
+- Typical goalie-pull times, and whether man-to-man defense is a rising pro trend. Sources disagree, so the lessons say neither.
 - The year NCAA adopted hybrid icing, and how many college rinks are wider than 85 ft. Not used.
 - The exact NCAA trapezoid shape, beyond "6 ft outside each post, 28 ft at the end boards". The board shows the area as a shaded rectangle, because the rink drawing has no trapezoid lines (asked of the main thread).
 - NCAA rule 86.4 (a goal on a delayed-offside shot does not count) was read from the rulebook by research. It is worth a second look before publishing.
@@ -92,3 +92,7 @@ The labels Youth, College and NHL are right for hockey. The youth lessons follow
 - USA Hockey: whether icing is waved off when the goalie leaves the crease. The NFHS comparison says it is not; the primary rule text could not be read.
 - Hockey Canada: exact checking levels ("U15 in most competitive leagues"), and its fighting and icing text.
 - The 1-1-3 and 1-3-1 descriptions come from a coaching explainer, not a governing body.
+
+## Naming
+
+No lesson, title or source name says the pro league's name. Some source URLs point to the pro league's own site, because its rulebook is the primary source; the page should show only the source's display name.
