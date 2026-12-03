@@ -1198,118 +1198,120 @@
     }
    },
    {
-    "id": "scoring",
-    "title": "Baskets are worth 1, 2 or 3 points",
-    "desc": "Where the shooter's feet are decides whether a basket counts 2 or 3.",
+    "id": "hs_scoring",
+    "title": "Two points or three: it depends on the feet",
+    "desc": "Where the shooter stands decides what the basket is worth.",
     "levels": [
-     1,
-     2,
-     3
+     1
     ],
     "lesson": {
-     "text": "Every basket is worth **1, 2 or 3 points**, and where the shooter stands decides which.\n\n- A shot from inside the **three-point line** (the big arc around the basket) is worth **2**. A foot on the line counts as inside.\n- A shot taken with the feet behind the arc is worth **3**. A shooter who jumps from behind it and lands inside still gets 3: what counts is where they last touched the floor.\n- A **free throw** is worth **1**. It is an unguarded shot from the free-throw line, awarded after certain fouls.\n\nOn the board, [[1]] drives into the lane. [[X4]] leaves the corner to help stop the drive, so [[1]] passes out to [[4]], waiting behind the line in the **corner**. [[4]] shoots: three points.\n\nThat is why offenses spread players around the arc. When defenders crowd the lane, one pass to an open shooter turns a 2 into a 3.",
+     "text": "A basket is worth **2 points** from inside the **three-point line** and **3 points** from behind it. The shooter's feet decide: a toe on the line makes it a 2. In high school the line is **19 feet 9 inches** from the center of the basket.\n\nA **free throw**, an unguarded shot from the line 15 feet in front of the backboard, is worth **1 point**.\n\nOn the board, [[1]] dribbles at the basket and [[X3]] leaves his player to stop him. That leaves [[3]] alone behind the line, so [[1]] passes out and [[3]] shoots for three.\n\nMost high school teams have only one or two players who make that shot often. Watch who the defense runs out to and who it leaves alone: the defenders know which is which.",
      "board": {
-      "title": "Drive, kick, three",
-      "sport": "basketball",
+      "title": "Drive, pass out, three",
       "players": [
        {
         "id": "1",
+        "label": "1",
+        "team": "a",
         "x": 0,
-        "y": 31,
-        "team": "a"
+        "y": 27
        },
        {
         "id": "2",
-        "x": 18,
-        "y": 23,
-        "team": "a"
+        "label": "2",
+        "team": "a",
+        "x": 16,
+        "y": 20
        },
        {
         "id": "3",
-        "x": -18,
-        "y": 23,
-        "team": "a"
+        "label": "3",
+        "team": "a",
+        "x": -16,
+        "y": 20
        },
        {
         "id": "4",
-        "x": -23,
-        "y": 3,
-        "team": "a"
+        "label": "4",
+        "team": "a",
+        "x": -22,
+        "y": 3
        },
        {
         "id": "5",
-        "x": 23,
-        "y": 3,
-        "team": "a"
+        "label": "5",
+        "team": "a",
+        "x": 7.6,
+        "y": 8.5
        },
        {
         "id": "X1",
+        "label": "X1",
+        "team": "b",
         "x": 0,
-        "y": 27,
-        "team": "b"
+        "y": 22.7
        },
        {
         "id": "X2",
-        "x": 14.5,
-        "y": 19.5,
-        "team": "b"
+        "label": "X2",
+        "team": "b",
+        "x": 12.8,
+        "y": 17.1
        },
        {
         "id": "X3",
-        "x": -14.5,
-        "y": 19.5,
-        "team": "b"
+        "label": "X3",
+        "team": "b",
+        "x": -12.8,
+        "y": 17.1
        },
        {
         "id": "X4",
-        "x": -18.5,
-        "y": 4,
-        "team": "b"
+        "label": "X4",
+        "team": "b",
+        "x": -17.6,
+        "y": 3.5
        },
        {
         "id": "X5",
-        "x": 18.5,
-        "y": 4,
-        "team": "b"
+        "label": "X5",
+        "team": "b",
+        "x": 4.9,
+        "y": 7.4
        }
       ],
       "ball": {
        "holder": "1"
       },
       "focus": [
-       "1",
-       "4"
+       "3"
       ],
       "notes": [
        {
-        "x": -19,
-        "y": 9.5,
-        "text": "3 points",
-        "step": 3
+        "x": 0,
+        "y": 12.5,
+        "text": "2 points"
        },
        {
         "x": 0,
-        "y": 12.5,
-        "text": "Inside: 2",
-        "step": 1,
-        "until": 1
+        "y": 33,
+        "text": "3 points"
        }
       ],
       "steps": [
        {
-        "caption": "1 drives into the lane. X4 leaves the corner to help stop the drive.",
-        "dur": 2.2,
+        "caption": "1 dribbles into the lane. X3 leaves his player to stop him.",
         "moves": [
          {
           "id": "1",
           "path": [
            [
-            -1.5,
-            23
+            -2,
+            21.5
            ],
            [
-            -4,
-            14.5
+            -3.5,
+            16
            ]
           ],
           "kind": "dribble"
@@ -1318,27 +1320,1289 @@
           "id": "X1",
           "path": [
            [
-            -1,
-            21
-           ],
+            -0.5,
+            17
+           ]
+          ],
+          "kind": "drop"
+         },
+         {
+          "id": "X3",
+          "path": [
            [
-            -1.5,
+            -8,
+            14.5
+           ]
+          ],
+          "kind": "drop"
+         }
+        ]
+       },
+       {
+        "caption": "That leaves 3 alone behind the line. 1 passes out to him.",
+        "moves": [
+         {
+          "id": "X3",
+          "path": [
+           [
+            -10.5,
+            16.5
+           ]
+          ],
+          "kind": "run",
+          "delay": 0.5
+         }
+        ],
+        "ball": {
+         "to": "3",
+         "at": 0.2
+        }
+       },
+       {
+        "caption": "3 shoots with both feet behind the line: three points.",
+        "moves": [
+         {
+          "id": "X3",
+          "path": [
+           [
+            -13.5,
+            18.5
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "ball": {
+         "x": 0,
+         "y": 5.25,
+         "at": 0.25
+        }
+       }
+      ]
+     },
+     "sources": [
+      {
+       "name": "State association: College and High school rules differences 2024-25",
+       "url": "https://khsaa.org/common_documents/Rules-Basketball-Rules%20and%20NFHS%20Guidance/NCAA%20and%20NFHS%20Major%20Basketball%20Rules%20Differences%20-%202024-25.pdf"
+      }
+     ],
+     "followups": [
+      "Why do defenses leave some shooters open?",
+      "When does a shooter get three free throws?",
+      "What is an and-one?"
+     ]
+    }
+   },
+   {
+    "id": "hs_possession",
+    "title": "Ten seconds to cross, then no hurry",
+    "desc": "A possession can be quick, or in some states as long as a team likes.",
+    "levels": [
+     1
+    ],
+    "lesson": {
+     "text": "Teams take turns with the ball. One turn is a **possession**. It ends with a made basket, a miss the defense rebounds, or a **turnover** (a steal, a bad pass, or a broken rule).\n\nA high school game is four **8-minute quarters**. After a basket, the other team throws the ball in from behind the end line and has **10 seconds** to get it across the half-court line. Once across, it cannot take the ball back.\n\nWhat happens next depends on the state. Most states now use a **35-second shot clock**: shoot and hit the rim before it runs out, or lose the ball. In the rest there is **no shot clock**, so a team that is ahead may pass the ball around for as long as it can keep it.\n\nOn the board, [[1]] crosses half court, the ball goes side to side, and [[3]] shoots.",
+     "board": {
+      "title": "One trip down the floor",
+      "players": [
+       {
+        "id": "1",
+        "label": "1",
+        "team": "a",
+        "x": 4,
+        "y": 44
+       },
+       {
+        "id": "2",
+        "label": "2",
+        "team": "a",
+        "x": 16,
+        "y": 20
+       },
+       {
+        "id": "3",
+        "label": "3",
+        "team": "a",
+        "x": -16,
+        "y": 20
+       },
+       {
+        "id": "4",
+        "label": "4",
+        "team": "a",
+        "x": -22,
+        "y": 3
+       },
+       {
+        "id": "5",
+        "label": "5",
+        "team": "a",
+        "x": 7.6,
+        "y": 8.5
+       },
+       {
+        "id": "X1",
+        "label": "X1",
+        "team": "b",
+        "x": 3,
+        "y": 38
+       },
+       {
+        "id": "X2",
+        "label": "X2",
+        "team": "b",
+        "x": 12.8,
+        "y": 17
+       },
+       {
+        "id": "X3",
+        "label": "X3",
+        "team": "b",
+        "x": -12.8,
+        "y": 17
+       },
+       {
+        "id": "X4",
+        "label": "X4",
+        "team": "b",
+        "x": -17.6,
+        "y": 3.5
+       },
+       {
+        "id": "X5",
+        "label": "X5",
+        "team": "b",
+        "x": 5,
+        "y": 7.4
+       }
+      ],
+      "ball": {
+       "holder": "1"
+      },
+      "focus": [
+       "1"
+      ],
+      "notes": [
+       {
+        "x": -15,
+        "y": 45,
+        "text": "Half court"
+       }
+      ],
+      "steps": [
+       {
+        "caption": "1 brings the ball over half court. He has 10 seconds to get across.",
+        "moves": [
+         {
+          "id": "1",
+          "path": [
+           [
+            0,
+            28
+           ]
+          ],
+          "kind": "dribble"
+         },
+         {
+          "id": "X1",
+          "path": [
+           [
+            0,
+            23.5
+           ]
+          ],
+          "kind": "drop"
+         }
+        ]
+       },
+       {
+        "caption": "1 passes to 2 on the wing. The defenders slide toward the ball.",
+        "moves": [
+         {
+          "id": "X2",
+          "path": [
+           [
+            14,
+            18.5
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "X1",
+          "path": [
+           [
+            3.5,
+            22
+           ]
+          ],
+          "kind": "drop",
+          "delay": 0.3
+         },
+         {
+          "id": "X3",
+          "path": [
+           [
+            -9,
             15.5
            ]
           ],
           "kind": "drop",
-          "delay": 0.1
+          "delay": 0.3
+         }
+        ],
+        "ball": {
+         "to": "2",
+         "at": 0.2
+        }
+       },
+       {
+        "caption": "Back to 1, across to 3, and 3 shoots before X3 can get back out.",
+        "moves": [
+         {
+          "id": "X1",
+          "path": [
+           [
+            -2,
+            23
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "X3",
+          "path": [
+           [
+            -13,
+            17.5
+           ]
+          ],
+          "kind": "run",
+          "delay": 0.55
+         }
+        ],
+        "ball": {
+         "to": "3",
+         "at": 0.35
+        }
+       }
+      ]
+     },
+     "sources": [
+      {
+       "name": "State association: College and High school rules differences 2024-25",
+       "url": "https://khsaa.org/common_documents/Rules-Basketball-Rules%20and%20NFHS%20Guidance/NCAA%20and%20NFHS%20Major%20Basketball%20Rules%20Differences%20-%202024-25.pdf"
+      },
+      {
+       "name": "High school: the shot clock in high school basketball (2025)",
+       "url": "https://nfhs.org/stories/around-the-nation-an-updated-look-at-the-shot-clock-in-high-school-basketball"
+      }
+     ],
+     "followups": [
+      "Does my state use a shot clock?",
+      "What counts as a turnover?",
+      "What is a backcourt violation?"
+     ]
+    }
+   },
+   {
+    "id": "hs_man_zone",
+    "title": "Man or zone: watch the cutter",
+    "desc": "One player running through the lane tells you how a team defends.",
+    "levels": [
+     1
+    ],
+    "lesson": {
+     "text": "There are two ways to defend. In **man-to-man**, each defender guards one opponent and follows him. In a **zone**, each defender guards an **area** and whoever comes into it. High school teams play a lot of zone, and many switch between the two during a game.\n\nYou can tell which one you are watching by following one cutter. On the board, [[2]] runs from the wing through the lane to the far side. Nobody goes with him. [[X2]] lets him leave and stays up top. When [[2]] arrives on the other side he is in [[X3]]'s area, so [[X3]] picks him up.\n\nThat is a zone, and this shape is the most common one: a **2-3**, with two defenders out front and three across the back.\n\nIf a defender had run with [[2]] the whole way across, it would be man-to-man.",
+     "board": {
+      "title": "Nobody follows the cutter",
+      "players": [
+       {
+        "id": "1",
+        "label": "1",
+        "team": "a",
+        "x": 0,
+        "y": 28
+       },
+       {
+        "id": "2",
+        "label": "2",
+        "team": "a",
+        "x": 16,
+        "y": 20
+       },
+       {
+        "id": "3",
+        "label": "3",
+        "team": "a",
+        "x": -16,
+        "y": 20
+       },
+       {
+        "id": "4",
+        "label": "4",
+        "team": "a",
+        "x": 22,
+        "y": 3
+       },
+       {
+        "id": "5",
+        "label": "5",
+        "team": "a",
+        "x": -7.6,
+        "y": 14
+       },
+       {
+        "id": "X1",
+        "label": "X1",
+        "team": "b",
+        "x": -6,
+        "y": 22
+       },
+       {
+        "id": "X2",
+        "label": "X2",
+        "team": "b",
+        "x": 6,
+        "y": 22
+       },
+       {
+        "id": "X3",
+        "label": "X3",
+        "team": "b",
+        "x": -9.5,
+        "y": 8.5
+       },
+       {
+        "id": "X4",
+        "label": "X4",
+        "team": "b",
+        "x": 9.5,
+        "y": 8.5
+       },
+       {
+        "id": "X5",
+        "label": "X5",
+        "team": "b",
+        "x": 0,
+        "y": 9
+       }
+      ],
+      "ball": {
+       "holder": "1"
+      },
+      "focus": [
+       "2",
+       "X2"
+      ],
+      "steps": [
+       {
+        "caption": "2 cuts through the lane. X2 lets him go and stays in his own area.",
+        "moves": [
+         {
+          "id": "2",
+          "path": [
+           [
+            6,
+            13
+           ],
+           [
+            -14,
+            4.5
+           ]
+          ],
+          "kind": "cut"
+         },
+         {
+          "id": "X2",
+          "path": [
+           [
+            4,
+            21
+           ]
+          ],
+          "kind": "drop"
+         },
+         {
+          "id": "X5",
+          "path": [
+           [
+            1,
+            10
+           ]
+          ],
+          "kind": "drop"
+         }
+        ],
+        "dur": 2.6
+       },
+       {
+        "caption": "2 arrives in X3's area, so X3 steps out to take him. No one ran with him.",
+        "moves": [
+         {
+          "id": "X3",
+          "path": [
+           [
+            -11.5,
+            6.5
+           ]
+          ],
+          "kind": "run"
+         }
+        ]
+       },
+       {
+        "caption": "1 passes to 3. Every defender shifts a few steps toward the ball, still in his area.",
+        "moves": [
+         {
+          "id": "X1",
+          "path": [
+           [
+            -12,
+            19.5
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "X2",
+          "path": [
+           [
+            0,
+            19.5
+           ]
+          ],
+          "kind": "drop"
+         },
+         {
+          "id": "X5",
+          "path": [
+           [
+            -3,
+            9.5
+           ]
+          ],
+          "kind": "drop"
          },
          {
           "id": "X4",
           "path": [
            [
-            -12,
-            7
+            5,
+            8
+           ]
+          ],
+          "kind": "drop"
+         }
+        ],
+        "ball": {
+         "to": "3",
+         "at": 0.2
+        }
+       }
+      ]
+     },
+     "sources": [
+      {
+       "name": "2-3 zone defense guide",
+       "url": "https://www.breakthroughbasketball.com/defense/2-3zone.html"
+      }
+     ],
+     "followups": [
+      "Why do high school teams play so much zone?",
+      "How does an offense attack a zone?",
+      "Can a team switch defenses during a game?"
+     ]
+    }
+   },
+   {
+    "id": "hs_fouls",
+    "title": "Fouls: five and out, five and they shoot",
+    "desc": "Who lines up where when a foul becomes free throws.",
+    "levels": [
+     1
+    ],
+    "lesson": {
+     "text": "A **personal foul** is illegal contact: hitting a shooter's arm, holding, pushing, or getting in a dribbler's way too late.\n\n- Foul a player **while he is shooting** and he gets free throws: **2**, or **3** if he was behind the three-point line. If the shot went in anyway, it counts and he gets **1** more.\n- Other fouls give the ball back out of bounds, until a team commits its **5th foul of the quarter**. From then on each foul means **two free throws**. This is the **bonus**. The count starts again at zero every quarter.\n- A player with **5 fouls** is out for the rest of the game.\n\nThe board shows the line-up. [[2]] shoots. Along each side of the lane stand a defender, then a teammate of the shooter, then another defender. Everyone else waits behind the three-point line. The players on the lane may step in when the ball leaves the shooter's hand.",
+     "board": {
+      "title": "Free-throw line-up",
+      "players": [
+       {
+        "id": "2",
+        "label": "2",
+        "team": "a",
+        "x": 0,
+        "y": 20.6
+       },
+       {
+        "id": "X5",
+        "label": "X5",
+        "team": "b",
+        "x": 7.6,
+        "y": 9.5
+       },
+       {
+        "id": "X4",
+        "label": "X4",
+        "team": "b",
+        "x": -7.6,
+        "y": 9.5
+       },
+       {
+        "id": "5",
+        "label": "5",
+        "team": "a",
+        "x": 7.6,
+        "y": 12.6
+       },
+       {
+        "id": "4",
+        "label": "4",
+        "team": "a",
+        "x": -7.6,
+        "y": 12.6
+       },
+       {
+        "id": "X3",
+        "label": "X3",
+        "team": "b",
+        "x": 7.6,
+        "y": 15.7
+       },
+       {
+        "id": "X2",
+        "label": "X2",
+        "team": "b",
+        "x": -7.6,
+        "y": 15.7
+       },
+       {
+        "id": "1",
+        "label": "1",
+        "team": "a",
+        "x": -11,
+        "y": 27.5
+       },
+       {
+        "id": "3",
+        "label": "3",
+        "team": "a",
+        "x": 11,
+        "y": 27.5
+       },
+       {
+        "id": "X1",
+        "label": "X1",
+        "team": "b",
+        "x": 0,
+        "y": 29
+       }
+      ],
+      "ball": {
+       "holder": "2"
+      },
+      "focus": [
+       "2"
+      ],
+      "steps": [
+       {
+        "caption": "Two free throws. Four defenders and two of the shooter's teammates line the lane.",
+        "moves": [],
+        "ball": {
+         "x": 0,
+         "y": 5.25,
+         "at": 0.5
+        }
+       },
+       {
+        "caption": "Second shot. On the release, X4 and X5 step in front of 4 and 5 to block them out.",
+        "moves": [
+         {
+          "id": "X5",
+          "path": [
+           [
+            4.6,
+            9.7
+           ]
+          ],
+          "kind": "block"
+         },
+         {
+          "id": "X4",
+          "path": [
+           [
+            -4.6,
+            9.7
+           ]
+          ],
+          "kind": "block"
+         },
+         {
+          "id": "5",
+          "path": [
+           [
+            6,
+            12
+           ]
+          ],
+          "kind": "cut",
+          "delay": 0.2
+         },
+         {
+          "id": "4",
+          "path": [
+           [
+            -6,
+            12
+           ]
+          ],
+          "kind": "cut",
+          "delay": 0.2
+         },
+         {
+          "id": "X3",
+          "path": [
+           [
+            2.5,
+            16.5
+           ]
+          ],
+          "kind": "block",
+          "delay": 0.2
+         }
+        ],
+        "ball": {
+         "x": 0,
+         "y": 5.25,
+         "at": 0.3
+        }
+       },
+       {
+        "caption": "It misses. X5 has inside position and takes the rebound.",
+        "moves": [
+         {
+          "id": "X5",
+          "path": [
+           [
+            2.5,
+            8
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "ball": {
+         "to": "X5",
+         "at": 0.3
+        }
+       }
+      ]
+     },
+     "sources": [
+      {
+       "name": "High school basketball rules changes 2023-24",
+       "url": "https://nfhs.org/stories/free-throw-procedures-and-foul-administration-amended-in-2023-24-high-school-basketball-rules-changes"
+      },
+      {
+       "name": "State association: College and High school rules differences 2024-25",
+       "url": "https://khsaa.org/common_documents/Rules-Basketball-Rules%20and%20NFHS%20Guidance/NCAA%20and%20NFHS%20Major%20Basketball%20Rules%20Differences%20-%202024-25.pdf"
+      }
+     ],
+     "followups": [
+      "What is a technical foul?",
+      "Why do teams foul on purpose late in games?",
+      "What is an intentional foul?"
+     ]
+    }
+   },
+   {
+    "id": "c_scoring",
+    "title": "Two points or three: it depends on the feet",
+    "desc": "Where the shooter stands decides what the basket is worth.",
+    "levels": [
+     2
+    ],
+    "lesson": {
+     "text": "A basket is worth **2 points** from inside the **three-point line** and **3 points** from behind it. The shooter's feet decide: a toe on the line makes it a 2. In college the line is **22 feet 1¾ inches** from the center of the basket, and a few inches closer in the corners, where it runs straight along the sideline.\n\nA **free throw**, an unguarded shot from the line 15 feet in front of the backboard, is worth **1 point**.\n\nOn the board, [[1]] dribbles at the basket and [[X3]] leaves his player to stop him. That leaves [[3]] alone behind the line, so [[1]] passes out and [[3]] shoots for three. Notice [[5]] near the basket: most college teams keep at least one big player inside, so a driver usually meets a crowd and has to pass.",
+     "board": {
+      "title": "Drive, pass out, three",
+      "players": [
+       {
+        "id": "1",
+        "label": "1",
+        "team": "a",
+        "x": 0,
+        "y": 29.5
+       },
+       {
+        "id": "2",
+        "label": "2",
+        "team": "a",
+        "x": 17,
+        "y": 22
+       },
+       {
+        "id": "3",
+        "label": "3",
+        "team": "a",
+        "x": -17,
+        "y": 22
+       },
+       {
+        "id": "4",
+        "label": "4",
+        "team": "a",
+        "x": -23.3,
+        "y": 3
+       },
+       {
+        "id": "5",
+        "label": "5",
+        "team": "a",
+        "x": 7.6,
+        "y": 8.5
+       },
+       {
+        "id": "X1",
+        "label": "X1",
+        "team": "b",
+        "x": 0,
+        "y": 24.7
+       },
+       {
+        "id": "X2",
+        "label": "X2",
+        "team": "b",
+        "x": 13.6,
+        "y": 18.7
+       },
+       {
+        "id": "X3",
+        "label": "X3",
+        "team": "b",
+        "x": -13.6,
+        "y": 18.7
+       },
+       {
+        "id": "X4",
+        "label": "X4",
+        "team": "b",
+        "x": -18.6,
+        "y": 3.5
+       },
+       {
+        "id": "X5",
+        "label": "X5",
+        "team": "b",
+        "x": 4.9,
+        "y": 7.4
+       }
+      ],
+      "ball": {
+       "holder": "1"
+      },
+      "focus": [
+       "3"
+      ],
+      "notes": [
+       {
+        "x": 0,
+        "y": 12.5,
+        "text": "2 points"
+       },
+       {
+        "x": 0,
+        "y": 35,
+        "text": "3 points"
+       }
+      ],
+      "steps": [
+       {
+        "caption": "1 dribbles into the lane. X3 leaves his player to stop him.",
+        "moves": [
+         {
+          "id": "1",
+          "path": [
+           [
+            -2,
+            23
            ],
            [
-            -7.5,
-            10
+            -3.5,
+            17
+           ]
+          ],
+          "kind": "dribble"
+         },
+         {
+          "id": "X1",
+          "path": [
+           [
+            -0.5,
+            18.5
+           ]
+          ],
+          "kind": "drop"
+         },
+         {
+          "id": "X3",
+          "path": [
+           [
+            -8,
+            15.5
+           ]
+          ],
+          "kind": "drop"
+         }
+        ]
+       },
+       {
+        "caption": "That leaves 3 alone behind the line. 1 passes out to him.",
+        "moves": [
+         {
+          "id": "X3",
+          "path": [
+           [
+            -11,
+            17.5
+           ]
+          ],
+          "kind": "run",
+          "delay": 0.5
+         }
+        ],
+        "ball": {
+         "to": "3",
+         "at": 0.2
+        }
+       },
+       {
+        "caption": "3 shoots with both feet behind the line: three points.",
+        "moves": [
+         {
+          "id": "X3",
+          "path": [
+           [
+            -14.5,
+            20
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "ball": {
+         "x": 0,
+         "y": 5.25,
+         "at": 0.25
+        }
+       }
+      ]
+     },
+     "sources": [
+      {
+       "name": "College men's rule book 2026-27",
+       "url": "https://ncaaorg.s3.amazonaws.com/championships/sports/basketball/rules/men/PRMBB_RulesBook.pdf"
+      },
+      {
+       "name": "College court diagram 2026-27",
+       "url": "https://ncaaorg.s3.amazonaws.com/championships/sports/basketball/rules/men/PRXBB_CourtDiagram.pdf"
+      }
+     ],
+     "followups": [
+      "Why do teams shoot so many threes?",
+      "When does a shooter get three free throws?",
+      "What is an and-one?"
+     ]
+    }
+   },
+   {
+    "id": "c_possession",
+    "title": "30 seconds to shoot",
+    "desc": "Each trip down the floor runs on two counts.",
+    "levels": [
+     2
+    ],
+    "lesson": {
+     "text": "Teams take turns with the ball. One turn is a **possession**. It ends with a made basket, a miss the defense rebounds, or a **turnover** (a steal, a bad pass, or a broken rule).\n\nA men's college game is two **20-minute halves**; the women's game is four **10-minute quarters**. Either way, every possession runs on a **30-second shot clock**: the shot has to leave the hand before zero and then touch the rim. The team also has **10 seconds** to get the ball across the half-court line, and once across it cannot take it back.\n\nThirty seconds is long enough to run a planned play and, if it fails, a second one. On the board, [[1]] crosses half court, passes to [[2]], gets it back, and only then does [[3]] shoot. If the offense rebounds its own miss, the shot clock is set to 20.",
+     "board": {
+      "title": "One trip down the floor",
+      "players": [
+       {
+        "id": "1",
+        "label": "1",
+        "team": "a",
+        "x": 4,
+        "y": 44
+       },
+       {
+        "id": "2",
+        "label": "2",
+        "team": "a",
+        "x": 17,
+        "y": 22
+       },
+       {
+        "id": "3",
+        "label": "3",
+        "team": "a",
+        "x": -17,
+        "y": 22
+       },
+       {
+        "id": "4",
+        "label": "4",
+        "team": "a",
+        "x": -23.3,
+        "y": 3
+       },
+       {
+        "id": "5",
+        "label": "5",
+        "team": "a",
+        "x": 7.6,
+        "y": 8.5
+       },
+       {
+        "id": "X1",
+        "label": "X1",
+        "team": "b",
+        "x": 3,
+        "y": 38
+       },
+       {
+        "id": "X2",
+        "label": "X2",
+        "team": "b",
+        "x": 13.6,
+        "y": 18.6
+       },
+       {
+        "id": "X3",
+        "label": "X3",
+        "team": "b",
+        "x": -13.6,
+        "y": 18.6
+       },
+       {
+        "id": "X4",
+        "label": "X4",
+        "team": "b",
+        "x": -18.6,
+        "y": 3.5
+       },
+       {
+        "id": "X5",
+        "label": "X5",
+        "team": "b",
+        "x": 5,
+        "y": 7.4
+       }
+      ],
+      "ball": {
+       "holder": "1"
+      },
+      "focus": [
+       "1"
+      ],
+      "notes": [
+       {
+        "x": -15,
+        "y": 45,
+        "text": "Half court"
+       }
+      ],
+      "steps": [
+       {
+        "caption": "1 brings the ball over half court. He has 10 seconds to get across.",
+        "moves": [
+         {
+          "id": "1",
+          "path": [
+           [
+            0,
+            30.5
+           ]
+          ],
+          "kind": "dribble"
+         },
+         {
+          "id": "X1",
+          "path": [
+           [
+            0,
+            25.5
+           ]
+          ],
+          "kind": "drop"
+         }
+        ]
+       },
+       {
+        "caption": "1 passes to 2 on the wing, then gets it back. The defense has to shift twice.",
+        "moves": [
+         {
+          "id": "X2",
+          "path": [
+           [
+            15,
+            20.5
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "X1",
+          "path": [
+           [
+            3.5,
+            24
+           ]
+          ],
+          "kind": "drop",
+          "delay": 0.3
+         }
+        ],
+        "ball": {
+         "to": "2",
+         "at": 0.2
+        }
+       },
+       {
+        "caption": "2 returns it and 1 swings it to 3, who shoots with time left on the 30.",
+        "moves": [
+         {
+          "id": "X1",
+          "path": [
+           [
+            -2,
+            25
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "X3",
+          "path": [
+           [
+            -15,
+            20.5
+           ]
+          ],
+          "kind": "run",
+          "delay": 0.4
+         }
+        ],
+        "ball": {
+         "to": "3",
+         "at": 0.35
+        }
+       }
+      ]
+     },
+     "sources": [
+      {
+       "name": "College men's rule book 2026-27",
+       "url": "https://ncaaorg.s3.amazonaws.com/championships/sports/basketball/rules/men/PRMBB_RulesBook.pdf"
+      },
+      {
+       "name": "College major rules differences 2026-27",
+       "url": "https://ncaaorg.s3.amazonaws.com/championships/sports/basketball/rules/common/2026-27PRXBB_MajorRulesDifferences.pdf"
+      }
+     ],
+     "followups": [
+      "What happens when the shot clock runs out?",
+      "What counts as a turnover?",
+      "Why does the clock reset to 20?"
+     ]
+    }
+   },
+   {
+    "id": "c_help",
+    "title": "Help defense: one on the ball, four ready",
+    "desc": "Defenders away from the ball stand between their player and the lane.",
+    "levels": [
+     2
+    ],
+    "lesson": {
+     "text": "Most college teams defend **man-to-man**: each defender has one opponent. But only one of them stands close. The rest guard their own player and the path to the basket at once.\n\nWatch what happens on the board when [[1]] passes to [[2]]. The defender on the ball, [[X2]], steps up tight. [[X1]], one pass away, slides toward the ball to sit in the driving lane. On the far side, [[X3]] and [[X4]] leave their players and move to the middle of the floor. That is **help side**.\n\nSo when [[2]] drives, he does not find an open lane. He finds [[X4]] waiting, and has to pass back out.\n\nThe other way to defend is a **zone**, where each defender guards an area and whoever enters it. College teams use both, sometimes in the same game. If defenders follow cutters across the floor, it is man-to-man.",
+     "board": {
+      "title": "Ball side and help side",
+      "players": [
+       {
+        "id": "1",
+        "label": "1",
+        "team": "a",
+        "x": 0,
+        "y": 29.5
+       },
+       {
+        "id": "2",
+        "label": "2",
+        "team": "a",
+        "x": 17,
+        "y": 22
+       },
+       {
+        "id": "3",
+        "label": "3",
+        "team": "a",
+        "x": -17,
+        "y": 22
+       },
+       {
+        "id": "4",
+        "label": "4",
+        "team": "a",
+        "x": -23.3,
+        "y": 3
+       },
+       {
+        "id": "5",
+        "label": "5",
+        "team": "a",
+        "x": 7.6,
+        "y": 8.5
+       },
+       {
+        "id": "X1",
+        "label": "X1",
+        "team": "b",
+        "x": 0,
+        "y": 24.7
+       },
+       {
+        "id": "X2",
+        "label": "X2",
+        "team": "b",
+        "x": 13.6,
+        "y": 18.7
+       },
+       {
+        "id": "X3",
+        "label": "X3",
+        "team": "b",
+        "x": -13.6,
+        "y": 18.7
+       },
+       {
+        "id": "X4",
+        "label": "X4",
+        "team": "b",
+        "x": -18.6,
+        "y": 3.5
+       },
+       {
+        "id": "X5",
+        "label": "X5",
+        "team": "b",
+        "x": 4.9,
+        "y": 7.4
+       }
+      ],
+      "ball": {
+       "holder": "1"
+      },
+      "focus": [
+       "X3",
+       "X4"
+      ],
+      "zones": [
+       {
+        "shape": "rect",
+        "x": -9,
+        "y": 14,
+        "w": 16,
+        "h": 24,
+        "label": "Help side",
+        "team": "b",
+        "step": 1,
+        "until": 2
+       }
+      ],
+      "steps": [
+       {
+        "caption": "1 passes to 2. X2 steps up tight; the other defenders slide toward the ball.",
+        "moves": [
+         {
+          "id": "X2",
+          "path": [
+           [
+            15.3,
+            20.4
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "X1",
+          "path": [
+           [
+            5,
+            23
+           ]
+          ],
+          "kind": "drop"
+         },
+         {
+          "id": "X3",
+          "path": [
+           [
+            -8,
+            17
+           ]
+          ],
+          "kind": "drop"
+         },
+         {
+          "id": "X4",
+          "path": [
+           [
+            -7,
+            7
+           ]
+          ],
+          "kind": "drop"
+         }
+        ],
+        "ball": {
+         "to": "2",
+         "at": 0.15
+        }
+       },
+       {
+        "caption": "2 drives the baseline. X4 is already in the lane and steps across to meet him.",
+        "moves": [
+         {
+          "id": "2",
+          "path": [
+           [
+            19,
+            13
+           ],
+           [
+            13,
+            7.5
+           ]
+          ],
+          "kind": "dribble"
+         },
+         {
+          "id": "X2",
+          "path": [
+           [
+            16.5,
+            11
+           ]
+          ],
+          "kind": "run",
+          "delay": 0.15
+         },
+         {
+          "id": "X4",
+          "path": [
+           [
+            2,
+            7
            ]
           ],
           "kind": "drop",
@@ -1347,40 +2611,604 @@
         ]
        },
        {
-        "caption": "The help leaves 4 alone in the corner. 1 passes out to 4.",
-        "dur": 1.8,
+        "caption": "No lane to the rim. 2 stops and passes back out to 1.",
         "moves": [
          {
-          "id": "X4",
+          "id": "X1",
           "path": [
            [
-            -13,
-            6.5
+            2,
+            24.5
            ]
           ],
-          "kind": "drop",
-          "delay": 0.35
+          "kind": "run",
+          "delay": 0.4
          }
         ],
         "ball": {
-         "to": "4",
-         "at": 0.1
+         "to": "1",
+         "at": 0.2
+        }
+       }
+      ]
+     },
+     "sources": [
+      {
+       "name": "Coaching guide: help-side positioning",
+       "url": "https://www.breakthroughbasketball.com/defense/help-positioning"
+      }
+     ],
+     "followups": [
+      "How can I tell man-to-man from a zone?",
+      "What is a closeout?",
+      "Why do defenders point at the ball and their player?"
+     ]
+    }
+   },
+   {
+    "id": "c_fouls",
+    "title": "Fouls: five and out, seven and the bonus",
+    "desc": "Who lines up where when a foul becomes free throws.",
+    "levels": [
+     2
+    ],
+    "lesson": {
+     "text": "A **personal foul** is illegal contact: hitting a shooter's arm, holding, pushing, or getting in a dribbler's way too late.\n\n- Foul a player **while he is shooting** and he gets free throws: **2**, or **3** if he was behind the three-point line. If the shot went in anyway, it counts and he gets **1** more.\n- Other fouls give the ball back out of bounds, until the team's **7th foul of the half**. Then the fouled player shoots a **one-and-one**: he must make the first free throw to earn a second. From the **10th** foul it is two shots. (The women's game counts by quarter: two shots from the 5th foul.)\n- A player with **5 fouls** is out for the rest of the game.\n\nThe board shows the line-up. [[2]] shoots. Along each side of the lane stand a defender, then a teammate of the shooter, then another defender. The rest wait behind the three-point line. Lane players may step in when the ball leaves the shooter's hand.",
+     "board": {
+      "title": "Free-throw line-up",
+      "players": [
+       {
+        "id": "2",
+        "label": "2",
+        "team": "a",
+        "x": 0,
+        "y": 20.6
+       },
+       {
+        "id": "X5",
+        "label": "X5",
+        "team": "b",
+        "x": 7.6,
+        "y": 9.3
+       },
+       {
+        "id": "X4",
+        "label": "X4",
+        "team": "b",
+        "x": -7.6,
+        "y": 9.3
+       },
+       {
+        "id": "5",
+        "label": "5",
+        "team": "a",
+        "x": 7.6,
+        "y": 12.8
+       },
+       {
+        "id": "4",
+        "label": "4",
+        "team": "a",
+        "x": -7.6,
+        "y": 12.8
+       },
+       {
+        "id": "X3",
+        "label": "X3",
+        "team": "b",
+        "x": 7.6,
+        "y": 16.3
+       },
+       {
+        "id": "X2",
+        "label": "X2",
+        "team": "b",
+        "x": -7.6,
+        "y": 16.3
+       },
+       {
+        "id": "1",
+        "label": "1",
+        "team": "a",
+        "x": -12,
+        "y": 29.5
+       },
+       {
+        "id": "3",
+        "label": "3",
+        "team": "a",
+        "x": 12,
+        "y": 29.5
+       },
+       {
+        "id": "X1",
+        "label": "X1",
+        "team": "b",
+        "x": 0,
+        "y": 31
+       }
+      ],
+      "ball": {
+       "holder": "2"
+      },
+      "focus": [
+       "2"
+      ],
+      "steps": [
+       {
+        "caption": "A one-and-one. Four defenders and two of the shooter's teammates line the lane.",
+        "moves": [],
+        "ball": {
+         "x": 0,
+         "y": 5.25,
+         "at": 0.5
         }
        },
        {
-        "caption": "4 shoots with both feet behind the line: three points.",
-        "dur": 1.6,
+        "caption": "He made the first, so he shoots again. On the release, X4 and X5 step in front of 4 and 5.",
         "moves": [
+         {
+          "id": "X5",
+          "path": [
+           [
+            4.6,
+            9.5
+           ]
+          ],
+          "kind": "block"
+         },
          {
           "id": "X4",
           "path": [
            [
-            -19,
-            4.5
+            -4.6,
+            9.5
+           ]
+          ],
+          "kind": "block"
+         },
+         {
+          "id": "5",
+          "path": [
+           [
+            6,
+            12
+           ]
+          ],
+          "kind": "cut",
+          "delay": 0.2
+         },
+         {
+          "id": "4",
+          "path": [
+           [
+            -6,
+            12
+           ]
+          ],
+          "kind": "cut",
+          "delay": 0.2
+         },
+         {
+          "id": "X3",
+          "path": [
+           [
+            2.5,
+            16.5
+           ]
+          ],
+          "kind": "block",
+          "delay": 0.2
+         }
+        ],
+        "ball": {
+         "x": 0,
+         "y": 5.25,
+         "at": 0.3
+        }
+       },
+       {
+        "caption": "It misses. X5 has inside position and takes the rebound.",
+        "moves": [
+         {
+          "id": "X5",
+          "path": [
+           [
+            2.5,
+            8
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "ball": {
+         "to": "X5",
+         "at": 0.3
+        }
+       }
+      ]
+     },
+     "sources": [
+      {
+       "name": "College men's rule book 2026-27",
+       "url": "https://ncaaorg.s3.amazonaws.com/championships/sports/basketball/rules/men/PRMBB_RulesBook.pdf"
+      },
+      {
+       "name": "College major rules differences 2026-27",
+       "url": "https://ncaaorg.s3.amazonaws.com/championships/sports/basketball/rules/common/2026-27PRXBB_MajorRulesDifferences.pdf"
+      }
+     ],
+     "followups": [
+      "What is a technical foul?",
+      "Why do teams foul on purpose late in games?",
+      "What is a flagrant foul?"
+     ]
+    }
+   },
+   {
+    "id": "p_scoring",
+    "title": "Two points or three: it depends on the feet",
+    "desc": "Where the shooter stands decides what the basket is worth.",
+    "levels": [
+     3
+    ],
+    "lesson": {
+     "text": "A basket is worth **2 points** from inside the **three-point line** and **3 points** from behind it. The shooter's feet decide: a toe on the line makes it a 2. In the pro game the line is **23 feet 9 inches** from the basket around the top and **22 feet** in the corners, where it runs straight along the sideline.\n\nA **free throw**, an unguarded shot from the line 15 feet in front of the backboard, is worth **1 point**.\n\nOn the board, [[1]] dribbles at the basket and [[X3]] leaves his player to stop him. That leaves [[3]] alone behind the line, so [[1]] passes out and [[3]] shoots for three. This is why pro teams stand shooters all around the arc: one pass can turn a crowded 2 into an open 3.",
+     "board": {
+      "title": "Drive, pass out, three",
+      "players": [
+       {
+        "id": "1",
+        "label": "1",
+        "team": "a",
+        "x": 0,
+        "y": 31
+       },
+       {
+        "id": "2",
+        "label": "2",
+        "team": "a",
+        "x": 18.5,
+        "y": 23
+       },
+       {
+        "id": "3",
+        "label": "3",
+        "team": "a",
+        "x": -18.5,
+        "y": 23
+       },
+       {
+        "id": "4",
+        "label": "4",
+        "team": "a",
+        "x": -23.5,
+        "y": 3
+       },
+       {
+        "id": "5",
+        "label": "5",
+        "team": "a",
+        "x": 23.5,
+        "y": 3
+       },
+       {
+        "id": "X1",
+        "label": "X1",
+        "team": "b",
+        "x": 0,
+        "y": 25.9
+       },
+       {
+        "id": "X2",
+        "label": "X2",
+        "team": "b",
+        "x": 14.8,
+        "y": 19.5
+       },
+       {
+        "id": "X3",
+        "label": "X3",
+        "team": "b",
+        "x": -14.8,
+        "y": 19.5
+       },
+       {
+        "id": "X4",
+        "label": "X4",
+        "team": "b",
+        "x": -18.8,
+        "y": 3.5
+       },
+       {
+        "id": "X5",
+        "label": "X5",
+        "team": "b",
+        "x": 18.8,
+        "y": 3.5
+       }
+      ],
+      "ball": {
+       "holder": "1"
+      },
+      "focus": [
+       "3"
+      ],
+      "notes": [
+       {
+        "x": 0,
+        "y": 12.5,
+        "text": "2 points"
+       },
+       {
+        "x": 0,
+        "y": 36,
+        "text": "3 points"
+       }
+      ],
+      "steps": [
+       {
+        "caption": "1 dribbles into the lane. X3 leaves his player to stop him.",
+        "moves": [
+         {
+          "id": "1",
+          "path": [
+           [
+            -2,
+            24
+           ],
+           [
+            -3,
+            17
+           ]
+          ],
+          "kind": "dribble"
+         },
+         {
+          "id": "X1",
+          "path": [
+           [
+            0.5,
+            19.5
+           ]
+          ],
+          "kind": "drop"
+         },
+         {
+          "id": "X3",
+          "path": [
+           [
+            -7.5,
+            15
+           ]
+          ],
+          "kind": "drop"
+         }
+        ]
+       },
+       {
+        "caption": "That leaves 3 alone behind the line. 1 passes out to him.",
+        "moves": [
+         {
+          "id": "X3",
+          "path": [
+           [
+            -11,
+            17.5
+           ]
+          ],
+          "kind": "run",
+          "delay": 0.5
+         }
+        ],
+        "ball": {
+         "to": "3",
+         "at": 0.2
+        }
+       },
+       {
+        "caption": "3 shoots with both feet behind the line: three points.",
+        "moves": [
+         {
+          "id": "X3",
+          "path": [
+           [
+            -15.5,
+            21
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "ball": {
+         "x": 0,
+         "y": 5.25,
+         "at": 0.25
+        }
+       }
+      ]
+     },
+     "sources": [
+      {
+       "name": "Pro league rulebook: Rule 1",
+       "url": "https://official.nba.com/rule-no-1-court-dimensions-equipment"
+      },
+      {
+       "name": "Pro league rulebook: Rule 5",
+       "url": "https://official.nba.com/rule-no-5-scoring-and-timing/"
+      }
+     ],
+     "followups": [
+      "Why is the corner three shorter?",
+      "When does a shooter get three free throws?",
+      "What is an and-one?"
+     ]
+    }
+   },
+   {
+    "id": "p_possession",
+    "title": "24 seconds to shoot",
+    "desc": "Each trip down the floor runs on two clocks.",
+    "levels": [
+     3
+    ],
+    "lesson": {
+     "text": "Teams take turns with the ball. One turn is a **possession**. It ends with a made basket, a miss the defense rebounds, or a **turnover** (a steal, a bad pass, or a broken rule).\n\nA pro game is four **12-minute quarters**, and every possession runs on a **24-second shot clock**: the shot has to leave the hand before it reaches zero, and it has to touch the rim. The team also gets **8 seconds** to dribble or pass the ball across the half-court line, and once across it cannot take the ball back.\n\nOn the board, [[1]] crosses half court with his defender backing up in front of him, passes to [[2]] on the wing, and [[2]] shoots with time to spare. If the offense grabs its own miss, the shot clock goes back to 14, not 24.",
+     "board": {
+      "title": "One trip down the floor",
+      "players": [
+       {
+        "id": "1",
+        "label": "1",
+        "team": "a",
+        "x": 4,
+        "y": 44
+       },
+       {
+        "id": "2",
+        "label": "2",
+        "team": "a",
+        "x": 18.5,
+        "y": 23
+       },
+       {
+        "id": "3",
+        "label": "3",
+        "team": "a",
+        "x": -18.5,
+        "y": 23
+       },
+       {
+        "id": "4",
+        "label": "4",
+        "team": "a",
+        "x": -23.5,
+        "y": 3
+       },
+       {
+        "id": "5",
+        "label": "5",
+        "team": "a",
+        "x": 23.5,
+        "y": 3
+       },
+       {
+        "id": "X1",
+        "label": "X1",
+        "team": "b",
+        "x": 3,
+        "y": 38
+       },
+       {
+        "id": "X2",
+        "label": "X2",
+        "team": "b",
+        "x": 14.8,
+        "y": 19.5
+       },
+       {
+        "id": "X3",
+        "label": "X3",
+        "team": "b",
+        "x": -14.8,
+        "y": 19.5
+       },
+       {
+        "id": "X4",
+        "label": "X4",
+        "team": "b",
+        "x": -18.8,
+        "y": 3.5
+       },
+       {
+        "id": "X5",
+        "label": "X5",
+        "team": "b",
+        "x": 18.8,
+        "y": 3.5
+       }
+      ],
+      "ball": {
+       "holder": "1"
+      },
+      "focus": [
+       "1"
+      ],
+      "notes": [
+       {
+        "x": -15,
+        "y": 45,
+        "text": "Half court"
+       }
+      ],
+      "steps": [
+       {
+        "caption": "1 brings the ball over half court. He has 8 seconds to get across.",
+        "moves": [
+         {
+          "id": "1",
+          "path": [
+           [
+            0,
+            32
+           ]
+          ],
+          "kind": "dribble"
+         },
+         {
+          "id": "X1",
+          "path": [
+           [
+            0,
+            26.5
+           ]
+          ],
+          "kind": "drop"
+         }
+        ]
+       },
+       {
+        "caption": "The offense is set. 1 passes to 2 on the wing.",
+        "moves": [
+         {
+          "id": "X2",
+          "path": [
+           [
+            16,
+            21
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "X1",
+          "path": [
+           [
+            3,
+            25
            ]
           ],
           "kind": "drop",
-          "delay": 0.1
+          "delay": 0.3
+         }
+        ],
+        "ball": {
+         "to": "2",
+         "at": 0.3
+        }
+       },
+       {
+        "caption": "2 shoots before the 24 seconds run out. The possession is over.",
+        "moves": [
+         {
+          "id": "X2",
+          "path": [
+           [
+            17,
+            22
+           ]
+          ],
+          "kind": "run"
          }
         ],
         "ball": {
@@ -1393,831 +3221,219 @@
      },
      "sources": [
       {
-       "name": "College men's rule book 2026-27",
-       "url": "https://ncaaorg.s3.amazonaws.com/championships/sports/basketball/rules/men/PRMBB_RulesBook.pdf"
+       "name": "Pro league rulebook: Rule 7",
+       "url": "https://official.nba.com/rule-no-7-24-second-clock"
       },
       {
-       "name": "Pro league rulebook: Rule 1",
-       "url": "https://official.nba.com/rule-no-1-court-dimensions-equipment"
+       "name": "Pro league rulebook: Rule 10",
+       "url": "https://official.nba.com/rule-no-10-violations-and-penalties"
       }
      ],
      "followups": [
-      "Why are corner threes so popular?",
-      "What's an and-one?",
-      "When does a team get three free throws?"
+      "What happens when the shot clock runs out?",
+      "What counts as a turnover?",
+      "Why does the clock reset to 14?"
      ]
     }
    },
    {
-    "id": "possession_flow",
-    "title": "One trip: cross, set up, shoot, rebound",
-    "desc": "What happens from the moment a team gets the ball until the other team has it.",
+    "id": "p_man",
+    "title": "Man-to-man: every defender has a player",
+    "desc": "Watch one defender and he will follow one opponent everywhere.",
     "levels": [
-     1,
-     2,
      3
     ],
     "lesson": {
-     "text": "A **possession** is one team's turn with the ball. It ends with a basket, a missed shot the other team rebounds, or a turnover. A typical one goes like this:\n\n1. **Cross half court.** [[1]] brings the ball up. A count limits how long that can take, and once the ball is in the **frontcourt** (the half the team attacks), the offense can't take it back over the line.\n2. **Set up.** Teammates spread to their spots, like [[2]] and [[3]] on the wings.\n3. **Shoot.** Passes and screens hunt for an open look. Where a **shot clock** is used, the team must get off a shot that hits the rim before it runs out, or the ball goes to the other team.\n4. **Rebound.** A miss is a loose ball. When [[X5]] grabs it, the defense becomes the offense and heads the other way. If the offense gets it, the trip goes on and the shot clock starts a new count.\n\nCounting possessions, not minutes, is the easiest way to read the pace of a game.",
+     "text": "Pro teams defend **man-to-man** on almost every possession: each defender is responsible for one opponent and goes where he goes.\n\nYou can see it when players trade places. On the board, [[2]] runs down to the corner and [[5]] comes up to the wing. [[X2]] and [[X5]] go with them, so the two defenders swap sides too.\n\nDefenders do not stand right next to their players, though. Look at where everyone moves when [[1]] passes to [[3]]: the defenders far from the ball take a step or two toward the middle, ready to **help** if [[3]] drives. The closer a defender's player is to the ball, the tighter he guards him.\n\nThe other way to defend is a **zone**, where each defender guards an area instead of a player. Pro teams use it only now and then, as a surprise.",
      "board": {
-      "title": "One possession",
-      "sport": "basketball",
+      "title": "Follow your player",
       "players": [
        {
         "id": "1",
-        "x": 3,
-        "y": 46,
-        "team": "a"
+        "label": "1",
+        "team": "a",
+        "x": 0,
+        "y": 31
        },
        {
         "id": "2",
-        "x": 14,
-        "y": 35,
-        "team": "a"
+        "label": "2",
+        "team": "a",
+        "x": 18.5,
+        "y": 23
        },
        {
         "id": "3",
-        "x": -14,
-        "y": 35,
-        "team": "a"
+        "label": "3",
+        "team": "a",
+        "x": -18.5,
+        "y": 23
        },
        {
         "id": "4",
-        "x": -12,
-        "y": 14,
-        "team": "a"
+        "label": "4",
+        "team": "a",
+        "x": -23.5,
+        "y": 3
        },
        {
         "id": "5",
-        "x": 9.5,
-        "y": 10,
-        "team": "a"
+        "label": "5",
+        "team": "a",
+        "x": 23.5,
+        "y": 3
        },
        {
         "id": "X1",
-        "x": 2,
-        "y": 41.5,
-        "team": "b"
+        "label": "X1",
+        "team": "b",
+        "x": 0,
+        "y": 25.9
        },
        {
         "id": "X2",
-        "x": 11,
-        "y": 29,
-        "team": "b"
+        "label": "X2",
+        "team": "b",
+        "x": 14.8,
+        "y": 19.5
        },
        {
         "id": "X3",
-        "x": -11,
-        "y": 29,
-        "team": "b"
+        "label": "X3",
+        "team": "b",
+        "x": -14.8,
+        "y": 19.5
        },
        {
         "id": "X4",
-        "x": -9,
-        "y": 11.5,
-        "team": "b"
+        "label": "X4",
+        "team": "b",
+        "x": -18.8,
+        "y": 3.5
        },
        {
         "id": "X5",
-        "x": 6.5,
-        "y": 8,
-        "team": "b"
+        "label": "X5",
+        "team": "b",
+        "x": 18.8,
+        "y": 3.5
        }
       ],
       "ball": {
        "holder": "1"
       },
       "focus": [
-       "1",
+       "X2",
        "X5"
       ],
       "steps": [
        {
-        "caption": "1 brings the ball across half court while teammates run to their spots.",
-        "dur": 2.4,
+        "caption": "2 and 5 trade places. X2 and X5 go with them.",
         "moves": [
          {
-          "id": "1",
+          "id": "2",
           "path": [
            [
-            1,
-            32
+            21,
+            12
+           ],
+           [
+            23.5,
+            3
            ]
           ],
-          "kind": "dribble"
+          "kind": "cut"
          },
+         {
+          "id": "5",
+          "path": [
+           [
+            19,
+            12
+           ],
+           [
+            18.5,
+            23
+           ]
+          ],
+          "kind": "cut"
+         },
+         {
+          "id": "X2",
+          "path": [
+           [
+            17.5,
+            11
+           ],
+           [
+            18.8,
+            3.6
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "X5",
+          "path": [
+           [
+            16,
+            11
+           ],
+           [
+            14.8,
+            19.5
+           ]
+          ],
+          "kind": "run"
+         }
+        ]
+       },
+       {
+        "caption": "1 passes to 3. Defenders far from the ball step toward the middle to help.",
+        "moves": [
          {
           "id": "X1",
           "path": [
            [
-            1,
-            28
+            -4,
+            24
            ]
           ],
           "kind": "drop"
          },
          {
-          "id": "2",
-          "path": [
-           [
-            18,
-            23
-           ]
-          ],
-          "kind": "run"
-         },
-         {
-          "id": "X2",
-          "path": [
-           [
-            15,
-            19.5
-           ]
-          ],
-          "kind": "drop",
-          "delay": 0.1
-         },
-         {
-          "id": "3",
-          "path": [
-           [
-            -18,
-            23
-           ]
-          ],
-          "kind": "run"
-         },
-         {
-          "id": "X3",
-          "path": [
-           [
-            -15,
-            19.5
-           ]
-          ],
-          "kind": "drop",
-          "delay": 0.1
-         },
-         {
-          "id": "4",
-          "path": [
-           [
-            -21,
-            6
-           ]
-          ],
-          "kind": "run"
-         },
-         {
-          "id": "X4",
-          "path": [
-           [
-            -17,
-            7
-           ]
-          ],
-          "kind": "drop",
-          "delay": 0.2
-         }
-        ]
-       },
-       {
-        "caption": "1 passes to 2 on the wing. X2 steps out to guard the ball.",
-        "dur": 2,
-        "moves": [
-         {
-          "id": "X2",
-          "path": [
-           [
-            16,
-            20.5
-           ]
-          ],
-          "kind": "drop",
-          "delay": 0.2
-         },
-         {
-          "id": "X1",
-          "path": [
-           [
-            4,
-            25
-           ]
-          ],
-          "kind": "drop",
-          "delay": 0.2
-         }
-        ],
-        "ball": {
-         "to": "2",
-         "at": 0.15
-        }
-       },
-       {
-        "caption": "2 shoots before the shot clock runs out. Players turn to the rim.",
-        "dur": 2,
-        "moves": [
-         {
-          "id": "5",
-          "path": [
-           [
-            6.5,
-            8.5
-           ]
-          ],
-          "kind": "run",
-          "delay": 0.3
-         },
-         {
           "id": "X5",
           "path": [
            [
-            4,
-            6.5
+            10.5,
+            17.5
            ]
           ],
-          "kind": "drop",
-          "delay": 0.3
-         },
-         {
-          "id": "4",
-          "path": [
-           [
-            -15,
-            6.5
-           ]
-          ],
-          "kind": "run",
-          "delay": 0.3
-         }
-        ],
-        "ball": {
-         "x": 0,
-         "y": 5.25
-        }
-       },
-       {
-        "caption": "The shot misses and X5 grabs the rebound: the other team has the ball now.",
-        "dur": 2,
-        "moves": [
-         {
-          "id": "X5",
-          "path": [
-           [
-            3.5,
-            9
-           ]
-          ],
-          "kind": "run"
-         },
-         {
-          "id": "X1",
-          "path": [
-           [
-            3,
-            34
-           ]
-          ],
-          "kind": "run",
-          "delay": 0.3
+          "kind": "drop"
          },
          {
           "id": "X2",
           "path": [
            [
             14,
-            32
+            5
            ]
           ],
-          "kind": "run",
-          "delay": 0.3
-         },
-         {
-          "id": "1",
-          "path": [
-           [
-            2,
-            20
-           ]
-          ],
-          "kind": "run",
-          "delay": 0.2
-         }
-        ],
-        "ball": {
-         "to": "X5",
-         "at": 0.1
-        }
-       }
-      ]
-     },
-     "sources": [
-      {
-       "name": "College men's rule book 2026-27",
-       "url": "https://ncaaorg.s3.amazonaws.com/championships/sports/basketball/rules/men/PRMBB_RulesBook.pdf"
-      },
-      {
-       "name": "Pro league rulebook: Rule 7",
-       "url": "https://official.nba.com/rule-no-7-24-second-clock"
-      },
-      {
-       "name": "High school shot clock guidelines 2025-26",
-       "url": "https://khsaa.org/common_documents/Rules-Basketball-Rules%20and%20NFHS%20Guidance/2025-26/NFHS%202025-26-NFHS%20Shot%20Clock%20Guidelines.pdf"
-      }
-     ],
-     "followups": [
-      "What is a shot-clock violation?",
-      "Why can't the offense go back over half court?",
-      "What's a fast break?"
-     ]
-    }
-   },
-   {
-    "id": "defense_types",
-    "title": "Man-to-man or zone: two ways to guard",
-    "desc": "Guard one player wherever they go, or guard an area of the floor.",
-    "levels": [
-     1,
-     2,
-     3
-    ],
-    "lesson": {
-     "text": "Every defense starts from one of two ideas.\n\nIn **man-to-man**, each defender guards one opponent and follows that player wherever they go. In a **zone**, each defender guards an **area** of the floor and picks up whoever comes into it.\n\nThe easiest tell is a **cut**: a player running through the lane without the ball. On the board the defense is in a **2-3 zone**, two defenders up top and three near the basket. When [[2]] cuts through, [[X2]] stays home instead of chasing. [[X5]] picks the cutter up in the middle, then passes them on to [[X3]] on the far side. In man-to-man, [[X2]] would have run the whole way with [[2]].\n\nWhen the ball moves, a zone **slides** together toward it, while man-to-man defenders each adjust to their own player. Teams mix the two, so watch the first cut of a possession to see which one you are watching.",
-     "board": {
-      "title": "A 2-3 zone lets the cutter go",
-      "sport": "basketball",
-      "players": [
-       {
-        "id": "1",
-        "x": 0,
-        "y": 30,
-        "team": "a"
-       },
-       {
-        "id": "2",
-        "x": 18,
-        "y": 22,
-        "team": "a"
-       },
-       {
-        "id": "3",
-        "x": -18,
-        "y": 22,
-        "team": "a"
-       },
-       {
-        "id": "4",
-        "x": 22.5,
-        "y": 4,
-        "team": "a"
-       },
-       {
-        "id": "5",
-        "x": 0,
-        "y": 18,
-        "team": "a"
-       },
-       {
-        "id": "X1",
-        "x": -6,
-        "y": 22.5,
-        "team": "b"
-       },
-       {
-        "id": "X2",
-        "x": 6,
-        "y": 22.5,
-        "team": "b"
-       },
-       {
-        "id": "X3",
-        "x": -13,
-        "y": 8,
-        "team": "b"
-       },
-       {
-        "id": "X4",
-        "x": 13,
-        "y": 8,
-        "team": "b"
-       },
-       {
-        "id": "X5",
-        "x": 0,
-        "y": 8,
-        "team": "b"
-       }
-      ],
-      "ball": {
-       "holder": "1"
-      },
-      "focus": [
-       "2",
-       "X2"
-      ],
-      "steps": [
-       {
-        "caption": "2 cuts toward the basket. X2 stays in the area; X5 picks the cutter up.",
-        "dur": 2.4,
-        "moves": [
-         {
-          "id": "2",
-          "path": [
-           [
-            9,
-            15
-           ],
-           [
-            2,
-            11
-           ]
-          ],
-          "kind": "cut"
-         },
-         {
-          "id": "X2",
-          "path": [
-           [
-            7,
-            21
-           ]
-          ],
-          "kind": "drop",
-          "delay": 0.2
-         },
-         {
-          "id": "X5",
-          "path": [
-           [
-            2.5,
-            7.5
-           ]
-          ],
-          "kind": "drop",
-          "delay": 0.3
-         }
-        ]
-       },
-       {
-        "caption": "2 keeps going to the far side. X5 lets the cutter go and X3 takes over.",
-        "dur": 2.2,
-        "moves": [
-         {
-          "id": "2",
-          "path": [
-           [
-            -6,
-            8
-           ],
-           [
-            -13,
-            4
-           ]
-          ],
-          "kind": "cut"
-         },
-         {
-          "id": "X5",
-          "path": [
-           [
-            0,
-            7.5
-           ]
-          ],
-          "kind": "drop",
-          "delay": 0.2
+          "kind": "drop"
          },
          {
           "id": "X3",
           "path": [
            [
-            -11.5,
-            6.5
+            -16.5,
+            20.5
            ]
           ],
-          "kind": "drop",
-          "delay": 0.3
-         }
-        ]
-       },
-       {
-        "caption": "1 passes to 3. The whole zone slides toward the ball.",
-        "dur": 2.2,
-        "moves": [
-         {
-          "id": "X1",
-          "path": [
-           [
-            -14,
-            18.5
-           ]
-          ],
-          "kind": "drop",
-          "delay": 0.2
-         },
-         {
-          "id": "X2",
-          "path": [
-           [
-            -3,
-            22
-           ]
-          ],
-          "kind": "drop",
-          "delay": 0.2
-         },
-         {
-          "id": "X4",
-          "path": [
-           [
-            7,
-            7
-           ]
-          ],
-          "kind": "drop",
-          "delay": 0.3
-         },
-         {
-          "id": "X5",
-          "path": [
-           [
-            -3,
-            8.5
-           ]
-          ],
-          "kind": "drop",
-          "delay": 0.3
+          "kind": "run"
          }
         ],
         "ball": {
          "to": "3",
-         "at": 0.15
-        }
-       }
-      ]
-     },
-     "sources": [
-      {
-       "name": "2-3 zone defense guide",
-       "url": "https://www.breakthroughbasketball.com/defense/2-3zone.html"
-      },
-      {
-       "name": "Zone defense guide",
-       "url": "https://www.breakthroughbasketball.com/defense/zone-defense"
-      }
-     ],
-     "followups": [
-      "What's a 2-3 zone good at?",
-      "Can a team switch from zone to man mid-game?",
-      "How do offenses beat a zone?"
-     ]
-    }
-   },
-   {
-    "id": "fouls_basics",
-    "title": "Fouls, free throws and the lane line-up",
-    "desc": "When a foul sends a player to the line, and where everyone stands for the shot.",
-    "levels": [
-     1,
-     2,
-     3
-    ],
-    "lesson": {
-     "text": "A **foul** is illegal contact, and the call decides what happens next.\n\n- **On a shot:** the shooter goes to the **free-throw line**. A missed shot earns as many free throws as it was worth (2 or 3); a made shot counts and earns 1 more, an **and-one**.\n- **Not on a shot:** usually the fouled team just throws the ball in. But each team's fouls are counted, and past a set number in a period the other team is **in the bonus**: from then on, fouls send them to the line.\n\nFor a free throw, players line up in marked spaces along the lane. The defense, [[X4]] and [[X5]], gets the spots nearest the basket; the shooter's teammates, [[4]] and [[5]], take the next ones. Everyone else waits behind the three-point line.\n\nLane players may step in once the ball leaves [[1]]'s hands. That is why the defense gets the inside spots: they start closer to the rebound.",
-     "board": {
-      "title": "The free-throw line-up",
-      "sport": "basketball",
-      "players": [
-       {
-        "id": "1",
-        "x": 2,
-        "y": 25,
-        "team": "a"
-       },
-       {
-        "id": "2",
-        "x": 14,
-        "y": 32,
-        "team": "a"
-       },
-       {
-        "id": "3",
-        "x": -14,
-        "y": 32,
-        "team": "a"
-       },
-       {
-        "id": "4",
-        "x": -11,
-        "y": 17,
-        "team": "a"
-       },
-       {
-        "id": "5",
-        "x": 11,
-        "y": 17,
-        "team": "a"
-       },
-       {
-        "id": "X1",
-        "x": 4,
-        "y": 36,
-        "team": "b"
-       },
-       {
-        "id": "X2",
-        "x": 9,
-        "y": 36,
-        "team": "b"
-       },
-       {
-        "id": "X3",
-        "x": -9,
-        "y": 36,
-        "team": "b"
-       },
-       {
-        "id": "X4",
-        "x": -11,
-        "y": 12,
-        "team": "b"
-       },
-       {
-        "id": "X5",
-        "x": 11,
-        "y": 12,
-        "team": "b"
-       }
-      ],
-      "ball": {
-       "holder": "1"
-      },
-      "focus": [
-       "X4",
-       "X5"
-      ],
-      "notes": [
-       {
-        "x": 0,
-        "y": 23,
-        "text": "Shooter",
-        "step": 1,
-        "until": 1
-       }
-      ],
-      "steps": [
-       {
-        "caption": "After the foul, 1 walks to the line. The others take their spots along the lane.",
-        "dur": 2.2,
-        "moves": [
-         {
-          "id": "1",
-          "path": [
-           [
-            0,
-            20
-           ]
-          ],
-          "kind": "run"
-         },
-         {
-          "id": "X4",
-          "path": [
-           [
-            -8.6,
-            9
-           ]
-          ],
-          "kind": "run",
-          "delay": 0.1
-         },
-         {
-          "id": "X5",
-          "path": [
-           [
-            8.6,
-            9
-           ]
-          ],
-          "kind": "run",
-          "delay": 0.1
-         },
-         {
-          "id": "4",
-          "path": [
-           [
-            -8.6,
-            12.5
-           ]
-          ],
-          "kind": "run",
-          "delay": 0.2
-         },
-         {
-          "id": "5",
-          "path": [
-           [
-            8.6,
-            12.5
-           ]
-          ],
-          "kind": "run",
-          "delay": 0.2
-         }
-        ]
-       },
-       {
-        "caption": "1 shoots. As the ball is released, the lane players step in.",
-        "dur": 2,
-        "moves": [
-         {
-          "id": "X4",
-          "path": [
-           [
-            -5,
-            8
-           ]
-          ],
-          "kind": "block",
-          "delay": 0.3
-         },
-         {
-          "id": "X5",
-          "path": [
-           [
-            5,
-            8
-           ]
-          ],
-          "kind": "block",
-          "delay": 0.3
-         },
-         {
-          "id": "4",
-          "path": [
-           [
-            -6,
-            11.5
-           ]
-          ],
-          "kind": "run",
-          "delay": 0.3
-         },
-         {
-          "id": "5",
-          "path": [
-           [
-            6,
-            11.5
-           ]
-          ],
-          "kind": "run",
-          "delay": 0.3
-         }
-        ],
-        "ball": {
-         "x": 0,
-         "y": 5.25
-        }
-       },
-       {
-        "caption": "The shot misses. X5 started nearest the rim and gets the rebound.",
-        "dur": 1.8,
-        "moves": [
-         {
-          "id": "X5",
-          "path": [
-           [
-            3,
-            6.5
-           ]
-          ],
-          "kind": "run"
-         },
-         {
-          "id": "5",
-          "path": [
-           [
-            5.5,
-            9.5
-           ]
-          ],
-          "kind": "run"
-         },
-         {
-          "id": "X2",
-          "path": [
-           [
-            7,
-            28
-           ]
-          ],
-          "kind": "run",
-          "delay": 0.3
-         }
-        ],
-        "ball": {
-         "to": "X5",
          "at": 0.2
         }
        }
@@ -2225,22 +3441,218 @@
      },
      "sources": [
       {
-       "name": "College men's rule book 2026-27",
-       "url": "https://ncaaorg.s3.amazonaws.com/championships/sports/basketball/rules/men/PRMBB_RulesBook.pdf"
+       "name": "Pro league: how often teams play zone",
+       "url": "https://www.nba.com/news/detecting-zone-defense-measuring-impact"
       },
+      {
+       "name": "Pro league rulebook: Rule 10",
+       "url": "https://official.nba.com/rule-no-10-violations-and-penalties"
+      }
+     ],
+     "followups": [
+      "How can I tell man-to-man from a zone?",
+      "What does help defense mean?",
+      "Why do defenders switch players?"
+     ]
+    }
+   },
+   {
+    "id": "p_fouls",
+    "title": "Fouls: six and out, five and they shoot",
+    "desc": "Who lines up where when a foul becomes free throws.",
+    "levels": [
+     3
+    ],
+    "lesson": {
+     "text": "A **personal foul** is illegal contact: hitting a shooter's arm, holding, pushing, or getting in a dribbler's way too late.\n\n- Foul a player **while he is shooting** and he gets free throws: **2**, or **3** if he was behind the three-point line. If the shot went in anyway, it counts and he gets **1** more.\n- Other fouls just give the ball back out of bounds, until a team commits its **5th foul of the quarter**. From then on every foul means two free throws. This is called the **penalty**.\n- A player with **6 fouls** is out for the rest of the game.\n\nThe board shows how players line up. [[2]] shoots from the line. Along the lane, the defense gets the two spots nearest the basket ([[X4]], [[X5]]), then two teammates of the shooter ([[4]], [[5]]), and one more defender ([[X3]]). Everyone else waits behind the three-point line. They may move into the lane when the ball leaves the shooter's hand.",
+     "board": {
+      "title": "Free-throw line-up",
+      "players": [
+       {
+        "id": "2",
+        "label": "2",
+        "team": "a",
+        "x": 0,
+        "y": 20.6
+       },
+       {
+        "id": "X5",
+        "label": "X5",
+        "team": "b",
+        "x": 9.6,
+        "y": 9.3
+       },
+       {
+        "id": "X4",
+        "label": "X4",
+        "team": "b",
+        "x": -9.6,
+        "y": 9.3
+       },
+       {
+        "id": "5",
+        "label": "5",
+        "team": "a",
+        "x": 9.6,
+        "y": 12.8
+       },
+       {
+        "id": "4",
+        "label": "4",
+        "team": "a",
+        "x": -9.6,
+        "y": 12.8
+       },
+       {
+        "id": "X3",
+        "label": "X3",
+        "team": "b",
+        "x": 9.6,
+        "y": 16.3
+       },
+       {
+        "id": "1",
+        "label": "1",
+        "team": "a",
+        "x": -13,
+        "y": 30
+       },
+       {
+        "id": "3",
+        "label": "3",
+        "team": "a",
+        "x": 13,
+        "y": 30.5
+       },
+       {
+        "id": "X1",
+        "label": "X1",
+        "team": "b",
+        "x": -7,
+        "y": 32
+       },
+       {
+        "id": "X2",
+        "label": "X2",
+        "team": "b",
+        "x": 5,
+        "y": 32.5
+       }
+      ],
+      "ball": {
+       "holder": "2"
+      },
+      "focus": [
+       "2"
+      ],
+      "steps": [
+       {
+        "caption": "First free throw. Five players stand along the lane; the rest wait behind the arc.",
+        "moves": [],
+        "ball": {
+         "x": 0,
+         "y": 5.25,
+         "at": 0.5
+        }
+       },
+       {
+        "caption": "Second shot. On the release, X4 and X5 step in front of 4 and 5 to block them out.",
+        "moves": [
+         {
+          "id": "X5",
+          "path": [
+           [
+            6.2,
+            9.5
+           ]
+          ],
+          "kind": "block"
+         },
+         {
+          "id": "X4",
+          "path": [
+           [
+            -6.2,
+            9.5
+           ]
+          ],
+          "kind": "block"
+         },
+         {
+          "id": "5",
+          "path": [
+           [
+            7.4,
+            12
+           ]
+          ],
+          "kind": "cut",
+          "delay": 0.2
+         },
+         {
+          "id": "4",
+          "path": [
+           [
+            -7.4,
+            12
+           ]
+          ],
+          "kind": "cut",
+          "delay": 0.2
+         },
+         {
+          "id": "X3",
+          "path": [
+           [
+            3.5,
+            16.5
+           ]
+          ],
+          "kind": "block",
+          "delay": 0.2
+         }
+        ],
+        "ball": {
+         "x": 0,
+         "y": 5.25,
+         "at": 0.3
+        }
+       },
+       {
+        "caption": "It misses. X5 has inside position and takes the rebound.",
+        "moves": [
+         {
+          "id": "X5",
+          "path": [
+           [
+            3.5,
+            8
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "ball": {
+         "to": "X5",
+         "at": 0.3
+        }
+       }
+      ]
+     },
+     "sources": [
       {
        "name": "Pro league rulebook: Rule 9",
        "url": "https://official.nba.com/rule-no-9-free-throws-and-penalties/"
       },
       {
-       "name": "High school basketball rules changes 2023-24",
-       "url": "https://nfhs.org/stories/free-throw-procedures-and-foul-administration-amended-in-2023-24-high-school-basketball-rules-changes"
+       "name": "Pro league rulebook: Rule 12",
+       "url": "https://official.nba.com/rule-no-12-fouls-and-penalties/"
       }
      ],
      "followups": [
-      "What does 'in the bonus' mean?",
-      "What's the difference between a block and a charge?",
-      "What's a technical foul?"
+      "What is a technical foul?",
+      "Why do teams foul on purpose late in games?",
+      "What is a flagrant foul?"
      ]
     }
    }
@@ -19059,7 +20471,7 @@
      "sources": [
       {
        "name": "Pro league rulebook: Rule 12",
-       "url": "https://official.nba.com/rule-no-12-fouls-and-pe"
+       "url": "https://official.nba.com/rule-no-12-fouls-and-penalties/"
       },
       {
        "name": "Pro league: transition take foul rule",
