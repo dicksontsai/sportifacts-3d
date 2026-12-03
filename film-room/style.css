@@ -335,7 +335,8 @@ a.exp small{color:var(--click);font-weight:600}
   .sp-head{margin-top:6px}
   .know-list{grid-template-columns:minmax(0,1fr)}
   .top{gap:8px}
-  .brand b{font-size:clamp(16px,4.9vw,20px)}
+  .brand b{font-size:clamp(15px,4.6vw,20px)}
+  .crumbs:empty{display:none}
   .prefs-btn{font-size:14.5px}
   .topic .art{width:112px;aspect-ratio:auto;min-height:74px}
   .topic .tx{padding:10px 12px}
