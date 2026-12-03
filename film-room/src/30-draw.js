@@ -1,6 +1,7 @@
 /* ================= Field drawing ================= */
 let F = FIELDS.football, B = null, VIEW = null;
-function T(x,y){ return [x, F.flip ? VIEW[1]-y : y-VIEW[0]]; }
+/* golf turns the board a quarter turn: the hole runs left to right (tee on the left), the golfer's left at the top */
+function T(x,y){ return F.rot ? [y-VIEW[0], x-B.xr[0]] : [x, F.flip ? VIEW[1]-y : y-VIEW[0]]; }
 function line(g, x1,y1,x2,y2, attrs){ const [a,b2]=T(x1,y1), [c,d]=T(x2,y2); return el("line",{x1:a,y1:b2,x2:c,y2:d,...attrs},g); }
 function rectW(g, x1,y1,x2,y2, attrs){ const [a,b2]=T(x1,y1), [c,d]=T(x2,y2); return el("rect",{x:Math.min(a,c),y:Math.min(b2,d),width:Math.abs(c-a),height:Math.abs(d-b2),...attrs},g); }
 function circ(g, x,y,r,attrs){ const [sx,sy]=T(x,y); return el("circle",{cx:sx,cy:sy,r,...attrs},g); }
@@ -172,5 +173,37 @@ function drawPool(g, b){
   line(g, 0.12, 0, 0.12, W, {stroke:"#1A1F24","stroke-width":0.24,"stroke-opacity":0.7}); line(g, L-0.12, 0, L-0.12, W, {stroke:"#1A1F24","stroke-width":0.24,"stroke-opacity":0.7});
   label(L/2, -1.5, P0.unit === "yards" ? `${L} YARDS` : `${L} METERS`);
 }
-const DRAW = {football:drawFootball, soccer:drawSoccer, basketball:drawBasketball, baseball:drawBaseball, hockey:drawHockey, volleyball:drawVolleyball, tennis:drawTennis, rugby:drawRugby, swimming:drawPool};
+function drawGolf(g, b){
+  const h = b.hole, [y0,y1] = b.view, [x0,x1] = b.xr, R = b.r || F.r, pad = (y1-y0)*0.1;
+  rectW(g, x0-pad, y0-pad, x1+pad, y1+pad, {fill:"#24502C"});
+  /* mown first cut and trees first, then the fairway, hazards, green and flag on top */
+  const round = {fill:"none", "stroke-linecap":"round", "stroke-linejoin":"round"};
+  /* a row of trees: crowns of uneven size and spacing (a fixed pattern, so a board looks the same every time) */
+  h.trees.forEach(([x, ya, yb]) => { const out = x < 0 ? -1 : 1; for (let y = Math.min(ya,yb), k = 0; y <= Math.max(ya,yb); k++) {
+    const j = Math.sin(k*12.9898 + x*0.7)*43758.5453, u = j - Math.floor(j), rr = 6 + u*3.5;
+    circ(g, x + out*(u*9 - 2), y, rr, {fill: k % 3 ? "#183A20" : "#1C4325"}); if (k % 2) circ(g, x + out*(10 + u*6), y + 5, rr*0.9, {fill:"#163620"}); y += 9 + u*8; } });
+  h.fairway.forEach(f => pathW(g, f.path, {...round, stroke:"#2F6A39", "stroke-width":f.w + 8}));
+  h.fairway.forEach(f => pathW(g, f.path, {...round, stroke:"#3F8A4A", "stroke-width":f.w}));
+  if (h.path.length > 1) pathW(g, h.path, {...round, stroke:"#9A9888", "stroke-opacity":0.75, "stroke-width":2.2});
+  if (h.tee) rectW(g, h.tee[0]-5, h.tee[1]-9, h.tee[0]+5, h.tee[1]+2, {fill:"#4C9A57", stroke:"#2F6A39", "stroke-width":0.6});
+  const shape = (o, attrs) => o.pts ? pathW(g, [...o.pts, o.pts[0]], attrs) : el("ellipse", {cx:T(o.x,o.y)[0], cy:T(o.x,o.y)[1], rx:o.h/2, ry:o.w/2, ...attrs}, g);
+  h.water.forEach(o => {
+    shape(o, {fill:"#2B6FA3", stroke: o.color === "yellow" ? "#F2D23C" : "#E0403A", "stroke-width":Math.max(0.12, R*0.32), "stroke-linejoin":"round"});
+  });
+  h.bunkers.forEach(o => shape(o, {fill:"#D8C38B", stroke:"#B9A36C", "stroke-width":Math.max(0.05, R*0.08)}));
+  h.stands.forEach(o => rectW(g, o.x-o.w/2, o.y-o.h/2, o.x+o.w/2, o.y+o.h/2, {fill:"#5E6670", stroke:"#3B4148", "stroke-width":Math.max(0.05, R*0.1)}));
+  h.ob.forEach(o => pathW(g, o.pts, {...round, stroke:"#FFFFFF", "stroke-opacity":0.9, "stroke-width":Math.max(0.08, R*0.22), "stroke-dasharray":`${R*0.25} ${R*1.4}`}));
+  if (h.green) {
+    const [gx,gy] = T(h.green.x, h.green.y);
+    el("ellipse",{cx:gx, cy:gy, rx:h.green.h/2+2.2, ry:h.green.w/2+2.2, fill:"#4C9A57"}, g);
+    el("ellipse",{cx:gx, cy:gy, rx:h.green.h/2, ry:h.green.w/2, fill:"#62B86C"}, g);
+  }
+  if (h.pin) {
+    const [px,py] = T(h.pin[0], h.pin[1]), s = Math.max(0.35, R*0.95);
+    el("circle",{cx:px, cy:py, r:Math.max(0.06, s*0.16), fill:"#0E1A12"}, g);
+    el("line",{x1:px, y1:py, x2:px, y2:py-s*1.9, stroke:"#F5F2E7", "stroke-width":Math.max(0.04, s*0.12)}, g);
+    el("path",{d:`M${px},${py-s*1.9} L${px+s*1.05},${py-s*1.6} L${px},${py-s*1.3} Z`, fill:"#E0403A"}, g);
+  }
+}
+const DRAW = {golf:drawGolf, football:drawFootball, soccer:drawSoccer, basketball:drawBasketball, baseball:drawBaseball, hockey:drawHockey, volleyball:drawVolleyball, tennis:drawTennis, rugby:drawRugby, swimming:drawPool};
 

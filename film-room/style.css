@@ -257,8 +257,9 @@ a.exp small{color:var(--click);font-weight:600}
 .mv.future{opacity:.2}.mv.past{opacity:.5}.mv.now{opacity:1}
 .mk-a{fill:var(--lA)} .mk-b{fill:var(--lB)} .mk-ref{fill:#FFF} .mkl-a{stroke:var(--lA)} .mkl-b{stroke:var(--lB)} .mkl-ref{stroke:#FFF}
 .zone{transition:opacity .35s}
-.zone.a rect,.zone.a ellipse{fill:var(--zA);stroke:var(--zAs)}
-.zone.b rect,.zone.b ellipse{fill:var(--zB);stroke:var(--zBs)}
+.zone.a rect,.zone.a ellipse,.zone.a path{fill:var(--zA);stroke:var(--zAs)}
+.zone.b rect,.zone.b ellipse,.zone.b path{fill:var(--zB);stroke:var(--zBs)}
+.zone path.zline{fill:none}
 .zone text,.cnote text{font-family:var(--f-label);font-weight:600;letter-spacing:.06em}
 .zone.a text{fill:var(--zAt)} .zone.b text{fill:var(--zBt)}
 .cnote rect{fill:var(--noteBg)} .cnote text{fill:var(--noteInk);text-anchor:middle;dominant-baseline:central}

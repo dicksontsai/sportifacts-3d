@@ -181,3 +181,27 @@ function presetB(F, name, aPlayers){
   return null;
 }
 
+
+/* Golf: one hole from above, in yards. Unlike a pitch, every hole is different, so a board carries its own "hole" (a preset shape,
+   with any part overridden). The view zooms anywhere from the whole hole to a few yards around a ball, so the dots, lines and labels
+   are sized to the view (rScale) instead of to the field. */
+const GOLF_HOLES = {
+  par4:{par:4, tee:[0,0], fairway:[{path:[[0,170],[-3,260],[0,388]], w:34}], green:{x:0,y:420,w:28,h:32}, pin:[2,424],
+    bunkers:[{x:25,y:262,w:15,h:24},{x:-21,y:410,w:9,h:18},{x:19,y:432,w:9,h:13}], trees:[[-62,60,410],[62,60,410]]},
+  dogleg_left:{par:4, tee:[0,0], fairway:[{path:[[0,165],[2,250],[-30,330],[-80,385]], w:34}], green:{x:-102,y:400,w:30,h:26}, pin:[-104,402],
+    bunkers:[{x:-34,y:242,w:20,h:26},{x:-90,y:382,w:14,h:8}], trees:[[-58,40,300],[60,40,420]], ob:[{line:[[78,0],[78,440]]}]},
+  par5:{par:5, tee:[0,0], fairway:[{path:[[0,180],[4,300],[0,395]], w:34},{path:[[0,450],[-4,525]], w:30}], green:{x:-6,y:560,w:28,h:34}, pin:[-8,566],
+    water:[{pts:[[-90,412],[-30,418],[30,412],[90,420],[90,432],[30,424],[-30,430],[-90,424]], color:"yellow"},{x:22,y:556,w:22,h:44,color:"red"}],
+    bunkers:[{x:-24,y:290,w:14,h:22},{x:-26,y:548,w:9,h:18}], trees:[[-64,60,580],[66,60,500]]},
+  par3:{par:3, tee:[0,0], fairway:[], green:{x:0,y:172,w:30,h:26}, pin:[-6,176],
+    water:[{x:-6,y:148,w:44,h:18,color:"red"}], bunkers:[{x:20,y:180,w:9,h:15},{x:-4,y:192,w:16,h:6}], trees:[[-48,20,200],[48,20,200]]},
+  flat:{par:4, tee:null, fairway:[], green:null, pin:null}
+};
+FIELDS.golf = {
+  unit:"yards", r:3, rScale:0.016, rMin:0.22, lwRatio:0.28, x:[-220,220], view:[-12,450], flip:true, yLim:[-30,640], minView:10, surface:"dark",
+  xFit:0.62, xCenter:true, ballCurve:true, rot:true,
+  teamName:{a:"Golfer", b:"Other player", ref:"Rules official"},
+  a:{ on_tee:P([["A","A",0,-4]]), group:P([["A","A",-9,-5],["B","B",9,-5],["C","C",-9,-20],["D","D",9,-20]]) },
+  b:{}, refs:null, ball:null, holes:GOLF_HOLES,
+  coords:"Yards, one hole seen from above. y is yards from the tee toward the green (drawn left to right on screen, tee at the left); x is yards left (-) or right (+) of the line from the tee, as the golfer faces the green (left is drawn at the top). \"view\": [yMin, yMax] picks the stretch of the hole to show. Set \"hole\" to a preset name or {\"preset\", and any part to change}: par (3-5), tee [x,y], fairway [{\"path\":[[x,y],...],\"w\"}], green {x,y,w,h}, pin [x,y], bunkers [{x,y,w,h}], water [{x,y,w,h} or {\"pts\":[[x,y],...]}, each with \"color\":\"red\"|\"yellow\" (penalty area edge)], ob [{\"line\":[[x,y],...]}] (out of bounds stakes), trees [[x, y from, y to]] (a row of trees), path [[x,y],...] (cart path), stands [{x,y,w,h}] (grandstand). Hole presets: par4 (420 yd straight; green center (0,420), pin (2,424)), dogleg_left (fairway bends left at 250 yd, green (-102,400), OB down the right at x 78), par5 (560 yd; yellow-edged creek across at y about 420, red pond right of the green at (22,556), green (-6,560)), par3 (172 yd over a red-edged pond at (-6,148); green (0,172), pin (-6,176)), flat (empty grass, for close-ups). \"cx\" sets the x the picture is centered on (default 0). The ball is a golf ball: give it {\"x\",\"y\"} and send it with each step's \"ball\": {\"x\",\"y\",\"at\",\"bend\"} (bend -1 to 1: a shot curving left is negative, right positive; 0 is straight). Golfers are team a (A, B...), an opponent or other group team b, a rules official team ref. A club-length is about 1.2 yards. Zones may also be {\"shape\":\"relief\",\"x\",\"y\",\"w\" (2 x radius)}: the relief area around a reference point, cut off where it would be nearer the hole; and {\"shape\":\"line\",\"pts\":[[x,y],...],\"label\"}: a guide line (back on the line, line of sight)."
+};

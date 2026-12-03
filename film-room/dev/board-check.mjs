@@ -59,6 +59,7 @@ export function checkFieldBoard(sport, spec, eng, text = '') {
   const b = eng.buildBoard(spec, sport);
   if (!b.players.length) { say('error', 'empty', 'the board has no players'); return out; }
   const ids = new Set(b.players.map(p => p.id));
+  const R = b.r || F.r;   // golf sizes its dots to the view
   const byId = Object.fromEntries(b.players.map(p => [p.id, p]));
 
   // ----- who is on the board
@@ -116,8 +117,8 @@ export function checkFieldBoard(sport, spec, eng, text = '') {
     for (let i = 0; i < list.length; i++) for (let j = i + 1; j < list.length; j++) {
       const d = dist(pos[list[i].id], pos[list[j].id]);
       const when = k === 0 ? 'at the start' : `after step ${k}`;
-      if (d < 0.5 * F.r) say('error', 'stacked', `${list[i].id} and ${list[j].id} are on the same spot ${when}`);
-      else if (d < 1.0 * F.r) say('warn', 'overlap', `${list[i].id} and ${list[j].id} overlap ${when} (${(d / F.r).toFixed(1)} dot radii apart)`);
+      if (d < 0.5 * R) say('error', 'stacked', `${list[i].id} and ${list[j].id} are on the same spot ${when}`);
+      else if (d < 1.0 * R) say('warn', 'overlap', `${list[i].id} and ${list[j].id} overlap ${when} (${(d / R).toFixed(1)} dot radii apart)`);
     }
   });
 
@@ -128,8 +129,8 @@ export function checkFieldBoard(sport, spec, eng, text = '') {
     const pts = [[p.x, p.y]]; b.steps.forEach(st => st.moves.filter(m => m.id === p.id).forEach(m => pts.push(...m.path)));
     const matters = pts.length > 1 || named.has(p.id) || (b.ball && b.ball.holder === p.id);
     if (!matters) return;
-    const off = pts.filter(pt => pt[1] < lo - 0.01 || pt[1] > hi + 0.01);
-    if (off.length) say('warn', 'out_of_view', `${p.id} is outside the picture (y ${off[0][1].toFixed(1)}, picture shows ${lo.toFixed(1)} to ${hi.toFixed(1)})`);
+    const off = pts.filter(pt => pt[1] < lo - 0.01 || pt[1] > hi + 0.01 || (F.rot && (pt[0] < b.xr[0] || pt[0] > b.xr[1])));
+    if (off.length) say('warn', 'out_of_view', `${p.id} is outside the picture (${off[0][0].toFixed(1)}, ${off[0][1].toFixed(1)}; picture shows y ${lo.toFixed(1)} to ${hi.toFixed(1)}${F.rot ? `, x ${b.xr[0].toFixed(1)} to ${b.xr[1].toFixed(1)}` : ''})`);
   });
 
   // ----- how fast people are asked to run (the step length is play time)
