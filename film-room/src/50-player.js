@@ -98,6 +98,7 @@ function trimEnd(pts, by){
 function renderField(b){
   B = b; F = FIELDS[b.sport]; VIEW = b.view; comp = compileField(b);
   boardEl.className = "board " + F.surface + (F.wide ? " wide" : "");
+  if (F.pool) boardEl.style.setProperty("--surround", "#2B3A44"); else boardEl.style.removeProperty("--surround");
   const XR = b.xr || F.x, vw = XR[1]-XR[0], vh = VIEW[1]-VIEW[0];
   svg.setAttribute("viewBox", `${XR[0]} 0 ${vw} ${vh}`);
   defs(F.r, F.lw);
@@ -182,6 +183,11 @@ function fieldLegend(){
   const sw = inner => `<svg viewBox="0 0 22 12" aria-hidden="true">${inner}</svg>`;
   const items = [[sw(`<circle cx="11" cy="6" r="5" fill="${A}" stroke="#000" stroke-opacity=".4"/>`), nm.a],[sw(`<path d="M11 0.5L16.5 6 11 11.5 5.5 6z" fill="${Bc}" stroke="#C2410C" stroke-opacity=".7"/>`), nm.b]];
   if (B.players.some(p => p.team === "ref")) items.push([sw(`<rect x="6" y="1" width="10" height="10" rx="2" fill="#fff"/><path d="M7.5 1v10M14.5 1v10" stroke="#111" stroke-width="2.5"/>`), nm.ref]);
+  if (F.pool) {
+    items.push([sw(`<path d="M1 6H17" stroke="#E9EFE9" stroke-width="1.6"/><path d="M15 2.5L21 6 15 9.5z" fill="#E9EFE9"/>`), "swimming"]);
+    items.push([sw(`<path d="M1 6H21" stroke="#E9EFE9" stroke-width="1.6" stroke-dasharray="3 2.4"/>`), "underwater"]);
+    return items;
+  }
   items.push([sw(`<path d="M1 6H17" stroke="#E9EFE9" stroke-width="1.6"/><path d="M15 2.5L21 6 15 9.5z" fill="#E9EFE9"/>`), "run / route"]);
   items.push([sw(`<path d="M1 6H19" stroke="#E9EFE9" stroke-width="1.6"/><path d="M19.5 1.5V10.5" stroke="#E9EFE9" stroke-width="2"/>`), "block / screen"]);
   items.push([sw(`<path d="M1 6H21" stroke="#E9EFE9" stroke-width="1.6" stroke-dasharray="3 2.4"/>`), "drop / shift"]);
@@ -193,7 +199,7 @@ function fieldLegend(){
 let BODY = null;
 function renderBody(b){
   BODY = {b, kp:{}};
-  boardEl.className = "board dark";
+  boardEl.className = "board dark"; boardEl.style.removeProperty("--surround");
   b.figures.forEach(f => {
     const list = [f.pose];
     b.steps.forEach((s,i) => list.push(s.poses[f.id] ? resolvePose(s.poses[f.id], list[i]) : list[i]));

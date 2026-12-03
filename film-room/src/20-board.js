@@ -26,6 +26,19 @@ function buildBoard(spec, sportKey){
   map.forEach(p => { p.x = cx(p.x); p.y = cy(p.y); });
   b.players = [...map.values()];
   if (sportKey === "football") { b.los = clamp(Math.round(num(spec.los,35)), 1, 99); b.ltg = clamp(num(spec.ltg,10), 0, 99); }
+  if (F.pool) {
+    /* swimming: the pool comes from the board, or from the level being viewed */
+    const lv = typeof state !== "undefined" && state ? state.level : "";
+    const key = POOLS[spec.pool] ? spec.pool : lv === "High school" ? "25y6" : lv === "College" ? "25y8" : "50m", P0 = POOLS[key];
+    b.pool = key; b.view = [-2.6, P0.lanes.length * LANE_W + 2.6];
+    let lo = -4.5, hi = P0.len + 3.5;
+    if (Array.isArray(spec.span) && spec.span.length === 2) {
+      lo = clamp(num(spec.span[0], lo), -4.5, P0.len + 3.5); hi = clamp(num(spec.span[1], hi), -4.5, P0.len + 3.5);
+      if (hi < lo) [lo,hi] = [hi,lo];
+      if (hi - lo < 8) { const m = (lo+hi)/2; lo = m - 4; hi = m + 4; }
+    }
+    b.xr = [lo, hi];
+  }
   if (Array.isArray(spec.view) && spec.view.length === 2 && !F.fixedView) {
     let lo = num(spec.view[0], F.view[0]), hi = num(spec.view[1], F.view[1]);
     if (hi < lo) [lo,hi] = [hi,lo];

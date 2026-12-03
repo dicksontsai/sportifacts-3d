@@ -128,6 +128,25 @@ const FIELDS = {
 };
 FIELDS.rugby.coords = "Meters. x runs across from the attacking team's left touchline (0) to the right (70). Team a attacks up the screen toward the try line at y 100 (dead-ball line at 110); their own try line is y 0. 22 m lines at y 22 and 78, halfway 50, 10 m lines at 40 and 60. Team a = attack (ids are jersey numbers), team b = defense (ids are b + number).";
 
+/* Swimming: a pool seen from above and turned sideways, the way an overhead race graphic shows it. x runs along the pool from the
+   start wall (0) to the turn wall (25 or 50); y runs across it in lanes 2.5 units wide, with the lane nearest the bottom of the screen
+   on the swimmers' right as they face the course from the start end. The pool is picked per board ("pool"). */
+const POOLS = {
+  "25y6": {unit:"yards", len:25, lanes:[1,2,3,4,5,6], mark15:16.4},
+  "25y8": {unit:"yards", len:25, lanes:[1,2,3,4,5,6,7,8], mark15:16.4},
+  "50m": {unit:"meters", len:50, lanes:[0,1,2,3,4,5,6,7,8,9], mark15:15}
+};
+const LANE_W = 2.5;
+const laneY = (pool, n) => (POOLS[pool].lanes.indexOf(n) + 0.5) * LANE_W;
+const onBlocks = (pool, ids) => P(POOLS[pool].lanes.map(n => [(ids || "L") + n, (ids || "L") + n, -1.1, laneY(pool, n)]));
+FIELDS.swimming = {
+  unit:"meters", r:0.82, lw:0.2, x:[-6,56], view:[-2.6,17.6], flip:true, yLim:[-3.4,28.4], minView:6, surface:"dark", pool:true,
+  teamName:{a:"Swimmer", b:"Other team", ref:"Official"},
+  a:{ blocks_25y6:onBlocks("25y6"), blocks_25y8:onBlocks("25y8"), blocks_50m:onBlocks("50m") },
+  b:{}, refs:null, ball:null,
+  coords:"A pool seen from above, turned sideways: swimmers start at the left wall and race to the right. Pick the pool with \"pool\": \"25y6\" (25 yards, 6 lanes numbered 1-6), \"25y8\" (25 yards, lanes 1-8) or \"50m\" (50 meters, lanes 0-9). Match the level: high school and college race in 25-yard pools, the Olympics in a 50 m pool. x is distance from the start wall in the pool's own unit (0 to 25 or 0 to 50; the deck behind the blocks goes to x -4.5, beyond the far wall to len + 3.5). y runs across the pool: each lane is 2.5 wide and the lane at the bottom of the screen is the lowest number. Lane centres: y = 1.25 + 2.5 * k, where k counts lanes from the lowest number (25-yard pools: lane 1 at y 1.25, lane 4 at 8.75, lane 6 at 13.75, lane 8 at 18.75; 50 m: lane 0 at 1.25, lane 4 at 11.25, lane 9 at 23.75). The deck runs 2.6 below y 0 and 2.6 above the last lane: officials stand there (team \"ref\"). Drawn for you: lane ropes, the 15 m marks (x 15 and 35 in the 50 m pool; x 16.4 and 8.6 in a 25-yard pool), backstroke flags 5 from each wall, touchpads and blocks. A swimmer on a block stands at x -1.1; in the water x 0 to len. \"span\": [xMin, xMax] zooms along the pool (at least 8 long), e.g. [-4.5, 18] for the start and the first 15 m; \"view\": [yMin, yMax] zooms across to some lanes. Moves: kind \"route\" (solid) = swimming on the surface, \"drop\" (dashed) = underwater off a start or a wall, \"motion\" = walking on deck. Steps are not real time: a step may cover a whole length. No ball."
+};
+
 const KINDS = ["route","run","block","drop","motion","dribble","screen","rush","cut"];
 const ARROW_KINDS = {route:"arr",run:"arr",drop:"arr",motion:"arr",dribble:"arr",rush:"arr",cut:"arr",block:"tee",screen:"tee"};
 
