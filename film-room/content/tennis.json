@@ -287,8 +287,8 @@
      },
      "sources": [
       {
-       "name": "College Rulebook 2025-26",
-       "url": "https://ncaaorg.s3.amazonaws.com/championships/sports/tennis/rules/2025-26PRXTE_ITARulebook.pdf"
+       "name": "College Rulebook 2026-27",
+       "url": "https://drive.google.com/file/d/1uu98kRk5RkTxHpnPJrh1-06iwmAlGI9w/view"
       },
       {
        "name": "International Rules of Tennis 2026",
@@ -601,7 +601,7 @@
      0
     ],
     "lesson": {
-     "text": "Most club league tennis is **doubles**, and nobody sits in a chair to umpire.\n\n- **Serving order:** each team picks who serves first, and the serve rotates through all four players: [[A]], then [[B]], then [[A2]], then [[B2]]. A team keeps that order for the whole set.\n- **Match tiebreak:** the usual league format is two sets. If they split 1-1, a single long **match tiebreak** decides it instead of a third set.\n- **Line calls:** each team calls the balls landing on its own side of the net. If you are not sure a ball was out, it was in.\n- **No coaching** during play. Teammates and captains watch from outside the court.\n\nOn the board, watch the serve move around the four players over four games.",
+     "text": "Most club league tennis is **doubles**, and nobody sits in a chair to umpire.\n\n- **Serving order:** each team picks who serves first, and the serve rotates through all four players: [[A]], then [[B]], then [[A2]], then [[B2]]. A team keeps that order for the whole set.\n- **Match tiebreak:** the usual league format is two sets. If they split 1-1, a **match tiebreak**, first to 10 points and ahead by two, decides it instead of a third set.\n- **Line calls:** each team calls the balls landing on its own side of the net. If you are not sure a ball was out, it was in.\n- **No coaching** during play. Teammates and captains watch from outside the court.\n\nOn the board, watch the serve move around the four players over four games.",
      "board": {
       "title": "Doubles: who serves when",
       "a": "doubles_serve",
@@ -792,8 +792,8 @@
        "url": "https://www.usta.com/content/dam/usta/sections/eastern/article/2026-pdfs/nationalregulations26.pdf"
       },
       {
-       "name": "National Friend at Court 2025 (The Code)",
-       "url": "https://education.delaware.gov/diaa/wp-content/uploads/sites/2/2025/03/2025-friend-at-court.pdf"
+       "name": "National Friend at Court 2026 (The Code)",
+       "url": "https://www.usta.com/content/dam/usta/2026-pdfs/2026-friend-at-court.pdf"
       },
       {
        "name": "International Rules of Tennis 2026",
@@ -918,8 +918,8 @@
      },
      "sources": [
       {
-       "name": "College Rulebook 2025-26",
-       "url": "https://ncaaorg.s3.amazonaws.com/championships/sports/tennis/rules/2025-26PRXTE_ITARulebook.pdf"
+       "name": "College Rulebook 2026-27",
+       "url": "https://drive.google.com/file/d/1uu98kRk5RkTxHpnPJrh1-06iwmAlGI9w/view"
       }
      ],
      "followups": [
@@ -1585,8 +1585,8 @@
      },
      "sources": [
       {
-       "name": "College Rulebook 2025-26",
-       "url": "https://ncaaorg.s3.amazonaws.com/championships/sports/tennis/rules/2025-26PRXTE_ITARulebook.pdf"
+       "name": "College Rulebook 2026-27",
+       "url": "https://drive.google.com/file/d/1uu98kRk5RkTxHpnPJrh1-06iwmAlGI9w/view"
       },
       {
        "name": "International Rules of Tennis 2026",
@@ -1896,13 +1896,13 @@
    },
    {
     "id": "pro_return_depth",
-    "title": "Returners stand 4 m back for first serves",
+    "title": "Returners back up for the first serve",
     "desc": "Deep on the first serve, inside the baseline on the second.",
     "levels": [
      2
     ],
     "lesson": {
-     "text": "Watch where the returner stands before each serve. Against a pro **first serve**, many returners wait far back: deep returners make contact about **16 m from the net**, roughly **4 m behind the baseline**.\n\nThe reason is time. A first serve at tour level is close to unplayable: about 16% are aces and another 22% don't come back. Standing deep gives [[B]] a few more hundredths of a second to see the ball, at the cost of a longer return and a wider angle for the server.\n\nAgainst the **second serve** most returners **walk in**, to the baseline or inside it. The ball is slower and spins more, so taking it early steals time from the server and starts the rally on even terms.\n\nOn the board, [[B]] starts deep, the first serve misses, and [[B]] steps in for the second.",
+     "text": "Watch where the returner stands before each serve. Against a pro **first serve**, returners back up. Ball tracking on tour shows most first-serve returns struck up to **2 m behind the baseline**. The deepest returners make contact about **4 m back**, some 16 m from the net, most often on clay.\n\nThe reason is time. A first serve at tour level is close to unplayable: about 16% are aces and another 22% don't come back. Standing deep gives [[B]] a few more hundredths of a second to see the ball, at the cost of a longer return and a wider angle for the server.\n\nAgainst the **second serve** most returners **walk in**, to the baseline or inside it. The ball is slower and spins more, so taking it early steals time from the server and starts the rally on even terms.\n\nOn the board, [[B]] starts deep, the first serve misses, and [[B]] steps in for the second.",
      "board": {
       "title": "First serve deep, second serve in",
       "a": "serve_deuce",
@@ -2039,6 +2039,10 @@
       {
        "name": "Pro tour: serve effectiveness",
        "url": "https://www.atptour.com/en/news/insights-serve-effectiveness"
+      },
+      {
+       "name": "Tracking study: return positions on tour",
+       "url": "https://arxiv.org/pdf/2202.00583"
       }
      ],
      "followups": [
@@ -3168,7 +3172,7 @@
      2
     ],
     "lesson": {
-     "text": "Most pro points are short: about **70%** end within four shots. So servers plan the **serve +1**: the serve and the shot right after it.\n\nThe classic version on the deuce side:\n- A **wide slice serve** drags [[B]] off the court.\n- The return comes back toward the middle.\n- [[A]] has already moved to hit a **forehand** and sends it into the **open court** [[B]] just left.\n\nOn tour, a first serve wins the point or sets up an attacking next ball about **58%** of the time: aces, unreturned serves, and returns the server can attack, as here.\n\nWhat to watch: where the server stands after the serve. A step to the left, to get around the ball for a forehand, gives the pattern away.",
+     "text": "Most pro points are short: counts at the majors put between **half and 70%** of them at four shots or fewer. So servers plan the **serve +1**: the serve and the shot right after it.\n\nThe classic version on the deuce side:\n- A **wide slice serve** drags [[B]] off the court.\n- The return comes back toward the middle.\n- [[A]] has already moved to hit a **forehand** and sends it into the **open court** [[B]] just left.\n\nOn tour, a first serve wins the point or sets up an attacking next ball about **58%** of the time: aces, unreturned serves, and returns the server can attack, as here.\n\nWhat to watch: where the server stands after the serve. A step to the left, to get around the ball for a forehand, gives the pattern away.",
      "board": {
       "title": "Wide serve, forehand to the open court",
       "a": "serve_deuce",
@@ -3283,6 +3287,10 @@
       {
        "name": "Major-event analysis: the first four shots",
        "url": "https://www.braingametennis.com/2016-us-open-analysis-the-first-4-shots/"
+      },
+      {
+       "name": "Study: rally length at three majors",
+       "url": "https://doaj.org/article/1a9e875beecb4197a2b942c1e06a7bdf"
       }
      ],
      "followups": [
@@ -5916,8 +5924,8 @@
      },
      "sources": [
       {
-       "name": "National Friend at Court 2025 (The Code)",
-       "url": "https://education.delaware.gov/diaa/wp-content/uploads/sites/2/2025/03/2025-friend-at-court.pdf"
+       "name": "National Friend at Court 2026 (The Code)",
+       "url": "https://www.usta.com/content/dam/usta/2026-pdfs/2026-friend-at-court.pdf"
       }
      ],
      "followups": [
@@ -6055,8 +6063,8 @@
        "url": "https://www.world.tennis/media/7224/2026-amendments-to-the-rules-of-tennis-and-beach-tennis.pdf"
       },
       {
-       "name": "National Friend at Court 2025 (The Code)",
-       "url": "https://education.delaware.gov/diaa/wp-content/uploads/sites/2/2025/03/2025-friend-at-court.pdf"
+       "name": "National Friend at Court 2026 (The Code)",
+       "url": "https://www.usta.com/content/dam/usta/2026-pdfs/2026-friend-at-court.pdf"
       }
      ],
      "followups": [
@@ -6244,8 +6252,8 @@
      },
      "sources": [
       {
-       "name": "National Friend at Court 2025 (The Code)",
-       "url": "https://education.delaware.gov/diaa/wp-content/uploads/sites/2/2025/03/2025-friend-at-court.pdf"
+       "name": "National Friend at Court 2026 (The Code)",
+       "url": "https://www.usta.com/content/dam/usta/2026-pdfs/2026-friend-at-court.pdf"
       }
      ],
      "followups": [
@@ -6362,8 +6370,8 @@
      },
      "sources": [
       {
-       "name": "College Rulebook 2025-26",
-       "url": "https://ncaaorg.s3.amazonaws.com/championships/sports/tennis/rules/2025-26PRXTE_ITARulebook.pdf"
+       "name": "College Rulebook 2026-27",
+       "url": "https://drive.google.com/file/d/1uu98kRk5RkTxHpnPJrh1-06iwmAlGI9w/view"
       }
      ],
      "followups": [
@@ -6381,7 +6389,7 @@
      1
     ],
     "lesson": {
-     "text": "In college doubles the **receiver's partner** may stand almost anywhere on their side, but **not inside the receiver's service box** before or during the serve. The box belongs to the serve.\n\nSo [[B2]] lines up just outside it: usually beside the center service line, level with the service line. From there [[B2]] can move the moment the serve is hit: forward to poach, or back to defend.\n\nCreeping into the box early to get a head start on a poach breaks the rule.\n\nOn the board, [[B2]] starts just outside [[B]]'s box, and only steps across the center line once the serve has landed.",
+     "text": "In college doubles the **receiver's partner** may stand almost anywhere on their side, but **not inside the receiver's service box** before or during the serve. The box belongs to the serve.\n\nSo [[B2]] lines up just outside it: usually beside the center service line, level with the service line. From there [[B2]] can move the moment the serve is hit: forward to poach, or back to defend.\n\nCreeping into the box early to get a head start on a poach breaks the rule. The first time brings a warning; after that it can cost a point.\n\nOn the board, [[B2]] starts just outside [[B]]'s box, and only steps across the center line once the serve has landed.",
      "board": {
       "title": "Stay out until the serve",
       "a": "doubles_serve",
@@ -6460,8 +6468,8 @@
      },
      "sources": [
       {
-       "name": "College Rulebook 2025-26",
-       "url": "https://ncaaorg.s3.amazonaws.com/championships/sports/tennis/rules/2025-26PRXTE_ITARulebook.pdf"
+       "name": "College Rulebook 2026-27",
+       "url": "https://drive.google.com/file/d/1uu98kRk5RkTxHpnPJrh1-06iwmAlGI9w/view"
       }
      ],
      "followups": [
@@ -6583,8 +6591,8 @@
      },
      "sources": [
       {
-       "name": "College Rulebook 2025-26",
-       "url": "https://ncaaorg.s3.amazonaws.com/championships/sports/tennis/rules/2025-26PRXTE_ITARulebook.pdf"
+       "name": "College Rulebook 2026-27",
+       "url": "https://drive.google.com/file/d/1uu98kRk5RkTxHpnPJrh1-06iwmAlGI9w/view"
       }
      ],
      "followups": [
@@ -6602,7 +6610,7 @@
      1
     ],
     "lesson": {
-     "text": "In college tennis the **players call the lines**, even when an official is on court. A player calls the balls landing on their own side.\n\n- **Doubt goes to the opponent:** a ball you aren't sure was out is good.\n- **Partners disagree:** if one doubles partner calls it out and the other saw it in, the **point goes to the opponents**.\n- **\"Are you sure?\":** a player may ask the opponent if they're sure of a call; a player who isn't sure loses the point.\n- **Overrules:** an official may overrule a wrong **\"out\"** call only, never a ball called in. A player overruled more than once in a match loses a point for each overrule after that.\n\nOn the board, [[B]] calls [[A]]'s ball out, but it landed on the line. The roving official [[R]] at the net post overrules, and the point goes to [[A]].",
+     "text": "In college tennis the **players call the lines**, even when an official is on court. A player calls the balls landing on their own side.\n\n- **Doubt goes to the opponent:** a ball you aren't sure was out is good.\n- **Partners disagree:** if one doubles partner calls it out and the other saw it in, the **point goes to the opponents**.\n- **\"Are you sure?\":** with no official at the court, a player may ask the opponent if they're sure of a call; a player who isn't sure loses the point.\n- **Overrules:** an official may overrule a wrong **\"out\"** call only, never a ball called in. The first overrule in a match brings a warning and the second costs a point. After that the penalties climb: a point, then a game, then the match.\n\nOn the board, [[B]] calls [[A]]'s ball out, but it landed on the line. The roving official [[R]] at the net post overrules, and the point goes to [[A]].",
      "board": {
       "title": "Called out, overruled",
       "a": "baseline",
@@ -6683,8 +6691,8 @@
      },
      "sources": [
       {
-       "name": "College Rulebook 2025-26",
-       "url": "https://ncaaorg.s3.amazonaws.com/championships/sports/tennis/rules/2025-26PRXTE_ITARulebook.pdf"
+       "name": "College Rulebook 2026-27",
+       "url": "https://drive.google.com/file/d/1uu98kRk5RkTxHpnPJrh1-06iwmAlGI9w/view"
       }
      ],
      "followups": [
