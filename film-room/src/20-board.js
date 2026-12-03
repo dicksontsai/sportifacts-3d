@@ -33,7 +33,7 @@ function buildBoard(spec, sportKey){
     for (let i = 1; i <= n; i++) { const f = i/n; out.push(TRACK_XY(O, a[0]+(q[0]-a[0])*f, a[1]+(q[1]-a[1])*f)); } a = q; }); return out; };
   if (O) {
     b.oval = spec.oval === "200" ? "200" : "400";
-    b.marks = (Array.isArray(spec.marks) ? spec.marks : []).slice(0, 8).map(m => typeof m === "string" ? {mark:m} : m && typeof m === "object" && typeof m.mark === "string" ? {mark:m.mark, x:num(m.x, 0), lanes: Array.isArray(m.lanes) ? m.lanes.map(Number) : null} : null).filter(Boolean);
+    b.marks = (Array.isArray(spec.marks) ? spec.marks : []).slice(0, 8).map(m => typeof m === "string" ? {mark:m} : m && typeof m === "object" && typeof m.mark === "string" ? {mark:m.mark, x:num(m.x, 0), ahead:clamp(num(m.ahead, 6), 0, 40), lanes: Array.isArray(m.lanes) ? m.lanes.map(Number) : null} : null).filter(Boolean);
     map.forEach(p => { const sv = tS(p.x), yv = tY(p.y); tr.set(p.id, [sv, yv]); [p.x, p.y] = TRACK_XY(O, sv, yv); });
   }
   const cx = x => clamp(x, F.x[0]+0.6*F.r, F.x[1]-0.6*F.r), cy = y => clamp(y, F.yLim[0], F.yLim[1]);

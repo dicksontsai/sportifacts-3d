@@ -202,9 +202,11 @@ function drawTrack(g, b){
       const curve = (ya, yb, sh) => { const pts = []; for (let yv = ya; yv <= yb + 0.001; yv += 0.25) pts.push(XY(s0 + sh + ahead(yv), yv)); pathW(g, pts, {...Wt, "stroke-width":lw*2.4}); };
       if (kind === "waterfall") curve(0.5, n + 0.5, 0);
       else {
-        const half = Math.floor(n/2) + 0.5; curve(0.5, half, 0); curve(half, n + 0.5, 6);
-        const ends = [B, 2*B + O.S, B + O.len, 2*B + O.S + O.len], cut = ends.find(e => e > ((s0 % O.len) + O.len) % O.len + 1) + (s0 - (((s0 % O.len) + O.len) % O.len));
-        pathW(g, along(s0 + 6, cut, half), {stroke:GRN, "stroke-width":lw*1.4, "stroke-dasharray":`${lw*3} ${lw*3}`, fill:"none"});
+        const half = Math.floor(n/2) + 0.5, ah = m.ahead == null ? 6 : m.ahead; curve(0.5, half, 0); curve(half, n + 0.5, ah);
+        /* group 2 keeps to the outer half to the end of the first bend (on a 200 m track, to the break line after two bends) */
+        const base = ((s0 % O.len) + O.len) % O.len, ends = b.oval === "200" ? [2*B + O.S, 2*B + O.S + O.len] : [B, 2*B + O.S, B + O.len, 2*B + O.S + O.len];
+        const cut = ends.find(e => e > base + ah + 1) + (s0 - base);
+        pathW(g, along(s0 + ah, cut, half), {stroke:GRN, "stroke-width":lw*1.4, "stroke-dasharray":`${lw*3} ${lw*3}`, fill:"none"});
         across(cut, half - 0.45, half + 0.45, {stroke:GRN, "stroke-width":lw*3});
       }
     }
