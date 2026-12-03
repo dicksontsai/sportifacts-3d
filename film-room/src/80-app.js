@@ -1,59 +1,112 @@
 /* ================= App ================= */
 const App = {};
-const state = {screen:"home", sport:null, know:null, goal:null, lens:"Fan", level:null, history:[], lesson:null, turns:[], board:null, knows:"", metric:false};
-try { const s = JSON.parse(localStorage.getItem("filmroom.prefs") || "{}"); if (s && typeof s === "object") { state.know = s.know || null; state.knows = typeof s.knows === "string" ? s.knows : ""; state.metric = !!s.metric; } } catch (e) {}
+const state = {screen:"home", sport:null, know:"fan", goal:null, lens:"Fan", level:null, lesson:null, turns:[], board:null, knows:"", metric:false, tabs:{}};
+try { const s = JSON.parse(localStorage.getItem("filmroom.prefs") || "{}"); if (s && typeof s === "object") { if (KNOW.some(k => k.key === s.know)) state.know = s.know; state.knows = typeof s.knows === "string" ? s.knows : ""; state.metric = !!s.metric; } } catch (e) {}
 function savePrefs(){ try { localStorage.setItem("filmroom.prefs", JSON.stringify({know:state.know, knows:state.knows, metric:state.metric})); } catch (e) {} }
 
-function show(screen, push){
-  if (push !== false && state.screen !== screen) state.history.push(state.screen);
+/* Three levels: the hub, a sport, a play. Back always goes up one. */
+const SCREENS = {home:"Home", sport:"Sport", lesson:"Lesson"};
+function show(screen){
+  if (state.screen === "lesson" && screen !== "lesson") { setPlaying(false); state.board = null; }
   state.screen = screen;
-  ["Home","Tune","Topics","Lesson"].forEach(n => $("#scr"+n).hidden = ("scr"+n) !== ("scr"+screen[0].toUpperCase()+screen.slice(1)));
+  Object.entries(SCREENS).forEach(([k, n]) => $("#scr"+n).hidden = k !== screen);
   $("#app").classList.toggle("locked", screen === "lesson");
   $("#backBtn").hidden = screen === "home";
-  $("#brandWord").style.display = screen === "home" || innerWidth > 700 ? "" : "none";
+  $("#foot").hidden = screen === "lesson";
+  if (screen === "home") renderHome();
+  if (screen === "sport") renderSport();
   renderCrumbs(); window.scrollTo(0,0);
 }
-function back(){ if (busy && ctl) ctl.abort(); const prev = state.history.pop() || "home"; show(prev, false); if (prev === "topics") renderTopics(); }
+function back(){ if (busy && ctl) ctl.abort(); show(state.screen === "lesson" ? "sport" : "home"); }
 $("#backBtn").addEventListener("click", back);
-$("#homeBtn").addEventListener("click", () => { if (busy && ctl) ctl.abort(); state.history = []; show("home", false); });
+$("#homeBtn").addEventListener("click", () => { if (busy && ctl) ctl.abort(); show("home"); });
 function renderCrumbs(){
+  /* the trail names the levels above this one; the page's own heading says where you are */
   const c = $("#crumbs"); c.innerHTML = "";
-  if (state.screen === "home" || !state.sport) return;
+  $("#homeBtn").disabled = state.screen === "home";
+  if (state.screen !== "lesson" || !state.sport) return;
   const sp = SPORT[state.sport];
-  const jump = (scr) => { if (busy && ctl) ctl.abort(); if (scr === "tune") { state.history = ["home"]; renderTune(); } else { state.history = ["home", "tune"]; renderTopics(); } show(scr, false); };
-  const a = document.createElement("button"); a.type = "button"; a.className = "sp crumb"; a.innerHTML = `<i style="background:${sp.color}">${icon(sp.key, 1.8)}</i>`; a.append(sp.name);
-  a.title = "Change what you want to learn"; a.addEventListener("click", () => jump("tune")); if (state.screen === "tune") a.disabled = true; c.appendChild(a);
-  const goal = state.goal && goalsFor(sp).find(g => g.key === state.goal);
-  if (goal && (state.screen === "topics" || state.screen === "lesson")) {
-    const sl = document.createElement("span"); sl.className = "hide-sm"; sl.textContent = "/"; c.appendChild(sl);
-    const s2 = document.createElement("button"); s2.type = "button"; s2.className = "crumb hide-sm"; s2.textContent = goal.title; s2.title = "Back to the topic list";
-    if (state.screen === "topics") s2.disabled = true; else s2.addEventListener("click", () => jump("topics")); c.appendChild(s2);
-  }
+  const add = (text, title, cls) => {
+    const sl = document.createElement("span"); sl.className = "sep " + cls; sl.textContent = "/"; sl.setAttribute("aria-hidden", "true");
+    const b = document.createElement("button"); b.type = "button"; b.className = "crumb " + cls; b.textContent = text; b.title = title; b.addEventListener("click", back);
+    c.append(sl, b);
+  };
+  add(sp.name, `All ${sp.name.toLowerCase()} lessons`, "up");
+  const tab = tabsFor(sp).find(g => g.key === state.goal);
+  if (tab) add(tab.title, "Back to the list", "hide-sm");
 }
 
-/* 1. home */
+/* A still of a real diagram for a card or a row. The big board's own drawing code makes it, and the result is copied out,
+   so a card can never show something the board would not. One at a time, between frames, so a long list never holds up a tap. */
+const thumbCache = new Map(), thumbJobs = []; let thumbN = 0, thumbTimer = 0;
+function makeThumb(sport, spec){
+  const out = {html:"", steps:0, total:0};
+  try {
+    const body = spec.visual === "body" || !SPORT[sport].field;
+    const b = body ? buildBody(spec, sport) : buildBoard(spec, sport);
+    if (!(body ? b.figures.length : b.players.length)) return out;
+    renderVisual(b);
+    const k = Math.min(1, V.steps.length - 1);
+    if (V.steps.length) clock.seek(V.starts[k] + V.steps[k].dur * 0.999);
+    const copy = svg.cloneNode(true), n = ++thumbN;
+    copy.removeAttribute("id"); copy.removeAttribute("role"); copy.removeAttribute("aria-label"); copy.setAttribute("aria-hidden", "true"); copy.setAttribute("focusable", "false");
+    out.html = `<div class="${boardEl.className} thumb" style="${esc(boardEl.getAttribute("style") || "")}">${copy.outerHTML.replace(/(id="|url\(#)((?:arr|tee)-[a-z]+)/g, `$1$2-t${n}`)}</div>`;
+    out.steps = V.steps.length; out.total = V.total;
+  } catch (e) {}
+  return out;
+}
+function wantThumb(host, key, sport, spec, done){
+  const put = th => { host.innerHTML = th.html; host.classList.toggle("empty", !th.html); if (done) done(th); };
+  if (thumbCache.has(key)) return put(thumbCache.get(key));
+  thumbJobs.push({key, sport, spec, put});
+  if (!thumbTimer) thumbTimer = setTimeout(pumpThumbs, 30);
+}
+function pumpThumbs(){
+  thumbTimer = 0;
+  if (state.screen === "lesson") { thumbJobs.length = 0; return; }
+  const t0 = performance.now();
+  while (thumbJobs.length && performance.now() - t0 < 10) {
+    const j = thumbJobs.shift();
+    if (!thumbCache.has(j.key)) thumbCache.set(j.key, makeThumb(j.sport, j.spec));
+    j.put(thumbCache.get(j.key));
+  }
+  showEmptyVisual();
+  if (thumbJobs.length) thumbTimer = setTimeout(pumpThumbs, 16);
+}
+function dropThumbJobs(){ thumbJobs.length = 0; if (thumbTimer) { clearTimeout(thumbTimer); thumbTimer = 0; } }
+const allTopics = k => { const seen = new Map(); Object.values((CONTENT[k] && CONTENT[k].topics) || {}).forEach(list => (list || []).forEach(t => { if (t && t.id && !seen.has(t.id)) seen.set(t.id, t); })); return [...seen.values()]; };
+
+/* 1. the hub */
 function renderHome(){
+  dropThumbJobs();
   const g = $("#sportGrid"); g.innerHTML = "";
+  const chips = $("#sportChips"); chips.innerHTML = "";
   SPORTS.forEach(sp => {
-    const b = document.createElement("button"); b.type = "button"; b.className = "sport";
-    b.innerHTML = `<div class="ico" style="background:${sp.color}">${icon(sp.key)}</div>`;
-    const t = document.createElement("b"); t.textContent = sp.name; const s = document.createElement("span"); s.textContent = sp.hook;
-    b.append(t, s); b.addEventListener("click", () => pickSport(sp.key));
-    if (sp.custom) {
-      const wrap = document.createElement("div"); wrap.className = "sport-wrap"; wrap.appendChild(b);
-      const x = document.createElement("button"); x.type = "button"; x.className = "sport-x"; x.setAttribute("aria-label", `Remove ${sp.name}`); x.title = "Remove"; x.textContent = "×";
-      x.addEventListener("click", () => removeSport(sp.key)); wrap.appendChild(x); g.appendChild(wrap);
-    } else g.appendChild(b);
+    const all = allTopics(sp.key), play = all.find(t => t.id === HUB_PLAY[sp.key]);
+    if (play && play.lesson && play.lesson.board) {
+      const b = document.createElement("button"); b.type = "button"; b.className = "sport"; b.dataset.sport = sp.key;
+      const art = document.createElement("div"); art.className = "art empty"; art.style.setProperty("--tint", sp.color);
+      const t = document.createElement("b"); t.textContent = sp.name; const n = document.createElement("span"); n.textContent = `${all.length} lessons`;
+      b.append(art, t, n); b.addEventListener("click", () => pickSport(sp.key)); g.appendChild(b);
+      wantThumb(art, "hub:" + sp.key, sp.key, play.lesson.board);
+      return;
+    }
+    const b = document.createElement("button"); b.type = "button"; b.className = "sport-chip"; b.dataset.sport = sp.key; b.textContent = sp.name;
+    b.addEventListener("click", () => pickSport(sp.key));
+    if (!sp.custom) return chips.appendChild(b);
+    const wrap = document.createElement("span"); wrap.className = "chip-wrap"; wrap.appendChild(b);
+    const x = document.createElement("button"); x.type = "button"; x.className = "chip-x"; x.setAttribute("aria-label", `Remove ${sp.name}`); x.title = "Remove"; x.textContent = "×";
+    x.addEventListener("click", () => removeSport(sp.key)); wrap.appendChild(x); chips.appendChild(wrap);
   });
-  const add = document.createElement("div"); add.className = "sport sport-add";
-  const open = document.createElement("button"); open.type = "button"; open.className = "add-open";
-  open.innerHTML = `<div class="ico">${icon("_plus", 2)}</div><b>Add a sport</b><span>Cricket, curling, fencing…</span>`;
+  const open = document.createElement("button"); open.type = "button"; open.className = "sport-chip add-open"; open.textContent = "Another sport…";
   const form = document.createElement("form"); form.className = "add-form"; form.hidden = true; form.autocomplete = "off";
-  form.innerHTML = `<b>Which sport?</b><input maxlength="30" placeholder="e.g. Cricket" aria-label="Sport name"><div class="add-row"><button type="submit">Add</button><button type="button" class="add-cancel">Cancel</button></div>`;
+  form.innerHTML = `<input maxlength="30" placeholder="e.g. Cricket" aria-label="Which sport?"><button type="submit">Add</button><button type="button" class="add-cancel">Cancel</button>`;
   open.addEventListener("click", () => { open.hidden = true; form.hidden = false; form.querySelector("input").focus(); });
-  form.querySelector(".add-cancel").addEventListener("click", () => { form.hidden = true; open.hidden = false; });
+  form.querySelector(".add-cancel").addEventListener("click", () => { form.hidden = true; open.hidden = false; open.focus(); });
   form.addEventListener("submit", e => { e.preventDefault(); const v = form.querySelector("input").value.trim().replace(/\s+/g, " "); if (v) addSport(v); });
-  add.append(open, form); g.appendChild(add);
+  chips.append(open, form);
+  const sel = $("#ownSport"), cur = sel.value || state.sport || "football"; sel.innerHTML = "";
+  SPORTS.forEach(sp => { const o = document.createElement("option"); o.value = sp.key; o.textContent = sp.name; o.selected = sp.key === cur; sel.appendChild(o); });
 }
 function addSport(name){
   name = name.slice(0, 30); name = name[0].toUpperCase() + name.slice(1);
@@ -61,39 +114,71 @@ function addSport(name){
   if (existing) return pickSport(existing.key);
   const list = lsGet("filmroom.sports", []); list.push(name); lsSet("filmroom.sports", list.slice(-12));
   const c = customSport(name, SPORTS.filter(x => x.custom).length); SPORTS.push(c); SPORT[c.key] = c;
-  renderHome(); pickSport(c.key);
+  pickSport(c.key);
 }
 function removeSport(key){
   const sp = SPORT[key]; if (!sp) return;
   lsSet("filmroom.sports", lsGet("filmroom.sports", []).filter(n => n.toLowerCase() !== sp.name.toLowerCase()));
   SPORTS.splice(SPORTS.indexOf(sp), 1); delete SPORT[key]; renderHome();
 }
-function pickSport(k){
-  state.sport = k; state.goal = null; state.level = state.know === "kid" ? SPORT[k].levels[0] : SPORT[k].levels[SPORT[k].levels.length-1]; state.lens = "Fan"; state.board = null;
-  renderTune(); show("tune");
+function setSport(k){
+  if (state.sport !== k) { state.lens = "Fan"; state.level = null; }
+  state.sport = k; state.board = null;
+  const sp = SPORT[k];
+  if (!sp.levels.includes(state.level)) state.level = state.know === "kid" ? sp.levels[0] : sp.levels[sp.levels.length-1];
+  if (!sp.lens.includes(state.lens)) state.lens = "Fan";
+  state.goal = state.tabs[k] || (isNewish() ? "basics" : "strategy");
 }
+function pickSport(k){ setSport(k); show("sport"); }
 
-/* 2. tune */
-function cardBtn(item, pressed, onClick){
-  const b = document.createElement("button"); b.type = "button"; b.className = "card"; b.setAttribute("aria-pressed", String(!!pressed));
-  b.innerHTML = `<div class="ci">${uiIcon(item.icon)}</div>`;
-  const t = document.createElement("b"); t.textContent = item.title; const s = document.createElement("span"); s.textContent = item.text;
-  b.append(t, s); b.addEventListener("click", onClick); return b;
+/* your own play, from the hub: a description, or one frame of a clip */
+function openOwn(focus){
+  $("#ownForm").hidden = false; $("#ownDescribe").setAttribute("aria-expanded", "true");
+  if (focus) { $("#ownForm").scrollIntoView({behavior: reduceMotion ? "auto" : "smooth", block:"nearest"}); if (!$("#ownQ").disabled) $("#ownQ").focus({preventScroll:true}); }
 }
-function segBtns(container, opts, cur, onPick){
-  container.innerHTML = "";
-  opts.forEach(o => { const b = document.createElement("button"); b.type = "button"; b.textContent = o; b.setAttribute("aria-pressed", String(o === cur)); b.addEventListener("click", () => { onPick(o); segBtns(container, opts, o, onPick); }); container.appendChild(b); });
-}
-function renderTune(){
-  const sp = SPORT[state.sport];
-  $("#qKnow").textContent = `How well do you know ${sp.name.toLowerCase()}?`;
-  const kc = $("#knowCards"); kc.innerHTML = "";
-  KNOW.forEach(k => kc.appendChild(cardBtn(k, state.know === k.key, () => { state.know = k.key; if (k.key === "kid" && state.sport && SPORT[state.sport]) state.level = SPORT[state.sport].levels[0]; savePrefs(); renderTune(); $("#goalBlock").scrollIntoView({behavior: reduceMotion ? "auto" : "smooth", block:"nearest"}); })));
-  const gb = $("#goalBlock"); gb.hidden = !state.know;
-  const gc = $("#goalCards"); gc.innerHTML = "";
-  goalsFor(sp).forEach(g => gc.appendChild(cardBtn(g, false, () => { state.goal = g.key; renderTopics(); show("topics"); })));
-}
+$("#ownDescribe").addEventListener("click", () => openOwn(true));
+$("#ownFrame").addEventListener("click", () => {
+  openOwn(false);
+  if (imagesOK) return $("#file").click();
+  $("#ownForm").querySelector(".availHint").textContent = sampleOff ? "" : "Reading a frame needs Claude with images, which this view does not offer. You can still describe the play in words.";
+  $("#ownForm").scrollIntoView({behavior: reduceMotion ? "auto" : "smooth", block:"nearest"});
+});
+$("#ownForm").addEventListener("submit", e => {
+  e.preventDefault(); const q = $("#ownQ").value.trim(); if (!q && !attached) return;
+  setSport($("#ownSport").value); state.goal = "mine"; state.tabs[state.sport] = "mine";
+  $("#ownQ").value = ""; openQuestion(q);
+});
 
+/* 2. a sport */
+function pickBtns(box, opts, cur, label, onPick){
+  box.innerHTML = "";
+  opts.forEach(o => { const b = document.createElement("button"); b.type = "button"; b.className = "chip"; b.textContent = label(o); b.setAttribute("aria-pressed", String(o === cur)); b.addEventListener("click", () => onPick(o)); box.appendChild(b); });
+}
+const mineFor = sp => lsGet(MINE_KEY, []).filter(x => x && x.sport === sp.key && typeof x.text === "string" && typeof x.title === "string").slice(0, 12);
+function tabsFor(sp){ const t = goalsFor(sp).slice(); if (state.goal === "mine" || mineFor(sp).length) t.push({key:"mine", title: sp.field ? "My plays" : "My questions"}); return t; }
+const lengthText = th => th.steps ? `${th.steps} ${th.steps === 1 ? "step" : "steps"} · ${Math.round(th.total)} s` : "";
+function topicRow(title, desc, onOpen){
+  const b = document.createElement("button"); b.type = "button"; b.className = "topic";
+  const art = document.createElement("div"); art.className = "art empty";
+  const d = document.createElement("div"); d.className = "tx"; const t = document.createElement("b"); t.textContent = title; d.appendChild(t);
+  if (desc) { const s = document.createElement("span"); s.textContent = desc; d.appendChild(s); }
+  const meta = document.createElement("small"); d.appendChild(meta);
+  b.append(art, d); b.addEventListener("click", onOpen);
+  return {b, art, meta};
+}
+function renderMine(sp, list){
+  const mine = mineFor(sp);
+  if (!mine.length) { const p = document.createElement("p"); p.className = "note"; p.textContent = "Nothing saved yet. Ask a question below and the answer is kept here, in this browser."; list.appendChild(p); return; }
+  mine.forEach(m => {
+    const row = topicRow(m.title, [m.level, m.lens && m.lens !== "Fan" ? m.lens + " view" : ""].filter(Boolean).join(" · "), () => openMine(m));
+    const block = parseBlock(splitAnswer(m.text).json);
+    if (block && block.board) wantThumb(row.art, "mine:" + m.id, sp.key, block.board, th => row.meta.textContent = lengthText(th)); else row.b.classList.add("plain");
+    const wrap = document.createElement("div"); wrap.className = "topic-wrap"; wrap.appendChild(row.b);
+    const x = document.createElement("button"); x.type = "button"; x.className = "topic-x"; x.textContent = "×"; x.setAttribute("aria-label", `Remove “${m.title}”`); x.title = "Remove";
+    x.addEventListener("click", () => { lsSet(MINE_KEY, lsGet(MINE_KEY, []).filter(y => y.id !== m.id)); renderSport(); });
+    wrap.appendChild(x); list.appendChild(wrap);
+  });
+}
 function goalsFor(sp){
   const gs = sp.team ? GOALS_TEAM : GOALS_SOLO;
   if (isNewish()) return gs;
@@ -126,7 +211,7 @@ async function customTopics(sp, draw){
   const who = ({kid:"is a kid around 8 to 13", new:"is brand new to the sport", fan:"watches a lot and knows the basics", played:"has played it"}[state.know] || "watches a lot") + (state.lens === "Parent" ? ", and is a parent watching their own child play" : "");
   try {
     const arr = await s.json(`Suggest 4 starting topics for a viewer who ${who}, learning ${sp.name} at the ${state.level} level. They chose: "${goal ? goal.title + ": " + goal.text : state.goal}". ${isNewish() ? "" : "Skip fundamentals they already know. "}Each title is a direct headline that says what athletes or teams actually do (max 48 characters); each desc is a one-line hook (max 80 characters). If "${sp.name}" is not a real sport or game, return an empty array.
-Reply with only a JSON array like [{"title":"...","desc":"..."}].`, {modelTier:"default", effort:"low"});
+Reply with only a JSON array like [{"title":"...","desc":"..."}].`, modelOptions(claudeAsk()));
     if (my !== topicReq) return;
     const clean = (Array.isArray(arr) ? arr : []).filter(t => t && typeof t.title === "string" && t.title.trim()).slice(0, 4).map((t, i) => ({id:"g"+i, title:t.title.trim().slice(0, 60), desc:String(t.desc || "").trim().slice(0, 100)}));
     if (!clean.length) { list.innerHTML = ""; const p = document.createElement("p"); p.className = "note"; p.textContent = `Claude couldn't find topics for “${sp.name}”. Try asking a question below.`; list.appendChild(p); return; }
@@ -142,22 +227,6 @@ function saveMine(entry){
   const all = lsGet(MINE_KEY, []).filter(x => x && x.id !== entry.id && !(x.sport === entry.sport && x.title.toLowerCase() === entry.title.toLowerCase()));
   all.unshift(entry); lsSet(MINE_KEY, all.slice(0, 40));
 }
-function renderMine(sp){
-  const box = $("#mineBlock"); box.innerHTML = "";
-  const mine = lsGet(MINE_KEY, []).filter(x => x && x.sport === sp.key && typeof x.text === "string").slice(0, 8);
-  box.hidden = !mine.length; if (!mine.length) return;
-  const h = document.createElement("h2"); h.textContent = "My topics"; h.style.fontSize = "22px"; box.appendChild(h);
-  const ul = document.createElement("div"); ul.className = "mine-list";
-  mine.forEach(m => {
-    const row = document.createElement("div"); row.className = "mine";
-    const b = document.createElement("button"); b.type = "button"; b.className = "mine-open"; b.textContent = m.title;
-    b.addEventListener("click", () => openMine(m));
-    const x = document.createElement("button"); x.type = "button"; x.className = "mine-x"; x.textContent = "×"; x.setAttribute("aria-label", `Remove “${m.title}”`); x.title = "Remove";
-    x.addEventListener("click", () => { lsSet(MINE_KEY, lsGet(MINE_KEY, []).filter(y => y.id !== m.id)); renderMine(sp); });
-    row.append(b, x); ul.appendChild(row);
-  });
-  box.appendChild(ul);
-}
 function openMine(m){
   startLesson(m.title);
   const sp = splitAnswer(m.text);
@@ -167,9 +236,14 @@ function openMine(m){
   state.turns.push({role:"user", content:m.title}, {role:"assistant", content:m.text});
   { const fu = (block && Array.isArray(block.followups) ? block.followups : []).filter(q => typeof q === "string" && q.trim()).slice(0, 3); const cn = chipsFor(fu); if (cn) $("#lessonBody").appendChild(cn); }
 }
-function renderTopics(){
-  const sp = SPORT[state.sport]; const goal = goalsFor(sp).find(g => g.key === state.goal);
-  $("#topicsHead").textContent = goal ? goal.title : "Pick a starting point";
+function renderSport(){
+  const sp = SPORT[state.sport]; dropThumbJobs(); topicReq++;
+  $("#spName").textContent = sp.name; $("#spHook").textContent = sp.custom ? "Added by you. Claude suggests where to start and draws each answer." : sp.hook;
+  pickBtns($("#knowSeg"), KNOW.map(k => k.key), state.know, k => KNOW.find(x => x.key === k).title, k => {
+    const was = isNewish(); state.know = k; if (k === "kid") state.level = sp.levels[0];
+    if (was !== isNewish() && state.goal === (was ? "basics" : "strategy") && !state.tabs[sp.key]) state.goal = isNewish() ? "basics" : "strategy";
+    savePrefs(); renderSport(); });
+  pickBtns($("#levelSeg"), sp.levels, state.level, o => o, v => { state.level = v; renderSport(); });
   const pl = $("#personaLine"); pl.innerHTML = "";
   const pill = (label, opts, cur, fmt, onPick) => {
     const w = document.createElement("label"); w.className = "pill-sel";
@@ -178,23 +252,27 @@ function renderTopics(){
     s.addEventListener("change", () => onPick(s.value)); w.appendChild(s); return w;
   };
   pl.append(
-    pill("Point of view", sp.lens, state.lens, o => o === "Parent" ? "Parent of a player" : o + " view", v => { state.lens = v; if (v === "Parent" && state.level !== sp.levels[0]) { state.level = sp.levels[0]; renderTopics(); } else if (v === "Parent") renderTopics(); }),
-    pill("Level", sp.levels, state.level, o => o, v => { state.level = v; renderTopics(); }),
-    pill("A sport you already know", ["", ...KNOWN_SPORTS.filter(n => n !== sp.name)], state.knows === sp.name ? "" : state.knows, o => o ? "I know " + o.toLowerCase() : "Compare to a sport I know", v => { state.knows = v; if (v && v !== "Basketball" && v !== "Baseball" && v !== "Football") state.metric = true; savePrefs(); renderTopics(); }),
+    pill("Point of view", sp.lens, state.lens, o => o === "Parent" ? "Parent of a player" : o + " view", v => { state.lens = v; if (v === "Parent") state.level = sp.levels[0]; renderSport(); }),
+    pill("A sport you already know", ["", ...KNOWN_SPORTS.filter(n => n !== sp.name)], state.knows === sp.name ? "" : state.knows, o => o ? "I know " + o.toLowerCase() : "Compare to a sport I know", v => { state.knows = v; if (v && v !== "Basketball" && v !== "Baseball" && v !== "Football") state.metric = true; savePrefs(); renderSport(); }),
     pill("Units", ["yards", "metric"], state.metric ? "metric" : "yards", o => o === "metric" ? "Metres too" : "Yards and feet", v => { state.metric = v === "metric"; savePrefs(); }));
+  if (!renderSport.sized) { renderSport.sized = true; $("#moreSet").open = innerWidth >= 900; }
+  const tabs = tabsFor(sp); if (!tabs.some(t => t.key === state.goal)) state.goal = tabs[0].key;
+  const tb = $("#tabs"); tb.innerHTML = "";
+  tabs.forEach(t => { const b = document.createElement("button"); b.type = "button"; b.className = "tab"; b.setAttribute("role", "tab"); b.setAttribute("aria-selected", String(t.key === state.goal)); b.textContent = t.title;
+    b.addEventListener("click", () => { state.goal = t.key; state.tabs[sp.key] = t.key; renderSport(); }); tb.appendChild(b); });
+  { const on = tb.querySelector('[aria-selected="true"]'); if (on && tb.scrollWidth > tb.clientWidth) tb.scrollLeft = on.offsetLeft - 16; }
   const list = $("#topicList"); list.innerHTML = "";
   const drawList = pool => {
     list.innerHTML = "";
-    pool.forEach((tp, i) => {
-      const b = document.createElement("button"); b.type = "button"; b.className = "topic";
-      const n = document.createElement("span"); n.className = "num"; n.textContent = String(i+1).padStart(2, "0");
-      const d = document.createElement("div"); const t = document.createElement("b"); t.textContent = tp.title; const s = document.createElement("span"); s.textContent = tp.desc;
-      d.append(t, s);
-      b.append(n, d); b.addEventListener("click", () => openTopic(tp)); list.appendChild(b);
+    pool.forEach(tp => {
+      const row = topicRow(tp.title, tp.desc, () => openTopic(tp));
+      const spec = tp.lesson && tp.lesson.board;
+      if (spec) wantThumb(row.art, "t:" + sp.key + ":" + tp.id, sp.key, spec, th => row.meta.textContent = lengthText(th));
+      else { row.b.classList.add("plain"); row.meta.textContent = "Claude writes and draws this one when you open it"; }
+      list.appendChild(row.b);
     });
   };
-  if (sp.custom) customTopics(sp, drawList); else drawList(topicPool(sp));
-  renderMine(sp);
+  if (state.goal === "mine") renderMine(sp, list); else if (sp.custom) customTopics(sp, drawList); else drawList(topicPool(sp));
   $("#topicQ").placeholder = {football:"What's a two-high shell?", soccer:"What's a false 9?", basketball:"What's drop coverage?", golf:"Why do pros lead with the hips?", tennis:"Why serve wide on the deuce side?"}[state.sport] || "Ask anything"; if (state.lens === "Parent") $("#topicQ").placeholder = {football:"What's my kid's job on D?", soccer:"Why is my kid offside?", basketball:"Why was that a travel?", baseball:"Why can't my kid steal?", hockey:"What's icing?", volleyball:"Why does my kid sit out?", swimming:"Why was my kid DQ'd?"}[state.sport] || "What should I watch for?"; $("#topicQ").style.height = "";
   const more = $("#moreBlock"); more.innerHTML = ""; more.hidden = true;
   const EXPERIENCES = {football:[{title:"Call plays from the booth", text:"Read the defense and radio the call to your QB.", url:"https://claude.ai/artifact/CYiaBzucbTGV8wUa1jwFa8"},{title:"Call the game on TV", text:"Do play-by-play for a live drive.", url:"https://claude.ai/artifact/MWeNDVQ2hTvWwfKuE9SSci"},{title:"Run the TV truck", text:"Pick the cameras and replays as the producer.", url:"https://claude.ai/artifact/JwVnFKZjiCtkSB7SFDbqhF"}]};
@@ -227,7 +305,7 @@ function buildAny(spec){
   const b = buildBoard(spec, state.sport); return b.players.length ? b : null;
 }
 function startLesson(title){
-  state.turns = []; $("#followThread").innerHTML = ""; $("#lessonTitle").textContent = title; lensChips();
+  dropThumbJobs(); state.turns = []; $("#followThread").innerHTML = ""; $("#lessonTitle").textContent = title; lensChips();
   show("lesson"); $("#readerScroll").scrollTop = 0;
 }
 function openTopic(tp){

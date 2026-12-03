@@ -1,29 +1,4 @@
 /* ================= Content ================= */
-const ICONS = {
-  football:'<ellipse cx="12" cy="12" rx="9.5" ry="5.6" transform="rotate(-35 12 12)"/><path d="M9.2 14.8l5.6-5.6M10.4 11.6l2 2M11.8 10.2l2 2"/>',
-  soccer:'<circle cx="12" cy="12" r="9"/><path d="M12 8l3 2.2-1.1 3.5h-3.8L9 10.2z"/><path d="M12 8V3.5M15 10.2l4.3-1.4M13.9 13.7l2.7 3.6M10.1 13.7l-2.7 3.6M9 10.2L4.7 8.8"/>',
-  basketball:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3v18M5.6 5.6c3 2.4 3 10.4 0 12.8M18.4 5.6c-3 2.4-3 10.4 0 12.8"/>',
-  baseball:'<circle cx="12" cy="12" r="9"/><path d="M7.2 4.4c2.3 2.2 2.3 13 0 15.2M16.8 4.4c-2.3 2.2-2.3 13 0 15.2"/><path d="M8.6 7.5h1.3M8.9 10h1.3M8.9 14h1.3M8.6 16.5h1.3M14.1 7.5h1.3M13.8 10h1.3M13.8 14h1.3M14.1 16.5h1.3" stroke-width="1.2"/>',
-  hockey:'<path d="M8 3l5.5 13.5c.4 1 1.2 1.5 2.3 1.5H20"/><ellipse cx="7" cy="18.5" rx="3.6" ry="1.6"/><path d="M3.4 18.5v1.2c0 .9 1.6 1.6 3.6 1.6s3.6-.7 3.6-1.6v-1.2"/>',
-  volleyball:'<circle cx="12" cy="12" r="9"/><path d="M12 3c1.5 4 .8 7.4-1.6 9.6M20.4 9.2c-3.6 1.8-7.6 1.6-9.9 3.4M15.8 20.1c-1-3.8-3.4-6.6-5.3-7.5M3.3 10.3c2.1 3.5 4.8 4.4 7.2 2.3"/>',
-  tennis:'<ellipse cx="10" cy="9" rx="5.6" ry="6.4" transform="rotate(-40 10 9)"/><path d="M13.6 13.4L20 20"/><path d="M6.6 6.6l7 5M8.4 4.6l6 6.4M5 9l5.4 5" stroke-width="1"/><circle cx="18.5" cy="6" r="2"/>',
-  rugby:'<ellipse cx="12" cy="12" rx="9.5" ry="5.4" transform="rotate(-35 12 12)"/><path d="M7.5 8.8c1.6 2.8 4.8 5.6 8.6 6.4M5.7 12.2c.5-1.4 1.6-2.7 2.8-3.6" stroke-width="1.3"/>',
-  golf:'<path d="M9 20V3l8 3.5-8 3.5"/><ellipse cx="11" cy="20" rx="7.5" ry="1.8"/><circle cx="16" cy="17.2" r="1.1"/>',
-  track:'<rect x="2.5" y="6" width="19" height="12" rx="6"/><rect x="6" y="9" width="12" height="6" rx="3"/><path d="M12 6v3" />',
-  swimming:'<circle cx="17" cy="6" r="2"/><path d="M4 11.5l5-3.2 3 2.6 3.4-1.4"/><path d="M2.5 16c1.6 0 1.6-1.2 3.2-1.2S7.3 16 8.9 16s1.6-1.2 3.2-1.2 1.6 1.2 3.2 1.2 1.6-1.2 3.2-1.2 1.6 1.2 3.2 1.2M2.5 20c1.6 0 1.6-1.2 3.2-1.2S7.3 20 8.9 20s1.6-1.2 3.2-1.2 1.6 1.2 3.2 1.2 1.6-1.2 3.2-1.2 1.6 1.2 3.2 1.2"/>'
-};
-const icon = (k, sw) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${sw||1.6}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[k] || ICONS._custom}</svg>`;
-const UI_ICONS = {
-  new:'<circle cx="12" cy="12" r="8.5"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.4 2.3c-.6.3-.9.8-.9 1.4v.6M12 16.6v.4"/>',
-  fan:'<rect x="3.5" y="5" width="17" height="11" rx="1.5"/><path d="M8.5 20h7M12 16v4"/>',
-  played:'<path d="M7 4h10v3a5 5 0 0 1-10 0z"/><path d="M7 5.5H4.5A2.5 2.5 0 0 0 7 9M17 5.5h2.5A2.5 2.5 0 0 1 17 9M12 12v4M8.5 20h7M9.5 16h5v4h-5z"/>',
-  basics:'<path d="M4 5.5A1.5 1.5 0 0 1 5.5 4H11v16H5.5A1.5 1.5 0 0 1 4 18.5zM20 5.5A1.5 1.5 0 0 0 18.5 4H13v16h5.5a1.5 1.5 0 0 0 1.5-1.5z"/>',
-  roles:'<circle cx="8" cy="8" r="3"/><circle cx="16.5" cy="9.5" r="2.5"/><path d="M2.5 19c.6-3.4 2.8-5 5.5-5s4.9 1.6 5.5 5M13.5 14.6c.9-.6 1.9-.9 3-.9 2.3 0 4.1 1.4 4.6 4.3"/>',
-  strategy:'<circle cx="6" cy="17" r="2.2"/><path d="M15 4l4 4M19 4l-4 4"/><path d="M7.8 15.4C11 13 12 10 15.8 9.2" stroke-dasharray="2 2"/><path d="M14 8l2 1.2-1 2"/>',
-  rules:'<path d="M6 3.5h9l3 3V20.5H6z"/><path d="M15 3.5v3h3M9 11h6M9 14h6M9 17h4"/>',
-  technique:'<circle cx="13" cy="4.5" r="1.8"/><path d="M8 21l3-6-2.5-3 3-4.5L15 10l3.5 1M11 15l3.5 1.5L15 21M11.5 7.5L7 9.5 5.5 13"/>'
-};
-const uiIcon = k => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${UI_ICONS[k]}</svg>`;
 
 const SPORTS = [
   {key:"football", name:"Football", color:"#2F6B3C", hook:"Coverages, run schemes, refs", team:true, field:true, levels:["High school","College","NFL"], lens:["Fan","Parent","Player","Coach","Ref"]},
@@ -38,11 +13,8 @@ const SPORTS = [
   {key:"track", name:"Track & Field", color:"#B5452A", hook:"Starts, relays, race tactics", team:false, field:false, levels:["High school","College","Olympic"], lens:["Fan","Parent","Athlete","Coach","Official"]},
   {key:"swimming", name:"Swimming", color:"#1F7FA8", hook:"Strokes, turns, pacing", team:false, field:false, levels:["High school","College","Olympic"], lens:["Fan","Parent","Swimmer","Coach","Official"]}
 ];
-UI_ICONS.kid = '<circle cx="12" cy="7.5" r="3.2"/><path d="M6 20.5c.6-4.2 3-6.4 6-6.4s5.4 2.2 6 6.4"/><path d="M4 11.5l2.2-1M20 11.5l-2.2-1"/>';
 /* kids get the brand-new path (basics first, nothing assumed) plus a kid's voice from Claude, at the youngest level of play */
 const isNewish = () => state.know === "new" || state.know === "kid";
-ICONS._custom = '<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5l1.4 2.9 3.1.4-2.3 2.2.6 3.1-2.8-1.5-2.8 1.5.6-3.1-2.3-2.2 3.1-.4z"/>';
-ICONS._plus = '<path d="M12 5v14M5 12h14"/>';
 /* sports the viewer added themselves (kept in this browser) */
 const CUSTOM_COLORS = ["#5B6B8C","#7A5B8C","#8C6B4F","#4F7F8C","#6B8C4F","#8C4F5B"];
 function lsGet(k, d){ try { const v = JSON.parse(localStorage.getItem(k) || "null"); return v == null ? d : v; } catch (e) { return d; } }
@@ -53,6 +25,8 @@ function customSport(name, i){
 }
 lsGet("filmroom.sports", []).filter(n => typeof n === "string" && n.trim()).slice(0, 12).forEach((n, i) => { const c = customSport(n.trim().slice(0, 30), i); if (!SPORTS.some(x => x.key === c.key)) SPORTS.push(c); });
 const SPORT = Object.fromEntries(SPORTS.map(s => [s.key, s]));
+/* the play that stands for each sport on the hub: a starter lesson, drawn as it looks at the end of its second step */
+const HUB_PLAY = {football:"rpo", basketball:"pnr_basics", soccer:"overlap", hockey:"pp_131", baseball:"hit_and_run", volleyball:"s_slide", tennis:"poach", rugby:"pods"};
 
 /* sports a viewer may already know, for comparisons */
 const KNOWN_SPORTS = ["Soccer","Rugby","Cricket","Basketball","Hockey","Baseball","Football","Volleyball","Tennis","Australian rules","Handball"];
@@ -71,22 +45,22 @@ const READ_GAME = {
  swimming:[["Turns and underwaters","Where races are won off the wall."],["Lane draw","Why the middle lanes matter."],["Splits","How swimmers pace a 200 m race."]]
 };
 const KNOW = [
-  {key:"kid", icon:"kid", title:"I'm a kid", text:"I'm 8 to 13. I play or watch, and I want it simple."},
-  {key:"new", icon:"new", title:"Brand new", text:"I'm watching but don't really get it yet."},
-  {key:"fan", icon:"fan", title:"I watch a lot", text:"I know the basics. I want to know why things happen."},
-  {key:"played", icon:"played", title:"I've played", text:"Talk to me like a teammate or coach."}
+  {key:"kid", title:"I'm a kid", text:"I'm 8 to 13. I play or watch, and I want it simple."},
+  {key:"new", title:"Brand new", text:"I'm watching but don't really get it yet."},
+  {key:"fan", title:"I watch a lot", text:"I know the basics. I want to know why things happen."},
+  {key:"played", title:"I've played", text:"Talk to me like a teammate or coach."}
 ];
 const GOALS_TEAM = [
-  {key:"basics", icon:"basics", title:"How the game works", text:"Scoring, the flow of play, what to watch for."},
-  {key:"roles", icon:"roles", title:"Positions and roles", text:"Who does what, and why it matters."},
-  {key:"strategy", icon:"strategy", title:"Plays and strategy", text:"The tactics coaches and announcers talk about."},
-  {key:"rules", icon:"rules", title:"Rules and refs", text:"Calls, penalties, and what officials watch."}
+  {key:"basics", title:"How the game works", text:"Scoring, the flow of play, what to watch for."},
+  {key:"roles", title:"Positions and roles", text:"Who does what, and why it matters."},
+  {key:"strategy", title:"Plays and strategy", text:"The tactics coaches and announcers talk about."},
+  {key:"rules", title:"Rules and refs", text:"Calls, penalties, and what officials watch."}
 ];
 const GOALS_SOLO = [
-  {key:"basics", icon:"basics", title:"How it works", text:"Scoring, formats, what to watch for."},
-  {key:"technique", icon:"technique", title:"Technique", text:"How the movement works, step by step."},
-  {key:"strategy", icon:"strategy", title:"Strategy", text:"The decisions that win matches and races."},
-  {key:"rules", icon:"rules", title:"Rules and officials", text:"What's legal, and what gets called."}
+  {key:"basics", title:"How it works", text:"Scoring, formats, what to watch for."},
+  {key:"technique", title:"Technique", text:"How the movement works, step by step."},
+  {key:"strategy", title:"Strategy", text:"The decisions that win matches and races."},
+  {key:"rules", title:"Rules and officials", text:"What's legal, and what gets called."}
 ];
 
 /* topics: [title, one-line, starter lesson id (plays instantly)] */

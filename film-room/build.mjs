@@ -3,7 +3,8 @@
 // The page is one classic script: the files in src/ are fragments of a single
 // function body, joined in name order, with the starter lessons from content/
 // placed between 60-data.js and 65-content-index.js as `const CONTENT`. The
-// shared clock and playback bar from ../lib go in before 50-player.js.
+// shared clock, playback bar and Claude setting from ../lib go in before
+// 50-player.js.
 import { readFileSync, writeFileSync, readdirSync, mkdirSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -31,7 +32,10 @@ export const contentLine = content =>
 // Code shared with the other pages lives in ../lib as modules. The page is a
 // classic script, so each one is wrapped in a function that hands back its
 // exports; nothing else it declares leaks into the page.
-const SHARED = { 'timeline.js': ['Clock'], 'playback.js': ['PlaybackBar'] };
+const SHARED = {
+  'timeline.js': ['Clock'], 'playback.js': ['PlaybackBar'],
+  'claudeprefs.js': ['MODELS', 'EFFORTS', 'DEFAULT_PREFS', 'claudePrefs', 'setClaudePrefs', 'claudeAsk', 'modelOptions', 'prefsLabel'],
+};
 export function sharedPart() {
   return Object.entries(SHARED).map(([file, names]) => {
     const code = readFileSync(join(here, '..', 'lib', file), 'utf8');

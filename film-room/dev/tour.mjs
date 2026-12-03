@@ -1,11 +1,12 @@
 // A first-time viewer's walk through the page, on a desktop and on a phone.
 //   NODE_PATH=$(npm root -g) node film-room/dev/tour.mjs [outdir] [sport ...]
-// For each sport: home, "I watch a lot", every goal, every topic in the list.
-// It opens each lesson, checks what a viewer would notice (something off the
-// side of the screen, cut-off text, a diagram that is not in view, a small tap
-// target, a back button that skips a level) and, for the first lesson of each
-// sport, watches the diagram play through at real speed. With an outdir it
-// saves a picture of each kind of screen. Exit code 1 if it found anything.
+// For each sport: the hub, the sport's page as "I watch a lot", every list
+// on it, every lesson in the list. It opens each lesson, checks what a viewer
+// would notice (something off the side of the screen, cut-off text, a diagram
+// that is not in view, a card with no picture, a small tap target, a back
+// button that skips a level) and, for the first lesson of each list, watches
+// the diagram play through at real speed. With an outdir it saves a picture of
+// each kind of screen. Exit code 1 if it found anything.
 import { createRequire } from 'node:module';
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
@@ -38,9 +39,9 @@ const lookAround = phone => {
   const name = el => (el.id ? '#' + el.id : el.className && typeof el.className === 'string' ? '.' + el.className.split(' ')[0] : el.tagName.toLowerCase()) + ' "' + (el.textContent || el.getAttribute('aria-label') || '').trim().slice(0, 30) + '"';
   if (document.documentElement.scrollWidth > innerWidth + 1) out.push(`the page scrolls sideways (${document.documentElement.scrollWidth} px wide on a ${innerWidth} px screen)`);
   const screen = [...document.querySelectorAll('.screen')].find(s => !s.hidden);
-  const scope = [document.querySelector('header.top'), screen].filter(Boolean);
+  const scope = [document.querySelector('header.top'), screen, document.querySelector('#foot:not([hidden])')].filter(Boolean);
   scope.forEach(root => root.querySelectorAll('button, a, h1, h2, h3, select, .caption, .crumbs').forEach(el => {
-    if (!vis(el)) return;
+    if (!vis(el) || el.matches('.tab:not([aria-selected="true"])')) return;   // the lists sit on a strip that scrolls sideways; only the chosen one has to be in view
     const r = el.getBoundingClientRect();
     if (r.right > innerWidth + 1 || r.left < -1) out.push(`off the side of the screen: ${name(el)}`);
     if (el.matches('button, h1, h2, h3') && el.scrollWidth > el.clientWidth + 2 && getComputedStyle(el).overflow !== 'visible') out.push(`text cut off: ${name(el)}`);
@@ -61,30 +62,45 @@ for (const phone of [false, true]) {
   const screenIs = async want => { const got = await page.evaluate(() => window.__filmroom.state.screen); return got === want ? [] : [`expected the ${want} screen, got ${got}`]; };
   const shot = async name => { if (outdir) await page.screenshot({ path: join(outdir, `${where}-${name}.png`) }); };
 
+  const settle = () => page.waitForFunction(() => window.__filmroom.thumbsLeft() === 0);
+  await settle();
   note('home', await page.evaluate(lookAround, phone));
-  const nSports = await page.locator('#sportGrid button.sport').count();
-  if (nSports < 11) note('home', [`only ${nSports} sports to pick`]);
+  note('home', await page.evaluate(() => {
+    const out = [], n = document.querySelectorAll('[data-sport]').length;
+    if (n < 11) out.push(`only ${n} sports to pick`);
+    document.querySelectorAll('#sportGrid .sport').forEach(c => { if (!c.querySelector('.art .thumb svg')) out.push(`no play drawn on the ${c.dataset.sport} card`); });
+    if (document.querySelectorAll('#sportGrid .sport').length < 8) out.push('fewer than 8 sports shown by a play');
+    return out;
+  }));
   await shot('1-home');
 
   for (const sport of sports) {
     const first = sport === sports[0];
-    await page.evaluate(() => document.querySelector('#homeBtn').click());
-    await page.locator('#sportGrid button.sport', { hasText: new RegExp('^\\s*' + sport, 'i') }).first().click();
-    note(sport, await screenIs('tune'));
-    await page.locator('#knowCards .card', { hasText: 'I watch a lot' }).click();
-    await page.waitForTimeout(first ? 500 : 50);
-    note(`${sport} · how well do you know it`, await page.evaluate(lookAround, phone));
-    if (first) await shot('2-know');
-    const goals = await page.locator('#goalCards .card b').allTextContents();
+    if (await page.locator('#homeBtn').isEnabled()) await page.evaluate(() => document.querySelector('#homeBtn').click());
+    await page.locator(`[data-sport="${sport}"]`).click();
+    note(sport, await screenIs('sport'));
+    await page.locator('#knowSeg .chip', { hasText: 'I watch a lot' }).click();
+    const goals = await page.locator('#tabs .tab').allTextContents();
+    if (goals.length < 4) note(sport, [`only ${goals.length} lists`]);
     for (let g = 0; g < goals.length; g++) {
-      await page.locator('#goalCards .card').nth(g).click();
-      note(`${sport} · ${goals[g]}`, await screenIs('topics'));
-      note(`${sport} · ${goals[g]}`, await page.evaluate(lookAround, phone));
-      if (first && g === 0) await shot('3-topics');
+      const here = `${sport} · ${goals[g]}`;
+      await page.locator('#tabs .tab').nth(g).click();
+      await settle();
+      note(here, await page.evaluate(lookAround, phone));
+      note(here, await page.evaluate(() => {
+        const out = [];
+        document.querySelectorAll('#topicList .topic').forEach(r => {
+          const name = r.querySelector('b').textContent;
+          if (!r.querySelector('.art .thumb svg')) out.push(`no picture on the row "${name}"`);
+          if (!/\d+ steps? · \d+ s/.test(r.querySelector('small').textContent)) out.push(`no length on the row "${name}"`);
+        });
+        return out;
+      }));
+      if (first && g === 0) await shot('2-sport');
       const topics = await page.locator('#topicList .topic b').allTextContents();
-      if (topics.length < 3) note(`${sport} · ${goals[g]}`, [`only ${topics.length} topics listed`]);
+      if (topics.length < 3) note(here, [`only ${topics.length} lessons listed`]);
       for (let t = 0; t < topics.length; t++) {
-        const at = `${sport} · ${goals[g]} · ${topics[t]}`;
+        const at = `${here} · ${topics[t]}`;
         await page.locator('#topicList .topic').nth(t).click();
         note(at, await screenIs('lesson'));
         await page.waitForTimeout(80);
@@ -95,20 +111,24 @@ for (const phone of [false, true]) {
           if (!v) { out.push('no diagram'); return out; }
           const r = document.querySelector('#board').getBoundingClientRect();
           if (r.width < 200 || r.height < 120) out.push(`the diagram is tiny (${Math.round(r.width)}×${Math.round(r.height)})`);
-          if (!phone && (r.bottom > innerHeight + 1 || r.top < 0)) out.push('the diagram does not fit on the screen');
+          if (r.bottom > innerHeight + 1 || r.top < 0) out.push('the diagram does not fit on the screen');
           const c = document.querySelector('#controls').getBoundingClientRect();
-          if (!phone && c.bottom > innerHeight + 1) out.push('the play controls are below the screen');
+          if (c.bottom > innerHeight + 1) out.push('the play controls are below the screen');
+          if (phone) {
+            // the words have to be readable under the board: a strip of text between the board panel and the question box
+            const film = document.querySelector('.film').getBoundingClientRect(), foot = document.querySelector('#followAsk').getBoundingClientRect();
+            if (foot.top - film.bottom < 180) out.push(`only ${Math.round(foot.top - film.bottom)} px of text shows under the board`);
+          }
           if (document.querySelectorAll('#controls .marks i').length < v.durs.length) out.push('fewer step marks on the timeline than steps');
           if (!document.querySelector('#controls .pb input[type=range]')) out.push('no timeline to scrub');
           if (document.querySelectorAll('#controls .spd button').length < 3) out.push('no slow-motion speeds');
           return out;
         }, phone));
-        if (first && g === 0 && t === 0) await shot('4-lesson');
+        if (first && g === 0 && t === 0) await shot('3-play');
         if (t === 0) {
           // watch it through at real speed: it starts by itself, the caption follows the steps, it stops at the end
           const v = await page.evaluate(() => window.__filmroom.visual());
           if (v) {
-            if (phone) await page.locator('#board').scrollIntoViewIfNeeded();
             const seen = new Set(), t0 = Date.now();
             while (Date.now() - t0 < (v.total + 2.5) * 1000) {
               seen.add(await page.locator('#caption').textContent());
@@ -118,28 +138,32 @@ for (const phone of [false, true]) {
             if (missed.length) note(at, [`watching it play, ${missed.length} of ${v.captions.length} captions never showed`]);
             const label = await page.locator('#controls .pp').getAttribute('aria-label');
             if (/pause/i.test(label || '')) note(at, ['still playing well after the last step should have ended']);
-            if (first && g === 0) await shot('5-lesson-played');
+            if (phone) {
+              // scrolled down into the words, the board is still on the screen
+              await page.evaluate(() => scrollTo(0, 400)); await page.waitForTimeout(120);
+              note(at, await page.evaluate(() => { const r = document.querySelector('#board').getBoundingClientRect(); return scrollY > 50 && (r.top < -1 || r.bottom > innerHeight) ? ['the board scrolls away with the words'] : []; }));
+              if (first && g === 0) await shot('4-play-reading');
+            }
           }
         }
         // back goes one level, to the list this lesson came from
         await page.locator('#backBtn').click();
-        note(at + ' · Back', await screenIs('topics'));
+        note(at + ' · Back', await screenIs('sport'));
+        const tabNow = await page.locator('#tabs .tab[aria-selected="true"]').textContent();
+        if (tabNow !== goals[g]) note(at + ' · Back', [`came back to "${tabNow}", not the list the lesson was in`]);
         const again = await page.locator('#topicList .topic b').allTextContents();
-        if (again.join('|') !== topics.join('|')) note(at + ' · Back', ['the topic list changed after coming back']);
+        if (again.join('|') !== topics.join('|')) note(at + ' · Back', ['the list changed after coming back']);
       }
-      // from a lesson, the sport in the header goes up to the questions; from the list, Back does too
+      // from a lesson, the sport in the header goes up to its page; from there, Back goes to the hub
       if (g === 0 && topics.length) {
         await page.locator('#topicList .topic').first().click();
-        const crumbGoal = page.locator('#crumbs .crumb:not(.sp)');
-        if (!phone && !(await crumbGoal.isVisible())) note(`${sport} · ${goals[g]}`, ['no link in the header back to the topic list']);
-        await page.locator('#crumbs .crumb.sp').click();
-        note(`${sport} · header link`, await screenIs('tune'));
+        if (!phone && !(await page.locator('#crumbs .crumb.hide-sm').isVisible())) note(here, ['no link in the header back to the list']);
+        await page.locator('#crumbs .crumb.up').click();
+        note(`${sport} · header link`, await screenIs('sport'));
         await page.locator('#backBtn').click();
-        note(`${sport} · Back from the questions`, await screenIs('home'));
-        await page.locator('#sportGrid button.sport', { hasText: new RegExp('^\\s*' + sport, 'i') }).first().click();
-      } else {
-        await page.locator('#backBtn').click();
-        note(`${sport} · Back from the list`, await screenIs('tune'));
+        note(`${sport} · Back from the sport`, await screenIs('home'));
+        if (await page.locator('#backBtn').isVisible()) note('home', ['a back button on the hub, with nowhere to go']);
+        await page.locator(`[data-sport="${sport}"]`).click();
       }
     }
   }

@@ -3,13 +3,13 @@ let samplePromise = (window.claude && typeof window.claude.use === "function") ?
 let sampleFn = null, sampleOff = false, imagesOK = false, busy = false, ctl = null, attached = null;
 samplePromise.then(async s => {
   sampleFn = s;
-  if (!s) { setUnavailable("Custom questions work when this page is opened in Claude. Starter topics work anywhere."); return; }
+  if (!s) { setUnavailable("Your own questions work when this page is opened in Claude. The starter lessons work anywhere."); return; }
   try { const lim = await s.limits(); imagesOK = !!(lim && lim.images); } catch (e) { imagesOK = false; }
   $$(".attachBtn").forEach(b => b.hidden = !imagesOK);
 });
 function setUnavailable(msg){
   sampleOff = true; $$(".availHint").forEach(h => { h.textContent = msg; h.classList.add("err"); });
-  ["#topicQ","#followQ"].forEach(s => $(s).disabled = true); $$(".send").forEach(b => b.disabled = true); $$(".attachBtn").forEach(b => b.hidden = true);
+  ["#topicQ","#followQ","#ownQ"].forEach(s => $(s).disabled = true); $$(".send").forEach(b => b.disabled = true); $$(".attachBtn").forEach(b => b.hidden = true);
   $$(".chip").forEach(c => c.disabled = true);
 }
 function md(text){
@@ -95,7 +95,7 @@ async function askClaude(text, opts){
   const input = [{role:"user", content: instructions(state)}, ...state.turns.slice(-12), {role:"user", content:userContent}];
   ctl = new AbortController(); let shown = "";
   try {
-    const res = await s(input, { signal: ctl.signal, cache:false, modelTier:"default", effort:"low", images: img ? [img.blob] : undefined,
+    const res = await s(input, { signal: ctl.signal, cache:false, ...modelOptions(claudeAsk()), images: img ? [img.blob] : undefined,
       onText: ({text: t}) => { const sp = splitAnswer(t); shown = sp.prose; body.innerHTML = md(sp.prose) + (sp.drawing ? `<p><span class="thinking"><i></i><i></i><i></i> Drawing the diagram…</span></p>` : ""); }
     });
     const sp = splitAnswer(res.text);
@@ -128,7 +128,7 @@ App.askAbout = p => { const q = $("#followQ"); q.value = `What is the ${playerNa
 
 /* text boxes */
 function autosize(q){ q.style.height = "auto"; q.style.height = Math.min(q.scrollHeight, 140) + "px"; }
-["#topicQ","#followQ"].forEach(sel => { const q = $(sel); q.addEventListener("input", () => autosize(q)); q.addEventListener("keydown", e => { if (e.key === "Enter" && !e.shiftKey && !e.isComposing) { e.preventDefault(); q.form.requestSubmit ? q.form.requestSubmit() : q.form.dispatchEvent(new Event("submit", {cancelable:true})); } }); });
+["#topicQ","#followQ","#ownQ"].forEach(sel => { const q = $(sel); q.addEventListener("input", () => autosize(q)); q.addEventListener("keydown", e => { if (e.key === "Enter" && !e.shiftKey && !e.isComposing) { e.preventDefault(); q.form.requestSubmit ? q.form.requestSubmit() : q.form.dispatchEvent(new Event("submit", {cancelable:true})); } }); });
 
 /* attachments */
 function setAttach(blob, label){
@@ -146,9 +146,11 @@ function clearAttach(revoke){ if (attached && revoke) URL.revokeObjectURL(attach
 $$(".attachBtn").forEach(b => b.addEventListener("click", () => $("#file").click()));
 $("#file").addEventListener("change", e => { const f = e.target.files && e.target.files[0]; e.target.value = ""; if (f) takeFile(f); });
 function takeFile(f){ if (!imagesOK) return; if (f.type.startsWith("video/")) return openFrameModal(f); if (f.type.startsWith("image/")) setAttach(f, `${f.name || "Image"} attached. Ask about it, or just press Ask.`); }
-document.addEventListener("paste", e => { if (!imagesOK || !e.clipboardData || state.screen === "home" || state.screen === "tune") return; const it = [...e.clipboardData.items].find(i => i.type.startsWith("image/")); if (it) { const f = it.getAsFile(); if (f) { e.preventDefault(); setAttach(f, "Pasted image attached. Ask about it, or just press Ask."); } } });
-document.addEventListener("dragover", e => { if (imagesOK && (state.screen === "topics" || state.screen === "lesson")) e.preventDefault(); });
-document.addEventListener("drop", e => { if (!imagesOK || !(state.screen === "topics" || state.screen === "lesson")) return; e.preventDefault(); const f = e.dataTransfer.files && e.dataTransfer.files[0]; if (f) takeFile(f); });
+/* a pasted or dropped image goes to the question box in front of the viewer; on the hub that is the form for a play of your own */
+const canAttach = () => state.screen !== "home" || !$("#ownForm").hidden;
+document.addEventListener("paste", e => { if (!imagesOK || !e.clipboardData || !canAttach()) return; const it = [...e.clipboardData.items].find(i => i.type.startsWith("image/")); if (it) { const f = it.getAsFile(); if (f) { e.preventDefault(); setAttach(f, "Pasted image attached. Ask about it, or just press Ask."); } } });
+document.addEventListener("dragover", e => { if (imagesOK && canAttach()) e.preventDefault(); });
+document.addEventListener("drop", e => { if (!imagesOK || !canAttach()) return; e.preventDefault(); const f = e.dataTransfer.files && e.dataTransfer.files[0]; if (f) takeFile(f); });
 const modal = $("#frameModal"), vid = $("#frameVideo"); let vidURL = null;
 function openFrameModal(f){ vidURL = URL.createObjectURL(f); vid.src = vidURL; modal.hidden = false; $("#frameUse").focus(); }
 function closeFrameModal(){ if (modal.hidden) return; modal.hidden = true; vid.pause(); vid.removeAttribute("src"); vid.load(); if (vidURL) URL.revokeObjectURL(vidURL); vidURL = null; }
@@ -163,10 +165,20 @@ $("#frameUse").addEventListener("click", () => {
   c.toBlob(b => { if (b) setAttach(b, `Frame at ${Math.floor(t/60)}:${String(Math.floor(t%60)).padStart(2,"0")} attached. Ask about it, or just press Ask.`); closeFrameModal(); }, "image/jpeg", 0.9);
 });
 
+/* the footer's Claude setting: one model and effort for every call this page makes */
+function paintClaudeSet(){
+  const p = claudePrefs();
+  $("#claudeSetNow").textContent = prefsLabel(p) + (p.model === DEFAULT_PREFS.model && p.effort === DEFAULT_PREFS.effort ? " (recommended)" : "");
+  const fill = (sel, list, cur, key) => { const box = $(sel); box.innerHTML = ""; list.forEach(o => { const b = document.createElement("button"); b.type = "button"; b.className = "chip"; b.textContent = o.name; b.setAttribute("aria-pressed", String(o.id === cur)); b.addEventListener("click", () => { setClaudePrefs({[key]: o.id}); paintClaudeSet(); }); box.appendChild(b); }); };
+  fill("#claudeModels", MODELS, p.model, "model"); fill("#claudeEfforts", EFFORTS, p.effort, "effort");
+}
+paintClaudeSet();
+
 /* boot */
-renderHome(); show("home", false);
+show("home");
 window.__filmroom = {state, pickSport, openTopic, instructions, buildAny, LESSONS,
   /* for the dev tools: jump the diagram to a time, and say how long it runs */
   seek:t => { if (!V) return; clock.pause(); clock.seek(t); },
   visual:() => V ? {kind:V.kind, total:V.total, starts:V.starts.slice(), durs:V.steps.map(s => s.dur), captions:V.steps.map(s => s.caption)} : null,
-  preview:(sport, spec) => { state.sport = sport; state.know = state.know || "fan"; state.goal = "strategy"; state.level = SPORT[sport].levels[2]; startLesson(spec.title || "Preview"); const b = buildAny(spec); state.board = b; renderVisual(b); if (V) { clock.pause(); clock.seek(V.total); } }};
+  thumbsLeft:() => thumbJobs.length,
+  preview:(sport, spec) => { setSport(sport); state.goal = "strategy"; state.level = SPORT[sport].levels[2]; startLesson(spec.title || "Preview"); const b = buildAny(spec); state.board = b; renderVisual(b); if (V) { clock.pause(); clock.seek(V.total); } }};
