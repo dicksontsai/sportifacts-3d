@@ -83,7 +83,7 @@ function ballAt(i, u){
 /* golf: a shot bends to the right of its line for bend > 0 (a fade or slice for a right-hander), left for bend < 0; the ball flies on the drawn curve */
 function ballCtrl(from, to, bend){
   const dx = to[0]-from[0], dy = to[1]-from[1], len = Math.hypot(dx, dy) || 1, k = len*0.16*num(bend, 0);
-  return [(from[0]+to[0])/2 + dy/len*k, (from[1]+to[1])/2 - dx/len*k];
+  return [(from[0]+to[0])/2 - dy/len*k, (from[1]+to[1])/2 + dx/len*k];
 }
 /* golf: the relief area, a circle around the reference point with the part nearer the hole cut away */
 function reliefPts(z){
