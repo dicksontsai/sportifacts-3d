@@ -268,7 +268,7 @@ function renderSport(){
       const row = topicRow(tp.title, tp.desc, () => openTopic(tp));
       const spec = tp.lesson && tp.lesson.board;
       if (spec) wantThumb(row.art, "t:" + sp.key + ":" + tp.id, sp.key, spec, th => row.meta.textContent = lengthText(th));
-      else { row.b.classList.add("plain"); row.meta.textContent = "Claude writes and draws this one when you open it"; }
+      else { row.b.classList.add("plain"); row.meta.textContent = "Claude draws this one"; }
       list.appendChild(row.b);
     });
   };

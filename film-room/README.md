@@ -1,13 +1,15 @@
 # Film Room
 
-A single-page lesson viewer: pick a sport, say how well you know it, pick a topic, and read a short lesson beside an animated top-down diagram (or a stick-figure diagram for technique).
+A single-page lesson viewer with three levels. The hub is a grid of sports, each shown by a still of one of its own plays, with a place to describe a play of your own. A sport's page holds who you are, the level and its lesson lists. A play opens with an animated top-down board (or a stick-figure diagram for technique) and a short lesson beside it; on a phone the board stays at the top while the words scroll under it. Back always goes up one level.
+
+The stills on cards and rows are not artwork: the board's own drawing code makes each one and the result is copied into the card (`makeThumb` in `src/80-app.js`), a few at a time between frames.
 
 ## Layout
 
 - `page.html` is the markup, `style.css` the styles.
 - `src/` holds the script as fragments of one function body, joined in name order.
 - `content/<sport>.json` holds the starter lessons, one file per sport. `content/BRIEF.md` is the brief for writing them.
-- The clock and the playback bar come from `../lib/timeline.js` and `../lib/playback.js`, the same ones the other pages use; `build.mjs` wraps them so the classic script can use them.
+- The clock, the playback bar and the Claude setting come from `../lib/timeline.js`, `../lib/playback.js` and `../lib/claudeprefs.js`, the same ones the other pages use; `build.mjs` wraps them so the classic script can use them. Every Claude call on the page takes its model and effort from the footer setting.
 - `build.mjs` joins everything into one page: `node film-room/build.mjs [out.html]` (default `film-room/dist/film-room.html`).
 
 ## Checks
