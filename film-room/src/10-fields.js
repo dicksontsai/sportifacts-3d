@@ -67,7 +67,7 @@ const FIELDS = {
       standard:P([["P","P",0,60.5],["C","C",0,-9],["1B","1B",60,88],["2B","2B",34,140],["SS","SS",-34,140],["3B","3B",-60,88],["LF","LF",-145,265],["CF","CF",0,320],["RF","RF",145,265]]),
       infield_in:P([["P","P",0,60.5],["C","C",0,-9],["1B","1B",52,74],["2B","2B",24,104],["SS","SS",-24,104],["3B","3B",-52,74],["LF","LF",-135,245],["CF","CF",0,300],["RF","RF",135,245]])
     },
-    refs:P([["HP","HP",0,-22],["U1","1B",80,58],["U2","2B",-28,150],["U3","3B",-80,58]]),
+    refs:P([["HP","HP",0,-22],["U1","U1",80,58],["U2","U2",-28,150],["U3","U3",-80,58]]),
     ball:"P",
     coords:"Feet, top-down, home plate at (0,0) with the outfield up the screen. First base (63.6,63.6), second (0,127.3), third (-63.6,63.6), pitcher's rubber (0,60.5). Foul lines run at 45 degrees; the fence is about 330 ft down the lines and 400 ft to center. Team a = batting team (batter B, runners R1-R3), team b = fielders. Set \"refs\": true for umpires. For a youth game add \"diamond\": 60 and use the 60-ft field: first base (42.4,42.4), second (0,84.9), third (-42.4,42.4), rubber (0,46), fence about 200 ft; presets shrink with it."
   },

@@ -8,7 +8,8 @@ The stills on cards and rows are not artwork: the board's own drawing code makes
 
 - `page.html` is the markup, `style.css` the styles.
 - `src/` holds the script as fragments of one function body, joined in name order.
-- `content/<sport>.json` holds the starter lessons, one file per sport. `content/BRIEF.md` is the brief for writing them.
+- `content/<sport>.json` holds one sport: its levels of play, a line about each level, its lesson lists (tabs) and the lessons, each listed at the levels it is true for. Nothing about levels or lists is shared between sports. `content/BRIEF.md` is the brief for writing lessons; `content/notes/<sport>.md` records what each sport's lessons cover and what could not be confirmed.
+- Boards are drawn with the lines of the level being viewed (`linesFor` in `src/10-fields.js`): hash marks, the basketball lane and arcs, the hockey trapezoid, the pool. A board can also ask for a whole basketball court, a 60-ft diamond or a small-sided soccer pitch.
 - The clock, the playback bar and the Claude setting come from `../lib/timeline.js`, `../lib/playback.js` and `../lib/claudeprefs.js`, the same ones the other pages use; `build.mjs` wraps them so the classic script can use them. Every Claude call on the page takes its model and effort from the footer setting.
 - `build.mjs` joins everything into one page: `node film-room/build.mjs [out.html]` (default `film-room/dist/film-room.html`).
 

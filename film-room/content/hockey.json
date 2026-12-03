@@ -8943,7 +8943,7 @@
         "shape": "rect",
         "x": 42.5,
         "y": 194.5,
-        "w": 23,
+        "w": 18,
         "h": 11,
         "label": "Trapezoid",
         "team": "b"
@@ -10304,7 +10304,7 @@
      "followups": [
       "What's a delayed offside?",
       "What else can a coach challenge?",
-      "What's the Situation Room?"
+      "Who looks at the video on a challenge?"
      ]
     }
    },

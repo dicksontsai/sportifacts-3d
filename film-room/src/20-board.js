@@ -65,6 +65,11 @@ function buildBoard(spec, sportKey){
     if (hi - lo < F.minView) { const m = (lo+hi)/2; lo = m - F.minView/2; hi = m + F.minView/2; }
     b.view = [Math.max(lo, F.yLim[0]-4), Math.min(hi, F.yLim[1]+4)];
   }
+  if (F.pool) {
+    /* a long stretch of pool zoomed to a lane or two is a sliver on a phone: show more lanes until the picture is at least 0.42 as tall as it is wide */
+    const need = (b.xr[1]-b.xr[0]) * 0.42, lo0 = -2.6, hi0 = POOLS[b.pool].lanes.length * LANE_W + 2.6; let [lo, hi] = b.view;
+    if (hi - lo < need) { const m = (lo+hi)/2; lo = m - need/2; hi = m + need/2; if (lo < lo0) { hi += lo0 - lo; lo = lo0; } if (hi > hi0) { lo -= hi - hi0; hi = hi0; } b.view = [Math.max(lo, lo0), hi]; }
+  }
   if (F.holes) b.hole = normHole(spec.hole, F);
   if (F.rScale) b.r = Math.max(F.rMin, (b.view[1]-b.view[0])*F.rScale);
   if (F.xFit) { const w = Math.min(F.x[1]-F.x[0], (b.view[1]-b.view[0])*F.xFit), c = F.xCenter ? clamp(num(spec.cx,0), F.x[0]+w/2, F.x[1]-w/2) : 0; b.xr = [c-w/2, c+w/2]; }

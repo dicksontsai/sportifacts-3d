@@ -132,6 +132,10 @@ function drawHockey(g, b){
   arcW(g,42.5,11,6,0,180,{fill:"rgba(70,130,200,.25)",stroke:"#C8312B","stroke-width":0.3});
   arcW(g,42.5,189,6,180,360,{fill:"rgba(70,130,200,.25)",stroke:"#C8312B","stroke-width":0.3});
   rectW(g, 39.5, 11, 45.5, 7.6, {fill:"none",stroke:"#C8312B","stroke-width":0.5}); rectW(g, 39.5, 189, 45.5, 192.4, {fill:"none",stroke:"#C8312B","stroke-width":0.5});
+  /* the goalie's trapezoid behind each net, where the level has one: 28 ft wide at the end boards, and at the goal line
+     22 ft in the pro game (8 ft outside each post) or 18 ft in the college game (6 ft outside each post) */
+  const tz = {pro:11, college:9}[b.lines];
+  if (tz) [[11,0],[189,200]].forEach(([gl,end]) => [-1,1].forEach(sd => line(g, 42.5+sd*tz, gl, 42.5+sd*14, end, {...red,"stroke-width":0.3})));
 }
 function drawVolleyball(g){
   rectW(g, F.x[0], -3.5, F.x[1], 21.5, {fill:"#D9733E"});
