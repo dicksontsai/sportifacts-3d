@@ -28,11 +28,23 @@ Today 146 of 294 lessons name two or more levels in their text, and about half a
 - A lesson is written for the level it is listed at. Its text never compares levels and never names another level ("in college it is 3 yards, in the pros 1" is out). Teach the rule or the habit as it is at this level, once.
 - Where a rule or number differs by level, write one lesson per level, each with its own diagram drawn to that level's rule (its own distances, lines, counts of officials, clocks).
 - A lesson may be listed at more than one level only if every sentence and every step of its diagram is true at each of them. Then it names no level.
-- At each level, each list shows 4 lessons (3 at the very least). Of the 16 lessons a regular viewer sees at a level (the four lists other than `basics`), aim for at least 8 that are listed at that level only. `basics` (for brand-new viewers) may be shared where the game really is the same.
+- At each level, each list shows 4 lessons (3 at the very least; solo sports may show up to 5). Of the lessons a regular viewer sees at a level (every list other than `basics`), aim for at least half listed at that level only. `basics` (for brand-new viewers) may be shared where the game really is the same.
 - Do not invent differences. Where the rules are the same at two levels, differentiate by what is really typical there: what teams actually run, the speed and spacing, the usual mistakes, how the event is officiated. Back that with a source too.
 - Add a top-level `"levelNotes": ["...", "...", "..."]` to your file: one sentence per level, at most 110 characters, saying what marks the game at that level. Each describes only its own level. The page shows it under the level picker.
 
-## Rule 2: the board only for what reads best from above
+## Rule 2: a lesson fits exactly one tab
+
+The old tabs "Reading the game" and "Plays and strategy" overlapped, and the owner could not tell them apart. They are gone. The lists are now the ones under Format below, and each has one test:
+
+- `formations`: the picture before anything moves. If you froze the lesson at its first step, the point would already be made.
+- `plays`: the point is in the movement. It needs its steps.
+- `roles`: follows one position.
+- `rules`: a call an official makes, shown by the line, zone or count it depends on.
+- solo sports: `technique` is how one athlete moves, `strategy` is a choice an athlete or coach makes, `rules` as above.
+
+Move each old "read" lesson to the list it fits, or drop it. The owner may still choose a different split (offense and defense); lessons would then be regrouped by the integrating thread, so write each lesson to stand on its own.
+
+## Rule 3: the board only for what reads best from above
 
 Ask of every lesson: would a coach draw this on a whiteboard from above? Use the top-down board when the point is where people are and when they move:
 
@@ -67,11 +79,14 @@ Never name athletes, coaches, teams, clubs, broadcasters, networks, brands or sp
   "sport": "<key>",
   "levelNotes": ["...", "...", "..."],
   "topics": {
-    "basics":   [topic, ...],   // "How the game works", for brand-new viewers
-    "read":     [topic, ...],   // "Reading the game": what most viewers miss
-    "roles":    [topic, ...],   // team sports: "Positions and roles" (solo sports use "technique")
-    "strategy": [topic, ...],   // "Plays and strategy"
-    "rules":    [topic, ...]    // "Rules and refs"
+    // team sports (football, soccer, basketball, baseball, hockey, volleyball, rugby)
+    "basics":     [topic, ...],   // "How the game works", shown to brand-new viewers only
+    "formations": [topic, ...],   // "Formations": how teams line up or set up before it starts, and why
+    "plays":      [topic, ...],   // "Plays": what happens once it starts, one play or pattern from start to finish
+    "roles":      [topic, ...],   // "Positions": one position's job
+    "rules":      [topic, ...]    // "Rules": the lines, zones and counts the rules hang on, and where officials stand
+    // solo sports (tennis, golf, track, swimming) use instead:
+    // "basics", "technique", "strategy", "rules"
   }
 }
 topic = {
