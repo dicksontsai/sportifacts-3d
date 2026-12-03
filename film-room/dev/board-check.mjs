@@ -17,7 +17,7 @@ const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 export function loadEngine() {
   const parts = ['00-util.js', '10-fields.js', '20-board.js', '40-body.js', '60-data.js', '70-prompt.js'];
   const code = parts.map(f => readFileSync(join(root, 'src', f), 'utf8')).join('\n') +
-    '\n;({ FIELDS, KINDS, buildBoard, buildBody, BODY_PRESETS, SPORTS, SPORT, KNOW, LESSONS, TOPICS, READ_GAME, instructions, splitAnswer, parseBlock })';
+    '\n;({ FIELDS, fieldFor, KINDS, buildBoard, buildBody, BODY_PRESETS, SPORTS, SPORT, KNOW, LESSONS, TOPICS, READ_GAME, instructions, splitAnswer, parseBlock })';
   const noop = () => null;
   const sandbox = {
     document: { querySelector: noop, querySelectorAll: () => [], createElementNS: () => ({ setAttribute: noop }) },
@@ -54,7 +54,7 @@ export function standings(b) {
 export function checkFieldBoard(sport, spec, eng, text = '') {
   const out = [];
   const say = (level, code, msg) => out.push({ level, code, msg });
-  const F = eng.FIELDS[sport];
+  const F = eng.fieldFor ? eng.fieldFor(sport, spec) : eng.FIELDS[sport];
   if (!F) { say('error', 'no_field', `no field for ${sport}`); return out; }
   const b = eng.buildBoard(spec, sport);
   if (!b.players.length) { say('error', 'empty', 'the board has no players'); return out; }
@@ -211,7 +211,7 @@ export function checkShortText(spec) {
 }
 
 // The words around the diagram, and the size of each list at each level.
-export function checkTopicText(t) {
+export function checkTopicText(t, nLv = 3) {
   const out = [];
   const say = (level, code, msg) => out.push({ level, code, msg });
   if (!t.title || t.title.length > 48) say('error', 'title', `title is ${t.title ? t.title.length + ' characters (48 fit)' : 'missing'}`);
@@ -223,7 +223,7 @@ export function checkTopicText(t) {
   const f = les.followups;
   if (!Array.isArray(f) || f.length < 2 || f.length > 3) say('warn', 'followups', `${Array.isArray(f) ? f.length : 0} follow-up questions (2 or 3 wanted)`);
   (f || []).forEach(q => { if (q.length > 70) say('warn', 'followup_long', `follow-up is ${q.length} characters (70 fit): "${q}"`); });
-  if (Array.isArray(t.levels) && t.levels.some(l => ![0, 1, 2].includes(l))) say('error', 'levels', `levels ${JSON.stringify(t.levels)} must be 0, 1 or 2`);
+  if (Array.isArray(t.levels) && t.levels.some(l => !(Number.isInteger(l) && l >= 0 && l < nLv))) say('error', 'levels', `levels ${JSON.stringify(t.levels)} must be from 0 to ${nLv - 1}`);
   return out;
 }
 
@@ -233,12 +233,13 @@ export function checkAll(eng = loadEngine(), content = loadContent()) {
   for (const sport of Object.keys(content)) {
     const seen = new Set();
     for (const [list, topics] of Object.entries(content[sport].topics || {})) {
-      for (let lv = 0; lv < 3; lv++) {
+      const nLv = Array.isArray(content[sport].levels) ? content[sport].levels.length : 3;
+      for (let lv = 0; lv < nLv; lv++) {
         const n = topics.filter(t => !Array.isArray(t.levels) || t.levels.includes(lv)).length;
         if (n < 3 || n > 4) lists.push({ sport, list, level: lv, n });
       }
       for (const t of topics) {
-        const findings = checkTopicText(t);
+        const findings = checkTopicText(t, nLv);
         if (!t.id || seen.has(t.id)) findings.push({ level: 'error', code: 'id', msg: `missing or repeated id "${t.id}"` });
         seen.add(t.id);
         let top = 0;

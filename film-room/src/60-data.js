@@ -4,7 +4,7 @@ const SPORTS = [
   {key:"football", name:"Football", color:"#2F6B3C", hook:"Coverages, run schemes, refs", team:true, field:true, levels:["High school","College","NFL"], lens:["Fan","Parent","Player","Coach","Ref"]},
   {key:"soccer", name:"Soccer", color:"#2D7444", hook:"Shapes, pressing, offside", team:true, field:true, levels:["Youth","College","Pro"], lens:["Fan","Parent","Player","Coach","Ref"]},
   {key:"basketball", name:"Basketball", color:"#C07A3E", hook:"Sets, coverages, zones", team:true, field:true, levels:["High school","College","NBA"], lens:["Fan","Parent","Player","Coach","Ref"]},
-  {key:"baseball", name:"Baseball", color:"#9A5B32", hook:"Pitching, defense, base running", team:true, field:true, levels:["High school","College","MLB"], lens:["Fan","Parent","Player","Coach","Umpire"]},
+  {key:"baseball", name:"Baseball", color:"#9A5B32", hook:"Pitching, defense, base running", team:true, field:true, levels:["High school","College","Pro"], lens:["Fan","Parent","Player","Coach","Umpire"]},
   {key:"hockey", name:"Hockey", color:"#3F79A6", hook:"Forechecks, power plays, offsides", team:true, field:true, levels:["Youth","College","NHL"], lens:["Fan","Parent","Player","Coach","Ref"]},
   {key:"volleyball", name:"Volleyball", color:"#2C6CA8", hook:"Rotations, sets, blocking", team:true, field:true, levels:["High school","College","Olympic"], lens:["Fan","Parent","Player","Coach","Ref"]},
   {key:"tennis", name:"Tennis", color:"#3A6EA5", hook:"Serves, patterns, scoring", team:false, field:true, levels:["Club","College","Pro tour"], lens:["Fan","Parent","Player","Coach","Umpire"]},
@@ -35,7 +35,7 @@ const READ_GAME = {
  football:[["Why 3rd and 4 changes everything","How one number decides the play call and the defense."],["Reading the picture before the snap","Motion, safeties and what the QB is checking."],["Why teams go for it on 4th now","The math that changed coaching."],["The last two minutes","Timeouts, spikes and the clock."]],
  soccer:[["Watch the player without the ball","Runs that open space for someone else."],["Rest defense","Who stays back when a team attacks."],["When a team changes shape","How 4-3-3 becomes 3-2-5 with the ball."]],
  basketball:[["The two-for-one","Why teams rush a shot at the end of a quarter."],["Watching the weak side","Where the help defense really happens."],["Why corner threes are gold","The shortest three and the hardest to guard."]],
- baseball:[["Why the count changes everything","What 3-1 and 0-2 really mean for both sides."],["The shift is gone. What now?","How MLB infields position today.",null,[2]],["Small ball","Bunts, steals and the hit-and-run.",null,[0,1]],["Times through the order","Why starters get pulled when they look fine.",null,[1,2]]],
+ baseball:[["Why the count changes everything","What 3-1 and 0-2 really mean for both sides."],["The shift is gone. What now?","How pro infields position today.",null,[2]],["Small ball","Bunts, steals and the hit-and-run.",null,[0,1]],["Times through the order","Why starters get pulled when they look fine.",null,[1,2]]],
  hockey:[["Why teams dump the puck in","Giving it away to get it back."],["Pulling the goalie","When and why teams risk an empty net."],["Line matching","Coaches chasing the matchups they want.",null,[1,2]]],
  volleyball:[["Why the setter's first touch matters","How a pass decides the attack."],["Reading the hitter's approach","Where blockers look."],["Serving tough vs. serving in","The risk every server takes."]],
  tennis:[["Why players serve wide on the deuce side","Opening the court for the next shot."],["Big points","How players change at 30-40."],["Court position","Why stepping in can win a rally."]],
@@ -87,7 +87,7 @@ const TOPICS = {
   basics:[["Innings, outs and counts","How a game is structured."],["What the pitcher and batter are battling over","The count and why it matters."],["How runs score","Getting on, moving up, coming home."]],
   roles:[["The catcher","Calling pitches, framing and controlling the run game."],["Shortstop","The captain of the infield."],["The bullpen","Starters, setup men and the closer.",null,[1,2]],["Pitch count rules","How many pitches a high schooler can throw.",null,[0]]],
   strategy:[["Positioning the infield","Normal depth vs. infield in."],["Stealing second","The pitcher, the catcher and the jump."],["Pitch sequencing","Setting up a hitter over an at-bat."]],
-  rules:[["The strike zone","Who calls it and how it's defined."],["The infield fly rule","Why it exists."],["Balks","What the pitcher can't do."],["The pitch clock","How MLB sped the game up.",null,[2]]]
+  rules:[["The strike zone","Who calls it and how it's defined."],["The infield fly rule","Why it exists."],["Balks","What the pitcher can't do."],["The pitch clock","How the pro game sped up.",null,[2]]]
  },
  hockey:{
   basics:[["How a shift works","Why lines change every 45 seconds."],["Zones and the blue lines","Offensive, neutral and defensive zones."],["Power plays and penalty kills","Playing with one more or one fewer."]],

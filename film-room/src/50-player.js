@@ -96,7 +96,7 @@ function trimEnd(pts, by){
 }
 
 function renderField(b){
-  B = b; F = FIELDS[b.sport]; VIEW = b.view; comp = compileField(b);
+  B = b; F = b.field || FIELDS[b.sport]; VIEW = b.view; comp = compileField(b);
   boardEl.className = "board " + F.surface + (F.wide ? " wide" : "");
   const XR = b.xr || F.x, vw = XR[1]-XR[0], vh = VIEW[1]-VIEW[0];
   svg.setAttribute("viewBox", `${XR[0]} 0 ${vw} ${vh}`);

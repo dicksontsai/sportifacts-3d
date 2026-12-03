@@ -1,8 +1,8 @@
 /* ================= Board normalization ================= */
 function buildBoard(spec, sportKey){
   spec = spec && typeof spec === "object" ? spec : {};
-  const F = FIELDS[sportKey];
-  const b = { visual:"field", sport:sportKey, title:str(spec.title,60) || "Diagram", players:[], zones:[], notes:[], steps:[], focus:[],
+  const F = fieldFor(sportKey, spec);
+  const b = { visual:"field", sport:sportKey, field:F, title:str(spec.title,60) || "Diagram", players:[], zones:[], notes:[], steps:[], focus:[],
     view:F.view.slice(), xr:F.x.slice(), los:35, ltg:10, ball:null, spec };
   const map = new Map();
   const put = (p, team) => { if (map.size >= 40) return; map.set(p.id, {id:p.id, label:p.label, team, x:p.x, y:p.y}); };

@@ -69,7 +69,7 @@ const FIELDS = {
     },
     refs:P([["HP","HP",0,-22],["U1","1B",80,58],["U2","2B",-28,150],["U3","3B",-80,58]]),
     ball:"P",
-    coords:"Feet, top-down, home plate at (0,0) with the outfield up the screen. First base (63.6,63.6), second (0,127.3), third (-63.6,63.6), pitcher's rubber (0,60.5). Foul lines run at 45 degrees; the fence is about 330 ft down the lines and 400 ft to center. Team a = batting team (batter B, runners R1-R3), team b = fielders. Set \"refs\": true for umpires."
+    coords:"Feet, top-down, home plate at (0,0) with the outfield up the screen. First base (63.6,63.6), second (0,127.3), third (-63.6,63.6), pitcher's rubber (0,60.5). Foul lines run at 45 degrees; the fence is about 330 ft down the lines and 400 ft to center. Team a = batting team (batter B, runners R1-R3), team b = fielders. Set \"refs\": true for umpires. For a youth game add \"diamond\": 60 and use the 60-ft field: first base (42.4,42.4), second (0,84.9), third (-42.4,42.4), rubber (0,46), fence about 200 ft; presets shrink with it."
   },
   hockey: {
     unit:"feet", r:2.6, lw:0.6, x:[-6,91], view:[95,205], flip:true, yLim:[-3,203], minView:50, surface:"light",
@@ -126,6 +126,26 @@ const FIELDS = {
     coords:"Meters. x runs across from the attack's left touchline (0) to the right (70). y runs along the field: the attack's try line is at y 0... no: team a attacks up the screen toward the try line at y 100 (dead-ball line 110); their own try line is y 0. 22 m lines at 22 and 78, halfway 50, 10 m lines at 40 and 60. Team a = attack (ids are jersey numbers), team b = defense (ids b + number)."
   }
 };
+/* baseball on a 60-ft diamond (youth): a board sets "diamond": 60 and writes real feet on the smaller field.
+   Bases (42.4,42.4) (0,84.9) (-42.4,42.4), rubber at 46 ft, fence about 200 ft. Presets shrink with the bases. */
+FIELDS.baseball.base = 90; FIELDS.baseball.rubber = 60.5; FIELDS.baseball.fence = [330, 70];
+FIELDS.baseball60 = (() => {
+  const B = FIELDS.baseball, k = 60/90;
+  /* outfielders play about 150 ft deep in front of a 200-ft fence */
+  const OF = new Set(["LF","CF","RF"]);
+  const shrink = list => list.map(p => { const f = OF.has(p.id) ? 0.5 : k; return {...p, x: Math.round(p.x*f*10)/10, y: p.id === "P" ? 46 : Math.round(p.y*f*10)/10}; });
+  const each = o => Object.fromEntries(Object.entries(o).map(([n, l]) => [n, shrink(l)]));
+  return {...B, base:60, rubber:46, fence:[200, 12], r:5, lw:0.85, x:[-160,160], view:[-19,112], yLim:[-20,250], minView:68,
+    /* no leadoffs here: runners start on their bases */
+    a: Object.fromEntries(Object.entries(each(B.a)).map(([n, l]) => [n, l.map(p => ({...p, ...({R1:{x:42.4,y:42.4}, R2:{x:0,y:84.9}, R3:{x:-42.4,y:42.4}}[p.id] || {})}))])), b: each(B.b), refs: shrink(B.refs).map(p => p.id === "HP" ? {...p, y:-15} : p),
+    coords:"Feet, top-down, on a 60-ft youth diamond: home plate at (0,0), first base (42.4,42.4), second (0,84.9), third (-42.4,42.4), pitcher's rubber (0,46). Foul lines run at 45 degrees; the fence is about 200 ft away. Team a = batting team (batter B, runners R1-R3), team b = fielders. Set \"refs\": true for umpires."};
+})();
+/* the field a board is drawn on: FIELDS[sport], or a variant the board asks for */
+function fieldFor(sportKey, spec){
+  if (sportKey === "baseball" && spec && Number(spec.diamond) === 60) return FIELDS.baseball60;
+  return FIELDS[sportKey];
+}
+
 FIELDS.rugby.coords = "Meters. x runs across from the attacking team's left touchline (0) to the right (70). Team a attacks up the screen toward the try line at y 100 (dead-ball line at 110); their own try line is y 0. 22 m lines at y 22 and 78, halfway 50, 10 m lines at 40 and 60. Team a = attack (ids are jersey numbers), team b = defense (ids are b + number).";
 
 const KINDS = ["route","run","block","drop","motion","dribble","screen","rush","cut"];

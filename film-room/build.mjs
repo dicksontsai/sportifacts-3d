@@ -16,7 +16,9 @@ export function loadContent() {
   const out = {};
   for (const f of readdirSync(join(here, 'content')).filter(f => f.endsWith('.json')).sort()) {
     const data = JSON.parse(read('content', f));
-    out[f.replace(/\.json$/, '')] = { topics: data.topics };
+    const own = {};
+    for (const k of ['levels', 'tabs', 'levelNotes']) if (Array.isArray(data[k])) own[k] = data[k];
+    out[f.replace(/\.json$/, '')] = { topics: data.topics, ...own };
   }
   return out;
 }

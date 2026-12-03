@@ -74,23 +74,24 @@ function drawBasketball(g){
   circ(g,0,5.25,0.75,{fill:"none",stroke:"#E8590C","stroke-width":0.22});
 }
 function drawBaseball(g, b){
-  const [y0,y1] = b.view;
+  const [y0,y1] = b.view, k = (F.base || 90)/90, rub = F.rubber || 60.5, [fr, fb] = F.fence || [330, 70];
   rectW(g, F.x[0], y0-10, F.x[1], y1+10, {fill:"#234B2C"});
   // outfield fan inside the fence
-  const fence = []; for (let i=0;i<=40;i++){ const a = (45 + 90*i/40)*Math.PI/180; const rr = 330 + 70*Math.sin((i/40)*Math.PI); fence.push([rr*Math.cos(a), rr*Math.sin(a)]); }
+  const fence = []; for (let i=0;i<=40;i++){ const a = (45 + 90*i/40)*Math.PI/180; const rr = fr + fb*Math.sin((i/40)*Math.PI); fence.push([rr*Math.cos(a), rr*Math.sin(a)]); }
   pathW(g, [[0,0], ...fence, [0,0]], {fill:"#2F6B3C"});
-  pathW(g, fence, {fill:"none", stroke:"#8A6A45", "stroke-width":10, "stroke-opacity":0.85});
-  pathW(g, fence, {fill:"none", stroke:"#1B3A22", "stroke-width":2.2});
-  circ(g, 0, 60.5, 95, {fill:"#B98A5A"});
+  pathW(g, fence, {fill:"none", stroke:"#8A6A45", "stroke-width":10*k, "stroke-opacity":0.85});
+  pathW(g, fence, {fill:"none", stroke:"#1B3A22", "stroke-width":2.2*k});
+  circ(g, 0, 60.5*k, 95*k, {fill:"#B98A5A"});
   // infield grass diamond
-  pathW(g, [[0,8],[57,63.6],[0,119],[-57,63.6],[0,8]], {fill:"#2F6B3C"});
-  circ(g, 0, 60.5, 9, {fill:"#B98A5A"}); circ(g, 0, 0, 13, {fill:"#B98A5A"});
-  const L = {stroke:"#FFFFFF","stroke-width":1.1,"stroke-opacity":0.9,fill:"none"};
-  pathW(g, [[0,0],[-233,233]], L); pathW(g, [[0,0],[233,233]], L);
-  rectW(g, -0.6, 60, 0.6, 61, {fill:"#FFFFFF"});
-  [[63.6,63.6],[0,127.3],[-63.6,63.6]].forEach(([x,y]) => { const [sx,sy] = T(x,y); el("rect",{x:sx-1.6,y:sy-1.6,width:3.2,height:3.2,fill:"#FFFFFF",transform:`rotate(45 ${sx} ${sy})`},g); });
-  pathW(g, [[-0.7,0],[0.7,0],[0.7,1],[0,1.7],[-0.7,1],[-0.7,0]].map(([x,y])=>[x*1.2,y*1.2-1]), {fill:"#FFFFFF"});
-  rectW(g, -6.5, -3, -2, 3, L); rectW(g, 2, -3, 6.5, 3, L);
+  pathW(g, [[0,8*k],[57*k,63.6*k],[0,119*k],[-57*k,63.6*k],[0,8*k]], {fill:"#2F6B3C"});
+  circ(g, 0, rub, 9*k, {fill:"#B98A5A"}); circ(g, 0, 0, 13*k, {fill:"#B98A5A"});
+  const L = {stroke:"#FFFFFF","stroke-width":1.1*k,"stroke-opacity":0.9,fill:"none"}, fl = fr/Math.SQRT2;
+  pathW(g, [[0,0],[-fl,fl]], L); pathW(g, [[0,0],[fl,fl]], L);
+  rectW(g, -0.6*k, rub-0.5*k, 0.6*k, rub+0.5*k, {fill:"#FFFFFF"});
+  const bs = 1.6*k;
+  [[63.6,63.6],[0,127.3],[-63.6,63.6]].forEach(([x,y]) => { const [sx,sy] = T(x*k,y*k); el("rect",{x:sx-bs,y:sy-bs,width:2*bs,height:2*bs,fill:"#FFFFFF",transform:`rotate(45 ${sx} ${sy})`},g); });
+  pathW(g, [[-0.7,0],[0.7,0],[0.7,1],[0,1.7],[-0.7,1],[-0.7,0]].map(([x,y])=>[x*1.2*k,(y*1.2-1)*k]), {fill:"#FFFFFF"});
+  rectW(g, -6.5*k, -3*k, -2*k, 3*k, L); rectW(g, 2*k, -3*k, 6.5*k, 3*k, L);
 }
 function drawHockey(g, b){
   const [y0,y1] = b.view;

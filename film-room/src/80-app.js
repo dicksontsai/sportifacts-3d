@@ -121,6 +121,8 @@ function removeSport(key){
   lsSet("filmroom.sports", lsGet("filmroom.sports", []).filter(n => n.toLowerCase() !== sp.name.toLowerCase()));
   SPORTS.splice(SPORTS.indexOf(sp), 1); delete SPORT[key]; renderHome();
 }
+/* a sport's content file may set its own levels of play */
+SPORTS.forEach(s => { const C = CONTENT[s.key]; if (C && Array.isArray(C.levels) && C.levels.length) s.levels = C.levels.slice(); });
 function setSport(k){
   if (state.sport !== k) { state.lens = "Fan"; state.level = null; }
   state.sport = k; state.board = null;
@@ -180,6 +182,9 @@ function renderMine(sp, list){
   });
 }
 function goalsFor(sp){
+  /* a sport's content file may name its own tabs; "basics" is then for brand-new viewers only */
+  const own = CONTENT[sp.key] && Array.isArray(CONTENT[sp.key].tabs) ? CONTENT[sp.key].tabs : null;
+  if (own) return isNewish() ? own : own.filter(g => g.key !== "basics");
   const gs = sp.team ? GOALS_TEAM : GOALS_SOLO;
   if (isNewish()) return gs;
   return gs.map(g => g.key === "basics" ? {...g, title:"Reading the game", text:"What to watch for that most viewers miss."} : g);
