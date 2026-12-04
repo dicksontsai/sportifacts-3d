@@ -443,15 +443,16 @@ function mkPaint(){
     box.appendChild(row);
   }
   const add = $("#mkAdd"); add.innerHTML = "";
-  add.appendChild(mkBtn("Add player", "chip", () => { if (board.players.length >= 40) return; mkEdit(bd => {
+  add.appendChild(mkBtn(Fd.pool ? "Add swimmer" : Fd.holes ? "Add golfer" : "Add player", "chip", () => { if (board.players.length >= 40) return; mkEdit(bd => {
     const team = Maker.team, base = team === "a" ? "A" : team === "b" ? "B" : "R"; let i = 1, id; do { id = base + i++; } while (bd.players.some(p => p.id === id));
     const [x, y] = mkFreeSpot(); bd.players.push({id, label:id, team, x, y}); Maker.sel = {kind:"player", id}; }); }));
   add.appendChild(mkBtn("Add label", "chip", () => { if (board.notes.length >= 10) return; mkEdit(bd => { const [x, y] = mkFreeSpot(); bd.notes.push({x, y, text:"Label"}); Maker.sel = {kind:"note", i:bd.notes.length - 1}; }); }));
   add.appendChild(mkBtn("Add zone", "chip", () => { if (board.zones.length >= 14) return; mkEdit(bd => { const XR = B.xr || F.x, [x, y] = mkClamp([(XR[0] + XR[1]) / 2, (VIEW[0] + VIEW[1]) / 2]);
     bd.zones.push({shape:"rect", x, y, w:r2(Math.max((XR[1] - XR[0]) * 0.22, F.r * 4)), h:r2(Math.max((VIEW[1] - VIEW[0]) * 0.16, F.r * 4)), label:"", team:"a"}); Maker.sel = {kind:"zone", i:bd.zones.length - 1}; }); }));
   const hasBall = !!board.ball || board.steps.some(s => s.ball);
-  add.appendChild(hasBall ? mkBtn("Remove ball", "chip", () => mkEdit(bd => { bd.ball = null; bd.steps.forEach(s => delete s.ball); }))
-    : mkBtn("Add ball", "chip", () => mkEdit(bd => { const [x, y] = mkFreeSpot(); bd.ball = {x, y}; Maker.step = 0; })));
+  /* (a pool has no ball to add; one that a lesson put there can still be taken away) */
+  if (hasBall) add.appendChild(mkBtn("Remove ball", "chip", () => mkEdit(bd => { bd.ball = null; bd.steps.forEach(s => delete s.ball); })));
+  else if (!Fd.pool) add.appendChild(mkBtn("Add ball", "chip", () => mkEdit(bd => { const [x, y] = mkFreeSpot(); bd.ball = {x, y}; Maker.step = 0; })));
   if (state.lib === "lineups") mkPaintSetup();
   $("#mkUndo").disabled = !Maker.hist.length;
   tlRender();
