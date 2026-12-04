@@ -1,12 +1,13 @@
 /* ================= The lesson maker ================= */
-/* A viewer builds a lesson of their own on the same board the starter lessons play on: drag players to where they start, add steps,
-   drag a player to draw their move, pass the ball, caption each step and write the words. It is kept in this browser as they go
-   (84-made.js), plays back through the ordinary lesson screen, and can be handed to someone else as a code.
-   The maker is the screen "make": the lesson screen with this panel in place of the words. The board shows the end of the step being
-   edited, so a drag always says "this is where they end up". */
-const Maker = {on:false, it:null, step:0, sel:null, hist:[], drag:null, dirty:false, saveT:0, team:"a", layer:null, hs:[], hitR:1, drawn:false, playing:false};
+/* The board is a clipboard: any play drawn from above can be changed on it. Drag players to where they start, add steps, drag a
+   player to draw their move, pass the ball, caption each step and write the words. A starter lesson arrives as a copy that is
+   only kept once the viewer saves it; a play of the viewer's own is kept in this browser as they go (84-made.js) and can be
+   handed to someone else as a file or a code. Paused, the board shows the end of the step that is open, so a drag always says
+   "this is where they end up"; the timeline under the board (86-timeline.js) opens a step, stretches it and scrubs through. */
+const Maker = {on:false, it:null, kept:false, step:0, sel:null, hist:[], drag:null, dirty:false, saveT:0, team:"a", layer:null, hs:[], hitR:1, drawn:false, playing:false};
 const MK_STEPS = 6, MK_DURS = [1, 1.5, 2.2, 3, 4, 5, 6];
 const MK_KINDS = {route:"Run or route", run:"Carry or sprint (heavy line)", block:"Block or screen", drop:"Drop back or shift (dashed)", dribble:"Dribble (zigzag)"};
+const MK_LINES = {football:"Hash marks", basketball:"Court lines", hockey:"Rink lines", swimming:"Pool"};
 const MK_FIELDS = {
   soccer:{key:"pitch", label:"Pitch", opts:[["", "Full size"], ["9v9", "9 a side"], ["7v7", "7 a side"]]},
   baseball:{key:"diamond", label:"Diamond", opts:[["", "90 ft bases"], ["60", "60 ft bases"]]},
@@ -14,55 +15,33 @@ const MK_FIELDS = {
   golf:{key:"hole", label:"Hole", opts:[["", "Par 4"], ["dogleg_left", "Par 4, bends left"], ["par5", "Par 5"], ["par3", "Par 3"]]}
 };
 
-$("#makerPane").innerHTML = `
-<div class="mk-scroll" id="mkScroll">
-  <input type="text" class="mk-title" id="mkTitle" maxlength="60" placeholder="Name your lesson" aria-label="Lesson title">
-  <div class="mk-steps" id="mkSteps" role="group" aria-label="The steps of your lesson"></div>
-  <p class="mk-hint" id="mkHint"></p>
-  <div class="mk-box" id="mkSel" hidden></div>
-  <div class="mk-box" id="mkStepBox" hidden></div>
-  <div class="mk-row" id="mkAdd"></div>
-  <details class="mk-sec" id="mkSetup"><summary>The field and the line-ups</summary><div class="mk-setup" id="mkSetupBody"></div></details>
-  <section class="mk-sec">
-    <h3>The words</h3>
-    <input type="text" id="mkDesc" maxlength="100" placeholder="One line about it, for your list" aria-label="One line about it">
-    <textarea id="mkText" rows="7" maxlength="4000" placeholder="Explain what happens and why. Write a player's tag in double square brackets, like [[QB]], and readers can tap it to find that player." aria-label="The words of your lesson"></textarea>
-  </section>
-  <section class="mk-sec">
-    <h3>Share or remove</h3>
-    <div class="mk-row"><button type="button" class="mk-btn" id="mkCode">Copy the lesson code</button><button type="button" class="mk-btn" id="mkRemove">Remove this lesson</button></div>
-    <textarea id="mkCodeBox" rows="3" readonly hidden aria-label="Lesson code"></textarea>
-    <p class="mk-note" id="mkCodeNote" hidden></p>
-    <div class="mk-row" id="mkSure" hidden><span>Remove it for good?</span><button type="button" class="mk-btn danger" id="mkSureYes">Yes, remove</button><button type="button" class="mk-btn" id="mkSureNo">Keep it</button></div>
-  </section>
-</div>
-<div class="mk-foot"><button type="button" class="mk-btn" id="mkUndo" disabled>Undo</button><span class="hint" id="mkSaved" aria-live="polite"></span><span class="grow"></span><button type="button" class="mk-go" id="mkWatch">Watch it</button></div>`;
-
 /* ----- in and out ----- */
 function newLesson(sport, level){
   const sp = SPORT[sport], lv = sp.levels.includes(level) ? level : sp.levels[sp.levels.length - 1];
   return {id:newId(), sport, level:lv, title:"", desc:"", text:"", board:seedBoard(sport, lv), at:Date.now()};
 }
-function openMaker(entry){
+/* a play goes on the board. kept: it is one of the viewer's own, so every change is saved as it is made */
+function openMaker(entry, kept){
   if (!entry || !canMake(entry.sport)) return;
-  dropThumbJobs();
   if (state.sport !== entry.sport) setSport(entry.sport);
-  state.level = entry.level; state.goal = "mine"; state.tabs[entry.sport] = "mine"; state.made = null;
-  Object.assign(Maker, {it:entry, step:0, sel:null, hist:[], dirty:false, drawn:false, playing:false});
-  show("make");
+  if (state.screen !== "board") show("board");
+  mkLeave(); giveBack(true);
+  state.level = entry.level;
+  if (!state.cur || kept) state.cur = {from:null, title:entry.title, text:entry.text, sources:entry.sources, tag:""};
+  Object.assign(Maker, {it:entry, kept:!!kept, step:0, sel:null, hist:[], dirty:false, drawn:false, playing:false});
+  mkMode(true);
   $("#mkTitle").value = entry.title; $("#mkDesc").value = entry.desc; $("#mkText").value = entry.text;
   $("#mkSaved").textContent = "";
-  $("#mkCodeBox").hidden = true; $("#mkCodeNote").hidden = true; $("#mkSure").hidden = true;
-  $("#mkSetup").open = !entry.board.steps.length;
-  $("#mkScroll").scrollTop = 0;
   mkRender(); mkPaint();
 }
-/* show() calls these: mkMode whenever the screen changes, mkLeave when the viewer leaves the maker for good */
+/* on: the play on the board can be changed, so the tools and handles are out */
 function mkMode(on){
   Maker.on = !!(on && Maker.it);
-  $(".lesson").classList.toggle("making", Maker.on); $("#makerPane").hidden = !Maker.on;
+  $("#tl").classList.toggle("editing", Maker.on);
+  $("#saveBtn").disabled = $("#exportBtn").disabled = !Maker.on;
   boardEl.classList.toggle("editing", Maker.on);
-  mkCopyBtn();
+  if (!Maker.on) { $("#mkAdd").innerHTML = ""; $("#mkHint").textContent = ""; $("#mkSel").hidden = true; $("#mkStepBox").hidden = true; $("#mkUndo").hidden = true; $("#mkSaved").textContent = ""; }
+  else $("#mkUndo").hidden = false;
 }
 function mkLeave(){
   if (!Maker.it) return;
@@ -70,18 +49,25 @@ function mkLeave(){
   mkDragEnd();
   if (Maker.layer) { Maker.layer.remove(); Maker.layer = null; }
   boardEl.classList.remove("editing", "mk-start", "mk-off", "mk-play");
-  Maker.it = null; Maker.on = false; Maker.drawn = false;
+  Maker.it = null; Maker.kept = false; Maker.drawn = false;
+  mkMode(false);
 }
 
 /* ----- keeping it ----- */
-function mkTouch(){ Maker.dirty = true; clearTimeout(Maker.saveT); Maker.saveT = setTimeout(mkSaveNow, 400); }
+function mkTouch(){
+  Maker.dirty = true; clearTimeout(Maker.saveT); Maker.saveT = setTimeout(mkSaveNow, 400);
+  if (!Maker.kept) $("#mkSaved").textContent = "Changed. Press Save to keep your version under My plays.";
+}
 function mkSaveNow(){
   clearTimeout(Maker.saveT); Maker.saveT = 0;
   const it = Maker.it; if (!it || !Maker.dirty) return;
-  it.at = Date.now(); it.board.title = it.title;
+  it.board.title = it.title;
+  /* a starter lesson that was changed is the viewer's to keep or not: Save (in the ribbon) keeps it */
+  if (!Maker.kept) { $("#mkSaved").textContent = "Changed. Press Save to keep your version under My plays."; return; }
+  it.at = Date.now();
   const ok = saveMade(JSON.parse(JSON.stringify(it)));
   Maker.dirty = !ok;
-  $("#mkSaved").textContent = ok ? "Saved in this browser" : "This browser would not save it. Copy the lesson code to keep it.";
+  $("#mkSaved").textContent = ok ? "Saved in this browser" : "This browser would not save it. Export it to keep it.";
 }
 /* one change to the board: remembered for Undo, drawn, saved */
 function mkEdit(fn){
@@ -119,7 +105,6 @@ function mkSnap(){ Maker.hold = true; clock.pause(); clock.seek(mkTime()); Maker
 function mkGoStep(k){ Maker.step = k; boardEl.classList.toggle("mk-start", k === 0); mkSnap(); mkPaint(); }
 /* the playback bar still works here. While it plays the handles step aside; where it stops is the step being edited. */
 clock.on(() => {
-  mkCopyBtn();
   if (!Maker.on || !V || Maker.drag || Maker.hold) return;
   if (clock.running) { if (!Maker.playing) { Maker.playing = true; boardEl.classList.add("mk-play"); } return; }
   Maker.playing = false; boardEl.classList.remove("mk-play");
@@ -338,7 +323,14 @@ function mkPaintSel(){
     if (st) {
       if (mv) { const kinds = Fd.pool ? {route:"Swim", drop:"Underwater (dashed)"} : Fd.holes ? {route:"Walk"} : MK_KINDS, opts = Object.entries(kinds); if (!kinds[mv.kind]) opts.push([mv.kind, mv.kind[0].toUpperCase() + mv.kind.slice(1)]);
         row(mkField("Their line", mkSelect(opts, mv.kind, v => mkEdit(bd => { const m2 = mkStepOf(bd).moves.find(q => q.id === sel.id); if (m2) m2.kind = v; }))),
-          mkBtn("Erase this move", "mk-btn", () => mkEdit(bd => { const s2 = mkStepOf(bd); s2.moves = s2.moves.filter(q => q.id !== sel.id); }))); }
+          mkBtn("Erase this move", "mk-btn", () => mkEdit(bd => { const s2 = mkStepOf(bd); s2.moves = s2.moves.filter(q => q.id !== sel.id); })));
+        /* when in the step they set off and arrive: the same thing as dragging the ends of their bar on the timeline */
+        const d0 = clamp(num(mv.delay, 0), 0, 0.8), e0 = clamp(num(mv.end, 1), d0 + 0.15, 1), sec = f => `${+(f * st.dur).toFixed(1)} s`;
+        const offs = [0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8].filter(f => f <= e0 - 0.15 + 1e-6), ends = [1, 0.9, 0.8, 0.7, 0.6, 0.5, 0.4, 0.3, 0.2].filter(f => f >= d0 + 0.15 - 1e-6);
+        if (!offs.includes(d0)) offs.push(d0); if (!ends.includes(e0)) ends.push(e0);
+        const setT = (key, v) => mkEdit(bd => { const m2 = mkStepOf(bd).moves.find(q => q.id === sel.id); if (!m2) return; const f = +v; if (key === "delay") { if (f > 0) m2.delay = f; else delete m2.delay; } else if (f < 1) m2.end = f; else delete m2.end; });
+        row(mkField("Sets off", mkSelect(offs.sort((x, y) => x - y).map(f => [String(f), f ? sec(f) + " in" : "As the step starts"]), String(d0), v => setT("delay", v))),
+          mkField("Arrives", mkSelect(ends.sort((x, y) => y - x).map(f => [String(f), f < 1 ? sec(1 - f) + " early" : "As the step ends"]), String(e0), v => setT("end", v)))); }
       else { const n = document.createElement("p"); n.className = "mk-note"; n.textContent = `Drag ${p.label}, or use the arrows, to draw where they go in step ${k}.`; box.appendChild(n); }
     }
     const acts = [];
@@ -363,12 +355,33 @@ function mkPaintSel(){
     row(...(z.pts ? [] : [mkNudgePad()]), mkBtn("Remove this zone", "mk-btn", () => mkEdit(bd => { bd.zones.splice(sel.i, 1); Maker.sel = null; })));
   }
 }
+/* the picture is drawn in around everything on the board, with room to move */
+function mkFitView(bd, Fd){
+  const xs = [], ys = [], take = q => { xs.push(q[0]); ys.push(q[1]); };
+  bd.players.forEach(p => take([p.x, p.y])); bd.steps.forEach(s => { s.moves.forEach(m => m.path.forEach(take)); if (s.ball && s.ball.x != null) take([s.ball.x, s.ball.y]); });
+  if (bd.ball && bd.ball.x != null) take([bd.ball.x, bd.ball.y]);
+  if (!ys.length) return;
+  let lo = Math.min(...ys) - Fd.r * 4, hi = Math.max(...ys) + Fd.r * 4; const need = Math.max(Fd.minView, (hi - lo));
+  if (hi - lo < need) { const mid = (lo + hi) / 2; lo = mid - need / 2; hi = mid + need / 2; }
+  bd.view = [r2(Math.max(lo, Fd.yLim[0] - 4)), r2(Math.min(hi, Fd.yLim[1] + 4))];
+  if (Fd.xCenter) bd.cx = r2((Math.min(...xs) + Math.max(...xs)) / 2);
+}
+const mkPresetName = n => { const t = n.replace(/_/g, " ").replace(/\b(\d)(\d)(\d)(\d)?\b/, (x, a, b, c, d) => [a, b, c, d].filter(Boolean).join("-")); return t[0].toUpperCase() + t.slice(1); };
+/* is this side standing exactly in that line-up? */
+function teamIs(board, sport, team, name){
+  const Fd = fieldFor(sport, board), list = team === "a" ? Fd.a[name] : presetB(Fd, name, board.players.filter(p => p.team === "a"));
+  if (!Array.isArray(list)) return false;
+  const mine = board.players.filter(p => p.team === team);
+  return mine.length === list.length && list.every(q => { const p = mine.find(x => x.id === q.id); return p && Math.abs(p.x - q.x) < 0.02 && Math.abs(p.y - q.y) < 0.02; });
+}
 function mkPaintSetup(){
   const body = $("#mkSetupBody"), it = Maker.it, board = it.board, sp = SPORT[it.sport], Fd = fieldFor(it.sport, board); body.innerHTML = "";
   const row = (...nodes) => { const r = document.createElement("div"); r.className = "mk-row"; r.append(...nodes); body.appendChild(r); };
-  const top = [mkField("Level", mkSelect(sp.levels.map(l => [l, l]), it.level, v => { it.level = v; state.level = v; state.levels[sp.key] = v; savePrefs();
-    /* the lines on the field follow the level. So does the pool: with nothing drawn yet, the swimmers move to the new pool's blocks */
-    mkEdit(bd => { if (Fd.pool && !bd.steps.length) bd.players = seedBoard(it.sport, v).players; }); mkTouch(); }))];
+  const top = [];
+  /* hash marks, the lane and the arc, the trapezoid and the pool differ by level of play: there the field can be drawn either way */
+  if (MK_LINES[it.sport]) top.push(mkField(MK_LINES[it.sport], mkSelect(sp.levels.map(l => [l, l]), it.level, v => { it.level = v; state.level = v;
+    /* with nothing drawn yet, the swimmers move to the new pool's blocks */
+    mkEdit(bd => { if (Fd.pool && !bd.steps.length) bd.players = seedBoard(it.sport, v).players; }); mkTouch(); })));
   const fo = MK_FIELDS[it.sport];
   if (fo) top.push(mkField(fo.label, mkSelect(fo.opts, board[fo.key] == null ? "" : String(board[fo.key]), v => mkEdit(bd => {
     const was = fieldFor(it.sport, bd);
@@ -378,11 +391,16 @@ function mkPaintSetup(){
     if (it.sport === "baseball") scaleBoard(bd, now.base / was.base, now.base / was.base);
     if (it.sport === "golf") delete bd.view;
   }))));
-  row(...top);
+  if (top.length) row(...top);
   const teams = [];
   ["a", "b"].forEach(team => { const names = teamPresets(board, it.sport, team); if (!names.length) return;
-    teams.push(mkField(mkSide(Fd, team), mkSelect([["", "Change the line-up…"], ...names.map(n => [n, n.replace(/_/g, " ")]), ["-", "Clear this side"]], "", v => { if (v) mkEdit(bd => { setTeam(bd, it.sport, team, v === "-" ? null : v); if (!bd.ball && Fd.ball && bd.players.some(p => p.id === Fd.ball) && !bd.steps.some(s => s.ball)) bd.ball = {holder:Fd.ball}; Maker.sel = null; }); }))); });
-  if (teams.length) row(...teams);
+    /* the line-up a side stands in now is lit; one that was changed by hand lights none */
+    const now = names.find(n => teamIs(board, it.sport, team, n)) || "";
+    const f = mkField(mkSide(Fd, team), mkChips([...names.map(n => [n, mkPresetName(n)]), ["-", "None"]], board.players.some(p => p.team === team) ? now : "-", v => mkEdit(bd => {
+      setTeam(bd, it.sport, team, v === "-" ? null : v);
+      if (!bd.ball && Fd.ball && bd.players.some(p => p.id === Fd.ball) && !bd.steps.some(s => s.ball)) bd.ball = {holder:Fd.ball}; Maker.sel = null; })));
+    f.classList.add("wide"); teams.push(f); });
+  teams.forEach(t => row(t));
   const extra = [];
   if (Fd.refs) { const on = board.players.some(p => p.team === "ref"); extra.push(mkBtn(on ? "Take the officials off" : "Add the officials", "mk-btn", () => mkEdit(bd => { setTeam(bd, it.sport, "ref", on ? null : "refs"); Maker.sel = null; }))); }
   if (!Fd.fixedView && !Fd.pool) {
@@ -391,14 +409,7 @@ function mkPaintSetup(){
     extra.push(mkField("Picture", mkChips(pic, !board.view ? "std" : "", v => mkEdit(bd => {
       if (v === "std") { delete bd.view; delete bd.cx; return; }
       if (v === "all") { bd.view = [Fd.yLim[0], Fd.yLim[1]]; return; }
-      const xs = [], ys = [], take = q => { xs.push(q[0]); ys.push(q[1]); };
-      bd.players.forEach(p => take([p.x, p.y])); bd.steps.forEach(s => { s.moves.forEach(m => m.path.forEach(take)); if (s.ball && s.ball.x != null) take([s.ball.x, s.ball.y]); });
-      if (bd.ball && bd.ball.x != null) take([bd.ball.x, bd.ball.y]);
-      if (!ys.length) return;
-      let lo = Math.min(...ys) - Fd.r * 4, hi = Math.max(...ys) + Fd.r * 4; const need = Math.max(Fd.minView, (hi - lo));
-      if (hi - lo < need) { const mid = (lo + hi) / 2; lo = mid - need / 2; hi = mid + need / 2; }
-      bd.view = [r2(Math.max(lo, Fd.yLim[0] - 4)), r2(Math.min(hi, Fd.yLim[1] + 4))];
-      if (Fd.xCenter) bd.cx = r2((Math.min(...xs) + Math.max(...xs)) / 2);
+      mkFitView(bd, Fd);
     }))));
   }
   if (extra.length) row(...extra);
@@ -406,10 +417,6 @@ function mkPaintSetup(){
 function mkPaint(){
   const it = Maker.it; if (!it) return;
   const board = it.board, n = board.steps.length, k = Maker.step, Fd = fieldFor(it.sport, board);
-  const strip = $("#mkSteps"); strip.innerHTML = "";
-  const chip = (text, i) => { const b = mkBtn(text, "mk-chip", () => mkGoStep(i)); b.setAttribute("aria-pressed", String(i === k)); strip.appendChild(b); };
-  chip("Start", 0); board.steps.forEach((s, i) => chip(`Step ${i + 1}`, i + 1));
-  if (n < MK_STEPS) strip.appendChild(mkBtn(n ? "Add a step" : "Add the first step", "mk-chip add" + (n ? "" : " first"), () => { mkEdit(bd => { bd.steps.push({caption:"", dur:2.2, moves:[]}); Maker.step = bd.steps.length; }); }));
   const who = Fd.pool ? "a swimmer" : Fd.holes ? "the golfer" : "a player", ballTip = Fd.pool ? "" : Fd.holes ? " Drag the ball to where the shot finishes." : " To pass, pick the player who gets the ball.";
   $("#mkHint").textContent = !k ? `This is the picture before anything moves. Drag ${Fd.pool ? "swimmers" : Fd.holes ? "the golfer" : "players"} to where they start.${n ? "" : " Then add the first step and drag again to draw the moves."}`
     : `Step ${k}: drag ${who} to where they get to and the line is drawn for you.${ballTip}`;
@@ -436,101 +443,66 @@ function mkPaint(){
     box.appendChild(row);
   }
   const add = $("#mkAdd"); add.innerHTML = "";
-  add.appendChild(mkBtn("Add a player", "mk-btn", () => { if (board.players.length >= 40) return; mkEdit(bd => {
+  add.appendChild(mkBtn("Add player", "chip", () => { if (board.players.length >= 40) return; mkEdit(bd => {
     const team = Maker.team, base = team === "a" ? "A" : team === "b" ? "B" : "R"; let i = 1, id; do { id = base + i++; } while (bd.players.some(p => p.id === id));
     const [x, y] = mkFreeSpot(); bd.players.push({id, label:id, team, x, y}); Maker.sel = {kind:"player", id}; }); }));
-  add.appendChild(mkBtn("Add a label", "mk-btn", () => { if (board.notes.length >= 10) return; mkEdit(bd => { const [x, y] = mkFreeSpot(); bd.notes.push({x, y, text:"Label"}); Maker.sel = {kind:"note", i:bd.notes.length - 1}; }); }));
-  add.appendChild(mkBtn("Add a zone", "mk-btn", () => { if (board.zones.length >= 14) return; mkEdit(bd => { const XR = B.xr || F.x, [x, y] = mkClamp([(XR[0] + XR[1]) / 2, (VIEW[0] + VIEW[1]) / 2]);
+  add.appendChild(mkBtn("Add label", "chip", () => { if (board.notes.length >= 10) return; mkEdit(bd => { const [x, y] = mkFreeSpot(); bd.notes.push({x, y, text:"Label"}); Maker.sel = {kind:"note", i:bd.notes.length - 1}; }); }));
+  add.appendChild(mkBtn("Add zone", "chip", () => { if (board.zones.length >= 14) return; mkEdit(bd => { const XR = B.xr || F.x, [x, y] = mkClamp([(XR[0] + XR[1]) / 2, (VIEW[0] + VIEW[1]) / 2]);
     bd.zones.push({shape:"rect", x, y, w:r2(Math.max((XR[1] - XR[0]) * 0.22, F.r * 4)), h:r2(Math.max((VIEW[1] - VIEW[0]) * 0.16, F.r * 4)), label:"", team:"a"}); Maker.sel = {kind:"zone", i:bd.zones.length - 1}; }); }));
   const hasBall = !!board.ball || board.steps.some(s => s.ball);
-  add.appendChild(hasBall ? mkBtn("Take the ball away", "mk-btn", () => mkEdit(bd => { bd.ball = null; bd.steps.forEach(s => delete s.ball); }))
-    : mkBtn("Add a ball", "mk-btn", () => mkEdit(bd => { const [x, y] = mkFreeSpot(); bd.ball = {x, y}; Maker.step = 0; })));
-  mkPaintSetup();
+  add.appendChild(hasBall ? mkBtn("Remove ball", "chip", () => mkEdit(bd => { bd.ball = null; bd.steps.forEach(s => delete s.ball); }))
+    : mkBtn("Add ball", "chip", () => mkEdit(bd => { const [x, y] = mkFreeSpot(); bd.ball = {x, y}; Maker.step = 0; })));
+  if (state.lib === "lineups") mkPaintSetup();
   $("#mkUndo").disabled = !Maker.hist.length;
+  tlRender();
 }
 $("#mkUndo").addEventListener("click", mkUndo);
-$("#mkTitle").addEventListener("input", () => { const it = Maker.it; if (!it) return; it.title = $("#mkTitle").value.replace(/\s+/g, " ").trim().slice(0, 60); $("#visualTitle").textContent = it.title || "Your lesson"; mkTouch(); });
+$("#mkTitle").addEventListener("input", () => { const it = Maker.it; if (!it) return; it.title = $("#mkTitle").value.replace(/\s+/g, " ").trim().slice(0, 60); $("#visualTitle").textContent = it.title || "Your play"; svg.setAttribute("aria-label", it.title || "Your play"); renderCrumbs(); mkTouch(); });
 $("#mkDesc").addEventListener("input", () => { const it = Maker.it; if (!it) return; it.desc = $("#mkDesc").value.replace(/\s+/g, " ").trim().slice(0, 100); mkTouch(); });
 $("#mkText").addEventListener("input", () => { const it = Maker.it; if (!it) return; it.text = $("#mkText").value.slice(0, 4000); mkTouch(); });
-$("#mkWatch").addEventListener("click", () => { const it = Maker.it; if (!it) return; Maker.dirty = true; mkSaveNow(); openMade(JSON.parse(JSON.stringify(it))); });
-$("#mkRemove").addEventListener("click", () => { $("#mkSure").hidden = false; $("#mkSureNo").focus(); });
-$("#mkSureNo").addEventListener("click", () => { $("#mkSure").hidden = true; });
-$("#mkSureYes").addEventListener("click", () => { const it = Maker.it; if (!it) return; clearTimeout(Maker.saveT); Maker.dirty = false; removeMade(it.id); show("sport"); });
-$("#mkCode").addEventListener("click", async () => {
-  const it = Maker.it; if (!it) return; it.board.title = it.title;
-  const code = lessonCode(it), box = $("#mkCodeBox"), note = $("#mkCodeNote"); box.value = code; box.hidden = false; note.hidden = false;
-  let ok = false; try { await navigator.clipboard.writeText(code); ok = true; } catch (e) {}
-  if (!ok) { box.focus({preventScroll:true}); box.select(); }
-  note.textContent = (ok ? "Copied. " : "Copy the text above. ") + "Whoever gets it opens My lessons for this sport, chooses Add a lesson from a code and pastes it in.";
-});
-
-/* ----- a made lesson, played back like any other ----- */
+/* ----- one of the viewer's own plays goes back on the board ----- */
 function openMade(m){
-  if (state.sport !== m.sport) setSport(m.sport);
-  const sp = SPORT[m.sport]; if (sp.levels.includes(m.level)) state.level = m.level;
-  state.goal = "mine"; state.tabs[m.sport] = "mine";
-  startLesson(m.title || "Untitled lesson"); state.made = m.id;
-  { const s = document.createElement("span"); s.textContent = "Made by you"; $("#lessonLens").prepend(s); }
-  const body = $("#lessonBody"); body.innerHTML = m.text.trim() ? md(m.text) : "";
-  const p = document.createElement("p"); p.className = "note"; p.append(m.text.trim() ? "You made this lesson. " : "No words yet. ");
-  const eb = mkBtn(m.text.trim() ? "Edit it" : "Add them", "mk-link", () => mkEditMade(m.id)); p.appendChild(eb); body.appendChild(p);
-  const board = m.board.players.length ? buildAny(m.board, m.level) : null;
-  if (board) { state.board = board; renderVisual(board); autoPlay(board, 500); } else showEmptyVisual("", false, true);
-  state.text = m.text;
-  mkCopyBtn();
+  const it = madeClean(m); if (!it) return;
+  closeIo(); closePlay();
+  openMaker(it, true);
+  renderCrumbs(); renderLib(); autoPlay();
+  if (innerWidth < 900) $(".film").scrollIntoView({behavior: reduceMotion ? "auto" : "smooth", block:"start"});
 }
-function mkEditMade(id){ const m = madeAll().find(x => x.id === id); if (m) openMaker(madeClean(m)); }
-/* any lesson with a board from above can be opened as a copy to change: the board on screen and the words beside it */
-function mkCopyBtn(){
-  const btn = $("#copyBtn"), ok = state.screen === "lesson" && !!V && V.kind === "field" && canMake(state.sport);
-  btn.hidden = !ok; btn.textContent = state.made ? "Edit" : "Edit a copy";
+/* a new play: the sport's usual line-ups, nothing drawn yet */
+function newPlay(){
+  const it = newLesson(state.sport, topLevel(SPORT[state.sport])), Fd = fieldFor(it.sport, it.board);
+  if (!Fd.fixedView && !Fd.pool) mkFitView(it.board, Fd);
+  closeIo(); closePlay(); openMaker(it, true); renderCrumbs(); setLib("lineups");
 }
-$("#copyBtn").addEventListener("click", () => {
-  if (state.made) return mkEditMade(state.made);
-  const b = state.board; if (!b || b.visual !== "field" || !canMake(state.sport)) return;
-  const copy = madeClean({sport:state.sport, level:state.level, title:$("#lessonTitle").textContent, desc:"", text:(state.text || "").trim(), board:b.spec});
-  if (copy) { openMaker(copy); $("#mkSaved").textContent = "A copy to change. It is saved as yours once you change something."; }
-});
 
-/* ----- the ways in: the list of your own lessons, the sport page, the hub ----- */
+/* ----- the viewer's own plays for this sport ----- */
 function mkList(sp, list){
-  if (!canMake(sp.key)) return 0;
   const made = madeFor(sp);
   const top = document.createElement("div"); top.className = "mk-listtop";
-  const form = document.createElement("form"); form.className = "mk-import"; form.hidden = true; form.autocomplete = "off";
-  form.innerHTML = `<textarea rows="3" placeholder="Paste a lesson code here" aria-label="Lesson code"></textarea><div class="mk-row"><button type="submit" class="mk-go">Add it</button><button type="button" class="mk-btn">Cancel</button><span class="err" aria-live="polite"></span></div>`;
-  const open = mkBtn("Add a lesson from a code", "mk-btn", () => { form.hidden = false; open.hidden = true; form.querySelector("textarea").focus(); });
-  form.querySelector(".mk-btn").addEventListener("click", () => { form.hidden = true; open.hidden = false; });
-  form.addEventListener("submit", e => { e.preventDefault(); const m = readLessonCode(form.querySelector("textarea").value);
-    if (!m) { form.querySelector(".err").textContent = "That is not a lesson code. Copy the whole code and paste it again."; return; }
-    saveMade(m); openMade(m); });
-  top.append(mkBtn("Make a lesson", "mk-go", () => openMaker(newLesson(sp.key, state.level))), open);
-  list.append(top, form);
-  if (!made.length) { const p = document.createElement("p"); p.className = "note"; p.textContent = "Lessons you make are kept here, in this browser."; list.appendChild(p); return 0; }
+  top.append(mkBtn("New play", "mk-go", newPlay), mkBtn("Open a file or a code", "mk-btn", () => openIo("open")));
+  list.append(top);
+  if (!made.length) { const p = document.createElement("p"); p.className = "note"; p.textContent = "Plays you save are kept here, in this browser. Change any lesson and press Save, or start a new play."; list.appendChild(p); return 0; }
   made.forEach(m => {
-    const row = topicRow(m.title || "Untitled lesson", m.desc, () => openMade(m));
-    if (m.board.players && m.board.players.length) wantThumb(row.art, "made:" + m.id + ":" + m.at, sp.key, {...m.board, lines:linesFor(m.level)}, th => row.meta.textContent = [m.level, lengthText(th)].filter(Boolean).join(" · "));
-    else { row.b.classList.add("plain"); row.meta.textContent = m.level; }
+    const row = topicRow(m.title || "Untitled play", "", () => openMade(m));
+    if (Maker.on && Maker.kept && Maker.it.id === m.id) row.b.classList.add("on");
+    if (m.board.players && m.board.players.length) wantThumb(row.art, "made:" + m.id + ":" + m.at, sp.key, {...m.board, lines:linesFor(m.level)}, th => row.meta.textContent = lengthText(th));
+    else row.b.classList.add("plain");
     const wrap = document.createElement("div"); wrap.className = "topic-wrap made"; wrap.appendChild(row.b);
-    const name = m.title || "Untitled lesson";
-    const ed = mkBtn("Edit", "topic-edit", () => openMaker(madeClean(m))); ed.setAttribute("aria-label", `Edit “${name}”`);
-    const x = mkBtn("×", "topic-x", () => { if (x.dataset.sure) { removeMade(m.id); renderSport(); return; } x.dataset.sure = "1"; x.textContent = "Remove?"; x.classList.add("sure"); setTimeout(() => { delete x.dataset.sure; x.textContent = "×"; x.classList.remove("sure"); }, 3500); });
+    const name = m.title || "Untitled play";
+    const x = mkBtn("×", "topic-x", () => {
+      if (!x.dataset.sure) { x.dataset.sure = "1"; x.textContent = "Remove?"; x.classList.add("sure"); setTimeout(() => { delete x.dataset.sure; x.textContent = "×"; x.classList.remove("sure"); }, 3500); return; }
+      /* the play on the board stays there, as a copy that is no longer kept */
+      if (Maker.on && Maker.it.id === m.id) { clearTimeout(Maker.saveT); Maker.kept = false; Maker.dirty = false; $("#mkSaved").textContent = "Removed from My plays. Press Save to keep it again."; }
+      removeMade(m.id); renderLib();
+    });
     x.setAttribute("aria-label", `Remove “${name}”`); x.title = "Remove";
-    const acts = document.createElement("div"); acts.className = "made-acts"; acts.append(ed, x); wrap.appendChild(acts); list.appendChild(wrap);
+    const acts = document.createElement("div"); acts.className = "made-acts"; acts.append(x); wrap.appendChild(acts); list.appendChild(wrap);
   });
   return made.length;
 }
-$("#makeOpen").addEventListener("click", () => openMaker(newLesson(state.sport, state.level)));
-$("#ownMake").addEventListener("click", () => {
-  const sel = $("#makeSport"), cur = sel.value || state.sport || "football"; sel.innerHTML = "";
-  SPORTS.filter(sp => canMake(sp.key)).forEach(sp => { const o = document.createElement("option"); o.value = sp.key; o.textContent = sp.name; o.selected = sp.key === cur; sel.appendChild(o); });
-  $("#makeForm").hidden = false; $("#ownMake").setAttribute("aria-expanded", "true");
-  $("#makeForm").scrollIntoView({behavior: reduceMotion ? "auto" : "smooth", block:"nearest"});
-});
-$("#makeForm").addEventListener("submit", e => { e.preventDefault(); const k = $("#makeSport").value; if (!canMake(k)) return; setSport(k); openMaker(newLesson(k, state.level)); });
 
 /* for the dev tools and tests */
-window.__filmroomMaker = {Maker, openMaker, newLesson, openMade, madeAll, madeClean, saveMade, lessonCode, readLessonCode, explicitBoard, canMake,
+window.__filmroomMaker = {Maker, openMaker, newLesson, newPlay, openMade, madeAll, madeClean, saveMade, lessonCode, readLessonCode, explicitBoard, canMake,
   /* where a player stands on the screen at the step being edited, and the same for the ball */
   spot:id => { const at = mkAt(id); if (!at) return null; const m = svg.getScreenCTM(), [x, y] = T(at[0], at[1]), p = new DOMPoint(x, y).matrixTransform(m); return [p.x, p.y]; },
   toScreen:(wx, wy) => { const m = svg.getScreenCTM(), [x, y] = T(wx, wy), p = new DOMPoint(x, y).matrixTransform(m); return [p.x, p.y]; }};

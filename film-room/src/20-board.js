@@ -110,7 +110,7 @@ function buildBoard(spec, sportKey){
         path = tPath(tr.get(id), wp).map(([x,y]) => [cx(x), cy(y)]); tr.set(id, wp[wp.length-1]);
       } else path = raw.map(pt => [cx(num(pt[0],0)), cy(num(pt[1],0))]);
       if (!path.length) return;
-      st.moves.push({id:String(m.id), path, kind: KINDS.includes(m.kind) ? m.kind : "route", delay:clamp(num(m.delay,0),0,0.8)});
+      { const delay = clamp(num(m.delay,0),0,0.8); st.moves.push({id:String(m.id), path, kind: KINDS.includes(m.kind) ? m.kind : "route", delay, end:clamp(num(m.end,1), delay + 0.15, 1)}); }
     });
     if (s.ball && typeof s.ball === "object") {
       const at = clamp(num(s.ball.at,0.4),0,0.9), bend = s.ball.bend == null ? null : clamp(num(s.ball.bend,0),-1,1);

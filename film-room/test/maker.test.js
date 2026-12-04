@@ -83,6 +83,18 @@ for (const bad of ['', 'hello', '{"kind":"other"}', '{"kind":"filmroom-lesson","
 const odd = E.madeClean({ sport: 'soccer', level: 'Nowhere', title: 7, text: 'x'.repeat(9000), board: { players: [{ id: 'A', x: 1e9, y: 'north', team: 'z' }, { id: '<b>', x: 3, y: 4 }], steps: 'none', zones: [{ w: 5 }] } });
 assert.ok(odd.level === 'Pro' && odd.title === '' && odd.text.length === 4000 && odd.board.players.length === 2 && odd.board.players[0].team === 'a' && odd.board.steps.length === 0, 'an odd lesson is put right, not trusted');
 
+// 3b. when in its step a move starts and ends: kept as written, put right when it is odd, and the same after an export
+{ const m = E.madeClean({ sport: 'soccer', level: 'Pro', title: 'Timing', board: { a: '433', b: '433',
+    steps: [{ caption: 'Three runs', dur: 2, moves: [{ id: 'ST', path: [[30, 70]], delay: 0.2, end: 0.7 }, { id: 'LW', path: [[12, 70]], delay: 0.5, end: 0.1 }, { id: 'RW', path: [[55, 70]] }] }] } });
+  const mv = Object.fromEntries(m.board.steps[0].moves.map(x => [x.id, x]));
+  assert.ok(mv.ST.delay === 0.2 && mv.ST.end === 0.7, 'a move keeps the part of the step it was given');
+  assert.ok(mv.LW.delay === 0.5 && near(mv.LW.end, 0.65), 'a move that would end before it starts is given a moment to happen in');
+  assert.ok(mv.RW.delay === undefined && mv.RW.end === undefined, 'a move that takes the whole step says nothing about timing');
+  const drawn = E.buildBoard(m.board, 'soccer').steps[0].moves;
+  assert.ok(drawn.every(x => x.end > x.delay && x.end <= 1 && x.delay >= 0), 'every drawn move has a start and an end inside its step');
+  const again = E.readLessonCode(E.lessonCode(m));
+  assert.deepEqual(plain(again.board.steps), plain(m.board.steps), 'timing survives an export'); }
+
 // 4. the edits leave the board whole
 { const m = plain(lesson), b = m.board;
   E.dropPlayer(b, 'LB');

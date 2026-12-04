@@ -1,50 +1,38 @@
 /* ================= App ================= */
-const state = {screen:"home", sport:null, goal:null, level:null, board:null, text:"", made:null, tabs:{}, levels:{}};
-/* the level last picked for each sport is kept in this browser */
-try { const s = JSON.parse(localStorage.getItem("filmroom.prefs") || "{}"); if (s && typeof s === "object" && s.levels && typeof s.levels === "object") state.levels = s.levels; } catch (e) {}
-function savePrefs(){ try { localStorage.setItem("filmroom.prefs", JSON.stringify({levels:state.levels})); } catch (e) {} }
-
-/* Three levels: the hub, a sport, a play. Back always goes up one. */
-const SCREENS = {home:"Home", sport:"Sport", lesson:"Lesson"};
-/* the lesson maker ("make") sits at a play's level and uses the play's screen and board, with its own panel in place of the words */
-const onBoard = s => s === "lesson" || s === "make";
+/* Two levels: the hub, and a sport's board. The board is a coaching clipboard: a play is always on it, and lessons, line-ups and
+   the viewer's own plays are loaded into it from the side list. Back goes up to the hub. */
+const state = {screen:"home", sport:null, goal:null, lib:"lessons", level:null, board:null, cur:null, tabs:{}};
+const SCREENS = {home:"Home", board:"Board"};
 function show(screen){
   const from = state.screen;
-  if (onBoard(from) && screen !== from) { setPlaying(false); state.board = null; }
-  /* the maker closes (and saves) when the viewer leaves it */
-  if (from === "make" && screen !== "make") mkLeave();
+  if (from === "board" && screen !== "board") { dropThumbJobs(); giveBack(true); setPlaying(false); closePlay(); closeIo(); }
   state.screen = screen;
-  Object.entries(SCREENS).forEach(([k, n]) => $("#scr"+n).hidden = k !== (screen === "make" ? "lesson" : screen));
-  $("#app").classList.toggle("locked", onBoard(screen));
-  $("#backBtn").hidden = screen === "home";
-  $("#foot").hidden = onBoard(screen);
-  mkMode(screen === "make");
+  Object.entries(SCREENS).forEach(([k, n]) => $("#scr"+n).hidden = k !== screen);
+  $("#backBtn").hidden = screen === "home"; $("#acts").hidden = screen !== "board";
+  $("#foot").hidden = screen === "board";
+  $("#app").classList.toggle("on-board", screen === "board");
   if (screen === "home") renderHome();
-  if (screen === "sport") renderSport();
   renderCrumbs(); window.scrollTo(0,0);
 }
-function back(){ show(onBoard(state.screen) ? "sport" : "home"); }
+function back(){ show("home"); }
 $("#backBtn").addEventListener("click", back);
 $("#homeBtn").addEventListener("click", () => show("home"));
+/* the trail: the product (the way home), the sport, the play on the board */
+function playTitle(){ return Maker.on ? (Maker.it.title || "Untitled play") : state.cur ? state.cur.title : ""; }
 function renderCrumbs(){
-  /* the trail names the levels above this one; the page's own heading says where you are */
   const c = $("#crumbs"); c.innerHTML = "";
   $("#homeBtn").disabled = state.screen === "home";
-  if (!onBoard(state.screen) || !state.sport) return;
-  const sp = SPORT[state.sport];
-  const add = (text, title, cls) => {
-    const sl = document.createElement("span"); sl.className = "sep " + cls; sl.textContent = "/"; sl.setAttribute("aria-hidden", "true");
-    const b = document.createElement("button"); b.type = "button"; b.className = "crumb " + cls; b.textContent = text; b.title = title; b.addEventListener("click", back);
-    c.append(sl, b);
-  };
-  add(sp.name, `All ${sp.name.toLowerCase()} lessons`, "up");
-  const tab = tabsFor(sp).find(g => g.key === state.goal);
-  if (tab) add(tab.title, "Back to the list", "hide-sm");
+  if (state.screen !== "board" || !state.sport) return;
+  const add = (text, cls) => { const d = document.createElement("i"); d.className = "dia " + cls; d.setAttribute("aria-hidden", "true"); const sp = document.createElement("span"); sp.className = "here " + cls; sp.textContent = text; c.append(d, sp); };
+  add(SPORT[state.sport].name, "at-sport");
+  const t = playTitle(); if (t) add(t, "at-play");
 }
 
 /* A still of a real diagram for a card or a row. The big board's own drawing code makes it, and the result is copied out,
-   so a card can never show something the board would not. One at a time, between frames, so a long list never holds up a tap. */
-const thumbCache = new Map(), thumbJobs = []; let thumbN = 0, thumbTimer = 0;
+   so a card can never show something the board would not. A few at a time, between frames, so a long list never holds up a tap.
+   On the board screen the one board is busy with the play, so it is lent out: a frozen copy of the play stands in front while
+   the stills are drawn, and the play is drawn again when they are done. */
+const thumbCache = new Map(), thumbJobs = []; let thumbN = 0, thumbTimer = 0, lent = null;
 function makeThumb(sport, spec){
   const out = {html:"", steps:0, total:0};
   try {
@@ -56,7 +44,7 @@ function makeThumb(sport, spec){
     if (V.steps.length) clock.seek(V.starts[k] + V.steps[k].dur * 0.999);
     const copy = svg.cloneNode(true), n = ++thumbN;
     copy.removeAttribute("id"); copy.removeAttribute("role"); copy.removeAttribute("aria-label"); copy.setAttribute("aria-hidden", "true"); copy.setAttribute("focusable", "false");
-    out.html = `<div class="${boardEl.className} thumb" style="${esc(boardEl.getAttribute("style") || "")}">${copy.outerHTML.replace(/(id="|url\(#)((?:arr|tee)-[a-z]+)/g, `$1$2-t${n}`)}</div>`;
+    out.html = `<div class="${boardEl.className.replace(/\b(editing|mk-\w+|lent|more|swiped)\b/g, "")} thumb" style="${esc(boardEl.getAttribute("style") || "")}">${copy.outerHTML.replace(/(id="|url\(#)((?:arr|tee)-[a-z]+)/g, `$1$2-t${n}`)}</div>`;
     out.steps = V.steps.length; out.total = V.total;
   } catch (e) {}
   return out;
@@ -67,17 +55,37 @@ function wantThumb(host, key, sport, spec, done){
   thumbJobs.push({key, sport, spec, put});
   if (!thumbTimer) thumbTimer = setTimeout(pumpThumbs, 30);
 }
+function lendBoard(){
+  if (lent || state.screen !== "board") return;
+  const ran = clock.running;
+  setPlaying(false); mkDragEnd(); hidePop();
+  const area = $("#boardArea"), ghost = boardEl.cloneNode(true);
+  ghost.removeAttribute("id"); ghost.querySelectorAll("[id]").forEach(e => e.removeAttribute("id")); ghost.classList.add("ghost"); ghost.setAttribute("aria-hidden", "true");
+  area.style.height = area.offsetHeight + "px"; area.appendChild(ghost); ghost.scrollLeft = boardEl.scrollLeft;
+  lent = {ghost, t:clock.t, left:boardEl.scrollLeft, ran}; boardEl.classList.add("lent"); $("#scrBoard").classList.add("busy");
+  Maker.hold = true; thumbing = true;
+}
+/* quiet: the board is being left, so the play is not drawn again */
+function giveBack(quiet){
+  if (!lent) return;
+  const {ghost, t, left, ran} = lent; lent = null; thumbing = false; Maker.hold = false;
+  boardEl.classList.remove("lent"); $("#scrBoard").classList.remove("busy");
+  if (!quiet) { redrawPlay(t); boardEl.scrollLeft = left; if (ran && V && t < V.total - 0.01) setPlaying(true); }
+  ghost.remove(); $("#boardArea").style.height = "";
+}
 function pumpThumbs(){
   thumbTimer = 0;
-  if (onBoard(state.screen)) { thumbJobs.length = 0; return; }
+  if (!thumbJobs.length) return giveBack();
+  lendBoard();
   const t0 = performance.now();
   while (thumbJobs.length && performance.now() - t0 < 10) {
     const j = thumbJobs.shift();
     if (!thumbCache.has(j.key)) thumbCache.set(j.key, makeThumb(j.sport, j.spec));
+    if (lent) boardEl.classList.add("lent");   // (drawing a still gives the board its own classes back)
     j.put(thumbCache.get(j.key));
   }
-  showEmptyVisual();
-  if (thumbJobs.length) thumbTimer = setTimeout(pumpThumbs, 16);
+  if (thumbJobs.length) { thumbTimer = setTimeout(pumpThumbs, 16); return; }
+  if (lent) giveBack(); else showEmptyVisual();
 }
 function dropThumbJobs(){ thumbJobs.length = 0; if (thumbTimer) { clearTimeout(thumbTimer); thumbTimer = 0; } }
 const allTopics = k => { const seen = new Map(); Object.values((CONTENT[k] && CONTENT[k].topics) || {}).forEach(list => (list || []).forEach(t => { if (t && t.id && !seen.has(t.id)) seen.set(t.id, t); })); return [...seen.values()]; };
@@ -96,7 +104,7 @@ function renderHome(){
       const art = document.createElement("div"); art.className = "art empty"; art.style.setProperty("--tint", sp.color);
       const t = document.createElement("b"); t.textContent = sp.name; const n = document.createElement("span"); n.textContent = `${all.length} lessons`;
       b.append(art, t, n); b.addEventListener("click", () => pickSport(sp.key)); g.appendChild(b);
-      wantThumb(art, "hub:" + sp.key, sp.key, atLevel(play.lesson.board, sp.levels[Array.isArray(play.levels) ? play.levels[0] : sp.levels.length - 1]));
+      wantThumb(art, "hub:" + sp.key, sp.key, atLevel(play.lesson.board, levelOf(sp, play)));
       return;
     }
     /* a sport with no play to show is a plain chip under the grid */
@@ -104,31 +112,48 @@ function renderHome(){
     b.addEventListener("click", () => pickSport(sp.key)); chips.appendChild(b);
   });
 }
-/* each sport names its own levels of play, lesson lists and a line about each level in content/<sport>.json */
+/* each sport names its own levels of play and lesson lists in content/<sport>.json. A level is no longer something the viewer
+   picks: a lesson that only holds at some levels says so on its row, and is drawn with that level's lines. */
 SPORTS.forEach(s => { const C = CONTENT[s.key]; if (C && Array.isArray(C.levels) && C.levels.length) s.levels = C.levels.slice(); });
-/* a sport's lesson lists, the same for every viewer */
 function goalsFor(sp){ const C = CONTENT[sp.key]; return C && Array.isArray(C.tabs) ? C.tabs : []; }
 const firstGoal = sp => goalsFor(sp)[0].key;
-const levelIndex = () => { const sp = SPORT[state.sport]; return sp ? Math.max(0, sp.levels.indexOf(state.level)) : 0; };
-/* a diagram is drawn with the lines of the level being viewed (hash marks, the lane, the arc, the pool), unless it names its own */
+const topLevel = sp => sp.levels[sp.levels.length - 1];
+const levelOf = (sp, tp) => Array.isArray(tp.levels) && tp.levels.length && sp.levels[tp.levels[tp.levels.length - 1]] || topLevel(sp);
+const levelTag = (sp, tp) => Array.isArray(tp.levels) && tp.levels.length && tp.levels.length < sp.levels.length ? tp.levels.map(i => sp.levels[i]).filter(Boolean).join(", ") : "";
+/* a diagram is drawn with the lines of its level (hash marks, the lane, the arc, the pool), unless it names its own */
 const atLevel = (spec, level) => spec && typeof spec === "object" && !spec.lines && spec.visual !== "body" ? {...spec, lines: linesFor(level || state.level)} : spec;
 function setSport(k){
-  if (state.sport !== k) state.level = null;
-  state.sport = k; state.board = null;
+  state.sport = k; state.board = null; state.cur = null;
   const sp = SPORT[k];
-  /* the level last picked for this sport, or its top level */
-  if (!sp.levels.includes(state.level)) state.level = sp.levels.includes(state.levels[k]) ? state.levels[k] : sp.levels[sp.levels.length-1];
+  state.level = topLevel(sp);
   state.goal = state.tabs[k] || firstGoal(sp);
 }
-function pickSport(k){ setSport(k); show("sport"); }
-
-/* 2. a sport */
-function pickBtns(box, opts, cur, label, onPick){
-  box.innerHTML = "";
-  opts.forEach(o => { const b = document.createElement("button"); b.type = "button"; b.className = "chip"; b.textContent = label(o); b.setAttribute("aria-pressed", String(o === cur)); b.addEventListener("click", () => onPick(o)); box.appendChild(b); });
+/* a sport opens on its board, with the play that stands for it on the hub already loaded */
+function pickSport(k){
+  setSport(k); show("board");
+  const sp = SPORT[k], all = allTopics(k);
+  const first = all.find(t => t.id === HUB_PLAY[k]) || (CONTENT[k].topics[state.goal] || [])[0] || all[0];
+  { const C = CONTENT[k].topics, home = Object.keys(C).find(g => (C[g] || []).includes(first)); if (home && !state.tabs[k]) state.goal = home; }
+  setLib("lessons");
+  if (first) loadLesson(first, true);
 }
-/* the viewer's own list, where the sport has a board to make lessons on */
-function tabsFor(sp){ const t = goalsFor(sp).slice(); if (canMake(sp.key)) t.push({key:"mine", title:"My lessons"}); return t; }
+
+/* ----- the side list ----- */
+const LIB = [["lessons", "Lessons"], ["lineups", "Line-ups"], ["mine", "My plays"], ["words", "Words"]];
+function setLib(tab){
+  state.lib = tab;
+  const tb = $("#libTabs"); tb.innerHTML = "";
+  LIB.forEach(([k, name]) => { const b = document.createElement("button"); b.type = "button"; b.setAttribute("role", "tab"); b.setAttribute("aria-selected", String(k === tab)); b.dataset.tab = k; b.textContent = name; b.addEventListener("click", () => setLib(k)); tb.appendChild(b); });
+  $("#paneLessons").hidden = tab !== "lessons"; $("#paneLineups").hidden = tab !== "lineups"; $("#paneMine").hidden = tab !== "mine"; $("#paneWords").hidden = tab !== "words";
+  renderLib();
+}
+function renderLib(){
+  if (state.screen !== "board" || !state.sport) return;
+  if (state.lib === "lessons") renderLessons();
+  else if (state.lib === "lineups") renderLineups();
+  else if (state.lib === "mine") renderMine();
+  else renderWords();
+}
 const lengthText = th => th.steps ? `${th.steps} ${th.steps === 1 ? "step" : "steps"} · ${Math.round(th.total)} s` : "";
 function topicRow(title, desc, onOpen){
   const b = document.createElement("button"); b.type = "button"; b.className = "topic";
@@ -139,60 +164,87 @@ function topicRow(title, desc, onOpen){
   b.append(art, d); b.addEventListener("click", onOpen);
   return {b, art, meta};
 }
-/* 3. the lessons of a list, at the level being viewed */
-function topicPool(sp){
-  const li = sp.levels.indexOf(state.level), C = CONTENT[sp.key] && CONTENT[sp.key].topics && CONTENT[sp.key].topics[state.goal];
-  return (Array.isArray(C) ? C : []).filter(t => !Array.isArray(t.levels) || t.levels.includes(li));
-}
-function renderSport(){
-  const sp = SPORT[state.sport]; dropThumbJobs();
-  $("#spName").textContent = sp.name; $("#spHook").textContent = sp.hook;
-  pickBtns($("#levelSeg"), sp.levels, state.level, o => o, v => { state.level = v; state.levels[sp.key] = v; savePrefs(); renderSport(); });
-  { const notes = CONTENT[sp.key] && CONTENT[sp.key].levelNotes, n = Array.isArray(notes) && typeof notes[levelIndex()] === "string" ? notes[levelIndex()] : ""; $("#levelNote").textContent = n; $("#levelNote").hidden = !n; }
-  const tabs = tabsFor(sp); if (!tabs.some(t => t.key === state.goal)) state.goal = tabs[0].key;
+/* the lessons of one list: every one of them, whatever level it is told at */
+function renderLessons(){
+  const sp = SPORT[state.sport], goals = goalsFor(sp);
+  if (!goals.some(g => g.key === state.goal)) state.goal = goals[0].key;
   const tb = $("#tabs"); tb.innerHTML = "";
-  tabs.forEach(t => { const b = document.createElement("button"); b.type = "button"; b.className = "tab"; b.setAttribute("role", "tab"); b.setAttribute("aria-selected", String(t.key === state.goal)); b.textContent = t.title;
-    b.addEventListener("click", () => { state.goal = t.key; state.tabs[sp.key] = t.key; renderSport(); }); tb.appendChild(b); });
-  { const on = tb.querySelector('[aria-selected="true"]'); if (on && tb.scrollWidth > tb.clientWidth) tb.scrollLeft = on.offsetLeft - 16; }
+  goals.forEach(g => { const b = document.createElement("button"); b.type = "button"; b.className = "chip"; b.setAttribute("aria-pressed", String(g.key === state.goal)); b.textContent = g.title;
+    b.addEventListener("click", () => { state.goal = g.key; state.tabs[sp.key] = g.key; renderLessons(); }); tb.appendChild(b); });
   const list = $("#topicList"); list.innerHTML = "";
-  const drawList = pool => {
-    list.innerHTML = "";
-    pool.forEach(tp => {
-      const row = topicRow(tp.title, tp.desc, () => openTopic(tp));
-      const spec = tp.lesson && tp.lesson.board;
-      if (spec) wantThumb(row.art, "t:" + sp.key + ":" + tp.id + ":" + linesFor(state.level), sp.key, atLevel(spec), th => row.meta.textContent = lengthText(th));
-      else { row.b.classList.add("plain"); row.meta.textContent = "Words only"; }
-      list.appendChild(row.b);
-    });
-  };
-  if (state.goal === "mine") mkList(sp, list); else drawList(topicPool(sp));
-  $("#makeBlock").hidden = !canMake(sp.key) || state.goal === "mine";   // My lessons has its own Make a lesson button
+  (CONTENT[sp.key].topics[state.goal] || []).forEach(tp => {
+    const row = topicRow(tp.title, "", () => loadLesson(tp)), spec = tp.lesson && tp.lesson.board, tag = levelTag(sp, tp);
+    row.b.dataset.id = tp.id; row.b.title = tp.desc || "";
+    if (state.cur && state.cur.from === tp.id) row.b.classList.add("on");
+    if (spec) wantThumb(row.art, "t:" + sp.key + ":" + tp.id, sp.key, atLevel(spec, levelOf(sp, tp)), th => row.meta.textContent = [tag, lengthText(th)].filter(Boolean).join(" · "));
+    else { row.b.classList.add("plain"); row.meta.textContent = [tag, "Words only"].filter(Boolean).join(" · "); }
+    list.appendChild(row.b);
+  });
+  /* where the list scrolls on its own (a laptop), the lesson on the board is brought into view */
+  { const on = list.querySelector(".topic.on"), pane = $("#paneLessons"); if (on && pane.scrollHeight > pane.clientHeight + 4) pane.scrollTop = Math.max(0, on.offsetTop - pane.offsetTop - 70); }
   const more = $("#moreBlock"); more.innerHTML = ""; more.hidden = true;
   const EXPERIENCES = {football:[{title:"Call plays from the booth", text:"Read the defense and radio the call to your QB.", url:"https://claude.ai/artifact/CYiaBzucbTGV8wUa1jwFa8"},{title:"Call the game on TV", text:"Do play-by-play for a live drive.", url:"https://claude.ai/artifact/MWeNDVQ2hTvWwfKuE9SSci"},{title:"Run the TV truck", text:"Pick the cameras and replays as the producer.", url:"https://claude.ai/artifact/JwVnFKZjiCtkSB7SFDbqhF"}]};
   if (EXPERIENCES[state.sport]) {
     more.hidden = false; const h = document.createElement("h3"); h.textContent = `More ways to learn ${sp.name.toLowerCase()}`; more.appendChild(h);
-    EXPERIENCES[state.sport].forEach(x => { const d = document.createElement(x.url ? "a" : "div"); d.className = "exp"; if (x.url) { d.href = x.url; d.target = "_blank"; d.rel = "noopener"; } d.innerHTML = `<div><b></b><span class="note"></span></div><small>${x.url ? "Open ↗" : "Coming soon"}</small>`; d.querySelector("b").textContent = x.title; d.querySelector(".note").textContent = x.text; d.firstChild.style.flex = "1"; more.appendChild(d); });
+    EXPERIENCES[state.sport].forEach(x => { const d = document.createElement("a"); d.className = "exp"; d.href = x.url; d.target = "_blank"; d.rel = "noopener"; d.innerHTML = `<div><b></b><span class="note"></span></div><small>Open ↗</small>`; d.querySelector("b").textContent = x.title; d.querySelector(".note").textContent = x.text; d.firstChild.style.flex = "1"; more.appendChild(d); });
   }
 }
-/* 4. lesson */
-let playObs = null;
-function autoPlay(b, delay){
-  if (reduceMotion) return;
-  if (playObs) { playObs.disconnect(); playObs = null; }
-  const go = () => setTimeout(() => { if (V && V.b === b) setPlaying(true); }, delay);
-  const film = $(".film"); const r = film.getBoundingClientRect();
-  if (r.top < innerHeight * 0.7 || typeof IntersectionObserver === "undefined") return go();
-  playObs = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { playObs.disconnect(); playObs = null; go(); } }, {threshold:0.5});
-  playObs.observe(film);
+/* the line-ups (and the field) of the play on the board */
+function renderLineups(){
+  const ok = Maker.on, note = $("#lineupNote");
+  $("#mkSetupBody").hidden = !ok; note.hidden = ok;
+  if (ok) mkPaintSetup();
+  else note.textContent = canMake(state.sport) ? "This diagram only plays: it is not drawn from above, so there is nothing to line up. Load another lesson, or start a new play under My plays." : `${SPORT[state.sport].name} lessons only play here: this board cannot be rearranged yet.`;
 }
-function lensChips(){
-  $("#lessonLens").innerHTML = ""; const s = document.createElement("span"); s.textContent = state.level; $("#lessonLens").appendChild(s);
+function renderMine(){
+  const sp = SPORT[state.sport], list = $("#mineList"); list.innerHTML = "";
+  if (!canMake(sp.key)) { const p = document.createElement("p"); p.className = "note"; p.textContent = `${sp.name} lessons only play here: this board cannot be rearranged yet, so there are no plays of your own to keep.`; list.appendChild(p); return; }
+  mkList(sp, list);
 }
+/* the words of the play on the board: read them, or (for a play that can be changed) write them */
+function renderWords(){
+  const it = Maker.on ? Maker.it : null, cur = state.cur || {};
+  const lens = $("#lessonLens"); lens.innerHTML = "";
+  [it && Maker.kept ? "Your play" : "", cur.tag || ""].filter(Boolean).forEach(t => { const s = document.createElement("span"); s.textContent = t; lens.appendChild(s); });
+  $("#lessonTitle").textContent = playTitle();
+  const text = it ? it.text : cur.text || "", body = $("#lessonBody");
+  body.innerHTML = text.trim() ? md(text) : "";
+  if (!text.trim()) { const p = document.createElement("p"); p.className = "note"; p.textContent = it ? "No words yet." : "No words for this one."; body.appendChild(p); }
+  { const sn = sourcesNode(it ? it.sources : cur.sources); if (sn) body.appendChild(sn); }
+  $("#wordsEdit").hidden = !it; $("#wordsEdit").textContent = text.trim() ? "Edit the words" : "Write the words";
+  $("#readerScroll").hidden = false; $("#wordsForm").hidden = true;
+}
+$("#wordsEdit").addEventListener("click", () => { if (!Maker.on) return; $("#readerScroll").hidden = true; $("#wordsForm").hidden = false; $("#mkTitle").focus(); });
+$("#wordsForm").addEventListener("submit", e => { e.preventDefault(); renderWords(); $("#wordsEdit").focus(); });
+
+/* ----- the play on the board ----- */
 function buildAny(spec, level){
   if (!spec || typeof spec !== "object") return null;
   const sp = SPORT[state.sport];
   if (spec.visual === "body" || !sp.field) { const b = buildBody(spec, state.sport); return b.figures.length ? b : null; }
   const b = buildBoard(atLevel(spec, level), state.sport); return b.players.length ? b : null;
+}
+/* the play is taken off the board (kept first, if it is one of the viewer's own) */
+function closePlay(){ mkLeave(); state.board = null; state.cur = null; }
+/* the play as it stands is drawn again: after the board was lent out for stills */
+function redrawPlay(t){
+  /* (the editor draws the end of its open step; a play that was part-way through goes back to where it was) */
+  if (Maker.on) { mkRender(); mkPaint(); if (V && Math.abs(num(t, 0) - clock.t) > 1e-3) clock.seek(clamp(num(t, 0), 0, V.total)); return; }
+  if (state.board) { renderVisual(state.board); clock.seek(clamp(num(t, 0), 0, V.total)); } else showEmptyVisual("", false, true);
+  tlRender();
+}
+/* a play that was just loaded runs once the lists have their stills, unless the viewer has already taken hold of it */
+function autoPlay(){
+  if (reduceMotion) return;
+  const cur = state.cur; let tries = 0;
+  const go = () => {
+    if (state.cur !== cur || state.screen !== "board" || Maker.drag || TL.drag || !ioBox.hidden) return;
+    if (lent || thumbJobs.length) { if (++tries < 60) setTimeout(go, 150); return; }
+    if (!V || !V.steps.length || clock.running || clock.t > 0.01) return;
+    if (Maker.on && (Maker.step || Maker.sel || Maker.hist.length)) return;
+    setPlaying(true);
+  };
+  setTimeout(go, 500);
 }
 /* where a starter lesson's rules and numbers come from: the name is shown, the address is only the link */
 function sourcesNode(list){
@@ -202,16 +254,21 @@ function sourcesNode(list){
   ok.forEach((x, i) => { if (i) p.append("; "); const a = document.createElement("a"); a.href = x.url; a.target = "_blank"; a.rel = "noopener"; a.textContent = x.name.trim(); p.appendChild(a); });
   return p;
 }
-function startLesson(title){
-  dropThumbJobs(); state.made = null; state.text = ""; $("#lessonTitle").textContent = title; lensChips();
-  show("lesson"); $("#readerScroll").scrollTop = 0;
-}
-/* a starter lesson: its words, its diagram (or none, for a lesson told in words) and where its facts come from */
-function openTopic(tp){
-  const L = tp.lesson;
-  startLesson(tp.title); state.text = L.text;
-  $("#lessonBody").innerHTML = md(L.text);
-  const b = L.board ? buildAny(L.board) : null;
-  if (b) { state.board = b; renderVisual(b); autoPlay(b, 500); } else showEmptyVisual("", false, true);
-  { const sn = sourcesNode(L.sources); if (sn) $("#lessonBody").appendChild(sn); }
+/* A starter lesson is loaded into the board. One drawn from above arrives as a copy that can be changed straight away: nothing
+   is kept until the viewer saves it. A stick-figure diagram, a track diagram or a lesson told in words only plays. */
+function loadLesson(tp, quiet){
+  const sp = SPORT[state.sport], L = tp.lesson, level = levelOf(sp, tp);
+  closeIo(); closePlay(); giveBack(true);
+  state.level = level;
+  state.cur = {from:tp.id, title:tp.title, text:L.text || "", sources:L.sources, tag:levelTag(sp, tp)};
+  let b = null; try { b = L.board ? buildAny(L.board, level) : null; } catch (e) { b = null; }
+  if (b && b.visual === "field" && canMake(sp.key)) {
+    const entry = madeClean({sport:sp.key, level, title:tp.title, desc:tp.desc || "", text:(L.text || "").trim(), board:b.spec});
+    if (entry) { entry.from = tp.id; entry.sources = L.sources; openMaker(entry, false); }
+  }
+  if (!Maker.on) { mkMode(false); state.board = b; if (b) renderVisual(b); else showEmptyVisual("", false, true); tlRender(); }
+  renderCrumbs();
+  if (quiet) renderLib(); else setLib("words");
+  autoPlay();
+  if (!quiet && innerWidth < 900) $(".film").scrollIntoView({behavior: reduceMotion ? "auto" : "smooth", block:"start"});
 }

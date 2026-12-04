@@ -1,10 +1,16 @@
 /* ================= Visual renderer + playback ================= */
 const svg = $("#svg"), boardEl = $("#board");
 let V = null; // current visual: {kind, b, total, starts, steps, frame(t)}
+/* true while the board is lent out to draw stills for the lists (80-app.js): the caption and the timeline are left alone */
+let thumbing = false;
 /* one clock drives the diagram and the shared playback bar: play and pause, slow motion, a timeline to scrub, a mark where each step starts */
 const clock = new Clock();
 const playState = {last:0, raf:0, step:-1};
-const bar = new PlaybackBar($("#controls"), clock, {speeds:[[1,"1×"],[0.5,"½×"],[0.25,"¼×"]], format:(t, m) => (m ? m.label + " · " : "") + t.toFixed(1) + " s"});
+const bar = new PlaybackBar($("#controls"), clock, {speeds:[[1,"1×"],[0.5,"½×"],[0.25,"¼×"]], format:t => {
+  const n = V ? V.steps.length : 0; if (!n) return t.toFixed(1) + " s";
+  /* (the editor holds the board a hair before the end of its open step: that is still that step) */
+  const k = t <= 0.0005 && !clock.running ? 0 : Maker.on && !clock.running && Math.abs(t - mkTime()) < 1e-3 ? Maker.step : stepAt(t).i + 1;
+  return (k ? "Step " + k : "Start") + " · " + t.toFixed(1) + " of " + (+V.total.toFixed(1)) + " s"; }});
 clock.on(() => { if (V) frame(clock.t); });
 let tokens = new Map(), moveEls = [], zoneEls = [], noteEls = [], ballEl = null, comp = null;
 
@@ -58,9 +64,10 @@ function posOf(id, i, u){
   /* a player who keeps running from one step into the next does not stop at the step line: ease in only from a standstill, ease out only to one */
   if (m.roll === undefined) {
     const moves = (k, now) => k >= 0 && k < B.steps.length && B.steps[k].moves.some(mm => mm.id === id && (!now || !mm.delay));
-    m.roll = (moves(i-1) && !m.delay ? 1 : 0) + (moves(i+1, true) ? 2 : 0);
+    m.roll = (moves(i-1) && !m.delay ? 1 : 0) + (m.end >= 1 && moves(i+1, true) ? 2 : 0);
   }
-  const v = clamp((u - m.delay)/(1 - m.delay), 0, 1);
+  /* a move takes the part of its step from delay to end (the whole step unless it says otherwise) */
+  const v = clamp((u - m.delay)/(m.end - m.delay), 0, 1);
   return pointAt(m.pts, m.L, m.roll === 3 ? v : m.roll === 1 ? 1 - rampIn(1-v) : m.roll === 2 ? rampIn(v) : ease(v));
 }
 function ballOffset(){ return [F.r*0.72, F.flip ? F.r*0.72 : -F.r*0.72]; }
@@ -380,6 +387,7 @@ function frame(t){
     zoneEls.forEach(z => z.g.classList.toggle("hidden-step", !vis(z.it)));
     noteEls.forEach(z => z.g.classList.toggle("hidden-step", !vis(z.it)));
   }
+  if (thumbing) return;
   const cap = $("#caption");
   if (!n) cap.parentElement.hidden = true;
   else { cap.parentElement.hidden = false; const html = `<i>${t > 0 || clock.running ? `STEP ${i+1}/${n}` : "PRESS PLAY"}</i>${esc(V.steps[i].caption)}`; if (cap.dataset.h !== html) { cap.dataset.h = html; cap.innerHTML = html; } }
@@ -407,7 +415,7 @@ document.addEventListener("keydown", e => {
   if (e.target.closest("input,textarea,select,[contenteditable]")) return;
   if (e.key === "Home") { e.preventDefault(); clock.pause(); playState.step = -1; clock.seek(0); }
 });
-$("#controls").insertAdjacentHTML("afterend", '<p class="keyhint" aria-hidden="true"><kbd>Space</kbd> play or pause · <kbd>←</kbd> <kbd>→</kbd> frame by frame · <kbd>Shift</kbd> + <kbd>←</kbd> <kbd>→</kbd> step · <kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd> speed</p>');
+$("#tl").insertAdjacentHTML("beforeend", '<p class="keyhint" aria-hidden="true"><kbd>Space</kbd> play or pause · <kbd>←</kbd> <kbd>→</kbd> frame by frame · <kbd>Shift</kbd> + <kbd>←</kbd> <kbd>→</kbd> step · <kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd> speed</p>');
 
 /* player popover (field only) */
 const pop = $("#pop");

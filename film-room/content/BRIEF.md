@@ -1,6 +1,6 @@
 # Film Room lesson brief
 
-Film Room teaches sports to people watching them. A viewer picks a sport, picks a level of play and opens a lesson: an animated diagram seen from above, with a short explanation beside it. Every viewer sees the same lessons, and the page answers no questions: what is written here is all a viewer gets. This brief is for whoever writes or changes one sport's lessons.
+Film Room teaches sports to people watching them. A viewer picks a sport and loads a lesson into its board: an animated diagram seen from above, with a short explanation beside it. The page has no level picker: each list shows all its lessons, and a lesson listed at only some levels shows them as a tag on its row. A viewer can also change any diagram drawn from above, so every board should make sense as a starting point for their own play. Every viewer sees the same lessons, and the page answers no questions: what is written here is all a viewer gets. This brief is for whoever writes or changes one sport's lessons.
 
 ## What the owner asked for
 
@@ -15,7 +15,7 @@ A sport's file names its own levels, its own lesson lists and a line about each 
 
 - `levels`: 3 or 4 labels, youngest first. Add a youth level only where the youth game is really its own game (smaller field, different rules).
 - `tabs`: the lesson lists, in the order they show, each `{key, title, text}`. The first is `basics`, written for someone new to the sport; every viewer sees every list. Choose the others so a viewer can tell at a glance which list a lesson is in; if two lists would overlap, merge them.
-- `levelNotes`: one line per level, at most 110 characters, saying what marks the game at that level. Each describes only its own level. The page shows it under the level picker.
+- `levelNotes`: one line per level, at most 110 characters, saying what marks the game at that level. Each describes only its own level. The page does not show it at present; keep it accurate, because it says what the level's lessons have to be true to.
 
 ## Rule 1: every level is its own film room
 

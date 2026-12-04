@@ -3,8 +3,8 @@
 // The page is one classic script: the files in src/ are fragments of a single
 // function body, joined in name order, with the starter lessons from content/
 // placed after 60-data.js as `const CONTENT`. The shared clock and playback
-// bar from ../lib go in before 50-player.js. The page asks Claude nothing and
-// declares no artifact capability.
+// bar from ../lib go in before 50-player.js. The page asks Claude nothing; the
+// one thing it asks of its host is to save an exported play as a file.
 import { readFileSync, writeFileSync, readdirSync, mkdirSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';

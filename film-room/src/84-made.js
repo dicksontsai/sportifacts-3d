@@ -30,7 +30,7 @@ function explicitBoard(spec, sport, lines){
     .filter(m => m && ids.has(String(m.id)) && Array.isArray(m.path)).map(m => m.path.slice(0, 6).filter(pt => Array.isArray(pt) && pt.length >= 2).map(held)).filter(path => path.length));
   out.steps = b.steps.map((st, i) => {
     const mine = written[i] && written[i].length === st.moves.length ? written[i] : null;
-    const o = {caption:st.caption, dur:st.dur, moves:st.moves.map((m, j) => { const mv = {id:m.id, path: mine && mine[j].length === m.path.length ? mine[j] : m.path.map(q), kind:m.kind}; if (m.delay) mv.delay = m.delay; return mv; })};
+    const o = {caption:st.caption, dur:st.dur, moves:st.moves.map((m, j) => { const mv = {id:m.id, path: mine && mine[j].length === m.path.length ? mine[j] : m.path.map(q), kind:m.kind}; if (m.delay) mv.delay = m.delay; if (m.end < 1) mv.end = m.end; return mv; })};
     if (st.ball) { o.ball = st.ball.to ? {to:st.ball.to, at:st.ball.at} : {x:r2(st.ball.x), y:r2(st.ball.y), at:st.ball.at}; if (st.ball.bend != null) o.ball.bend = st.ball.bend; }
     return o;
   });

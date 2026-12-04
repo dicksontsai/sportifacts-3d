@@ -24,9 +24,13 @@ $("#readerScroll").addEventListener("click", e => {
 });
 /* boot */
 show("home");
-window.__filmroom = {state, pickSport, openTopic, buildAny, CONTENT,
+window.__filmroom = {state, pickSport, loadLesson, setLib, buildAny, CONTENT,
   /* for the dev tools: jump the diagram to a time, and say how long it runs */
   seek:t => { if (!V) return; clock.pause(); clock.seek(t); },
   visual:() => V ? {kind:V.kind, total:V.total, starts:V.starts.slice(), durs:V.steps.map(s => s.dur), captions:V.steps.map(s => s.caption)} : null,
   thumbsLeft:() => thumbJobs.length,
-  preview:(sport, spec, lv) => { setSport(sport); state.level = SPORT[sport].levels[Number.isInteger(lv) && SPORT[sport].levels[lv] ? lv : SPORT[sport].levels.length - 1]; startLesson(spec.title || "Preview"); const b = buildAny(spec); state.board = b; renderVisual(b); if (V) { clock.pause(); clock.seek(V.total); } }};
+  /* a board the dev tools hand over is shown as it would play, with nothing to change */
+  preview:(sport, spec, lv) => { setSport(sport); if (state.screen !== "board") show("board"); closeIo(); closePlay(); giveBack(true);
+    state.level = SPORT[sport].levels[Number.isInteger(lv) && SPORT[sport].levels[lv] ? lv : SPORT[sport].levels.length - 1];
+    state.cur = {from:null, title:spec.title || "Preview", text:"", tag:""}; mkMode(false);
+    const b = buildAny(spec, state.level); state.board = b; renderVisual(b); tlRender(); renderCrumbs(); if (V) { clock.pause(); clock.seek(V.total); } }};

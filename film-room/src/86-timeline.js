@@ -1,0 +1,249 @@
+/* ================= The timeline ================= */
+/* Under the board, the play laid out along time like a strip of film: a ruler to scrub, one clip per step (as wide as the step is
+   long), and under those a track for the ball and for each player who moves, with a bar for each of their moves. On a play that
+   can be changed a clip's right edge stretches the step, a bar's ends say when in the step that player sets off and arrives, and
+   the ball's mark says when the pass leaves. The shared playback bar above it keeps play, pause, the speeds and the keyboard. */
+const TL = {drag:null, before:null, raf:0, all:false, ph:null, clips:[], ruler:null, total:0};
+const tlGrid = $("#tlGrid");
+const tlPct = v => (v * 100).toFixed(3) + "%";
+const tlSnap = (v, by) => Math.round(v / by) * by;
+/* who has a track: every player with a move, in the order they first move */
+function tlMovers(){
+  const seen = []; if (!V || V.kind !== "field") return seen;
+  B.steps.forEach(st => st.moves.forEach(m => { if (!seen.includes(m.id)) seen.push(m.id); }));
+  /* the players a lesson is about come first */
+  const key = new Set(B.focus || []);
+  return [...seen.filter(id => key.has(id)), ...seen.filter(id => !key.has(id))];
+}
+function tlRender(){
+  if (thumbing) return;
+  const g = tlGrid; g.innerHTML = ""; TL.ph = null; TL.clips = []; TL.ruler = null;
+  const tl = $("#tl"), n = V ? V.steps.length : 0, edit = Maker.on, total = TL.total = n ? V.total : 0;
+  tl.hidden = !V; if (!V) return;
+  tl.classList.toggle("light", boardEl.classList.contains("light"));
+  const canAdd = edit && n < MK_STEPS;
+  g.classList.toggle("none", !n); g.classList.toggle("tail", canAdd);
+  const mk = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
+  const rowOf = (cls, lab) => { const r = mk("div", "tl-row " + cls), lane = mk("div", "tl-lane"); r.append(lab, lane); g.appendChild(r); return lane; };
+  /* the ruler: Start on the left, then the seconds */
+  const start = mk("button", "tl-start", "Start"); start.type = "button"; start.title = "The picture before anything moves";
+  if (edit) start.setAttribute("aria-pressed", String(Maker.step === 0));
+  start.addEventListener("click", () => { if (Maker.on) mkGoStep(0); else { clock.pause(); playState.step = -1; clock.seek(0); } });
+  const ruler = rowOf("ruler", start); TL.ruler = ruler;
+  if (n) {
+    ruler.dataset.drag = "seek"; ruler.tabIndex = 0; ruler.setAttribute("role", "slider"); ruler.setAttribute("aria-label", "Timeline");
+    ruler.setAttribute("aria-valuemin", "0"); ruler.setAttribute("aria-valuemax", total.toFixed(1));
+    const every = total > 14 ? 2 : 1;
+    for (let s = 0; s <= total + 1e-6; s += 0.5) { const whole = Math.abs(s - Math.round(s)) < 1e-6, t = mk("i", whole ? "tk" : "tk half"); t.style.left = tlPct(s / total); ruler.appendChild(t);
+      if (whole && Math.round(s) % every === 0 && s <= total - 0.25) { const lb = mk("span", "sec", Math.round(s) + "s"); lb.style.left = tlPct(s / total); ruler.appendChild(lb); } }
+  }
+  /* the steps */
+  const steps = rowOf("steps", mk("span", "tl-lab", "Steps"));
+  for (let i = 0; i < n; i++) {
+    const st = V.steps[i], w = mk("div", "tl-clipw"); w.style.left = tlPct(V.starts[i] / total); w.style.width = tlPct(st.dur / total);
+    const c = mk("button", "tl-clip"); c.type = "button"; c.dataset.step = i + 1;
+    c.append(mk("b", "", String(i + 1)), mk("span", "", st.caption || `Step ${i + 1}`), mk("small", "", `${+st.dur.toFixed(1)} s`));
+    c.title = `Step ${i + 1}${st.caption ? ": " + st.caption : ""}`;
+    if (edit) c.setAttribute("aria-pressed", String(Maker.step === i + 1));
+    c.addEventListener("click", () => { if (Maker.on) mkGoStep(i + 1); else { clock.pause(); clock.seek(V.starts[i] + 0.001); } });
+    w.appendChild(c); TL.clips.push(c);
+    /* the end of the clip is a handle: drag it, or with the keyboard use the arrow keys, to make the step longer or shorter.
+       (A real button, so a finger that lands a little off it is still given to it and not to the clip beside it.) */
+    if (edit) { const grip = mk("button", "tl-grip"); grip.type = "button"; grip.dataset.drag = "dur"; grip.dataset.step = i + 1; grip.title = "Drag to make this step longer or shorter";
+      grip.setAttribute("aria-label", `Length of step ${i + 1}: ${+st.dur.toFixed(1)} seconds. Left and right arrows change it.`);
+      grip.addEventListener("keydown", e => { if (e.key !== "ArrowLeft" && e.key !== "ArrowRight") return; e.preventDefault(); e.stopPropagation();
+        mkEdit(bd => { const s = bd.steps[i]; if (s) s.dur = clamp(+(s.dur + (e.key === "ArrowRight" ? 0.1 : -0.1)).toFixed(1), 0.8, 6); Maker.step = i + 1; });
+        const again = tlGrid.querySelector(`.tl-grip[data-step="${i + 1}"]`); if (again) again.focus(); });
+      w.appendChild(grip); }
+    steps.appendChild(w);
+  }
+  if (canAdd) {
+    const add = mk("button", "tl-add", n ? "+ Step" : "+ Add the first step"); add.type = "button";
+    add.addEventListener("click", () => mkEdit(bd => { bd.steps.push({caption:"", dur:2.2, moves:[]}); Maker.step = bd.steps.length; }));
+    steps.parentElement.appendChild(add);
+  }
+  /* the ball and the players, on a play drawn from above */
+  if (V.kind === "field" && n) {
+    const label = id => { const p = B.players.find(q => q.id === id); return p ? p.label : id; };
+    if (B.steps.some(st => st.ball)) {
+      const lane = rowOf("trk ball", mk("span", "tl-lab", "Ball"));
+      B.steps.forEach((st, i) => { if (!st.ball) return;
+        const m = mk("span", "tl-pass", st.ball.to ? "to " + label(st.ball.to) : F.holes ? "shot" : "sent"); m.style.left = tlPct((V.starts[i] + st.ball.at * st.dur) / total);
+        if (edit) { m.dataset.drag = "pass"; m.dataset.step = i + 1; m.title = "Drag to change when the ball leaves"; }
+        lane.appendChild(m); });
+    }
+    const movers = tlMovers(), sel = edit && Maker.sel && Maker.sel.kind === "player" ? Maker.sel.id : null, max = innerWidth < 700 ? 3 : 5;
+    let shown = TL.all ? movers : movers.slice(0, max);
+    if (sel && !shown.includes(sel) && B.players.some(p => p.id === sel)) shown = [sel, ...shown.slice(0, TL.all ? shown.length : max - 1)];
+    shown.forEach(id => {
+      const p = B.players.find(q => q.id === id); if (!p) return;
+      const who = mk(edit ? "button" : "span", "tl-who"); if (edit) { who.type = "button"; who.addEventListener("click", () => tlPick(id, Maker.step)); }
+      who.append(mk("i", "dot " + p.team), mk("b", "", p.label)); who.title = playerName(p);
+      const lane = rowOf("trk" + (id === sel ? " cur" : ""), who);
+      B.steps.forEach((st, i) => { const m = st.moves.find(q => q.id === id); if (!m) return;
+        const bar = mk("span", "tl-move " + p.team); bar.style.left = tlPct((V.starts[i] + m.delay * st.dur) / total); bar.style.width = `calc(${tlPct((m.end - m.delay) * st.dur / total)} - 2px)`;
+        if (edit) { bar.dataset.drag = "move"; bar.dataset.step = i + 1; bar.dataset.id = id; bar.title = `${p.label} in step ${i + 1}: drag an end to change when they set off or arrive`;
+          bar.append(mk("i", "e l"), mk("i", "e r")); }
+        lane.appendChild(bar); });
+    });
+    if (movers.length > max) {
+      const more = mk("button", "mk-link tl-more", TL.all ? "Show fewer tracks" : `Show all ${movers.length} tracks`); more.type = "button";
+      more.addEventListener("click", () => { TL.all = !TL.all; tlRender(); }); g.appendChild(more);
+    }
+  }
+  if (n) { const ph = TL.ph = mk("div", "tl-ph"); ph.appendChild(mk("i")); const over = mk("div", "tl-over"); over.appendChild(ph); g.appendChild(over); }
+  tlTick();
+}
+/* the playhead follows the clock; on a play that only plays, the clip being shown is lit */
+function tlTick(){
+  if (thumbing) return;
+  $("#tl").classList.toggle("run", clock.running);
+  if (!V || !TL.ph || !TL.total) return;
+  const t = clamp(clock.t, 0, TL.total);
+  TL.ph.style.left = tlPct(t / TL.total);
+  if (TL.ruler) { TL.ruler.setAttribute("aria-valuenow", t.toFixed(1)); TL.ruler.setAttribute("aria-valuetext", `${t.toFixed(1)} seconds, step ${stepAt(t).i + 1} of ${V.steps.length}`); }
+  const cur = t <= 0.0005 && !clock.running ? -1 : stepAt(t).i;
+  TL.clips.forEach((c, i) => c.classList.toggle("now", i === cur));
+}
+clock.on(tlTick);
+/* a player is picked from their track */
+function tlPick(id, step){
+  if (!Maker.on) return;
+  Maker.sel = {kind:"player", id};
+  mkGoStep(clamp(step, 0, Maker.it.board.steps.length));
+}
+
+/* ----- dragging on the timeline ----- */
+/* The grid is rebuilt while a drag changes the play, so the drag is held by the grid itself, which stays. */
+const tlLaneBox = () => { const r = (TL.ruler || tlGrid).getBoundingClientRect(); return r; };
+function tlSeek(ev){ const r = tlLaneBox(); if (r.width > 0 && TL.total) clock.seek(clamp((ev.clientX - r.left) / r.width, 0, 1) * TL.total); }
+/* a change made by a drag: drawn at once, remembered for Undo once the drag ends */
+function tlLive(fn){
+  const it = Maker.it; if (!it) return;
+  if (!TL.before) TL.before = JSON.stringify({b:it.board, t:it.text});
+  fn(it.board);
+  if (!TL.raf) TL.raf = requestAnimationFrame(() => { TL.raf = 0; if (Maker.on) { mkRender(); mkPaint(); } });
+}
+function tlDragEnd(){
+  const d = TL.drag; TL.drag = null; tlGrid.classList.remove("dragging");
+  if (!d) return;
+  if (d.kind === "seek") { if (d.wasRunning && clock.t < clock.t1 - 1e-3) clock.play(); return; }
+  if (TL.raf) { cancelAnimationFrame(TL.raf); TL.raf = 0; }
+  const it = Maker.it, before = TL.before; TL.before = null;
+  if (!it || !Maker.on) return;
+  if (before && before !== JSON.stringify({b:it.board, t:it.text})) { Maker.hist.push(before); if (Maker.hist.length > 60) Maker.hist.shift(); mkTouch(); }
+  if (!d.moved && d.kind === "move") { tlPick(d.id, d.step); return; }
+  mkRender(); mkPaint();
+}
+tlGrid.addEventListener("pointerdown", ev => {
+  if (ev.button > 0 || TL.drag || !V) return;
+  const h = ev.target.closest("[data-drag]"); if (!h || !tlGrid.contains(h)) return;
+  const kind = h.dataset.drag, r = tlLaneBox(); if (!(r.width > 0) || !TL.total) return;
+  const d = {kind, x0:ev.clientX, pps:r.width / TL.total, step:+h.dataset.step || 0, id:h.dataset.id || null, moved:false, pid:ev.pointerId};
+  if (kind === "seek") { d.wasRunning = clock.running; clock.pause(); TL.drag = d; tlSeek(ev); }
+  else {
+    if (!Maker.on) return;
+    const st = Maker.it.board.steps[d.step - 1]; if (!st) return;
+    clock.pause();
+    if (kind === "dur") d.dur0 = st.dur;
+    else if (kind === "pass") { if (!st.ball) return; d.at0 = clamp(num(st.ball.at, 0.4), 0, 0.9); }
+    else { const m = st.moves.find(q => q.id === d.id); if (!m) return; d.d0 = clamp(num(m.delay, 0), 0, 0.8); d.e0 = clamp(num(m.end, 1), d.d0 + 0.15, 1);
+      d.part = ev.target.classList.contains("l") ? "l" : ev.target.classList.contains("r") ? "r" : "mid"; }
+    if (Maker.step !== d.step && kind !== "move") { Maker.step = d.step; boardEl.classList.toggle("mk-start", false); }
+    TL.drag = d;
+  }
+  tlGrid.classList.add("dragging");
+  try { tlGrid.setPointerCapture(ev.pointerId); } catch (e) {}
+  ev.preventDefault();
+});
+tlGrid.addEventListener("pointermove", ev => {
+  const d = TL.drag; if (!d || ev.pointerId !== d.pid) return;
+  if (d.kind === "seek") { tlSeek(ev); return; }
+  const dx = ev.clientX - d.x0; if (!d.moved && Math.abs(dx) < 3) return;
+  d.moved = true;
+  tlLive(bd => {
+    const st = bd.steps[d.step - 1]; if (!st) return;
+    if (d.kind === "dur") st.dur = clamp(+tlSnap(d.dur0 + dx / d.pps, 0.1).toFixed(1), 0.8, 6);
+    else if (d.kind === "pass") { if (st.ball) st.ball.at = +clamp(tlSnap(d.at0 + dx / (d.pps * st.dur), 0.05), 0, 0.9).toFixed(2); }
+    else { const m = st.moves.find(q => q.id === d.id); if (!m) return;
+      const df = dx / (d.pps * st.dur); let a = d.d0, z = d.e0;
+      if (d.part === "l") a = clamp(tlSnap(d.d0 + df, 0.05), 0, Math.min(0.8, z - 0.15));
+      else if (d.part === "r") z = clamp(tlSnap(d.e0 + df, 0.05), a + 0.15, 1);
+      else { const sh = clamp(tlSnap(df, 0.05), -d.d0, Math.min(1 - d.e0, 0.8 - d.d0)); a = d.d0 + sh; z = d.e0 + sh; }
+      a = +a.toFixed(2); z = +z.toFixed(2);
+      if (a > 0) m.delay = a; else delete m.delay;
+      if (z < 1) m.end = z; else delete m.end; }
+  });
+});
+tlGrid.addEventListener("pointerup", ev => { if (TL.drag && ev.pointerId === TL.drag.pid) tlDragEnd(); });
+tlGrid.addEventListener("pointercancel", ev => { if (TL.drag && ev.pointerId === TL.drag.pid) tlDragEnd(); });
+addEventListener("resize", () => { if (state.screen === "board" && V && !TL.drag) tlRender(); });
+
+/* ================= Save, export, open a file ================= */
+/* A play of the viewer's own is kept in this browser. To take it anywhere else it is written out as a small file, or as the same
+   text to copy; either can be opened here again, on any device. Saving a file needs the page's host to offer it, so the text is
+   always there as well. */
+let saver = null;
+(async () => { try { const d = window.claude && typeof window.claude.use === "function" ? await window.claude.use("downloads") : null; saver = d && typeof d.save === "function" ? d : null; } catch (e) { saver = null; } })();
+const ioBox = $("#ioBox");
+function closeIo(){ if (ioBox.hidden) return; ioBox.hidden = true; ioBox.innerHTML = ""; $("#exportBtn").setAttribute("aria-expanded", "false"); $("#openBtn").setAttribute("aria-expanded", "false"); }
+function ioShell(title, sub){
+  ioBox.innerHTML = ""; ioBox.hidden = false;
+  const head = document.createElement("div"); head.className = "io-head";
+  const h = document.createElement("h2"); h.textContent = title; h.tabIndex = -1;
+  const x = mkBtn("Close", "mk-link", closeIo);
+  head.append(h, x); ioBox.appendChild(head);
+  if (sub) { const p = document.createElement("p"); p.className = "note"; p.textContent = sub; ioBox.appendChild(p); }
+  ioBox.scrollIntoView({behavior: reduceMotion ? "auto" : "smooth", block:"nearest"});
+  return h;
+}
+const ioNote = text => { let n = ioBox.querySelector(".io-msg"); if (!n) { n = document.createElement("p"); n.className = "io-msg"; n.setAttribute("role", "status"); ioBox.appendChild(n); } n.textContent = text; };
+function openIo(mode){
+  if (!ioBox.hidden && ioBox.dataset.mode === mode) { closeIo(); return; }
+  ioBox.dataset.mode = mode;
+  $("#exportBtn").setAttribute("aria-expanded", String(mode === "export")); $("#openBtn").setAttribute("aria-expanded", String(mode === "open"));
+  if (mode === "export") {
+    const it = Maker.on ? Maker.it : null;
+    if (!it) { ioShell("Export this play", "This diagram only plays, so there is nothing of yours to export. Load a lesson drawn from above, or start a new play under My plays."); return; }
+    mkSaveNow();
+    const code = lessonCode(it), name = (it.title || "play").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 40) || "play";
+    const h = ioShell("Export this play", "The whole play goes with it: the line-ups, every step and its timing, the labels and the words. Open it again here with Open a file, on any device.");
+    const row = document.createElement("div"); row.className = "mk-row";
+    const box = document.createElement("textarea"); box.readOnly = true; box.rows = 4; box.value = code; box.setAttribute("aria-label", "The play as text"); box.addEventListener("focus", () => box.select());
+    if (saver) row.appendChild(mkBtn("Save a file", "mk-go", async () => {
+      try { await saver.save({filename: name + ".json", data: code}); ioNote("Saved as " + name + ".json."); }
+      catch (e) { ioNote(e && e.code === "declined" ? "Not saved." : "The file could not be saved here. Copy the text instead."); }
+    }));
+    row.appendChild(mkBtn("Copy as text", saver ? "mk-btn" : "mk-go", async () => {
+      let ok = false; try { await navigator.clipboard.writeText(code); ok = true; } catch (e) { box.focus(); box.select(); try { ok = document.execCommand("copy"); } catch (e2) {} }
+      ioNote(ok ? "Copied. Paste it anywhere to keep it or send it." : "Select the text in the box and copy it.");
+    }));
+    ioBox.append(row, box); h.focus({preventScroll:true});
+  } else {
+    const h = ioShell("Open a file", "Choose a play that was exported from Film Room, or paste its text. It is added to My plays.");
+    const row = document.createElement("div"); row.className = "mk-row";
+    const file = document.createElement("input"); file.type = "file"; file.accept = ".json,.txt,application/json,text/plain"; file.setAttribute("aria-label", "A play file");
+    const box = document.createElement("textarea"); box.rows = 3; box.placeholder = "Or paste a play's text here"; box.setAttribute("aria-label", "A play as text");
+    const take = text => {
+      const m = readLessonCode(text);
+      if (!m) { ioNote("That is not a Film Room play. Export one from the board and try again."); return; }
+      closeIo(); closePlay(); openMaker(m, true); Maker.dirty = true; mkSaveNow();
+      renderCrumbs(); setLib("mine"); autoPlay();
+    };
+    file.addEventListener("change", () => { const f = file.files && file.files[0]; if (!f) return; if (f.size > 400000) { ioNote("That file is too big to be a play."); return; }
+      const rd = new FileReader(); rd.onload = () => take(String(rd.result || "")); rd.onerror = () => ioNote("That file could not be read."); rd.readAsText(f); });
+    row.append(file); ioBox.append(row, box);
+    const go = document.createElement("div"); go.className = "mk-row"; go.appendChild(mkBtn("Open it", "mk-go", () => take(box.value))); ioBox.appendChild(go);
+    h.focus({preventScroll:true});
+  }
+}
+$("#exportBtn").addEventListener("click", () => openIo("export"));
+$("#openBtn").addEventListener("click", () => openIo("open"));
+/* Save: a starter lesson that was changed (or not) becomes one of the viewer's own plays */
+$("#saveBtn").addEventListener("click", () => {
+  if (!Maker.on) return;
+  const was = Maker.kept; Maker.kept = true; Maker.dirty = true; mkSaveNow();
+  if (!Maker.dirty && !was) $("#mkSaved").textContent = "Saved under My plays, in this browser";
+  renderCrumbs(); if (state.lib === "mine" || state.lib === "words") renderLib();
+});
+document.addEventListener("keydown", e => { if (e.key === "Escape" && !ioBox.hidden) { const m = ioBox.dataset.mode; closeIo(); $(m === "open" ? "#openBtn" : "#exportBtn").focus(); } });

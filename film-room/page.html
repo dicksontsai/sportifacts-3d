@@ -2,84 +2,102 @@
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,72,500;1,72,500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Josefin+Sans:wght@600&family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600;700&display=swap">
 <style>
 /*{{STYLE}}*/
 </style>
 
 <div class="app" id="app">
-  <header class="top">
+  <header class="ribbon">
     <button class="back" id="backBtn" type="button" aria-label="Back" title="Back" hidden><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 8H3M7 3.5L2.5 8 7 12.5"/></svg></button>
     <button class="brand" id="homeBtn" type="button"><b id="brandWord">Sportifacts Film Room</b></button>
     <div class="crumbs" id="crumbs"></div>
     <div class="grow"></div>
+    <nav class="acts" id="acts" aria-label="This play" hidden>
+      <button type="button" id="saveBtn">Save</button>
+      <button type="button" id="exportBtn" aria-expanded="false" aria-controls="ioBox">Export</button>
+      <button type="button" id="openBtn" aria-expanded="false" aria-controls="ioBox">Open a file</button>
+    </nav>
   </header>
 
-  <!-- 1. the hub: pick a sport, or make a lesson of your own -->
+  <!-- 1. the hub: pick a sport -->
   <section class="screen" id="scrHome">
     <div class="intro">
       <h1>What are you watching?</h1>
-      <p>Pick a sport. Film Room draws its plays from above at real speed and explains them at your level.</p>
+      <p>Film Room is a coaching clipboard. Pick a sport, load a lesson or a line-up, then move the players, draw the routes and play it back.</p>
     </div>
     <div class="hub">
       <div class="sport-grid" id="sportGrid"></div>
       <div class="sport-chips" id="sportChips"></div>
-      <div class="own">
-        <h2>Or make your own lesson</h2>
-        <button class="own-card" id="ownMake" type="button" aria-expanded="false" aria-controls="makeForm"><small>Build it yourself</small><b>Place the players and draw the play</b><span>Drag players on the board, add steps and captions, and write the words.</span></button>
-        <form class="own-form" id="makeForm" autocomplete="off" hidden>
-          <div class="own-row"><span class="seg-label" id="makeSportLbl">Sport</span><label class="pill-sel"><select id="makeSport" aria-labelledby="makeSportLbl"></select></label><button type="submit" class="mk-go">Start building</button></div>
-        </form>
-      </div>
     </div>
   </section>
 
-  <!-- 2. one sport on one screen: the level of play and its lessons -->
-  <section class="screen" id="scrSport" hidden>
-    <div class="sp">
-      <div class="sp-head"><h1 id="spName"></h1><p id="spHook"></p></div>
-      <div class="sp-level"><span class="seg-label" id="levelLbl">Level</span><div class="pick" id="levelSeg" role="group" aria-labelledby="levelLbl"></div><p class="level-note" id="levelNote" hidden></p></div>
-      <div class="sp-main">
-        <div class="tabs" id="tabs" role="tablist" aria-label="Lessons"></div>
-        <div class="topic-list" id="topicList" role="tabpanel"></div>
-        <div class="q-block" id="makeBlock" hidden>
-          <h2>Or make your own lesson</h2>
-          <button class="own-card" id="makeOpen" type="button"><small>Build it yourself</small><b>Place the players and draw the play</b><span>Drag players on the board, add steps and captions, and write the words.</span></button>
-        </div>
-        <div class="more" id="moreBlock" hidden></div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 3. a play: the board first, the words beside it (under it on a phone) -->
-  <section class="screen" id="scrLesson" hidden>
-    <div class="lesson">
-      <div class="film">
-        <div class="film-head"><h3 id="visualTitle"></h3><button class="keybtn" id="copyBtn" type="button" hidden>Edit a copy</button><button class="keybtn" id="keyBtn" type="button" aria-expanded="false">Key</button></div>
-        <div class="board-area" id="boardArea">
-          <div class="board dark" id="board"><svg id="svg" role="img" aria-label="Diagram"></svg></div>
+  <!-- 2. a sport's board: the play in the middle, what can be loaded into it at the side, its timeline underneath -->
+  <section class="screen" id="scrBoard" hidden>
+    <div class="io paper" id="ioBox" hidden></div>
+    <div class="lesson work">
+      <div class="stage">
+        <div class="film mount">
+          <h2 class="vh" id="visualTitle"></h2>
+          <div class="board-area" id="boardArea">
+            <div class="board dark" id="board"><svg id="svg" role="img" aria-label="Diagram"></svg></div>
+            <button class="keybtn" id="keyBtn" type="button" aria-expanded="false">Key</button>
+            <div class="pop" id="pop" hidden></div>
+          </div>
           <div class="caption" aria-live="polite"><div class="cap" id="caption"></div></div>
-          <div class="pop" id="pop" hidden></div>
+          <div class="legend" id="legend" hidden></div>
         </div>
-        <div class="controls" id="controls"></div>
-        <div class="legend" id="legend" hidden></div>
+        <div class="reel paper" id="tl">
+          <div class="tl-bar">
+            <div class="controls" id="controls"></div>
+            <div class="tl-tools" id="mkAdd"></div>
+            <button type="button" class="chip" id="mkUndo" disabled>Undo</button>
+          </div>
+          <div class="tl-grid" id="tlGrid"></div>
+          <p class="mk-hint" id="mkHint"></p>
+          <div class="mk-boxes">
+            <div class="mk-box" id="mkStepBox" hidden></div>
+            <div class="mk-box" id="mkSel" hidden></div>
+          </div>
+          <span class="hint" id="mkSaved" aria-live="polite"></span>
+        </div>
       </div>
-      <article class="reader">
-        <div class="reader-scroll" id="readerScroll">
-          <div class="lens" id="lessonLens"></div>
-          <h2 id="lessonTitle"></h2>
-          <div class="prose" id="lessonBody"></div>
+      <aside class="lib paper" id="lib" aria-label="Lessons, line-ups and your plays">
+        <div class="tabs" id="libTabs" role="tablist" aria-label="What to load into the board"></div>
+        <div class="lib-pane" id="paneLessons" role="tabpanel">
+          <div class="chips" id="tabs" role="group" aria-label="Lesson lists"></div>
+          <div class="topic-list" id="topicList"></div>
+          <div class="more" id="moreBlock" hidden></div>
         </div>
-      </article>
-      <!-- the lesson maker takes the words' place beside the board -->
-      <aside class="maker" id="makerPane" aria-label="Lesson maker" hidden></aside>
+        <div class="lib-pane" id="paneLineups" role="tabpanel" hidden>
+          <div class="mk-setup" id="mkSetupBody"></div>
+          <p class="note" id="lineupNote" hidden></p>
+        </div>
+        <div class="lib-pane" id="paneMine" role="tabpanel" hidden>
+          <div class="topic-list" id="mineList"></div>
+        </div>
+        <div class="lib-pane" id="paneWords" role="tabpanel" hidden>
+          <article class="reader" id="readerScroll">
+            <div class="lens" id="lessonLens"></div>
+            <h2 id="lessonTitle"></h2>
+            <div class="prose" id="lessonBody"></div>
+            <button type="button" class="mk-link" id="wordsEdit" hidden>Edit the words</button>
+          </article>
+          <form class="words-form" id="wordsForm" autocomplete="off" hidden>
+            <label class="mk-field"><span>Name</span><input type="text" id="mkTitle" maxlength="60" placeholder="Name your play"></label>
+            <label class="mk-field"><span>One line about it</span><input type="text" id="mkDesc" maxlength="100" placeholder="Shown in your list"></label>
+            <label class="mk-field"><span>The words</span><textarea id="mkText" rows="9" maxlength="4000" placeholder="Explain what happens and why. Write a player's tag in double square brackets, like [[QB]], and readers can tap it to find that player."></textarea></label>
+            <button type="submit" class="mk-btn">Done</button>
+          </form>
+        </div>
+      </aside>
     </div>
   </section>
 
   <footer class="foot" id="foot">
     <span>Built by Dickson Tsai with Claude</span>
     <details class="credits"><summary>Credits and limits</summary>
-      <p>The starter lessons and their diagrams were written with Claude. A program checks every diagram for players off the field, overlaps and broken steps; a coach has not reviewed them yet, so treat a detail that looks wrong as a question worth asking. Diagrams show where players go and when, not how fast a real play runs to the tenth of a second. The typefaces are Newsreader, Barlow and Barlow Condensed (SIL Open Font License 1.1).</p>
+      <p>The starter lessons and their diagrams were written with Claude. A program checks every diagram for players off the field, overlaps and broken steps; a coach has not reviewed them yet, so treat a detail that looks wrong as a question worth asking. Diagrams show where players go and when, not how fast a real play runs to the tenth of a second. The typefaces are Fraunces, Josefin Sans, Barlow and Barlow Condensed (SIL Open Font License 1.1).</p>
     </details>
   </footer>
 </div>

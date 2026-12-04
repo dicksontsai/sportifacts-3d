@@ -1,12 +1,13 @@
 // A first-time viewer's walk through the page, on a desktop and on a phone.
 //   NODE_PATH=$(npm root -g) node film-room/dev/tour.mjs [outdir] [sport ...]
-// For each sport: the hub, the sport's page, every level of play, every list
-// at that level, every lesson in the list. It opens each lesson, checks what a viewer
-// would notice (something off the side of the screen, cut-off text, a diagram
-// that is not in view, a card with no picture, a small tap target, a back
-// button that skips a level) and, for the first lesson of each list, watches
-// the diagram play through at real speed. With an outdir it saves a picture of
-// each kind of screen. Exit code 1 if it found anything.
+// For each sport: the hub, the sport's board with its first play loaded, every
+// list of lessons, every lesson in the list. It loads each lesson into the board
+// and checks what a viewer would notice (something off the side of the screen,
+// cut-off text, a diagram that is not in view, a row with no picture, a small tap
+// target, a timeline that does not match the steps, a back button with nowhere to
+// go) and, for the first lesson of each list, watches the diagram play through at
+// real speed. With an outdir it saves a picture of each kind of screen. Exit
+// code 1 if it found anything.
 import { createRequire } from 'node:module';
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
@@ -33,9 +34,9 @@ const lookAround = phone => {
   const name = el => (el.id ? '#' + el.id : el.className && typeof el.className === 'string' ? '.' + el.className.split(' ')[0] : el.tagName.toLowerCase()) + ' "' + (el.textContent || el.getAttribute('aria-label') || '').trim().slice(0, 30) + '"';
   if (document.documentElement.scrollWidth > innerWidth + 1) out.push(`the page scrolls sideways (${document.documentElement.scrollWidth} px wide on a ${innerWidth} px screen)`);
   const screen = [...document.querySelectorAll('.screen')].find(s => !s.hidden);
-  const scope = [document.querySelector('header.top'), screen, document.querySelector('#foot:not([hidden])')].filter(Boolean);
+  const scope = [document.querySelector('header.ribbon'), screen, document.querySelector('#foot:not([hidden])')].filter(Boolean);
   scope.forEach(root => root.querySelectorAll('button, a, h1, h2, h3, select, .caption, .crumbs').forEach(el => {
-    if (!vis(el) || el.matches('.tab:not([aria-selected="true"])')) return;   // the lists sit on a strip that scrolls sideways; only the chosen one has to be in view
+    if (!vis(el) || el.matches('#libTabs button:not([aria-selected="true"])') || el.closest('.board')) return;   // the side list's tabs sit on a strip that can scroll sideways; a wide field scrolls inside its own frame
     const r = el.getBoundingClientRect();
     if (r.right > innerWidth + 1 || r.left < -1) out.push(`off the side of the screen: ${name(el)}`);
     if (el.matches('button, h1, h2, h3') && el.scrollWidth > el.clientWidth + 2 && getComputedStyle(el).overflow !== 'visible') out.push(`text cut off: ${name(el)}`);
@@ -71,18 +72,24 @@ for (const phone of [false, true]) {
     const first = sport === sports[0];
     if (await page.locator('#homeBtn').isEnabled()) await page.evaluate(() => document.querySelector('#homeBtn').click());
     await page.locator(`[data-sport="${sport}"]`).click();
-    note(sport, await screenIs('sport'));
-    const levels = await page.locator('#levelSeg .chip').allTextContents();
-    if (levels.length < 3) note(sport, [`only ${levels.length} levels`]);
-    for (let lv = 0; lv < levels.length; lv++) {
-    const top = lv === levels.length - 1;
-    await page.locator('#levelSeg .chip').nth(lv).click();
-    if (!(await page.locator('#levelNote').textContent()).trim() || !(await page.locator('#levelNote').isVisible())) note(`${sport} · ${levels[lv]}`, ['no line saying what this level is like']);
-    const goals = await page.locator('#tabs .tab').allTextContents();
+    note(sport, await screenIs('board'));
+    await settle();
+    // the sport opens with a play already on the board, and says which
+    note(sport, await page.evaluate(() => {
+      const out = [], F = window.__filmroom;
+      if (!F.state.cur) out.push('no play is loaded when the sport opens');
+      if (document.querySelectorAll('#crumbs .here').length < 2) out.push('the header does not name the sport and the play');
+      if (!document.querySelector('#topicList .topic.on')) out.push('the play on the board is not marked in the list');
+      if (document.querySelector('#levelSeg, [id*="level" i]')) out.push('a level picker is on the page');
+      return out;
+    }));
+    if (first) await shot('2-board');
+    const goals = await page.locator('#tabs .chip').allTextContents();
     if (goals.length < 3) note(sport, [`only ${goals.length} lists`]);
     for (let g = 0; g < goals.length; g++) {
-      const here = `${sport} · ${levels[lv]} · ${goals[g]}`;
-      await page.locator('#tabs .tab').nth(g).click();
+      const here = `${sport} · ${goals[g]}`;
+      await page.locator('#libTabs [data-tab="lessons"]').click();
+      await page.locator('#tabs .chip').nth(g).click();
       await settle();
       note(here, await page.evaluate(lookAround, phone));
       note(here, await page.evaluate(() => {
@@ -90,33 +97,34 @@ for (const phone of [false, true]) {
         const rows = [...document.querySelectorAll('#topicList .topic')];
         rows.forEach(r => {
           const name = r.querySelector('b').textContent;
-          if (r.classList.contains('plain')) { if (r.querySelector('small').textContent !== 'Words only') out.push(`a row with no picture that does not say so: "${name}"`); return; }
+          if (r.classList.contains('plain')) { if (!/Words only$/i.test(r.querySelector('small').textContent)) out.push(`a row with no picture that does not say so: "${name}"`); return; }
           if (!r.querySelector('.art .thumb svg')) out.push(`no picture on the row "${name}"`);
           if (!/\d+ steps? · \d+ s/.test(r.querySelector('small').textContent)) out.push(`no length on the row "${name}"`);
         });
-        if (rows.filter(r => r.classList.contains('plain')).length > 1) out.push('more than one lesson in this list has no picture');
         return out;
       }));
-      if (first && top && g === 0) await shot('2-sport');
       const topics = await page.locator('#topicList .topic b').allTextContents();
       const plain = await page.locator('#topicList .topic').evaluateAll(rows => rows.map(r => r.classList.contains('plain')));
-      /* the viewer's own list starts empty: it holds only what they make */
-      if (topics.length < 3 && goals[g] !== 'My lessons') note(here, [`only ${topics.length} lessons listed`]);
+      if (topics.length < 3) note(here, [`only ${topics.length} lessons listed`]);
       for (let t = 0; t < topics.length; t++) {
         const at = `${here} · ${topics[t]}`;
+        await page.locator('#libTabs [data-tab="lessons"]').click();
         await page.locator('#topicList .topic').nth(t).click();
-        note(at, await screenIs('lesson'));
+        note(at, await screenIs('board'));
+        await page.evaluate(() => scrollTo(0, 0));
         await page.waitForTimeout(80);
         note(at, await page.evaluate(lookAround, phone));
-        note(at, await page.evaluate(([phone, wordsOnly]) => {
-          const out = [], v = window.__filmroom.visual();
+        note(at, await page.evaluate(([phone, wordsOnly, title]) => {
+          const out = [], v = window.__filmroom.visual(), M = window.__filmroomMaker.Maker;
+          if (document.querySelector('#paneWords').hidden) out.push('loading a lesson did not show its words');
+          if (document.querySelector('#lessonTitle').textContent !== title) out.push('the words are not this lesson\'s');
           if (!document.querySelector('#lessonBody').textContent.trim()) out.push('the lesson has no text');
-          // nothing on the page asks Claude anything
-          if ([...document.querySelectorAll('textarea, input:not([type=range])')].some(el => el.getClientRects().length)) out.push('a question box is on the lesson');
+          if (![...document.querySelectorAll('#crumbs .here')].some(e => e.textContent === title) && !phone) out.push('the header does not name the play');
           if (wordsOnly) {
-            // a lesson told in words: no empty board panel, and the words start near the top
+            // a lesson told in words: no empty board, and the words start near the top
             if (v) out.push('a words-only row opened a diagram');
-            const film = document.querySelector('.film'); if (film.getBoundingClientRect().height > 0) out.push('an empty board panel shows on a words-only lesson');
+            const film = document.querySelector('.film'); if (film.getBoundingClientRect().height > 0) out.push('an empty board shows on a words-only lesson');
+            if (document.querySelector('#tl').getBoundingClientRect().height > 0) out.push('a timeline shows on a words-only lesson');
             if (document.querySelector('#lessonBody').getBoundingClientRect().top > innerHeight * 0.5) out.push('the words start more than halfway down the screen');
             return out;
           }
@@ -124,21 +132,22 @@ for (const phone of [false, true]) {
           const r = document.querySelector('#board').getBoundingClientRect();
           if (r.width < 200 || r.height < 120) out.push(`the diagram is tiny (${Math.round(r.width)}×${Math.round(r.height)})`);
           if (r.bottom > innerHeight + 1 || r.top < 0) out.push('the diagram does not fit on the screen');
-          const c = document.querySelector('#controls').getBoundingClientRect();
-          if (c.bottom > innerHeight + 1) out.push('the play controls are below the screen');
-          if (phone) {
-            // the words have to be readable under the board: a strip of text between the board panel and the question box
-            const film = document.querySelector('.film').getBoundingClientRect();
-            if (innerHeight - film.bottom < 180) out.push(`only ${Math.round(innerHeight - film.bottom)} px of text shows under the board`);
-          }
-          if (document.querySelectorAll('#controls .marks i').length < v.durs.length) out.push('fewer step marks on the timeline than steps');
-          if (!document.querySelector('#controls .pb input[type=range]')) out.push('no timeline to scrub');
+          const c = document.querySelector('#controls .pp').getBoundingClientRect();
+          if (c.bottom > innerHeight + 1) out.push('the play button is below the screen');
+          if (document.querySelectorAll('#tlGrid .tl-clip').length !== v.durs.length) out.push('the timeline does not show one clip per step');
+          if (!document.querySelector('#tlGrid [role="slider"]')) out.push('no ruler to scrub');
+          if (!document.querySelector('#tlGrid .tl-ph')) out.push('no playhead on the timeline');
           if (document.querySelectorAll('#controls .spd button').length < 3) out.push('no slow-motion speeds');
+          // a play drawn from above can be changed; anything else only plays, and says so by having no tools
+          const tools = document.querySelectorAll('#mkAdd button').length;
+          if (M.on && (tools < 3 || document.querySelector('#saveBtn').disabled)) out.push('a play that can be changed has no tools or cannot be saved');
+          if (!M.on && (tools || !document.querySelector('#saveBtn').disabled)) out.push('tools or Save are offered on a diagram that only plays');
+          if (M.on && v.kind === 'field' && document.querySelectorAll('#tlGrid .tl-row.trk').length < 1 && window.__filmroomMaker.Maker.it.board.steps.some(s => s.moves.length)) out.push('players move but no player has a track');
           return out;
-        }, [phone, plain[t]]));
-        if (first && top && g === 0 && t === 0) await shot('3-play');
+        }, [phone, plain[t], topics[t]]));
+        if (first && g === 1 && t === 0) await shot('3-play');
         if (outdir && plain[t] && !shot.words) { shot.words = true; await shot('5-words-only'); }
-        if (t === 0 && top) {
+        if (t === 0) {
           // watch it through at real speed: it starts by itself, the caption follows the steps, it stops at the end
           const v = await page.evaluate(() => window.__filmroom.visual());
           if (v) {
@@ -152,35 +161,29 @@ for (const phone of [false, true]) {
             const label = await page.locator('#controls .pp').getAttribute('aria-label');
             if (/pause/i.test(label || '')) note(at, ['still playing well after the last step should have ended']);
             if (phone) {
-              // scrolled down into the words, the board is still on the screen
+              // scrolled down into the timeline and the list, the board is still on the screen
               await page.evaluate(() => scrollTo(0, 400)); await page.waitForTimeout(120);
-              note(at, await page.evaluate(() => { const r = document.querySelector('#board').getBoundingClientRect(); return scrollY > 50 && (r.top < -1 || r.bottom > innerHeight) ? ['the board scrolls away with the words'] : []; }));
-              if (first && g === 0) await shot('4-play-reading');
+              note(at, await page.evaluate(() => { const r = document.querySelector('#board').getBoundingClientRect(); return scrollY > 50 && (r.top < -1 || r.bottom > innerHeight) ? ['the board scrolls away with the list'] : []; }));
+              if (first && g === 1) await shot('4-play-scrolled');
               await page.evaluate(() => scrollTo(0, 0));
             }
           }
         }
-        // back goes one level, to the list this lesson came from
-        await page.locator('#backBtn').click();
-        note(at + ' · Back', await screenIs('sport'));
-        const tabNow = await page.locator('#tabs .tab[aria-selected="true"]').textContent();
-        if (tabNow !== goals[g]) note(at + ' · Back', [`came back to "${tabNow}", not the list the lesson was in`]);
-        const again = await page.locator('#topicList .topic b').allTextContents();
-        if (again.join('|') !== topics.join('|')) note(at + ' · Back', ['the list changed after coming back']);
-      }
-      // from a lesson, the sport in the header goes up to its page; from there, Back goes to the hub
-      if (g === 0 && top && topics.length) {
-        await page.locator('#topicList .topic').first().click();
-        if (!phone && !(await page.locator('#crumbs .crumb.hide-sm').isVisible())) note(here, ['no link in the header back to the list']);
-        await page.locator('#crumbs .crumb.up').click();
-        note(`${sport} · header link`, await screenIs('sport'));
-        await page.locator('#backBtn').click();
-        note(`${sport} · Back from the sport`, await screenIs('home'));
-        if (await page.locator('#backBtn').isVisible()) note('home', ['a back button on the hub, with nowhere to go']);
-        await page.locator(`[data-sport="${sport}"]`).click();
+        // back in the list, the lesson on the board is the one that is marked, in the list it came from
+        await page.locator('#libTabs [data-tab="lessons"]').click();
+        note(at + ' · the list', await page.evaluate(([g, title]) => {
+          const out = [], on = document.querySelector('#topicList .topic.on b');
+          if (document.querySelectorAll('#tabs .chip')[g].getAttribute('aria-pressed') !== 'true') out.push('came back to a different list');
+          if (!on || on.textContent !== title) out.push('the lesson on the board is not the one marked in the list');
+          return out;
+        }, [g, topics[t]]));
       }
     }
-    }
+    // Back goes up one level, to the hub, and there is nowhere further back from there
+    await page.locator('#backBtn').click();
+    note(`${sport} · Back`, await screenIs('home'));
+    if (await page.locator('#backBtn').isVisible()) note('home', ['a back button on the hub, with nowhere to go']);
+    if (await page.locator('#acts').isVisible()) note('home', ['Save and Export show on the hub, with no play to save']);
   }
   await page.close();
 }
