@@ -186,7 +186,7 @@ addEventListener("resize", () => { if (state.screen === "board" && V && !TL.drag
 let saver = null;
 (async () => { try { const d = window.claude && typeof window.claude.use === "function" ? await window.claude.use("downloads") : null; saver = d && typeof d.save === "function" ? d : null; } catch (e) { saver = null; } })();
 const ioBox = $("#ioBox");
-function closeIo(){ if (ioBox.hidden) return; ioBox.hidden = true; ioBox.innerHTML = ""; $("#exportBtn").setAttribute("aria-expanded", "false"); $("#openBtn").setAttribute("aria-expanded", "false"); }
+function closeIo(){ if (ioBox.hidden) return; ioBox.hidden = true; ioBox.innerHTML = ""; $("#exportBtn").setAttribute("aria-expanded", "false"); }
 function ioShell(title, sub){
   ioBox.innerHTML = ""; ioBox.hidden = false;
   const head = document.createElement("div"); head.className = "io-head";
@@ -201,7 +201,7 @@ const ioNote = text => { let n = ioBox.querySelector(".io-msg"); if (!n) { n = d
 function openIo(mode){
   if (!ioBox.hidden && ioBox.dataset.mode === mode) { closeIo(); return; }
   ioBox.dataset.mode = mode;
-  $("#exportBtn").setAttribute("aria-expanded", String(mode === "export")); $("#openBtn").setAttribute("aria-expanded", String(mode === "open"));
+  $("#exportBtn").setAttribute("aria-expanded", String(mode === "export"));
   if (mode === "export") {
     const it = Maker.on ? Maker.it : null;
     if (!it) { ioShell("Export this play", "This diagram only plays, so there is nothing of yours to export. Load a lesson drawn from above, or start a new play under My plays."); return; }
@@ -238,7 +238,6 @@ function openIo(mode){
   }
 }
 $("#exportBtn").addEventListener("click", () => openIo("export"));
-$("#openBtn").addEventListener("click", () => openIo("open"));
 /* Save: a starter lesson that was changed (or not) becomes one of the viewer's own plays */
 $("#saveBtn").addEventListener("click", () => {
   if (!Maker.on) return;
@@ -246,4 +245,4 @@ $("#saveBtn").addEventListener("click", () => {
   if (!Maker.dirty && !was) $("#mkSaved").textContent = "Saved under My plays, in this browser";
   renderCrumbs(); if (state.lib === "mine" || state.lib === "words") renderLib();
 });
-document.addEventListener("keydown", e => { if (e.key === "Escape" && !ioBox.hidden) { const m = ioBox.dataset.mode; closeIo(); $(m === "open" ? "#openBtn" : "#exportBtn").focus(); } });
+document.addEventListener("keydown", e => { if (e.key === "Escape" && !ioBox.hidden) { const m = ioBox.dataset.mode; closeIo(); const b = m === "open" ? $("#mineList .mk-btn") : $("#exportBtn"); if (b && b.offsetParent) b.focus(); } });

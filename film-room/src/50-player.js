@@ -415,7 +415,6 @@ document.addEventListener("keydown", e => {
   if (e.target.closest("input,textarea,select,[contenteditable]")) return;
   if (e.key === "Home") { e.preventDefault(); clock.pause(); playState.step = -1; clock.seek(0); }
 });
-$("#tl").insertAdjacentHTML("beforeend", '<p class="keyhint" aria-hidden="true"><kbd>Space</kbd> play or pause · <kbd>←</kbd> <kbd>→</kbd> frame by frame · <kbd>Shift</kbd> + <kbd>←</kbd> <kbd>→</kbd> step · <kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd> speed</p>');
 
 /* player popover (field only) */
 const pop = $("#pop");

@@ -232,7 +232,7 @@ for (const phone of [false, true]) {
   await lib('mine');
   await tapOn('.topic-wrap.made .topic-x'); await tapOn('.topic-wrap.made .topic-x');
   check(await mk(() => !document.querySelector('.topic-wrap.made') && window.__filmroomMaker.madeAll().length === 0), 'my plays', 'Remove did not remove the play');
-  await btn('Open a file or a code');
+  await btn('Open a file');
   await type('#ioBox textarea', 'not a play'); await btn('Open it');
   check(await mk(() => { const n = document.querySelector('#ioBox .io-msg'); return n && n.textContent.length > 0; }), 'open', 'text that is not a play was taken without a word');
   await shot('11-open'); await look('open a file');
@@ -289,11 +289,6 @@ for (const phone of [false, true]) {
     check(await mk(() => !!document.querySelector('.topic-wrap.made')), `${sport}`, 'the new play is not under My plays');
     await tapOn('#backBtn');
   }
-  // the track's diagrams only play: no tools, nothing to save, and My plays says why
-  await tapOn('[data-sport="track"]'); await settle();
-  await lib('mine');
-  check(await mk(() => !document.querySelector('#mkAdd button') && document.querySelector('#saveBtn').disabled && !document.querySelector('#mineList button') && document.querySelector('#mineList .note')), 'track', 'the track board offers tools it does not have');
-  await look('track');
   await ctx.close();
 }
 await browser.close();

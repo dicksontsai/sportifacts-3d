@@ -5,9 +5,8 @@
    handed to someone else as a file or a code. Paused, the board shows the end of the step that is open, so a drag always says
    "this is where they end up"; the timeline under the board (86-timeline.js) opens a step, stretches it and scrubs through. */
 const Maker = {on:false, it:null, kept:false, step:0, sel:null, hist:[], drag:null, dirty:false, saveT:0, team:"a", layer:null, hs:[], hitR:1, drawn:false, playing:false};
-const MK_STEPS = 6, MK_DURS = [1, 1.5, 2.2, 3, 4, 5, 6];
+const MK_STEPS = 6;
 const MK_KINDS = {route:"Run or route", run:"Carry or sprint (heavy line)", block:"Block or screen", drop:"Drop back or shift (dashed)", dribble:"Dribble (zigzag)"};
-const MK_LINES = {football:"Hash marks", basketball:"Court lines", hockey:"Rink lines", swimming:"Pool"};
 const MK_FIELDS = {
   soccer:{key:"pitch", label:"Pitch", opts:[["", "Full size"], ["9v9", "9 a side"], ["7v7", "7 a side"]]},
   baseball:{key:"diamond", label:"Diamond", opts:[["", "90 ft bases"], ["60", "60 ft bases"]]},
@@ -378,10 +377,6 @@ function mkPaintSetup(){
   const body = $("#mkSetupBody"), it = Maker.it, board = it.board, sp = SPORT[it.sport], Fd = fieldFor(it.sport, board); body.innerHTML = "";
   const row = (...nodes) => { const r = document.createElement("div"); r.className = "mk-row"; r.append(...nodes); body.appendChild(r); };
   const top = [];
-  /* hash marks, the lane and the arc, the trapezoid and the pool differ by level of play: there the field can be drawn either way */
-  if (MK_LINES[it.sport]) top.push(mkField(MK_LINES[it.sport], mkSelect(sp.levels.map(l => [l, l]), it.level, v => { it.level = v; state.level = v;
-    /* with nothing drawn yet, the swimmers move to the new pool's blocks */
-    mkEdit(bd => { if (Fd.pool && !bd.steps.length) bd.players = seedBoard(it.sport, v).players; }); mkTouch(); })));
   const fo = MK_FIELDS[it.sport];
   if (fo) top.push(mkField(fo.label, mkSelect(fo.opts, board[fo.key] == null ? "" : String(board[fo.key]), v => mkEdit(bd => {
     const was = fieldFor(it.sport, bd);
@@ -417,9 +412,8 @@ function mkPaintSetup(){
 function mkPaint(){
   const it = Maker.it; if (!it) return;
   const board = it.board, n = board.steps.length, k = Maker.step, Fd = fieldFor(it.sport, board);
-  const who = Fd.pool ? "a swimmer" : Fd.holes ? "the golfer" : "a player", ballTip = Fd.pool ? "" : Fd.holes ? " Drag the ball to where the shot finishes." : " To pass, pick the player who gets the ball.";
-  $("#mkHint").textContent = !k ? `This is the picture before anything moves. Drag ${Fd.pool ? "swimmers" : Fd.holes ? "the golfer" : "players"} to where they start.${n ? "" : " Then add the first step and drag again to draw the moves."}`
-    : `Step ${k}: drag ${who} to where they get to and the line is drawn for you.${ballTip}`;
+  /* a play with no steps yet says how to begin; after that the board and the timeline speak for themselves */
+  $("#mkHint").textContent = n ? "" : `Drag ${Fd.pool ? "swimmers" : Fd.holes ? "the golfer" : "players"} to where they start, then add the first step and drag again to draw the moves.`;
   mkPaintSel();
   const box = $("#mkStepBox"); box.innerHTML = ""; box.hidden = !k;
   if (k) {
@@ -428,12 +422,6 @@ function mkPaint(){
     cap.addEventListener("input", () => { st.caption = cap.value.replace(/\s+/g, " ").slice(0, 140); if (V && V.steps[k-1]) { V.steps[k-1].caption = str(st.caption, 140); frame(clock.t); } mkTouch(); });
     box.appendChild(mkField(`Caption for step ${k}`, cap));
     const row = document.createElement("div"); row.className = "mk-row";
-    const di = MK_DURS.reduce((best, d, i) => Math.abs(d - st.dur) < Math.abs(MK_DURS[best] - st.dur) ? i : best, 0);
-    const len = document.createElement("span"); len.className = "mk-len"; const val = document.createElement("b"); val.textContent = `${st.dur} s`;
-    const setDur = i => mkEdit(bd => { bd.steps[k-1].dur = MK_DURS[clamp(i, 0, MK_DURS.length - 1)]; });
-    const less = mkBtn("−", "mk-btn sq", () => setDur(di - 1)), more = mkBtn("+", "mk-btn sq", () => setDur(di + 1));
-    less.setAttribute("aria-label", "Shorter step"); more.setAttribute("aria-label", "Longer step"); less.disabled = di === 0 && st.dur <= MK_DURS[0]; more.disabled = di === MK_DURS.length - 1;
-    len.append(less, val, more); row.appendChild(mkField("Takes", len));
     if (st.ball) row.appendChild(mkBtn("Undo this step's pass", "mk-btn", () => mkEdit(bd => { delete bd.steps[k-1].ball; })));
     row.appendChild(mkBtn("Remove this step", "mk-btn", () => mkEdit(bd => {
       bd.steps.splice(k-1, 1);
@@ -480,13 +468,13 @@ function newPlay(){
 function mkList(sp, list){
   const made = madeFor(sp);
   const top = document.createElement("div"); top.className = "mk-listtop";
-  top.append(mkBtn("New play", "mk-go", newPlay), mkBtn("Open a file or a code", "mk-btn", () => openIo("open")));
+  top.append(mkBtn("New play", "mk-go", newPlay), mkBtn("Open a file", "mk-btn", () => openIo("open")));
   list.append(top);
   if (!made.length) { const p = document.createElement("p"); p.className = "note"; p.textContent = "Plays you save are kept here, in this browser. Change any lesson and press Save, or start a new play."; list.appendChild(p); return 0; }
   made.forEach(m => {
     const row = topicRow(m.title || "Untitled play", "", () => openMade(m));
     if (Maker.on && Maker.kept && Maker.it.id === m.id) row.b.classList.add("on");
-    if (m.board.players && m.board.players.length) wantThumb(row.art, "made:" + m.id + ":" + m.at, sp.key, {...m.board, lines:linesFor(m.level)}, th => row.meta.textContent = lengthText(th));
+    if (m.board.players && m.board.players.length) wantThumb(row.art, "made:" + m.id + ":" + m.at, sp.key, {...m.board, lines:linesFor(m.level)});
     else row.b.classList.add("plain");
     const wrap = document.createElement("div"); wrap.className = "topic-wrap made"; wrap.appendChild(row.b);
     const name = m.title || "Untitled play";

@@ -154,7 +154,6 @@ function renderLib(){
   else if (state.lib === "mine") renderMine();
   else renderWords();
 }
-const lengthText = th => th.steps ? `${th.steps} ${th.steps === 1 ? "step" : "steps"} · ${Math.round(th.total)} s` : "";
 function topicRow(title, desc, onOpen){
   const b = document.createElement("button"); b.type = "button"; b.className = "topic";
   const art = document.createElement("div"); art.className = "art empty";
@@ -176,18 +175,12 @@ function renderLessons(){
     const row = topicRow(tp.title, "", () => loadLesson(tp)), spec = tp.lesson && tp.lesson.board, tag = levelTag(sp, tp);
     row.b.dataset.id = tp.id; row.b.title = tp.desc || "";
     if (state.cur && state.cur.from === tp.id) row.b.classList.add("on");
-    if (spec) wantThumb(row.art, "t:" + sp.key + ":" + tp.id, sp.key, atLevel(spec, levelOf(sp, tp)), th => row.meta.textContent = [tag, lengthText(th)].filter(Boolean).join(" · "));
+    if (spec) { wantThumb(row.art, "t:" + sp.key + ":" + tp.id, sp.key, atLevel(spec, levelOf(sp, tp))); row.meta.textContent = tag; }
     else { row.b.classList.add("plain"); row.meta.textContent = [tag, "Words only"].filter(Boolean).join(" · "); }
     list.appendChild(row.b);
   });
   /* where the list scrolls on its own (a laptop), the lesson on the board is brought into view */
   { const on = list.querySelector(".topic.on"), pane = $("#paneLessons"); if (on && pane.scrollHeight > pane.clientHeight + 4) pane.scrollTop = Math.max(0, on.offsetTop - pane.offsetTop - 70); }
-  const more = $("#moreBlock"); more.innerHTML = ""; more.hidden = true;
-  const EXPERIENCES = {football:[{title:"Call plays from the booth", text:"Read the defense and radio the call to your QB.", url:"https://claude.ai/artifact/CYiaBzucbTGV8wUa1jwFa8"},{title:"Call the game on TV", text:"Do play-by-play for a live drive.", url:"https://claude.ai/artifact/MWeNDVQ2hTvWwfKuE9SSci"},{title:"Run the TV truck", text:"Pick the cameras and replays as the producer.", url:"https://claude.ai/artifact/JwVnFKZjiCtkSB7SFDbqhF"}]};
-  if (EXPERIENCES[state.sport]) {
-    more.hidden = false; const h = document.createElement("h3"); h.textContent = `More ways to learn ${sp.name.toLowerCase()}`; more.appendChild(h);
-    EXPERIENCES[state.sport].forEach(x => { const d = document.createElement("a"); d.className = "exp"; d.href = x.url; d.target = "_blank"; d.rel = "noopener"; d.innerHTML = `<div><b></b><span class="note"></span></div><small>Open ↗</small>`; d.querySelector("b").textContent = x.title; d.querySelector(".note").textContent = x.text; d.firstChild.style.flex = "1"; more.appendChild(d); });
-  }
 }
 /* the line-ups (and the field) of the play on the board */
 function renderLineups(){

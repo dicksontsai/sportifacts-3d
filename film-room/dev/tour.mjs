@@ -59,13 +59,13 @@ for (const phone of [false, true]) {
   const settle = () => page.waitForFunction(() => window.__filmroom.thumbsLeft() === 0);
   await settle();
   note('home', await page.evaluate(lookAround, phone));
-  note('home', await page.evaluate(() => {
+  note('home', await page.evaluate(sportCount => {
     const out = [], n = document.querySelectorAll('[data-sport]').length;
-    if (n < 11) out.push(`only ${n} sports to pick`);
+    if (n !== sportCount) out.push(`${n} sports to pick, not ${sportCount}`);
     document.querySelectorAll('#sportGrid .sport').forEach(c => { if (!c.querySelector('.art .thumb svg')) out.push(`no play drawn on the ${c.dataset.sport} card`); });
-    if (document.querySelectorAll('#sportGrid .sport').length < 11) out.push('fewer than 11 sports shown by a play');
+    if (document.querySelectorAll('#sportGrid .sport').length < sportCount) out.push('a sport is not shown by a play');
     return out;
-  }));
+  }, Object.keys(content).length));
   await shot('1-home');
 
   for (const sport of sports) {
@@ -99,7 +99,6 @@ for (const phone of [false, true]) {
           const name = r.querySelector('b').textContent;
           if (r.classList.contains('plain')) { if (!/Words only$/i.test(r.querySelector('small').textContent)) out.push(`a row with no picture that does not say so: "${name}"`); return; }
           if (!r.querySelector('.art .thumb svg')) out.push(`no picture on the row "${name}"`);
-          if (!/\d+ steps? · \d+ s/.test(r.querySelector('small').textContent)) out.push(`no length on the row "${name}"`);
         });
         return out;
       }));
