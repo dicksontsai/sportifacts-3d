@@ -37,7 +37,7 @@ const lookAround = phone => {
     if (!vis(el) || el.matches('#libTabs button:not([aria-selected="true"])') || el.closest('.pb, .board')) return;
     const r = el.getBoundingClientRect();
     if (r.right > innerWidth + 1 || r.left < -1) out.push(`off the side of the screen: ${name(el)}`);
-    if (el.matches('button, h1, h2, h3') && el.scrollWidth > el.clientWidth + 2 && getComputedStyle(el).overflow !== 'visible') out.push(`text cut off: ${name(el)}`);
+    if (el.matches('button, h1, h2, h3') && !el.matches('.here.rename[title]') && el.scrollWidth > el.clientWidth + 2 && getComputedStyle(el).overflow !== 'visible') out.push(`text cut off: ${name(el)}`);
     if (phone && el.matches('button, a, select, input, summary') && !el.matches('.ptag, .mk-link, .sources a, .tl-clip') && (r.height < 28 || r.width < 28)) out.push(`small tap target (${Math.round(r.width)}×${Math.round(r.height)}): ${name(el)}`);
   }));
   return out;
@@ -166,6 +166,14 @@ for (const phone of [false, true]) {
   const bend = await mk(() => { const h = document.querySelector('.mk-mid'); if (!h) return null; const r = h.getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2]; });
   check(!!bend, 'step 2', 'no dot to bend the picked player\'s run');
   if (bend) { await drag(bend, [bend[0] - 35, bend[1] - 10]); b = await board(); const mv = b.steps[1].moves.find(m => m.id === 'LW'); check(mv && mv.path.length === 2, 'step 2', 'dragging the middle dot did not bend the run'); }
+  // a corner goes away with one tap on it, and Undo brings it back
+  { const way = await mk(() => { const h = document.querySelector('.mk-way'); if (!h) return null; const r = h.getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2]; });
+    check(!!way, 'step 2', 'a bent run shows no corner dot');
+    if (way) { await tap(way); b = await board(); check(b.steps[1].moves.find(m => m.id === 'LW').path.length === 1, 'step 2', 'a tap on a corner did not remove it'); await mk(() => window.scrollTo(0, 0)); await tapOn('#mkUndo'); b = await board(); check(b.steps[1].moves.find(m => m.id === 'LW').path.length === 2, 'step 2', 'Undo did not bring the corner back'); } }
+  // the picked player's bar in this step stands out on the timeline and says how long the move takes
+  p = await spot('LW'); await tap(p);
+  check(await mk(() => { const bar = document.querySelector('#tlGrid .tl-move.sel'); return !!bar && bar.dataset.id === 'LW' && /\d s$/.test(bar.textContent) && bar.getBoundingClientRect().height >= 20; }), 'timeline', 'the picked player\'s move is not marked on the timeline with its seconds');
+  if (phone) check(await mk(() => { const r = document.querySelector('#tlGrid .tl-row.trk.cur').getBoundingClientRect(), f = document.querySelector('.film').getBoundingClientRect(); return r.top >= f.bottom - 1 && r.bottom <= innerHeight; }), 'timeline', 'on a phone the picked player\'s bar is not brought into view');
   await type('#mkCap', 'The winger cuts inside');
 
   // 5. a label, a zone, and undo
@@ -182,6 +190,22 @@ for (const phone of [false, true]) {
   await shot('05-zone'); await look('zone picked');
   await tapOn('#mkUndo'); await tapOn('#mkUndo');
   b = await board(); check(b.zones.length === 0, 'tools', 'Undo did not take the zone back');
+
+  // 5b. a new person: a name, the letters on their dot, a side and a job; a viewer who taps them reads the name and the job
+  await mk(() => window.scrollTo(0, 0));
+  await btn('Add player');
+  await type('#mkSel [data-k="name"]', 'Side judge'); await page.waitForTimeout(60);
+  await page.locator('#mkSel .mk-chips .mk-chip').nth(2).click(); await page.waitForTimeout(60);
+  await type('#mkSel [data-k="job"]', 'Watches the far touchline'); await page.waitForTimeout(60);
+  b = await board();
+  { const sj = b.players.find(q => q.name === 'Side judge');
+    check(!!sj && sj.label === 'SJ' && sj.team === 'ref' && sj.job === 'Watches the far touchline', 'people', 'a new person did not take a name, letters for the dot, a side and a job');
+    check(await mk(() => [...document.querySelectorAll('#svg .tok text.tag')].some(t => t.textContent === 'Side judge')), 'people', 'the name is not written under the dot');
+    await mk(() => window.scrollTo(0, 0)); await tapOn('#editBtn');
+    if (sj) { const q = await page.evaluate(id => window.__filmroomMaker.spot(id), sj.id); await mk(() => window.__filmroom.seek(0)); await page.waitForTimeout(80); const q0 = await page.evaluate(id => window.__filmroomMaker.spot(id), sj.id); await tap(q0 || q);
+      check(await mk(() => { const pop = document.querySelector('#pop'); return !pop.hidden && /Side judge/.test(pop.textContent) && /Watches the far touchline/.test(pop.textContent); }), 'people', 'a viewer who taps the new person does not see their name and job'); }
+    await mk(() => window.scrollTo(0, 0)); await tapOn('#editBtn');
+    if (sj) { const q = await spot(sj.id); await tap(q); await btn('Remove this player'); b = await board(); check(b.players.length === 22, 'people', 'Remove this player did not remove the new person'); } }
 
   // 6. the timeline: one clip per step, a track for the ball and for each player who moves
   check(await mk(() => document.querySelectorAll('#tlGrid .tl-clip').length === 2 && !!document.querySelector('#tlGrid .tl-row.ball .tl-pass') && document.querySelectorAll('#tlGrid .tl-move').length >= 2), 'timeline', 'the timeline does not show the two steps, the pass and the moves');
@@ -289,8 +313,22 @@ for (const phone of [false, true]) {
   await tapOn('#editBtn');
   await shot('12-starter-changed'); await look('starter lesson, changed');
   await mk(() => window.scrollTo(0, 0));
+  // Save asks what to call it the first time, then says it is saved where the eye is
   await tapOn('#saveBtn');
-  check((await made()).some(m => m.sport === 'basketball'), 'starter lesson', 'Save did not keep the changed lesson under My plays');
+  check(await mk(() => { const i = document.querySelector('#ioBox input[type=text]'); return !!i && /my version/.test(i.value); }), 'starter lesson', 'Save did not ask for a name');
+  await tapOn('#ioBox button[type=submit]');
+  check((await made()).some(m => m.sport === 'basketball' && /my version/.test(m.title)), 'starter lesson', 'Save did not keep the changed lesson under My plays');
+  check(await mk(() => document.querySelector('#saveBtn').textContent === 'Saved' && !document.querySelector('#paneMine').hidden), 'starter lesson', 'nothing by the Save button says it was saved');
+  // a changed lesson that is left without saving can still be kept
+  await mk(() => { const F = window.__filmroom; const t = Object.values(F.CONTENT.basketball.topics).flat().filter(x => x.lesson && x.lesson.board && x.lesson.board.visual !== 'body' && (x.lesson.board.steps || []).length > 1)[1]; F.loadLesson(t); });
+  await page.waitForTimeout(200);
+  await tapOn('#tlGrid .tl-clip[data-step="1"]');
+  b = await board(); { const id = b.steps[0].moves[0].id, q = await spot(id); await drag(q, [q[0] + 22, q[1] + 16]); }
+  await mk(() => { const F = window.__filmroom; const t = Object.values(F.CONTENT.basketball.topics).flat().filter(x => x.lesson && x.lesson.board && x.lesson.board.visual !== 'body')[3]; F.loadLesson(t); });
+  await page.waitForTimeout(200);
+  check(await mk(() => { const bar = document.querySelector('#lostBar'); return !bar.hidden && /not saved/.test(bar.textContent); }), 'starter lesson', 'leaving a changed lesson without saving says nothing');
+  await btn('Keep them under My plays');
+  check((await made()).filter(m => m.sport === 'basketball').length === 2 && await mk(() => document.querySelector('#lostBar').hidden), 'starter lesson', 'Keep them under My plays did not keep the changed lesson');
   await tapOn('#backBtn');
 
   // 13. every sport the board can rearrange: a new play, one step, one move, play it

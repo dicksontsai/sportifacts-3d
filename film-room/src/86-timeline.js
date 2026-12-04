@@ -18,7 +18,9 @@ function tlMovers(){
 function tlRender(){
   if (thumbing) return;
   const g = tlGrid; g.innerHTML = ""; TL.ph = null; TL.clips = []; TL.ruler = null;
-  const tl = $("#tl"), n = V ? V.steps.length : 0, edit = Maker.on, total = TL.total = n ? V.total : 0;
+  const tl = $("#tl"), n = V ? V.steps.length : 0, edit = Maker.on, real = TL.total = n ? V.total : 0;
+  /* while a step is being stretched the scale holds still, so its edge stays under the pointer; it settles when the drag ends */
+  const total = TL.span = TL.drag && TL.drag.kind === "dur" && TL.drag.span ? TL.drag.span : real;
   tl.hidden = !V; if (!V) return;
   tl.classList.toggle("light", boardEl.classList.contains("light"));
   const canAdd = edit && n < MK_STEPS;
@@ -84,8 +86,9 @@ function tlRender(){
       const lane = rowOf("trk" + (id === sel ? " cur" : ""), who);
       B.steps.forEach((st, i) => { const m = st.moves.find(q => q.id === id); if (!m) return;
         const bar = mk("span", "tl-move " + p.team); bar.style.left = tlPct((V.starts[i] + m.delay * st.dur) / total); bar.style.width = `calc(${tlPct((m.end - m.delay) * st.dur / total)} - 2px)`;
-        if (edit) { bar.dataset.drag = "move"; bar.dataset.step = i + 1; bar.dataset.id = id; bar.title = `${p.label} in step ${i + 1}: drag an end to change when they set off or arrive`;
-          bar.append(mk("i", "e l"), mk("i", "e r")); }
+        if (edit) { bar.dataset.drag = "move"; bar.dataset.step = i + 1; bar.dataset.id = id; bar.title = `${p.label} in step ${i + 1}: drag an end to change when they set off or arrive. A shorter bar is a quicker move.`;
+          bar.append(mk("i", "e l"), mk("i", "e r"));
+          if (id === sel && Maker.step === i + 1) { bar.classList.add("sel"); bar.appendChild(mk("em", "", `${+((m.end - m.delay) * st.dur).toFixed(1)} s`)); } }
         lane.appendChild(bar); });
     });
     if (movers.length > max) {
@@ -102,7 +105,7 @@ function tlTick(){
   $("#tl").classList.toggle("run", clock.running);
   if (!V || !TL.ph || !TL.total) return;
   const t = clamp(clock.t, 0, TL.total);
-  TL.ph.style.left = tlPct(t / TL.total);
+  TL.ph.style.left = tlPct(t / (TL.span || TL.total));
   if (TL.ruler) { TL.ruler.setAttribute("aria-valuenow", t.toFixed(1)); TL.ruler.setAttribute("aria-valuetext", `${t.toFixed(1)} seconds, step ${stepAt(t).i + 1} of ${V.steps.length}`); }
   const cur = t <= 0.0005 && !clock.running ? -1 : stepAt(t).i;
   TL.clips.forEach((c, i) => c.classList.toggle("now", i === cur));
@@ -118,16 +121,16 @@ function tlPick(id, step){
 /* ----- dragging on the timeline ----- */
 /* The grid is rebuilt while a drag changes the play, so the drag is held by the grid itself, which stays. */
 const tlLaneBox = () => { const r = (TL.ruler || tlGrid).getBoundingClientRect(); return r; };
-function tlSeek(ev){ const r = tlLaneBox(); if (r.width > 0 && TL.total) clock.seek(clamp((ev.clientX - r.left) / r.width, 0, 1) * TL.total); }
+function tlSeek(ev){ const r = tlLaneBox(); if (r.width > 0 && TL.total) clock.seek(clamp((ev.clientX - r.left) / r.width, 0, 1) * (TL.span || TL.total)); }
 /* a change made by a drag: drawn at once, remembered for Undo once the drag ends */
 function tlLive(fn){
   const it = Maker.it; if (!it) return;
   if (!TL.before) TL.before = JSON.stringify({b:it.board, t:it.text});
   fn(it.board);
-  if (!TL.raf) TL.raf = requestAnimationFrame(() => { TL.raf = 0; if (Maker.on) { mkRender(); mkPaint(); } });
+  if (!TL.raf) TL.raf = requestAnimationFrame(() => { TL.raf = 0; if (Maker.on) { mkRender(); mkPaint(); if (TL.say && TL.drag) { const say = $("#mkHint"), b = say.querySelector("b"); say.textContent = ""; if (b) say.append(b, " "); say.append(TL.say); } } });
 }
 function tlDragEnd(){
-  const d = TL.drag; TL.drag = null; tlGrid.classList.remove("dragging");
+  const d = TL.drag; TL.drag = null; TL.say = ""; tlGrid.classList.remove("dragging");
   if (!d) return;
   if (d.kind === "seek") { if (d.wasRunning && clock.t < clock.t1 - 1e-3) clock.play(); return; }
   if (TL.raf) { cancelAnimationFrame(TL.raf); TL.raf = 0; }
@@ -147,7 +150,7 @@ tlGrid.addEventListener("pointerdown", ev => {
     if (!Maker.on) return;
     const st = Maker.it.board.steps[d.step - 1]; if (!st) return;
     clock.pause();
-    if (kind === "dur") d.dur0 = st.dur;
+    if (kind === "dur") { d.dur0 = st.dur; d.span = TL.total; }
     else if (kind === "pass") { if (!st.ball) return; d.at0 = clamp(num(st.ball.at, 0.4), 0, 0.9); }
     else { const m = st.moves.find(q => q.id === d.id); if (!m) return; d.d0 = clamp(num(m.delay, 0), 0, 0.8); d.e0 = clamp(num(m.end, 1), d.d0 + 0.15, 1);
       d.part = ev.target.classList.contains("l") ? "l" : ev.target.classList.contains("r") ? "r" : "mid"; }
@@ -165,8 +168,8 @@ tlGrid.addEventListener("pointermove", ev => {
   d.moved = true;
   tlLive(bd => {
     const st = bd.steps[d.step - 1]; if (!st) return;
-    if (d.kind === "dur") st.dur = clamp(+tlSnap(d.dur0 + dx / d.pps, 0.1).toFixed(1), 0.8, 6);
-    else if (d.kind === "pass") { if (st.ball) st.ball.at = +clamp(tlSnap(d.at0 + dx / (d.pps * st.dur), 0.05), 0, 0.9).toFixed(2); }
+    if (d.kind === "dur") { st.dur = clamp(+tlSnap(d.dur0 + dx / d.pps, 0.1).toFixed(1), 0.8, 6); TL.say = `Step ${d.step} takes ${st.dur} s.`; }
+    else if (d.kind === "pass") { if (st.ball) { st.ball.at = +clamp(tlSnap(d.at0 + dx / (d.pps * st.dur), 0.05), 0, 0.9).toFixed(2); TL.say = `The ball leaves ${+(st.ball.at * st.dur).toFixed(1)} s into the step.`; } }
     else { const m = st.moves.find(q => q.id === d.id); if (!m) return;
       const df = dx / (d.pps * st.dur); let a = d.d0, z = d.e0;
       if (d.part === "l") a = clamp(tlSnap(d.d0 + df, 0.05), 0, Math.min(0.8, z - 0.15));
@@ -174,7 +177,9 @@ tlGrid.addEventListener("pointermove", ev => {
       else { const sh = clamp(tlSnap(df, 0.05), -d.d0, Math.min(1 - d.e0, 0.8 - d.d0)); a = d.d0 + sh; z = d.e0 + sh; }
       a = +a.toFixed(2); z = +z.toFixed(2);
       if (a > 0) m.delay = a; else delete m.delay;
-      if (z < 1) m.end = z; else delete m.end; }
+      if (z < 1) m.end = z; else delete m.end;
+      const sec = f => `${+(f * st.dur).toFixed(1)} s`, pl = bd.players.find(q => q.id === d.id) || {}, who = pl.name || pl.label || "They";
+      TL.say = `${who} ${a > 0 ? "sets off " + sec(a) + " into the step" : "sets off as the step starts"}, and takes ${sec(z - a)} to get there.`; }
   });
 });
 tlGrid.addEventListener("pointerup", ev => { if (TL.drag && ev.pointerId === TL.drag.pid) tlDragEnd(); });
@@ -209,7 +214,7 @@ function openIo(mode){
     if (!it) { ioShell("Export this play", "This diagram only plays, so there is nothing of yours to export. Load a lesson drawn from above, or start a new play under My plays."); return; }
     mkSaveNow();
     const code = lessonCode(it), name = (it.title || "play").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 40) || "play";
-    const h = ioShell("Export this play", "The whole play goes with it: the line-ups, every step and its timing, the labels and the words. Open it again here with Open a file, on any device.");
+    const h = ioShell("Export this play", `The whole play goes with it: the line-ups, every step and its timing, the labels and the words. ${saver ? "Save it as a file, or copy it as text." : "Copy it as text and keep it anywhere."} To bring it back, on any device, use Open a file under My plays.`);
     const row = document.createElement("div"); row.className = "mk-row";
     const box = document.createElement("textarea"); box.readOnly = true; box.rows = 4; box.value = code; box.setAttribute("aria-label", "The play as text"); box.addEventListener("focus", () => box.select());
     if (saver) row.appendChild(mkBtn("Save a file", "mk-go", async () => {
@@ -240,11 +245,33 @@ function openIo(mode){
   }
 }
 $("#exportBtn").addEventListener("click", () => openIo("export"));
-/* Save: a starter lesson that was changed (or not) becomes one of the viewer's own plays */
+/* Save: a starter lesson that was changed (or not) becomes one of the viewer's own plays. The first time, and for a play with
+   no name yet, it asks what to call it; after that a play of the viewer's own is kept as it changes and Save only says so. */
+function nameBox(){
+  const it = Maker.it; if (!Maker.on || !it) return;
+  if (!ioBox.hidden && ioBox.dataset.mode === "name") { closeIo(); return; }
+  ioBox.dataset.mode = "name"; $("#exportBtn").setAttribute("aria-expanded", "false");
+  const first = !Maker.kept;
+  const h = ioShell(first ? "Save this play" : "Name this play", first ? "It is kept under My plays, in this browser. The lesson it came from stays as it was." : "");
+  const form = document.createElement("form"); form.className = "mk-row"; form.autocomplete = "off";
+  const name = document.createElement("input"); name.type = "text"; name.maxLength = 60; name.placeholder = "Name your play"; name.setAttribute("aria-label", "The play's name");
+  name.value = first && it.from && it.title ? `${it.title} (my version)`.slice(0, 60) : it.title;
+  const go = document.createElement("button"); go.type = "submit"; go.className = "mk-go"; go.textContent = "Save";
+  form.append(name, go); ioBox.appendChild(form);
+  form.addEventListener("submit", e => { e.preventDefault();
+    it.title = name.value.replace(/\s+/g, " ").trim().slice(0, 60); $("#mkTitle").value = it.title;
+    $("#visualTitle").textContent = it.title || "Your play"; svg.setAttribute("aria-label", it.title || "Your play");
+    closeIo(); saveNow(); });
+  name.focus({preventScroll:true}); name.select();
+}
+function saveNow(){
+  Maker.kept = true; Maker.dirty = true; mkSaveNow(); $("#saveBtn").classList.remove("need");
+  mkNote(Maker.dirty ? "This browser would not save it" : "Saved under My plays"); mkLost(null);
+  renderCrumbs(); setLib("mine");
+}
 $("#saveBtn").addEventListener("click", () => {
   if (!Maker.on) return;
-  const was = Maker.kept; Maker.kept = true; Maker.dirty = true; mkSaveNow();
-  if (!Maker.dirty && !was) $("#mkSaved").textContent = "Saved under My plays, in this browser";
-  renderCrumbs(); if (state.lib === "mine" || state.lib === "words") renderLib();
+  if (!Maker.kept || !Maker.it.title) nameBox(); else { saveNow(); }
 });
-document.addEventListener("keydown", e => { if (e.key === "Escape" && !ioBox.hidden) { const m = ioBox.dataset.mode; closeIo(); const b = m === "open" ? $("#mineList .mk-btn") : $("#exportBtn"); if (b && b.offsetParent) b.focus(); } });
+$("#newBtn").addEventListener("click", () => { if (state.screen === "board" && canMake(state.sport)) newPlay(); });
+document.addEventListener("keydown", e => { if (e.key === "Escape" && !ioBox.hidden) { const m = ioBox.dataset.mode; closeIo(); const b = m === "open" ? $("#mineList .mk-btn") : m === "name" ? $("#saveBtn") : $("#exportBtn"); if (b && b.offsetParent) b.focus(); } });

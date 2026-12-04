@@ -54,6 +54,12 @@ button{cursor:pointer}
 .acts button:hover:not(:disabled),.acts button[aria-expanded="true"]{color:var(--cream);border-bottom-color:var(--brass)}
 .acts button:disabled{opacity:.4;cursor:default}
 .acts button[hidden]{display:none}
+.saved-note{font:500 13.5px/1.2 var(--f-body);font-style:italic;color:#D9B56B;margin-right:6px;white-space:nowrap}
+.saved-note:empty{display:none}
+.acts #saveBtn.need{color:var(--cream);border-bottom-color:var(--brass)}
+.acts #saveBtn.need::after{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:#D9B56B;margin-left:6px;vertical-align:2px}
+button.here.rename{border:0;border-bottom:1px dashed rgba(241,234,218,.45);background:none;padding:0 0 1px;cursor:text;text-align:left}
+button.here.rename:hover{border-bottom-color:var(--cream);color:var(--cream)}
 .acts #editBtn{color:var(--cream);border:1px solid rgba(241,234,218,.5);border-radius:2px;padding:10px 14px 8px;margin-left:8px}
 .acts #editBtn:hover:not(:disabled){border-color:var(--cream)}
 .acts #editBtn[aria-pressed="true"]{background:var(--cream);color:var(--green-deep);border-color:var(--cream)}
@@ -101,6 +107,8 @@ button{cursor:pointer}
 .empty-visual{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;color:rgba(241,234,218,.6);padding:40px 20px;text-align:center;font-size:14px}
 .empty-visual svg{width:44px;height:44px;opacity:.6}
 .keybtn{position:absolute;top:10px;right:10px;z-index:3;border:1px solid rgba(180,140,69,.6);background:rgba(22,53,36,.88);color:var(--cream);border-radius:2px;min-height:32px;padding:8px 11px 5px;font:600 11.5px/1 var(--f-label);letter-spacing:.16em;text-transform:uppercase}
+/* (while the editor is out the Key steps aside: it would sit on a player in the corner) */
+.board.editing ~ .keybtn{display:none}
 .keybtn[aria-expanded="true"]{background:var(--cream);color:var(--green-deep)}
 /* over the board while the editor is out: what is being edited, what a drag does there, and Undo */
 .editbar{display:flex;align-items:center;gap:12px;padding:8px 10px 8px 16px;background:#122A1C;border-bottom:1px solid rgba(180,140,69,.55);min-height:46px}
@@ -120,6 +128,7 @@ button{cursor:pointer}
 .pop{position:absolute;z-index:5;background:var(--panel);color:var(--ink);border-radius:var(--r);padding:10px 12px;box-shadow:0 8px 28px rgba(0,0,0,.4);width:230px;font-size:14px}
 .pop b{font:600 18px/1.1 var(--f-display);display:block}
 .pop small{color:var(--muted);font:600 13px/1.4 var(--f-board);display:block}
+.pop p{margin:6px 0 0;font-size:14px;line-height:1.35}
 .swipe-tip{position:absolute;left:50%;transform:translateX(-50%);background:rgba(18,42,28,.88);color:var(--cream);font-size:12.5px;font-weight:600;padding:6px 12px;border-radius:2px;pointer-events:none;white-space:nowrap;transition:opacity .4s}
 .swipe-tip.gone{opacity:0}
 .board.more:not(.swiped){-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 22px,#000 calc(100% - 22px),transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 22px,#000 calc(100% - 22px),transparent 100%)}
@@ -148,7 +157,7 @@ button{cursor:pointer}
 .tl-row{display:grid;grid-template-columns:var(--lab) minmax(0,1fr) var(--tail);align-items:stretch}
 .tl-lane{position:relative;min-width:0}
 .tl-lab{font:600 11px/1 var(--f-label);letter-spacing:.16em;text-transform:uppercase;color:var(--brass-ink);display:flex;align-items:center;padding-top:2px}
-.tl-row.ruler .tl-lane{height:26px;cursor:ew-resize;touch-action:none;border-bottom:1px solid rgba(24,48,31,.3)}
+.tl-row.ruler .tl-lane{height:26px;cursor:ew-resize;touch-action:pan-y;border-bottom:1px solid rgba(24,48,31,.3)}
 .tl-row.ruler .tl-lane:focus-visible{outline-offset:1px}
 .tk{position:absolute;bottom:0;width:1px;height:9px;background:rgba(24,48,31,.55);pointer-events:none}
 .tk.half{height:5px;background:rgba(24,48,31,.35)}
@@ -167,7 +176,7 @@ button{cursor:pointer}
 /* lit: the step that is open in the editor, or, while the play runs (and on a play that only plays), the step on screen */
 .reel:not(.run) .tl-clip[aria-pressed="true"],.reel.run .tl-clip.now,.reel:not(.editing) .tl-clip.now{background:var(--green);border-color:var(--green);border-left-color:var(--brass);color:var(--cream)}
 .reel:not(.run) .tl-clip[aria-pressed="true"] small,.reel.run .tl-clip.now small,.reel:not(.editing) .tl-clip.now small{color:rgba(241,234,218,.75)}
-.tl-grip{position:absolute;right:3px;top:0;bottom:0;width:13px;padding:0;border:0;background:none;color:inherit;cursor:ew-resize;touch-action:none}
+.tl-grip{position:absolute;right:3px;top:0;bottom:0;width:13px;padding:0;border:0;background:none;color:inherit;cursor:ew-resize;touch-action:pan-y}
 .tl-grip::after{content:"";position:absolute;right:4px;top:11px;bottom:11px;width:4px;border-inline:1px solid currentColor;opacity:.55}
 .reel:not(.run) .tl-clip[aria-pressed="true"] + .tl-grip,.reel.run .tl-clip.now + .tl-grip{color:var(--cream)}
 .tl-add{grid-column:3;margin-left:1px;border:1px dashed rgba(31,70,48,.5);background:none;color:var(--muted);border-radius:2px;font:600 13.5px/1 var(--f-body);white-space:nowrap}
@@ -187,12 +196,19 @@ button.tl-who:hover b{text-decoration:underline}
 .tl-move{position:absolute;top:4px;bottom:4px;background:var(--green);border-radius:1px;min-width:3px}
 .tl-move.b{background:#B5522B}
 .tl-move.ref{background:#4A4A4A}
-.reel.editing .tl-move{cursor:grab;touch-action:none}
+.reel.editing .tl-move{cursor:grab;touch-action:pan-y}
+/* the picked player's move in the open step: brass, taller, its ends plain to pull, its seconds written on it */
+.tl-row.trk.cur .tl-lane{height:30px}
+.tl-move.sel{top:3px;bottom:3px;background:var(--brass);box-shadow:0 0 0 1px var(--brass-ink);display:flex;align-items:center;justify-content:center;overflow:visible}
+.tl-move.sel em{font:700 12.5px/1 var(--f-board);font-style:normal;color:#1B1407;letter-spacing:.02em;pointer-events:none;white-space:nowrap}
+.tl-move.sel .e{width:12px;top:-3px;bottom:-3px;background:#1B1407;border-radius:1px;opacity:.85}
+.tl-move.sel .e.l{left:-2px}.tl-move.sel .e.r{right:-2px}
+.tl-move.sel .e::after{content:"";position:absolute;left:5px;top:7px;bottom:7px;width:2px;background:var(--cream);border-radius:1px}
 .tl-move .e{position:absolute;top:-4px;bottom:-4px;width:9px;cursor:ew-resize}
 .tl-move .e.l{left:-3px}.tl-move .e.r{right:-3px}
 .tl-pass{position:absolute;top:0;height:20px;display:flex;align-items:center;gap:6px;font:700 12.5px/1 var(--f-board);letter-spacing:.03em;white-space:nowrap;margin-left:-5px;color:var(--ink)}
 .tl-pass::before{content:"";width:9px;height:9px;background:var(--brass);border:1px solid var(--brass-ink);transform:rotate(45deg);flex:none}
-.reel.editing .tl-pass{cursor:ew-resize;touch-action:none}
+.reel.editing .tl-pass{cursor:ew-resize;touch-action:pan-y}
 .tl-more{align-self:flex-start;margin-left:var(--lab);font-size:13.5px}
 .tl-over{position:absolute;left:var(--lab);right:var(--tail);top:0;bottom:0;pointer-events:none}
 .tl-ph{position:absolute;top:12px;bottom:0;width:0;border-left:2px solid var(--head);margin-left:-1px}
@@ -205,6 +221,11 @@ button.tl-who:hover b{text-decoration:underline}
 /* what the editor says and asks, under the timeline */
 .mk-hint,.mk-note{margin:0;font-size:14px;line-height:1.4;color:var(--muted)}
 .mk-hint:empty{display:none}
+.sel-dock:empty,.sel-dock:not(:has(.mk-box:not([hidden]))){display:none}
+.sel-dock{flex:none;margin-bottom:10px;max-height:62%;overflow-y:auto}
+.sel-dock .mk-field input[type=text]{width:100%}
+.sel-dock .mk-row>.mk-field{flex:1 1 120px}
+.sel-dock .mk-row>.mk-field:has(.mk-nudge){flex:1 1 100%}
 .mk-boxes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:10px;align-items:start}
 .mk-boxes:not(:has(.mk-box:not([hidden]))){display:none}
 .mk-box{border:1px solid var(--rule);border-radius:2px;padding:12px;display:flex;flex-direction:column;gap:10px;background:rgba(255,255,255,.3)}
@@ -289,7 +310,11 @@ button.tl-who:hover b{text-decoration:underline}
 
 /* export and open a file */
 .io{padding:18px 22px 20px;margin-top:22px;display:flex;flex-direction:column;gap:10px}
-.io + .lesson{margin-top:18px}
+.io + .lost,.lost + .lesson{margin-top:18px}
+/* a changed lesson that was left without saving can still be kept */
+.lost{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;padding:12px 18px;margin-top:22px}
+.lost[hidden]{display:none}
+.lost p{margin:0;flex:1 1 240px;font-size:15px}
 .io-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px}
 .io h2{margin:0;font:600 24px/1.1 var(--f-display);letter-spacing:-.01em}
 .io h2:focus{outline:none}
@@ -317,6 +342,9 @@ button.tl-who:hover b{text-decoration:underline}
 .tok.ref .stripe{fill:#0A0A0A}
 .tok.ref text{fill:#0A0A0A}
 .tok text{font-family:var(--f-board);font-weight:700;text-anchor:middle;dominant-baseline:central;pointer-events:none;letter-spacing:.02em}
+/* a name of their own, under the dot: light on grass, dark on wood and ice, with an edge so it reads over lines */
+.board .tok text.tag{fill:#FFFFFF;stroke:rgba(10,19,13,.85);stroke-width:.18em;paint-order:stroke fill;stroke-linejoin:round;font-weight:600;letter-spacing:.03em}
+.board.light .tok text.tag{fill:#16233D;stroke:rgba(255,255,255,.85)}
 .tok .ring{fill:none;stroke:var(--ring);opacity:0}
 .tok.focus .ring{opacity:1;animation:pulse 1.6s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
 .tok.flash .ring{opacity:1;animation:pulse .5s ease-in-out 5;transform-box:fill-box;transform-origin:center}
@@ -353,13 +381,14 @@ button.tl-who:hover b{text-decoration:underline}
 .board.editing .hidden-step{opacity:.3;pointer-events:auto}
 .board.editing.mk-start .mv{opacity:.22}
 .mk-hit{fill:transparent;stroke:none;pointer-events:all}
-.tok.mk-sel .ring{opacity:1;stroke-dasharray:none}
+.tok.mk-sel .ring{opacity:1;stroke-dasharray:none;animation:none;stroke:#FFFFFF;stroke-width:calc(var(--sw) * 2.2)}
+.board.light .tok.mk-sel .ring{stroke:#0A1222}
 .cnote.mk-sel rect{stroke:var(--ring);stroke-width:var(--sw)}
 .zone.mk-sel rect,.zone.mk-sel ellipse,.zone.mk-sel path{stroke:var(--ring);stroke-dasharray:none}
 .mk-h{pointer-events:all;cursor:grab}
 .mk-ballhit{fill:transparent}
 .mk-way,.mk-size{fill:#FFFFFF;stroke:#0A130D;stroke-width:var(--sw)}
-.mk-mid{fill:#FFFFFF;fill-opacity:.45;stroke:#0A130D;stroke-opacity:.6;stroke-width:var(--sw)}
+.mk-mid{fill:#FFFFFF;fill-opacity:.8;stroke:#0A130D;stroke-opacity:.8;stroke-width:var(--sw)}
 .mk-pre{fill:none;stroke:var(--ring);stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:var(--dash);pointer-events:none}
 .mk-dragging .mk-h{opacity:0}
 .board.mk-off .mk-layer,.board.mk-play .mk-layer{display:none}
@@ -392,9 +421,13 @@ button.tl-who:hover b{text-decoration:underline}
   .here.at-sport{font-size:24px}
   .acts button{padding:14px 6px 11px;font-size:12px;letter-spacing:.1em}
   .acts #editBtn{padding:9px 10px 7px;margin-left:4px}
+  #newBtn,.saved-note{display:none}
   .here.at-sport{flex:0 1 auto}
   .editbar{padding:6px 8px 6px 12px;gap:8px;min-height:0}
-  .eb-say{font-size:14px}
+  .eb-say{font-size:14px;min-height:2.7em}
+  .film:has(.editbar:not([hidden])) .caption{display:none}
+  .tl-row.trk.cur .tl-lane{height:34px}
+  .tl-move.sel .e{width:16px}
   .eb-acts button{padding:5px 9px;font-size:13.5px}
   .board-area .board{overflow-x:auto;place-items:start;display:block;-webkit-overflow-scrolling:touch}
   .board.wide svg{min-width:560px}

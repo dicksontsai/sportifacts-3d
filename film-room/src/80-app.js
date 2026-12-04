@@ -27,6 +27,8 @@ function renderCrumbs(){
   const add = (text, cls) => { const d = document.createElement("i"); d.className = "dia " + cls; d.setAttribute("aria-hidden", "true"); const sp = document.createElement("span"); sp.className = "here " + cls; sp.textContent = text; c.append(d, sp); };
   add(SPORT[state.sport].name, "at-sport");
   const t = playTitle(); if (t) add(t, "at-play");
+  /* with the editor out, the play's name in the header is how it is renamed */
+  if (t && Maker.on) { const sp = c.querySelector(".here.at-play"), b = document.createElement("button"); b.type = "button"; b.className = "here at-play rename"; b.textContent = t; b.title = `${t}: press to rename`; b.addEventListener("click", () => nameBox()); sp.replaceWith(b); }
 }
 
 /* A still of a real diagram for a card or a row. The big board's own drawing code makes it, and the result is copied out,
@@ -226,7 +228,9 @@ function closePlay(){ mkLeave(); state.board = null; state.cur = null; }
 /* the play as it stands is drawn again: after the board was lent out for stills */
 function redrawPlay(t){
   /* (the editor draws the end of its open step; a play that was part-way through goes back to where it was) */
-  if (Maker.it) { mkRender(); mkPaint(); if (V && Math.abs(num(t, 0) - clock.t) > 1e-3) clock.seek(clamp(num(t, 0), 0, V.total)); return; }
+  if (Maker.it) { mkRender(); mkPaint(); if (V && Math.abs(num(t, 0) - clock.t) > 1e-3) clock.seek(clamp(num(t, 0), 0, V.total));
+    /* (the handles are sized from the picture on screen, which has only just come back) */
+    requestAnimationFrame(() => { if (Maker.on && !Maker.drag) mkHandles(); }); return; }
   if (state.board) { renderVisual(state.board); clock.seek(clamp(num(t, 0), 0, V.total)); } else showEmptyVisual("", false, true);
   tlRender();
 }

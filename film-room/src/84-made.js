@@ -18,7 +18,7 @@ function explicitBoard(spec, sport, lines){
   const out = {title: b.title === "Diagram" ? "" : b.title};
   FIELD_KEYS.forEach(k => { if (spec[k] != null && spec[k] !== false) out[k] = JSON.parse(JSON.stringify(spec[k])); });
   if (Array.isArray(spec.view) && spec.view.length === 2 && !b.field.fixedView) out.view = [r2(num(spec.view[0], 0)), r2(num(spec.view[1], 0))];
-  out.players = b.players.map(p => ({id:p.id, label:p.label, team:p.team, x:r2(p.x), y:r2(p.y)}));
+  out.players = b.players.map(p => { const o = {id:p.id, label:p.label, team:p.team, x:r2(p.x), y:r2(p.y)}; if (p.name) o.name = p.name; if (p.job) o.job = p.job; return o; });
   out.ball = b.ball ? (b.ball.holder ? {holder:b.ball.holder} : {x:r2(b.ball.x), y:r2(b.ball.y)}) : null;
   const shown = (o, it) => { if (it.step) o.step = it.step; if (it.until) o.until = it.until; return o; };
   /* Paths are kept as they were written (held on the field), not as drawn: the board shortens a run that ends on another player
@@ -87,9 +87,11 @@ function setTeam(board, sport, team, name){
   const list = !name ? [] : team === "a" ? Fd.a[name] : team === "ref" ? Fd.refs : presetB(Fd, name, board.players.filter(p => p.team === "a"));
   if (!Array.isArray(list)) return false;
   const want = new Set(list.map(p => p.id));
-  board.players.filter(p => p.team === team ? !want.has(p.id) : want.has(p.id)).map(p => p.id).forEach(id => dropPlayer(board, id));
+  /* People the viewer added and named stay through a change of line-up, and the officials button only moves the usual crew. */
+  const crew = team === "ref" ? new Set((Fd.refs || []).map(p => p.id)) : null;
+  board.players.filter(p => p.team === team ? !want.has(p.id) && !p.name && (!crew || crew.has(p.id)) : want.has(p.id)).map(p => p.id).forEach(id => dropPlayer(board, id));
   const have = new Map(board.players.map(p => [p.id, p]));
-  list.forEach(p => { const cur = have.get(p.id); if (cur) { cur.x = r2(p.x); cur.y = r2(p.y); cur.label = p.label; } else board.players.push({id:p.id, label:p.label, team, x:r2(p.x), y:r2(p.y)}); });
+  list.forEach(p => { const cur = have.get(p.id); if (cur) { cur.x = r2(p.x); cur.y = r2(p.y); cur.label = p.label; cur.team = team; } else board.players.push({id:p.id, label:p.label, team, x:r2(p.x), y:r2(p.y)}); });
   return true;
 }
 /* the board a new lesson starts from: the sport's usual line-up on both sides, so there is something to move straight away */

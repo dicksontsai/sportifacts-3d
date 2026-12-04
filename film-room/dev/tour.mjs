@@ -39,7 +39,7 @@ const lookAround = phone => {
     if (!vis(el) || el.matches('#libTabs button:not([aria-selected="true"])') || el.closest('.board')) return;   // the side list's tabs sit on a strip that can scroll sideways; a wide field scrolls inside its own frame
     const r = el.getBoundingClientRect();
     if (r.right > innerWidth + 1 || r.left < -1) out.push(`off the side of the screen: ${name(el)}`);
-    if (el.matches('button, h1, h2, h3') && el.scrollWidth > el.clientWidth + 2 && getComputedStyle(el).overflow !== 'visible') out.push(`text cut off: ${name(el)}`);
+    if (el.matches('button, h1, h2, h3') && !el.matches('.here.rename[title]') && el.scrollWidth > el.clientWidth + 2 && getComputedStyle(el).overflow !== 'visible') out.push(`text cut off: ${name(el)}`);
     if (phone && el.matches('button, a, select') && !el.matches('.ptag') && (r.height < 28 || r.width < 28)) out.push(`small tap target (${Math.round(r.width)}×${Math.round(r.height)}): ${name(el)}`);
   }));
   return out;

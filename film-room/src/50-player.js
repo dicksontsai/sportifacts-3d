@@ -179,6 +179,8 @@ function renderField(b){
     else { el("rect",{class:"shape", x:-r*0.95, y:-r*0.95, width:r*1.9, height:r*1.9, rx:r*0.25}, g); [-1,1].forEach(sd => el("rect",{class:"stripe", x:sd*r*0.95 - (sd>0 ? r*0.38 : 0), y:-r*0.95, width:r*0.38, height:r*1.9}, g)); }
     const lab = p.label || p.id; const scale = (lab.length <= 1 ? 1.15 : lab.length === 2 ? 1.0 : lab.length === 3 ? 0.74 : 0.6) * (p.team === "ref" ? 0.85 : 1);
     el("text",{"font-size": r*scale, y: r*0.04}, g).textContent = lab;
+    /* a person with a name of their own wears it under their dot */
+    if (p.name) el("text",{class:"tag", "font-size": r*1.05, y: r*2.45}, g).textContent = p.name;
     if (b.focus.includes(p.id)) g.classList.add("focus");
     g.addEventListener("click", ev => { ev.stopPropagation(); showPop(p, g); });
     g.addEventListener("keydown", ev => { if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); showPop(p, g); } });
@@ -423,8 +425,10 @@ function showPop(p, g){
   const br = $("#boardArea").getBoundingClientRect(), tr = g.getBoundingClientRect();
   pop.innerHTML = "";
   const b = document.createElement("b"); b.textContent = playerName(p);
-  const sm = document.createElement("small"); sm.textContent = `${F.teamName[p.team]} · ${p.id}`;
-  pop.append(b, sm); pop.hidden = false;
+  const sm = document.createElement("small"); sm.textContent = `${F.teamName[p.team]} · ${p.label || p.id}`;
+  pop.append(b, sm);
+  if (p.job) { const j = document.createElement("p"); j.textContent = p.job; pop.appendChild(j); }
+  pop.hidden = false;
   const w = 230, x = clamp(tr.left - br.left + tr.width/2 - w/2, 8, br.width - w - 8);
   let y = tr.bottom - br.top + 8; if (y + 64 > br.height) y = tr.top - br.top - 72;
   pop.style.left = x + "px"; pop.style.top = Math.max(8, y) + "px";
@@ -437,6 +441,7 @@ const NAMES = {QB:"Quarterback",RB:"Running back",FB:"Fullback",TE:"Tight end",T
 const SOC = {GK:"Goalkeeper",LB:"Left back",RB:"Right back",LCB:"Center-back",RCB:"Center-back",CB:"Center-back",DM:"Defensive midfielder",LDM:"Defensive midfielder",RDM:"Defensive midfielder",LCM:"Central midfielder",RCM:"Central midfielder",AM:"Attacking midfielder",LW:"Left winger",RW:"Right winger",ST:"Striker",LS:"Striker",RS:"Striker",LM:"Left midfielder",RM:"Right midfielder",LWB:"Left wing-back",RWB:"Right wing-back"};
 const BB = {"1":"Point guard","2":"Shooting guard","3":"Small forward","4":"Power forward","5":"Center"};
 function playerName(p){
+  if (p.name) return p.name;
   const s = B ? B.sport : "";
   if (s === "soccer") return SOC[p.id.replace(/^b(?=[A-Z])/, "")] || p.label;
   if (s === "basketball") return /^X\d$/.test(p.id) ? `Defender on the ${(BB[p.id.slice(1)]||p.id).toLowerCase()}` : (BB[p.id] || p.label);

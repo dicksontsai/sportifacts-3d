@@ -12,7 +12,9 @@ function buildBoard(spec, sportKey){
   const yMax = b.full ? F.full.yMax : F.yLim[1];
   if (b.full) { b.view = F.full.view.slice(); b.r = F.r * F.full.grow; }   // twice the court in the same picture, so the dots grow to stay readable
   const map = new Map();
-  const put = (p, team) => { if (map.size >= 40) return; map.set(p.id, {id:p.id, label:p.label, team, x:p.x, y:p.y}); };
+  /* a person may carry a name of their own (shown under their dot and when they are tapped) and a line about what they do in this play */
+  const own = (to, p) => { const nm = str(p.name, 28), job = str(p.job, 90); if (nm) to.name = nm; else if (p.name === "") delete to.name; if (job) to.job = job; else if (p.job === "") delete to.job; return to; };
+  const put = (p, team) => { if (map.size >= 40) return; map.set(p.id, own({id:p.id, label:p.label, team, x:p.x, y:p.y}, p)); };
   const aList = (typeof spec.a === "string" && F.a[spec.a]) || [];
   aList.forEach(p => put(p, "a"));
   if (typeof spec.b === "string") { const bl = presetB(F, spec.b, aList); if (bl) bl.forEach(p => put(p, "b")); }
@@ -24,8 +26,9 @@ function buildBoard(spec, sportKey){
       if (p.x != null) cur.x = num(p.x, cur.x); if (p.y != null) cur.y = num(p.y, cur.y);
       if (typeof p.label === "string" && p.label.trim()) cur.label = p.label.trim().slice(0,4);
       if (["a","b","ref"].includes(p.team)) cur.team = p.team;
+      own(cur, p);
     } else if (p.x != null && p.y != null) {
-      put({id, label:(typeof p.label === "string" && p.label.trim() ? p.label.trim() : id).slice(0,4), x:num(p.x,0), y:num(p.y,0)}, ["a","b","ref"].includes(p.team) ? p.team : "a");
+      put({id, label:(typeof p.label === "string" && p.label.trim() ? p.label.trim() : id).slice(0,4), x:num(p.x,0), y:num(p.y,0), name:p.name, job:p.job}, ["a","b","ref"].includes(p.team) ? p.team : "a");
     }
   });
   if (Array.isArray(spec.remove)) spec.remove.forEach(id => map.delete(String(id)));
