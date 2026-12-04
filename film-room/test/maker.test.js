@@ -12,7 +12,7 @@ import { loadContent } from '../build.mjs';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const store = new Map();
-const parts = ['00-util.js', '10-fields.js', '20-board.js', '40-body.js', '60-data.js', '70-prompt.js', '84-made.js'];
+const parts = ['00-util.js', '10-fields.js', '20-board.js', '40-body.js', '60-data.js', '84-made.js'];
 const code = parts.map(f => readFileSync(join(root, 'src', f), 'utf8')).join('\n') +
   '\n;({ FIELDS, fieldFor, buildBoard, SPORTS, SPORT, linesFor, canMake, explicitBoard, madeClean, madeAll, saveMade, removeMade, lessonCode, readLessonCode, dropPlayer, setTeam, teamPresets, seedBoard, scaleBoard, renamePlayer, MADE_MAX })';
 const noop = () => null;

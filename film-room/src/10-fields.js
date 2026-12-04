@@ -143,7 +143,7 @@ FIELDS.baseball60 = (() => {
 /* Markings that differ by level of play. A sport names its own levels; these three sets of lines cover them. */
 const LINES = ["hs","college","pro"];
 const linesFor = label => /youth|high school|club|weekend|beginner/i.test(label || "") ? "hs" : /college/i.test(label || "") ? "college" : "pro";
-/* what the prompt tells Claude about the lines at the viewer's level, where they are not the pro ones */
+/* for lesson writers (dev/board-format.js): the lines at a level, where they are not the pro ones */
 FIELDS.football.linesText = {hs:"At this level the hash marks split the field in thirds: x 17.8 and 35.6.", college:"At this level the hash marks are at x 20 and 33.3."};
 FIELDS.basketball.linesText = {hs:"At this level the lane is 12 ft wide (x -6 to 6), the three-point line is a 19.75 ft arc and there is no arc under the hoop.", college:"At this level the lane is 12 ft wide (x -6 to 6), the three-point line is a 22.15 ft arc (21.65 ft in the corners) and there is a 4 ft arc under the hoop."};
 /* soccer on a small-sided youth pitch: a board sets "pitch": "7v7" or "9v9" and writes real meters on the smaller field.

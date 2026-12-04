@@ -1,7 +1,7 @@
 // A first-time viewer's walk through the page, on a desktop and on a phone.
 //   NODE_PATH=$(npm root -g) node film-room/dev/tour.mjs [outdir] [sport ...]
-// For each sport: the hub, the sport's page, Preferences and back, every level
-// of play, every list at that level, every lesson in the list. It opens each lesson, checks what a viewer
+// For each sport: the hub, the sport's page, every level of play, every list
+// at that level, every lesson in the list. It opens each lesson, checks what a viewer
 // would notice (something off the side of the screen, cut-off text, a diagram
 // that is not in view, a card with no picture, a small tap target, a back
 // button that skips a level) and, for the first lesson of each list, watches
@@ -22,12 +22,6 @@ const content = loadContent();
 const sports = Object.keys(content).filter(s => !wantSports.length || wantSports.includes(s));
 const pagePath = join(tmpdir(), `film-room-tour-${process.pid}.html`);
 writeFileSync(pagePath, buildPage());
-
-const mockClaude = () => {
-  // a stand-in so the page starts; the tour only opens starter lessons, which never ask Claude
-  const sample = Object.assign(async () => ({ text: '' }), { limits: async () => ({ images: true }) });
-  window.claude = { use: async () => sample };
-};
 
 const findings = [];
 const browser = await chromium.launch();
@@ -55,7 +49,6 @@ for (const phone of [false, true]) {
   const page = await browser.newPage({ viewport: phone ? { width: 390, height: 844 } : { width: 1280, height: 800 }, deviceScaleFactor: 1, hasTouch: phone });
   page.on('pageerror', e => findings.push({ where, at: 'anywhere', what: `page error: ${e.message}` }));
   page.on('console', m => { if (m.type() === 'error' && !/Failed to load resource|net::/.test(m.text())) findings.push({ where, at: 'anywhere', what: `console error: ${m.text()}` }); });
-  await page.addInitScript(mockClaude);
   await page.goto('file://' + pagePath);
   await page.waitForFunction(() => window.__filmroom);
   const note = (at, list) => list.forEach(what => findings.push({ where, at, what }));
@@ -79,18 +72,6 @@ for (const phone of [false, true]) {
     if (await page.locator('#homeBtn').isEnabled()) await page.evaluate(() => document.querySelector('#homeBtn').click());
     await page.locator(`[data-sport="${sport}"]`).click();
     note(sport, await screenIs('sport'));
-    // Preferences opens from the header, and Back returns to this sport's page with its lists unchanged
-    {
-      const lists = await page.locator('#tabs .tab').allTextContents();
-      await page.locator('#prefsBtn').click();
-      note(`${sport} · preferences`, await screenIs('prefs'));
-      note(`${sport} · preferences`, await page.evaluate(lookAround, phone));
-      if (!(await page.locator('#backBtn').isVisible()) || !(await page.locator('#homeBtn').isEnabled())) note(`${sport} · preferences`, ['no way back, or no way up to the hub']);
-      if (first) await shot('6-preferences');
-      await page.locator('#backBtn').click();
-      note(`${sport} · preferences`, await screenIs('sport'));
-      if (JSON.stringify(lists) !== JSON.stringify(await page.locator('#tabs .tab').allTextContents())) note(sport, ['the lists changed after a visit to Preferences']);
-    }
     const levels = await page.locator('#levelSeg .chip').allTextContents();
     if (levels.length < 3) note(sport, [`only ${levels.length} levels`]);
     for (let lv = 0; lv < levels.length; lv++) {
@@ -119,7 +100,7 @@ for (const phone of [false, true]) {
       if (first && top && g === 0) await shot('2-sport');
       const topics = await page.locator('#topicList .topic b').allTextContents();
       const plain = await page.locator('#topicList .topic').evaluateAll(rows => rows.map(r => r.classList.contains('plain')));
-      /* the viewer's own list starts empty: it holds only what they make or ask Claude to draw */
+      /* the viewer's own list starts empty: it holds only what they make */
       if (topics.length < 3 && goals[g] !== 'My lessons') note(here, [`only ${topics.length} lessons listed`]);
       for (let t = 0; t < topics.length; t++) {
         const at = `${here} · ${topics[t]}`;
@@ -130,10 +111,8 @@ for (const phone of [false, true]) {
         note(at, await page.evaluate(([phone, wordsOnly]) => {
           const out = [], v = window.__filmroom.visual();
           if (!document.querySelector('#lessonBody').textContent.trim()) out.push('the lesson has no text');
-          // every lesson has the chat with Claude under it, and says who Claude answers for
-          const q = document.querySelector('#followQ').getBoundingClientRect();
-          if (q.width < 80 || q.height < 30) out.push('no box to ask Claude in');
-          if (!document.querySelector('#chatForBtn').textContent.trim()) out.push('the chat does not say who Claude answers for');
+          // nothing on the page asks Claude anything
+          if ([...document.querySelectorAll('textarea, input:not([type=range])')].some(el => el.getClientRects().length)) out.push('a question box is on the lesson');
           if (wordsOnly) {
             // a lesson told in words: no empty board panel, and the words start near the top
             if (v) out.push('a words-only row opened a diagram');
@@ -149,8 +128,8 @@ for (const phone of [false, true]) {
           if (c.bottom > innerHeight + 1) out.push('the play controls are below the screen');
           if (phone) {
             // the words have to be readable under the board: a strip of text between the board panel and the question box
-            const film = document.querySelector('.film').getBoundingClientRect(), foot = document.querySelector('#followAsk').getBoundingClientRect();
-            if (foot.top - film.bottom < 180) out.push(`only ${Math.round(foot.top - film.bottom)} px of text shows under the board`);
+            const film = document.querySelector('.film').getBoundingClientRect();
+            if (innerHeight - film.bottom < 180) out.push(`only ${Math.round(innerHeight - film.bottom)} px of text shows under the board`);
           }
           if (document.querySelectorAll('#controls .marks i').length < v.durs.length) out.push('fewer step marks on the timeline than steps');
           if (!document.querySelector('#controls .pb input[type=range]')) out.push('no timeline to scrub');

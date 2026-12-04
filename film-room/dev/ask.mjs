@@ -1,17 +1,16 @@
-// Tests the drawing instructions with real answers.
+// For writing lessons: the board format for a sport, and a check of a draft.
+// The page itself asks Claude nothing; these are tools for whoever writes
+// or reviews the starter lessons.
 //
-//   node film-room/dev/ask.mjs prompt <sport> <know> <level index> "<question>" > q.txt
-//     prints exactly what the page sends for a first question: the
-//     instructions for that sport and viewer, then the viewer's message.
-//     know is kid, new, fan or played. Give q.txt to a fresh Claude as one
-//     message and save the reply, unedited, as a text file.
+//   node film-room/dev/ask.mjs prompt <sport> <know> <level index> "<topic>" > q.txt
+//     prints the drawing instructions for that sport and level (coordinates,
+//     presets, move kinds, limits), then the topic. know is kid, new, fan or
+//     played and sets the reading level asked for.
 //
 //   node film-room/dev/ask.mjs check <sport> <answer.txt> [more.txt ...]
-//     reads each reply the way the page does, runs the diagram checker on
-//     it, and writes <answer>.board.json for dev/sheet.mjs to draw.
-//
-// Never fix an answer by hand: a bad answer is a finding about the
-// instructions or the engine.
+//     reads each draft (words, then a fenced block tagged board), runs the
+//     diagram checker on it, and writes <answer>.board.json for dev/sheet.mjs
+//     to draw.
 import { readFileSync, writeFileSync } from 'node:fs';
 import { basename } from 'node:path';
 import { loadEngine, checkBoard } from './board-check.mjs';

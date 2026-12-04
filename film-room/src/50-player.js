@@ -404,7 +404,7 @@ function setPlaying(on){
 /* keyboard viewers: the bar listens for Space, the arrow keys and the speed keys; Home starts over */
 document.addEventListener("keydown", e => {
   if (!V || !V.steps.length || !boardEl.offsetParent || e.ctrlKey || e.metaKey || e.altKey) return;
-  if (e.target.closest("input,textarea,select,[contenteditable],.modal") || !$("#frameModal").hidden) return;
+  if (e.target.closest("input,textarea,select,[contenteditable]")) return;
   if (e.key === "Home") { e.preventDefault(); clock.pause(); playState.step = -1; clock.seek(0); }
 });
 $("#controls").insertAdjacentHTML("afterend", '<p class="keyhint" aria-hidden="true"><kbd>Space</kbd> play or pause · <kbd>←</kbd> <kbd>→</kbd> frame by frame · <kbd>Shift</kbd> + <kbd>←</kbd> <kbd>→</kbd> step · <kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd> speed</p>');
@@ -417,11 +417,9 @@ function showPop(p, g){
   pop.innerHTML = "";
   const b = document.createElement("b"); b.textContent = playerName(p);
   const sm = document.createElement("small"); sm.textContent = `${F.teamName[p.team]} · ${p.id}`;
-  const btn = document.createElement("button"); btn.type = "button"; btn.textContent = `What is the ${p.label} doing here?`;
-  btn.addEventListener("click", () => { hidePop(); App.askAbout(p); });
-  pop.append(b, sm, btn); pop.hidden = false;
+  pop.append(b, sm); pop.hidden = false;
   const w = 230, x = clamp(tr.left - br.left + tr.width/2 - w/2, 8, br.width - w - 8);
-  let y = tr.bottom - br.top + 8; if (y + 110 > br.height) y = tr.top - br.top - 118;
+  let y = tr.bottom - br.top + 8; if (y + 64 > br.height) y = tr.top - br.top - 72;
   pop.style.left = x + "px"; pop.style.top = Math.max(8, y) + "px";
 }
 function hidePop(){ pop.hidden = true; }

@@ -4,7 +4,7 @@
    (84-made.js), plays back through the ordinary lesson screen, and can be handed to someone else as a code.
    The maker is the screen "make": the lesson screen with this panel in place of the words. The board shows the end of the step being
    edited, so a drag always says "this is where they end up". */
-const Maker = {on:false, it:null, step:0, sel:null, hist:[], drag:null, dirty:false, saveT:0, team:"a", ctl:null, layer:null, hs:[], hitR:1, drawn:false, playing:false, wordsWas:null};
+const Maker = {on:false, it:null, step:0, sel:null, hist:[], drag:null, dirty:false, saveT:0, team:"a", layer:null, hs:[], hitR:1, drawn:false, playing:false};
 const MK_STEPS = 6, MK_DURS = [1, 1.5, 2.2, 3, 4, 5, 6];
 const MK_KINDS = {route:"Run or route", run:"Carry or sprint (heavy line)", block:"Block or screen", drop:"Drop back or shift (dashed)", dribble:"Dribble (zigzag)"};
 const MK_FIELDS = {
@@ -27,14 +27,6 @@ $("#makerPane").innerHTML = `
     <h3>The words</h3>
     <input type="text" id="mkDesc" maxlength="100" placeholder="One line about it, for your list" aria-label="One line about it">
     <textarea id="mkText" rows="7" maxlength="4000" placeholder="Explain what happens and why. Write a player's tag in double square brackets, like [[QB]], and readers can tap it to find that player." aria-label="The words of your lesson"></textarea>
-    <div class="mk-row"><button type="button" class="mk-btn" id="mkWords">Ask Claude to write the words</button><button type="button" class="mk-btn" id="mkWordsBack" hidden>Put my words back</button></div>
-    <p class="hint" id="mkWordsHint" aria-live="polite"></p>
-  </section>
-  <section class="mk-sec">
-    <h3>Let Claude draw it</h3>
-    <p class="mk-note">Describe the play and Claude sets up the board and the steps for you to adjust. You can also ask for a change to what is there.</p>
-    <form class="ask" id="mkDraw" autocomplete="off"><textarea id="mkDrawQ" rows="2" placeholder="A give and go down the right side" aria-label="Describe the play"></textarea><button type="submit" class="mk-go" id="mkDrawGo">Draw it</button></form>
-    <p class="hint" id="mkDrawHint" aria-live="polite"></p>
   </section>
   <section class="mk-sec">
     <h3>Share or remove</h3>
@@ -53,15 +45,14 @@ function newLesson(sport, level){
 }
 function openMaker(entry){
   if (!entry || !canMake(entry.sport)) return;
-  if (busy && ctl) ctl.abort();
   dropThumbJobs();
   if (state.sport !== entry.sport) setSport(entry.sport);
   state.level = entry.level; state.goal = "mine"; state.tabs[entry.sport] = "mine"; state.made = null;
-  Object.assign(Maker, {it:entry, step:0, sel:null, hist:[], dirty:false, drawn:false, wordsWas:null, playing:false});
+  Object.assign(Maker, {it:entry, step:0, sel:null, hist:[], dirty:false, drawn:false, playing:false});
   show("make");
-  $("#mkTitle").value = entry.title; $("#mkDesc").value = entry.desc; $("#mkText").value = entry.text; $("#mkDrawQ").value = "";
-  ["#mkWordsHint","#mkDrawHint","#mkSaved"].forEach(s => $(s).textContent = "");
-  $("#mkWordsBack").hidden = true; $("#mkCodeBox").hidden = true; $("#mkCodeNote").hidden = true; $("#mkSure").hidden = true;
+  $("#mkTitle").value = entry.title; $("#mkDesc").value = entry.desc; $("#mkText").value = entry.text;
+  $("#mkSaved").textContent = "";
+  $("#mkCodeBox").hidden = true; $("#mkCodeNote").hidden = true; $("#mkSure").hidden = true;
   $("#mkSetup").open = !entry.board.steps.length;
   $("#mkScroll").scrollTop = 0;
   mkRender(); mkPaint();
@@ -76,7 +67,6 @@ function mkMode(on){
 function mkLeave(){
   if (!Maker.it) return;
   mkSaveNow();
-  if (Maker.ctl) Maker.ctl.abort();
   mkDragEnd();
   if (Maker.layer) { Maker.layer.remove(); Maker.layer = null; }
   boardEl.classList.remove("editing", "mk-start", "mk-off", "mk-play");
@@ -474,65 +464,6 @@ $("#mkCode").addEventListener("click", async () => {
   note.textContent = (ok ? "Copied. " : "Copy the text above. ") + "Whoever gets it opens My lessons for this sport, chooses Add a lesson from a code and pastes it in.";
 });
 
-/* ----- Claude's help: draw the board from a description, or write the words for the board ----- */
-async function mkClaude(what){
-  const it = Maker.it, hint = $(what === "draw" ? "#mkDrawHint" : "#mkWordsHint"), btn = $(what === "draw" ? "#mkDrawGo" : "#mkWords"), label = what === "draw" ? "Draw it" : "Ask Claude to write the words";
-  if (!it) return;
-  if (Maker.ctl) { Maker.ctl.abort(); return; }
-  const q = $("#mkDrawQ").value.trim();
-  if (what === "draw" && !q) { $("#mkDrawQ").focus(); return; }
-  hint.classList.remove("err");
-  const s = sampleFn || await samplePromise;
-  if (!s || sampleOff) { hint.textContent = "Claude's help works when this page is opened in Claude. Everything else here works anywhere."; return; }
-  const sp = SPORT[it.sport], Fd = fieldFor(it.sport, it.board), mine = JSON.stringify({...it.board, title:it.title}).slice(0, 12000), wasText = it.text;
-  const input = what === "draw"
-    ? [{role:"user", content:instructions(state)}, {role:"user", content:`${q}\n\nI am making my own lesson with this and will adjust your diagram by hand afterwards. Draw a FIELD diagram: not a BODY diagram, and not null.\n\n<diagram_on_screen>\n${it.board.steps.length || Maker.hist.length ? mine : "null"}\n</diagram_on_screen>`}]
-    : [{role:"user", content:`You are helping someone write their own lesson for "Film Room", a page that teaches ${sp.name.toLowerCase()} with a diagram seen from straight above. They built the diagram below and want the words that go beside it.
-
-The lesson is about this level of play: ${it.level}. Write for a regular fan: plain, concrete and correct. 90-180 words, in short paragraphs or a tight list, with the key terms in **bold**. No headings, no preamble, no sign-off.
-- Explain what the diagram shows, step by step, and why it works. Stay with what is drawn: do not add moves that are not there.
-- When you mention a player who is on the diagram, write their id in double square brackets, like [[${(it.board.players[0] || {id:"A1"}).id}]]. Only bracket ids from the diagram.
-- If something drawn would not happen in a real game at this level (an illegal line-up, a player far out of position), say so in one short last line that starts with "Worth checking:".
-- Never name a specific real athlete, coach, team, club, school program, broadcaster or brand. Don't name leagues, governing bodies or organizations either: say "the pro game", "college" or "high school".
-
-Their title: ${it.title || "(none yet)"}
-${it.text.trim() ? "Their own words so far. Keep their points and their voice, fix what is wrong and fill in what is missing:\n" + it.text.trim().slice(0, 3000) : "They have not written anything yet."}
-
-How to read the diagram. ${Fd.coords} Team a is "${Fd.teamName.a}" and team b is "${Fd.teamName.b}". Each step's "moves" send a player along a path from where they stand, and its "ball" says where the ball goes in that step.
-<diagram>
-${mine}
-</diagram>
-
-Reply with the words of the lesson and nothing else.`}];
-  Maker.ctl = new AbortController(); btn.textContent = "Stop";
-  hint.innerHTML = `<span class="thinking"><i></i><i></i><i></i> ${what === "draw" ? "Claude is drawing it…" : "Claude is writing…"}</span>`;
-  try {
-    const res = await s(input, {signal:Maker.ctl.signal, cache:false, ...modelOptions(claudeAsk()), onText: what === "words" ? ({text}) => { if (Maker.it === it) $("#mkText").value = text; } : undefined});
-    if (Maker.it !== it) return;
-    if (what === "words") {
-      const text = res.text.replace(/^```[a-z]*\n?|```\s*$/g, "").trim().slice(0, 4000);
-      if (!text) { $("#mkText").value = wasText; hint.textContent = "No words came back. Try again."; return; }
-      Maker.wordsWas = wasText; it.text = text; $("#mkText").value = text; $("#mkWordsBack").hidden = !wasText.trim(); mkTouch();
-      hint.textContent = "Claude wrote these from your board. Read them through and make them yours.";
-    } else {
-      const ans = splitAnswer(res.text), block = parseBlock(ans.json), spec = block && block.board && block.board.visual !== "body" ? block.board : null;
-      const drawn = spec ? explicitBoard(spec, it.sport, linesFor(it.level)) : null;
-      if (!drawn || !drawn.players.length) { hint.textContent = "Claude answered without a board to work on. Say where the players start and where they go, and try again."; return; }
-      mkEdit((bd, m) => { m.board = drawn; if (!m.title && drawn.title) { m.title = drawn.title; $("#mkTitle").value = m.title; } if (!m.text.trim()) m.text = ans.prose.trim().slice(0, 4000); Maker.step = 0; Maker.sel = null; });
-      $("#mkDrawQ").value = ""; hint.textContent = "Drawn. Step through it and drag anything that is not where you want it. Undo brings your own board back.";
-    }
-  } catch (e) {
-    const code = e && e.code;
-    if (Maker.it === it && what === "words") $("#mkText").value = wasText;
-    hint.textContent = code === "cancelled" ? "Stopped." : (ERR[code] || "The connection dropped. Try again."); hint.classList.toggle("err", code !== "cancelled");
-    if (FATAL.has(code)) setUnavailable(ERR[code]);
-  } finally { Maker.ctl = null; btn.textContent = label; }
-}
-$("#mkWords").addEventListener("click", () => mkClaude("words"));
-$("#mkWordsBack").addEventListener("click", () => { const it = Maker.it; if (!it || Maker.wordsWas == null) return; it.text = Maker.wordsWas; $("#mkText").value = it.text; Maker.wordsWas = null; $("#mkWordsBack").hidden = true; $("#mkWordsHint").textContent = ""; mkTouch(); });
-$("#mkDraw").addEventListener("submit", e => { e.preventDefault(); mkClaude("draw"); });
-$("#mkDrawQ").addEventListener("keydown", e => { if (e.key === "Enter" && !e.shiftKey && !e.isComposing) { e.preventDefault(); mkClaude("draw"); } });
-
 /* ----- a made lesson, played back like any other ----- */
 function openMade(m){
   if (state.sport !== m.sport) setSport(m.sport);
@@ -545,25 +476,23 @@ function openMade(m){
   const eb = mkBtn(m.text.trim() ? "Edit it" : "Add them", "mk-link", () => mkEditMade(m.id)); p.appendChild(eb); body.appendChild(p);
   const board = m.board.players.length ? buildAny(m.board, m.level) : null;
   if (board) { state.board = board; renderVisual(board); autoPlay(board, 500); } else showEmptyVisual("", false, true);
-  state.turns.push({role:"user", content:`Teach me: ${m.title || "my own lesson"}.`}, {role:"assistant", content:(m.text.trim() || "(No words yet.)") + "\n\n```board\n" + JSON.stringify({board:m.board, followups:[]}) + "\n```"});
+  state.text = m.text;
   mkCopyBtn();
 }
 function mkEditMade(id){ const m = madeAll().find(x => x.id === id); if (m) openMaker(madeClean(m)); }
 /* any lesson with a board from above can be opened as a copy to change: the board on screen and the words beside it */
 function mkCopyBtn(){
-  const btn = $("#copyBtn"), ok = state.screen === "lesson" && !!V && V.kind === "field" && canMake(state.sport) && !busy;
+  const btn = $("#copyBtn"), ok = state.screen === "lesson" && !!V && V.kind === "field" && canMake(state.sport);
   btn.hidden = !ok; btn.textContent = state.made ? "Edit" : "Edit a copy";
 }
 $("#copyBtn").addEventListener("click", () => {
   if (state.made) return mkEditMade(state.made);
   const b = state.board; if (!b || b.visual !== "field" || !canMake(state.sport)) return;
-  const first = state.turns.find(t => t.role === "assistant");
-  const copy = madeClean({sport:state.sport, level:state.level, title:$("#lessonTitle").textContent, desc:"", text:first ? splitAnswer(first.content).prose.trim() : "", board:b.spec});
+  const copy = madeClean({sport:state.sport, level:state.level, title:$("#lessonTitle").textContent, desc:"", text:(state.text || "").trim(), board:b.spec});
   if (copy) { openMaker(copy); $("#mkSaved").textContent = "A copy to change. It is saved as yours once you change something."; }
 });
 
 /* ----- the ways in: the list of your own lessons, the sport page, the hub ----- */
-function mkListHead(text){ const h = document.createElement("h3"); h.className = "mk-listhead"; h.textContent = text; return h; }
 function mkList(sp, list){
   if (!canMake(sp.key)) return 0;
   const made = madeFor(sp);
@@ -578,7 +507,6 @@ function mkList(sp, list){
   top.append(mkBtn("Make a lesson", "mk-go", () => openMaker(newLesson(sp.key, state.level))), open);
   list.append(top, form);
   if (!made.length) { const p = document.createElement("p"); p.className = "note"; p.textContent = "Lessons you make are kept here, in this browser."; list.appendChild(p); return 0; }
-  list.appendChild(mkListHead("Made by you"));
   made.forEach(m => {
     const row = topicRow(m.title || "Untitled lesson", m.desc, () => openMade(m));
     if (m.board.players && m.board.players.length) wantThumb(row.art, "made:" + m.id + ":" + m.at, sp.key, {...m.board, lines:linesFor(m.level)}, th => row.meta.textContent = [m.level, lengthText(th)].filter(Boolean).join(" · "));
@@ -596,11 +524,9 @@ $("#makeOpen").addEventListener("click", () => openMaker(newLesson(state.sport, 
 $("#ownMake").addEventListener("click", () => {
   const sel = $("#makeSport"), cur = sel.value || state.sport || "football"; sel.innerHTML = "";
   SPORTS.filter(sp => canMake(sp.key)).forEach(sp => { const o = document.createElement("option"); o.value = sp.key; o.textContent = sp.name; o.selected = sp.key === cur; sel.appendChild(o); });
-  $("#ownForm").hidden = true; $("#ownDescribe").setAttribute("aria-expanded", "false");
   $("#makeForm").hidden = false; $("#ownMake").setAttribute("aria-expanded", "true");
   $("#makeForm").scrollIntoView({behavior: reduceMotion ? "auto" : "smooth", block:"nearest"});
 });
-["#ownDescribe", "#ownFrame"].forEach(s => $(s).addEventListener("click", () => { $("#makeForm").hidden = true; $("#ownMake").setAttribute("aria-expanded", "false"); }));
 $("#makeForm").addEventListener("submit", e => { e.preventDefault(); const k = $("#makeSport").value; if (!canMake(k)) return; setSport(k); openMaker(newLesson(k, state.level)); });
 
 /* for the dev tools and tests */

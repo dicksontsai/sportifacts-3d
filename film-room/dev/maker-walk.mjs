@@ -4,7 +4,7 @@
 // the ball, bend a run, add a label and a zone, undo, write the words, watch
 // it, find it again under My lessons after a reload, edit it, share it as a
 // code and add it back from that code, open a starter lesson as a copy, visit
-// Preferences and come back, and ask the stand-in Claude to draw and to write.
+// and keep editing the copy after it.
 // Then every sport the maker offers gets a short lesson of its own. On the
 // phone the drags are real touches. With an outdir it saves a picture of each
 // screen. Exit code 1 if anything a viewer would notice went wrong.
@@ -22,19 +22,6 @@ if (outdir) mkdirSync(outdir, { recursive: true });
 const pagePath = join(tmpdir(), `film-room-maker-${process.pid}.html`);
 writeFileSync(pagePath, buildPage());
 
-// A stand-in for Claude: a fixed board for "draw it", fixed words for "write the words".
-const mockClaude = () => {
-  const drawn = 'The **winger** [[LW]] goes outside and the ball follows.\n\n```board\n' + JSON.stringify({ board: { title: 'Stand-in play', a: '433', b: '442', ball: { holder: 'LCM' },
-    steps: [{ caption: 'The winger runs wide', moves: [{ id: 'LW', path: [[6, 70]], kind: 'run' }], ball: { to: 'LW', at: 0.4 } }, { caption: 'The striker checks in', moves: [{ id: 'ST', path: [[30, 58]] }] }] }, followups: [] }) + '\n```';
-  const sample = Object.assign(async (input, opts) => {
-    const last = input[input.length - 1].content;
-    const text = /Reply with the words of the lesson/.test(last) ? 'Stand-in words about [[LW]] and the **overlap**.' : drawn;
-    if (opts && opts.onText) opts.onText({ text });
-    return { text };
-  }, { limits: async () => ({ images: true }), json: async () => [] });
-  window.claude = { use: async () => sample };
-};
-
 const findings = [];
 const browser = await chromium.launch();
 
@@ -50,7 +37,7 @@ const lookAround = phone => {
     const r = el.getBoundingClientRect();
     if (r.right > innerWidth + 1 || r.left < -1) out.push(`off the side of the screen: ${name(el)}`);
     if (el.matches('button, h1, h2, h3') && el.scrollWidth > el.clientWidth + 2 && getComputedStyle(el).overflow !== 'visible') out.push(`text cut off: ${name(el)}`);
-    if (phone && el.matches('button, a, select, input, summary') && !el.matches('.ptag, .mk-link, .sources a, #chatForBtn') && (r.height < 28 || r.width < 28)) out.push(`small tap target (${Math.round(r.width)}×${Math.round(r.height)}): ${name(el)}`);
+    if (phone && el.matches('button, a, select, input, summary') && !el.matches('.ptag, .mk-link, .sources a') && (r.height < 28 || r.width < 28)) out.push(`small tap target (${Math.round(r.width)}×${Math.round(r.height)}): ${name(el)}`);
   }));
   return out;
 };
@@ -63,7 +50,6 @@ for (const phone of [false, true]) {
   const note = (at, what) => findings.push({ where, at, what });
   page.on('pageerror', e => note('anywhere', `page error: ${e.message}`));
   page.on('console', m => { if (m.type() === 'error' && !/Failed to load resource|net::/.test(m.text())) note('anywhere', `console error: ${m.text()}`); });
-  await page.addInitScript(mockClaude);
   const load = async () => { await page.goto('file://' + pagePath); await page.waitForFunction(() => window.__filmroom && window.__filmroomMaker); };
   await load();
   const shot = async name => { if (outdir) await page.screenshot({ path: join(outdir, `${where}-${name}.png`) }); };
@@ -204,15 +190,12 @@ for (const phone of [false, true]) {
   await type('.mk-import textarea', 'Here it is: ' + code); await tapOn('.mk-import button[type=submit]');
   check(await mk(() => window.__filmroom.state.screen === 'lesson' && document.querySelector('#lessonTitle').textContent === 'My winger cut'), 'my lessons', 'a pasted code did not open the lesson');
 
-  // 9. Preferences from the maker, and back: nothing lost
+  // 9. the pasted lesson opens for editing again and takes a drag
   await tapOn('#copyBtn');
   await btn('Step 1');
-  await tapOn('#prefsBtn');
-  check(await mk(() => window.__filmroom.state.screen === 'prefs'), 'preferences', 'Preferences did not open from the maker');
-  await tapOn('#backBtn');
-  check(await mk(() => window.__filmroom.state.screen === 'make' && window.__filmroomMaker.Maker.step === 1 && !document.querySelector('#makerPane').hidden && document.querySelectorAll('#svg .tok').length === 22), 'preferences', 'Back from Preferences did not return to the maker as it was');
+  check(await mk(() => window.__filmroom.state.screen === 'make' && window.__filmroomMaker.Maker.step === 1 && !document.querySelector('#makerPane').hidden && document.querySelectorAll('#svg .tok').length === 22), 'maker, again', 'Edit did not open the pasted lesson in the maker');
   p = await spot('RW'); await drag(p, [p[0] - 20, p[1] - 40]);
-  b = await board(); check(b.steps[0].moves.some(m => m.id === 'RW'), 'preferences', 'the board did not take a drag after coming back from Preferences');
+  b = await board(); check(b.steps[0].moves.some(m => m.id === 'RW'), 'maker, again', 'the board did not take a drag');
 
   // 10. the playback bar in the maker: watch it through, then the first touch goes back to editing
   await mk(() => window.scrollTo(0, 0));
@@ -224,16 +207,7 @@ for (const phone of [false, true]) {
   await page.waitForTimeout(80);
   check(await mk(() => !document.querySelector('#board').classList.contains('mk-off') && !document.querySelector('#board').classList.contains('mk-play')), 'maker, playing', 'a touch after playing did not go back to editing');
 
-  // 11. Claude's help (a stand-in here): draw it, then write the words
-  await type('#mkDrawQ', 'The winger goes wide'); await tapOn('#mkDrawGo'); await page.waitForTimeout(200);
-  b = await board(); check(b.steps.length === 2 && b.steps[0].caption === 'The winger runs wide' && b.ball && b.ball.holder === 'LCM', 'maker, Claude draws', 'the drawn board did not replace the one in the maker');
-  await tapOn('#mkUndo');
-  b = await board(); check(b.steps[0].caption !== 'The winger runs wide', 'maker, Claude draws', 'Undo did not bring the viewer\'s own board back');
-  await tapOn('#mkWords'); await page.waitForTimeout(200);
-  check((await page.inputValue('#mkText')).startsWith('Stand-in words'), 'maker, Claude writes', 'the words did not arrive');
-  await tapOn('#mkWordsBack');
-  check((await page.inputValue('#mkText')).includes('drops off'), 'maker, Claude writes', 'Put my words back did not');
-  await shot('09-maker-claude'); await look('maker, after Claude');
+  // 11. leave the maker
   await tapOn('#backBtn');
 
   // 12. a starter lesson opened as a copy to change

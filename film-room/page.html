@@ -13,10 +13,9 @@
     <button class="brand" id="homeBtn" type="button"><b id="brandWord">Sportifacts Film Room</b></button>
     <div class="crumbs" id="crumbs"></div>
     <div class="grow"></div>
-    <button class="prefs-btn" id="prefsBtn" type="button">Preferences</button>
   </header>
 
-  <!-- 1. the hub: pick a sport, or start from your own -->
+  <!-- 1. the hub: pick a sport, or make a lesson of your own -->
   <section class="screen" id="scrHome">
     <div class="intro">
       <h1>What are you watching?</h1>
@@ -26,23 +25,10 @@
       <div class="sport-grid" id="sportGrid"></div>
       <div class="sport-chips" id="sportChips"></div>
       <div class="own">
-        <h2>Or start from your own</h2>
-        <div class="own-grid">
-          <button class="own-card" id="ownDescribe" type="button" aria-expanded="false" aria-controls="ownForm"><small>Build with Claude</small><b>Describe a play, get it drawn</b><span>Claude places every player and times every step.</span></button>
-          <button class="own-card" id="ownFrame" type="button" aria-controls="ownForm"><small>From your video</small><b>Read a moment from a clip</b><span>Pick one frame of a video, or a screenshot. Claude reads it and draws what is happening.</span></button>
-          <button class="own-card" id="ownMake" type="button" aria-expanded="false" aria-controls="makeForm"><small>Build it yourself</small><b>Make your own lesson</b><span>Place the players, draw their moves and write the words. Claude can help if you want.</span></button>
-        </div>
+        <h2>Or make your own lesson</h2>
+        <button class="own-card" id="ownMake" type="button" aria-expanded="false" aria-controls="makeForm"><small>Build it yourself</small><b>Place the players and draw the play</b><span>Drag players on the board, add steps and captions, and write the words.</span></button>
         <form class="own-form" id="makeForm" autocomplete="off" hidden>
           <div class="own-row"><span class="seg-label" id="makeSportLbl">Sport</span><label class="pill-sel"><select id="makeSport" aria-labelledby="makeSportLbl"></select></label><button type="submit" class="mk-go">Start building</button></div>
-        </form>
-        <form class="own-form" id="ownForm" autocomplete="off" hidden>
-          <div class="own-row"><span class="seg-label" id="ownSportLbl">Sport</span><label class="pill-sel"><select id="ownSport" aria-labelledby="ownSportLbl"></select></label></div>
-          <div class="attach-preview attachPreview" hidden></div>
-          <div class="ask">
-            <textarea id="ownQ" rows="2" placeholder="Describe the play, or ask a question" aria-label="Describe the play, or ask a question"></textarea>
-            <button type="submit" class="send">Draw it</button>
-          </div>
-          <div class="hint availHint"></div>
         </form>
       </div>
     </div>
@@ -56,19 +42,9 @@
       <div class="sp-main">
         <div class="tabs" id="tabs" role="tablist" aria-label="Lessons"></div>
         <div class="topic-list" id="topicList" role="tabpanel"></div>
-        <div class="q-block">
-          <h2>Or ask your own question</h2>
-          <form class="ask" id="topicAsk" autocomplete="off">
-            <button type="button" class="ibtn attachBtn" aria-label="Add a screenshot or video of a play" title="Add a screenshot or video of a play" hidden><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="4.5" width="15" height="11" rx="2"/><circle cx="7.5" cy="9" r="1.5"/><path d="M17.5 13l-4-4-6.5 6.5"/></svg></button>
-            <textarea id="topicQ" rows="1" placeholder="Anything at all" aria-label="Your question"></textarea>
-            <button type="submit" class="send">Ask</button>
-          </form>
-          <div class="attach-preview attachPreview" hidden></div>
-          <div class="hint availHint"></div>
-        </div>
         <div class="q-block" id="makeBlock" hidden>
           <h2>Or make your own lesson</h2>
-          <button class="own-card" id="makeOpen" type="button"><small>Build it yourself</small><b>Place the players and draw the play</b><span>Drag players on the board, add steps and captions, and write the words. Claude can help if you want.</span></button>
+          <button class="own-card" id="makeOpen" type="button"><small>Build it yourself</small><b>Place the players and draw the play</b><span>Drag players on the board, add steps and captions, and write the words.</span></button>
         </div>
         <div class="more" id="moreBlock" hidden></div>
       </div>
@@ -93,59 +69,20 @@
           <div class="lens" id="lessonLens"></div>
           <h2 id="lessonTitle"></h2>
           <div class="prose" id="lessonBody"></div>
-          <div id="followThread"></div>
         </div>
-        <form class="reader-foot" id="followAsk" autocomplete="off">
-          <div class="attach-preview attachPreview" hidden></div>
-          <p class="chat-for" id="chatFor">Claude answers for <a href="#preferences" id="chatForBtn" title="Change this in Preferences"></a></p>
-          <div class="ask">
-            <button type="button" class="ibtn attachBtn" aria-label="Add a screenshot or video of a play" title="Add a screenshot or video of a play" hidden><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="4.5" width="15" height="11" rx="2"/><circle cx="7.5" cy="9" r="1.5"/><path d="M17.5 13l-4-4-6.5 6.5"/></svg></button>
-            <textarea id="followQ" rows="1" placeholder="Ask Claude about this lesson" aria-label="Ask Claude about this lesson"></textarea>
-            <button type="submit" class="send" id="followSend">Ask</button>
-          </div>
-          <div class="hint availHint"></div>
-        </form>
       </article>
       <!-- the lesson maker takes the words' place beside the board -->
       <aside class="maker" id="makerPane" aria-label="Lesson maker" hidden></aside>
     </div>
   </section>
 
-  <!-- preferences: who Claude is talking to. Reached from the header on every screen; Back returns to where you were. -->
-  <section class="screen" id="scrPrefs" hidden>
-    <div class="prefs">
-      <div class="sp-head"><h1>Preferences</h1><p>Claude uses these when you ask it a question. The lessons themselves are the same for everyone.</p></div>
-      <div class="grp"><span class="seg-label" id="knowLbl">You</span><div class="know-list" id="knowSeg" role="group" aria-labelledby="knowLbl"></div></div>
-      <div class="grp"><span class="seg-label" id="lensLbl">Point of view</span><div class="pick" id="lensSeg" role="group" aria-labelledby="lensLbl"></div></div>
-      <div class="grp"><span class="seg-label" id="knowsLbl">A sport you already know</span><label class="pill-sel"><select id="knowsSel" aria-labelledby="knowsLbl"></select></label><p class="level-note">Claude explains a new idea by comparing it to that sport.</p></div>
-      <div class="grp"><span class="seg-label" id="unitsLbl">Units</span><div class="pick" id="unitsSeg" role="group" aria-labelledby="unitsLbl"></div></div>
-    </div>
-  </section>
-
   <footer class="foot" id="foot">
     <span>Built by Dickson Tsai with Claude</span>
-    <details class="credits" id="claudeSet"><summary>Claude setting: <span id="claudeSetNow"></span></summary>
-      <p>One setting for everything Claude does on this page: answering a question and drawing its diagram, and reading a frame you add. More effort means Claude thinks longer before it answers, so the wait is longer. Claude runs on your own usage, and if your plan does not include a model, the nearest one answers instead.</p>
-      <div class="setrow"><span class="setlbl" id="claudeModelLbl">Model</span><div class="chips" id="claudeModels" role="group" aria-labelledby="claudeModelLbl"></div></div>
-      <div class="setrow"><span class="setlbl" id="claudeEffortLbl">Effort</span><div class="chips" id="claudeEfforts" role="group" aria-labelledby="claudeEffortLbl"></div></div>
-      <p>Why this one is recommended: in 15 test questions across the sports, Opus 5.5 at low effort answered and drew its diagram in 17 to 45 seconds, and every diagram passed the checks. The other settings have not been timed on this page yet.</p>
-    </details>
     <details class="credits"><summary>Credits and limits</summary>
       <p>The starter lessons and their diagrams were written with Claude. A program checks every diagram for players off the field, overlaps and broken steps; a coach has not reviewed them yet, so treat a detail that looks wrong as a question worth asking. Diagrams show where players go and when, not how fast a real play runs to the tenth of a second. The typefaces are Newsreader, Barlow and Barlow Condensed (SIL Open Font License 1.1).</p>
     </details>
   </footer>
 </div>
-<input type="file" id="file" accept="image/*,video/*" hidden>
-
-<div class="modal" id="frameModal" hidden>
-  <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="frameTitle">
-    <h3 id="frameTitle">Pick the frame to read</h3>
-    <p>Scrub to the moment you're curious about, like just before the snap. Claude reads one still frame.</p>
-    <video id="frameVideo" controls playsinline muted></video>
-    <div class="modal-actions"><button type="button" id="frameCancel">Cancel</button><button type="button" class="primary" id="frameUse">Use this frame</button></div>
-  </div>
-</div>
-
 <script>
 /*{{SCRIPT}}*/
 </script>

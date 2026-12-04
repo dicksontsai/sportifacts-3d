@@ -23,17 +23,12 @@ const content = loadContent();
 const pagePath = join(tmpdir(), `film-room-sheet-${process.pid}.html`);
 writeFileSync(pagePath, buildPage());
 
-export const mockClaude = () => {
-  // a stand-in so the page starts; the sheets never ask Claude anything
-  const sample = Object.assign(async (input, opts) => ({ text: '' }), { limits: async () => ({ images: true }) });
-  window.claude = { use: async () => sample };
 };
 
 const browser = await chromium.launch();
 const page = await browser.newPage({ viewport: phone ? { width: 390, height: 844 } : { width: 1280, height: 800 }, deviceScaleFactor: 1 });
 const errors = [];
 page.on('pageerror', e => errors.push(e.message));
-await page.addInitScript(mockClaude);
 await page.goto('file://' + pagePath);
 await page.addStyleTag({ content: '[hidden]{display:none!important} .caption{display:none!important}' });
 await page.waitForFunction(() => window.__filmroom);

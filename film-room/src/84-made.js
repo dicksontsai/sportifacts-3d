@@ -10,7 +10,7 @@ const newId = () => Date.now().toString(36) + Math.random().toString(36).slice(2
 /* what a board may say about its field: the yard line, the whole court, the small diamond or pitch, the pool, the golf hole */
 const FIELD_KEYS = ["los","ltg","full","diamond","pitch","pool","span","hole","cx"];
 
-/* Any board (a starter lesson's, one Claude drew, one from a shared code) written out in full. It is read the way the page reads
+/* Any board (a starter lesson's, one from a shared code) written out in full. It is read the way the page reads
    every board, so what comes out is clean whatever went in, and drawing it gives the same picture. */
 function explicitBoard(spec, sport, lines){
   spec = spec && typeof spec === "object" && spec.visual !== "body" ? spec : {};

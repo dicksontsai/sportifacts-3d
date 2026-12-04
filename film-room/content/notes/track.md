@@ -80,5 +80,5 @@ The brief limits this thread to the content and notes files. Like the swimming a
 - `src/10-fields.js`: `FIELDS.track` (a real 400 m oval and an indoor 200 m oval), presets for the 100, 200, 400, 800 and 4x400 starts, and coordinates text for the prompt.
 - `src/20-board.js`: track boards place runners by distance along lane 1 and lane number; moves follow the bends; `oval`, `span` and `marks` options; band-shaped zones.
 - `src/30-draw.js`: `drawTrack` (lanes, finish, chute, staggers, relay zones, break line, hurdles, waterfall and group starts).
-- `src/50-player.js`, `src/60-data.js` (track `field:true`), `src/70-prompt.js` (track coordinates and realism lines), `style.css` (band zones).
+- `src/50-player.js`, `src/60-data.js` (track `field:true`), `dev/board-format.js` (track coordinates and realism lines), `style.css` (band zones).
 - `dev/board-check.mjs`: the off-field checks skip track boards, because the track's coordinates are not x and y on a rectangle.

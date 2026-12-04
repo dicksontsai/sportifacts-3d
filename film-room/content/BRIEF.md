@@ -1,6 +1,6 @@
 # Film Room lesson brief
 
-Film Room teaches sports to people watching them. A viewer picks a sport, picks a level of play and opens a lesson: an animated diagram seen from above, with a short explanation beside it. Every viewer sees the same lessons. Who they are (kid, brand new, watches a lot, has played) is a preference that only shapes what Claude says when they ask a question in a lesson. This brief is for whoever writes or changes one sport's lessons.
+Film Room teaches sports to people watching them. A viewer picks a sport, picks a level of play and opens a lesson: an animated diagram seen from above, with a short explanation beside it. Every viewer sees the same lessons, and the page answers no questions: what is written here is all a viewer gets. This brief is for whoever writes or changes one sport's lessons.
 
 ## What the owner asked for
 
@@ -40,7 +40,7 @@ A sport's file names its own levels, its own lesson lists and a line about each 
 
 ## Naming rule (copyright)
 
-Never name athletes, coaches, teams, clubs, leagues, governing bodies, organizations, broadcasters, networks or brands, anywhere: lesson text, captions, titles, follow-ups, level labels, source names, notes, commit messages, branch names. Say "the pro game", "college", "high school", "the international rules". A source's name says what kind of document it is ("College rules: the forward pass", "State association: officials manual"); only its link carries the real address. Describe only the play or the motion.
+Never name athletes, coaches, teams, clubs, leagues, governing bodies, organizations, broadcasters, networks or brands, anywhere: lesson text, captions, titles, level labels, source names, notes, commit messages, branch names. Say "the pro game", "college", "high school", "the international rules". A source's name says what kind of document it is ("College rules: the forward pass", "State association: officials manual"); only its link carries the real address. Describe only the play or the motion.
 
 ## Format
 
@@ -60,13 +60,14 @@ topic = {
   "lesson": {
     "text": "80 to 200 words of markdown: short paragraphs or a tight list, **bold** key terms, no headings. Refer to players on the board as [[ID]], using only ids on your board. No [[ID]] inside the board JSON.",
     "board": { ... },            // per the drawing instructions; null only as described above
-    "sources": [{"name": "...", "url": "https://..."}],
-    "followups": ["2 or 3 next questions, under 70 characters each"]
+    "sources": [{"name": "...", "url": "https://..."}]
   }
 }
 ```
 
-Read `film-room/src/70-prompt.js` and `film-room/src/10-fields.js` before drawing: they hold the coordinates, presets, move kinds and limits for each sport. A diagram shows a real moment with 2 to 4 steps in which players actually move, zoomed in on the action, and matches the text step for step. Captions are at most 90 characters; notes on the board at most 14.
+Older lessons carry a `followups` list; the page no longer shows it and the build leaves it out, so do not write one.
+
+Read `film-room/dev/board-format.js` and `film-room/src/10-fields.js` before drawing: they hold the coordinates, presets, move kinds and limits for each sport. A diagram shows a real moment with 2 to 4 steps in which players actually move, zoomed in on the action, and matches the text step for step. Captions are at most 90 characters; notes on the board at most 14.
 
 The hub shows one play per sport on its card (`HUB_PLAY` in `src/60-data.js`). If you remove or rename yours, name in your notes the id of the best-looking top-down play to use instead.
 

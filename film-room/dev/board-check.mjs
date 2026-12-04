@@ -3,7 +3,7 @@
 // team-mate, are there too many players, is the formation legal.
 //
 // Used by test/content.test.js on every starter lesson, and by
-// dev/check-file.mjs on any board JSON (for example a Claude answer).
+// dev/check-file.mjs on any board JSON (for example a draft lesson).
 import vm from 'node:vm';
 import { readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
@@ -15,9 +15,9 @@ const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 // The page is one classic script, so the pure parts (no drawing) are run in a
 // sandbox with just enough of a browser for their top-level lines.
 export function loadEngine() {
-  const parts = ['00-util.js', '10-fields.js', '20-board.js', '40-body.js', '60-data.js', '70-prompt.js'];
-  const code = parts.map(f => readFileSync(join(root, 'src', f), 'utf8')).join('\n') +
-    '\n;({ FIELDS, fieldFor, KINDS, buildBoard, buildBody, BODY_PRESETS, SPORTS, SPORT, KNOW, LINES, linesFor, instructions, splitAnswer, parseBlock })';
+  const parts = ['src/00-util.js', 'src/10-fields.js', 'src/20-board.js', 'src/40-body.js', 'src/60-data.js', 'dev/board-format.js'];
+  const code = parts.map(f => readFileSync(join(root, f), 'utf8')).join('\n') +
+    '\n;({ FIELDS, fieldFor, KINDS, buildBoard, buildBody, BODY_PRESETS, SPORTS, SPORT, LINES, linesFor, instructions, splitAnswer, parseBlock })';
   const noop = () => null;
   const sandbox = {
     document: { querySelector: noop, querySelectorAll: () => [], createElementNS: () => ({ setAttribute: noop }) },
@@ -222,9 +222,6 @@ export function checkTopicText(t, nLv = 3) {
   if (!les || !les.text) { say('error', 'no_lesson', 'no lesson text'); return out; }
   const words = les.text.split(/\s+/).length;
   if (words < 70 || words > 230) say('warn', 'length', `lesson is ${words} words (80 to 200 wanted)`);
-  const f = les.followups;
-  if (!Array.isArray(f) || f.length < 2 || f.length > 3) say('warn', 'followups', `${Array.isArray(f) ? f.length : 0} follow-up questions (2 or 3 wanted)`);
-  (f || []).forEach(q => { if (q.length > 70) say('warn', 'followup_long', `follow-up is ${q.length} characters (70 fit): "${q}"`); });
   if (Array.isArray(t.levels) && t.levels.some(l => !(Number.isInteger(l) && l >= 0 && l < nLv))) say('error', 'levels', `levels ${JSON.stringify(t.levels)} must be from 0 to ${nLv - 1}`);
   return out;
 }
