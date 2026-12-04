@@ -137,13 +137,32 @@ for (const phone of [false, true]) {
           if (!document.querySelector('#tlGrid [role="slider"]')) out.push('no ruler to scrub');
           if (!document.querySelector('#tlGrid .tl-ph')) out.push('no playhead on the timeline');
           if (document.querySelectorAll('#controls .spd button').length < 3) out.push('no slow-motion speeds');
-          // a play drawn from above can be changed; anything else only plays, and says so by having no tools
-          const tools = document.querySelectorAll('#mkAdd button').length;
-          if (M.on && (tools < 3 || document.querySelector('#saveBtn').disabled)) out.push('a play that can be changed has no tools or cannot be saved');
-          if (!M.on && (tools || !document.querySelector('#saveBtn').disabled)) out.push('tools or Save are offered on a diagram that only plays');
-          if (M.on && v.kind === 'field' && document.querySelectorAll('#tlGrid .tl-row.trk').length < 1 && window.__filmroomMaker.Maker.it.board.steps.some(s => s.moves.length)) out.push('players move but no player has a track');
+          // a play is only watched until Edit is pressed: no tools, no tracks, nothing to save. Edit is offered where the play can be changed.
+          const vis = sel => { const e = document.querySelector(sel); return !!e && !!e.offsetParent; };
+          if (M.on || document.querySelectorAll('#mkAdd button').length || vis('#saveBtn') || vis('#exportBtn') || vis('#editBar') || document.querySelector('#tlGrid .tl-row.trk')) out.push('the editor is out before Edit was pressed');
+          if (!vis('#editBtn')) out.push('no Edit button');
+          else if (document.querySelector('#editBtn').disabled !== !M.it) out.push(M.it ? 'Edit is off on a play that can be changed' : 'Edit is offered on a diagram that only plays');
           return out;
         }, [phone, plain[t], topics[t]]));
+        if (t === 0 && await page.locator('#editBtn').isEnabled()) {
+          // the editor: out with one press, away with the next
+          await page.locator('#editBtn').click(); await page.waitForTimeout(120);
+          note(at + ' · editing', await page.evaluate(lookAround, phone));
+          note(at + ' · editing', await page.evaluate(() => {
+            const out = [], M = window.__filmroomMaker.Maker, v = window.__filmroom.visual();
+            if (!M.on) { out.push('Edit did not bring out the editor'); return out; }
+            if (document.querySelectorAll('#mkAdd button').length < 3 || document.querySelector('#saveBtn').disabled || !document.querySelector('#saveBtn').offsetParent) out.push('the editor has no tools or cannot save');
+            if (!/drag/i.test(document.querySelector('#mkHint').textContent)) out.push('nothing over the board says what a drag does');
+            if (!document.querySelector('#mkUndo').offsetParent || !document.querySelector('#mkRedo').offsetParent) out.push('no Undo and Redo by the board');
+            if (v && v.kind === 'field' && document.querySelectorAll('#tlGrid .tl-row.trk').length < 1 && M.it.board.steps.some(s => s.moves.length)) out.push('players move but no player has a track');
+            const r = document.querySelector('#board').getBoundingClientRect(); if (r.bottom > innerHeight + 1 || r.top < 0) out.push('with the editor out the diagram does not fit on the screen');
+            return out;
+          }));
+          if (first && g === 1) await shot('3b-editing');
+          await page.evaluate(() => scrollTo(0, 0));
+          await page.locator('#editBtn').click(); await page.waitForTimeout(120);
+          note(at, await page.evaluate(() => window.__filmroomMaker.Maker.on || document.querySelector('#editBar').offsetParent ? ['Done did not put the editor away'] : []));
+        }
         if (first && g === 1 && t === 0) await shot('3-play');
         if (outdir && plain[t] && !shot.words) { shot.words = true; await shot('5-words-only'); }
         if (t === 0) {

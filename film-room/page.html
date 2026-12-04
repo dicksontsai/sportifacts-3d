@@ -14,8 +14,9 @@
     <div class="crumbs" id="crumbs"></div>
     <div class="grow"></div>
     <nav class="acts" id="acts" aria-label="This play" hidden>
-      <button type="button" id="saveBtn">Save</button>
-      <button type="button" id="exportBtn" aria-expanded="false" aria-controls="ioBox">Export</button>
+      <button type="button" id="saveBtn" hidden>Save</button>
+      <button type="button" id="exportBtn" aria-expanded="false" aria-controls="ioBox" hidden>Export</button>
+      <button type="button" id="editBtn" aria-pressed="false">Edit</button>
     </nav>
   </header>
 
@@ -23,7 +24,7 @@
   <section class="screen" id="scrHome">
     <div class="intro">
       <h1>What are you watching?</h1>
-      <p>Film Room is a coaching clipboard. Pick a sport, load a lesson or a line-up, then move the players, draw the routes and play it back.</p>
+      <p>Film Room is a coaching clipboard. Pick a sport and watch a play run. Press Edit to move the players, draw your own routes and keep the result.</p>
     </div>
     <div class="hub">
       <div class="sport-grid" id="sportGrid"></div>
@@ -38,6 +39,10 @@
       <div class="stage">
         <div class="film mount">
           <h2 class="vh" id="visualTitle"></h2>
+          <div class="editbar" id="editBar" hidden>
+            <p class="eb-say" id="mkHint" aria-live="polite"></p>
+            <div class="eb-acts"><button type="button" id="mkUndo" disabled>Undo</button><button type="button" id="mkRedo" disabled>Redo</button></div>
+          </div>
           <div class="board-area" id="boardArea">
             <div class="board dark" id="board"><svg id="svg" role="img" aria-label="Diagram"></svg></div>
             <button class="keybtn" id="keyBtn" type="button" aria-expanded="false">Key</button>
@@ -50,10 +55,8 @@
           <div class="tl-bar">
             <div class="controls" id="controls"></div>
             <div class="tl-tools" id="mkAdd"></div>
-            <button type="button" class="chip" id="mkUndo" disabled>Undo</button>
           </div>
           <div class="tl-grid" id="tlGrid"></div>
-          <p class="mk-hint" id="mkHint"></p>
           <div class="mk-boxes">
             <div class="mk-box" id="mkStepBox" hidden></div>
             <div class="mk-box" id="mkSel" hidden></div>

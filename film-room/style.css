@@ -53,6 +53,10 @@ button{cursor:pointer}
 .acts button{border:0;border-bottom:1px solid transparent;background:none;color:rgba(241,234,218,.78);font:600 12.5px/1 var(--f-label);letter-spacing:.16em;text-transform:uppercase;padding:14px 12px 11px;white-space:nowrap}
 .acts button:hover:not(:disabled),.acts button[aria-expanded="true"]{color:var(--cream);border-bottom-color:var(--brass)}
 .acts button:disabled{opacity:.4;cursor:default}
+.acts button[hidden]{display:none}
+.acts #editBtn{color:var(--cream);border:1px solid rgba(241,234,218,.5);border-radius:2px;padding:10px 14px 8px;margin-left:8px}
+.acts #editBtn:hover:not(:disabled){border-color:var(--cream)}
+.acts #editBtn[aria-pressed="true"]{background:var(--cream);color:var(--green-deep);border-color:var(--cream)}
 
 /* screens */
 .screen{flex:1;display:flex;flex-direction:column;padding-bottom:28px;min-height:0}
@@ -98,6 +102,15 @@ button{cursor:pointer}
 .empty-visual svg{width:44px;height:44px;opacity:.6}
 .keybtn{position:absolute;top:10px;right:10px;z-index:3;border:1px solid rgba(180,140,69,.6);background:rgba(22,53,36,.88);color:var(--cream);border-radius:2px;min-height:32px;padding:8px 11px 5px;font:600 11.5px/1 var(--f-label);letter-spacing:.16em;text-transform:uppercase}
 .keybtn[aria-expanded="true"]{background:var(--cream);color:var(--green-deep)}
+/* over the board while the editor is out: what is being edited, what a drag does there, and Undo */
+.editbar{display:flex;align-items:center;gap:12px;padding:8px 10px 8px 16px;background:#122A1C;border-bottom:1px solid rgba(180,140,69,.55);min-height:46px}
+.editbar[hidden]{display:none}
+.eb-say{margin:0;flex:1 1 auto;min-width:0;font:400 15px/1.35 var(--f-body);color:var(--cream)}
+.eb-say b{font:600 11.5px/1 var(--f-label);color:#D9B56B;letter-spacing:.16em;text-transform:uppercase;margin-right:8px;white-space:nowrap}
+.eb-acts{display:flex;gap:6px;flex:none}
+.eb-acts button{border:1px solid rgba(241,234,218,.45);background:none;color:var(--cream);border-radius:2px;min-height:32px;padding:5px 12px;font:600 14px/1.2 var(--f-body)}
+.eb-acts button:hover:not(:disabled){border-color:var(--cream);background:rgba(241,234,218,.08)}
+.eb-acts button:disabled{opacity:.38;cursor:default}
 .caption{display:flex;padding:11px 16px 12px;background:#122A1C;border-top:1px solid rgba(180,140,69,.55);min-height:46px}
 .caption .cap{font:400 16px/1.4 var(--f-body);color:var(--cream)}
 .caption .cap i{font:600 11.5px/1 var(--f-label);font-style:normal;color:#D9B56B;letter-spacing:.16em;margin-right:12px;white-space:nowrap}
@@ -144,6 +157,7 @@ button{cursor:pointer}
 .tl-start:hover{border-color:var(--green)}
 .reel:not(.run) .tl-start[aria-pressed="true"]{background:var(--green);border-color:var(--green);color:var(--cream)}
 .tl-row.steps .tl-lane{height:42px}
+.tl-row.steps .tl-start{align-self:stretch;height:auto;margin-right:3px;justify-self:stretch;padding:2px 2px 0;text-align:center}
 .tl-clipw{position:absolute;top:0;bottom:0;padding-right:3px;min-width:0}
 .tl-clip{width:100%;height:100%;display:flex;align-items:center;gap:9px;padding:0 16px 0 9px;border:1px solid var(--rule);border-left:3px solid var(--brass);background:rgba(255,255,255,.4);color:var(--ink);border-radius:2px;overflow:hidden;white-space:nowrap;text-align:left;min-width:0}
 .tl-clip b{font:700 14px/1 var(--f-board);flex:none}
@@ -376,7 +390,12 @@ button.tl-who:hover b{text-decoration:underline}
   .on-board .crumbs .dia{display:none}
   .brand b{font-size:clamp(15px,4.6vw,20px)}
   .here.at-sport{font-size:24px}
-  .acts button{padding:14px 7px 11px;font-size:12px;letter-spacing:.12em}
+  .acts button{padding:14px 6px 11px;font-size:12px;letter-spacing:.1em}
+  .acts #editBtn{padding:9px 10px 7px;margin-left:4px}
+  .here.at-sport{flex:0 1 auto}
+  .editbar{padding:6px 8px 6px 12px;gap:8px;min-height:0}
+  .eb-say{font-size:14px}
+  .eb-acts button{padding:5px 9px;font-size:13.5px}
   .board-area .board{overflow-x:auto;place-items:start;display:block;-webkit-overflow-scrolling:touch}
   .board.wide svg{min-width:560px}
   .art .thumb.wide svg{min-width:0}

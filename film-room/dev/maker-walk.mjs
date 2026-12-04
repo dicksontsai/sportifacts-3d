@@ -102,6 +102,20 @@ for (const phone of [false, true]) {
   await settle();
   check(await mk(() => window.__filmroom.state.screen === 'board' && !!window.__filmroom.state.cur), 'board', 'picking a sport did not open its board with a play on it');
   await shot('01-board'); await look('board, first play');
+  // a play is only watched until Edit is pressed: no tools, no tracks, nothing to save, and a drag moves nobody
+  const quiet = () => mk(() => { const M = window.__filmroomMaker.Maker, vis = s => { const e = document.querySelector(s); return !!e && !!e.offsetParent; };
+    return !M.on && !vis('#saveBtn') && !vis('#exportBtn') && !vis('#editBar') && !document.querySelector('#mkAdd button') && !document.querySelector('#tlGrid .tl-row.trk') && !document.querySelector('#tlGrid .tl-add') && !document.querySelector('#tlGrid .tl-grip')
+      && [...document.querySelectorAll('#libTabs [data-tab]')].map(t => t.dataset.tab).join() === 'lessons,words'; });
+  check(await quiet(), 'watching', 'the editor is out before Edit was pressed');
+  { await tapOn('#tlGrid .tl-start'); const b0 = JSON.stringify(await board()), id0 = JSON.parse(b0).players[0].id, q = await spot(id0);
+    if (q) { await drag(q, [q[0] + 40, q[1] + 30]); check(JSON.stringify(await board()) === b0, 'watching', 'a drag changed the play before Edit was pressed'); } }
+  await mk(() => window.scrollTo(0, 0));
+  await tapOn('#editBtn');
+  check(await mk(() => { const M = window.__filmroomMaker.Maker, bar = document.querySelector('#editBar'); return M.on && bar.offsetParent && /drag/i.test(bar.textContent) && document.querySelectorAll('#mkAdd button').length >= 3 && document.querySelectorAll('#libTabs [data-tab]').length === 4 && document.querySelector('#editBtn').textContent === 'Done'; }), 'edit', 'Edit did not bring out the tools, the tabs and the line that says what a drag does');
+  await shot('01b-editing'); await look('editing, first play');
+  await tapOn('#editBtn');
+  check(await quiet(), 'watching', 'Done did not put the editor away');
+  await tapOn('#editBtn');
   await lib('mine');
   await shot('02-my-plays-empty'); await look('my plays, empty');
   await btn('New play');
@@ -120,6 +134,12 @@ for (const phone of [false, true]) {
   const st0 = b.players.find(q => q.id === 'ST');
   check(Math.abs(st0.x - 34) > 1 || Math.abs(st0.y - 62) > 1, 'new play, start', 'dragging a player at the start did not move them');
   check(!b.steps.length, 'new play, start', 'a drag at the start made a step');
+  // Undo takes the drag back and Redo puts it back
+  await mk(() => window.scrollTo(0, 0));
+  check(await mk(() => !document.querySelector('#mkUndo').disabled && document.querySelector('#mkRedo').disabled), 'undo', 'after a change Undo is not ready, or Redo is');
+  await tapOn('#mkUndo'); { const u = (await board()).players.find(q => q.id === 'ST'); check(Math.abs(u.x - 34) < 0.01 && Math.abs(u.y - 62) < 0.01, 'undo', 'Undo did not put the player back'); }
+  await tapOn('#mkRedo'); { const u = (await board()).players.find(q => q.id === 'ST'); check(u.x === st0.x && u.y === st0.y, 'undo', 'Redo did not move the player again'); }
+  check(await mk(() => /^Set-up/.test(document.querySelector('#mkHint').textContent)), 'guide', 'the line over the board does not say this is the set-up');
 
   // 3. a first step: a move, a caption, the ball
   await tapOn('#tlGrid .tl-add');
@@ -218,6 +238,8 @@ for (const phone of [false, true]) {
   await lib('mine'); await settle();
   check(await mk(() => !!document.querySelector('.topic-wrap.made')), 'my plays', 'the play was gone after a reload');
   await tapOn('.topic-wrap.made .topic');
+  check(await mk(() => !window.__filmroomMaker.Maker.on), 'my plays', 'a saved play opened with the editor out before Edit was pressed');
+  await mk(() => window.scrollTo(0, 0)); await tapOn('#editBtn');
   b = await board(); check(b.steps.length === 2 && b.notes.length === 1 && await mk(() => window.__filmroomMaker.Maker.kept), 'my plays', 'opening a saved play did not bring it back as it was');
 
   // 10. export it, remove it, open it again from the exported text
@@ -251,13 +273,20 @@ for (const phone of [false, true]) {
   await page.waitForTimeout(200);
   const before = await mk(() => window.__filmroom.visual().captions);
   b = await board();
-  check(await mk(() => window.__filmroomMaker.Maker.on && !window.__filmroomMaker.Maker.kept), 'starter lesson', 'a starter lesson drawn from above did not arrive as a copy that can be changed');
+  check(await mk(() => !!window.__filmroomMaker.Maker.it && !window.__filmroomMaker.Maker.on && !window.__filmroomMaker.Maker.kept), 'starter lesson', 'a starter lesson drawn from above did not arrive as a copy that can be changed once Edit is pressed');
+  await mk(() => window.scrollTo(0, 0)); await tapOn('#editBtn');
+  check(await mk(() => window.__filmroomMaker.Maker.on), 'starter lesson', 'Edit did not open the starter lesson for changes');
   check(b.steps.length === before.length && b.steps[0].caption === before[0], 'starter lesson', 'the copy does not hold the lesson\'s steps');
   await tapOn('#tlGrid .tl-clip[data-step="1"]');
   const mover = b.steps[0].moves[0].id;
   p = await spot(mover); await drag(p, [p[0] + 24, p[1] + 18]);
   check((await made()).every(m => m.sport !== 'basketball'), 'starter lesson', 'a changed lesson was saved before the viewer asked');
   check(await mk(() => /Save/.test(document.querySelector('#mkSaved').textContent)), 'starter lesson', 'nothing says a changed lesson has to be saved to be kept');
+  check(await mk(() => /^Step 1/.test(document.querySelector('#mkHint').textContent)), 'guide', 'the line over the board does not name the step being edited');
+  // Done puts the editor away and keeps the changed play on the board, still not saved
+  await mk(() => window.scrollTo(0, 0)); await tapOn('#editBtn');
+  { const b2 = await board(); check(JSON.stringify(b2.steps[0].moves) !== JSON.stringify(b.steps[0].moves) && await mk(() => !window.__filmroomMaker.Maker.on && /not saved/.test(document.querySelector('#mkSaved').textContent)), 'starter lesson', 'Done lost the change, or did not say it is not saved'); }
+  await tapOn('#editBtn');
   await shot('12-starter-changed'); await look('starter lesson, changed');
   await mk(() => window.scrollTo(0, 0));
   await tapOn('#saveBtn');
@@ -268,6 +297,7 @@ for (const phone of [false, true]) {
   const sports = await mk(() => Object.keys(window.__filmroom.CONTENT).filter(k => window.__filmroomMaker.canMake(k)));
   for (const sport of sports) {
     await tapOn(`[data-sport="${sport}"]`); await settle();
+    await tapOn('#editBtn');
     await lib('mine');
     await btn('New play');
     b = await board(); check(b.players.length > 0, `${sport}`, 'a new play starts with an empty board');

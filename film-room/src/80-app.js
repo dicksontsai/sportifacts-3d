@@ -1,11 +1,12 @@
 /* ================= App ================= */
 /* Two levels: the hub, and a sport's board. The board is a coaching clipboard: a play is always on it, and lessons, line-ups and
    the viewer's own plays are loaded into it from the side list. Back goes up to the hub. */
-const state = {screen:"home", sport:null, goal:null, lib:"lessons", level:null, board:null, cur:null, tabs:{}};
+/* edit: the viewer asked for the editor. Until then a play is only watched: no tools, no tracks, nothing to save. */
+const state = {screen:"home", sport:null, goal:null, lib:"lessons", level:null, board:null, cur:null, tabs:{}, edit:false};
 const SCREENS = {home:"Home", board:"Board"};
 function show(screen){
   const from = state.screen;
-  if (from === "board" && screen !== "board") { dropThumbJobs(); giveBack(true); setPlaying(false); closePlay(); closeIo(); }
+  if (from === "board" && screen !== "board") { dropThumbJobs(); giveBack(true); setPlaying(false); state.edit = false; closePlay(); closeIo(); }
   state.screen = screen;
   Object.entries(SCREENS).forEach(([k, n]) => $("#scr"+n).hidden = k !== screen);
   $("#backBtn").hidden = screen === "home"; $("#acts").hidden = screen !== "board";
@@ -18,7 +19,7 @@ function back(){ show("home"); }
 $("#backBtn").addEventListener("click", back);
 $("#homeBtn").addEventListener("click", () => show("home"));
 /* the trail: the product (the way home), the sport, the play on the board */
-function playTitle(){ return Maker.on ? (Maker.it.title || "Untitled play") : state.cur ? state.cur.title : ""; }
+function playTitle(){ return Maker.it ? (Maker.it.title || "Untitled play") : state.cur ? state.cur.title : ""; }
 function renderCrumbs(){
   const c = $("#crumbs"); c.innerHTML = "";
   $("#homeBtn").disabled = state.screen === "home";
@@ -140,10 +141,13 @@ function pickSport(k){
 
 /* ----- the side list ----- */
 const LIB = [["lessons", "Lessons"], ["lineups", "Line-ups"], ["mine", "My plays"], ["words", "Words"]];
+/* the line-ups are the editor's; the viewer's own plays are listed once there are some, or once the editor is out */
+const libShown = k => k === "lineups" ? state.edit : k === "mine" ? state.edit || (state.sport && madeFor(SPORT[state.sport]).length > 0) : true;
 function setLib(tab){
+  if (!libShown(tab)) tab = "lessons";
   state.lib = tab;
   const tb = $("#libTabs"); tb.innerHTML = "";
-  LIB.forEach(([k, name]) => { const b = document.createElement("button"); b.type = "button"; b.setAttribute("role", "tab"); b.setAttribute("aria-selected", String(k === tab)); b.dataset.tab = k; b.textContent = name; b.addEventListener("click", () => setLib(k)); tb.appendChild(b); });
+  LIB.filter(([k]) => libShown(k)).forEach(([k, name]) => { const b = document.createElement("button"); b.type = "button"; b.setAttribute("role", "tab"); b.setAttribute("aria-selected", String(k === tab)); b.dataset.tab = k; b.textContent = name; b.addEventListener("click", () => setLib(k)); tb.appendChild(b); });
   $("#paneLessons").hidden = tab !== "lessons"; $("#paneLineups").hidden = tab !== "lineups"; $("#paneMine").hidden = tab !== "mine"; $("#paneWords").hidden = tab !== "words";
   renderLib();
 }
@@ -196,7 +200,7 @@ function renderMine(){
 }
 /* the words of the play on the board: read them, or (for a play that can be changed) write them */
 function renderWords(){
-  const it = Maker.on ? Maker.it : null, cur = state.cur || {};
+  const it = Maker.it, cur = state.cur || {};
   const lens = $("#lessonLens"); lens.innerHTML = "";
   [it && Maker.kept ? "Your play" : "", cur.tag || ""].filter(Boolean).forEach(t => { const s = document.createElement("span"); s.textContent = t; lens.appendChild(s); });
   $("#lessonTitle").textContent = playTitle();
@@ -204,7 +208,7 @@ function renderWords(){
   body.innerHTML = text.trim() ? md(text) : "";
   if (!text.trim()) { const p = document.createElement("p"); p.className = "note"; p.textContent = it ? "No words yet." : "No words for this one."; body.appendChild(p); }
   { const sn = sourcesNode(it ? it.sources : cur.sources); if (sn) body.appendChild(sn); }
-  $("#wordsEdit").hidden = !it; $("#wordsEdit").textContent = text.trim() ? "Edit the words" : "Write the words";
+  $("#wordsEdit").hidden = !Maker.on; $("#wordsEdit").textContent = text.trim() ? "Edit the words" : "Write the words";
   $("#readerScroll").hidden = false; $("#wordsForm").hidden = true;
 }
 $("#wordsEdit").addEventListener("click", () => { if (!Maker.on) return; $("#readerScroll").hidden = true; $("#wordsForm").hidden = false; $("#mkTitle").focus(); });
@@ -222,7 +226,7 @@ function closePlay(){ mkLeave(); state.board = null; state.cur = null; }
 /* the play as it stands is drawn again: after the board was lent out for stills */
 function redrawPlay(t){
   /* (the editor draws the end of its open step; a play that was part-way through goes back to where it was) */
-  if (Maker.on) { mkRender(); mkPaint(); if (V && Math.abs(num(t, 0) - clock.t) > 1e-3) clock.seek(clamp(num(t, 0), 0, V.total)); return; }
+  if (Maker.it) { mkRender(); mkPaint(); if (V && Math.abs(num(t, 0) - clock.t) > 1e-3) clock.seek(clamp(num(t, 0), 0, V.total)); return; }
   if (state.board) { renderVisual(state.board); clock.seek(clamp(num(t, 0), 0, V.total)); } else showEmptyVisual("", false, true);
   tlRender();
 }
@@ -259,7 +263,7 @@ function loadLesson(tp, quiet){
     const entry = madeClean({sport:sp.key, level, title:tp.title, desc:tp.desc || "", text:(L.text || "").trim(), board:b.spec});
     if (entry) { entry.from = tp.id; entry.sources = L.sources; openMaker(entry, false); }
   }
-  if (!Maker.on) { mkMode(false); state.board = b; if (b) renderVisual(b); else showEmptyVisual("", false, true); tlRender(); }
+  if (!Maker.it) { mkMode(false); state.board = b; if (b) renderVisual(b); else showEmptyVisual("", false, true); tlRender(); }
   renderCrumbs();
   if (quiet) renderLib(); else setLib("words");
   autoPlay();

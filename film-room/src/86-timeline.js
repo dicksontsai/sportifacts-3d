@@ -25,11 +25,8 @@ function tlRender(){
   g.classList.toggle("none", !n); g.classList.toggle("tail", canAdd);
   const mk = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
   const rowOf = (cls, lab) => { const r = mk("div", "tl-row " + cls), lane = mk("div", "tl-lane"); r.append(lab, lane); g.appendChild(r); return lane; };
-  /* the ruler: Start on the left, then the seconds */
-  const start = mk("button", "tl-start", "Start"); start.type = "button"; start.title = "The picture before anything moves";
-  if (edit) start.setAttribute("aria-pressed", String(Maker.step === 0));
-  start.addEventListener("click", () => { if (Maker.on) mkGoStep(0); else { clock.pause(); playState.step = -1; clock.seek(0); } });
-  const ruler = rowOf("ruler", start); TL.ruler = ruler;
+  /* the ruler: the seconds */
+  const ruler = rowOf("ruler", mk("span", "")); TL.ruler = ruler;
   if (n) {
     ruler.dataset.drag = "seek"; ruler.tabIndex = 0; ruler.setAttribute("role", "slider"); ruler.setAttribute("aria-label", "Timeline");
     ruler.setAttribute("aria-valuemin", "0"); ruler.setAttribute("aria-valuemax", total.toFixed(1));
@@ -38,7 +35,12 @@ function tlRender(){
       if (whole && Math.round(s) % every === 0 && s <= total - 0.25) { const lb = mk("span", "sec", Math.round(s) + "s"); lb.style.left = tlPct(s / total); ruler.appendChild(lb); } }
   }
   /* the steps */
-  const steps = rowOf("steps", mk("span", "tl-lab", "Steps"));
+  /* the steps, in order. Ahead of the first one is the picture before anything moves: in the editor that is the set-up, where
+     dragging a player changes where they start; in a step, dragging draws where they go. */
+  const start = mk("button", "tl-start", edit ? "Set-up" : "Start"); start.type = "button"; start.title = edit ? "Where everyone starts: drag players to place them" : "Back to the start";
+  if (edit) start.setAttribute("aria-pressed", String(Maker.step === 0));
+  start.addEventListener("click", () => { if (Maker.on) mkGoStep(0); else { clock.pause(); playState.step = -1; clock.seek(0); } });
+  const steps = rowOf("steps", start);
   for (let i = 0; i < n; i++) {
     const st = V.steps[i], w = mk("div", "tl-clipw"); w.style.left = tlPct(V.starts[i] / total); w.style.width = tlPct(st.dur / total);
     const c = mk("button", "tl-clip"); c.type = "button"; c.dataset.step = i + 1;
@@ -62,8 +64,8 @@ function tlRender(){
     add.addEventListener("click", () => mkEdit(bd => { bd.steps.push({caption:"", dur:2.2, moves:[]}); Maker.step = bd.steps.length; }));
     steps.parentElement.appendChild(add);
   }
-  /* the ball and the players, on a play drawn from above */
-  if (V.kind === "field" && n) {
+  /* the ball and the players, on a play drawn from above: tracks are the editor's, a viewer who only watches sees the steps */
+  if (V.kind === "field" && n && edit) {
     const label = id => { const p = B.players.find(q => q.id === id); return p ? p.label : id; };
     if (B.steps.some(st => st.ball)) {
       const lane = rowOf("trk ball", mk("span", "tl-lab", "Ball"));
@@ -131,7 +133,7 @@ function tlDragEnd(){
   if (TL.raf) { cancelAnimationFrame(TL.raf); TL.raf = 0; }
   const it = Maker.it, before = TL.before; TL.before = null;
   if (!it || !Maker.on) return;
-  if (before && before !== JSON.stringify({b:it.board, t:it.text})) { Maker.hist.push(before); if (Maker.hist.length > 60) Maker.hist.shift(); mkTouch(); }
+  if (before && before !== JSON.stringify({b:it.board, t:it.text})) { Maker.hist.push(before); if (Maker.hist.length > 60) Maker.hist.shift(); Maker.redo = []; mkTouch(); }
   if (!d.moved && d.kind === "move") { tlPick(d.id, d.step); return; }
   mkRender(); mkPaint();
 }

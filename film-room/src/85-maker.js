@@ -4,7 +4,7 @@
    only kept once the viewer saves it; a play of the viewer's own is kept in this browser as they go (84-made.js) and can be
    handed to someone else as a file or a code. Paused, the board shows the end of the step that is open, so a drag always says
    "this is where they end up"; the timeline under the board (86-timeline.js) opens a step, stretches it and scrubs through. */
-const Maker = {on:false, it:null, kept:false, step:0, sel:null, hist:[], drag:null, dirty:false, saveT:0, team:"a", layer:null, hs:[], hitR:1, drawn:false, playing:false};
+const Maker = {on:false, it:null, kept:false, step:0, sel:null, hist:[], redo:[], drag:null, dirty:false, saveT:0, team:"a", layer:null, hs:[], hitR:1, drawn:false, playing:false};
 const MK_STEPS = 6;
 const MK_KINDS = {route:"Run or route", run:"Carry or sprint (heavy line)", block:"Block or screen", drop:"Drop back or shift (dashed)", dribble:"Dribble (zigzag)"};
 const MK_FIELDS = {
@@ -27,21 +27,41 @@ function openMaker(entry, kept){
   mkLeave(); giveBack(true);
   state.level = entry.level;
   if (!state.cur || kept) state.cur = {from:null, title:entry.title, text:entry.text, sources:entry.sources, tag:""};
-  Object.assign(Maker, {it:entry, kept:!!kept, step:0, sel:null, hist:[], dirty:false, drawn:false, playing:false});
-  mkMode(true);
+  Object.assign(Maker, {it:entry, kept:!!kept, step:0, sel:null, hist:[], redo:[], dirty:false, drawn:false, playing:false});
+  mkMode(state.edit);
   $("#mkTitle").value = entry.title; $("#mkDesc").value = entry.desc; $("#mkText").value = entry.text;
   $("#mkSaved").textContent = "";
   mkRender(); mkPaint();
 }
-/* on: the play on the board can be changed, so the tools and handles are out */
+/* on: the play on the board can be changed, so the tools and handles are out. A play that can be changed is still only
+   watched until the viewer presses Edit (state.edit): then Maker.it is on the board and Maker.on is false. */
 function mkMode(on){
   Maker.on = !!(on && Maker.it);
   $("#tl").classList.toggle("editing", Maker.on);
+  $("#saveBtn").hidden = $("#exportBtn").hidden = !state.edit;
   $("#saveBtn").disabled = $("#exportBtn").disabled = !Maker.on;
+  { const b = $("#editBtn"); b.textContent = state.edit ? "Done" : "Edit"; b.setAttribute("aria-pressed", String(!!state.edit)); b.disabled = !state.edit && !Maker.it;
+    b.title = b.disabled ? "This diagram only plays" : state.edit ? "Put the editor away" : "Move the players, draw routes, change the timing"; }
+  $("#editBar").hidden = !Maker.on;
   boardEl.classList.toggle("editing", Maker.on);
-  if (!Maker.on) { $("#mkAdd").innerHTML = ""; $("#mkHint").textContent = ""; $("#mkSel").hidden = true; $("#mkStepBox").hidden = true; $("#mkUndo").hidden = true; $("#mkSaved").textContent = ""; }
-  else $("#mkUndo").hidden = false;
+  if (!Maker.on) { $("#mkAdd").innerHTML = ""; $("#mkHint").textContent = ""; $("#mkSel").hidden = true; $("#mkStepBox").hidden = true;
+    $("#mkSaved").textContent = Maker.it && Maker.dirty && !Maker.kept ? "Your changes are not saved yet. Press Edit, then Save, to keep them." : ""; }
 }
+/* the editor comes out, or is put away. The play stays on the board, at the moment it was showing. */
+function setEdit(on){
+  on = !!on; if (state.edit === on) return;
+  state.edit = on; closeIo(); setPlaying(false);
+  const t = clock.t;
+  if (Maker.it) {
+    mkDragEnd(); Maker.sel = null;
+    /* the step on screen is the one that opens: the start of the play is the set-up */
+    Maker.step = !on || !V || !V.steps.length || t <= 0.001 ? 0 : t >= V.total - 1e-3 ? V.steps.length : stepAt(t).i + 1;
+    mkMode(on); mkRender(); mkPaint();
+    if (!on && V) clock.seek(clamp(t, 0, V.total));
+  } else mkMode(on);
+  setLib(state.lib);
+}
+$("#editBtn").addEventListener("click", () => setEdit(!state.edit));
 function mkLeave(){
   if (!Maker.it) return;
   mkSaveNow();
@@ -72,15 +92,25 @@ function mkSaveNow(){
 function mkEdit(fn){
   const it = Maker.it, before = JSON.stringify({b:it.board, t:it.text});
   fn(it.board, it);
-  if (JSON.stringify({b:it.board, t:it.text}) !== before) { Maker.hist.push(before); if (Maker.hist.length > 60) Maker.hist.shift(); mkTouch(); }
+  if (JSON.stringify({b:it.board, t:it.text}) !== before) { Maker.hist.push(before); if (Maker.hist.length > 60) Maker.hist.shift(); Maker.redo = []; mkTouch(); }
   if ($("#mkText").value !== it.text) $("#mkText").value = it.text;
   mkRender(); mkPaint();
 }
-function mkUndo(){
-  const last = Maker.hist.pop(); if (!last) return;
-  const v = JSON.parse(last), it = Maker.it; it.board = v.b; it.text = v.t; $("#mkText").value = it.text;
+/* Undo takes back the last change, Redo puts it back: one step at a time, as far back as the play was when it was loaded */
+function mkBack(from, to){
+  const last = from.pop(), it = Maker.it; if (!last || !it) return;
+  to.push(JSON.stringify({b:it.board, t:it.text}));
+  const v = JSON.parse(last); it.board = v.b; it.text = v.t; $("#mkText").value = it.text;
   Maker.sel = null; mkTouch(); mkRender(); mkPaint();
 }
+function mkUndo(){ if (Maker.on) mkBack(Maker.hist, Maker.redo); }
+function mkRedo(){ if (Maker.on) mkBack(Maker.redo, Maker.hist); }
+document.addEventListener("keydown", e => {
+  if (!Maker.on || !(e.ctrlKey || e.metaKey) || e.altKey || e.target.closest("input,textarea,select,[contenteditable]")) return;
+  const k = e.key.toLowerCase();
+  if (k === "z") { e.preventDefault(); if (e.shiftKey) mkRedo(); else mkUndo(); }
+  else if (k === "y") { e.preventDefault(); mkRedo(); }
+});
 
 /* ----- the board ----- */
 /* the time the board is held at: the start, or the end of the step being edited */
@@ -94,18 +124,19 @@ function mkRender(){
   if (Maker.step > b.steps.length) Maker.step = b.steps.length;
   /* (a fresh drawing starts its clock at zero: the listener below must not read that as the viewer scrubbing back to the start) */
   Maker.hold = true; state.board = b; renderVisual(b); Maker.drawn = true;
-  boardEl.classList.add("editing"); boardEl.classList.toggle("mk-start", Maker.step === 0); boardEl.classList.remove("mk-off", "mk-play");
-  clock.seek(mkTime()); Maker.hold = false; Maker.playing = false;
+  boardEl.classList.toggle("editing", Maker.on); boardEl.classList.toggle("mk-start", Maker.on && Maker.step === 0); boardEl.classList.remove("mk-off", "mk-play");
+  clock.seek(Maker.on ? mkTime() : 0); Maker.hold = false; Maker.playing = false;
   mkHandles();
   /* a fresh drawing centres a wide field on a phone; keep the part the viewer was working on in view instead */
   if (again) requestAnimationFrame(() => { boardEl.scrollLeft = keep; });
 }
-function mkSnap(){ Maker.hold = true; clock.pause(); clock.seek(mkTime()); Maker.hold = false; Maker.playing = false; boardEl.classList.remove("mk-off", "mk-play"); mkHandles(); }
+function mkSnap(){ Maker.hold = true; clock.pause(); clock.seek(mkTime()); Maker.hold = false; Maker.playing = false; boardEl.classList.remove("mk-off", "mk-play"); mkHandles(); mkSay(); }
 function mkGoStep(k){ Maker.step = k; boardEl.classList.toggle("mk-start", k === 0); mkSnap(); mkPaint(); }
 /* the playback bar still works here. While it plays the handles step aside; where it stops is the step being edited. */
 clock.on(() => {
   if (!Maker.on || !V || Maker.drag || Maker.hold) return;
-  if (clock.running) { if (!Maker.playing) { Maker.playing = true; boardEl.classList.add("mk-play"); } return; }
+  if (clock.running) { if (!Maker.playing) { Maker.playing = true; boardEl.classList.add("mk-play"); mkSay(); } return; }
+  const was = Maker.playing || boardEl.classList.contains("mk-off");
   Maker.playing = false; boardEl.classList.remove("mk-play");
   const off = Math.abs(clock.t - mkTime()) > 1e-3;
   if (off) {
@@ -113,6 +144,7 @@ clock.on(() => {
     if (k !== Maker.step) { Maker.step = k; boardEl.classList.toggle("mk-start", k === 0); mkPaint(); }
   }
   boardEl.classList.toggle("mk-off", Math.abs(clock.t - mkTime()) > 1e-3);
+  if (was !== boardEl.classList.contains("mk-off")) mkSay();
 });
 /* a point on the screen, in the field's own units */
 function mkWorld(ev){
@@ -412,8 +444,8 @@ function mkPaintSetup(){
 function mkPaint(){
   const it = Maker.it; if (!it) return;
   const board = it.board, n = board.steps.length, k = Maker.step, Fd = fieldFor(it.sport, board);
-  /* a play with no steps yet says how to begin; after that the board and the timeline speak for themselves */
-  $("#mkHint").textContent = n ? "" : `Drag ${Fd.pool ? "swimmers" : Fd.holes ? "the golfer" : "players"} to where they start, then add the first step and drag again to draw the moves.`;
+  if (!Maker.on) { tlRender(); return; }
+  mkSay();
   mkPaintSel();
   const box = $("#mkStepBox"); box.innerHTML = ""; box.hidden = !k;
   if (k) {
@@ -422,7 +454,7 @@ function mkPaint(){
     cap.addEventListener("input", () => { st.caption = cap.value.replace(/\s+/g, " ").slice(0, 140); if (V && V.steps[k-1]) { V.steps[k-1].caption = str(st.caption, 140); frame(clock.t); } mkTouch(); });
     box.appendChild(mkField(`Caption for step ${k}`, cap));
     const row = document.createElement("div"); row.className = "mk-row";
-    if (st.ball) row.appendChild(mkBtn("Undo this step's pass", "mk-btn", () => mkEdit(bd => { delete bd.steps[k-1].ball; })));
+    if (st.ball) row.appendChild(mkBtn("Remove this step's pass", "mk-btn", () => mkEdit(bd => { delete bd.steps[k-1].ball; })));
     row.appendChild(mkBtn("Remove this step", "mk-btn", () => mkEdit(bd => {
       bd.steps.splice(k-1, 1);
       /* labels and zones tied to steps keep their place in the story */
@@ -442,10 +474,29 @@ function mkPaint(){
   if (hasBall) add.appendChild(mkBtn("Remove ball", "chip", () => mkEdit(bd => { bd.ball = null; bd.steps.forEach(s => delete s.ball); })));
   else if (!Fd.pool) add.appendChild(mkBtn("Add ball", "chip", () => mkEdit(bd => { const [x, y] = mkFreeSpot(); bd.ball = {x, y}; Maker.step = 0; })));
   if (state.lib === "lineups") mkPaintSetup();
-  $("#mkUndo").disabled = !Maker.hist.length;
+  $("#mkUndo").disabled = !Maker.hist.length; $("#mkRedo").disabled = !Maker.redo.length;
   tlRender();
 }
-$("#mkUndo").addEventListener("click", mkUndo);
+/* Over the board, one line that says what is being edited and what a drag will do there */
+function mkSay(){
+  const say = $("#mkHint"); say.textContent = ""; if (!Maker.on) return;
+  const board = Maker.it.board, n = board.steps.length, k = Maker.step, sel = Maker.sel, Fd = fieldFor(Maker.it.sport, board);
+  const many = Fd.pool ? "swimmers" : Fd.holes ? "the golfer" : "players", one = Fd.pool ? "a swimmer" : Fd.holes ? "the golfer" : "a player";
+  const ball = !!board.ball || board.steps.some(s => s.ball);
+  let text;
+  if (Maker.playing) text = "The play is running. Touch the board to carry on editing.";
+  else if (boardEl.classList.contains("mk-off")) text = "Touch the board to carry on editing.";
+  else if (sel && sel.kind === "player") {
+    const p = board.players.find(q => q.id === sel.id), who = p ? p.label : "them", mv = k && board.steps[k-1] && board.steps[k-1].moves.find(q => q.id === sel.id);
+    text = !k ? `Drag ${who} to where they start.` : mv ? `Drag ${who} to change where they end up. Drag a dot on the line to bend it.` : `Drag ${who}: a line is drawn from where they stand to where you let go.`;
+  }
+  else if (sel && sel.kind === "zone") text = "Drag the zone to move it. Drag its corner dot to resize it.";
+  else if (sel && sel.kind === "note") text = "Drag the label to move it.";
+  else if (!k) text = n ? `Drag ${many} to change where they start. To draw where they go, pick a step below.` : `Drag ${many} to where they start. Then add the first step below to draw where they go.`;
+  else text = `Drag ${one} and a line is drawn to where you let go.${ball && !Fd.pool ? Fd.holes ? " Drag the ball to where the shot finishes." : " Drag the ball onto a player to pass it." : ""}`;
+  const b = document.createElement("b"); b.textContent = k ? `Step ${k}` : "Set-up"; say.append(b, " ", text);
+}
+$("#mkUndo").addEventListener("click", mkUndo); $("#mkRedo").addEventListener("click", mkRedo);
 $("#mkTitle").addEventListener("input", () => { const it = Maker.it; if (!it) return; it.title = $("#mkTitle").value.replace(/\s+/g, " ").trim().slice(0, 60); $("#visualTitle").textContent = it.title || "Your play"; svg.setAttribute("aria-label", it.title || "Your play"); renderCrumbs(); mkTouch(); });
 $("#mkDesc").addEventListener("input", () => { const it = Maker.it; if (!it) return; it.desc = $("#mkDesc").value.replace(/\s+/g, " ").trim().slice(0, 100); mkTouch(); });
 $("#mkText").addEventListener("input", () => { const it = Maker.it; if (!it) return; it.text = $("#mkText").value.slice(0, 4000); mkTouch(); });
@@ -461,7 +512,7 @@ function openMade(m){
 function newPlay(){
   const it = newLesson(state.sport, topLevel(SPORT[state.sport])), Fd = fieldFor(it.sport, it.board);
   if (!Fd.fixedView && !Fd.pool) mkFitView(it.board, Fd);
-  closeIo(); closePlay(); openMaker(it, true); renderCrumbs(); setLib("lineups");
+  closeIo(); closePlay(); state.edit = true; openMaker(it, true); renderCrumbs(); setLib("lineups");
 }
 
 /* ----- the viewer's own plays for this sport ----- */
@@ -473,7 +524,7 @@ function mkList(sp, list){
   if (!made.length) { const p = document.createElement("p"); p.className = "note"; p.textContent = "Plays you save are kept here, in this browser. Change any lesson and press Save, or start a new play."; list.appendChild(p); return 0; }
   made.forEach(m => {
     const row = topicRow(m.title || "Untitled play", "", () => openMade(m));
-    if (Maker.on && Maker.kept && Maker.it.id === m.id) row.b.classList.add("on");
+    if (Maker.it && Maker.kept && Maker.it.id === m.id) row.b.classList.add("on");
     if (m.board.players && m.board.players.length) wantThumb(row.art, "made:" + m.id + ":" + m.at, sp.key, {...m.board, lines:linesFor(m.level)});
     else row.b.classList.add("plain");
     const wrap = document.createElement("div"); wrap.className = "topic-wrap made"; wrap.appendChild(row.b);
@@ -481,7 +532,7 @@ function mkList(sp, list){
     const x = mkBtn("×", "topic-x", () => {
       if (!x.dataset.sure) { x.dataset.sure = "1"; x.textContent = "Remove?"; x.classList.add("sure"); setTimeout(() => { delete x.dataset.sure; x.textContent = "×"; x.classList.remove("sure"); }, 3500); return; }
       /* the play on the board stays there, as a copy that is no longer kept */
-      if (Maker.on && Maker.it.id === m.id) { clearTimeout(Maker.saveT); Maker.kept = false; Maker.dirty = false; $("#mkSaved").textContent = "Removed from My plays. Press Save to keep it again."; }
+      if (Maker.it && Maker.it.id === m.id) { clearTimeout(Maker.saveT); Maker.kept = false; Maker.dirty = false; $("#mkSaved").textContent = "Removed from My plays. Press Save to keep it again."; }
       removeMade(m.id); renderLib();
     });
     x.setAttribute("aria-label", `Remove “${name}”`); x.title = "Remove";
