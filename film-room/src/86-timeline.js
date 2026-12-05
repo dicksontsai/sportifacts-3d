@@ -201,7 +201,7 @@ function ioShell(title, sub){
   const x = mkBtn("Close", "mk-link", closeIo);
   head.append(h, x); ioBox.appendChild(head);
   if (sub) { const p = document.createElement("p"); p.className = "note"; p.textContent = sub; ioBox.appendChild(p); }
-  ioBox.scrollIntoView({behavior: reduceMotion ? "auto" : "smooth", block:"nearest"});
+  ioBox.scrollTop = 0;
   return h;
 }
 const ioNote = text => { let n = ioBox.querySelector(".io-msg"); if (!n) { n = document.createElement("p"); n.className = "io-msg"; n.setAttribute("role", "status"); ioBox.appendChild(n); } n.textContent = text; };
@@ -220,8 +220,17 @@ function ioTake(text, name, label){
   }));
   ioBox.append(row, box);
 }
+/* a real play to end the description with: the one on the board if it is this sport's, else the sport's own first play */
+function formatExample(k){
+  if (Maker.it && Maker.it.sport === k) return lessonCode(Maker.it);
+  try {
+    const sp = SPORT[k], all = allTopics(k), tp = all.find(t => t.id === HUB_PLAY[k]) || all[0], level = levelOf(sp, tp);
+    const e = madeClean({sport:k, level, title:tp.title, desc:tp.desc || "", text:"", board:buildBoard(atLevel(tp.lesson.board, level), k).spec});
+    return e ? lessonCode(e) : "";
+  } catch (e) { return ""; }
+}
 function openIo(mode, what){
-  if (!ioBox.hidden && ioBox.dataset.mode === mode && !what) { closeIo(); return; }
+  if (!ioBox.hidden && ioBox.dataset.mode === mode && !what && mode !== "format") { closeIo(); return; }
   ioBox.dataset.mode = mode;
   $("#exportBtn").setAttribute("aria-expanded", String(mode === "export"));
   const sp = SPORT[state.sport];
@@ -243,10 +252,13 @@ function openIo(mode, what){
     const more = document.createElement("div"); more.className = "mk-row"; more.appendChild(mkBtn("The file format", "mk-link", () => openIo("format"))); ioBox.appendChild(more);
     h.focus({preventScroll:true});
   } else if (mode === "format") {
-    /* the file, described: for a person, or for an AI assistant asked to write plays */
-    const it = Maker.it || null, text = formatText(sp.key, it ? lessonCode(it) : "");
-    const h = ioShell("The play file", "A play is a small text file. Give this description to any AI assistant, ask it for a play or a whole playbook, and open what it writes with Open a file under Playbook.");
-    ioTake(text, "film-room-" + sp.key + "-file-format.txt", "The file format");
+    /* the file, described: for a person, or for an AI assistant asked to write plays. The shape is the same for every
+       sport; the field's coordinates, the line-ups and the example are the chosen sport's. */
+    const k = SPORT[what] ? what : state.sport && SPORT[state.sport] ? state.sport : SPORTS[0].key;
+    const h = ioShell("The play file", "A play is a small text file. Give this description to any AI assistant, ask it for a play or a whole playbook, and open what it writes with Open a file, under Playbook in that sport.");
+    const pick = document.createElement("label"); pick.className = "mk-row io-pick"; pick.append("Written for ", mkSelect(SPORTS.map(s => [s.key, s.name]), k, v => openIo("format", v)));
+    ioBox.appendChild(pick);
+    ioTake(formatText(k, formatExample(k)), "film-room-" + k + "-file-format.txt", "The file format");
     ioBox.querySelector("textarea").rows = 12;
     h.focus({preventScroll:true});
   } else {
@@ -326,4 +338,5 @@ $("#saveBtn").addEventListener("click", () => {
   if (!Maker.kept || !Maker.it.title) nameBox(); else { saveNow(); }
 });
 $("#newBtn").addEventListener("click", () => { if (state.screen === "board" && canMake(state.sport)) newPlay(); });
-document.addEventListener("keydown", e => { if (e.key === "Escape" && !ioBox.hidden) { const m = ioBox.dataset.mode; closeIo(); const b = m === "open" || m === "book" || m === "format" ? $("#mineList .mk-btn") : m === "name" ? $("#saveBtn") : $("#exportBtn"); if (b && b.offsetParent) b.focus(); } });
+$("#fmtBtn").addEventListener("click", () => { if (!ioBox.hidden && ioBox.dataset.mode === "format") closeIo(); else openIo("format"); });
+document.addEventListener("keydown", e => { if (e.key === "Escape" && !ioBox.hidden) { const m = ioBox.dataset.mode; closeIo(); const b = m === "format" && $("#fmtBtn").offsetParent ? $("#fmtBtn") : m === "open" || m === "book" || m === "format" ? $("#mineList .mk-btn") : m === "name" ? $("#saveBtn") : $("#exportBtn"); if (b && b.offsetParent) b.focus(); } });

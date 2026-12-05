@@ -9,7 +9,7 @@ function show(screen){
   if (from === "board" && screen !== "board") { dropThumbJobs(); giveBack(true); setPlaying(false); state.edit = false; closePlay(); closeIo(); }
   state.screen = screen;
   Object.entries(SCREENS).forEach(([k, n]) => $("#scr"+n).hidden = k !== screen);
-  $("#backBtn").hidden = screen === "home"; $("#acts").hidden = screen !== "board";
+  $("#backBtn").hidden = screen === "home"; $("#acts").hidden = screen !== "board"; $("#fmtBtn").hidden = screen === "board" && state.edit;
   $("#foot").hidden = screen === "board";
   $("#app").classList.toggle("on-board", screen === "board");
   if (screen === "home") renderHome();

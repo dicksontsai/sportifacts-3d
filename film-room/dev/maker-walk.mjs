@@ -88,7 +88,7 @@ for (const phone of [false, true]) {
     const r = e.getBoundingClientRect(); if (r.top < top + 4 || r.bottom > bottom - 4) window.scrollBy(0, r.top + r.height / 2 - (top + bottom) / 2);
   });
   const tapOn = async sel => { const el = page.locator(sel).first(); await reach(el); await el.click(); await page.waitForTimeout(50); };
-  const btn = async text => { const el = page.locator('#scrBoard button:visible', { hasText: text }).first(); await reach(el); await el.click(); await page.waitForTimeout(50); };
+  const btn = async text => { const el = page.locator('#ioBox button:visible, #scrBoard button:visible', { hasText: text }).first(); await reach(el); await el.click(); await page.waitForTimeout(50); };
   const type = async (sel, text) => { const el = page.locator(sel).first(); await reach(el); await el.fill(text); };
   const lib = tab => tapOn(`#libTabs [data-tab="${tab}"]`);
   const settle = () => page.waitForFunction(() => window.__filmroom.thumbsLeft() === 0 && !document.querySelector('.board.lent'));

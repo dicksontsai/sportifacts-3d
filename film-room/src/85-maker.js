@@ -39,6 +39,8 @@ function openMaker(entry, kept){
 function mkMode(on){
   Maker.on = !!(on && Maker.it);
   $("#tl").classList.toggle("editing", Maker.on);
+  /* (with the editor out the ribbon is full, so the way to the file format moves under Playbook) */
+  $("#fmtBtn").hidden = !!state.edit;
   $("#saveBtn").hidden = $("#exportBtn").hidden = !state.edit; $("#newBtn").hidden = !state.edit || !canMake(state.sport);
   $("#saveBtn").disabled = $("#exportBtn").disabled = !Maker.on;
   $("#saveBtn").classList.toggle("need", Maker.on && !Maker.kept && Maker.dirty);
@@ -621,7 +623,7 @@ function mkList(sp, list){
   if (cur) { const rm = mkBtn("Remove playbook", "mk-link", () => {
     if (!rm.dataset.sure) { rm.dataset.sure = "1"; rm.textContent = made.length ? `Remove? Its plays move to ${books[0].name}` : "Remove?"; setTimeout(() => { delete rm.dataset.sure; rm.textContent = "Remove playbook"; }, 4000); return; }
     mkSaveNow(); removeBook(sp.key, cur); if (Maker.it && Maker.kept && Maker.it.book === cur) Maker.it.book = ""; state.book[sp.key] = ""; renderLib(); }); foot.append(rm); }
-  foot.append(mkBtn("The file format", "mk-link", () => openIo("format")));
+  { const f = mkBtn("The file format", "mk-link", () => openIo("format")); if (!state.edit) f.classList.add("fmt-here"); foot.append(f); }
   list.append(foot);
   return made.length;
 }

@@ -13,6 +13,7 @@
     <button class="brand" id="homeBtn" type="button"><b id="brandWord">Sportifacts Film Room</b></button>
     <div class="crumbs" id="crumbs"></div>
     <div class="grow"></div>
+    <button type="button" class="ribbon-link" id="fmtBtn" aria-controls="ioBox">File format</button>
     <nav class="acts" id="acts" aria-label="This play" hidden>
       <span class="saved-note" id="saveNote" role="status" aria-live="polite"></span>
       <button type="button" id="newBtn" hidden>New play</button>
@@ -21,6 +22,8 @@
       <button type="button" id="editBtn" aria-pressed="false">Edit</button>
     </nav>
   </header>
+  <!-- one box over the page for export, opening a file, a name, and the file format -->
+  <div class="io paper" id="ioBox" role="dialog" aria-label="Film Room" hidden></div>
 
   <!-- 1. the hub: pick a sport -->
   <section class="screen" id="scrHome">
@@ -36,7 +39,6 @@
 
   <!-- 2. a sport's board: the play in the middle, what can be loaded into it at the side, its timeline underneath -->
   <section class="screen" id="scrBoard" hidden>
-    <div class="io paper" id="ioBox" hidden></div>
     <div class="lost paper" id="lostBar" role="status" hidden></div>
     <div class="lesson work">
       <div class="stage">
