@@ -144,25 +144,6 @@ for (const phone of [false, true]) {
           else if (document.querySelector('#editBtn').disabled !== !M.it) out.push(M.it ? 'Edit is off on a play that can be changed' : 'Edit is offered on a diagram that only plays');
           return out;
         }, [phone, plain[t], topics[t]]));
-        if (t === 0 && await page.locator('#editBtn').isEnabled()) {
-          // the editor: out with one press, away with the next
-          await page.locator('#editBtn').click(); await page.waitForTimeout(120);
-          note(at + ' · editing', await page.evaluate(lookAround, phone));
-          note(at + ' · editing', await page.evaluate(() => {
-            const out = [], M = window.__filmroomMaker.Maker, v = window.__filmroom.visual();
-            if (!M.on) { out.push('Edit did not bring out the editor'); return out; }
-            if (document.querySelectorAll('#mkAdd button').length < 3 || document.querySelector('#saveBtn').disabled || !document.querySelector('#saveBtn').offsetParent) out.push('the editor has no tools or cannot save');
-            if (!/drag/i.test(document.querySelector('#mkHint').textContent)) out.push('nothing over the board says what a drag does');
-            if (!document.querySelector('#mkUndo').offsetParent || !document.querySelector('#mkRedo').offsetParent) out.push('no Undo and Redo by the board');
-            if (v && v.kind === 'field' && document.querySelectorAll('#tlGrid .tl-row.trk').length < 1 && M.it.board.steps.some(s => s.moves.length)) out.push('players move but no player has a track');
-            const r = document.querySelector('#board').getBoundingClientRect(); if (r.bottom > innerHeight + 1 || r.top < 0) out.push('with the editor out the diagram does not fit on the screen');
-            return out;
-          }));
-          if (first && g === 1) await shot('3b-editing');
-          await page.evaluate(() => scrollTo(0, 0));
-          await page.locator('#editBtn').click(); await page.waitForTimeout(120);
-          note(at, await page.evaluate(() => window.__filmroomMaker.Maker.on || document.querySelector('#editBar').offsetParent ? ['Done did not put the editor away'] : []));
-        }
         if (first && g === 1 && t === 0) await shot('3-play');
         if (outdir && plain[t] && !shot.words) { shot.words = true; await shot('5-words-only'); }
         if (t === 0) {
@@ -186,6 +167,25 @@ for (const phone of [false, true]) {
               await page.evaluate(() => scrollTo(0, 0));
             }
           }
+        }
+        if (t === 0 && await page.locator('#editBtn').isEnabled()) {
+          // the editor: out with one press, away with the next
+          await page.locator('#editBtn').click(); await page.waitForTimeout(120);
+          note(at + ' · editing', await page.evaluate(lookAround, phone));
+          note(at + ' · editing', await page.evaluate(() => {
+            const out = [], M = window.__filmroomMaker.Maker, v = window.__filmroom.visual();
+            if (!M.on) { out.push('Edit did not bring out the editor'); return out; }
+            if (document.querySelectorAll('#mkAdd button').length < 3 || document.querySelector('#saveBtn').disabled || !document.querySelector('#saveBtn').offsetParent) out.push('the editor has no tools or cannot save');
+            if (!/drag/i.test(document.querySelector('#mkHint').textContent)) out.push('nothing over the board says what a drag does');
+            if (!document.querySelector('#mkUndo').offsetParent || !document.querySelector('#mkRedo').offsetParent) out.push('no Undo and Redo by the board');
+            if (v && v.kind === 'field' && document.querySelectorAll('#tlGrid .tl-row.trk').length < 1 && M.it.board.steps.some(s => s.moves.length)) out.push('players move but no player has a track');
+            const r = document.querySelector('#board').getBoundingClientRect(); if (r.bottom > innerHeight + 1 || r.top < 0) out.push('with the editor out the diagram does not fit on the screen');
+            return out;
+          }));
+          if (first && g === 1) await shot('3b-editing');
+          await page.evaluate(() => scrollTo(0, 0));
+          await page.locator('#editBtn').click(); await page.waitForTimeout(120);
+          note(at, await page.evaluate(() => window.__filmroomMaker.Maker.on || document.querySelector('#editBar').offsetParent ? ['Done did not put the editor away'] : []));
         }
         // back in the list, the lesson on the board is the one that is marked, in the list it came from
         await page.locator('#libTabs [data-tab="lessons"]').click();
