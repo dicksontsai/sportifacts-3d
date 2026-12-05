@@ -18,7 +18,7 @@ export function loadContent() {
     const data = JSON.parse(read('content', f));
     // each sport names its own levels of play, lesson lists (tabs: key, title, one line of text) and a line about each level
     const own = {};
-    for (const k of ['levels', 'levelNotes']) if (Array.isArray(data[k])) own[k] = data[k];
+    for (const k of ['levels']) if (Array.isArray(data[k])) own[k] = data[k];
     if (Array.isArray(data.tabs)) own.tabs = data.tabs.map(t => ({ key: t.key, title: t.title, text: t.text || '' }));
     // older lessons carry follow-up questions for a chat the page no longer has: they are not shipped
     const topics = {};

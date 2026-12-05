@@ -122,7 +122,6 @@ function goalsFor(sp){ const C = CONTENT[sp.key]; return C && Array.isArray(C.ta
 const firstGoal = sp => goalsFor(sp)[0].key;
 const topLevel = sp => sp.levels[sp.levels.length - 1];
 const levelOf = (sp, tp) => Array.isArray(tp.levels) && tp.levels.length && sp.levels[tp.levels[tp.levels.length - 1]] || topLevel(sp);
-const levelTag = (sp, tp) => Array.isArray(tp.levels) && tp.levels.length && tp.levels.length < sp.levels.length ? tp.levels.map(i => sp.levels[i]).filter(Boolean).join(", ") : "";
 /* a diagram is drawn with the lines of its level (hash marks, the lane, the arc, the pool), unless it names its own */
 const atLevel = (spec, level) => spec && typeof spec === "object" && !spec.lines && spec.visual !== "body" ? {...spec, lines: linesFor(level || state.level)} : spec;
 function setSport(k){
@@ -142,7 +141,7 @@ function pickSport(k){
 }
 
 /* ----- the side list ----- */
-const LIB = [["lessons", "Lessons"], ["lineups", "Line-ups"], ["mine", "My plays"], ["words", "Words"]];
+const LIB = [["lessons", "Plays"], ["lineups", "Line-ups"], ["mine", "My plays"], ["words", "Words"]];
 /* the line-ups are the editor's; the viewer's own plays are listed once there are some, or once the editor is out */
 const libShown = k => k === "lineups" ? state.edit : k === "mine" ? state.edit || (state.sport && madeFor(SPORT[state.sport]).length > 0) : true;
 function setLib(tab){
@@ -169,7 +168,7 @@ function topicRow(title, desc, onOpen){
   b.append(art, d); b.addEventListener("click", onOpen);
   return {b, art, meta};
 }
-/* the lessons of one list: every one of them, whatever level it is told at */
+/* the preset plays of one list: a picture, the standard name and one line each */
 function renderLessons(){
   const sp = SPORT[state.sport], goals = goalsFor(sp);
   if (!goals.some(g => g.key === state.goal)) state.goal = goals[0].key;
@@ -178,11 +177,11 @@ function renderLessons(){
     b.addEventListener("click", () => { state.goal = g.key; state.tabs[sp.key] = g.key; renderLessons(); }); tb.appendChild(b); });
   const list = $("#topicList"); list.innerHTML = "";
   (CONTENT[sp.key].topics[state.goal] || []).forEach(tp => {
-    const row = topicRow(tp.title, "", () => loadLesson(tp)), spec = tp.lesson && tp.lesson.board, tag = levelTag(sp, tp);
-    row.b.dataset.id = tp.id; row.b.title = tp.desc || "";
+    const row = topicRow(tp.title, tp.desc || "", () => loadLesson(tp)), spec = tp.lesson && tp.lesson.board;
+    row.b.dataset.id = tp.id;
     if (state.cur && state.cur.from === tp.id) row.b.classList.add("on");
-    if (spec) { wantThumb(row.art, "t:" + sp.key + ":" + tp.id, sp.key, atLevel(spec, levelOf(sp, tp))); row.meta.textContent = tag; }
-    else { row.b.classList.add("plain"); row.meta.textContent = [tag, "Words only"].filter(Boolean).join(" · "); }
+    if (spec) { wantThumb(row.art, "t:" + sp.key + ":" + tp.id, sp.key, atLevel(spec, levelOf(sp, tp))); }
+    else row.b.classList.add("plain");
     list.appendChild(row.b);
   });
   /* where the list scrolls on its own (a laptop), the lesson on the board is brought into view */
@@ -206,9 +205,16 @@ function renderWords(){
   const lens = $("#lessonLens"); lens.innerHTML = "";
   [it && Maker.kept ? "Your play" : "", cur.tag || ""].filter(Boolean).forEach(t => { const s = document.createElement("span"); s.textContent = t; lens.appendChild(s); });
   $("#lessonTitle").textContent = playTitle();
-  const text = it ? it.text : cur.text || "", body = $("#lessonBody");
+  const text = it ? it.text : cur.text || "", lead = (it ? it.desc : cur.desc) || "", body = $("#lessonBody");
   body.innerHTML = text.trim() ? md(text) : "";
-  if (!text.trim()) { const p = document.createElement("p"); p.className = "note"; p.textContent = it ? "No words yet." : "No words for this one."; body.appendChild(p); }
+  if (lead) { const p = document.createElement("p"); p.className = "lead"; p.textContent = lead; body.prepend(p); }
+  /* the steps of the play, in order: the same captions the board shows, and a press goes to that step */
+  { const steps = (it ? it.board.steps : state.board && state.board.spec && state.board.spec.steps) || [], said = steps.filter(s => s && s.caption);
+    if (said.length) { const ol = document.createElement("ol"); ol.className = "steps";
+      steps.forEach((s, i) => { const li = document.createElement("li"), b = document.createElement("button"); b.type = "button"; b.textContent = s.caption || `Step ${i + 1}`;
+        b.addEventListener("click", () => { const c = $(`#tlGrid .tl-clip[data-step="${i + 1}"]`); if (c) c.click(); }); li.appendChild(b); ol.appendChild(li); });
+      body.appendChild(ol); } }
+  if (!body.textContent.trim()) { const p = document.createElement("p"); p.className = "note"; p.textContent = Maker.on ? "No words yet." : "No words for this one."; body.appendChild(p); }
   { const sn = sourcesNode(it ? it.sources : cur.sources); if (sn) body.appendChild(sn); }
   $("#wordsEdit").hidden = !Maker.on; $("#wordsEdit").textContent = text.trim() ? "Edit the words" : "Write the words";
   $("#readerScroll").hidden = false; $("#wordsForm").hidden = true;
@@ -261,7 +267,7 @@ function loadLesson(tp, quiet){
   const sp = SPORT[state.sport], L = tp.lesson, level = levelOf(sp, tp);
   closeIo(); closePlay(); giveBack(true);
   state.level = level;
-  state.cur = {from:tp.id, title:tp.title, text:L.text || "", sources:L.sources, tag:levelTag(sp, tp)};
+  state.cur = {from:tp.id, title:tp.title, desc:tp.desc || "", text:L.text || "", sources:L.sources, tag:""};
   let b = null; try { b = L.board ? buildAny(L.board, level) : null; } catch (e) { b = null; }
   if (b && b.visual === "field" && canMake(sp.key)) {
     const entry = madeClean({sport:sp.key, level, title:tp.title, desc:tp.desc || "", text:(L.text || "").trim(), board:b.spec});
@@ -269,7 +275,7 @@ function loadLesson(tp, quiet){
   }
   if (!Maker.it) { mkMode(false); state.board = b; if (b) renderVisual(b); else showEmptyVisual("", false, true); tlRender(); }
   renderCrumbs();
-  if (quiet) renderLib(); else setLib("words");
+  renderLib();
   autoPlay();
   if (!quiet && innerWidth < 900) $(".film").scrollIntoView({behavior: reduceMotion ? "auto" : "smooth", block:"start"});
 }

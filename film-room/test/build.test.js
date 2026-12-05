@@ -4,9 +4,15 @@ import assert from 'node:assert/strict';
 import { buildPage, scriptBody, loadContent, sourceParts } from '../build.mjs';
 
 const content = loadContent();
-assert.equal(Object.keys(content).length, 7, 'seven team sports of starter lessons');
+assert.equal(Object.keys(content).length, 7, 'seven team sports of preset plays');
 assert.ok(!/claude\.ai\/artifact/.test(buildPage()), 'the page links to no other page of ours');
-for (const [sport, c] of Object.entries(content)) assert.ok(c.topics && Object.keys(c.topics).length >= 4, `${sport} has its topic lists`);
+for (const [sport, c] of Object.entries(content)) {
+  const all = Object.values(c.topics || {}).flat();
+  assert.ok(Object.keys(c.topics || {}).length >= 2 && all.length >= 12, `${sport} has its lists of presets`);
+  // a preset is a name, one line and its step captions: no long text, no outside links
+  for (const t of all) assert.ok(t.title && t.desc && t.lesson && t.lesson.board && !t.lesson.text && !t.lesson.sources, `${sport}/${t.id} is a bare preset`);
+}
+assert.ok(!/href="https?:/.test(buildPage().replace(/<link[^>]*>/g, '')), 'the page links nowhere outside itself');
 
 const body = scriptBody(content);
 assert.doesNotThrow(() => new vm.Script('(() => {\n"use strict";\n' + body + '\n})', { filename: 'film-room.js' }), 'the joined script parses');

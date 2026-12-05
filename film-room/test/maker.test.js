@@ -57,7 +57,7 @@ for (const [sport, C] of Object.entries(content)) {
     assert.ok(same(plain(E.explicitBoard(full, sport, lines)), plain(full)), `${at}: written out twice, it does not change`);
   }
 }
-assert.ok(boards > 300, `checked ${boards} starter boards`);
+assert.ok(boards > 100, `checked ${boards} starter boards`);
 
 // 2. a new lesson starts with something to move, at every level of every sport the maker offers
 const makeable = E.SPORTS.filter(s => E.canMake(s.key));

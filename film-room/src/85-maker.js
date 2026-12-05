@@ -26,7 +26,7 @@ function openMaker(entry, kept){
   if (state.screen !== "board") show("board");
   mkLeave(); giveBack(true);
   state.level = entry.level;
-  if (!state.cur || kept) state.cur = {from:null, title:entry.title, text:entry.text, sources:entry.sources, tag:""};
+  if (!state.cur || kept) state.cur = {from:null, title:entry.title, desc:entry.desc, text:entry.text, sources:entry.sources, tag:""};
   Object.assign(Maker, {it:entry, kept:!!kept, step:0, sel:null, hist:[], redo:[], dirty:false, drawn:false, playing:false});
   mkMode(state.edit);
   $("#mkTitle").value = entry.title; $("#mkDesc").value = entry.desc; $("#mkText").value = entry.text;

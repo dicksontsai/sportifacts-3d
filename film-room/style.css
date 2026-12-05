@@ -295,6 +295,12 @@ button.tl-who:hover b{text-decoration:underline}
 .lens span{font:600 10.5px/1 var(--f-label);letter-spacing:.14em;text-transform:uppercase;color:var(--brass-ink);border:1px solid rgba(126,95,34,.45);border-radius:2px;padding:6px 7px 3px}
 .prose{min-width:0;overflow-wrap:anywhere;font-size:16px;line-height:1.55}
 .prose p{margin:0 0 .7em}
+.prose p.lead{font-size:17px}
+.prose ol.steps{list-style:decimal;padding-left:1.5em}
+.prose ol.steps li{margin:.35em 0}
+.prose ol.steps button{all:unset;cursor:pointer;display:block;width:100%;box-sizing:border-box;text-align:left;text-indent:0}
+.prose ol.steps button:hover{text-decoration:underline;text-decoration-color:var(--brass)}
+.prose ol.steps button:focus-visible{outline:2px solid var(--brass);outline-offset:2px}
 .prose p:last-child,.prose ul:last-child,.prose ol:last-child{margin-bottom:0}
 .prose ul,.prose ol{margin:0 0 .7em;padding-left:1.2em}
 .prose li{margin:.2em 0}

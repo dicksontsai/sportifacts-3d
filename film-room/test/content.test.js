@@ -24,5 +24,5 @@ for (const r of rows) for (const f of r.findings) {
 for (const k of known) if (!used.has(k)) { warns++; console.log(`WARN known-warnings.json lists ${k.topic} (${k.code}), which no longer happens: remove it`); }
 
 const boards = rows.filter(r => !r.findings.some(f => f.code === 'no_board')).length;
-console.log(`film room content: ${rows.length} lessons, ${boards} diagrams, ${errors} errors, ${warns} new warnings, ${accepted} accepted, ${notes} notes`);
+console.log(`film room content: ${rows.length} presets, ${boards} diagrams, ${errors} errors, ${warns} new warnings, ${accepted} accepted, ${notes} notes`);
 if (errors || warns) process.exit(1);

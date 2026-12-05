@@ -97,7 +97,8 @@ for (const phone of [false, true]) {
         const rows = [...document.querySelectorAll('#topicList .topic')];
         rows.forEach(r => {
           const name = r.querySelector('b').textContent;
-          if (r.classList.contains('plain')) { if (!/Words only$/i.test(r.querySelector('small').textContent)) out.push(`a row with no picture that does not say so: "${name}"`); return; }
+          if (r.classList.contains('plain')) { out.push(`a preset with no picture: "${name}"`); return; }
+          if (!r.querySelector('.tx span')) out.push(`no line under the name on the row "${name}"`);
           if (!r.querySelector('.art .thumb svg')) out.push(`no picture on the row "${name}"`);
         });
         return out;
@@ -115,9 +116,8 @@ for (const phone of [false, true]) {
         note(at, await page.evaluate(lookAround, phone));
         note(at, await page.evaluate(([phone, wordsOnly, title]) => {
           const out = [], v = window.__filmroom.visual(), M = window.__filmroomMaker.Maker;
-          if (document.querySelector('#paneWords').hidden) out.push('loading a lesson did not show its words');
-          if (document.querySelector('#lessonTitle').textContent !== title) out.push('the words are not this lesson\'s');
-          if (!document.querySelector('#lessonBody').textContent.trim()) out.push('the lesson has no text');
+          if (document.querySelector('#paneLessons').hidden) out.push('loading a preset left the list of plays');
+          { const on = document.querySelector('#topicList .topic.on b'); if (!on || on.textContent !== title) out.push('the preset on the board is not marked in the list'); }
           if (![...document.querySelectorAll('#crumbs .here')].some(e => e.textContent === title) && !phone) out.push('the header does not name the play');
           if (wordsOnly) {
             // a lesson told in words: no empty board, and the words start near the top

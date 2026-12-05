@@ -219,9 +219,9 @@ export function checkTopicText(t, nLv = 3) {
   if (!t.title || t.title.length > 48) say('error', 'title', `title is ${t.title ? t.title.length + ' characters (48 fit)' : 'missing'}`);
   if (!t.desc || t.desc.length > 80) say('error', 'desc', `one-line description is ${t.desc ? t.desc.length + ' characters (80 fit)' : 'missing'}`);
   const les = t.lesson;
-  if (!les || !les.text) { say('error', 'no_lesson', 'no lesson text'); return out; }
-  const words = les.text.split(/\s+/).length;
-  if (words < 70 || words > 230) say('warn', 'length', `lesson is ${words} words (80 to 200 wanted)`);
+  if (!les) { say('error', 'no_lesson', 'no play'); return out; }
+  // a preset is a name, one line and the captions of its steps: no long text
+  if (les.text && les.text.split(/\s+/).length > 60) say('error', 'length', `a preset carries ${les.text.split(/\s+/).length} words of text (none wanted; 60 at most)`);
   if (Array.isArray(t.levels) && t.levels.some(l => !(Number.isInteger(l) && l >= 0 && l < nLv))) say('error', 'levels', `levels ${JSON.stringify(t.levels)} must be from 0 to ${nLv - 1}`);
   return out;
 }
@@ -229,18 +229,15 @@ export function checkTopicText(t, nLv = 3) {
 // What every sport file must say about itself: its levels of play, a line about each, and its lesson lists.
 export function checkShape(sport, C, eng) {
   const out = [], say = msg => out.push({ sport, msg });
-  const levels = C.levels, tabs = C.tabs, notes = C.levelNotes;
+  const levels = C.levels, tabs = C.tabs;
   if (!Array.isArray(levels) || levels.length < 3 || levels.length > 4 || levels.some(l => typeof l !== 'string' || !l.trim())) say('"levels" should name 3 or 4 levels of play');
   if (!Array.isArray(tabs) || !tabs.length) say('"tabs" should name the lesson lists');
   else {
     const keys = tabs.map(t => t && t.key), lists = Object.keys(C.topics || {});
     if (tabs.some(t => !t || typeof t.key !== 'string' || typeof t.title !== 'string' || !t.title.trim())) say('every tab needs a key and a title');
     if (keys.join() !== lists.join()) say(`tabs (${keys.join(', ')}) and lesson lists (${lists.join(', ')}) should match, in order`);
-    if (keys[0] !== 'basics') say('the first list should be "basics", shown to brand-new viewers');
   }
   if (eng && Array.isArray(levels) && eng.SPORT[sport] && eng.SPORT[sport].levels.join('|') !== levels.join('|')) say(`levels (${levels.join(', ')}) differ from SPORTS in src/60-data.js (${eng.SPORT[sport].levels.join(', ')}), which the tools outside the page use`);
-  if (!Array.isArray(notes) || !Array.isArray(levels) || notes.length !== levels.length) say('"levelNotes" needs one line per level');
-  else notes.forEach((n, i) => { if (typeof n !== 'string' || !n.trim() || n.length > 120) say(`the note for ${levels[i]} should be one line of at most 120 characters`); });
   return out;
 }
 
@@ -252,12 +249,6 @@ export function checkAll(eng = loadEngine(), content = loadContent()) {
     shape.push(...checkShape(sport, content[sport], eng));
     const levels = Array.isArray(content[sport].levels) && content[sport].levels.length ? content[sport].levels : eng.SPORT[sport].levels, nLv = levels.length;
     for (const [list, topics] of Object.entries(content[sport].topics || {})) {
-      for (let lv = 0; lv < nLv; lv++) {
-        const at = topics.filter(t => !Array.isArray(t.levels) || t.levels.includes(lv));
-        if (at.length < 3 || at.length > 4) lists.push({ sport, list, level: lv, n: at.length });
-        const words = at.filter(t => t.lesson && !t.lesson.board).length;
-        if (words > 1) shape.push({ sport, msg: `${list}, ${levels[lv]}: ${words} lessons have no diagram (one at most)` });
-      }
       for (const t of topics) {
         const findings = checkTopicText(t, nLv);
         if (!t.id || seen.has(t.id)) findings.push({ level: 'error', code: 'id', msg: `missing or repeated id "${t.id}"` });
