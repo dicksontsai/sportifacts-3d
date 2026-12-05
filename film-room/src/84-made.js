@@ -2,7 +2,7 @@
 /* A made lesson has a starter lesson's shape (a title, one line, the words, a board) and is kept in this browser. Its board is
    written out in full: every player with a spot and no preset names, so the maker can move anything and a shared lesson needs
    nothing else to be read. Nothing here draws; 85-maker.js is the screen. */
-const MADE_KEY = "filmroom.made", MADE_MAX = 40;
+const MADE_KEY = "filmroom.made", BOOK_KEY = "filmroom.books", MADE_MAX = 200, BOOK_MAX = 12, BOOK0 = "My playbook";
 /* sports with a board the maker can edit: the built-in field sports, except the track, whose boards are written along the track
    rather than in x and y */
 const canMake = k => { const sp = SPORT[k], Fd = FIELDS[k]; return !!(sp && sp.field && !sp.custom && Fd && !Fd.track); };
@@ -47,22 +47,111 @@ function madeClean(x){
   const sp = SPORT[x.sport], level = sp.levels.includes(x.level) ? x.level : sp.levels[sp.levels.length - 1];
   const line = (v, n) => typeof v === "string" ? v.replace(/\s+/g, " ").trim().slice(0, n) : "";
   return {id: typeof x.id === "string" && /^[a-z0-9]{4,24}$/.test(x.id) ? x.id : newId(), sport:x.sport, level, title:line(x.title, 60), desc:line(x.desc, 100),
-    text: typeof x.text === "string" ? x.text.replace(/\r/g, "").slice(0, 4000) : "", board:explicitBoard(x.board, x.sport, linesFor(level)), at:num(x.at, Date.now())};
+    text: typeof x.text === "string" ? x.text.replace(/\r/g, "").slice(0, 4000) : "", board:explicitBoard(x.board, x.sport, linesFor(level)), at:num(x.at, Date.now()),
+    book: typeof x.book === "string" && /^[a-z0-9]{1,24}$/.test(x.book) ? x.book : ""};
 }
 const madeAll = () => { const v = lsGet(MADE_KEY, []); return (Array.isArray(v) ? v : []).filter(x => x && typeof x === "object" && typeof x.id === "string" && canMake(x.sport) && x.board && typeof x.board === "object"); };
 const madeFor = sp => madeAll().filter(x => x.sport === sp.key);
-function saveMade(entry){ const all = madeAll().filter(x => x.id !== entry.id); all.unshift(entry); return lsSet(MADE_KEY, all.slice(0, MADE_MAX)); }
+/* A play keeps its place in the list when it is saved again; a new one goes to the end of its playbook. */
+function saveMade(entry){ const all = madeAll(), i = all.findIndex(x => x.id === entry.id); if (i >= 0) all[i] = entry; else { if (all.length >= MADE_MAX) return false; all.push(entry); } return lsSet(MADE_KEY, all); }
 function removeMade(id){ lsSet(MADE_KEY, madeAll().filter(x => x.id !== id)); }
 
-/* A lesson as text someone can copy, send and paste back in */
-const lessonCode = m => JSON.stringify({kind:"filmroom-lesson", v:1, sport:m.sport, level:m.level, title:m.title, desc:m.desc, text:m.text, board:m.board});
-function readLessonCode(text){
-  const a = String(text || "").indexOf("{"), z = String(text || "").lastIndexOf("}");
-  if (a < 0 || z <= a) return null;
-  let v = null; try { v = JSON.parse(String(text).slice(a, z + 1)); } catch (e) { return null; }
-  if (!v || v.kind !== "filmroom-lesson") return null;
-  const m = madeClean({...v, id:null, at:Date.now()});
-  return m && m.board.players.length ? m : null;
+/* ----- playbooks ----- */
+/* A playbook is a named set of the viewer's plays for one sport, in the order they put them. Each sport starts with one
+   ("My playbook", whose id is the empty string); a play says which it is in with "book". */
+const bookName = v => typeof v === "string" ? v.replace(/\s+/g, " ").trim().slice(0, 40) : "";
+const booksKept = () => { const v = lsGet(BOOK_KEY, []); return (Array.isArray(v) ? v : []).filter(b => b && typeof b === "object" && typeof b.id === "string" && /^[a-z0-9]{0,24}$/.test(b.id) && typeof b.sport === "string" && bookName(b.name)); };
+function booksFor(sportKey){ const own = booksKept().filter(b => b.sport === sportKey).map(b => ({id:b.id, sport:b.sport, name:bookName(b.name)})); const first = own.find(b => b.id === "") || {id:"", sport:sportKey, name:BOOK0}; return [first, ...own.filter(b => b.id !== "")]; }
+/* the playbook a play is in: its own, or the sport's first one when that playbook is gone */
+const bookOf = m => booksKept().some(b => b.sport === m.sport && b.id === m.book) ? m.book : "";
+const bookPlays = (sportKey, id) => madeAll().filter(x => x.sport === sportKey && bookOf(x) === id);
+/* name a playbook (a new one when id is null); answers its id, or null when there is no room or no name */
+function saveBook(sportKey, id, name){
+  name = bookName(name); if (!name || !canMake(sportKey)) return null;
+  const all = booksKept(), cur = id == null ? null : all.find(b => b.sport === sportKey && b.id === id);
+  if (cur) cur.name = name;
+  else { if (id == null && all.filter(b => b.sport === sportKey && b.id).length >= BOOK_MAX) return null; id = id == null ? newId() : id; all.push({id, sport:sportKey, name}); }
+  return lsSet(BOOK_KEY, all) ? id : null;
+}
+/* a playbook goes: its plays move to the sport's first one, so nothing drawn is lost */
+function removeBook(sportKey, id){
+  if (!id) return;
+  lsSet(BOOK_KEY, booksKept().filter(b => !(b.sport === sportKey && b.id === id)));
+  lsSet(MADE_KEY, madeAll().map(x => x.sport === sportKey && x.book === id ? {...x, book:""} : x));
+}
+/* a play moves one place up (-1) or down (1) among the plays of its playbook */
+function moveMade(id, dir){
+  const all = madeAll(), me = all.find(x => x.id === id); if (!me) return false;
+  const mates = all.filter(x => x.sport === me.sport && bookOf(x) === bookOf(me)), i = mates.indexOf(me), other = mates[i + dir]; if (!other) return false;
+  const a = all.indexOf(me), b = all.indexOf(other); all[a] = other; all[b] = me;
+  return lsSet(MADE_KEY, all);
+}
+
+/* ----- a play, or a playbook, as text someone can keep, send, hand to an AI assistant and open here again ----- */
+const playOut = m => ({sport:m.sport, level:m.level, title:m.title, desc:m.desc, text:m.text, board:m.board});
+const lessonCode = m => JSON.stringify({kind:"filmroom-play", v:1, ...playOut(m)});
+const bookCode = (sportKey, name, plays) => JSON.stringify({kind:"filmroom-playbook", v:1, sport:sportKey, name:bookName(name) || BOOK0, plays:plays.map(playOut)});
+/* Reads a file or pasted text: one play, a playbook, or a bare list of plays. Text around the JSON (a sentence, a code
+   fence) is ignored. Every play is read the way the page reads any board, so an odd one is put right or left out.
+   Answers {name, plays}, where name is the playbook's name or "" for loose plays; null when nothing in it is a play. */
+function readFile(text){
+  text = String(text || "");
+  let v = null;
+  for (const [o, c] of [["{", "}"], ["[", "]"]]) { const a = text.indexOf(o), z = text.lastIndexOf(c); if (v == null && a >= 0 && z > a) { try { v = JSON.parse(text.slice(a, z + 1)); } catch (e) { v = null; } } }
+  if (!v || typeof v !== "object") return null;
+  const isBook = !Array.isArray(v) && (v.kind === "filmroom-playbook" || (v.kind == null && Array.isArray(v.plays)));
+  if (!Array.isArray(v) && !isBook && !(v.kind === "filmroom-play" || v.kind === "filmroom-lesson" || (v.kind == null && v.board && typeof v.board === "object"))) return null;
+  const list = Array.isArray(v) ? v : isBook ? (Array.isArray(v.plays) ? v.plays : []) : [v];
+  const plays = list.slice(0, 60).map(x => x && typeof x === "object" && x.board && typeof x.board === "object" ? madeClean({...x, sport: typeof x.sport === "string" ? x.sport : v.sport, id:null, book:"", at:Date.now()}) : null)
+    .filter(m => m && m.board.players.length);
+  if (!plays.length) return null;
+  return {name: isBook ? bookName(v.name) || "Playbook" : "", plays};
+}
+/* one play from text, or null */
+function readLessonCode(text){ const r = readFile(text); return r && !r.name && r.plays.length === 1 ? r.plays[0] : null; }
+
+/* ----- the file format, in words ----- */
+/* What a play file holds, written so that a person or an AI assistant can produce one: the shape of the JSON, this sport's
+   coordinates and line-ups, and the limits the board keeps to. The example is a real play. */
+function lineupText(Fd){
+  const fmt = list => list.map(p => `${p.id}(${Math.round(p.x * 10) / 10},${Math.round(p.y * 10) / 10})`).join(" ");
+  let s = "Team a line-ups:\n" + Object.entries(Fd.a || {}).map(([k, v]) => `- ${k}: ${fmt(v)}`).join("\n");
+  const bNames = Object.keys(Fd.b || {});
+  if (bNames.length) s += "\nTeam b line-ups:\n" + bNames.map(k => `- ${k}: ${Fd.b[k] === "computed" ? "X1 to X5, each set between their player and the hoop" : fmt(Fd.b[k])}`).join("\n");
+  if (Fd.mirror) s += `\nAny team a line-up name also works for team b, mirrored (x' = ${Fd.mirror[0]} - x, y' = ${Fd.mirror[1]} - y, ids prefixed b).`;
+  if (Fd.refs) s += `\nOfficials (set "refs": true): ${fmt(Fd.refs)}`;
+  return s;
+}
+function formatText(sportKey, example){
+  const sp = SPORT[sportKey], Fd = FIELDS[sportKey];
+  return `Film Room play file: ${sp.name}
+
+Write ONE JSON object and nothing else. It opens in Film Room under Playbook, Open a file (a .json or .txt file, or pasted text).
+
+A play:
+{"kind":"filmroom-play","sport":"${sportKey}","title":"up to 60 characters","desc":"one line, up to 100 characters","text":"optional longer words, plain text","board":{...}}
+
+A playbook, which is several plays in one file (up to 60):
+{"kind":"filmroom-playbook","sport":"${sportKey}","name":"up to 40 characters","plays":[{"title":"...","desc":"...","text":"...","board":{...}}]}
+
+The board is the field seen from straight above:
+- "a", "b": the name of a line-up for team a and for team b (listed below). Or leave them out and list every player yourself.
+- "players": [{"id","label","team","x","y","name","job"}]. With a line-up, list only the players you move ({"id","x","y"}) or add. "id" is short and unique. "label" is up to 4 characters, drawn on the dot. "team" is "a", "b" or "ref" (an official). "name" (up to 28 characters) and "job" (up to 90) are optional and are shown when the dot is tapped. "remove": [ids] takes line-up players off.
+- "ball": {"holder": id} or {"x","y"}.
+- "steps": 1 to 6, played in order. Each is {"caption": up to 140 characters, "dur": seconds, 0.8 to 6, "moves":[{"id","path":[[x,y]],"kind","delay","end"}], "ball":{"to": id,"at": 0 to 0.9}}.
+  A move takes one player from where they stand through 1 to 6 points; they stay where they arrive for the next step. "kind" is one of ${KINDS.join(", ")}. "delay" and "end" (0 to 1, optional) say when in the step the move starts and finishes. A step's "ball" passes the ball to a player, or to a spot with {"x","y","at"}; "at" is when in the step it leaves.
+- "zones": [{"shape":"rect" or "ellipse","x","y","w","h","label": up to 22 characters,"team":"a" or "b","step","until"}]. Shaded areas; x and y are the centre.
+- "notes": [{"x","y","text": up to 24 characters,"step","until"}]. Labels on the field. "step" and "until" are optional and count steps from 1.
+- "focus": up to 4 ids to ring.${Fd.fixedView ? "" : `
+- "view": [yMin, yMax] shows only that stretch of the field, so the players fill the picture.`}
+
+Coordinates (${Fd.unit}): ${Fd.coords}
+${lineupText(Fd)}
+
+Anything odd is put right when the file is opened: a player off the field is brought back on, a move for a player who is not there is dropped.${example ? `
+
+An example, a real play:
+${example}` : ""}`;
 }
 
 /* ----- changing a board (the maker's edits; each leaves the board whole) ----- */

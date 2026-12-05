@@ -286,6 +286,15 @@ button.tl-who:hover b{text-decoration:underline}
 .topic-x:hover{color:var(--ink);border-color:var(--green)}
 .topic-x.sure{width:auto;padding:0 10px;font:600 13.5px/1 var(--f-body);color:var(--accent);border-color:var(--accent)}
 .mk-listtop{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.book-head .pill-sel{flex:1 1 auto;min-width:0}
+.book-head select{width:100%;font:600 19px/1.2 var(--f-display)}
+.book-foot{gap:4px 16px;padding-top:4px}
+.topic-wrap.sort .tx{padding-right:82px}
+.topic-wrap.sort .made-acts{display:grid;grid-template-columns:30px 30px;gap:6px}
+.topic-wrap.sort .made-acts .topic-x:last-child{grid-column:2;grid-row:1}
+.topic-wrap.sort .made-acts [data-move]{grid-row:2}
+.topic-x:disabled{opacity:.35;cursor:default}
+#mineList .io-msg{margin:0}
 .mk-setup{display:flex;flex-direction:column;gap:14px}
 .note{margin:0;font-size:14px;line-height:1.45;color:var(--muted)}
 .reader{display:flex;flex-direction:column;gap:12px;min-width:0}

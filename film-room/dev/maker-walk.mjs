@@ -105,7 +105,7 @@ for (const phone of [false, true]) {
   // a play is only watched until Edit is pressed: no tools, no tracks, nothing to save, and a drag moves nobody
   const quiet = () => mk(() => { const M = window.__filmroomMaker.Maker, vis = s => { const e = document.querySelector(s); return !!e && !!e.offsetParent; };
     return !M.on && !vis('#saveBtn') && !vis('#exportBtn') && !vis('#editBar') && !document.querySelector('#mkAdd button') && !document.querySelector('#tlGrid .tl-row.trk') && !document.querySelector('#tlGrid .tl-add') && !document.querySelector('#tlGrid .tl-grip')
-      && [...document.querySelectorAll('#libTabs [data-tab]')].map(t => t.dataset.tab).join() === 'lessons,words'; });
+      && [...document.querySelectorAll('#libTabs [data-tab]')].map(t => t.dataset.tab).join() === 'lessons,mine,words'; });
   check(await quiet(), 'watching', 'the editor is out before Edit was pressed');
   { await tapOn('#tlGrid .tl-start'); const b0 = JSON.stringify(await board()), id0 = JSON.parse(b0).players[0].id, q = await spot(id0);
     if (q) { await drag(q, [q[0] + 40, q[1] + 30]); check(JSON.stringify(await board()) === b0, 'watching', 'a drag changed the play before Edit was pressed'); } }
@@ -270,8 +270,8 @@ for (const phone of [false, true]) {
   await mk(() => window.scrollTo(0, 0));
   await tapOn('#exportBtn');
   const code = await page.inputValue('#ioBox textarea');
-  check(/"kind":"filmroom-lesson"/.test(code), 'export', 'no text of the play to copy');
-  if (!phone) { await btn('Save a file'); await page.waitForTimeout(100); check(await mk(() => window.__saved && /\.json$/.test(window.__saved.filename) && window.__saved.data.includes('filmroom-lesson')), 'export', 'Save a file did not hand the host a .json file of the play'); }
+  check(/"kind":"filmroom-play"/.test(code), 'export', 'no text of the play to copy');
+  if (!phone) { await btn('Save a file'); await page.waitForTimeout(100); check(await mk(() => window.__saved && /\.json$/.test(window.__saved.filename) && window.__saved.data.includes('filmroom-play')), 'export', 'Save a file did not hand the host a .json file of the play'); }
   else check(await mk(() => ![...document.querySelectorAll('#ioBox button')].some(x => x.textContent === 'Save a file')), 'export', 'Save a file is offered where the host cannot save one');
   await shot('10-export'); await look('export');
   await btn('Close');
@@ -286,6 +286,33 @@ for (const phone of [false, true]) {
   await page.waitForTimeout(200);
   check(await mk(() => window.__filmroomMaker.Maker.on && window.__filmroomMaker.Maker.it.title === 'My winger cut' && window.__filmroomMaker.madeAll().length === 1 && document.querySelectorAll('#svg .tok').length === 22), 'open', 'the exported text did not open as the same play, kept under My plays');
   b = await board(); check(b.steps[1].moves.some(m => m.id === 'LW' && m.delay > 0), 'open', 'the opened play lost a move\'s timing');
+
+  // 10b. the playbook: a second play, the order changed, the whole playbook exported, emptied and opened again from that text
+  await mk(() => window.scrollTo(0, 0));
+  await lib('mine'); await btn('New play'); await page.waitForTimeout(200);
+  p = await spot('ST'); await drag(p, [p[0] + 30, p[1] + 20]); await page.waitForTimeout(600);
+  await mk(() => window.scrollTo(0, 0)); await tapOn('#saveBtn');
+  if (await mk(() => !document.querySelector('#ioBox').hidden)) { await type('#ioBox input[type=text]', 'Second play'); await tapOn('#ioBox button[type=submit]'); }
+  await lib('mine'); await settle();
+  check(await mk(() => [...document.querySelectorAll('#mineList .topic b')].map(x => x.textContent).join('|') === 'My winger cut|Second play'), 'playbook', 'a new play did not go to the end of the playbook');
+  await tapOn('#mineList [data-move="-1"]:not([disabled])');
+  check(await mk(() => [...document.querySelectorAll('#mineList .topic b')].map(x => x.textContent).join('|') === 'Second play|My winger cut'), 'playbook', 'the up arrow did not move the play up');
+  await shot('11b-playbook'); await look('playbook');
+  await btn('Rename'); await type('#ioBox input[type=text]', 'Saturday'); await tapOn('#ioBox button[type=submit]');
+  check(await mk(() => document.querySelector('#bookPick').selectedOptions[0].textContent === 'Saturday'), 'playbook', 'Rename did not rename the playbook');
+  await btn('Export playbook');
+  const bookText = await page.inputValue('#ioBox textarea');
+  { let bk = null; try { bk = JSON.parse(bookText); } catch (e) {}
+    check(!!bk && bk.kind === 'filmroom-playbook' && bk.name === 'Saturday' && bk.plays.map(x => x.title).join('|') === 'Second play|My winger cut', 'playbook', 'Export playbook did not give one text with both plays'); }
+  await btn('The file format');
+  check(await mk(() => { const t = document.querySelector('#ioBox textarea').value; return /filmroom-play/.test(t) && /filmroom-playbook/.test(t) && /Coordinates/.test(t) && /"steps"/.test(t) && t.length > 2000; }), 'file format', 'the file format is not described');
+  await shot('11c-format'); await look('the file format');
+  await btn('Close');
+  await mk(() => { localStorage.removeItem('filmroom.made'); localStorage.removeItem('filmroom.books'); });
+  await lib('words'); await lib('mine');
+  check(await mk(() => !document.querySelector('.topic-wrap.made')), 'playbook', 'the playbook did not empty');
+  await btn('Open a file'); await type('#ioBox textarea', 'Sure, here you go:\n```json\n' + bookText + '\n```'); await btn('Open it'); await page.waitForTimeout(300);
+  check(await mk(() => document.querySelector('#bookPick').selectedOptions[0].textContent === 'Saturday' && [...document.querySelectorAll('#mineList .topic b')].map(x => x.textContent).join('|') === 'Second play|My winger cut' && window.__filmroomMaker.madeAll().length === 2), 'playbook', 'the playbook did not open again from its text, in order, under its name');
 
   // 11. up to the hub
   await tapOn('#backBtn');
@@ -327,7 +354,7 @@ for (const phone of [false, true]) {
   await mk(() => { const F = window.__filmroom; const t = Object.values(F.CONTENT.basketball.topics).flat().filter(x => x.lesson && x.lesson.board && x.lesson.board.visual !== 'body')[3]; F.loadLesson(t); });
   await page.waitForTimeout(200);
   check(await mk(() => { const bar = document.querySelector('#lostBar'); return !bar.hidden && /not saved/.test(bar.textContent); }), 'starter lesson', 'leaving a changed lesson without saving says nothing');
-  await btn('Keep them under My plays');
+  await btn('Keep them in my playbook');
   check((await made()).filter(m => m.sport === 'basketball').length === 2 && await mk(() => document.querySelector('#lostBar').hidden), 'starter lesson', 'Keep them under My plays did not keep the changed lesson');
   await tapOn('#backBtn');
 

@@ -27,6 +27,7 @@ function openMaker(entry, kept){
   mkLeave(); giveBack(true);
   state.level = entry.level;
   if (!state.cur || kept) state.cur = {from:null, title:entry.title, desc:entry.desc, text:entry.text, sources:entry.sources, tag:""};
+  if (kept) state.book[entry.sport] = bookOf(entry);
   Object.assign(Maker, {it:entry, kept:!!kept, step:0, sel:null, hist:[], redo:[], dirty:false, drawn:false, playing:false});
   mkMode(state.edit);
   $("#mkTitle").value = entry.title; $("#mkDesc").value = entry.desc; $("#mkText").value = entry.text;
@@ -75,11 +76,11 @@ function mkLeave(){
 }
 
 /* ----- keeping it ----- */
-/* A lesson that was changed and then left without Save is not thrown away at once: a line above the board offers to keep it. */
+/* A preset that was changed and then left without Save is not thrown away at once: a line above the board offers to keep it. */
 function mkLost(entry){
   const bar = $("#lostBar"); bar.innerHTML = ""; bar.hidden = !entry; if (!entry) return;
   const p = document.createElement("p"); p.textContent = `Your changes to “${entry.title || "Untitled play"}” were not saved.`;
-  const keep = mkBtn("Keep them under My plays", "mk-go", () => { entry.id = newId(); entry.at = Date.now(); const ok = saveMade(entry); mkLost(null); mkNote(ok ? "Kept under My plays" : "This browser would not save it"); setLib(state.lib); });
+  const keep = mkBtn("Keep them in my playbook", "mk-go", () => { entry.id = newId(); entry.at = Date.now(); entry.book = curBook(entry.sport); const ok = saveMade(entry); mkLost(null); mkNote(ok ? "Kept in your playbook" : "This browser would not save it"); setLib(state.lib); });
   bar.append(p, keep, mkBtn("Discard", "mk-link", () => mkLost(null)));
 }
 /* a short word beside Save, where the eye is when it is pressed */
@@ -90,14 +91,14 @@ function mkNote(text){
 function mkTouch(){
   Maker.dirty = true; clearTimeout(Maker.saveT); Maker.saveT = setTimeout(mkSaveNow, 400);
   $("#saveBtn").classList.toggle("need", !Maker.kept);
-  if (!Maker.kept) $("#mkSaved").textContent = "Changed. Press Save to keep your version under My plays.";
+  if (!Maker.kept) $("#mkSaved").textContent = "Changed. Press Save to keep your version in your playbook.";
 }
 function mkSaveNow(){
   clearTimeout(Maker.saveT); Maker.saveT = 0;
   const it = Maker.it; if (!it || !Maker.dirty) return;
   it.board.title = it.title;
   /* a starter lesson that was changed is the viewer's to keep or not: Save (in the ribbon) keeps it */
-  if (!Maker.kept) { $("#mkSaved").textContent = "Changed. Press Save to keep your version under My plays."; return; }
+  if (!Maker.kept) { $("#mkSaved").textContent = "Changed. Press Save to keep your version in your playbook."; return; }
   it.at = Date.now();
   const ok = saveMade(JSON.parse(JSON.stringify(it)));
   Maker.dirty = !ok;
@@ -141,7 +142,7 @@ function mkTime(){
 }
 function mkRender(){
   const it = Maker.it, keep = boardEl.scrollLeft, again = Maker.drawn;
-  const b = buildBoard({...it.board, title: it.title || "Your lesson", lines: linesFor(it.level)}, it.sport);
+  const b = buildBoard({...it.board, title: it.title || "Your play", lines: linesFor(it.level)}, it.sport);
   if (Maker.step > b.steps.length) Maker.step = b.steps.length;
   /* (a fresh drawing starts its clock at zero: the listener below must not read that as the viewer scrubbing back to the start) */
   Maker.hold = true; state.board = b; renderVisual(b); Maker.drawn = true;
@@ -372,9 +373,9 @@ function mkFreeSpot(){
 }
 function mkShownField(item, list){
   const k = Maker.step, cur = !item.step && !item.until ? "all" : item.step && item.until === item.step ? "only" : item.step && !item.until ? "from" : "set";
-  const text = cur === "all" ? "The whole lesson" : cur === "only" ? `Only step ${item.step}` : cur === "from" ? `From step ${item.step} on` : `Steps ${item.step || 1} to ${item.until}`;
+  const text = cur === "all" ? "The whole play" : cur === "only" ? `Only step ${item.step}` : cur === "from" ? `From step ${item.step} on` : `Steps ${item.step || 1} to ${item.until}`;
   if (!k) { const s = document.createElement("span"); s.className = "mk-static"; s.textContent = text + (Maker.it.board.steps.length ? ". Go to a step to change this." : ""); return mkField("Shown", s); }
-  const opts = [["all", "The whole lesson"], ["from", `From step ${k} on`], ["only", `Only step ${k}`]]; if (cur !== "all" && !(item.step === k && (cur === "from" || cur === "only"))) opts.unshift(["set", text]);
+  const opts = [["all", "The whole play"], ["from", `From step ${k} on`], ["only", `Only step ${k}`]]; if (cur !== "all" && !(item.step === k && (cur === "from" || cur === "only"))) opts.unshift(["set", text]);
   const now = cur === "all" ? "all" : item.step === k && cur !== "set" ? cur : "set";
   return mkField("Shown", mkSelect(opts, now, v => mkEdit(board => { const it = board[list][Maker.sel.i]; if (!it || v === "set") return; delete it.step; delete it.until; if (v !== "all") it.step = k; if (v === "only") it.until = k; })));
 }
@@ -567,19 +568,30 @@ function openMade(m){
 /* a new play: the sport's usual line-ups, nothing drawn yet */
 function newPlay(){
   const it = newLesson(state.sport, topLevel(SPORT[state.sport])), Fd = fieldFor(it.sport, it.board);
+  it.book = curBook(it.sport);
   if (!Fd.fixedView && !Fd.pool) mkFitView(it.board, Fd);
   closeIo(); closePlay(); state.edit = true; openMaker(it, true); renderCrumbs(); setLib("lineups");
   if (innerWidth < 1000) scrollTo(0, 0);
 }
 
-/* ----- the viewer's own plays for this sport ----- */
+/* ----- the playbook: the viewer's own plays for this sport ----- */
+/* the playbook that is open for a sport (the first one, until another is picked or a play from another is opened) */
+const curBook = k => { const id = state.book[k] || ""; return booksFor(k).some(b => b.id === id) ? id : ""; };
 function mkList(sp, list){
-  const made = madeFor(sp);
+  const books = booksFor(sp.key), cur = curBook(sp.key), book = books.find(b => b.id === cur), made = bookPlays(sp.key, cur);
+  /* which playbook, and a way to start another */
+  const pick = mkSelect(books.map(b => [b.id, b.name]).concat([["+", "New playbook…"]]), cur, v => {
+    if (v === "+") { pickSel.value = cur; askName({mode:"book", title:"New playbook", sub:"A playbook is a set of your plays for one sport, kept in this browser. Export it as one file to share it.", label:"The playbook's name", hint:"Red zone, Corner kicks, Under-12s…", go:"Make it",
+      done:name => { const id = saveBook(sp.key, null, name); if (id == null) { mkNote("No room for another playbook"); return; } state.book[sp.key] = id; setLib("mine"); }}); return; }
+    state.book[sp.key] = v; renderLib();
+  });
+  const pickSel = pick.querySelector("select"); pickSel.id = "bookPick"; pickSel.setAttribute("aria-label", "Playbook");
+  const head = document.createElement("div"); head.className = "mk-listtop book-head"; head.append(pick);
   const top = document.createElement("div"); top.className = "mk-listtop";
   top.append(mkBtn("New play", "mk-go", newPlay), mkBtn("Open a file", "mk-btn", () => openIo("open")));
-  list.append(top);
-  if (!made.length) { const p = document.createElement("p"); p.className = "note"; p.textContent = "Plays you save are kept here, in this browser. Change any lesson and press Save, or start a new play."; list.appendChild(p); return 0; }
-  made.forEach(m => {
+  list.append(head, top);
+  if (!made.length) { const p = document.createElement("p"); p.className = "note"; p.textContent = "Nothing in this playbook yet. Start a new play, change a preset and press Save, or open a file. Plays are kept in this browser."; list.appendChild(p); }
+  made.forEach((m, i) => {
     const row = topicRow(m.title || "Untitled play", m.desc || "", () => openMade(m));
     if (Maker.it && Maker.kept && Maker.it.id === m.id) row.b.classList.add("on");
     if (m.board.players && m.board.players.length) wantThumb(row.art, "made:" + m.id + ":" + m.at, sp.key, {...m.board, lines:linesFor(m.level)});
@@ -589,17 +601,33 @@ function mkList(sp, list){
     const x = mkBtn("×", "topic-x", () => {
       if (!x.dataset.sure) { x.dataset.sure = "1"; x.textContent = "Remove?"; x.classList.add("sure"); setTimeout(() => { delete x.dataset.sure; x.textContent = "×"; x.classList.remove("sure"); }, 3500); return; }
       /* the play on the board stays there, as a copy that is no longer kept */
-      if (Maker.it && Maker.it.id === m.id) { clearTimeout(Maker.saveT); Maker.kept = false; Maker.dirty = false; $("#mkSaved").textContent = "Removed from My plays. Press Save to keep it again."; }
+      if (Maker.it && Maker.it.id === m.id) { clearTimeout(Maker.saveT); Maker.kept = false; Maker.dirty = false; $("#mkSaved").textContent = "Removed from your playbook. Press Save to keep it again."; }
       removeMade(m.id); renderLib();
     });
     x.setAttribute("aria-label", `Remove “${name}”`); x.title = "Remove";
-    const acts = document.createElement("div"); acts.className = "made-acts"; acts.append(x); wrap.appendChild(acts); list.appendChild(wrap);
+    const acts = document.createElement("div"); acts.className = "made-acts";
+    if (state.edit && made.length > 1) wrap.classList.add("sort");
+    /* with the editor out, a play can be moved up or down its playbook */
+    if (state.edit && made.length > 1) [[-1, "↑", "up"], [1, "↓", "down"]].forEach(([d, sign, word]) => {
+      const mv = mkBtn(sign, "topic-x", () => { mkSaveNow(); if (moveMade(m.id, d)) { renderLib(); const again = $(`#mineList .topic[data-id="${m.id}"]`); const same = again && again.parentNode.querySelector(`[data-move="${d}"]`); if (same && !same.disabled) same.focus(); else if (again) again.focus(); } });
+      mv.dataset.move = d; mv.disabled = d < 0 ? i === 0 : i === made.length - 1; mv.setAttribute("aria-label", `Move “${name}” ${word}`); mv.title = "Move " + word; acts.append(mv); });
+    row.b.dataset.id = m.id;
+    acts.append(x); wrap.appendChild(acts); list.appendChild(wrap);
   });
+  /* what can be done with the playbook as a whole */
+  const foot = document.createElement("div"); foot.className = "mk-listtop book-foot";
+  if (made.length) foot.append(mkBtn("Export playbook", "mk-link", () => openIo("export", "book")));
+  foot.append(mkBtn("Rename", "mk-link", () => askName({mode:"book", title:"Rename this playbook", label:"The playbook's name", value:book.name, go:"Rename", done:name => { saveBook(sp.key, cur, name); setLib("mine"); }})));
+  if (cur) { const rm = mkBtn("Remove playbook", "mk-link", () => {
+    if (!rm.dataset.sure) { rm.dataset.sure = "1"; rm.textContent = made.length ? `Remove? Its plays move to ${books[0].name}` : "Remove?"; setTimeout(() => { delete rm.dataset.sure; rm.textContent = "Remove playbook"; }, 4000); return; }
+    mkSaveNow(); removeBook(sp.key, cur); if (Maker.it && Maker.kept && Maker.it.book === cur) Maker.it.book = ""; state.book[sp.key] = ""; renderLib(); }); foot.append(rm); }
+  foot.append(mkBtn("The file format", "mk-link", () => openIo("format")));
+  list.append(foot);
   return made.length;
 }
 
 /* for the dev tools and tests */
-window.__filmroomMaker = {Maker, openMaker, newLesson, newPlay, openMade, madeAll, madeClean, saveMade, lessonCode, readLessonCode, explicitBoard, canMake,
+window.__filmroomMaker = {Maker, openMaker, newLesson, newPlay, openMade, madeAll, madeClean, saveMade, lessonCode, readLessonCode, explicitBoard, canMake, readFile, bookCode, booksFor, bookPlays, formatText,
   /* where a player stands on the screen at the step being edited, and the same for the ball */
   spot:id => { const at = mkAt(id); if (!at) return null; const m = svg.getScreenCTM(), [x, y] = T(at[0], at[1]), p = new DOMPoint(x, y).matrixTransform(m); return [p.x, p.y]; },
   toScreen:(wx, wy) => { const m = svg.getScreenCTM(), [x, y] = T(wx, wy), p = new DOMPoint(x, y).matrixTransform(m); return [p.x, p.y]; }};

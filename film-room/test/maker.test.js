@@ -14,7 +14,7 @@ const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const store = new Map();
 const parts = ['00-util.js', '10-fields.js', '20-board.js', '40-body.js', '60-data.js', '84-made.js'];
 const code = parts.map(f => readFileSync(join(root, 'src', f), 'utf8')).join('\n') +
-  '\n;({ FIELDS, fieldFor, buildBoard, SPORTS, SPORT, linesFor, canMake, explicitBoard, madeClean, madeAll, saveMade, removeMade, lessonCode, readLessonCode, dropPlayer, setTeam, teamPresets, seedBoard, scaleBoard, renamePlayer, MADE_MAX })';
+  '\n;({ FIELDS, fieldFor, buildBoard, SPORTS, SPORT, linesFor, canMake, explicitBoard, madeClean, madeAll, saveMade, removeMade, lessonCode, readLessonCode, dropPlayer, setTeam, teamPresets, seedBoard, scaleBoard, renamePlayer, MADE_MAX, readFile, bookCode, booksFor, bookOf, bookPlays, saveBook, removeBook, moveMade, formatText })';
 const noop = () => null;
 const E = vm.runInNewContext(code, {
   document: { querySelector: noop, querySelectorAll: () => [], createElementNS: () => ({ setAttribute: noop }) },
@@ -116,16 +116,56 @@ assert.ok(odd.level === 'Pro' && odd.title === '' && odd.text.length === 4000 &&
   const drawn = E.buildBoard(b, 'soccer');
   assert.ok(near(b.players.find(p => p.id === 'GK').y, was * 55 / 105) && drawn.players.every(p => p.x >= -3 && p.x <= 39 && p.y >= -3 && p.y <= 58), 'a smaller pitch brings everyone with it'); }
 
-// 5. kept in the browser: newest first, one copy of each, and no more than the list holds
+// 5. kept in the browser: in the order they were made, one copy of each, and no more than the list holds
 store.clear();
-for (let i = 0; i < E.MADE_MAX + 5; i++) assert.ok(E.saveMade({ ...plain(lesson), id: 'made' + String(i).padStart(3, '0'), title: 'Lesson ' + i }));
+for (let i = 0; i < E.MADE_MAX + 5; i++) assert.equal(E.saveMade({ ...plain(lesson), id: 'made' + String(i).padStart(3, '0'), title: 'Lesson ' + i }), i < E.MADE_MAX, 'a full list takes no more, and says so');
 assert.equal(E.madeAll().length, E.MADE_MAX);
-assert.equal(E.madeAll()[0].title, 'Lesson ' + (E.MADE_MAX + 4));
+assert.equal(E.madeAll()[0].title, 'Lesson 0');
 E.saveMade({ ...plain(lesson), id: 'made020', title: 'Changed' });
-assert.ok(E.madeAll().length === E.MADE_MAX && E.madeAll()[0].title === 'Changed' && E.madeAll().filter(x => x.id === 'made020').length === 1);
+assert.ok(E.madeAll().length === E.MADE_MAX && E.madeAll()[20].title === 'Changed' && E.madeAll().filter(x => x.id === 'made020').length === 1, 'a play saved again keeps its place');
 E.removeMade('made020');
 assert.ok(!E.madeAll().some(x => x.id === 'made020'));
 store.set('filmroom.made', '{"not":"a list"}');
 assert.equal(E.madeAll().length, 0, 'a damaged list reads as empty');
+
+// 6. playbooks: every sport starts with one, plays keep their order in theirs, and a playbook that goes leaves its plays behind
+store.clear();
+assert.deepEqual(plain(E.booksFor('soccer')), [{ id: '', sport: 'soccer', name: 'My playbook' }]);
+const bk = E.saveBook('soccer', null, '  Set   pieces ');
+assert.ok(bk && E.booksFor('soccer').length === 2 && E.booksFor('soccer')[1].name === 'Set pieces' && E.booksFor('rugby').length === 1, 'a new playbook belongs to its sport');
+assert.equal(E.saveBook('soccer', null, '   '), null, 'a playbook needs a name');
+assert.ok(E.saveBook('soccer', '', 'First team') === '' && E.booksFor('soccer')[0].name === 'First team' && E.booksFor('soccer').length === 2, 'the first playbook can be renamed');
+['a1', 'a2', 'a3'].forEach((id, i) => E.saveMade({ ...plain(lesson), id: 'play' + id, title: 'P' + i, book: i === 1 ? '' : bk }));
+assert.deepEqual(plain(E.bookPlays('soccer', bk).map(m => m.title)), ['P0', 'P2']);
+assert.ok(E.moveMade('playa3', -1) && E.bookPlays('soccer', bk).map(m => m.title).join() === 'P2,P0' && E.bookPlays('soccer', '').map(m => m.title).join() === 'P1', 'a play moves among the plays of its own playbook');
+assert.equal(E.moveMade('playa3', -1), false, 'the first play cannot move up');
+assert.equal(E.bookOf({ sport: 'soccer', book: 'gone' }), '', 'a play whose playbook is gone is in the first one');
+E.removeBook('soccer', bk);
+assert.ok(E.booksFor('soccer').length === 1 && E.bookPlays('soccer', '').length === 3, 'removing a playbook keeps its plays');
+
+// 7. files: one play, a playbook, a bare list, text around them, and things that are not plays
+{ const one = E.readFile('```json\n' + E.lessonCode(lesson) + '\n```');
+  assert.ok(one && one.name === '' && one.plays.length === 1 && one.plays[0].title === 'My overlap');
+  assert.ok(/"kind":"filmroom-play"/.test(E.lessonCode(lesson)));
+  assert.ok(E.readLessonCode(E.lessonCode(lesson).replace('filmroom-play', 'filmroom-lesson')), 'a file from before the playbook still opens');
+  const book = E.readFile('Here: ' + E.bookCode('soccer', 'Saturday', [lesson, { ...lesson, title: 'Second' }]) + ' enjoy');
+  assert.ok(book && book.name === 'Saturday' && book.plays.map(m => m.title).join() === 'My overlap,Second' && book.plays.every(m => m.sport === 'soccer' && m.book === '' && m.id !== lesson.id));
+  // as an assistant might write it: no kind on the plays, the sport only on the playbook, line-ups by name, a play that is not one
+  const hand = E.readFile(JSON.stringify({ kind: 'filmroom-playbook', sport: 'basketball', name: 'Late game', plays: [
+    { title: 'Elbow', board: { a: 'horns', b: 'man', ball: { holder: '1' }, steps: [{ caption: 'Cut', moves: [{ id: '1', path: [[6, 22], [2, 8]], kind: 'cut' }, { id: 'nobody', path: [[0, 0]] }] }] } },
+    { title: 'Empty' }, 7, { title: 'No players', board: {} }] }));
+  assert.ok(hand && hand.plays.length === 1 && hand.plays[0].sport === 'basketball' && hand.plays[0].board.players.length === 10 && hand.plays[0].board.steps[0].moves.length === 1, 'a hand-written playbook is read, and what is not a play is left out');
+  const bare = E.readFile(JSON.stringify([{ sport: 'soccer', title: 'A', board: { a: '433' } }, { sport: 'soccer', title: 'B', board: { a: '442' } }]));
+  assert.ok(bare && bare.name === '' && bare.plays.length === 2, 'a bare list of plays is read');
+  for (const bad of ['', 'no', '{"kind":"filmroom-playbook","sport":"soccer","plays":[]}', '{"kind":"other","board":{"a":"433"},"sport":"soccer"}', '[1,2,3]']) assert.equal(E.readFile(bad), null, `not a file of plays: ${bad.slice(0, 40)}`); }
+
+// 8. the file format is described for every sport, with its coordinates, its line-ups and a real example that opens
+for (const sp of makeable) {
+  const ex = E.lessonCode(E.madeClean({ sport: sp.key, title: 'Example', board: E.seedBoard(sp.key, sp.levels[sp.levels.length - 1]) }));
+  const text = E.formatText(sp.key, ex);
+  assert.ok(text.includes(`"sport":"${sp.key}"`) && /filmroom-playbook/.test(text) && /Coordinates \(/.test(text) && /Team a line-ups:/.test(text) && text.length < 20000, `${sp.key}: the format is described`);
+  for (const k of ['"players"', '"steps"', '"moves"', '"path"', '"ball"', '"zones"', '"notes"', '"delay"']) assert.ok(text.includes(k), `${sp.key}: the format names ${k}`);
+  assert.ok(E.readLessonCode(text.slice(text.indexOf('An example'))), `${sp.key}: the example in the format opens`);
+}
 
 console.log(`film room maker: ${boards} starter boards survive being written out in full; ${makeable.length} sports start with players on the field`);

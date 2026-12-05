@@ -2,7 +2,7 @@
 /* Two levels: the hub, and a sport's board. The board is a coaching clipboard: a play is always on it, and lessons, line-ups and
    the viewer's own plays are loaded into it from the side list. Back goes up to the hub. */
 /* edit: the viewer asked for the editor. Until then a play is only watched: no tools, no tracks, nothing to save. */
-const state = {screen:"home", sport:null, goal:null, lib:"lessons", level:null, board:null, cur:null, tabs:{}, edit:false};
+const state = {screen:"home", sport:null, goal:null, lib:"lessons", level:null, board:null, cur:null, tabs:{}, edit:false, book:{}};
 const SCREENS = {home:"Home", board:"Board"};
 function show(screen){
   const from = state.screen;
@@ -105,7 +105,7 @@ function renderHome(){
     if (play) {
       const b = document.createElement("button"); b.type = "button"; b.className = "sport"; b.dataset.sport = sp.key;
       const art = document.createElement("div"); art.className = "art empty"; art.style.setProperty("--tint", sp.color);
-      const t = document.createElement("b"); t.textContent = sp.name; const n = document.createElement("span"); n.textContent = `${all.length} lessons`;
+      const t = document.createElement("b"); t.textContent = sp.name; const n = document.createElement("span"); n.textContent = `${all.length} plays`;
       b.append(art, t, n); b.addEventListener("click", () => pickSport(sp.key)); g.appendChild(b);
       wantThumb(art, "hub:" + sp.key, sp.key, atLevel(play.lesson.board, levelOf(sp, play)));
       return;
@@ -141,9 +141,9 @@ function pickSport(k){
 }
 
 /* ----- the side list ----- */
-const LIB = [["lessons", "Plays"], ["lineups", "Line-ups"], ["mine", "My plays"], ["words", "Words"]];
-/* the line-ups are the editor's; the viewer's own plays are listed once there are some, or once the editor is out */
-const libShown = k => k === "lineups" ? state.edit : k === "mine" ? state.edit || (state.sport && madeFor(SPORT[state.sport]).length > 0) : true;
+const LIB = [["lessons", "Plays"], ["lineups", "Line-ups"], ["mine", "Playbook"], ["words", "Words"]];
+/* the line-ups are the editor's; the playbook is always there, since it is also where a file is opened */
+const libShown = k => k === "lineups" ? state.edit : true;
 function setLib(tab){
   if (!libShown(tab)) tab = "lessons";
   state.lib = tab;
@@ -192,11 +192,11 @@ function renderLineups(){
   const ok = Maker.on, note = $("#lineupNote");
   $("#mkSetupBody").hidden = !ok; note.hidden = ok;
   if (ok) mkPaintSetup();
-  else note.textContent = canMake(state.sport) ? "This diagram only plays: it is not drawn from above, so there is nothing to line up. Load another lesson, or start a new play under My plays." : `${SPORT[state.sport].name} lessons only play here: this board cannot be rearranged yet.`;
+  else note.textContent = canMake(state.sport) ? "This diagram only plays: it is not drawn from above, so there is nothing to line up. Load another play, or start a new one in your playbook." : `${SPORT[state.sport].name} plays only play here: this board cannot be rearranged yet.`;
 }
 function renderMine(){
   const sp = SPORT[state.sport], list = $("#mineList"); list.innerHTML = "";
-  if (!canMake(sp.key)) { const p = document.createElement("p"); p.className = "note"; p.textContent = `${sp.name} lessons only play here: this board cannot be rearranged yet, so there are no plays of your own to keep.`; list.appendChild(p); return; }
+  if (!canMake(sp.key)) { const p = document.createElement("p"); p.className = "note"; p.textContent = `${sp.name} plays only play here: this board cannot be rearranged yet, so there are no plays of your own to keep.`; list.appendChild(p); return; }
   mkList(sp, list);
 }
 /* the words of the play on the board: read them, or (for a play that can be changed) write them */

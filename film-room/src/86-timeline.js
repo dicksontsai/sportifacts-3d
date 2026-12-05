@@ -205,68 +205,120 @@ function ioShell(title, sub){
   return h;
 }
 const ioNote = text => { let n = ioBox.querySelector(".io-msg"); if (!n) { n = document.createElement("p"); n.className = "io-msg"; n.setAttribute("role", "status"); ioBox.appendChild(n); } n.textContent = text; };
-function openIo(mode){
-  if (!ioBox.hidden && ioBox.dataset.mode === mode) { closeIo(); return; }
+const fileName = (text, fallback) => (text || fallback).toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 40) || fallback;
+/* text the viewer takes away: save it as a file where the host lets the page, and copy it in any case */
+function ioTake(text, name, label){
+  const row = document.createElement("div"); row.className = "mk-row";
+  const box = document.createElement("textarea"); box.readOnly = true; box.rows = 5; box.value = text; box.setAttribute("aria-label", label); box.addEventListener("focus", () => box.select());
+  if (saver) row.appendChild(mkBtn("Save a file", "mk-go", async () => {
+    try { await saver.save({filename: name, data: text}); ioNote("Saved as " + name + "."); }
+    catch (e) { ioNote(e && e.code === "declined" ? "Not saved." : "The file could not be saved here. Copy the text instead."); }
+  }));
+  row.appendChild(mkBtn("Copy as text", saver ? "mk-btn" : "mk-go", async () => {
+    let ok = false; try { await navigator.clipboard.writeText(text); ok = true; } catch (e) { box.focus(); box.select(); try { ok = document.execCommand("copy"); } catch (e2) {} }
+    ioNote(ok ? "Copied. Paste it anywhere to keep it or send it." : "Select the text in the box and copy it.");
+  }));
+  ioBox.append(row, box);
+}
+function openIo(mode, what){
+  if (!ioBox.hidden && ioBox.dataset.mode === mode && !what) { closeIo(); return; }
   ioBox.dataset.mode = mode;
   $("#exportBtn").setAttribute("aria-expanded", String(mode === "export"));
+  const sp = SPORT[state.sport];
   if (mode === "export") {
-    const it = Maker.on ? Maker.it : null;
-    if (!it) { ioShell("Export this play", "This diagram only plays, so there is nothing of yours to export. Load a lesson drawn from above, or start a new play under My plays."); return; }
+    /* the play on the board, or the whole playbook that is open */
     mkSaveNow();
-    const code = lessonCode(it), name = (it.title || "play").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 40) || "play";
-    const h = ioShell("Export this play", `The whole play goes with it: the line-ups, every step and its timing, the labels and the words. ${saver ? "Save it as a file, or copy it as text." : "Copy it as text and keep it anywhere."} To bring it back, on any device, use Open a file under My plays.`);
-    const row = document.createElement("div"); row.className = "mk-row";
-    const box = document.createElement("textarea"); box.readOnly = true; box.rows = 4; box.value = code; box.setAttribute("aria-label", "The play as text"); box.addEventListener("focus", () => box.select());
-    if (saver) row.appendChild(mkBtn("Save a file", "mk-go", async () => {
-      try { await saver.save({filename: name + ".json", data: code}); ioNote("Saved as " + name + ".json."); }
-      catch (e) { ioNote(e && e.code === "declined" ? "Not saved." : "The file could not be saved here. Copy the text instead."); }
-    }));
-    row.appendChild(mkBtn("Copy as text", saver ? "mk-btn" : "mk-go", async () => {
-      let ok = false; try { await navigator.clipboard.writeText(code); ok = true; } catch (e) { box.focus(); box.select(); try { ok = document.execCommand("copy"); } catch (e2) {} }
-      ioNote(ok ? "Copied. Paste it anywhere to keep it or send it." : "Select the text in the box and copy it.");
-    }));
-    ioBox.append(row, box); h.focus({preventScroll:true});
+    const it = Maker.it, cur = curBook(sp.key), book = booksFor(sp.key).find(b => b.id === cur), plays = bookPlays(sp.key, cur);
+    if (!it && !plays.length) { ioShell("Export", "There is nothing to export yet: this diagram only plays, and the playbook is empty."); return; }
+    if (what !== "book" && what !== "play") what = it ? "play" : "book";
+    if (what === "play" && !it) what = "book"; if (what === "book" && !plays.length) what = "play";
+    const h = ioShell("Export", what === "play"
+      ? "The whole play goes with it: the line-ups, every step and its timing, the labels and the words. Bring it back, on any device, with Open a file under Playbook."
+      : `Every play in “${book.name}” goes into one file. Opening it, here or on any device, adds the playbook and its plays.`);
+    if (it && plays.length) { const pickRow = document.createElement("div"); pickRow.className = "mk-chips"; pickRow.setAttribute("role", "group"); pickRow.setAttribute("aria-label", "What to export");
+      [["play", "This play"], ["book", `The playbook (${plays.length} ${plays.length === 1 ? "play" : "plays"})`]].forEach(([k, t]) => { const c = mkBtn(t, "mk-chip", () => openIo("export", k)); c.setAttribute("aria-pressed", String(k === what)); pickRow.appendChild(c); });
+      ioBox.appendChild(pickRow); }
+    if (what === "play") ioTake(lessonCode(it), fileName(it.title, "play") + ".json", "The play as text");
+    else ioTake(bookCode(sp.key, book.name, plays), fileName(book.name, "playbook") + "-playbook.json", "The playbook as text");
+    const more = document.createElement("div"); more.className = "mk-row"; more.appendChild(mkBtn("The file format", "mk-link", () => openIo("format"))); ioBox.appendChild(more);
+    h.focus({preventScroll:true});
+  } else if (mode === "format") {
+    /* the file, described: for a person, or for an AI assistant asked to write plays */
+    const it = Maker.it || null, text = formatText(sp.key, it ? lessonCode(it) : "");
+    const h = ioShell("The play file", "A play is a small text file. Give this description to any AI assistant, ask it for a play or a whole playbook, and open what it writes with Open a file under Playbook.");
+    ioTake(text, "film-room-" + sp.key + "-file-format.txt", "The file format");
+    ioBox.querySelector("textarea").rows = 12;
+    h.focus({preventScroll:true});
   } else {
-    const h = ioShell("Open a file", "Choose a play that was exported from Film Room, or paste its text. It is added to My plays.");
+    const h = ioShell("Open a file", "Choose a play or a playbook file, or paste its text. It can come from Export here, or be written by hand or by an AI assistant from the file format.");
     const row = document.createElement("div"); row.className = "mk-row";
-    const file = document.createElement("input"); file.type = "file"; file.accept = ".json,.txt,application/json,text/plain"; file.setAttribute("aria-label", "A play file");
-    const box = document.createElement("textarea"); box.rows = 3; box.placeholder = "Or paste a play's text here"; box.setAttribute("aria-label", "A play as text");
+    const file = document.createElement("input"); file.type = "file"; file.accept = ".json,.txt,application/json,text/plain"; file.setAttribute("aria-label", "A play or playbook file");
+    const box = document.createElement("textarea"); box.rows = 3; box.placeholder = "Or paste a play's or a playbook's text here"; box.setAttribute("aria-label", "A play or a playbook as text");
     const take = text => {
-      const m = readLessonCode(text);
-      if (!m) { ioNote("That is not a Film Room play. Export one from the board and try again."); return; }
-      closeIo(); closePlay(); openMaker(m, true); Maker.dirty = true; mkSaveNow();
-      renderCrumbs(); setLib("mine"); autoPlay();
+      const r = readFile(text);
+      if (!r) { ioNote("That does not read as a Film Room play or playbook. The file format says what one holds."); return; }
+      const k = r.plays[0].sport, plays = r.plays.filter(m => m.sport === k);
+      let said = "";
+      if (r.name || plays.length > 1) {
+        /* a playbook arrives as a new playbook; a name already taken gets a number */
+        const taken = new Set(booksFor(k).map(b => b.name)); let name = r.name || "Opened plays";
+        for (let n = 2; taken.has(name) && n < 99; n++) name = `${r.name || "Opened plays"} (${n})`.slice(0, 40);
+        const id = saveBook(k, null, name), into = id == null ? curBook(k) : id;
+        let kept = 0; plays.forEach(m => { m.book = into; if (saveMade(m)) kept++; });
+        if (!kept) { ioNote("This browser has no room to keep those plays."); return; }
+        state.book[k] = into;
+        said = `Added ${kept} ${kept === 1 ? "play" : "plays"}${id == null ? "" : ` as “${name}”`}`;
+        closeIo(); closePlay(); openMaker(madeAll().find(m => m.id === plays[0].id) || plays[0], true);
+      } else {
+        const m = plays[0]; m.book = curBook(k);
+        closeIo(); closePlay(); openMaker(m, true); Maker.dirty = true; mkSaveNow();
+        said = Maker.dirty ? "This browser would not save it" : "Added to your playbook";
+      }
+      renderCrumbs(); setLib("mine"); autoPlay(); ioDone(said);
     };
-    file.addEventListener("change", () => { const f = file.files && file.files[0]; if (!f) return; if (f.size > 400000) { ioNote("That file is too big to be a play."); return; }
+    file.addEventListener("change", () => { const f = file.files && file.files[0]; if (!f) return; if (f.size > 3000000) { ioNote("That file is too big to be a playbook."); return; }
       const rd = new FileReader(); rd.onload = () => take(String(rd.result || "")); rd.onerror = () => ioNote("That file could not be read."); rd.readAsText(f); });
     row.append(file); ioBox.append(row, box);
-    const go = document.createElement("div"); go.className = "mk-row"; go.appendChild(mkBtn("Open it", "mk-go", () => take(box.value))); ioBox.appendChild(go);
+    const go = document.createElement("div"); go.className = "mk-row"; go.append(mkBtn("Open it", "mk-go", () => take(box.value)), mkBtn("The file format", "mk-link", () => openIo("format"))); ioBox.appendChild(go);
     h.focus({preventScroll:true});
   }
+}
+/* a word about what just happened, where it will be seen: beside Save when the editor is out, else at the top of the playbook */
+function ioDone(text){
+  if (!text) return;
+  if (state.edit) { mkNote(text); return; }
+  const list = $("#mineList"); if (!list) return;
+  const p = document.createElement("p"); p.className = "io-msg"; p.setAttribute("role", "status"); p.textContent = text; list.prepend(p); setTimeout(() => p.remove(), 6000);
+}
+/* asks for one name (a play's, a playbook's) in the box under the ribbon */
+function askName(o){
+  if (!ioBox.hidden && ioBox.dataset.mode === o.mode && !o.again) { closeIo(); return; }
+  ioBox.dataset.mode = o.mode; $("#exportBtn").setAttribute("aria-expanded", "false");
+  ioShell(o.title, o.sub || "");
+  const form = document.createElement("form"); form.className = "mk-row"; form.autocomplete = "off";
+  const name = document.createElement("input"); name.type = "text"; name.maxLength = o.max || 40; name.placeholder = o.hint || ""; name.setAttribute("aria-label", o.label); name.value = o.value || "";
+  const go = document.createElement("button"); go.type = "submit"; go.className = "mk-go"; go.textContent = o.go || "Save";
+  form.append(name, go); ioBox.appendChild(form);
+  form.addEventListener("submit", e => { e.preventDefault(); const v = name.value.replace(/\s+/g, " ").trim().slice(0, o.max || 40); if (!v && !o.empty) { name.focus(); return; } closeIo(); o.done(v); });
+  name.focus({preventScroll:true}); name.select();
 }
 $("#exportBtn").addEventListener("click", () => openIo("export"));
 /* Save: a starter lesson that was changed (or not) becomes one of the viewer's own plays. The first time, and for a play with
    no name yet, it asks what to call it; after that a play of the viewer's own is kept as it changes and Save only says so. */
 function nameBox(){
   const it = Maker.it; if (!Maker.on || !it) return;
-  if (!ioBox.hidden && ioBox.dataset.mode === "name") { closeIo(); return; }
-  ioBox.dataset.mode = "name"; $("#exportBtn").setAttribute("aria-expanded", "false");
   const first = !Maker.kept;
-  const h = ioShell(first ? "Save this play" : "Name this play", first ? "It is kept under My plays, in this browser. The lesson it came from stays as it was." : "");
-  const form = document.createElement("form"); form.className = "mk-row"; form.autocomplete = "off";
-  const name = document.createElement("input"); name.type = "text"; name.maxLength = 60; name.placeholder = "Name your play"; name.setAttribute("aria-label", "The play's name");
-  name.value = first && it.from && it.title ? `${it.title} (my version)`.slice(0, 60) : it.title;
-  const go = document.createElement("button"); go.type = "submit"; go.className = "mk-go"; go.textContent = "Save";
-  form.append(name, go); ioBox.appendChild(form);
-  form.addEventListener("submit", e => { e.preventDefault();
-    it.title = name.value.replace(/\s+/g, " ").trim().slice(0, 60); $("#mkTitle").value = it.title;
-    $("#visualTitle").textContent = it.title || "Your play"; svg.setAttribute("aria-label", it.title || "Your play");
-    closeIo(); saveNow(); });
-  name.focus({preventScroll:true}); name.select();
+  askName({mode:"name", max:60, empty:true, title: first ? "Save this play" : "Name this play", label:"The play's name", hint:"Name your play",
+    sub: first ? "It is kept in your playbook, in this browser. The preset it came from stays as it was." : "",
+    value: first && it.from && it.title ? `${it.title} (my version)`.slice(0, 60) : it.title,
+    done:v => { it.title = v; $("#mkTitle").value = it.title;
+      $("#visualTitle").textContent = it.title || "Your play"; svg.setAttribute("aria-label", it.title || "Your play");
+      saveNow(); }});
 }
 function saveNow(){
+  if (!Maker.kept) Maker.it.book = curBook(Maker.it.sport);
   Maker.kept = true; Maker.dirty = true; mkSaveNow(); $("#saveBtn").classList.remove("need");
-  mkNote(Maker.dirty ? "This browser would not save it" : "Saved under My plays"); mkLost(null);
+  mkNote(Maker.dirty ? "This browser would not save it" : "Saved in your playbook"); mkLost(null);
   renderCrumbs(); setLib("mine");
 }
 $("#saveBtn").addEventListener("click", () => {
@@ -274,4 +326,4 @@ $("#saveBtn").addEventListener("click", () => {
   if (!Maker.kept || !Maker.it.title) nameBox(); else { saveNow(); }
 });
 $("#newBtn").addEventListener("click", () => { if (state.screen === "board" && canMake(state.sport)) newPlay(); });
-document.addEventListener("keydown", e => { if (e.key === "Escape" && !ioBox.hidden) { const m = ioBox.dataset.mode; closeIo(); const b = m === "open" ? $("#mineList .mk-btn") : m === "name" ? $("#saveBtn") : $("#exportBtn"); if (b && b.offsetParent) b.focus(); } });
+document.addEventListener("keydown", e => { if (e.key === "Escape" && !ioBox.hidden) { const m = ioBox.dataset.mode; closeIo(); const b = m === "open" || m === "book" || m === "format" ? $("#mineList .mk-btn") : m === "name" ? $("#saveBtn") : $("#exportBtn"); if (b && b.offsetParent) b.focus(); } });

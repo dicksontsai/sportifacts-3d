@@ -123,7 +123,7 @@ const FIELDS = {
       lineout_defense:P([["b2","2",-1,43],["b4","4",5,42],["b5","5",9,42],["b6","6",13,42],["b9","9",16,45],["b10","10",24,50],["b12","12",32,50],["b13","13",40,50],["b11","11",56,50],["b15","15",35,72]])
     },
     refs:null, ball:"9",
-    coords:"Meters. x runs across from the attack's left touchline (0) to the right (70). y runs along the field: the attack's try line is at y 0... no: team a attacks up the screen toward the try line at y 100 (dead-ball line 110); their own try line is y 0. 22 m lines at 22 and 78, halfway 50, 10 m lines at 40 and 60. Team a = attack (ids are jersey numbers), team b = defense (ids b + number)."
+    coords:"Meters. x runs across from the attack's left touchline (0) to the right (70). y runs along the field: team a attacks up the screen toward the try line at y 100 (dead-ball line 110); their own try line is y 0. 22 m lines at 22 and 78, halfway 50, 10 m lines at 40 and 60. Team a = attack (ids are jersey numbers), team b = defense (ids b + number)."
   }
 };
 /* baseball on a 60-ft diamond (youth): a board sets "diamond": 60 and writes real feet on the smaller field.

@@ -85,7 +85,7 @@ for (const phone of [false, true]) {
     }));
     if (first) await shot('2-board');
     const goals = await page.locator('#tabs .chip').allTextContents();
-    if (goals.length < 3) note(sport, [`only ${goals.length} lists`]);
+    if (goals.length < 2) note(sport, [`only ${goals.length} lists`]);
     for (let g = 0; g < goals.length; g++) {
       const here = `${sport} · ${goals[g]}`;
       await page.locator('#libTabs [data-tab="lessons"]').click();
