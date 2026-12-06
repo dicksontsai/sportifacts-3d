@@ -22,4 +22,8 @@ const html = buildPage();
 assert.ok(!html.includes('{{STYLE}}') && !html.includes('{{SCRIPT}}'), 'both placeholders are filled');
 assert.equal((html.match(/<script>/g) || []).length, 1, 'one script element');
 assert.ok(html.length < 2_000_000, `page is ${(html.length / 1024).toFixed(0)} KB`);
+// every action is a button: the page has no class for an action drawn as underlined text
+assert.ok(!/mk-link/.test(html), 'no link-style actions');
+// the file format and the text for Claude are copied, never saved: only a play or a playbook is saved as a file
+assert.equal((html.match(/saver\.save\(/g) || []).length, 1, 'one place saves a file');
 console.log(`film room build: ${sourceParts().length} source parts, ${(html.length / 1024).toFixed(0)} KB`);

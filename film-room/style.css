@@ -223,7 +223,7 @@ button.tl-who:hover b{text-decoration:underline}
 .tl-pass{position:absolute;top:0;height:20px;display:flex;align-items:center;gap:6px;font:600 12px/1 var(--f-body);white-space:nowrap;margin-left:-5px;color:var(--ink)}
 .tl-pass::before{content:"";width:9px;height:9px;background:var(--brass);border:1px solid var(--brass-ink);transform:rotate(45deg);flex:none}
 .reel.editing .tl-pass{cursor:ew-resize;touch-action:pan-y}
-.tl-more{align-self:flex-start;margin-left:var(--lab);font-size:13.5px}
+.tl-more{align-self:flex-start;margin-left:var(--lab)}
 .tl-over{position:absolute;left:var(--lab);right:var(--tail);top:0;bottom:0;pointer-events:none}
 .tl-ph{position:absolute;top:12px;bottom:0;width:0;border-left:2px solid var(--head);margin-left:-1px}
 .tl-ph i{position:absolute;left:-7px;top:-9px;border:6px solid transparent;border-top:9px solid var(--head);border-bottom:0}
@@ -267,7 +267,8 @@ button.tl-who:hover b{text-decoration:underline}
 .mk-btn{border:1px solid rgba(31,70,48,.4);background:transparent;color:var(--ink);border-radius:2px;min-height:40px;padding:7px 12px;font:600 14.5px/1.2 var(--f-body);text-align:left}
 .mk-btn:hover:not(:disabled){border-color:var(--green);background:rgba(255,255,255,.35)}
 .mk-btn:disabled{opacity:.45;cursor:default}
-.mk-link{border:0;background:none;padding:0;color:var(--click);font:inherit;font-weight:600;text-decoration:underline;text-underline-offset:2px;min-height:28px;align-self:flex-start}
+/* every action is a button: the filled one is the main thing to do where it stands, the outlined ones are the rest (.sm where they sit in a row of lesser things). Nothing that acts is underlined text. */
+.mk-btn.sm{min-height:34px;padding:5px 11px;font-size:13.5px}
 .pill-sel{position:relative;display:inline-flex;align-items:center;max-width:100%}
 .pill-sel select{appearance:none;-webkit-appearance:none;font:600 14.5px/1.2 var(--f-body);color:var(--ink);background:rgba(255,255,255,.4);border:1px solid var(--rule);border-radius:2px;min-height:38px;padding:7px 30px 7px 12px;cursor:pointer;max-width:100%}
 .pill-sel select:hover{border-color:var(--green)}
@@ -302,7 +303,7 @@ button.tl-who:hover b{text-decoration:underline}
 .mk-listtop{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 .book-head .pill-sel{flex:1 1 auto;min-width:0}
 .book-head select{width:100%;font:600 19px/1.2 var(--f-display);letter-spacing:-.015em}
-.book-foot{gap:4px 16px;padding-top:4px}
+.book-foot{gap:8px;padding-top:4px}
 .topic-wrap.sort .tx{padding-right:82px}
 .topic-wrap.sort .made-acts{display:grid;grid-template-columns:30px 30px;gap:6px}
 .topic-wrap.sort .made-acts .topic-x:last-child{grid-column:2;grid-row:1}
@@ -331,10 +332,14 @@ button.tl-who:hover b{text-decoration:underline}
 .io{position:fixed;z-index:60;top:max(14px,7vh);left:50%;transform:translateX(-50%);width:min(900px,calc(100vw - 2 * var(--pad)));max-height:calc(100vh - 2 * max(14px,7vh));overflow:auto;overscroll-behavior:contain;padding:18px 22px 20px;display:flex;flex-direction:column;gap:10px;box-shadow:0 0 0 200vmax rgba(10,26,18,.6),0 18px 50px rgba(0,0,0,.5)}
 .io[hidden]{display:none}
 .io > *{flex:none}
-.io-pick{align-items:center;font-size:14.5px;font-weight:600}
+/* what to do with the text in the box, as numbered steps, each with the control it needs beside its words */
+.io-steps{margin:0;padding-left:1.5em;display:flex;flex-direction:column;gap:6px;font-size:15px}
+.io-steps li::marker{font-weight:700;color:var(--green)}
+.io-step{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;min-height:38px}
+.io-steps .mk-go{min-height:38px}
 .lost + .lesson{margin-top:18px}
 .lost + .lost{margin-top:12px}
-/* the ribbon's way to the file format; on a narrow screen the same link sits under Playbook */
+/* the ribbon's way to the file format; on a narrow screen the same button sits under Playbook */
 .ribbon-link{flex:none;border:0;border-bottom:1px solid transparent;background:none;color:rgba(241,234,218,.78);font:500 14px/1 var(--f-label);padding:12px 12px;white-space:nowrap}
 .ribbon-link:hover{color:var(--cream);border-bottom-color:var(--brass)}
 .fmt-here{display:none}
@@ -435,7 +440,7 @@ button.tl-who:hover b{text-decoration:underline}
   .board svg{height:auto;max-height:56vh}
   .io{padding:14px 16px 16px;top:10px;max-height:calc(100vh - 20px)}
   .ribbon-link{display:none}
-  .fmt-here{display:inline}
+  .fmt-here{display:inline-block}
   .lesson.textonly .lib{margin-top:16px}
   .sport-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
 }

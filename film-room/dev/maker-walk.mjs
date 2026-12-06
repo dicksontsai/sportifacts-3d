@@ -38,7 +38,7 @@ const lookAround = phone => {
     const r = el.getBoundingClientRect();
     if (r.right > innerWidth + 1 || r.left < -1) out.push(`off the side of the screen: ${name(el)}`);
     if (el.matches('button, h1, h2, h3') && !el.matches('.here.rename[title]') && el.scrollWidth > el.clientWidth + 2 && getComputedStyle(el).overflow !== 'visible') out.push(`text cut off: ${name(el)}`);
-    if (phone && el.matches('button, a, select, input, summary') && !el.matches('.ptag, .mk-link, .sources a, .tl-clip') && (r.height < 28 || r.width < 28)) out.push(`small tap target (${Math.round(r.width)}×${Math.round(r.height)}): ${name(el)}`);
+    if (phone && el.matches('button, a, select, input, summary') && !el.matches('.ptag, .sources a, .tl-clip') && (r.height < 28 || r.width < 28)) out.push(`small tap target (${Math.round(r.width)}×${Math.round(r.height)}): ${name(el)}`);
   }));
   return out;
 };
@@ -131,6 +131,11 @@ for (const phone of [false, true]) {
   check(await mk(() => window.__filmroomMaker.Maker.on && window.__filmroomMaker.Maker.kept), 'new play', 'New play did not put a play of the viewer\'s own on the board');
   check((await board()).players.length === 22, 'new play', 'a new soccer play should start with both line-ups');
   check(await mk(() => !document.querySelector('#backBtn').hidden && !document.querySelector('#paneLineups').hidden && document.querySelectorAll('#mkSetupBody .mk-chip').length > 4), 'new play', 'a new play does not open on the line-ups');
+  // nothing is drawn yet, so the tip (when it is still out) offers to create the play, and its text asks for one
+  check(await mk(() => /create the play/.test(document.querySelector('#aiTipSay').textContent)), 'tip', 'on a new play the tip should offer to create the play');
+  await mk(() => document.querySelector('#aiTipHow').click());
+  check(await mk(() => { const b = document.querySelector('#ioBox'), t = b.querySelector('textarea'); return /^Create/.test(b.querySelector('h2').textContent) && /The play I want/.test(t.value) && !/What I want changed/.test(t.value) && ![...b.querySelectorAll('button')].some(x => x.textContent === 'Save a file'); }), 'tip', 'on a new play Show me how should ask Claude to create the play, as text to copy');
+  await btn('Close');
   await shot('03-new-play'); await look('new play');
   // a line-up is one tap
   const lineup = await mk(() => { const c = [...document.querySelectorAll('#mkSetupBody .mk-chip')].find(b => b.getAttribute('aria-pressed') !== 'true' && b.textContent !== 'None'); return c ? c.textContent : null; });
@@ -313,8 +318,12 @@ for (const phone of [false, true]) {
   const bookText = await page.inputValue('#ioBox textarea');
   { let bk = null; try { bk = JSON.parse(bookText); } catch (e) {}
     check(!!bk && bk.kind === 'filmroom-playbook' && bk.name === 'Saturday' && bk.plays.map(x => x.title).join('|') === 'Second play|My winger cut', 'playbook', 'Export playbook did not give one text with both plays'); }
-  await btn('The file format');
+  await btn('File format');
   check(await mk(() => { const t = document.querySelector('#ioBox textarea').value; return /filmroom-play/.test(t) && /filmroom-playbook/.test(t) && /Coordinates/.test(t) && /"steps"/.test(t) && t.length > 2000; }), 'file format', 'the file format is not described');
+  // the format is only ever pasted somewhere: it is copied, never saved as a file, and what to do with it is numbered
+  check(await mk(() => { const b = [...document.querySelectorAll('#ioBox button')].map(x => x.textContent); return b.includes('Copy') && !b.includes('Save a file') && document.querySelectorAll('#ioBox .io-steps li').length === 4; }), 'file format', 'the file format should offer Copy alone, under numbered steps');
+  // every action on the page is a button: nothing that acts is underlined text
+  check(await mk(() => ![...document.querySelectorAll('button')].some(b => b.offsetParent && /underline/.test(getComputedStyle(b).textDecorationLine))), 'buttons', 'an action is drawn as underlined text');
   await shot('11c-format'); await look('the file format');
   await btn('Close');
   await mk(() => { localStorage.removeItem('filmroom.made'); localStorage.removeItem('filmroom.books'); });
