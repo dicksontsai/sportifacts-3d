@@ -217,6 +217,7 @@ function closeIo(){
   ioBox.hidden = true; ioBack.hidden = true; ioBox.innerHTML = ""; document.documentElement.classList.remove("io-open");
   const f = ioFrom; ioFrom = null;
   if (f && f.isConnected && f.offsetParent && f !== document.body) f.focus({preventScroll:true});
+  heroResume();
 }
 ioBack.addEventListener("click", closeIo);
 function ioShell(title, sub){

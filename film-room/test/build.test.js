@@ -37,3 +37,5 @@ assert.ok(/<section class="screen" id="scrBooks"/.test(html), 'My playbooks is a
 assert.ok(!/<footer/.test(html) && !/Built by/.test(html), 'no footer');
 // a box over the page has a layer behind it that takes the taps
 assert.ok(/id="ioBack"/.test(html) && /aria-modal="true"/.test(html), 'the box over the page is modal');
+// the hub shows a play in action in a stage of its own (the one board sits there while the hub is up)
+assert.ok(/id="heroStage"/.test(html) && /id="heroOpen"/.test(html), 'the hub has the play carousel');

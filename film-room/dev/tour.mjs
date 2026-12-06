@@ -75,6 +75,22 @@ for (const phone of [false, true]) {
     return out;
   }, Object.keys(content).length));
   await shot('1-home');
+  // the play in action on the hub: a carousel on a wide screen (none on a phone); the next play is from another sport, and it opens the full play
+  {
+    const seen = () => page.evaluate(() => ({ shown: !!document.querySelector('#hero').offsetParent, inStage: !!document.querySelector('#heroStage #board'), title: document.querySelector('#heroTitle').textContent, sport: document.querySelector('#heroSport').textContent, drawn: document.querySelectorAll('#heroStage #svg .tok').length }));
+    const hero = await seen();
+    if (phone) { if (hero.shown || hero.inStage) note('home', ['the play carousel shows on a phone']); }
+    else if (!hero.shown || !hero.inStage || !hero.title || !hero.drawn) note('home', ['no play in action on the hub']);
+    else {
+      await page.click('#heroNext'); await settle();
+      const next = await seen();
+      if (next.sport === hero.sport) note('home', ['the next play in the carousel is from the same sport']);
+      await page.click('#heroOpen'); await settle();
+      const on = await page.evaluate(() => ({ screen: window.__filmroom.state.screen, title: document.querySelector('#playTitle').textContent, home: document.querySelector('#board').parentNode.id }));
+      if (on.screen !== 'board' || on.title !== next.title || on.home !== 'boardArea') note('home', [`Open the full play did not put “${next.title}” on its board`]);
+      await page.click('#backBtn'); await settle();
+    }
+  }
   // My playbooks, from the hub: a page of its own, with nothing kept yet, and Back returns to the hub
   await page.locator('#booksBtn').click();
   note('my playbooks', await screenIs('books'));
