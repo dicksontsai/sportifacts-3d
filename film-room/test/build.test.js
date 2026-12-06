@@ -26,4 +26,7 @@ assert.ok(html.length < 2_000_000, `page is ${(html.length / 1024).toFixed(0)} K
 assert.ok(!/mk-link/.test(html), 'no link-style actions');
 // the file format and the text for Claude are copied, never saved: only a play or a playbook is saved as a file
 assert.equal((html.match(/saver\.save\(/g) || []).length, 1, 'one place saves a file');
+// the ribbon offers the viewer's own plays on every screen: create one, open one, the playbooks
+for (const id of ['createBtn', 'openBtn', 'booksBtn']) assert.ok(new RegExp(`<nav class="ribbon-nav"[^]*id="${id}"[^]*</nav>`).test(html), `the ribbon has #${id}`);
+assert.ok(!/Open a file/.test(html), 'a play is opened with "Open a play"');
 console.log(`film room build: ${sourceParts().length} source parts, ${(html.length / 1024).toFixed(0)} KB`);

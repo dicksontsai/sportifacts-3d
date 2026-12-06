@@ -45,7 +45,7 @@ function mkMode(on){
   Maker.on = !!(on && Maker.it);
   $("#tl").classList.toggle("editing", Maker.on);
   $("#aiTip").hidden = !Maker.on || !!lsGet(TIP_KEY, 0); mkTip();
-  $("#saveBtn").hidden = $("#exportBtn").hidden = !state.edit; $("#newBtn").hidden = !state.edit || !canMake(state.sport);
+  $("#saveBtn").hidden = $("#exportBtn").hidden = !state.edit;
   $("#saveBtn").disabled = $("#exportBtn").disabled = !Maker.on;
   $("#saveBtn").classList.toggle("need", Maker.on && !Maker.kept && Maker.dirty);
   { const b = $("#editBtn"); b.textContent = state.edit ? "Done" : "Edit"; b.setAttribute("aria-pressed", String(!!state.edit)); b.disabled = !state.edit && !Maker.it;
@@ -628,7 +628,6 @@ function mkList(sp, list){
   if (cur) { const rm = mkBtn("Remove playbook", "mk-btn sm", () => {
     if (!rm.dataset.sure) { rm.dataset.sure = "1"; rm.textContent = made.length ? `Remove? Its plays move to ${books[0].name}` : "Remove?"; setTimeout(() => { delete rm.dataset.sure; rm.textContent = "Remove playbook"; }, 4000); return; }
     mkSaveNow(); removeBook(sp.key, cur); if (Maker.it && Maker.kept && Maker.it.book === cur) Maker.it.book = ""; state.book[sp.key] = ""; renderLib(); }); foot.append(rm); }
-  { const f = mkBtn("File format", "mk-btn sm", () => openIo("format")); f.classList.add("fmt-here"); foot.append(f); }
   list.append(foot);
   return made.length;
 }

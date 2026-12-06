@@ -292,10 +292,10 @@ for (const phone of [false, true]) {
   await lib('mine');
   await tapOn('.topic-wrap.made .topic-x'); await tapOn('.topic-wrap.made .topic-x');
   check(await mk(() => !document.querySelector('.topic-wrap.made') && window.__filmroomMaker.madeAll().length === 0), 'my plays', 'Remove did not remove the play');
-  await btn('Open a file');
+  await btn('Open a play');
   await type('#ioBox textarea', 'not a play'); await btn('Open it');
   check(await mk(() => { const n = document.querySelector('#ioBox .io-msg'); return n && n.textContent.length > 0; }), 'open', 'text that is not a play was taken without a word');
-  await shot('11-open'); await look('open a file');
+  await shot('11-open'); await look('open a play');
   await type('#ioBox textarea', 'Here it is: ' + code); await btn('Open it');
   await page.waitForTimeout(200);
   check(await mk(() => window.__filmroomMaker.Maker.on && window.__filmroomMaker.Maker.it.title === 'My winger cut' && window.__filmroomMaker.madeAll().length === 1 && document.querySelectorAll('#svg .tok').length === 22), 'open', 'the exported text did not open as the same play, kept under My plays');
@@ -318,10 +318,11 @@ for (const phone of [false, true]) {
   const bookText = await page.inputValue('#ioBox textarea');
   { let bk = null; try { bk = JSON.parse(bookText); } catch (e) {}
     check(!!bk && bk.kind === 'filmroom-playbook' && bk.name === 'Saturday' && bk.plays.map(x => x.title).join('|') === 'Second play|My winger cut', 'playbook', 'Export playbook did not give one text with both plays'); }
-  await btn('File format');
+  // Create a play, in the ribbon: the two ways to make one, and the file format an AI assistant writes from
+  await btn('Close'); await tapOn('#createBtn');
   check(await mk(() => { const t = document.querySelector('#ioBox textarea').value; return /filmroom-play/.test(t) && /filmroom-playbook/.test(t) && /Coordinates/.test(t) && /"steps"/.test(t) && t.length > 2000; }), 'file format', 'the file format is not described');
   // the format is only ever pasted somewhere: it is copied, never saved as a file, and what to do with it is numbered
-  check(await mk(() => { const b = [...document.querySelectorAll('#ioBox button')].map(x => x.textContent); return b.includes('Copy') && !b.includes('Save a file') && document.querySelectorAll('#ioBox .io-steps li').length === 4; }), 'file format', 'the file format should offer Copy alone, under numbered steps');
+  check(await mk(() => { const b = [...document.querySelectorAll('#ioBox button')].map(x => x.textContent); return b.includes('Copy') && !b.includes('Save a file') && document.querySelectorAll('#ioBox .io-steps li').length === 3 && b.some(x => /^New \w+ play$/.test(x)); }), 'create a play', 'Create a play should offer a new play to draw, and the file format with Copy alone under numbered steps');
   // every action on the page is a button: nothing that acts is underlined text
   check(await mk(() => ![...document.querySelectorAll('button')].some(b => b.offsetParent && /underline/.test(getComputedStyle(b).textDecorationLine))), 'buttons', 'an action is drawn as underlined text');
   await shot('11c-format'); await look('the file format');
@@ -329,7 +330,7 @@ for (const phone of [false, true]) {
   await mk(() => { localStorage.removeItem('filmroom.made'); localStorage.removeItem('filmroom.books'); });
   await lib('lessons'); await lib('mine');
   check(await mk(() => !document.querySelector('.topic-wrap.made')), 'playbook', 'the playbook did not empty');
-  await btn('Open a file'); await type('#ioBox textarea', 'Sure, here you go:\n```json\n' + bookText + '\n```'); await btn('Open it'); await page.waitForTimeout(300);
+  await btn('Open a play'); await type('#ioBox textarea', 'Sure, here you go:\n```json\n' + bookText + '\n```'); await btn('Open it'); await page.waitForTimeout(300);
   check(await mk(() => document.querySelector('#bookPick').selectedOptions[0].textContent === 'Saturday' && [...document.querySelectorAll('#mineList .topic b')].map(x => x.textContent).join('|') === 'Second play|My winger cut' && window.__filmroomMaker.madeAll().length === 2), 'playbook', 'the playbook did not open again from its text, in order, under its name');
 
   // 11. up to the hub

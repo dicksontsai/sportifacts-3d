@@ -1,7 +1,16 @@
-/* ================= The ribbon's two doors to the viewer's own plays ================= */
-/* On every screen the ribbon offers "Open a play" (a file or pasted text; the play says which sport it is, so it opens on that
-   sport's board from anywhere) and "My playbooks" (every playbook the viewer keeps, sport by sport, with the plays in each).
-   Both use the one box over the page. A play opened from either lands on its sport's board, so Back still goes up to the hub. */
+/* ================= The ribbon's three doors to the viewer's own plays ================= */
+/* On every screen the ribbon offers "Create a play" (draw one, or have an AI assistant write one from the file format), "Open a
+   play" (a file or pasted text; the play says which sport it is, so it opens on that sport's board from anywhere) and "My
+   playbooks" (every playbook the viewer keeps, sport by sport, with the plays in each). All three use the one box over the
+   page. A play made or opened from any of them lands on its sport's board, so Back still goes up to the hub. */
+
+/* a new play is started in a sport, from the hub or from another sport's board */
+function createIn(sportKey){
+  if (!canMake(sportKey)) return;
+  mkSaveNow(); closeIo();
+  if (state.screen !== "board" || state.sport !== sportKey) pickSport(sportKey);
+  newPlay();
+}
 
 /* one of the viewer's plays goes on its sport's board, from the hub or from another sport, with its playbook beside it */
 function goToMade(m){
@@ -11,10 +20,8 @@ function goToMade(m){
   renderCrumbs(); setLib("mine"); autoPlay();
   if (innerWidth < 900) $(".film").scrollIntoView({behavior: reduceMotion ? "auto" : "smooth", block:"start"});
 }
-/* a playbook is opened: its first play goes on the board; an empty one opens the sport with that playbook picked */
+/* an empty playbook is opened: its sport's board, with that playbook picked beside it */
 function goToBook(sportKey, id){
-  const first = bookPlays(sportKey, id)[0];
-  if (first) { goToMade(first); return; }
   mkSaveNow(); closeIo();
   if (state.screen !== "board" || state.sport !== sportKey) pickSport(sportKey);
   state.book[sportKey] = id; setLib("mine");
@@ -34,16 +41,16 @@ function openBooks(){
   const h = ioShell("My playbooks", all.length ? "The plays you saved or opened, kept in this browser. Pick one to put it on its board." : "");
   const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
   if (!all.length) ioBox.appendChild(el("p", "pb-none", onBoard
-    ? "Nothing here yet. Press Edit on any play and then Save to keep your own version, start a new play, or open a play someone sent you."
-    : "Nothing here yet. Pick a sport, press Edit on any play and then Save to keep your own version, or open a play someone sent you."));
+    ? "Nothing here yet. Create a play, open one someone sent you, or press Edit on the play on the board and then Save to keep your own version."
+    : "Nothing here yet. Create a play, open one someone sent you, or pick a sport, press Edit on any play and then Save to keep your own version."));
   all.forEach(({sp, books}) => {
     const sec = el("section", "pb-sport"); sec.dataset.sport = sp.key;
     sec.appendChild(el("h3", "", sp.name));
     books.forEach(({b, plays}) => {
       const head = el("div", "pb-book"); head.dataset.book = b.id;
-      const name = mkBtn(b.name, "pb-name", () => goToBook(sp.key, b.id)); name.title = "Open this playbook";
-      head.append(name, el("small", "", plays.length === 1 ? "1 play" : `${plays.length} plays`)); sec.appendChild(head);
-      if (!plays.length) { sec.appendChild(el("p", "note", "No plays in this playbook yet.")); return; }
+      head.append(el("b", "pb-name", b.name), el("small", "", plays.length === 1 ? "1 play" : plays.length ? `${plays.length} plays` : "No plays yet")); sec.appendChild(head);
+      /* a playbook with plays is opened by picking one of them; an empty one has its own way in */
+      if (!plays.length) { const go = mkBtn("Open", "mk-btn sm", () => goToBook(sp.key, b.id)); go.setAttribute("aria-label", `Open “${b.name}”`); head.appendChild(go); return; }
       const grid = el("div", "pb-plays");
       plays.forEach(m => {
         const row = topicRow(m.title || "Untitled play", m.desc || "", () => goToMade(m));
@@ -58,10 +65,10 @@ function openBooks(){
     ioBox.appendChild(sec);
   });
   const foot = el("div", "mk-row pb-foot");
-  if (onBoard) foot.appendChild(mkBtn(`New ${SPORT[state.sport].name.toLowerCase()} play`, "mk-btn", newPlay));
-  foot.appendChild(mkBtn("Open a play", "mk-btn", () => openIo("open")));
+  foot.append(mkBtn("Create a play", "mk-btn", () => openIo("format")), mkBtn("Open a play", "mk-btn", () => openIo("open")));
   ioBox.appendChild(foot);
   h.focus({preventScroll:true});
 }
+$("#createBtn").addEventListener("click", () => { if (!ioBox.hidden && ioBox.dataset.mode === "format") closeIo(); else openIo("format"); });
 $("#openBtn").addEventListener("click", () => openIo("open"));
 $("#booksBtn").addEventListener("click", openBooks);

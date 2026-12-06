@@ -281,7 +281,6 @@ function openIo(mode, what){
       ioBox.appendChild(pickRow); }
     if (what === "play") ioTake(lessonCode(it), fileName(it.title, "play") + ".json", "The play as text");
     else ioTake(bookCode(sp.key, book.name, plays), fileName(book.name, "playbook") + "-playbook.json", "The playbook as text");
-    const more = document.createElement("div"); more.className = "mk-row"; more.appendChild(mkBtn("File format", "mk-btn sm", () => openIo("format"))); ioBox.appendChild(more);
     h.focus({preventScroll:true});
   } else if (mode === "ask") {
     /* the play and its file format as one text to paste into a chat with Claude. The page talks to no AI itself. */
@@ -302,27 +301,35 @@ function openIo(mode, what){
     t.box.rows = 8; ioBox.appendChild(t.box);
     h.focus({preventScroll:true});
   } else if (mode === "format") {
-    /* the file, described: for a person, or for an AI assistant asked to write plays. The shape is the same for every
-       sport; the field's coordinates, the line-ups and the example are the chosen sport's. */
-    const k = SPORT[what] ? what : state.sport && SPORT[state.sport] ? state.sport : SPORTS[0].key;
-    const h = ioShell("File format", "A play is one JSON object. Any AI assistant can write one from the description below:");
-    const t = ioTake(formatText(k, formatExample(k)), "", "The file format", {copyOnly:true});
-    const pick = mkSelect(SPORTS.map(s => [s.key, s.name]), k, v => openIo("format", v)); pick.querySelector("select").setAttribute("aria-label", "The sport the description is written for");
+    /* Create a play. Two ways, for the sport picked at the top: draw it on the board, starting from the usual line-ups; or
+       have an AI assistant write it from the file format, a description of a play as one JSON object. The shape is the same
+       for every sport; the field's coordinates, the line-ups and the example are the chosen sport's. */
+    const k = SPORT[what] ? what : state.sport && SPORT[state.sport] ? state.sport : SPORTS[0].key, low = SPORT[k].name.toLowerCase();
+    const h = ioShell("Create a play", "");
+    const part = text => { const e = document.createElement("h3"); e.className = "io-part"; e.textContent = text; ioBox.appendChild(e); };
+    const pick = mkSelect(SPORTS.map(s => [s.key, s.name]), k, v => openIo("format", v)); pick.querySelector("select").id = "createSport";
+    const sport = document.createElement("label"); sport.className = "mk-row io-pick"; sport.append("Sport", pick); ioBox.appendChild(sport);
+    if (canMake(k)) {
+      part("Draw it yourself");
+      const draw = document.createElement("div"); draw.className = "io-step"; const say = document.createElement("span"); say.textContent = "Start from the usual line-ups, drag the players and add steps.";
+      draw.append(say, mkBtn(`New ${low} play`, "mk-go", () => createIn(k))); ioBox.appendChild(draw);
+      part("Or have an AI assistant write it");
+    }
+    const t = ioTake(formatText(k, formatExample(k)), "", "The file format", {copyOnly:true}); t.copy.className = "mk-btn sm";
     ioSteps([
-      ["Pick the sport.", pick],
-      ["Copy the description.", t.copy, ioSaid()],
-      ["Paste it into an AI assistant and ask for a play or a whole playbook."],
+      ["Copy the file format below. It describes a play as one JSON object.", t.copy, ioSaid()],
+      [`Paste it into an AI assistant and describe the ${low} play, or the whole playbook, you want.`],
       ["Bring back what it writes.", mkBtn("Open a play", "mk-btn sm", () => openIo("open"))]]);
-    t.box.rows = 12; ioBox.appendChild(t.box);
+    t.box.rows = 9; ioBox.appendChild(t.box);
     h.focus({preventScroll:true});
   } else {
-    const h = ioShell("Open a play", "Choose a play or a playbook file, or paste its text. It can come from Export here, or be written by hand or by an AI assistant from the file format.");
+    const h = ioShell("Open a play", "Choose a play or a playbook file, or paste its text. It can come from Export here, or be written by an AI assistant from the file format under Create a play.");
     const row = document.createElement("div"); row.className = "mk-row";
     const file = document.createElement("input"); file.type = "file"; file.accept = ".json,.txt,application/json,text/plain"; file.setAttribute("aria-label", "A play or playbook file");
     const box = document.createElement("textarea"); box.rows = 3; box.placeholder = "Or paste a play's or a playbook's text here"; box.setAttribute("aria-label", "A play or a playbook as text");
     const take = text => {
       const r = readFile(text);
-      if (!r) { ioNote("That does not read as a Film Room play or playbook. The file format says what one holds."); return; }
+      if (!r) { ioNote("That does not read as a Film Room play or playbook. Create a play has the file format, which says what one holds."); return; }
       const k = r.plays[0].sport, plays = r.plays.filter(m => m.sport === k);
       let said = "";
       if (r.name || plays.length > 1) {
@@ -345,7 +352,7 @@ function openIo(mode, what){
     file.addEventListener("change", () => { const f = file.files && file.files[0]; if (!f) return; if (f.size > 3000000) { ioNote("That file is too big to be a playbook."); return; }
       const rd = new FileReader(); rd.onload = () => take(String(rd.result || "")); rd.onerror = () => ioNote("That file could not be read."); rd.readAsText(f); });
     row.append(file); ioBox.append(row, box);
-    const go = document.createElement("div"); go.className = "mk-row"; go.append(mkBtn("Open it", "mk-go", () => take(box.value)), mkBtn("File format", "mk-btn sm", () => openIo("format"))); ioBox.appendChild(go);
+    const go = document.createElement("div"); go.className = "mk-row"; go.append(mkBtn("Open it", "mk-go", () => take(box.value))); ioBox.appendChild(go);
     h.focus({preventScroll:true});
   }
 }
@@ -391,8 +398,6 @@ $("#saveBtn").addEventListener("click", () => {
   if (!Maker.on) return;
   if (!Maker.kept || !Maker.it.title) nameBox(); else { saveNow(); }
 });
-$("#newBtn").addEventListener("click", () => { if (state.screen === "board" && canMake(state.sport)) newPlay(); });
 $("#aiTipHow").addEventListener("click", () => openIo("ask", "again"));
 $("#aiTipNo").addEventListener("click", () => { lsSet(TIP_KEY, 1); $("#aiTip").hidden = true; });
-$("#fmtBtn").addEventListener("click", () => { if (!ioBox.hidden && ioBox.dataset.mode === "format") closeIo(); else openIo("format"); });
-document.addEventListener("keydown", e => { if (e.key === "Escape" && !ioBox.hidden) { const m = ioBox.dataset.mode; closeIo(); if (ioFrom && ioFrom.isConnected && ioFrom.offsetParent && ioFrom !== document.body) { ioFrom.focus(); return; } const b = m === "format" && $("#fmtBtn").offsetParent ? $("#fmtBtn") : m === "open" || m === "book" || m === "format" ? $("#mineList .mk-btn") : m === "name" ? $("#saveBtn") : $("#exportBtn"); if (b && b.offsetParent) b.focus(); } });
+document.addEventListener("keydown", e => { if (e.key === "Escape" && !ioBox.hidden) { const m = ioBox.dataset.mode; closeIo(); if (ioFrom && ioFrom.isConnected && ioFrom.offsetParent && ioFrom !== document.body) { ioFrom.focus(); return; } const b = m === "format" ? $("#createBtn") : m === "books" ? $("#booksBtn") : m === "open" || m === "book" ? $("#mineList .mk-btn") : m === "name" ? $("#saveBtn") : $("#exportBtn"); if (b && b.offsetParent) b.focus(); } });
