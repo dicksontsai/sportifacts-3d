@@ -34,7 +34,10 @@ function heroDraw(){
     const it = Hero.list[Hero.at]; if (!it) return;
     let b = null; try { b = buildBoard(atLevel(it.tp.lesson.board, levelOf(SPORT[it.k], it.tp)), it.k); } catch (e) { b = null; }
     if (b && b.players.length && b.steps.length) {
-      renderVisual(b);
+      /* (drawing the next play first stops the clock, which still stands at the end of the last one: that is not a play
+         that has run out, so it must not set the turn to the play after) */
+      Hero.drawing = true; try { renderVisual(b); } finally { Hero.drawing = false; }
+      clearTimeout(Hero.timer); Hero.timer = 0;
       $("#heroSport").textContent = SPORT[it.k].name; $("#heroTitle").textContent = it.tp.title;
       $("#heroOpen").setAttribute("aria-label", `Open the full play: ${it.tp.title}, ${SPORT[it.k].name}`);
       $("#heroPrev").disabled = Hero.at <= 0;
@@ -78,11 +81,11 @@ function heroStop(){
 function heroResume(){ if (Hero.on && V && !reduceMotion && !clock.running && clock.t < V.total - 0.01 && !Hero.held) clock.play(); }
 function heroOpen(){ const it = Hero.list[Hero.at]; if (Hero.on && it) pickSport(it.k, it.tp); }
 clock.on(() => {
-  if (!Hero.on || !V) return;
+  if (!Hero.on || !V || Hero.drawing) return;
   heroSay();
   /* a play that has run to its end makes way for the next one, unless the viewer has paused the carousel */
   if (!clock.running && !reduceMotion && !Hero.timer && !Hero.held && V.total && clock.t >= V.total - 0.01) {
-    const turn = () => { Hero.timer = 0; if (!Hero.on || Hero.held) return; if (!ioBox.hidden || document.hidden) { Hero.timer = setTimeout(turn, 1000); return; } heroGo(1); };
+    const at = Hero.at, turn = () => { Hero.timer = 0; if (!Hero.on || Hero.held || Hero.at !== at || !V || clock.running || clock.t < V.total - 0.01) return; if (!ioBox.hidden || document.hidden) { Hero.timer = setTimeout(turn, 1000); return; } heroGo(1); };
     Hero.timer = setTimeout(turn, 1600);
   }
 });

@@ -85,9 +85,21 @@ for (const phone of [false, true]) {
       await page.click('#heroNext'); await settle();
       const next = await seen();
       if (next.sport === hero.sport) note('home', ['the next play in the carousel is from the same sport']);
+      // left alone, the carousel moves on only when a play has run to its end (two turns: the fault was on every other one)
+      const early = await page.evaluate(() => new Promise(done => {
+        const out = []; let title = document.querySelector('#heroTitle').textContent, last = 0, total = window.__filmroom.visual().total, turns = 0;
+        const iv = setInterval(() => {
+          const t = document.querySelector('#heroTitle').textContent;
+          if (t !== title) { if (last < total - 0.3) out.push(`the carousel left “${title}” at ${last.toFixed(1)} of ${total.toFixed(1)} s`); title = t; total = window.__filmroom.visual().total; if (++turns >= 2) { clearInterval(iv); done(out); } }
+          last = window.__filmroom.clock.t;
+        }, 50);
+        setTimeout(() => { clearInterval(iv); done(out.concat(turns ? [] : ['the carousel did not move on by itself'])); }, 60000);
+      }));
+      if (early.length) note('home', early);
+      const cur = await seen();
       await page.click('#heroOpen'); await settle();
       const on = await page.evaluate(() => ({ screen: window.__filmroom.state.screen, title: document.querySelector('#playTitle').textContent, home: document.querySelector('#board').parentNode.id }));
-      if (on.screen !== 'board' || on.title !== next.title || on.home !== 'boardArea') note('home', [`Open the full play did not put “${next.title}” on its board`]);
+      if (on.screen !== 'board' || on.title !== cur.title || on.home !== 'boardArea') note('home', [`Open the full play did not put “${cur.title}” on its board`]);
       await page.click('#backBtn'); await settle();
     }
   }
