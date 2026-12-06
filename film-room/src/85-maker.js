@@ -36,12 +36,15 @@ function openMaker(entry, kept){
   $("#mkSaved").textContent = "";
   mkRender(); mkPaint();
 }
+/* a play with nothing drawn yet (a new play: the line-ups and no steps). Claude is asked to create it, not to change it. */
+const mkEmpty = it => !!it && !(it.board.steps || []).length;
+function mkTip(){ $("#aiTipSay").textContent = mkEmpty(Maker.it) ? "ask Claude to create the play for you, then open what it writes." : "ask Claude to change this play for you, then open what it writes."; }
 /* on: the play on the board can be changed, so the tools and handles are out. A play that can be changed is still only
    watched until the viewer presses Edit (state.edit): then Maker.it is on the board and Maker.on is false. */
 function mkMode(on){
   Maker.on = !!(on && Maker.it);
   $("#tl").classList.toggle("editing", Maker.on);
-  $("#aiTip").hidden = !Maker.on || !!lsGet(TIP_KEY, 0);
+  $("#aiTip").hidden = !Maker.on || !!lsGet(TIP_KEY, 0); mkTip();
   $("#saveBtn").hidden = $("#exportBtn").hidden = !state.edit; $("#newBtn").hidden = !state.edit || !canMake(state.sport);
   $("#saveBtn").disabled = $("#exportBtn").disabled = !Maker.on;
   $("#saveBtn").classList.toggle("need", Maker.on && !Maker.kept && Maker.dirty);
@@ -84,7 +87,7 @@ function mkLost(entry){
   const bar = $("#lostBar"); bar.innerHTML = ""; bar.hidden = !entry; if (!entry) return;
   const p = document.createElement("p"); p.textContent = `Your changes to “${entry.title || "Untitled play"}” were not saved.`;
   const keep = mkBtn("Keep them in my playbook", "mk-go", () => { entry.id = newId(); entry.at = Date.now(); entry.book = curBook(entry.sport); const ok = saveMade(entry); mkLost(null); mkNote(ok ? "Kept in your playbook" : "This browser would not save it"); setLib(state.lib); });
-  bar.append(p, keep, mkBtn("Discard", "mk-link", () => mkLost(null)));
+  bar.append(p, keep, mkBtn("Discard", "mk-btn", () => mkLost(null)));
 }
 /* a short word beside Save, where the eye is when it is pressed */
 function mkNote(text){
@@ -145,6 +148,7 @@ function mkTime(){
 }
 function mkRender(){
   const it = Maker.it, keep = boardEl.scrollLeft, again = Maker.drawn;
+  mkTip();
   const b = buildBoard({...it.board, title: it.title || "Your play", lines: linesFor(it.level)}, it.sport);
   if (Maker.step > b.steps.length) Maker.step = b.steps.length;
   /* (a fresh drawing starts its clock at zero: the listener below must not read that as the viewer scrubbing back to the start) */
@@ -619,12 +623,12 @@ function mkList(sp, list){
   });
   /* what can be done with the playbook as a whole */
   const foot = document.createElement("div"); foot.className = "mk-listtop book-foot";
-  if (made.length) foot.append(mkBtn("Export playbook", "mk-link", () => openIo("export", "book")));
-  foot.append(mkBtn("Rename", "mk-link", () => askName({mode:"book", title:"Rename this playbook", label:"The playbook's name", value:book.name, go:"Rename", done:name => { saveBook(sp.key, cur, name); setLib("mine"); }})));
-  if (cur) { const rm = mkBtn("Remove playbook", "mk-link", () => {
+  if (made.length) foot.append(mkBtn("Export playbook", "mk-btn sm", () => openIo("export", "book")));
+  foot.append(mkBtn("Rename", "mk-btn sm", () => askName({mode:"book", title:"Rename this playbook", label:"The playbook's name", value:book.name, go:"Rename", done:name => { saveBook(sp.key, cur, name); setLib("mine"); }})));
+  if (cur) { const rm = mkBtn("Remove playbook", "mk-btn sm", () => {
     if (!rm.dataset.sure) { rm.dataset.sure = "1"; rm.textContent = made.length ? `Remove? Its plays move to ${books[0].name}` : "Remove?"; setTimeout(() => { delete rm.dataset.sure; rm.textContent = "Remove playbook"; }, 4000); return; }
     mkSaveNow(); removeBook(sp.key, cur); if (Maker.it && Maker.kept && Maker.it.book === cur) Maker.it.book = ""; state.book[sp.key] = ""; renderLib(); }); foot.append(rm); }
-  { const f = mkBtn("The file format", "mk-link", () => openIo("format")); f.classList.add("fmt-here"); foot.append(f); }
+  { const f = mkBtn("File format", "mk-btn sm", () => openIo("format")); f.classList.add("fmt-here"); foot.append(f); }
   list.append(foot);
   return made.length;
 }
