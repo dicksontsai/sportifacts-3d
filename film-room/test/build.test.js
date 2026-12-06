@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import { buildPage, scriptBody, loadContent, sourceParts } from '../build.mjs';
 
 const content = loadContent();
-assert.equal(Object.keys(content).length, 7, 'seven team sports of preset plays');
+assert.equal(Object.keys(content).length, 11, 'eleven team sports of preset plays');
 assert.ok(!/claude\.ai\/artifact/.test(buildPage()), 'the page links to no other page of ours');
 for (const [sport, c] of Object.entries(content)) {
   const all = Object.values(c.topics || {}).flat();

@@ -195,6 +195,10 @@ function renderField(b){
     else if (b.sport === "track") el("rect",{x:-R*0.75, y:-R*0.2, width:R*1.5, height:R*0.4, rx:R*0.12, fill:"#F2C230", stroke:"#3B2A10", "stroke-width":F.lw*0.35}, ballEl);
     else if (b.sport === "tennis") el("circle",{r:R*0.42, fill:"#D7F04A", stroke:"#3B4A0A", "stroke-width":F.lw*0.4}, ballEl);
     else if (b.sport === "golf") el("circle",{r:R*0.42, fill:"#FFFFFF", stroke:"#111", "stroke-width":F.lw*0.35}, ballEl);
+    else if (b.sport === "ultimate") { el("circle",{r:R*0.62, fill:"#FFFFFF", stroke:"#1B2A22", "stroke-width":F.lw*0.4}, ballEl); el("circle",{r:R*0.36, fill:"none", stroke:"#1B2A22", "stroke-opacity":0.45, "stroke-width":F.lw*0.25}, ballEl); }
+    else if (b.sport === "lacrosse") el("circle",{r:R*0.42, fill:"#F5D547", stroke:"#3B2A10", "stroke-width":F.lw*0.4}, ballEl);
+    else if (b.sport === "handball") { el("circle",{r:R*0.52, fill:"#F6E7B4", stroke:"#3B2A10", "stroke-width":F.lw*0.45}, ballEl); el("path",{d:`M${-R*0.52},0 Q0,${-R*0.3} ${R*0.52},0`, fill:"none", stroke:"#3B2A10", "stroke-width":F.lw*0.3}, ballEl); }
+    else if (b.sport === "cricket") { el("circle",{r:R*0.45, fill:"#B3261E", stroke:"#3A0B08", "stroke-width":F.lw*0.4}, ballEl); el("line",{x1:0, y1:-R*0.45, x2:0, y2:R*0.45, stroke:"#F6E7B4", "stroke-width":F.lw*0.3}, ballEl); }
     else { el("circle",{r:R*0.55, fill:"#FFFFFF", stroke:"#111", "stroke-width":F.lw*0.45}, ballEl); el("circle",{r:R*0.2, fill: b.sport === "volleyball" ? "#2C6CA8" : b.sport === "baseball" ? "#C8312B" : "#111"}, ballEl); }
   }
   return {kind:"field", b, steps:b.steps, ...timeline(b.steps), frame:frameField, tagFlash:flashPlayer, legend:fieldLegend};
@@ -440,9 +444,18 @@ const NAMES = {QB:"Quarterback",RB:"Running back",FB:"Fullback",TE:"Tight end",T
   R:"Referee",U:"Umpire",DJ:"Down judge",LJ:"Line judge",SJ:"Side judge",FJ:"Field judge",BJ:"Back judge"};
 const SOC = {GK:"Goalkeeper",LB:"Left back",RB:"Right back",LCB:"Center-back",RCB:"Center-back",CB:"Center-back",DM:"Defensive midfielder",LDM:"Defensive midfielder",RDM:"Defensive midfielder",LCM:"Central midfielder",RCM:"Central midfielder",AM:"Attacking midfielder",LW:"Left winger",RW:"Right winger",ST:"Striker",LS:"Striker",RS:"Striker",LM:"Left midfielder",RM:"Right midfielder",LWB:"Left wing-back",RWB:"Right wing-back"};
 const BB = {"1":"Point guard","2":"Shooting guard","3":"Small forward","4":"Power forward","5":"Center"};
+const LAX = {G:"Goalie",D:"Defender",M:"Midfielder",A:"Attacker"};
+const ULT = {H:"Handler",C:"Cutter",CUP:"Cup",WL:"Left wing",WR:"Right wing",MID:"Mid",DEEP:"Deep"};
+const HB = {GK:"Goalkeeper",LW:"Left wing",RW:"Right wing",LB:"Left back",CB:"Center back",RB:"Right back",PV:"Pivot"};
+const CK = {S:"Striker",NS:"Non-striker",BWL:"Bowler",WK:"Wicketkeeper","1S":"First slip","2S":"Second slip","3S":"Third slip",GLY:"Gully",PT:"Point",CV:"Cover",XC:"Extra cover",MOF:"Mid-off",MON:"Mid-on",MW:"Midwicket",SQ:"Square leg",
+  SFL:"Short fine leg",SLG:"Short leg",SP:"Silly point",LSL:"Leg slip","3M":"Third man",FL:"Fine leg",DSQ:"Deep square leg",DMW:"Deep midwicket",LON:"Long-on",LOF:"Long-off",DCV:"Deep cover",DPT:"Deep point",U1:"Umpire",U2:"Square-leg umpire"};
 function playerName(p){
   if (p.name) return p.name;
   const s = B ? B.sport : "";
+  if (s === "lacrosse") return LAX[p.id.replace(/^b/, "").replace(/\d$/, "")] || p.label;
+  if (s === "ultimate") return /^b[HC]\d$/.test(p.id) ? `Defender on ${p.id.slice(1)}` : (ULT[p.id.replace(/\d$/, "")] || p.label);
+  if (s === "handball") return /^D\d$/.test(p.id) ? "Defender" : p.team === "ref" ? "Referee" : (HB[p.id.replace(/^b/, "")] || p.label);
+  if (s === "cricket") return CK[p.id] || p.label;
   if (s === "soccer") return SOC[p.id.replace(/^b(?=[A-Z])/, "")] || p.label;
   if (s === "basketball") return /^X\d$/.test(p.id) ? `Defender on the ${(BB[p.id.slice(1)]||p.id).toLowerCase()}` : (BB[p.id] || p.label);
   if (s === "football") return NAMES[p.id] || p.label;

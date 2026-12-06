@@ -117,7 +117,7 @@ function lineupText(Fd){
   const fmt = list => list.map(p => `${p.id}(${Math.round(p.x * 10) / 10},${Math.round(p.y * 10) / 10})`).join(" ");
   let s = "Team a line-ups:\n" + Object.entries(Fd.a || {}).map(([k, v]) => `- ${k}: ${fmt(v)}`).join("\n");
   const bNames = Object.keys(Fd.b || {});
-  if (bNames.length) s += "\nTeam b line-ups:\n" + bNames.map(k => `- ${k}: ${Fd.b[k] === "computed" ? "X1 to X5, each set between their player and the hoop" : fmt(Fd.b[k])}`).join("\n");
+  if (bNames.length) s += "\nTeam b line-ups:\n" + bNames.map(k => `- ${k}: ${Fd.b[k] === "computed" ? (Fd.guard ? Fd.guard.text : "X1 to X5, each set between their player and the hoop") : fmt(Fd.b[k])}`).join("\n");
   if (Fd.mirror) s += `\nAny team a line-up name also works for team b, mirrored (x' = ${Fd.mirror[0]} - x, y' = ${Fd.mirror[1]} - y, ids prefixed b).`;
   if (Fd.refs) s += `\nOfficials (set "refs": true): ${fmt(Fd.refs)}`;
   return s;

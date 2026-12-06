@@ -494,7 +494,7 @@ function mkPaintSetup(){
   const extra = [];
   if (Fd.refs) { const on = board.players.some(p => p.team === "ref" && !p.name && Fd.refs.some(r => r.id === p.id)); extra.push(mkBtn(on ? "Take the officials off" : "Add the officials", "mk-btn", () => mkEdit(bd => { setTeam(bd, it.sport, "ref", on ? null : "refs"); Maker.sel = null; }))); }
   if (!Fd.fixedView && !Fd.pool) {
-    const whole = it.sport === "hockey" || it.sport === "baseball";
+    const whole = ["hockey", "baseball", "lacrosse", "ultimate", "handball"].includes(it.sport);
     const pic = [["std", "Usual"], ["fit", "Fit the players"]]; if (whole) pic.push(["all", "Whole field"]);
     extra.push(mkField("Picture", mkChips(pic, !board.view ? "std" : "", v => mkEdit(bd => {
       if (v === "std") { delete bd.view; delete bd.cx; return; }

@@ -61,7 +61,7 @@ assert.ok(boards > 100, `checked ${boards} starter boards`);
 
 // 2. a new lesson starts with something to move, at every level of every sport the maker offers
 const makeable = E.SPORTS.filter(s => E.canMake(s.key));
-assert.deepEqual(plain(makeable.map(s => s.key).sort()), ['baseball', 'basketball', 'football', 'hockey', 'rugby', 'soccer', 'volleyball']);
+assert.deepEqual(plain(makeable.map(s => s.key).sort()), ['baseball', 'basketball', 'cricket', 'football', 'handball', 'hockey', 'lacrosse', 'rugby', 'soccer', 'ultimate', 'volleyball']);
 assert.ok(!E.canMake('track') && !E.canMake('golf') && !E.canMake('c_cricket'), 'no maker for a sport that is not on the hub');
 for (const sp of makeable) for (const level of (content[sp.key].levels || sp.levels)) {
   const seed = E.seedBoard(sp.key, level), b = E.buildBoard({ ...seed, lines: E.linesFor(level) }, sp.key);

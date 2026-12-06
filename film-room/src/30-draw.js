@@ -297,5 +297,93 @@ function drawTrack(g, b){
     }
   });
 }
-const DRAW = {golf:drawGolf, football:drawFootball, soccer:drawSoccer, basketball:drawBasketball, baseball:drawBaseball, hockey:drawHockey, volleyball:drawVolleyball, tennis:drawTennis, rugby:drawRugby, swimming:drawPool, track:drawTrack};
+/* lettering laid on the grass, read from the near sideline */
+function fieldText(g, x, y, text, size, opacity){
+  const [sx,sy] = T(x, y);
+  const t = el("text",{x:sx,y:sy,"font-size":size,fill:"#FFFFFF","fill-opacity":opacity || 0.3,"text-anchor":"middle","dominant-baseline":"central","font-family":"Barlow Condensed, Arial Narrow, sans-serif","font-weight":600,"letter-spacing":size*0.12},g);
+  t.textContent = text; return t;
+}
+/* Field lacrosse, 110 by 60 yards: goals 15 yards in from each end line inside a 9 ft crease, restraining lines 20 yards either side of
+   midfield, the box lines and the wing lines 10 yards in from each sideline */
+function drawLacrosse(g, b){
+  const [y0,y1] = b.view;
+  rectW(g, F.x[0], y0-3, F.x[1], y1+3, {fill:"#22502D"});
+  for (let i = 0; i < 11; i++) rectW(g, 0, i*10, 60, i*10+10, {fill: i % 2 ? "#2C6A3B" : "#2F7040"});
+  const L = {fill:"none", stroke:"#FFFFFF", "stroke-opacity":0.88, "stroke-width":0.2};
+  rectW(g, 0, 0, 60, 110, L);
+  line(g, 0, 55, 60, 55, {...L, "stroke-width":0.32});
+  [35,75].forEach(y => line(g, 0, y, 60, y, L));
+  [[0,35],[75,110]].forEach(([a,c]) => [10,50].forEach(x => line(g, x, a, x, c, L)));
+  [10,50].forEach(x => line(g, x, 45, x, 65, L));
+  line(g, 29.2, 54.2, 30.8, 55.8, L); line(g, 29.2, 55.8, 30.8, 54.2, L);
+  /* the substitution area, on the bench side */
+  [50,60].forEach(y => line(g, -1.6, y, 0, y, L));
+  [[15,-1],[95,1]].forEach(([gy,d]) => {
+    circ(g, 30, gy, 3, {fill:"rgba(255,255,255,.10)", stroke:"#FFFFFF", "stroke-opacity":0.88, "stroke-width":0.18});
+    pathW(g, [[29,gy],[30,gy+d*2.3],[31,gy]], {fill:"rgba(255,255,255,.2)", stroke:"#F5F2E7", "stroke-width":0.12, "stroke-linejoin":"round"});
+    line(g, 29, gy, 31, gy, {stroke:"#F28C28", "stroke-width":0.34, "stroke-linecap":"round"});
+  });
+}
+/* Ultimate, 110 by 40 yards: a 70-yard playing field, a 20-yard end zone at each end, and a brick mark 20 yards out from each goal line */
+function drawUltimate(g, b){
+  const [y0,y1] = b.view;
+  rectW(g, F.x[0], y0-3, F.x[1], y1+3, {fill:"#22502D"});
+  for (let i = 0; i < 7; i++) rectW(g, 0, 20+i*10, 40, 30+i*10, {fill: i % 2 ? "#2C6A3B" : "#2F7040"});
+  [[0,20],[90,110]].forEach(([a,c]) => { rectW(g, 0, a, 40, c, {fill:"#256B4E"}); fieldText(g, 20, (a+c)/2, "END ZONE", 3.4, 0.28); });
+  const L = {fill:"none", stroke:"#FFFFFF", "stroke-opacity":0.88, "stroke-width":0.2};
+  rectW(g, 0, 0, 40, 110, L);
+  [20,90].forEach(y => line(g, 0, y, 40, y, {...L, "stroke-width":0.32}));
+  [40,70].forEach(y => { line(g, 19.3, y-0.7, 20.7, y+0.7, L); line(g, 19.3, y+0.7, 20.7, y-0.7, L); });
+}
+/* Team handball, 40 by 20 m. The goal-area line is 6 m from the goal: a 3 m straight piece and a quarter circle about each post.
+   The free-throw line is the same shape at 9 m, dashed, and stops at the sidelines. */
+function drawHandball(g, b){
+  const [y0,y1] = b.view;
+  rectW(g, F.x[0], y0-2, F.x[1], y1+2, {fill:"#343C44"});
+  rectW(g, 0, 0, 20, 40, {fill:"#2F7D8C"});
+  const L = {fill:"none", stroke:"#FFFFFF", "stroke-opacity":0.92, "stroke-width":0.09};
+  const area = (gy, d, R) => { const pts = [], n = 30;
+    for (let i = 0; i <= n; i++) { const a = Math.PI - Math.PI/2*i/n; pts.push([8.5 + R*Math.cos(a), gy + d*R*Math.sin(a)]); }
+    for (let i = 0; i <= n; i++) { const a = Math.PI/2 - Math.PI/2*i/n; pts.push([11.5 + R*Math.cos(a), gy + d*R*Math.sin(a)]); }
+    return pts; };
+  [[0,1],[40,-1]].forEach(([gy,d]) => {
+    const six = area(gy, d, 6);
+    pathW(g, [...six, six[0]], {fill:"#22596B"});
+    pathW(g, six, L);
+    pathW(g, area(gy, d, 9).filter(p => p[0] >= 0 && p[0] <= 20), {...L, "stroke-dasharray":"0.5 0.42"});
+    line(g, 9.5, gy+d*7, 10.5, gy+d*7, L);
+    line(g, 9.85, gy+d*4, 10.15, gy+d*4, L);
+    rectW(g, 8.5, gy, 11.5, gy-d*1, {fill:"rgba(255,255,255,.16)", stroke:"#F5F2E7", "stroke-width":0.08});
+    line(g, 8.5, gy, 11.5, gy, {stroke:"#E0403A", "stroke-width":0.18});
+  });
+  rectW(g, 0, 0, 20, 40, L); line(g, 0, 20, 20, 20, L);
+  /* substitution lines, 4.5 m either side of the center line */
+  [15.5,24.5].forEach(y => line(g, -0.2, y, 0.2, y, L));
+}
+/* Cricket: the ground, the 30-yard circle (a half circle about each middle stump, joined by straight lines) and the pitch with its creases.
+   Lines are sized to the picture, which may be the whole ground or just the pitch. */
+function drawCricket(g, b){
+  const [y0,y1] = b.view, [x0,x1] = b.xr, R = b.r || F.r, pad = (y1-y0)*0.1;
+  rectW(g, x0-pad, y0-pad, x1+pad, y1+pad, {fill:"#1C4426"});
+  const oval = (rx, ry) => { const pts = []; for (let i = 0; i <= 72; i++) { const a = i/72*2*Math.PI; pts.push([rx*Math.cos(a), ry*Math.sin(a)]); } return pts; };
+  pathW(g, oval(66, 72), {fill:"#2F7040"});
+  [[55,60],[44,48],[33,36],[22,24]].forEach(([rx,ry], i) => pathW(g, oval(rx, ry), {fill: i % 2 ? "#2F7040" : "#2C6A3B"}));
+  pathW(g, oval(66, 72), {fill:"none", stroke:"#FFFFFF", "stroke-opacity":0.92, "stroke-width":Math.max(0.1, R*0.16)});
+  const ring = [];
+  for (let i = 0; i <= 36; i++) { const a = i/36*Math.PI; ring.push([27.43*Math.cos(a), 10.06 + 27.43*Math.sin(a)]); }
+  for (let i = 0; i <= 36; i++) { const a = Math.PI + i/36*Math.PI; ring.push([27.43*Math.cos(a), -10.06 + 27.43*Math.sin(a)]); }
+  ring.push(ring[0]);
+  pathW(g, ring, {fill:"none", stroke:"#FFFFFF", "stroke-opacity":0.75, "stroke-width":Math.max(0.07, R*0.1), "stroke-dasharray":`${r2(R*0.45)} ${r2(R*0.55)}`});
+  rectW(g, -8, -13.5, 8, 13.5, {fill:"#3B8049"});
+  rectW(g, -1.525, -11.28, 1.525, 11.28, {fill:"#CBB582"});
+  const W = {stroke:"#FFFFFF", "stroke-opacity":0.95, "stroke-width":clamp(R*0.09, 0.04, 0.14)};
+  [1,-1].forEach(d => {
+    line(g, -1.32, d*10.06, 1.32, d*10.06, W);
+    line(g, -1.83, d*8.84, 1.83, d*8.84, W);
+    [-1.32,1.32].forEach(x => line(g, x, d*8.84, x, d*11.28, W));
+    const s = clamp(R*0.22, 0.12, 0.3);
+    rectW(g, -s, d*10.06 - s*0.45, s, d*10.06 + s*0.45, {fill:"#F6E7B4", stroke:"#4A3A18", "stroke-width":s*0.16});
+  });
+}
+const DRAW = {golf:drawGolf, football:drawFootball, soccer:drawSoccer, basketball:drawBasketball, baseball:drawBaseball, hockey:drawHockey, volleyball:drawVolleyball, tennis:drawTennis, rugby:drawRugby, swimming:drawPool, track:drawTrack, lacrosse:drawLacrosse, ultimate:drawUltimate, handball:drawHandball, cricket:drawCricket};
 

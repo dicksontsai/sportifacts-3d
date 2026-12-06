@@ -235,15 +235,117 @@ FIELDS.track = {
   coords:"A 400 m track seen from above. The home straight is at the bottom; runners go anticlockwise, left to right along the home straight into the finish line at its right end. Write every position in TRACK coordinates: x = metres run along lane 1 from the finish line (0 finish, 0-115.6 the first bend, 115.6-200 the back straight, 200 the 200 m start where the second bend begins, 200-315.6 the second bend, 315.6-400 the home straight; negative = before the finish on the home straight, -100 the 100 m start, -110 the 110 m hurdles start, down to -130 in the chute). x may go past 400 for later laps. y = lane: 1 to 8 is the middle of each lane, 0.5 the inside kerb, 8.5 the outside edge, below 0.5 the infield, 9 to 11 outside the track where officials stand. A runner in lane 6 at x 50 is level with lane 1's x 50. Paths are bent around the curves for you, so a path [[0,1],[400,1]] runs one lap. Lane starts as track x for lanes 1 to 8 (staggered, so each lane runs the same distance): 200 m 200, 203.4, 206.9, 210.2, 213.3, 216.2, 219.0, 221.6; 400 m 0, 6.8, 13.8, 20.4, 26.6, 32.4, 37.9, 43.1; 800 m 0, 3.4, 6.9, 10.3, 13.4, 16.4, 19.2, 21.9; 4x400 leg 1 0, 10.3, 20.8, 30.7, 40.0, 48.8, 57.1, 65.0. Presets for team a: start100, start200, start400, start800, start4x400 (ids L1-L8, labelled 1-8). \"span\": [xFrom, xTo] zooms to that stretch of track (default: everyone on the board); [-20, 420] shows the whole track. \"marks\": a list of lines to draw: \"stagger200\", \"stagger400\", \"stagger800\", \"stagger4x400\", \"zones4x100\" (30 m exchange zones), \"zones4x400\", \"break\" (the 800 m and 4x400 break line), \"hurdles110\", \"hurdles100\", \"hurdles400\", \"hurdles300\", or {\"mark\":\"waterfall\",\"x\":start} and {\"mark\":\"group\",\"x\":start,\"ahead\":metres} for a curved distance start and a two-group start (the outer group starts \"ahead\" metres further on, default 6). \"oval\": \"200\" draws a 200 m indoor track with 6 lanes instead (the same coordinates, one lap is 200; the break line comes after two bends). Any mark can be written {\"mark\":name,\"lanes\":[4]} to draw it in some lanes only. Zones: x and y are the middle in track coordinates, w is metres along the track, h is lanes. The ball is the baton."
 };
 
+/* Lacrosse: the ten-a-side field game, 110 by 60 yards. A settled offense is six on six in one end, so the line-ups for it
+   carry only the six who are in the picture; the face-off and the clear carry all ten. */
+FIELDS.lacrosse = {
+  unit:"yards", r:1.25, lw:0.34, x:[-4,64], view:[66,112.5], flip:true, yLim:[-2.5,112.5], minView:30, surface:"dark", mirror:[60,110],
+  teamName:{a:"Team A (attacking up)", b:"Team B (attacking down)", ref:"Official"},
+  a:{
+    set_222:P([["M1","M1",20,77],["M2","M2",40,77],["M3","M3",33,90],["A3","A3",27,90],["A1","A1",20,101],["A2","A2",40,101]]),
+    set_132:P([["M1","M1",30,75],["M2","M2",11,86],["M3","M3",49,86],["A3","A3",30,89.5],["A1","A1",21,102],["A2","A2",39,102]]),
+    set_141:P([["M1","M1",30,75],["A1","A1",9,91],["M2","M2",27,90],["M3","M3",33,90],["A2","A2",51,91],["A3","A3",30,103]]),
+    set_231:P([["M1","M1",20,77],["M2","M2",40,77],["A1","A1",9,90],["M3","M3",30,89.5],["A2","A2",51,90],["A3","A3",30,103]]),
+    face_off:P([["G","G",30,16.5],["D1","D1",16,27],["D2","D2",30,25],["D3","D3",44,27],["M1","M1",10,54.2],["M2","M2",30,54.2],["M3","M3",50,54.2],["A1","A1",17,80.8],["A2","A2",30,82.5],["A3","A3",43,80.8]]),
+    clear:P([["G","G",30,18],["D1","D1",7,20],["D2","D2",53,20],["D3","D3",30,33],["M1","M1",8,45],["M2","M2",30,50],["M3","M3",52,45],["A1","A1",14,62],["A2","A2",30,66],["A3","A3",46,62]])
+  },
+  b:{ man:"computed",
+    zone:P([["bD1","D1",22,93],["bD2","D2",38,93],["bD3","D3",30,91],["bM1","M1",20,82],["bM2","M2",30,80],["bM3","M3",40,82],["bG","G",30,94.2]]),
+    ride:P([["bA1","A1",18,24],["bA2","A2",42,24],["bA3","A3",30,30],["bM1","M1",12,50],["bM2","M2",30,53],["bM3","M3",48,50],["bD1","D1",16,72],["bD2","D2",30,76],["bD3","D3",44,72],["bG","G",30,94.2]]) },
+  /* man to man: a defender 2.2 yards goal side of each attacker, and the goalie in the crease */
+  guard:{goal:[30,95], d:2.2, pairs:[["A1","bD1","D1"],["A2","bD2","D2"],["A3","bD3","D3"],["M1","bM1","M1"],["M2","bM2","M2"],["M3","bM3","M3"]], add:[{id:"bG", label:"G", x:30, y:94.2}],
+    text:"bD1 to bD3 on A1 to A3 and bM1 to bM3 on M1 to M3, each 2.2 yards goal side of their player, with the goalie bG in the crease"},
+  refs:null, ball:"M1",
+  coords:"Yards, a 110 by 60 yard field. x runs across from team a's left sideline (0) to the right (60); y from team a's own end line (0) to the far end line (110). Team a attacks up the screen toward the goal at (30, 95), which sits in a crease 3 yards in radius that attackers stay out of; team a's own goal is at (30, 15). Midfield line y 55, with the face-off spot at (30, 55); restraining lines y 35 and 75; wing lines at x 10 and 50. Behind the goal (y above 95) is in play: the spot at about (30, 103) is called X. Team a: goalie G, defenders D1-D3, midfielders M1-M3, attackers A1-A3. Team b ids start with b (bD1, bM1, bA1, bG). Ten a side on the whole field; a settled offense is six on six plus the goalie in one end, so list only the players in the picture."
+};
+
+/* Ultimate: 110 by 40 yards, a 70-yard playing field with a 20-yard end zone at each end. Seven a side. The ball is the disc. */
+FIELDS.ultimate = {
+  unit:"yards", r:1.35, lw:0.33, x:[-4,44], view:[36,80], flip:true, yLim:[-2,112], minView:30, surface:"dark", mirror:[40,110],
+  teamName:{a:"Offense (attacking up)", b:"Defense", ref:"Observer"},
+  a:{
+    vertical_stack:P([["H1","H1",20,44],["H2","H2",11,41],["H3","H3",20,54],["C1","C1",20,59],["C2","C2",20,64],["C3","C3",20,69],["C4","C4",20,74]]),
+    horizontal_stack:P([["H1","H1",20,42],["H2","H2",8,44],["H3","H3",32,44],["C1","C1",5,58],["C2","C2",15,58],["C3","C3",25,58],["C4","C4",35,58]]),
+    side_stack:P([["H1","H1",20,44],["H2","H2",30,41],["H3","H3",6,52],["C1","C1",6,57],["C2","C2",6,62],["C3","C3",6,67],["C4","C4",24,62]]),
+    end_zone:P([["H1","H1",20,80],["H2","H2",30,77],["H3","H3",10,78],["C1","C1",20,93],["C2","C2",20,97],["C3","C3",20,101],["C4","C4",20,105]]),
+    goal_line:P([["C1","C1",4,21],["C2","C2",9.5,21],["H2","H2",15,21],["H1","H1",20,21],["H3","H3",25,21],["C3","C3",30.5,21],["C4","C4",36,21]])
+  },
+  b:{ person:"computed",
+    zone_cup:P([["CUP1","CUP",16.4,45.6],["CUP2","CUP",20,47.4],["CUP3","CUP",23.6,45.6],["WL","WL",7,56],["WR","WR",33,56],["MID","MID",20,58],["DEEP","DEEP",20,76]]) },
+  /* person defense: a defender 1.8 yards downfield of each player */
+  guard:{off:[0,1.8], pairs:["H1","H2","H3","C1","C2","C3","C4"].map(n => [n, "b"+n, n]), text:"bH1 to bH3 and bC1 to bC4, each 1.8 yards downfield of the player they guard"},
+  refs:null, ball:"H1",
+  coords:"Yards, a 110 by 40 yard field: a 70 yard playing field with a 20 yard end zone at each end. x runs across from the offense's left sideline (0) to the right (40); y from the back of team a's own end zone (0) to the back of the end zone they attack (110). Goal lines at y 20 and 90; brick marks at (20, 40) and (20, 70). Team a = offense, attacking up the screen: handlers H1-H3, cutters C1-C4. Team b = defense: in person defense bH1-bH3 and bC1-bC4 guard the same-numbered player; the cup zone is CUP1-CUP3 (the cup around the disc), WL and WR (wings), MID and DEEP. Seven a side. The ball is the disc; a catch in the end zone (y 90 to 110) is a goal."
+};
+
+/* Team handball: a 40 by 20 m court, seven a side. The goal area (the 6 m line) and the free-throw line (9 m) are a straight piece
+   in front of the 3 m goal and a quarter circle around each post. */
+FIELDS.handball = {
+  unit:"meters", r:0.62, lw:0.17, x:[-2.5,22.5], view:[17,42.2], flip:true, yLim:[-2,42], minView:14, surface:"dark", mirror:[20,40],
+  teamName:{a:"Attack (up)", b:"Defense", ref:"Referee"},
+  a:{
+    "attack_3-3":P([["GK","GK",10,1.2],["LW","LW",1.3,37.6],["LB","LB",4,29.5],["CB","CB",10,28],["RB","RB",16,29.5],["RW","RW",18.7,37.6],["PV","PV",10,32.6]]),
+    "attack_2-4":P([["GK","GK",10,1.2],["LW","LW",1.3,37.6],["LB","LB",5.5,29],["RB","RB",14.5,29],["RW","RW",18.7,37.6],["PV","PV",7,33],["CB","CB",13,33]]),
+    fast_break:P([["GK","GK",10,2.5],["LW","LW",1.8,24],["RW","RW",18.2,24],["LB","LB",5,13],["CB","CB",10,11],["RB","RB",15,13],["PV","PV",10,17]]),
+    throw_off:P([["GK","GK",10,1.2],["CB","CB",10,19.5],["LB","LB",5,18.5],["RB","RB",15,18.5],["LW","LW",1.5,19],["RW","RW",18.5,19],["PV","PV",8,17.4]])
+  },
+  b:{
+    "defense_6-0":P([["D1","D1",2.3,37.7],["D2","D2",4.3,34.9],["D3","D3",7.5,33.5],["D4","D4",12.5,33.5],["D5","D5",15.7,34.9],["D6","D6",17.7,37.7],["bGK","GK",10,39.3]]),
+    "defense_5-1":P([["D1","D1",2.3,37.7],["D2","D2",5.2,34.3],["D3","D3",10,33.7],["D4","D4",10,30.3],["D5","D5",14.8,34.3],["D6","D6",17.7,37.7],["bGK","GK",10,39.3]]),
+    "defense_3-2-1":P([["D1","D1",2.6,37.2],["D2","D2",5.6,32.4],["D3","D3",10,33.7],["D4","D4",10,29.9],["D5","D5",14.4,32.4],["D6","D6",17.4,37.2],["bGK","GK",10,39.3]])
+  },
+  refs:P([["R1","R",4,23],["R2","R",15.6,40.9]]),
+  ball:"CB",
+  coords:"Meters, a 40 by 20 m court. x runs across from the attack's left sideline (0) to the right (20); y from team a's own goal line (0) to the goal line they attack (40). Team a attacks up the screen toward the goal at (10, 40), 3 m wide (x 8.5 to 11.5); their own goal is at (10, 0). The goal area is inside the 6 m line: straight at y 34 in front of the goal, curving round to the goal line at x 2.5 and 17.5. Only the keeper stands in it, though a shooter may jump in over it. The free-throw line (9 m, dashed) is at y 31 in front of the goal; the 7 m mark is at (10, 33); the center line is y 20. Team a: keeper GK, wings LW and RW, backs LB, CB and RB, pivot PV. Team b: defenders D1 to D6 counted from the screen's left, keeper bGK. Seven a side. To shoot, send the ball to a spot in the goal, such as {\"x\":9,\"y\":40}. Set \"refs\": true for the two referees."
+};
+
+/* Cricket: the whole ground from above, in meters, with the pitch in the middle. The striker's wicket is at the top and the bowler
+   runs up the screen, so a right-hander's off side is the screen's left. A fielder is placed by the angle from the line straight
+   back down the pitch (toward the off side) and the distance from the striker; "deep" is four meters in from the rope.
+   The picture zooms from the whole ground to the pitch and the close catchers, so the dots are sized to the view, as in golf. */
+const CK_O = [0, 8.8], CK_B = [66, 72];
+const CK_AT = (deg, d) => { const a = deg*Math.PI/180; return [Math.round(-d*Math.sin(a)*10)/10, Math.round((CK_O[1] - d*Math.cos(a))*10)/10]; };
+const CK_DEEP = deg => { const a = deg*Math.PI/180, ux = -Math.sin(a), uy = -Math.cos(a), ex = CK_B[0]-4, ey = CK_B[1]-4;
+  const A = ux*ux/(ex*ex) + uy*uy/(ey*ey), Bq = 2*CK_O[1]*uy/(ey*ey), C = CK_O[1]*CK_O[1]/(ey*ey) - 1, t = (-Bq + Math.sqrt(Bq*Bq - 4*A*C))/(2*A);
+  return [Math.round(ux*t*10)/10, Math.round((CK_O[1] + uy*t)*10)/10]; };
+const CK_SPOTS = {
+  "1S":[-5.4,27.6], "2S":[-10.2,26.4], "3S":[-15,24.6], GLY:[-20,19], PT:CK_AT(95,24), CV:CK_AT(68,25), XC:CK_AT(48,26), MOF:CK_AT(22,30), MON:CK_AT(-22,30),
+  MW:CK_AT(-58,25), SQ:CK_AT(-92,24), SFL:CK_AT(-135,22), SLG:CK_AT(-65,4), SP:CK_AT(65,4), LSL:CK_AT(-158,9),
+  "3M":CK_DEEP(152), FL:CK_DEEP(-150), DSQ:CK_DEEP(-97), DMW:CK_DEEP(-55), LON:CK_DEEP(-17), LOF:CK_DEEP(17), DCV:CK_DEEP(68), DPT:CK_DEEP(97)
+};
+/* a field: the bowler at the top of the run-up, the keeper back (to pace) or up at the stumps (to spin), and nine fielders */
+const CK_FIELD = (spin, names) => P([["BWL","BWL",...(spin ? [-2.6,-17] : [-3,-30])], ["WK","WK",...(spin ? [-0.6,12.4] : [-0.4,27.6])],
+  ...names.map(n => [n, n, ...(spin && n === "1S" ? [-3.6,14.2] : CK_SPOTS[n])])]);
+FIELDS.cricket = {
+  unit:"meters", r:2.1, rScale:0.02, rMin:0.6, rMax:3, lwRatio:0.28, lw:0.6, x:[-80,80], view:[-78,78], flip:true, yLim:[-78,78], minView:36, surface:"dark", xFit:1, xCenter:true,
+  teamName:{a:"Batting side", b:"Fielding side", ref:"Umpire"},
+  a:{ batters:P([["S","S",0.9,8.6],["NS","NS",2.8,-9.2]]) },
+  b:{
+    pace_attacking:CK_FIELD(false, ["1S","2S","3S","GLY","CV","MOF","MON","SQ","FL"]),
+    ring_field:CK_FIELD(false, ["PT","CV","MOF","MON","MW","3M","DCV","DSQ","FL"]),
+    powerplay:CK_FIELD(false, ["1S","PT","CV","MOF","MON","MW","SQ","3M","FL"]),
+    death_overs:CK_FIELD(false, ["PT","CV","MW","SFL","3M","LOF","LON","DMW","DSQ"]),
+    spin_attacking:CK_FIELD(true, ["1S","SLG","SP","PT","CV","MOF","MON","MW","DSQ"]),
+    spin_ring:CK_FIELD(true, ["1S","PT","CV","MOF","MW","SQ","LOF","LON","DMW"])
+  },
+  refs:P([["U1","U",0,-15.5],["U2","U",23,9.5]]),
+  ball:"BWL", spots:CK_SPOTS,
+  coords:"Meters, the whole ground from above, with the pitch in the middle: 20.12 m between the wickets, the striker's wicket at (0, 10.06) at the top and the bowler's at (0, -10.06). Popping creases at y 8.84 and -8.84. The bowler runs up the screen. A right-handed striker's off side is the screen's left (negative x) and the leg side the right. The 30-yard circle reaches x -27.4 to 27.4 and y -37.5 to 37.5; the boundary is an oval, 66 m square of the wicket and 72 m straight. Team a = the batters: striker S and non-striker NS. Team b = the fielding side: bowler BWL, wicketkeeper WK and nine fielders named for where they stand (1S 2S 3S slips, GLY gully, PT point, CV cover, XC extra cover, MOF mid-off, MON mid-on, MW midwicket, SQ square leg, SFL short fine leg, SLG short leg, SP silly point, LSL leg slip; on the boundary 3M third man, FL fine leg, DSQ deep square leg, DMW deep midwicket, LON long-on, LOF long-off, DCV deep cover, DPT deep point). Eleven in the field. Set \"refs\": true for the two umpires. \"view\": [yMin, yMax] zooms in, for example [-18, 34] for the pitch and the close catchers, and \"cx\" sets the x the picture is centered on; the dots shrink with the picture. A delivery: send the ball to a spot on the pitch with {\"x\",\"y\"}, then in the next step to the striker, the keeper or a fielder."
+};
+
 const KINDS = ["route","run","block","drop","motion","dribble","screen","rush","cut"];
 const ARROW_KINDS = {route:"arr",run:"arr",drop:"arr",motion:"arr",dribble:"arr",rush:"arr",cut:"arr",block:"tee",screen:"tee"};
 
 function presetB(F, name, aPlayers){
   if (F.b && Array.isArray(F.b[name])) return F.b[name];
   if (F.b && F.b[name] === "computed") {
-    const hoop = [0,5.25];
-    return ["1","2","3","4","5"].map(n => { const p = aPlayers.find(q => q.id === n); if (!p) return null;
-      return {id:"X"+n, label:"X"+n, x:p.x+(hoop[0]-p.x)*0.2, y:p.y+(hoop[1]-p.y)*0.2}; }).filter(Boolean);
+    /* each defender stands between their player and the goal: a fifth of the way to the hoop in basketball; elsewhere the field
+       says who guards whom, how far goal side (or at what fixed offset), and who else comes with them (a goalie) */
+    const G = F.guard || {goal:[0,5.25], f:0.2, pairs:["1","2","3","4","5"].map(n => [n, "X"+n, "X"+n])};
+    const out = G.pairs.map(([n, id, label]) => { const p = aPlayers.find(q => q.id === n); if (!p) return null;
+      if (G.off) return {id, label, x:p.x+G.off[0], y:p.y+G.off[1]};
+      const dx = G.goal[0]-p.x, dy = G.goal[1]-p.y, k = G.d ? Math.min(G.d/(Math.hypot(dx, dy) || 1), 0.5) : G.f;
+      return {id, label, x:p.x+dx*k, y:p.y+dy*k}; }).filter(Boolean);
+    return out.length && G.add ? [...out, ...G.add] : out;
   }
   if (F.mirror && F.a[name]) return F.a[name].map(p => ({id:"b"+p.id, label:p.label, x:F.mirror[0]-p.x, y:F.mirror[1]-p.y}));
   return null;

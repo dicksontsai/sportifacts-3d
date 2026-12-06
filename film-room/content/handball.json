@@ -1,0 +1,2795 @@
+{
+ "sport": "handball",
+ "levels": [
+  "Youth",
+  "Club",
+  "International"
+ ],
+ "tabs": [
+  {
+   "key": "attack",
+   "title": "Attack"
+  },
+  {
+   "key": "defense",
+   "title": "Defense"
+  },
+  {
+   "key": "fast_break",
+   "title": "Fast break and set plays"
+  }
+ ],
+ "topics": {
+  "attack": [
+   {
+    "id": "crossing",
+    "title": "Crossing",
+    "desc": "Two backs cross paths, so their defenders must switch or collide.",
+    "levels": [
+     2
+    ],
+    "lesson": {
+     "board": {
+      "title": "Crossing",
+      "a": "attack_3-3",
+      "b": "defense_6-0",
+      "players": [],
+      "ball": {
+       "holder": "CB"
+      },
+      "focus": [
+       "CB",
+       "LB"
+      ],
+      "steps": [
+       {
+        "caption": "CB attacks the gap between D2 and D3 and pulls both in.",
+        "moves": [
+         {
+          "id": "CB",
+          "path": [
+           [
+            7.2,
+            30.4
+           ]
+          ],
+          "kind": "dribble"
+         },
+         {
+          "id": "D3",
+          "path": [
+           [
+            7.3,
+            32.4
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "D2",
+          "path": [
+           [
+            5.2,
+            33.6
+           ]
+          ],
+          "kind": "run"
+         }
+        ]
+       },
+       {
+        "caption": "LB runs behind CB toward the middle and takes the ball.",
+        "moves": [
+         {
+          "id": "LB",
+          "path": [
+           [
+            6.4,
+            28
+           ],
+           [
+            9.6,
+            29.4
+           ]
+          ],
+          "kind": "cut"
+         }
+        ],
+        "ball": {
+         "to": "LB",
+         "at": 0.55
+        }
+       },
+       {
+        "caption": "D4 is late to step out. LB jumps and shoots from 9 meters.",
+        "moves": [
+         {
+          "id": "LB",
+          "path": [
+           [
+            10.6,
+            31.2
+           ]
+          ],
+          "kind": "cut"
+         },
+         {
+          "id": "D4",
+          "path": [
+           [
+            11.8,
+            32.6
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "ball": {
+         "x": 11,
+         "y": 40,
+         "at": 0.55
+        },
+        "dur": 1.8
+       }
+      ]
+     }
+    }
+   },
+   {
+    "id": "piston",
+    "title": "Piston movement",
+    "desc": "Each back attacks a gap and passes on, until a gap stays open.",
+    "levels": [
+     2
+    ],
+    "lesson": {
+     "board": {
+      "title": "Piston movement",
+      "a": "attack_3-3",
+      "b": "defense_6-0",
+      "players": [],
+      "ball": {
+       "holder": "LB"
+      },
+      "focus": [
+       "RB",
+       "RW"
+      ],
+      "steps": [
+       {
+        "caption": "LB steps at the gap between D1 and D2, then passes to CB.",
+        "moves": [
+         {
+          "id": "LB",
+          "path": [
+           [
+            4.4,
+            31.4
+           ]
+          ],
+          "kind": "dribble"
+         },
+         {
+          "id": "D2",
+          "path": [
+           [
+            4.5,
+            33.4
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "ball": {
+         "to": "CB",
+         "at": 0.6
+        }
+       },
+       {
+        "caption": "LB steps back. CB attacks the next gap and moves the ball on to RB.",
+        "moves": [
+         {
+          "id": "LB",
+          "path": [
+           [
+            4,
+            29.5
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "D2",
+          "path": [
+           [
+            4.3,
+            34.9
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "CB",
+          "path": [
+           [
+            10.4,
+            29.8
+           ]
+          ],
+          "kind": "dribble"
+         },
+         {
+          "id": "D4",
+          "path": [
+           [
+            11.6,
+            32.4
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "ball": {
+         "to": "RB",
+         "at": 0.6
+        }
+       },
+       {
+        "caption": "RB thrusts between D5 and D6. D6 has to step in to help.",
+        "moves": [
+         {
+          "id": "CB",
+          "path": [
+           [
+            10,
+            28
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "D4",
+          "path": [
+           [
+            12.5,
+            33.5
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "RB",
+          "path": [
+           [
+            16.4,
+            32
+           ]
+          ],
+          "kind": "dribble"
+         },
+         {
+          "id": "D5",
+          "path": [
+           [
+            15.4,
+            33.8
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "D6",
+          "path": [
+           [
+            17,
+            35.6
+           ]
+          ],
+          "kind": "run"
+         }
+        ]
+       },
+       {
+        "caption": "That leaves RW free in the corner, and RB passes.",
+        "moves": [],
+        "ball": {
+         "to": "RW",
+         "at": 0.05
+        },
+        "dur": 1.2
+       },
+       {
+        "caption": "RW jumps in over the goal area and shoots.",
+        "moves": [
+         {
+          "id": "RW",
+          "path": [
+           [
+            16.6,
+            37.8
+           ]
+          ],
+          "kind": "cut"
+         }
+        ],
+        "ball": {
+         "x": 10.8,
+         "y": 40,
+         "at": 0.5
+        },
+        "dur": 1.6
+       }
+      ]
+     }
+    }
+   },
+   {
+    "id": "pivot_block",
+    "title": "Pivot block",
+    "desc": "The pivot blocks a defender so a back can shoot from the space.",
+    "levels": [
+     2
+    ],
+    "lesson": {
+     "board": {
+      "title": "Pivot block",
+      "a": "attack_3-3",
+      "b": "defense_6-0",
+      "players": [],
+      "ball": {
+       "holder": "CB"
+      },
+      "focus": [
+       "PV",
+       "LB"
+      ],
+      "steps": [
+       {
+        "caption": "PV moves next to D3 and sets a block on the inside.",
+        "moves": [
+         {
+          "id": "PV",
+          "path": [
+           [
+            8.5,
+            32.9
+           ]
+          ],
+          "kind": "screen"
+         }
+        ]
+       },
+       {
+        "caption": "CB passes to LB, who drives at the space PV has made.",
+        "moves": [
+         {
+          "id": "LB",
+          "path": [
+           [
+            6.4,
+            30.6
+           ]
+          ],
+          "kind": "dribble"
+         },
+         {
+          "id": "D2",
+          "path": [
+           [
+            5,
+            33.4
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "ball": {
+         "to": "LB",
+         "at": 0.05
+        }
+       },
+       {
+        "caption": "D3 cannot step out. LB jumps and shoots from the 9-meter line.",
+        "moves": [
+         {
+          "id": "LB",
+          "path": [
+           [
+            7.4,
+            31.4
+           ]
+          ],
+          "kind": "cut"
+         }
+        ],
+        "ball": {
+         "x": 9,
+         "y": 40,
+         "at": 0.5
+        },
+        "dur": 1.8
+       }
+      ]
+     }
+    }
+   },
+   {
+    "id": "pivot_roll",
+    "title": "Pick and roll with the pivot",
+    "desc": "The pivot screens for a back, then rolls into the space behind.",
+    "levels": [
+     2
+    ],
+    "lesson": {
+     "board": {
+      "title": "Pick and roll with the pivot",
+      "a": "attack_3-3",
+      "b": "defense_6-0",
+      "players": [],
+      "ball": {
+       "holder": "CB"
+      },
+      "focus": [
+       "PV",
+       "RB"
+      ],
+      "steps": [
+       {
+        "caption": "CB passes to RB. PV sets a screen on D5.",
+        "moves": [
+         {
+          "id": "PV",
+          "path": [
+           [
+            14.6,
+            33.9
+           ]
+          ],
+          "kind": "screen"
+         }
+        ],
+        "ball": {
+         "to": "RB",
+         "at": 0.1
+        }
+       },
+       {
+        "caption": "RB drives to the middle around the screen. D4 steps out to stop the drive.",
+        "moves": [
+         {
+          "id": "RB",
+          "path": [
+           [
+            13.6,
+            30.4
+           ]
+          ],
+          "kind": "dribble"
+         },
+         {
+          "id": "D4",
+          "path": [
+           [
+            12.9,
+            31.8
+           ]
+          ],
+          "kind": "run"
+         }
+        ]
+       },
+       {
+        "caption": "PV rolls into the space D4 left. RB bounces a pass in.",
+        "moves": [
+         {
+          "id": "PV",
+          "path": [
+           [
+            12.2,
+            33.3
+           ]
+          ],
+          "kind": "cut"
+         }
+        ],
+        "ball": {
+         "to": "PV",
+         "at": 0.55
+        }
+       },
+       {
+        "caption": "PV turns and shoots from 6 meters.",
+        "moves": [],
+        "ball": {
+         "x": 10.8,
+         "y": 40,
+         "at": 0.3
+        },
+        "dur": 1.4
+       }
+      ]
+     }
+    }
+   },
+   {
+    "id": "wing_in",
+    "title": "Wing runs in as second pivot",
+    "desc": "A wing runs along the line, and the attack becomes a 2-4.",
+    "levels": [
+     2
+    ],
+    "lesson": {
+     "board": {
+      "title": "Wing runs in as second pivot",
+      "a": "attack_3-3",
+      "b": "defense_6-0",
+      "players": [],
+      "ball": {
+       "holder": "CB"
+      },
+      "focus": [
+       "LW"
+      ],
+      "steps": [
+       {
+        "caption": "LW leaves the corner and runs along the goal-area line to a spot beside D3.",
+        "moves": [
+         {
+          "id": "LW",
+          "path": [
+           [
+            3.6,
+            35.4
+           ],
+           [
+            6,
+            33.4
+           ]
+          ],
+          "kind": "cut"
+         }
+        ]
+       },
+       {
+        "caption": "Now there are two pivots. CB passes to LB.",
+        "moves": [],
+        "ball": {
+         "to": "LB",
+         "at": 0.3
+        }
+       },
+       {
+        "caption": "LB attacks the wide space the wing left. D2 steps out.",
+        "moves": [
+         {
+          "id": "LB",
+          "path": [
+           [
+            3.4,
+            32.2
+           ]
+          ],
+          "kind": "dribble"
+         },
+         {
+          "id": "D2",
+          "path": [
+           [
+            3.6,
+            33.8
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "D1",
+          "path": [
+           [
+            2.2,
+            36.6
+           ]
+          ],
+          "kind": "run"
+         }
+        ]
+       },
+       {
+        "caption": "LW is free on the line behind D2. LB passes in.",
+        "moves": [],
+        "ball": {
+         "to": "LW",
+         "at": 0.05
+        },
+        "dur": 1.2
+       },
+       {
+        "caption": "LW turns and shoots.",
+        "moves": [],
+        "ball": {
+         "x": 9,
+         "y": 40,
+         "at": 0.3
+        },
+        "dur": 1.4
+       }
+      ]
+     }
+    }
+   },
+   {
+    "id": "aerial_pass",
+    "title": "Aerial pass over the goal area",
+    "desc": "A wing jumps over the goal area, catches a lob in the air and shoots.",
+    "levels": [
+     2
+    ],
+    "lesson": {
+     "board": {
+      "title": "Aerial pass over the goal area",
+      "a": "attack_3-3",
+      "b": "defense_6-0",
+      "players": [],
+      "ball": {
+       "holder": "RB"
+      },
+      "focus": [
+       "LW"
+      ],
+      "steps": [
+       {
+        "caption": "RB has the ball on the right. On the far side LW starts to run.",
+        "moves": [
+         {
+          "id": "LW",
+          "path": [
+           [
+            2.6,
+            36.6
+           ]
+          ],
+          "kind": "cut"
+         },
+         {
+          "id": "RB",
+          "path": [
+           [
+            15.4,
+            30.4
+           ]
+          ],
+          "kind": "dribble"
+         },
+         {
+          "id": "D5",
+          "path": [
+           [
+            15.4,
+            33.6
+           ]
+          ],
+          "kind": "run"
+         }
+        ]
+       },
+       {
+        "caption": "RB lobs the ball over the goal area. LW jumps toward it.",
+        "moves": [
+         {
+          "id": "LW",
+          "path": [
+           [
+            6.2,
+            37.4
+           ]
+          ],
+          "kind": "cut"
+         }
+        ],
+        "ball": {
+         "to": "LW",
+         "at": 0.15
+        },
+        "dur": 1.8
+       },
+       {
+        "caption": "LW catches it in the air and shoots before landing.",
+        "moves": [],
+        "ball": {
+         "x": 9.2,
+         "y": 40,
+         "at": 0.1
+        },
+        "dur": 1.2
+       }
+      ]
+     }
+    }
+   },
+   {
+    "id": "breakthrough",
+    "title": "One-on-one breakthrough",
+    "desc": "A back fakes outside, cuts inside and goes through the gap.",
+    "levels": [
+     2
+    ],
+    "lesson": {
+     "board": {
+      "title": "One-on-one breakthrough",
+      "a": "attack_3-3",
+      "b": "defense_6-0",
+      "players": [],
+      "ball": {
+       "holder": "CB"
+      },
+      "focus": [
+       "LB"
+      ],
+      "steps": [
+       {
+        "caption": "CB passes to LB, who takes it on the move and fakes to the outside.",
+        "moves": [
+         {
+          "id": "LB",
+          "path": [
+           [
+            3.2,
+            31.2
+           ]
+          ],
+          "kind": "dribble"
+         },
+         {
+          "id": "D2",
+          "path": [
+           [
+            3.7,
+            34.2
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "ball": {
+         "to": "LB",
+         "at": 0
+        }
+       },
+       {
+        "caption": "LB cuts back inside, between D2 and D3.",
+        "moves": [
+         {
+          "id": "LB",
+          "path": [
+           [
+            5.8,
+            32.6
+           ]
+          ],
+          "kind": "dribble"
+         }
+        ],
+        "dur": 1.6
+       },
+       {
+        "caption": "Through the gap: LB jumps into the goal area and shoots.",
+        "moves": [
+         {
+          "id": "LB",
+          "path": [
+           [
+            6.6,
+            35
+           ]
+          ],
+          "kind": "cut"
+         },
+         {
+          "id": "D3",
+          "path": [
+           [
+            7.3,
+            34.2
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "ball": {
+         "x": 9,
+         "y": 40,
+         "at": 0.5
+        },
+        "dur": 1.6
+       }
+      ]
+     }
+    }
+   },
+   {
+    "id": "double_cross",
+    "title": "Double crossing",
+    "desc": "Two crossings in a row move the defense one way and then the other.",
+    "levels": [
+     2
+    ],
+    "lesson": {
+     "board": {
+      "title": "Double crossing",
+      "a": "attack_3-3",
+      "b": "defense_6-0",
+      "players": [],
+      "ball": {
+       "holder": "CB"
+      },
+      "focus": [
+       "RB"
+      ],
+      "steps": [
+       {
+        "caption": "CB runs to the left with the ball. LB crosses behind and takes it.",
+        "moves": [
+         {
+          "id": "CB",
+          "path": [
+           [
+            7,
+            30
+           ]
+          ],
+          "kind": "dribble"
+         },
+         {
+          "id": "LB",
+          "path": [
+           [
+            7.6,
+            27.4
+           ],
+           [
+            10.6,
+            29
+           ]
+          ],
+          "kind": "cut"
+         },
+         {
+          "id": "D3",
+          "path": [
+           [
+            7.3,
+            32.3
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "ball": {
+         "to": "LB",
+         "at": 0.6
+        },
+        "dur": 2.4
+       },
+       {
+        "caption": "LB keeps going right. RB crosses behind in turn and takes the ball.",
+        "moves": [
+         {
+          "id": "LB",
+          "path": [
+           [
+            13.2,
+            30.2
+           ]
+          ],
+          "kind": "dribble"
+         },
+         {
+          "id": "RB",
+          "path": [
+           [
+            14,
+            27.6
+           ],
+           [
+            11,
+            28.4
+           ]
+          ],
+          "kind": "cut"
+         },
+         {
+          "id": "D4",
+          "path": [
+           [
+            12.9,
+            32.2
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "CB",
+          "path": [
+           [
+            4.6,
+            29.2
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "ball": {
+         "to": "RB",
+         "at": 0.6
+        },
+        "dur": 2.4
+       },
+       {
+        "caption": "RB arrives in the middle at full speed and shoots.",
+        "moves": [
+         {
+          "id": "RB",
+          "path": [
+           [
+            9.8,
+            31
+           ]
+          ],
+          "kind": "cut"
+         },
+         {
+          "id": "D3",
+          "path": [
+           [
+            8.6,
+            32.8
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "ball": {
+         "x": 8.8,
+         "y": 40,
+         "at": 0.55
+        },
+        "dur": 1.8
+       }
+      ]
+     }
+    }
+   },
+   {
+    "id": "seven_six",
+    "title": "Seven against six",
+    "desc": "The keeper goes off for an extra court player, a second pivot.",
+    "levels": [
+     2
+    ],
+    "lesson": {
+     "board": {
+      "title": "Seven against six",
+      "a": "attack_3-3",
+      "b": "defense_6-0",
+      "remove": [
+       "GK"
+      ],
+      "players": [
+       {
+        "id": "PV",
+        "x": 8.6,
+        "y": 32.7
+       },
+       {
+        "id": "P2",
+        "label": "PV",
+        "team": "a",
+        "x": 11.4,
+        "y": 32.7
+       }
+      ],
+      "ball": {
+       "holder": "CB"
+      },
+      "focus": [
+       "P2",
+       "LW"
+      ],
+      "steps": [
+       {
+        "caption": "The keeper is on the bench and a second pivot is on. CB passes to LB.",
+        "moves": [],
+        "ball": {
+         "to": "LB",
+         "at": 0.3
+        }
+       },
+       {
+        "caption": "Each pivot holds a defender. LB attacks D2.",
+        "moves": [
+         {
+          "id": "LB",
+          "path": [
+           [
+            4.6,
+            31.6
+           ]
+          ],
+          "kind": "dribble"
+         },
+         {
+          "id": "D2",
+          "path": [
+           [
+            4.5,
+            33.6
+           ]
+          ],
+          "kind": "run"
+         }
+        ]
+       },
+       {
+        "caption": "D1 has to help inside, so LW is free. LB passes to the corner.",
+        "moves": [
+         {
+          "id": "D1",
+          "path": [
+           [
+            3,
+            36.2
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "ball": {
+         "to": "LW",
+         "at": 0.3
+        }
+       },
+       {
+        "caption": "LW jumps in and shoots.",
+        "moves": [
+         {
+          "id": "LW",
+          "path": [
+           [
+            3,
+            38.2
+           ]
+          ],
+          "kind": "cut"
+         }
+        ],
+        "ball": {
+         "x": 9.2,
+         "y": 40,
+         "at": 0.5
+        },
+        "dur": 1.6
+       }
+      ]
+     }
+    }
+   }
+  ],
+  "defense": [
+   {
+    "id": "six_zero",
+    "title": "6-0 defense",
+    "desc": "Six along the goal-area line; the nearest one steps out to the ball.",
+    "levels": [
+     2
+    ],
+    "lesson": {
+     "board": {
+      "title": "6-0 defense",
+      "a": "attack_3-3",
+      "b": "defense_6-0",
+      "players": [],
+      "ball": {
+       "holder": "CB"
+      },
+      "focus": [
+       "D3",
+       "D2",
+       "D1"
+      ],
+      "steps": [
+       {
+        "caption": "CB has the ball. D3 steps out; D2 and D4 close in behind.",
+        "moves": [
+         {
+          "id": "D3",
+          "path": [
+           [
+            9,
+            31.2
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "D2",
+          "path": [
+           [
+            5.4,
+            34.2
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "D4",
+          "path": [
+           [
+            11.4,
+            33.7
+           ]
+          ],
+          "kind": "run"
+         }
+        ]
+       },
+       {
+        "caption": "The ball goes to LB. D3 drops back and D2 steps out.",
+        "moves": [
+         {
+          "id": "D3",
+          "path": [
+           [
+            7.5,
+            33.5
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "D2",
+          "path": [
+           [
+            4.3,
+            32.4
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "D1",
+          "path": [
+           [
+            2.8,
+            36.6
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "D4",
+          "path": [
+           [
+            12.5,
+            33.5
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "ball": {
+         "to": "LB",
+         "at": 0.1
+        }
+       },
+       {
+        "caption": "It moves on to LW. D1 steps out, and the whole line slides to that side.",
+        "moves": [
+         {
+          "id": "D2",
+          "path": [
+           [
+            4.3,
+            34.9
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "D1",
+          "path": [
+           [
+            2,
+            36.8
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "D3",
+          "path": [
+           [
+            6.8,
+            33.9
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "D4",
+          "path": [
+           [
+            11,
+            33.8
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "D5",
+          "path": [
+           [
+            14.6,
+            34.5
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "ball": {
+         "to": "LW",
+         "at": 0.1
+        }
+       }
+      ]
+     }
+    }
+   },
+   {
+    "id": "five_one",
+    "title": "5-1 defense",
+    "desc": "One defender plays in front of the line to disturb the center back.",
+    "levels": [
+     2
+    ],
+    "lesson": {
+     "board": {
+      "title": "5-1 defense",
+      "a": "attack_3-3",
+      "b": "defense_5-1",
+      "players": [],
+      "ball": {
+       "holder": "CB"
+      },
+      "focus": [
+       "D4"
+      ],
+      "steps": [
+       {
+        "caption": "D4 stands at 9 meters, in front of CB. CB passes to LB.",
+        "moves": [],
+        "ball": {
+         "to": "LB",
+         "at": 0.3
+        }
+       },
+       {
+        "caption": "D4 moves into the lane between LB and CB. The pass back is closed.",
+        "moves": [
+         {
+          "id": "D4",
+          "path": [
+           [
+            8,
+            30
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "LB",
+          "path": [
+           [
+            4.8,
+            30.8
+           ]
+          ],
+          "kind": "dribble"
+         },
+         {
+          "id": "D2",
+          "path": [
+           [
+            5,
+            32.9
+           ]
+          ],
+          "kind": "run"
+         }
+        ]
+       },
+       {
+        "caption": "LB has to shoot from far out or pass to the wing.",
+        "moves": [],
+        "ball": {
+         "to": "LW",
+         "at": 0.3
+        },
+        "dur": 1.6
+       }
+      ]
+     }
+    }
+   },
+   {
+    "id": "three_two_one",
+    "title": "3-2-1 defense",
+    "desc": "Three lines of defenders push the attack far from the goal.",
+    "levels": [
+     2
+    ],
+    "lesson": {
+     "board": {
+      "title": "3-2-1 defense",
+      "a": "attack_3-3",
+      "b": "defense_3-2-1",
+      "players": [],
+      "ball": {
+       "holder": "CB"
+      },
+      "focus": [
+       "D2",
+       "D4",
+       "D5"
+      ],
+      "steps": [
+       {
+        "caption": "D4 presses CB at 10 meters. CB passes to LB.",
+        "moves": [
+         {
+          "id": "D4",
+          "path": [
+           [
+            10,
+            29.2
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "ball": {
+         "to": "LB",
+         "at": 0.4
+        }
+       },
+       {
+        "caption": "D2 meets LB high. D4 drops toward the ball side.",
+        "moves": [
+         {
+          "id": "D2",
+          "path": [
+           [
+            4.6,
+            31
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "D4",
+          "path": [
+           [
+            8.2,
+            30.6
+           ]
+          ],
+          "kind": "run"
+         }
+        ]
+       },
+       {
+        "caption": "The risk is behind them. PV moves along the line; D3 stays tight.",
+        "moves": [
+         {
+          "id": "PV",
+          "path": [
+           [
+            7.6,
+            33
+           ]
+          ],
+          "kind": "cut"
+         },
+         {
+          "id": "D3",
+          "path": [
+           [
+            8.2,
+            34
+           ]
+          ],
+          "kind": "run"
+         }
+        ]
+       }
+      ]
+     }
+    }
+   },
+   {
+    "id": "switch_cross",
+    "title": "Switch on a crossing",
+    "desc": "Defenders hand over the crossing players instead of following them.",
+    "levels": [
+     2
+    ],
+    "lesson": {
+     "board": {
+      "title": "Switch on a crossing",
+      "a": "attack_3-3",
+      "b": "defense_6-0",
+      "players": [],
+      "ball": {
+       "holder": "CB"
+      },
+      "focus": [
+       "D2",
+       "D3"
+      ],
+      "steps": [
+       {
+        "caption": "CB runs left with the ball; LB crosses behind and takes it.",
+        "moves": [
+         {
+          "id": "CB",
+          "path": [
+           [
+            7,
+            30
+           ]
+          ],
+          "kind": "dribble"
+         },
+         {
+          "id": "LB",
+          "path": [
+           [
+            7.4,
+            27.6
+           ],
+           [
+            10,
+            29.2
+           ]
+          ],
+          "kind": "cut"
+         }
+        ],
+        "ball": {
+         "to": "LB",
+         "at": 0.6
+        },
+        "dur": 2.4
+       },
+       {
+        "caption": "The defenders do not follow. D3 leaves CB to D2 and steps out to LB.",
+        "moves": [
+         {
+          "id": "D3",
+          "path": [
+           [
+            9.3,
+            31.4
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "D2",
+          "path": [
+           [
+            6.3,
+            32.3
+           ]
+          ],
+          "kind": "run"
+         }
+        ]
+       },
+       {
+        "caption": "Both attackers are covered. D4 closes the middle behind D3.",
+        "moves": [
+         {
+          "id": "D4",
+          "path": [
+           [
+            11,
+            33.7
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "CB",
+          "path": [
+           [
+            5.4,
+            30.4
+           ]
+          ],
+          "kind": "run"
+         }
+        ]
+       }
+      ]
+     }
+    }
+   },
+   {
+    "id": "block_keeper",
+    "title": "Block and keeper",
+    "desc": "The block covers one side of the goal; the keeper takes the other.",
+    "levels": [
+     2
+    ],
+    "lesson": {
+     "board": {
+      "title": "Block and keeper",
+      "a": "attack_3-3",
+      "b": "defense_6-0",
+      "players": [],
+      "ball": {
+       "holder": "RB"
+      },
+      "focus": [
+       "D4",
+       "D5",
+       "bGK"
+      ],
+      "steps": [
+       {
+        "caption": "RB steps in to shoot from 9 meters.",
+        "moves": [
+         {
+          "id": "RB",
+          "path": [
+           [
+            14.4,
+            31
+           ]
+          ],
+          "kind": "dribble"
+         }
+        ]
+       },
+       {
+        "caption": "D4 and D5 jump together with their arms up. They cover the near side.",
+        "moves": [
+         {
+          "id": "D4",
+          "path": [
+           [
+            13.6,
+            32.9
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "D5",
+          "path": [
+           [
+            14.9,
+            33.3
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "dur": 1.6
+       },
+       {
+        "caption": "The keeper moves to the far side, the only part of the goal that is open.",
+        "moves": [
+         {
+          "id": "bGK",
+          "path": [
+           [
+            9.3,
+            39.3
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "dur": 1.4
+       },
+       {
+        "caption": "RB shoots past the block, and the keeper saves.",
+        "moves": [],
+        "ball": {
+         "to": "bGK",
+         "at": 0.1
+        },
+        "dur": 1.4
+       }
+      ]
+     }
+    }
+   },
+   {
+    "id": "short_handed",
+    "title": "Short-handed 5-0",
+    "desc": "With a player suspended, five defenders stay flat and slide fast.",
+    "levels": [
+     2
+    ],
+    "lesson": {
+     "board": {
+      "title": "Short-handed 5-0",
+      "a": "attack_3-3",
+      "players": [
+       {
+        "id": "D1",
+        "label": "D1",
+        "team": "b",
+        "x": 3.2,
+        "y": 36.4
+       },
+       {
+        "id": "D2",
+        "label": "D2",
+        "team": "b",
+        "x": 5.8,
+        "y": 33.9
+       },
+       {
+        "id": "D3",
+        "label": "D3",
+        "team": "b",
+        "x": 10,
+        "y": 33.7
+       },
+       {
+        "id": "D5",
+        "label": "D5",
+        "team": "b",
+        "x": 14.2,
+        "y": 33.9
+       },
+       {
+        "id": "D6",
+        "label": "D6",
+        "team": "b",
+        "x": 16.8,
+        "y": 36.4
+       },
+       {
+        "id": "bGK",
+        "label": "GK",
+        "team": "b",
+        "x": 10,
+        "y": 39.3
+       }
+      ],
+      "ball": {
+       "holder": "CB"
+      },
+      "focus": [
+       "D6"
+      ],
+      "steps": [
+       {
+        "caption": "One defender is off for two minutes. The other five stay on the line.",
+        "moves": [
+         {
+          "id": "PV",
+          "path": [
+           [
+            11.6,
+            32.8
+           ]
+          ],
+          "kind": "run"
+         }
+        ]
+       },
+       {
+        "caption": "CB passes to RB. All five slide toward the ball.",
+        "moves": [
+         {
+          "id": "D5",
+          "path": [
+           [
+            15,
+            34
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "D6",
+          "path": [
+           [
+            17.2,
+            36.8
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "D3",
+          "path": [
+           [
+            11.2,
+            33.7
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "D2",
+          "path": [
+           [
+            7,
+            33.7
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "D1",
+          "path": [
+           [
+            4.4,
+            35.4
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "ball": {
+         "to": "RB",
+         "at": 0.05
+        }
+       },
+       {
+        "caption": "RB passes to RW. D6 goes out to the corner.",
+        "moves": [
+         {
+          "id": "D6",
+          "path": [
+           [
+            17.8,
+            37.7
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "ball": {
+         "to": "RW",
+         "at": 0.05
+        }
+       },
+       {
+        "caption": "The player left free is LW, the longest pass away.",
+        "moves": []
+       }
+      ]
+     }
+    }
+   }
+  ],
+  "fast_break": [
+   {
+    "id": "first_wave",
+    "title": "Fast break: first wave",
+    "desc": "After a save, the keeper throws long to a wing who is already running.",
+    "levels": [
+     2
+    ],
+    "lesson": {
+     "board": {
+      "title": "Fast break: first wave",
+      "a": "fast_break",
+      "view": [
+       -1.5,
+       42
+      ],
+      "players": [
+       {
+        "id": "D1",
+        "label": "D1",
+        "team": "b",
+        "x": 4,
+        "y": 21
+       },
+       {
+        "id": "D2",
+        "label": "D2",
+        "team": "b",
+        "x": 6,
+        "y": 14.5
+       },
+       {
+        "id": "D3",
+        "label": "D3",
+        "team": "b",
+        "x": 9,
+        "y": 12
+       },
+       {
+        "id": "D4",
+        "label": "D4",
+        "team": "b",
+        "x": 12,
+        "y": 13.5
+       },
+       {
+        "id": "D5",
+        "label": "D5",
+        "team": "b",
+        "x": 15,
+        "y": 15.5
+       },
+       {
+        "id": "D6",
+        "label": "D6",
+        "team": "b",
+        "x": 15.5,
+        "y": 22.5
+       },
+       {
+        "id": "bGK",
+        "label": "GK",
+        "team": "b",
+        "x": 10,
+        "y": 39.3
+       }
+      ],
+      "ball": {
+       "holder": "GK"
+      },
+      "focus": [
+       "GK",
+       "RW"
+      ],
+      "steps": [
+       {
+        "caption": "The keeper saves. Both wings are already sprinting.",
+        "moves": [
+         {
+          "id": "LW",
+          "path": [
+           [
+            2.4,
+            31
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "RW",
+          "path": [
+           [
+            17.6,
+            31
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "D6",
+          "path": [
+           [
+            16,
+            28
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "D1",
+          "path": [
+           [
+            4,
+            27
+           ]
+          ],
+          "kind": "run"
+         }
+        ]
+       },
+       {
+        "caption": "The keeper throws long to RW.",
+        "moves": [
+         {
+          "id": "RW",
+          "path": [
+           [
+            16.6,
+            34.6
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "D6",
+          "path": [
+           [
+            16,
+            32
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "ball": {
+         "to": "RW",
+         "at": 0.05
+        },
+        "dur": 2
+       },
+       {
+        "caption": "RW catches in stride, takes three steps and jumps in to shoot.",
+        "moves": [
+         {
+          "id": "RW",
+          "path": [
+           [
+            14.8,
+            36.6
+           ]
+          ],
+          "kind": "cut"
+         }
+        ],
+        "ball": {
+         "x": 10.8,
+         "y": 40,
+         "at": 0.6
+        },
+        "dur": 1.8
+       }
+      ]
+     }
+    }
+   },
+   {
+    "id": "second_wave",
+    "title": "Fast break: second wave",
+    "desc": "With no long pass on, the backs carry the ball up together.",
+    "levels": [
+     2
+    ],
+    "lesson": {
+     "board": {
+      "title": "Fast break: second wave",
+      "a": "fast_break",
+      "view": [
+       -1.5,
+       42
+      ],
+      "players": [
+       {
+        "id": "LW",
+        "x": 2,
+        "y": 33
+       },
+       {
+        "id": "RW",
+        "x": 18,
+        "y": 33
+       },
+       {
+        "id": "D3",
+        "label": "D3",
+        "team": "b",
+        "x": 8.6,
+        "y": 32
+       },
+       {
+        "id": "D4",
+        "label": "D4",
+        "team": "b",
+        "x": 11.4,
+        "y": 32
+       },
+       {
+        "id": "D1",
+        "label": "D1",
+        "team": "b",
+        "x": 3.5,
+        "y": 22
+       },
+       {
+        "id": "D2",
+        "label": "D2",
+        "team": "b",
+        "x": 6.5,
+        "y": 18
+       },
+       {
+        "id": "D5",
+        "label": "D5",
+        "team": "b",
+        "x": 13.5,
+        "y": 18
+       },
+       {
+        "id": "D6",
+        "label": "D6",
+        "team": "b",
+        "x": 16.5,
+        "y": 22
+       },
+       {
+        "id": "bGK",
+        "label": "GK",
+        "team": "b",
+        "x": 10,
+        "y": 39.3
+       }
+      ],
+      "ball": {
+       "holder": "GK"
+      },
+      "focus": [
+       "CB",
+       "LB"
+      ],
+      "steps": [
+       {
+        "caption": "The wings are covered, so the keeper gives the ball to CB.",
+        "moves": [],
+        "ball": {
+         "to": "CB",
+         "at": 0.3
+        },
+        "dur": 1.6
+       },
+       {
+        "caption": "The three backs run up the middle. Only two defenders are back.",
+        "moves": [
+         {
+          "id": "CB",
+          "path": [
+           [
+            10,
+            25
+           ]
+          ],
+          "kind": "dribble"
+         },
+         {
+          "id": "LB",
+          "path": [
+           [
+            5.4,
+            27
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "RB",
+          "path": [
+           [
+            14.6,
+            27
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "PV",
+          "path": [
+           [
+            10,
+            21
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "D1",
+          "path": [
+           [
+            3.5,
+            28
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "D2",
+          "path": [
+           [
+            6.5,
+            24
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "D5",
+          "path": [
+           [
+            13.5,
+            24
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "D6",
+          "path": [
+           [
+            16.5,
+            28
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "dur": 2.8
+       },
+       {
+        "caption": "D3 steps out to the ball. CB passes to LB, who is free.",
+        "moves": [
+         {
+          "id": "D3",
+          "path": [
+           [
+            9.6,
+            28
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "ball": {
+         "to": "LB",
+         "at": 0.5
+        }
+       },
+       {
+        "caption": "LB shoots before the rest of the defense arrives.",
+        "moves": [
+         {
+          "id": "LB",
+          "path": [
+           [
+            6.4,
+            30.8
+           ]
+          ],
+          "kind": "cut"
+         },
+         {
+          "id": "D2",
+          "path": [
+           [
+            6,
+            28.6
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "ball": {
+         "x": 9,
+         "y": 40,
+         "at": 0.5
+        },
+        "dur": 1.8
+       }
+      ]
+     }
+    }
+   },
+   {
+    "id": "quick_throw_off",
+    "title": "Quick throw-off",
+    "desc": "After conceding, restart at once while the other team is still running back.",
+    "levels": [
+     2
+    ],
+    "lesson": {
+     "board": {
+      "title": "Quick throw-off",
+      "a": "throw_off",
+      "view": [
+       -1.5,
+       42
+      ],
+      "players": [
+       {
+        "id": "D1",
+        "label": "D1",
+        "team": "b",
+        "x": 3,
+        "y": 24
+       },
+       {
+        "id": "D2",
+        "label": "D2",
+        "team": "b",
+        "x": 6,
+        "y": 27
+       },
+       {
+        "id": "D3",
+        "label": "D3",
+        "team": "b",
+        "x": 9,
+        "y": 23
+       },
+       {
+        "id": "D4",
+        "label": "D4",
+        "team": "b",
+        "x": 12,
+        "y": 26
+       },
+       {
+        "id": "D5",
+        "label": "D5",
+        "team": "b",
+        "x": 15,
+        "y": 24
+       },
+       {
+        "id": "D6",
+        "label": "D6",
+        "team": "b",
+        "x": 17,
+        "y": 28
+       },
+       {
+        "id": "bGK",
+        "label": "GK",
+        "team": "b",
+        "x": 10,
+        "y": 39.3
+       }
+      ],
+      "ball": {
+       "holder": "GK"
+      },
+      "focus": [
+       "CB",
+       "RW"
+      ],
+      "steps": [
+       {
+        "caption": "A goal against. The keeper throws straight to CB on the center line.",
+        "moves": [],
+        "ball": {
+         "to": "CB",
+         "at": 0.3
+        },
+        "dur": 1.6
+       },
+       {
+        "caption": "CB throws off at once and everyone runs.",
+        "moves": [
+         {
+          "id": "CB",
+          "path": [
+           [
+            10,
+            26
+           ]
+          ],
+          "kind": "dribble"
+         },
+         {
+          "id": "LW",
+          "path": [
+           [
+            2,
+            30
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "RW",
+          "path": [
+           [
+            18,
+            31
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "LB",
+          "path": [
+           [
+            5,
+            25.5
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "RB",
+          "path": [
+           [
+            15,
+            25.5
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "PV",
+          "path": [
+           [
+            10,
+            22
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "D1",
+          "path": [
+           [
+            3.4,
+            29
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "D2",
+          "path": [
+           [
+            6,
+            31
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "D3",
+          "path": [
+           [
+            8.6,
+            28.6
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "D4",
+          "path": [
+           [
+            12,
+            30.6
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "D5",
+          "path": [
+           [
+            14.6,
+            29
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "D6",
+          "path": [
+           [
+            16.6,
+            31
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "dur": 2.6
+       },
+       {
+        "caption": "CB finds RW ahead of the defense.",
+        "moves": [
+         {
+          "id": "RW",
+          "path": [
+           [
+            17.2,
+            35.4
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "ball": {
+         "to": "RW",
+         "at": 0.05
+        },
+        "dur": 1.6
+       },
+       {
+        "caption": "RW jumps in and shoots.",
+        "moves": [
+         {
+          "id": "RW",
+          "path": [
+           [
+            15.6,
+            37.2
+           ]
+          ],
+          "kind": "cut"
+         }
+        ],
+        "ball": {
+         "x": 10.8,
+         "y": 40,
+         "at": 0.5
+        },
+        "dur": 1.6
+       }
+      ]
+     }
+    }
+   },
+   {
+    "id": "free_throw",
+    "title": "Free throw at 9 meters",
+    "desc": "A set play: two attackers screen so a third can shoot over the wall.",
+    "levels": [
+     2
+    ],
+    "lesson": {
+     "board": {
+      "title": "Free throw at 9 meters",
+      "players": [
+       {
+        "id": "CB",
+        "label": "CB",
+        "team": "a",
+        "x": 10,
+        "y": 30.5
+       },
+       {
+        "id": "PV",
+        "label": "PV",
+        "team": "a",
+        "x": 8.8,
+        "y": 30.7
+       },
+       {
+        "id": "LB",
+        "label": "LB",
+        "team": "a",
+        "x": 11.2,
+        "y": 30.7
+       },
+       {
+        "id": "RB",
+        "label": "RB",
+        "team": "a",
+        "x": 15,
+        "y": 28.5
+       },
+       {
+        "id": "LW",
+        "label": "LW",
+        "team": "a",
+        "x": 1.3,
+        "y": 37.6
+       },
+       {
+        "id": "RW",
+        "label": "RW",
+        "team": "a",
+        "x": 18.7,
+        "y": 37.6
+       },
+       {
+        "id": "D1",
+        "label": "D1",
+        "team": "b",
+        "x": 2.3,
+        "y": 37.7
+       },
+       {
+        "id": "D2",
+        "label": "D2",
+        "team": "b",
+        "x": 6.2,
+        "y": 34
+       },
+       {
+        "id": "D3",
+        "label": "D3",
+        "team": "b",
+        "x": 8.8,
+        "y": 33.7
+       },
+       {
+        "id": "D4",
+        "label": "D4",
+        "team": "b",
+        "x": 11.2,
+        "y": 33.7
+       },
+       {
+        "id": "D5",
+        "label": "D5",
+        "team": "b",
+        "x": 13.8,
+        "y": 34
+       },
+       {
+        "id": "D6",
+        "label": "D6",
+        "team": "b",
+        "x": 17.7,
+        "y": 37.7
+       },
+       {
+        "id": "bGK",
+        "label": "GK",
+        "team": "b",
+        "x": 10,
+        "y": 39.3
+       }
+      ],
+      "ball": {
+       "holder": "CB"
+      },
+      "focus": [
+       "RB"
+      ],
+      "steps": [
+       {
+        "caption": "The attack sets up on the 9-meter line. Defenders must stand three meters back.",
+        "moves": [
+         {
+          "id": "RB",
+          "path": [
+           [
+            13.6,
+            28.4
+           ]
+          ],
+          "kind": "run"
+         }
+        ]
+       },
+       {
+        "caption": "CB taps the ball to RB, who runs across behind the others.",
+        "moves": [
+         {
+          "id": "RB",
+          "path": [
+           [
+            10.4,
+            28.6
+           ]
+          ],
+          "kind": "cut"
+         }
+        ],
+        "ball": {
+         "to": "RB",
+         "at": 0.5
+        }
+       },
+       {
+        "caption": "PV and LB screen two defenders. RB jumps and shoots over them.",
+        "moves": [
+         {
+          "id": "PV",
+          "path": [
+           [
+            8.9,
+            32.3
+           ]
+          ],
+          "kind": "screen"
+         },
+         {
+          "id": "LB",
+          "path": [
+           [
+            11.2,
+            32.3
+           ]
+          ],
+          "kind": "screen"
+         },
+         {
+          "id": "CB",
+          "path": [
+           [
+            7.4,
+            29.6
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "ball": {
+         "x": 9,
+         "y": 40,
+         "at": 0.55
+        },
+        "dur": 1.8
+       }
+      ]
+     }
+    }
+   },
+   {
+    "id": "seven_meter",
+    "title": "7-meter throw",
+    "desc": "A penalty throw: one shooter against the keeper.",
+    "levels": [
+     2
+    ],
+    "lesson": {
+     "board": {
+      "title": "7-meter throw",
+      "view": [
+       24,
+       42.2
+      ],
+      "players": [
+       {
+        "id": "CB",
+        "label": "CB",
+        "team": "a",
+        "x": 10,
+        "y": 32.6
+       },
+       {
+        "id": "LB",
+        "label": "LB",
+        "team": "a",
+        "x": 5,
+        "y": 29.6
+       },
+       {
+        "id": "RB",
+        "label": "RB",
+        "team": "a",
+        "x": 15,
+        "y": 29.6
+       },
+       {
+        "id": "PV",
+        "label": "PV",
+        "team": "a",
+        "x": 12.4,
+        "y": 30
+       },
+       {
+        "id": "LW",
+        "label": "LW",
+        "team": "a",
+        "x": 2,
+        "y": 31
+       },
+       {
+        "id": "RW",
+        "label": "RW",
+        "team": "a",
+        "x": 18,
+        "y": 31
+       },
+       {
+        "id": "D2",
+        "label": "D2",
+        "team": "b",
+        "x": 6.6,
+        "y": 30.2
+       },
+       {
+        "id": "D3",
+        "label": "D3",
+        "team": "b",
+        "x": 8.6,
+        "y": 30.4
+       },
+       {
+        "id": "D4",
+        "label": "D4",
+        "team": "b",
+        "x": 10.6,
+        "y": 30.2
+       },
+       {
+        "id": "D5",
+        "label": "D5",
+        "team": "b",
+        "x": 13.8,
+        "y": 30.2
+       },
+       {
+        "id": "D1",
+        "label": "D1",
+        "team": "b",
+        "x": 3.4,
+        "y": 31.4
+       },
+       {
+        "id": "D6",
+        "label": "D6",
+        "team": "b",
+        "x": 16.6,
+        "y": 31.4
+       },
+       {
+        "id": "bGK",
+        "label": "GK",
+        "team": "b",
+        "x": 10,
+        "y": 39.3
+       }
+      ],
+      "ball": {
+       "holder": "CB"
+      },
+      "focus": [
+       "CB",
+       "bGK"
+      ],
+      "steps": [
+       {
+        "caption": "The shooter stands at the 7-meter line. Everyone else waits outside 9 meters.",
+        "moves": [
+         {
+          "id": "bGK",
+          "path": [
+           [
+            10,
+            37.6
+           ]
+          ],
+          "kind": "run"
+         }
+        ]
+       },
+       {
+        "caption": "The keeper may come out as far as the 4-meter line to narrow the angle.",
+        "moves": [
+         {
+          "id": "bGK",
+          "path": [
+           [
+            10,
+            36.3
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "dur": 1.4
+       },
+       {
+        "caption": "On the whistle the shooter has three seconds, and shoots low to the corner.",
+        "moves": [],
+        "ball": {
+         "x": 11.2,
+         "y": 40,
+         "at": 0.5
+        },
+        "dur": 1.6
+       }
+      ]
+     }
+    }
+   }
+  ]
+ }
+}

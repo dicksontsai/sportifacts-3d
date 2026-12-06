@@ -74,7 +74,7 @@ function buildBoard(spec, sportKey){
     if (hi - lo < need) { const m = (lo+hi)/2; lo = m - need/2; hi = m + need/2; if (lo < lo0) { hi += lo0 - lo; lo = lo0; } if (hi > hi0) { lo -= hi - hi0; hi = hi0; } b.view = [Math.max(lo, lo0), hi]; }
   }
   if (F.holes) b.hole = normHole(spec.hole, F);
-  if (F.rScale) b.r = Math.max(F.rMin, (b.view[1]-b.view[0])*F.rScale);
+  if (F.rScale) b.r = clamp((b.view[1]-b.view[0])*F.rScale, F.rMin, F.rMax || Infinity);
   if (F.xFit) { const w = Math.min(F.x[1]-F.x[0], (b.view[1]-b.view[0])*F.xFit), c = F.xCenter ? clamp(num(spec.cx,0), F.x[0]+w/2, F.x[1]-w/2) : 0; b.xr = [c-w/2, c+w/2]; }
   if (spec.ball && typeof spec.ball === "object") {
     if (spec.ball.holder != null && map.has(String(spec.ball.holder))) b.ball = {holder:String(spec.ball.holder)};
@@ -179,8 +179,8 @@ function buildBoard(spec, sportKey){
     b.view = [Math.max(lo, F.yLim[0]-4), Math.min(hi, F.yLim[1]+4)];
   }
   if (Array.isArray(spec.focus)) b.focus = spec.focus.map(String).filter(id => map.has(id)).slice(0,4);
-  if (F.rScale) {   /* golf: the view may have grown, so size the dots and the width to the final view */
-    const span = b.view[1]-b.view[0]; b.r = Math.max(F.rMin, span*F.rScale);
+  if (F.rScale) {   /* golf, cricket: the view may have grown, so size the dots and the width to the final view */
+    const span = b.view[1]-b.view[0]; b.r = clamp(span*F.rScale, F.rMin, F.rMax || Infinity);
     const w = Math.min(F.x[1]-F.x[0], span*F.xFit), c = clamp(num(spec.cx,0), F.x[0]+w/2, F.x[1]-w/2); b.xr = [c-w/2, c+w/2];
   }
   return b;

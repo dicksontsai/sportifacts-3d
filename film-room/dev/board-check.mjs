@@ -30,9 +30,10 @@ export function loadEngine() {
 export const MAX_SIDE = {
   football: { a: 11, b: 11 }, soccer: { a: 11, b: 11 }, basketball: { a: 5, b: 5 }, baseball: { a: 4, b: 9 },
   hockey: { a: 6, b: 6 }, volleyball: { a: 6, b: 6 }, tennis: { a: 2, b: 2 }, rugby: { a: 15, b: 15 },
+  lacrosse: { a: 10, b: 10 }, ultimate: { a: 7, b: 7 }, handball: { a: 7, b: 7 }, cricket: { a: 2, b: 11 },
 };
 // The playing surface from side to side, where the board also shows the benches or the touchline.
-const SURFACE_X = { football: [0, 53.34], soccer: [0, 68], hockey: [0, 85], rugby: [0, 70] };
+const SURFACE_X = { football: [0, 53.34], soccer: [0, 68], hockey: [0, 85], rugby: [0, 70], lacrosse: [0, 60], ultimate: [0, 40], handball: [0, 20] };
 // Field units to metres, for running speeds.
 const METRES = { yards: 0.9144, feet: 0.3048, meters: 1 };
 const FB_LINEMEN = new Set(['LT', 'LG', 'C', 'RG', 'RT']);

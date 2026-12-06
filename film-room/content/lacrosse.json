@@ -1,0 +1,3053 @@
+{
+ "sport": "lacrosse",
+ "levels": [
+  "Youth",
+  "High school",
+  "College"
+ ],
+ "tabs": [
+  {
+   "key": "offense",
+   "title": "Offense"
+  },
+  {
+   "key": "defense",
+   "title": "Defense"
+  },
+  {
+   "key": "transition",
+   "title": "Transition"
+  }
+ ],
+ "topics": {
+  "offense": [
+   {
+    "id": "alley_dodge",
+    "title": "Alley dodge",
+    "desc": "A midfielder dodges from up top, runs down the alley and shoots.",
+    "levels": [
+     2
+    ],
+    "lesson": {
+     "board": {
+      "title": "Alley dodge",
+      "a": "set_222",
+      "b": "man",
+      "players": [],
+      "ball": {
+       "holder": "M1"
+      },
+      "focus": [
+       "M1"
+      ],
+      "steps": [
+       {
+        "caption": "M1 has the ball up top. A3 slides across the crease to open the left alley.",
+        "moves": [
+         {
+          "id": "A3",
+          "path": [
+           [
+            30,
+            87
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "bD3",
+          "path": [
+           [
+            30,
+            89.8
+           ]
+          ],
+          "kind": "run"
+         }
+        ]
+       },
+       {
+        "caption": "M1 splits left and drives down the alley.",
+        "moves": [
+         {
+          "id": "M1",
+          "path": [
+           [
+            16,
+            81
+           ],
+           [
+            17.5,
+            88
+           ]
+          ],
+          "kind": "dribble"
+         },
+         {
+          "id": "bM1",
+          "path": [
+           [
+            19,
+            82
+           ],
+           [
+            20.3,
+            86.8
+           ]
+          ],
+          "kind": "run"
+         }
+        ]
+       },
+       {
+        "caption": "A step ahead of the defender, M1 shoots on the run.",
+        "moves": [
+         {
+          "id": "M1",
+          "path": [
+           [
+            19,
+            90.5
+           ]
+          ],
+          "kind": "dribble"
+         },
+         {
+          "id": "bM1",
+          "path": [
+           [
+            21.5,
+            89
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "ball": {
+         "x": 29.3,
+         "y": 95,
+         "at": 0.35
+        },
+        "dur": 1.6
+       }
+      ]
+     }
+    }
+   },
+   {
+    "id": "dodge_from_x",
+    "title": "Dodge from X",
+    "desc": "An attacker drives from behind the goal and turns the corner.",
+    "levels": [
+     2
+    ],
+    "lesson": {
+     "board": {
+      "title": "Dodge from X",
+      "a": "set_141",
+      "b": "man",
+      "players": [],
+      "ball": {
+       "holder": "A3"
+      },
+      "focus": [
+       "A3"
+      ],
+      "steps": [
+       {
+        "caption": "A3 has the ball at X. The two crease players clear to the left.",
+        "moves": [
+         {
+          "id": "M3",
+          "path": [
+           [
+            29,
+            85.5
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "bM3",
+          "path": [
+           [
+            29.3,
+            88.2
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "M2",
+          "path": [
+           [
+            23,
+            87.5
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "bM2",
+          "path": [
+           [
+            24.8,
+            89.5
+           ]
+          ],
+          "kind": "run"
+         }
+        ]
+       },
+       {
+        "caption": "A3 drives to the right pipe. bD3 keeps pace.",
+        "moves": [
+         {
+          "id": "A3",
+          "path": [
+           [
+            36,
+            101.5
+           ],
+           [
+            38,
+            97
+           ]
+          ],
+          "kind": "dribble"
+         },
+         {
+          "id": "bD3",
+          "path": [
+           [
+            34,
+            99
+           ],
+           [
+            35.5,
+            96.5
+           ]
+          ],
+          "kind": "run"
+         }
+        ]
+       },
+       {
+        "caption": "A3 turns the corner above the goal line.",
+        "moves": [
+         {
+          "id": "A3",
+          "path": [
+           [
+            38,
+            93.5
+           ],
+           [
+            35.5,
+            91
+           ]
+          ],
+          "kind": "dribble"
+         },
+         {
+          "id": "bD3",
+          "path": [
+           [
+            35,
+            94.2
+           ]
+          ],
+          "kind": "run"
+         }
+        ]
+       },
+       {
+        "caption": "A3 has a step, and shoots from five yards.",
+        "moves": [],
+        "ball": {
+         "x": 30.6,
+         "y": 95,
+         "at": 0.1
+        },
+        "dur": 1.4
+       }
+      ]
+     }
+    }
+   },
+   {
+    "id": "give_and_go",
+    "title": "Give and go",
+    "desc": "Pass, cut hard to the goal, and take the return pass.",
+    "levels": [
+     2
+    ],
+    "lesson": {
+     "board": {
+      "title": "Give and go",
+      "a": "set_132",
+      "b": "man",
+      "players": [],
+      "ball": {
+       "holder": "M1"
+      },
+      "focus": [
+       "M1",
+       "M3"
+      ],
+      "steps": [
+       {
+        "caption": "M1 passes to M3 on the right wing.",
+        "moves": [],
+        "ball": {
+         "to": "M3",
+         "at": 0.3
+        }
+       },
+       {
+        "caption": "M1 cuts to the goal as bM1 watches the ball. A3 pops out to make room.",
+        "moves": [
+         {
+          "id": "M1",
+          "path": [
+           [
+            33,
+            82
+           ],
+           [
+            32.5,
+            88.5
+           ]
+          ],
+          "kind": "cut"
+         },
+         {
+          "id": "bM1",
+          "path": [
+           [
+            30.5,
+            81.5
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "A3",
+          "path": [
+           [
+            24,
+            87
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "bD3",
+          "path": [
+           [
+            25.8,
+            89.5
+           ]
+          ],
+          "kind": "run"
+         }
+        ]
+       },
+       {
+        "caption": "M3 feeds M1 on the cut.",
+        "moves": [],
+        "ball": {
+         "to": "M1",
+         "at": 0.1
+        },
+        "dur": 1.4
+       },
+       {
+        "caption": "M1 catches and finishes.",
+        "moves": [],
+        "ball": {
+         "x": 30.4,
+         "y": 95,
+         "at": 0.2
+        },
+        "dur": 1.2
+       }
+      ]
+     }
+    }
+   },
+   {
+    "id": "pick_at_x",
+    "title": "Pick and roll at X",
+    "desc": "Two attackers work a pick behind the goal.",
+    "levels": [
+     2
+    ],
+    "lesson": {
+     "board": {
+      "title": "Pick and roll at X",
+      "a": "set_222",
+      "b": "man",
+      "players": [],
+      "ball": {
+       "holder": "A2"
+      },
+      "focus": [
+       "A1",
+       "A2"
+      ],
+      "steps": [
+       {
+        "caption": "A1 comes across to set a pick at X for A2.",
+        "moves": [
+         {
+          "id": "A1",
+          "path": [
+           [
+            31,
+            103
+           ]
+          ],
+          "kind": "screen"
+         },
+         {
+          "id": "bD1",
+          "path": [
+           [
+            30.5,
+            100.4
+           ]
+          ],
+          "kind": "run"
+         }
+        ]
+       },
+       {
+        "caption": "A2 runs bD2 into the pick and comes around the left side.",
+        "moves": [
+         {
+          "id": "A2",
+          "path": [
+           [
+            34,
+            105
+           ],
+           [
+            26,
+            103.5
+           ],
+           [
+            22.5,
+            99
+           ]
+          ],
+          "kind": "dribble"
+         },
+         {
+          "id": "bD2",
+          "path": [
+           [
+            33,
+            102.6
+           ]
+          ],
+          "kind": "run"
+         }
+        ]
+       },
+       {
+        "caption": "bD1 switches onto the ball. A1 rolls to the front of the goal. A3 clears.",
+        "moves": [
+         {
+          "id": "bD1",
+          "path": [
+           [
+            24.6,
+            98
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "A1",
+          "path": [
+           [
+            27.5,
+            100
+           ],
+           [
+            26.4,
+            93.2
+           ]
+          ],
+          "kind": "cut"
+         },
+         {
+          "id": "A3",
+          "path": [
+           [
+            21,
+            86
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "bD3",
+          "path": [
+           [
+            23,
+            88.4
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "bD2",
+          "path": [
+           [
+            28.5,
+            99.5
+           ]
+          ],
+          "kind": "run"
+         }
+        ]
+       },
+       {
+        "caption": "A2 feeds A1 on the doorstep.",
+        "moves": [],
+        "ball": {
+         "to": "A1",
+         "at": 0.1
+        },
+        "dur": 1.4
+       },
+       {
+        "caption": "A1 finishes before bD2 can get there.",
+        "moves": [
+         {
+          "id": "bD2",
+          "path": [
+           [
+            26.5,
+            97.8
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "ball": {
+         "x": 29.4,
+         "y": 95,
+         "at": 0.1
+        },
+        "dur": 1.2
+       }
+      ]
+     }
+    }
+   },
+   {
+    "id": "swing_through_x",
+    "title": "Swing it through X",
+    "desc": "Move the ball around the outside faster than the defense can turn.",
+    "levels": [
+     2
+    ],
+    "lesson": {
+     "board": {
+      "title": "Swing it through X",
+      "a": "set_231",
+      "b": "man",
+      "players": [],
+      "ball": {
+       "holder": "M2"
+      },
+      "focus": [
+       "A3"
+      ],
+      "steps": [
+       {
+        "caption": "M2 passes down to A2 on the wing.",
+        "moves": [],
+        "ball": {
+         "to": "A2",
+         "at": 0.3
+        }
+       },
+       {
+        "caption": "A2 moves it behind to A3 at X. The defenders turn their heads.",
+        "moves": [],
+        "ball": {
+         "to": "A3",
+         "at": 0.3
+        }
+       },
+       {
+        "caption": "A3 swings it on to A1 on the far wing.",
+        "moves": [],
+        "ball": {
+         "to": "A1",
+         "at": 0.3
+        }
+       },
+       {
+        "caption": "M3 cuts off the crease toward the ball, and A1 feeds the cut.",
+        "moves": [
+         {
+          "id": "M3",
+          "path": [
+           [
+            25.5,
+            90.5
+           ]
+          ],
+          "kind": "cut"
+         },
+         {
+          "id": "bM3",
+          "path": [
+           [
+            28,
+            92
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "ball": {
+         "to": "M3",
+         "at": 0.35
+        }
+       },
+       {
+        "caption": "M3 catches and shoots.",
+        "moves": [],
+        "ball": {
+         "x": 29.2,
+         "y": 95,
+         "at": 0.15
+        },
+        "dur": 1.2
+       }
+      ]
+     }
+    }
+   },
+   {
+    "id": "motion_231",
+    "title": "2-3-1 motion",
+    "desc": "Pass, cut and fill: the shape stays while the players rotate.",
+    "levels": [
+     2
+    ],
+    "lesson": {
+     "board": {
+      "title": "2-3-1 motion",
+      "a": "set_231",
+      "b": "man",
+      "players": [],
+      "ball": {
+       "holder": "M1"
+      },
+      "steps": [
+       {
+        "caption": "M1 passes down to A1 and cuts through to the crease.",
+        "moves": [
+         {
+          "id": "M1",
+          "path": [
+           [
+            24,
+            83
+           ],
+           [
+            28,
+            88
+           ]
+          ],
+          "kind": "cut"
+         },
+         {
+          "id": "bM1",
+          "path": [
+           [
+            25.5,
+            85
+           ],
+           [
+            29,
+            90.6
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "ball": {
+         "to": "A1",
+         "at": 0.1
+        }
+       },
+       {
+        "caption": "M3 pops out of the crease to fill the spot up top.",
+        "moves": [
+         {
+          "id": "M3",
+          "path": [
+           [
+            33,
+            84
+           ],
+           [
+            22,
+            77.5
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "bM3",
+          "path": [
+           [
+            32,
+            86
+           ],
+           [
+            23.3,
+            80
+           ]
+          ],
+          "kind": "run"
+         }
+        ]
+       },
+       {
+        "caption": "A1 carries to X. A3 comes up the far side, and A2 and M2 rotate.",
+        "moves": [
+         {
+          "id": "A1",
+          "path": [
+           [
+            14,
+            98
+           ],
+           [
+            28,
+            103.5
+           ]
+          ],
+          "kind": "dribble"
+         },
+         {
+          "id": "bD1",
+          "path": [
+           [
+            16,
+            97
+           ],
+           [
+            28.6,
+            100.6
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "A3",
+          "path": [
+           [
+            42,
+            101
+           ],
+           [
+            51,
+            91
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "bD3",
+          "path": [
+           [
+            40,
+            99
+           ],
+           [
+            48.5,
+            91.4
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "A2",
+          "path": [
+           [
+            42,
+            78
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "bD2",
+          "path": [
+           [
+            40.5,
+            80.5
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "M2",
+          "path": [
+           [
+            31,
+            76
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "bM2",
+          "path": [
+           [
+            30.8,
+            78.6
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "dur": 3
+       },
+       {
+        "caption": "The set is a 2-3-1 again, with everyone in a new spot.",
+        "moves": []
+       }
+      ]
+     }
+    }
+   },
+   {
+    "id": "invert",
+    "title": "Invert",
+    "desc": "A midfielder goes behind the goal to dodge a short-stick defender.",
+    "levels": [
+     2
+    ],
+    "lesson": {
+     "board": {
+      "title": "Invert",
+      "a": "set_231",
+      "b": "man",
+      "players": [],
+      "ball": {
+       "holder": "M1"
+      },
+      "focus": [
+       "M2"
+      ],
+      "steps": [
+       {
+        "caption": "M2 and A3 trade places: M2 runs to X, A3 comes up top.",
+        "moves": [
+         {
+          "id": "M2",
+          "path": [
+           [
+            46,
+            86
+           ],
+           [
+            44,
+            99
+           ],
+           [
+            31,
+            103.5
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "bM2",
+          "path": [
+           [
+            44,
+            86
+           ],
+           [
+            41.5,
+            98
+           ],
+           [
+            30.8,
+            100.6
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "A3",
+          "path": [
+           [
+            36,
+            104
+           ],
+           [
+            43,
+            92
+           ],
+           [
+            40,
+            77
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "bD3",
+          "path": [
+           [
+            36,
+            101
+           ],
+           [
+            41,
+            91
+           ],
+           [
+            38.7,
+            79.3
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "dur": 3
+       },
+       {
+        "caption": "M1 passes down to A1.",
+        "moves": [],
+        "ball": {
+         "to": "A1",
+         "at": 0.3
+        }
+       },
+       {
+        "caption": "A1 moves it to M2 at X.",
+        "moves": [],
+        "ball": {
+         "to": "M2",
+         "at": 0.3
+        }
+       },
+       {
+        "caption": "M2 dodges from X against the short stick.",
+        "moves": [
+         {
+          "id": "M2",
+          "path": [
+           [
+            25,
+            102.5
+           ],
+           [
+            22.5,
+            97.5
+           ],
+           [
+            25,
+            92.5
+           ]
+          ],
+          "kind": "dribble"
+         },
+         {
+          "id": "bM2",
+          "path": [
+           [
+            26,
+            100
+           ],
+           [
+            25,
+            96.2
+           ]
+          ],
+          "kind": "run"
+         }
+        ]
+       },
+       {
+        "caption": "M2 turns the corner and shoots.",
+        "moves": [],
+        "ball": {
+         "x": 29.2,
+         "y": 95,
+         "at": 0.1
+        },
+        "dur": 1.2
+       }
+      ]
+     }
+    }
+   },
+   {
+    "id": "backdoor",
+    "title": "Backdoor cut",
+    "desc": "When a defender overplays, cut behind to the goal.",
+    "levels": [
+     2
+    ],
+    "lesson": {
+     "board": {
+      "title": "Backdoor cut",
+      "a": "set_132",
+      "b": "man",
+      "players": [],
+      "ball": {
+       "holder": "A1"
+      },
+      "focus": [
+       "M2"
+      ],
+      "steps": [
+       {
+        "caption": "A1 has the ball behind. bM2 overplays M2 on the wing and watches the ball.",
+        "moves": [
+         {
+          "id": "bM2",
+          "path": [
+           [
+            13,
+            89.5
+           ]
+          ],
+          "kind": "run"
+         }
+        ]
+       },
+       {
+        "caption": "M2 steps up, then cuts behind to the goal. A3 clears out.",
+        "moves": [
+         {
+          "id": "M2",
+          "path": [
+           [
+            11,
+            83.5
+           ],
+           [
+            19,
+            88
+           ],
+           [
+            25.5,
+            91
+           ]
+          ],
+          "kind": "cut"
+         },
+         {
+          "id": "A3",
+          "path": [
+           [
+            35.5,
+            88
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "bD3",
+          "path": [
+           [
+            34,
+            90.5
+           ]
+          ],
+          "kind": "run"
+         }
+        ]
+       },
+       {
+        "caption": "A1 feeds M2 in front.",
+        "moves": [
+         {
+          "id": "bM2",
+          "path": [
+           [
+            22,
+            91
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "ball": {
+         "to": "M2",
+         "at": 0.1
+        },
+        "dur": 1.4
+       },
+       {
+        "caption": "M2 catches and scores.",
+        "moves": [],
+        "ball": {
+         "x": 29.3,
+         "y": 95,
+         "at": 0.15
+        },
+        "dur": 1.2
+       }
+      ]
+     }
+    }
+   },
+   {
+    "id": "sweep",
+    "title": "Sweep off a pick",
+    "desc": "A midfielder runs across the top off a pick and shoots on the run.",
+    "levels": [
+     2
+    ],
+    "lesson": {
+     "board": {
+      "title": "Sweep off a pick",
+      "a": "set_141",
+      "b": "man",
+      "players": [],
+      "ball": {
+       "holder": "M1"
+      },
+      "focus": [
+       "M1",
+       "M3"
+      ],
+      "steps": [
+       {
+        "caption": "M3 comes up from the crease to set a pick.",
+        "moves": [
+         {
+          "id": "M3",
+          "path": [
+           [
+            34.5,
+            79
+           ]
+          ],
+          "kind": "screen"
+         },
+         {
+          "id": "bM3",
+          "path": [
+           [
+            34,
+            81.8
+           ]
+          ],
+          "kind": "run"
+         }
+        ]
+       },
+       {
+        "caption": "M1 sweeps right off the pick. bM1 is caught on it.",
+        "moves": [
+         {
+          "id": "M1",
+          "path": [
+           [
+            36,
+            77
+           ],
+           [
+            42,
+            81.5
+           ]
+          ],
+          "kind": "dribble"
+         },
+         {
+          "id": "bM1",
+          "path": [
+           [
+            33.8,
+            76.6
+           ]
+          ],
+          "kind": "run"
+         }
+        ]
+       },
+       {
+        "caption": "bM3 is late to switch. M1 shoots on the run.",
+        "moves": [
+         {
+          "id": "bM3",
+          "path": [
+           [
+            39.5,
+            83.5
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "M1",
+          "path": [
+           [
+            43.5,
+            84
+           ]
+          ],
+          "kind": "dribble"
+         }
+        ],
+        "ball": {
+         "x": 30.7,
+         "y": 95,
+         "at": 0.4
+        },
+        "dur": 1.6
+       }
+      ]
+     }
+    }
+   }
+  ],
+  "defense": [
+   {
+    "id": "adjacent_slide",
+    "title": "Adjacent slide",
+    "desc": "The nearest defender leaves an attacker to stop the dodger.",
+    "levels": [
+     2
+    ],
+    "lesson": {
+     "board": {
+      "title": "Adjacent slide",
+      "a": "set_231",
+      "b": "man",
+      "players": [],
+      "ball": {
+       "holder": "M1"
+      },
+      "focus": [
+       "bD1"
+      ],
+      "steps": [
+       {
+        "caption": "M1 beats bM1 down the left alley.",
+        "moves": [
+         {
+          "id": "M1",
+          "path": [
+           [
+            15,
+            81
+           ],
+           [
+            16,
+            86.5
+           ]
+          ],
+          "kind": "dribble"
+         },
+         {
+          "id": "bM1",
+          "path": [
+           [
+            18.5,
+            83.5
+           ]
+          ],
+          "kind": "run"
+         }
+        ]
+       },
+       {
+        "caption": "bD1 slides over from the next attacker, A1, and stops the ball.",
+        "moves": [
+         {
+          "id": "bD1",
+          "path": [
+           [
+            15.2,
+            89
+           ]
+          ],
+          "kind": "rush"
+         }
+        ],
+        "dur": 1.6
+       },
+       {
+        "caption": "bM1 recovers to A1, the player bD1 left. Nobody is open.",
+        "moves": [
+         {
+          "id": "bM1",
+          "path": [
+           [
+            11.8,
+            91.2
+           ]
+          ],
+          "kind": "run"
+         }
+        ]
+       }
+      ]
+     }
+    }
+   },
+   {
+    "id": "crease_slide",
+    "title": "Crease slide and second slide",
+    "desc": "Help comes from the crease, and a second defender fills in behind.",
+    "levels": [
+     2
+    ],
+    "lesson": {
+     "board": {
+      "title": "Crease slide and second slide",
+      "a": "set_231",
+      "b": "man",
+      "players": [],
+      "ball": {
+       "holder": "M2"
+      },
+      "focus": [
+       "bM3",
+       "bD2"
+      ],
+      "steps": [
+       {
+        "caption": "M2 beats bM2 down the right alley.",
+        "moves": [
+         {
+          "id": "M2",
+          "path": [
+           [
+            45,
+            81
+           ],
+           [
+            44,
+            86.5
+           ]
+          ],
+          "kind": "dribble"
+         },
+         {
+          "id": "bM2",
+          "path": [
+           [
+            41.5,
+            83.5
+           ]
+          ],
+          "kind": "run"
+         }
+        ]
+       },
+       {
+        "caption": "bM3 slides out from the crease to meet the dodge.",
+        "moves": [
+         {
+          "id": "bM3",
+          "path": [
+           [
+            41.6,
+            88.2
+           ]
+          ],
+          "kind": "rush"
+         }
+        ],
+        "dur": 1.6
+       },
+       {
+        "caption": "bD2 drops in from the wing to cover the crease: the second slide.",
+        "moves": [
+         {
+          "id": "bD2",
+          "path": [
+           [
+            32.5,
+            91.3
+           ]
+          ],
+          "kind": "run"
+         }
+        ]
+       },
+       {
+        "caption": "bM2 recovers to A2, the player left on the wing.",
+        "moves": [
+         {
+          "id": "bM2",
+          "path": [
+           [
+            48.6,
+            89.6
+           ]
+          ],
+          "kind": "run"
+         }
+        ]
+       }
+      ]
+     }
+    }
+   },
+   {
+    "id": "backer_zone",
+    "title": "Backer zone",
+    "desc": "Each defender guards an area, with one backer in the middle to help.",
+    "levels": [
+     2
+    ],
+    "lesson": {
+     "board": {
+      "title": "Backer zone",
+      "a": "set_132",
+      "b": "zone",
+      "players": [
+       {
+        "id": "A3",
+        "x": 33.5,
+        "y": 88
+       }
+      ],
+      "ball": {
+       "holder": "M1"
+      },
+      "focus": [
+       "bD3"
+      ],
+      "steps": [
+       {
+        "caption": "M1 has the ball up top. bM2 steps out; the others guard their areas.",
+        "moves": [
+         {
+          "id": "bM2",
+          "path": [
+           [
+            30,
+            77.8
+           ]
+          ],
+          "kind": "run"
+         }
+        ]
+       },
+       {
+        "caption": "M1 passes to M3 on the wing. bM3 takes the ball and the zone shifts over.",
+        "moves": [
+         {
+          "id": "bM3",
+          "path": [
+           [
+            46.5,
+            85.2
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "bM2",
+          "path": [
+           [
+            35,
+            81
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "bM1",
+          "path": [
+           [
+            25,
+            83
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "bD2",
+          "path": [
+           [
+            40.5,
+            93
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "ball": {
+         "to": "M3",
+         "at": 0.1
+        }
+       },
+       {
+        "caption": "M3 passes behind to A2. bD2 goes out, and the backer bD3 covers the crease.",
+        "moves": [
+         {
+          "id": "bD2",
+          "path": [
+           [
+            38.6,
+            99.4
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "bD3",
+          "path": [
+           [
+            32.2,
+            90.8
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "bM3",
+          "path": [
+           [
+            42,
+            87
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "bD1",
+          "path": [
+           [
+            25.5,
+            93.5
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "ball": {
+         "to": "A2",
+         "at": 0.1
+        }
+       }
+      ]
+     }
+    }
+   },
+   {
+    "id": "pick_switch",
+    "title": "Switch on a pick",
+    "desc": "Two defenders trade matchups so the dodger never gets a step.",
+    "levels": [
+     2
+    ],
+    "lesson": {
+     "board": {
+      "title": "Switch on a pick",
+      "a": "set_222",
+      "b": "man",
+      "players": [],
+      "ball": {
+       "holder": "M1"
+      },
+      "focus": [
+       "bM1",
+       "bM2"
+      ],
+      "steps": [
+       {
+        "caption": "M2 comes over to set a pick for M1.",
+        "moves": [
+         {
+          "id": "M2",
+          "path": [
+           [
+            24.5,
+            76.5
+           ]
+          ],
+          "kind": "screen"
+         },
+         {
+          "id": "bM2",
+          "path": [
+           [
+            25.5,
+            79.3
+           ]
+          ],
+          "kind": "run"
+         }
+        ]
+       },
+       {
+        "caption": "M1 dodges right off the pick.",
+        "moves": [
+         {
+          "id": "M1",
+          "path": [
+           [
+            26,
+            74.5
+           ],
+           [
+            32,
+            78
+           ]
+          ],
+          "kind": "dribble"
+         }
+        ]
+       },
+       {
+        "caption": "bM2 calls the switch and takes the ball. bM1 stays with the picker.",
+        "moves": [
+         {
+          "id": "bM2",
+          "path": [
+           [
+            31.5,
+            80.8
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "bM1",
+          "path": [
+           [
+            23.5,
+            79.2
+           ]
+          ],
+          "kind": "run"
+         }
+        ]
+       },
+       {
+        "caption": "M2 rolls to the goal, but bM1 is already on the hip.",
+        "moves": [
+         {
+          "id": "M2",
+          "path": [
+           [
+            26,
+            84
+           ]
+          ],
+          "kind": "cut"
+         },
+         {
+          "id": "bM1",
+          "path": [
+           [
+            27,
+            86.4
+           ]
+          ],
+          "kind": "run"
+         }
+        ]
+       }
+      ]
+     }
+    }
+   },
+   {
+    "id": "deny_topside",
+    "title": "Deny topside",
+    "desc": "Behind the goal, the defender takes away the turn to the front.",
+    "levels": [
+     2
+    ],
+    "lesson": {
+     "board": {
+      "title": "Deny topside",
+      "a": "set_141",
+      "b": "man",
+      "players": [],
+      "ball": {
+       "holder": "A3"
+      },
+      "focus": [
+       "bD3"
+      ],
+      "steps": [
+       {
+        "caption": "A3 drives right from X.",
+        "moves": [
+         {
+          "id": "A3",
+          "path": [
+           [
+            36,
+            101.5
+           ],
+           [
+            38,
+            98
+           ]
+          ],
+          "kind": "dribble"
+         },
+         {
+          "id": "bD3",
+          "path": [
+           [
+            34,
+            99.5
+           ],
+           [
+            36,
+            96.2
+           ]
+          ],
+          "kind": "run"
+         }
+        ]
+       },
+       {
+        "caption": "bD3 gets to the goal line first and turns A3 back.",
+        "moves": [
+         {
+          "id": "A3",
+          "path": [
+           [
+            36,
+            102.5
+           ]
+          ],
+          "kind": "dribble"
+         },
+         {
+          "id": "bD3",
+          "path": [
+           [
+            34.6,
+            99.8
+           ]
+          ],
+          "kind": "run"
+         }
+        ]
+       },
+       {
+        "caption": "A3 tries the left side. bD3 is there too.",
+        "moves": [
+         {
+          "id": "A3",
+          "path": [
+           [
+            26,
+            103
+           ],
+           [
+            22.5,
+            98.5
+           ]
+          ],
+          "kind": "dribble"
+         },
+         {
+          "id": "bD3",
+          "path": [
+           [
+            27,
+            100
+           ],
+           [
+            24.5,
+            96.4
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "dur": 2.6
+       }
+      ]
+     }
+    }
+   },
+   {
+    "id": "man_down_box",
+    "title": "Man-down: box and one",
+    "desc": "One player short, four defend a box and one stays on the crease.",
+    "levels": [
+     2
+    ],
+    "lesson": {
+     "board": {
+      "title": "Man-down: box and one",
+      "players": [
+       {
+        "id": "M1",
+        "label": "M1",
+        "team": "a",
+        "x": 15,
+        "y": 78
+       },
+       {
+        "id": "M2",
+        "label": "M2",
+        "team": "a",
+        "x": 30,
+        "y": 76
+       },
+       {
+        "id": "M3",
+        "label": "M3",
+        "team": "a",
+        "x": 45,
+        "y": 78
+       },
+       {
+        "id": "A1",
+        "label": "A1",
+        "team": "a",
+        "x": 16,
+        "y": 96
+       },
+       {
+        "id": "A3",
+        "label": "A3",
+        "team": "a",
+        "x": 30,
+        "y": 89
+       },
+       {
+        "id": "A2",
+        "label": "A2",
+        "team": "a",
+        "x": 44,
+        "y": 96
+       },
+       {
+        "id": "bM1",
+        "label": "M1",
+        "team": "b",
+        "x": 23,
+        "y": 82
+       },
+       {
+        "id": "bM2",
+        "label": "M2",
+        "team": "b",
+        "x": 37,
+        "y": 82
+       },
+       {
+        "id": "bD1",
+        "label": "D1",
+        "team": "b",
+        "x": 24,
+        "y": 93
+       },
+       {
+        "id": "bD2",
+        "label": "D2",
+        "team": "b",
+        "x": 36,
+        "y": 93
+       },
+       {
+        "id": "bD3",
+        "label": "D3",
+        "team": "b",
+        "x": 30,
+        "y": 91.6
+       },
+       {
+        "id": "bG",
+        "label": "G",
+        "team": "b",
+        "x": 30,
+        "y": 94.4
+       }
+      ],
+      "ball": {
+       "holder": "M2"
+      },
+      "focus": [
+       "bD1",
+       "bD2"
+      ],
+      "steps": [
+       {
+        "caption": "Six attack five. Four defenders form a box; bD3 guards the crease.",
+        "moves": []
+       },
+       {
+        "caption": "M2 passes to M3. The top of the box shifts to the ball.",
+        "moves": [
+         {
+          "id": "bM2",
+          "path": [
+           [
+            41.5,
+            81.5
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "bM1",
+          "path": [
+           [
+            27,
+            83
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "ball": {
+         "to": "M3",
+         "at": 0.1
+        }
+       },
+       {
+        "caption": "M3 passes down to A2. bD2 goes out; bD1 slides across to the far pipe.",
+        "moves": [
+         {
+          "id": "bD2",
+          "path": [
+           [
+            41.5,
+            95
+           ]
+          ],
+          "kind": "rush"
+         },
+         {
+          "id": "bD1",
+          "path": [
+           [
+            27,
+            94
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "bM2",
+          "path": [
+           [
+            40,
+            86.5
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "ball": {
+         "to": "A2",
+         "at": 0.1
+        }
+       },
+       {
+        "caption": "A2 looks across for A1. bM1 drops to take the pass away.",
+        "moves": [
+         {
+          "id": "bM1",
+          "path": [
+           [
+            20.5,
+            91
+           ]
+          ],
+          "kind": "run"
+         }
+        ]
+       }
+      ]
+     }
+    }
+   }
+  ],
+  "transition": [
+   {
+    "id": "faceoff_wing",
+    "title": "Face-off: win it to the wing",
+    "desc": "The face-off player pulls the ball out to a wing player running in.",
+    "levels": [
+     2
+    ],
+    "lesson": {
+     "board": {
+      "title": "Face-off: win it to the wing",
+      "a": "face_off",
+      "b": "face_off",
+      "view": [
+       22,
+       88
+      ],
+      "players": [],
+      "ball": {
+       "x": 30,
+       "y": 55
+      },
+      "focus": [
+       "M2",
+       "M1"
+      ],
+      "steps": [
+       {
+        "caption": "At the whistle M2 clamps the ball. The wings break in from both sides.",
+        "moves": [
+         {
+          "id": "M1",
+          "path": [
+           [
+            20,
+            54
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "M3",
+          "path": [
+           [
+            40,
+            53.5
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "bM1",
+          "path": [
+           [
+            41,
+            57
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "bM3",
+          "path": [
+           [
+            20,
+            58
+           ]
+          ],
+          "kind": "run"
+         }
+        ]
+       },
+       {
+        "caption": "M2 rakes the ball out to the left, into open grass.",
+        "moves": [
+         {
+          "id": "M2",
+          "path": [
+           [
+            28.6,
+            52.6
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "ball": {
+         "x": 23,
+         "y": 50.5,
+         "at": 0.4
+        },
+        "dur": 1.6
+       },
+       {
+        "caption": "M1 scoops the ground ball in stride.",
+        "moves": [
+         {
+          "id": "M1",
+          "path": [
+           [
+            22.6,
+            50.9
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "ball": {
+         "to": "M1",
+         "at": 0.6
+        },
+        "dur": 1.6
+       },
+       {
+        "caption": "M1 turns upfield and carries over the restraining line. Fast break.",
+        "moves": [
+         {
+          "id": "M1",
+          "path": [
+           [
+            20,
+            60
+           ],
+           [
+            23,
+            76
+           ]
+          ],
+          "kind": "dribble"
+         },
+         {
+          "id": "bM3",
+          "path": [
+           [
+            19,
+            63
+           ],
+           [
+            21,
+            72
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "dur": 3
+       }
+      ]
+     }
+    }
+   },
+   {
+    "id": "fast_break",
+    "title": "Fast break: four on three",
+    "desc": "The attack spreads in an L and passes around the rotating triangle.",
+    "levels": [
+     2
+    ],
+    "lesson": {
+     "board": {
+      "title": "Fast break: four on three",
+      "players": [
+       {
+        "id": "M1",
+        "label": "M1",
+        "team": "a",
+        "x": 30,
+        "y": 68
+       },
+       {
+        "id": "A3",
+        "label": "A3",
+        "team": "a",
+        "x": 41,
+        "y": 80
+       },
+       {
+        "id": "A1",
+        "label": "A1",
+        "team": "a",
+        "x": 21,
+        "y": 92.5
+       },
+       {
+        "id": "A2",
+        "label": "A2",
+        "team": "a",
+        "x": 39,
+        "y": 92.5
+       },
+       {
+        "id": "bD3",
+        "label": "D3",
+        "team": "b",
+        "x": 30,
+        "y": 83
+       },
+       {
+        "id": "bD1",
+        "label": "D1",
+        "team": "b",
+        "x": 26,
+        "y": 91.5
+       },
+       {
+        "id": "bD2",
+        "label": "D2",
+        "team": "b",
+        "x": 34,
+        "y": 91.5
+       },
+       {
+        "id": "bG",
+        "label": "G",
+        "team": "b",
+        "x": 30,
+        "y": 94.4
+       }
+      ],
+      "ball": {
+       "holder": "M1"
+      },
+      "focus": [
+       "A3",
+       "A2"
+      ],
+      "steps": [
+       {
+        "caption": "M1 carries down the middle. Three defenders set a triangle.",
+        "moves": [
+         {
+          "id": "M1",
+          "path": [
+           [
+            30,
+            76
+           ]
+          ],
+          "kind": "dribble"
+         }
+        ]
+       },
+       {
+        "caption": "The point defender bD3 steps out to stop the ball. M1 passes to A3.",
+        "moves": [
+         {
+          "id": "bD3",
+          "path": [
+           [
+            30,
+            79
+           ]
+          ],
+          "kind": "rush"
+         }
+        ],
+        "ball": {
+         "to": "A3",
+         "at": 0.5
+        }
+       },
+       {
+        "caption": "The triangle rotates: bD2 up to A3, bD1 across the crease, bD3 down the back side.",
+        "moves": [
+         {
+          "id": "bD2",
+          "path": [
+           [
+            39.2,
+            82.2
+           ]
+          ],
+          "kind": "rush"
+         },
+         {
+          "id": "bD1",
+          "path": [
+           [
+            33.5,
+            91.8
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "bD3",
+          "path": [
+           [
+            25.6,
+            89.8
+           ]
+          ],
+          "kind": "run"
+         }
+        ]
+       },
+       {
+        "caption": "A3 moves it to A2, low on the right, before bD1 gets there.",
+        "moves": [],
+        "ball": {
+         "to": "A2",
+         "at": 0.05
+        },
+        "dur": 1.2
+       },
+       {
+        "caption": "A2 catches and shoots.",
+        "moves": [
+         {
+          "id": "bD1",
+          "path": [
+           [
+            36.6,
+            92.4
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "ball": {
+         "x": 30.6,
+         "y": 95,
+         "at": 0.1
+        },
+        "dur": 1.2
+       }
+      ]
+     }
+    }
+   },
+   {
+    "id": "clear_swing",
+    "title": "Clear: swing it across",
+    "desc": "After a save, the defense passes around three riders to get out.",
+    "levels": [
+     2
+    ],
+    "lesson": {
+     "board": {
+      "title": "Clear: swing it across",
+      "a": "clear",
+      "b": "ride",
+      "view": [
+       8,
+       80
+      ],
+      "players": [],
+      "ball": {
+       "holder": "G"
+      },
+      "focus": [
+       "D2"
+      ],
+      "steps": [
+       {
+        "caption": "The goalie has made the save. Three riders face four clearing players.",
+        "moves": [
+         {
+          "id": "G",
+          "path": [
+           [
+            30,
+            21
+           ]
+          ],
+          "kind": "dribble"
+         },
+         {
+          "id": "bA3",
+          "path": [
+           [
+            30,
+            27
+           ]
+          ],
+          "kind": "run"
+         }
+        ]
+       },
+       {
+        "caption": "G passes to D1, wide on the left. bA1 runs out to press.",
+        "moves": [
+         {
+          "id": "bA1",
+          "path": [
+           [
+            11,
+            22.6
+           ]
+          ],
+          "kind": "rush"
+         }
+        ],
+        "ball": {
+         "to": "D1",
+         "at": 0.1
+        }
+       },
+       {
+        "caption": "bA2 cheats toward the middle. D1 throws back to G.",
+        "moves": [
+         {
+          "id": "bA2",
+          "path": [
+           [
+            37,
+            23
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "ball": {
+         "to": "G",
+         "at": 0.3
+        }
+       },
+       {
+        "caption": "G swings it to D2, alone on the right.",
+        "moves": [],
+        "ball": {
+         "to": "D2",
+         "at": 0.05
+        },
+        "dur": 1.4
+       },
+       {
+        "caption": "D2 carries over midfield. M3 stays back to keep the team onside.",
+        "moves": [
+         {
+          "id": "D2",
+          "path": [
+           [
+            55,
+            40
+           ],
+           [
+            53,
+            60
+           ]
+          ],
+          "kind": "dribble"
+         },
+         {
+          "id": "bM3",
+          "path": [
+           [
+            50,
+            54
+           ],
+           [
+            51,
+            58
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "dur": 3.2
+       }
+      ]
+     }
+    }
+   },
+   {
+    "id": "zone_ride",
+    "title": "Zone ride",
+    "desc": "The riding team drops into zones and traps the clear at the sideline.",
+    "levels": [
+     2
+    ],
+    "lesson": {
+     "board": {
+      "title": "Zone ride",
+      "view": [
+       30,
+       100
+      ],
+      "players": [
+       {
+        "id": "A1",
+        "label": "A1",
+        "team": "a",
+        "x": 20,
+        "y": 86
+       },
+       {
+        "id": "A2",
+        "label": "A2",
+        "team": "a",
+        "x": 40,
+        "y": 86
+       },
+       {
+        "id": "A3",
+        "label": "A3",
+        "team": "a",
+        "x": 30,
+        "y": 82
+       },
+       {
+        "id": "M1",
+        "label": "M1",
+        "team": "a",
+        "x": 12,
+        "y": 63
+       },
+       {
+        "id": "M2",
+        "label": "M2",
+        "team": "a",
+        "x": 30,
+        "y": 59
+       },
+       {
+        "id": "M3",
+        "label": "M3",
+        "team": "a",
+        "x": 48,
+        "y": 63
+       },
+       {
+        "id": "D1",
+        "label": "D1",
+        "team": "a",
+        "x": 16,
+        "y": 41
+       },
+       {
+        "id": "D2",
+        "label": "D2",
+        "team": "a",
+        "x": 30,
+        "y": 37
+       },
+       {
+        "id": "D3",
+        "label": "D3",
+        "team": "a",
+        "x": 44,
+        "y": 41
+       },
+       {
+        "id": "bG",
+        "label": "G",
+        "team": "b",
+        "x": 30,
+        "y": 92
+       },
+       {
+        "id": "bD1",
+        "label": "D1",
+        "team": "b",
+        "x": 53,
+        "y": 90
+       },
+       {
+        "id": "bD2",
+        "label": "D2",
+        "team": "b",
+        "x": 7,
+        "y": 90
+       },
+       {
+        "id": "bD3",
+        "label": "D3",
+        "team": "b",
+        "x": 30,
+        "y": 77
+       },
+       {
+        "id": "bM1",
+        "label": "M1",
+        "team": "b",
+        "x": 52,
+        "y": 66
+       },
+       {
+        "id": "bM2",
+        "label": "M2",
+        "team": "b",
+        "x": 28,
+        "y": 62.5
+       },
+       {
+        "id": "bM3",
+        "label": "M3",
+        "team": "b",
+        "x": 8,
+        "y": 67
+       },
+       {
+        "id": "bA1",
+        "label": "A1",
+        "team": "b",
+        "x": 46,
+        "y": 46
+       },
+       {
+        "id": "bA2",
+        "label": "A2",
+        "team": "b",
+        "x": 30,
+        "y": 43
+       },
+       {
+        "id": "bA3",
+        "label": "A3",
+        "team": "b",
+        "x": 14,
+        "y": 46
+       }
+      ],
+      "ball": {
+       "holder": "bG"
+      },
+      "focus": [
+       "A1",
+       "M1"
+      ],
+      "steps": [
+       {
+        "caption": "The goalie has the ball. A3 stays in front; A1 and A2 wait in the gaps.",
+        "moves": []
+       },
+       {
+        "caption": "The goalie passes to the left defender. A1 chases toward the sideline.",
+        "moves": [
+         {
+          "id": "A1",
+          "path": [
+           [
+            11,
+            88
+           ]
+          ],
+          "kind": "rush"
+         }
+        ],
+        "ball": {
+         "to": "bD2",
+         "at": 0.1
+        }
+       },
+       {
+        "caption": "The defender carries up the sideline. M1 steps up too: a double team.",
+        "moves": [
+         {
+          "id": "bD2",
+          "path": [
+           [
+            6,
+            80
+           ],
+           [
+            6.5,
+            71.5
+           ]
+          ],
+          "kind": "dribble"
+         },
+         {
+          "id": "M1",
+          "path": [
+           [
+            8,
+            68.6
+           ]
+          ],
+          "kind": "rush"
+         },
+         {
+          "id": "A1",
+          "path": [
+           [
+            9,
+            82
+           ],
+           [
+            9,
+            74.5
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "bM3",
+          "path": [
+           [
+            14,
+            62
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "dur": 2.8
+       },
+       {
+        "caption": "The forced pass goes to the middle, and M2 picks it off.",
+        "moves": [
+         {
+          "id": "M2",
+          "path": [
+           [
+            28,
+            64.5
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "ball": {
+         "to": "M2",
+         "at": 0.2
+        },
+        "dur": 1.6
+       }
+      ]
+     }
+    }
+   },
+   {
+    "id": "man_up_33",
+    "title": "Man-up: 3-3",
+    "desc": "With an extra player, pass until a defender has two players to cover.",
+    "levels": [
+     2
+    ],
+    "lesson": {
+     "board": {
+      "title": "Man-up: 3-3",
+      "players": [
+       {
+        "id": "M1",
+        "label": "M1",
+        "team": "a",
+        "x": 15,
+        "y": 78
+       },
+       {
+        "id": "M2",
+        "label": "M2",
+        "team": "a",
+        "x": 30,
+        "y": 76
+       },
+       {
+        "id": "M3",
+        "label": "M3",
+        "team": "a",
+        "x": 45,
+        "y": 78
+       },
+       {
+        "id": "A1",
+        "label": "A1",
+        "team": "a",
+        "x": 16,
+        "y": 96
+       },
+       {
+        "id": "A3",
+        "label": "A3",
+        "team": "a",
+        "x": 30,
+        "y": 89
+       },
+       {
+        "id": "A2",
+        "label": "A2",
+        "team": "a",
+        "x": 44,
+        "y": 96
+       },
+       {
+        "id": "bM1",
+        "label": "M1",
+        "team": "b",
+        "x": 23,
+        "y": 82
+       },
+       {
+        "id": "bM2",
+        "label": "M2",
+        "team": "b",
+        "x": 37,
+        "y": 82
+       },
+       {
+        "id": "bD1",
+        "label": "D1",
+        "team": "b",
+        "x": 24,
+        "y": 93
+       },
+       {
+        "id": "bD2",
+        "label": "D2",
+        "team": "b",
+        "x": 36,
+        "y": 93
+       },
+       {
+        "id": "bD3",
+        "label": "D3",
+        "team": "b",
+        "x": 30,
+        "y": 91.6
+       },
+       {
+        "id": "bG",
+        "label": "G",
+        "team": "b",
+        "x": 30,
+        "y": 94.4
+       }
+      ],
+      "ball": {
+       "holder": "M2"
+      },
+      "focus": [
+       "A1"
+      ],
+      "steps": [
+       {
+        "caption": "M2 passes to M3. The five defenders shift toward the ball.",
+        "moves": [
+         {
+          "id": "bM2",
+          "path": [
+           [
+            41.5,
+            81.5
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "bM1",
+          "path": [
+           [
+            27,
+            83
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "ball": {
+         "to": "M3",
+         "at": 0.1
+        }
+       },
+       {
+        "caption": "M3 passes down to A2. bD2 goes out.",
+        "moves": [
+         {
+          "id": "bD2",
+          "path": [
+           [
+            41.5,
+            95
+           ]
+          ],
+          "kind": "rush"
+         },
+         {
+          "id": "bD1",
+          "path": [
+           [
+            27,
+            94
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "bM2",
+          "path": [
+           [
+            40,
+            86.5
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "ball": {
+         "to": "A2",
+         "at": 0.1
+        }
+       },
+       {
+        "caption": "A2 skips it across to A1, alone on the far side.",
+        "moves": [
+         {
+          "id": "bD1",
+          "path": [
+           [
+            21,
+            95
+           ]
+          ],
+          "kind": "rush"
+         }
+        ],
+        "ball": {
+         "to": "A1",
+         "at": 0.05
+        },
+        "dur": 1.6
+       },
+       {
+        "caption": "A1 steps in and shoots before bD1 arrives.",
+        "moves": [
+         {
+          "id": "A1",
+          "path": [
+           [
+            18.5,
+            94.2
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "ball": {
+         "x": 29.3,
+         "y": 95,
+         "at": 0.4
+        },
+        "dur": 1.4
+       }
+      ]
+     }
+    }
+   },
+   {
+    "id": "ground_ball",
+    "title": "Ground ball: man and ball",
+    "desc": "One player blocks out the opponent, the other picks up the ball.",
+    "levels": [
+     2
+    ],
+    "lesson": {
+     "board": {
+      "title": "Ground ball: man and ball",
+      "view": [
+       50,
+       90
+      ],
+      "players": [
+       {
+        "id": "M1",
+        "label": "M1",
+        "team": "a",
+        "x": 17,
+        "y": 66
+       },
+       {
+        "id": "M2",
+        "label": "M2",
+        "team": "a",
+        "x": 21,
+        "y": 71
+       },
+       {
+        "id": "bM1",
+        "label": "M1",
+        "team": "b",
+        "x": 15,
+        "y": 75
+       },
+       {
+        "id": "A1",
+        "label": "A1",
+        "team": "a",
+        "x": 22,
+        "y": 86
+       },
+       {
+        "id": "bD1",
+        "label": "D1",
+        "team": "b",
+        "x": 23.5,
+        "y": 88.5
+       },
+       {
+        "id": "M3",
+        "label": "M3",
+        "team": "a",
+        "x": 36,
+        "y": 68
+       },
+       {
+        "id": "bM3",
+        "label": "M3",
+        "team": "b",
+        "x": 37,
+        "y": 71
+       }
+      ],
+      "ball": {
+       "x": 12,
+       "y": 70
+      },
+      "focus": [
+       "M1",
+       "M2"
+      ],
+      "steps": [
+       {
+        "caption": "The ball is loose near the sideline. M1 and M2 are closer than the one opponent.",
+        "moves": []
+       },
+       {
+        "caption": "M1 takes the man, getting between bM1 and the ball.",
+        "moves": [
+         {
+          "id": "M1",
+          "path": [
+           [
+            14.2,
+            71.8
+           ]
+          ],
+          "kind": "block"
+         },
+         {
+          "id": "bM1",
+          "path": [
+           [
+            14.6,
+            73.6
+           ]
+          ],
+          "kind": "run"
+         }
+        ]
+       },
+       {
+        "caption": "M2 takes the ball, scoops through it and runs to open space.",
+        "moves": [
+         {
+          "id": "M2",
+          "path": [
+           [
+            13,
+            70.2
+           ],
+           [
+            9,
+            77
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "ball": {
+         "to": "M2",
+         "at": 0.45
+        },
+        "dur": 2.4
+       }
+      ]
+     }
+    }
+   }
+  ]
+ }
+}
