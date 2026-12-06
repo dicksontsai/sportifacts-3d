@@ -1,30 +1,53 @@
 /* ================= App ================= */
-/* Two levels: the hub, and a sport's board. The board is a coaching clipboard: a play is always on it, and lessons, line-ups and
-   the viewer's own plays are loaded into it from the side list. Back goes up to the hub. */
-/* edit: the viewer asked for the editor. Until then a play is only watched: no tools, no tracks, nothing to save. */
-const state = {screen:"home", sport:null, goal:null, lib:"lessons", level:null, board:null, cur:null, tabs:{}, edit:false, book:{}};
-const SCREENS = {home:"Home", board:"Board"};
-function show(screen){
-  const from = state.screen;
-  if (from === "board" && screen !== "board") { dropThumbJobs(); giveBack(true); setPlaying(false); state.edit = false; closePlay(); closeIo(); }
+/* Three screens: the hub, a sport's board, and the viewer's playbooks. The board is a coaching clipboard: a play is always on it,
+   and presets, line-ups and the viewer's own plays are loaded into it from the side list. Back goes up one level: from a board
+   to the hub, from the playbooks to where the viewer came from. */
+/* edit: the play on the board is one of the viewer's own, so the editor is out. A preset is only watched until the viewer saves
+   it to a playbook: no tools, no tracks, nothing to lose.
+   held: the board was left for the playbooks page with its play still on it, so Back can return to it as it was. */
+const state = {screen:"home", sport:null, goal:null, lib:"lessons", level:null, board:null, cur:null, tabs:{}, edit:false, book:{}, held:null};
+const SCREENS = {home:"Home", board:"Board", books:"Books"};
+const LIB_HIDE = "filmroom.lib.hidden";
+/* the board is put away for good: its play is closed (and kept first, if it is one of the viewer's own) */
+function leaveBoard(){ dropThumbJobs(); giveBack(true); setPlaying(false); state.edit = false; if (state.held) { state.held = null; thumbing = false; Maker.hold = false; } closePlay(); }
+function show(screen, o){
+  const from = state.screen; o = o || {};
+  closeIo();
+  if (from === "board" && screen === "books") {
+    /* the play stays as it is, behind the playbooks page */
+    dropThumbJobs(); giveBack(true); setPlaying(false); mkSaveNow(); mkDragEnd(); hidePop();
+    state.held = {t: clock.t}; thumbing = true; Maker.hold = true;
+  }
+  else if (from === "board" && screen !== "board") leaveBoard();
+  else if (from === "books" && state.held && !(screen === "board" && o.held)) leaveBoard();
+  if (from === "books" && screen !== "books") dropThumbJobs();
   state.screen = screen;
   Object.entries(SCREENS).forEach(([k, n]) => $("#scr"+n).hidden = k !== screen);
-  $("#backBtn").hidden = screen === "home"; $("#acts").hidden = screen !== "board";
-  $("#foot").hidden = screen === "board";
-  $("#app").classList.toggle("on-board", screen === "board");
+  $("#backBtn").hidden = screen === "home";
+  $("#app").classList.toggle("on-board", screen === "board"); $("#app").classList.toggle("on-books", screen === "books");
+  if (screen === "books") $("#booksBtn").setAttribute("aria-current", "page"); else $("#booksBtn").removeAttribute("aria-current");
   if (screen === "home") renderHome();
+  if (screen === "books") renderBooks();
+  if (screen === "board" && o.held && state.held) {
+    /* back from the playbooks: the play is drawn again where it stood, and the lists are read again (a play may have gone) */
+    const t = state.held.t; state.held = null; thumbing = false; Maker.hold = false;
+    if (Maker.it && Maker.kept && !madeAll().some(m => m.id === Maker.it.id)) afterRemove(Maker.it.sport); else { redrawPlay(t); renderLib(); }
+  }
   renderCrumbs(); window.scrollTo(0,0);
 }
-function back(){ show("home"); }
+function back(){
+  if (state.screen === "books" && state.held && state.sport) show("board", {held:true}); else show("home");
+}
 $("#backBtn").addEventListener("click", back);
 $("#homeBtn").addEventListener("click", () => show("home"));
-/* the trail: the product (the way home) and the sport. The play names itself over its board. */
+/* the trail: the product (the way home) and the sport, or the playbooks. The play names itself over its board. */
 function playTitle(){ return Maker.it ? (Maker.it.title || "Untitled play") : state.cur ? state.cur.title : ""; }
 function renderCrumbs(){
   const c = $("#crumbs"); c.innerHTML = "";
   $("#homeBtn").disabled = state.screen === "home";
+  const add = (text, cls) => { const d = document.createElement("i"); d.className = "dia"; d.setAttribute("aria-hidden", "true"); const sp = document.createElement("span"); sp.className = "here " + cls; sp.textContent = text; c.append(d, sp); };
+  if (state.screen === "books") { add("My playbooks", "at-books"); return; }
   if (state.screen !== "board" || !state.sport) return;
-  const add = (text, cls) => { const d = document.createElement("i"); d.className = "dia " + cls; d.setAttribute("aria-hidden", "true"); const sp = document.createElement("span"); sp.className = "here " + cls; sp.textContent = text; c.append(d, sp); };
   add(SPORT[state.sport].name, "at-sport");
   renderAbout();
 }
@@ -45,6 +68,8 @@ function makeThumb(sport, spec){
     if (V.steps.length) clock.seek(V.starts[k] + V.steps[k].dur * 0.999);
     const copy = svg.cloneNode(true), n = ++thumbN;
     copy.removeAttribute("id"); copy.removeAttribute("role"); copy.removeAttribute("aria-label"); copy.setAttribute("aria-hidden", "true"); copy.setAttribute("focusable", "false");
+    /* (a still is a picture: nothing in it takes the keyboard) */
+    copy.querySelectorAll("[tabindex]").forEach(e => { e.removeAttribute("tabindex"); e.removeAttribute("role"); e.removeAttribute("aria-label"); });
     out.html = `<div class="${boardEl.className.replace(/\b(editing|mk-\w+|lent|more|swiped)\b/g, "")} thumb" style="${esc(boardEl.getAttribute("style") || "")}">${copy.outerHTML.replace(/(id="|url\(#)((?:arr|tee)-[a-z]+)/g, `$1$2-t${n}`)}</div>`;
     out.steps = V.steps.length; out.total = V.total;
   } catch (e) {}
@@ -139,14 +164,15 @@ function pickSport(k){
 }
 
 /* ----- the side list ----- */
-const LIB = [["lessons", "Plays"], ["lineups", "Line-ups"], ["mine", "Playbook"]];
-/* the line-ups are the editor's; the playbook is always there, since it is also where a file is opened */
+const LIB = [["lessons", "Presets"], ["lineups", "Line-ups"], ["mine", "My plays"]];
+/* the line-ups are the editor's, so they are there for a play of the viewer's own */
 const libShown = k => k === "lineups" ? state.edit : true;
 function setLib(tab){
   if (!libShown(tab)) tab = "lessons";
   state.lib = tab;
   const tb = $("#libTabs"); tb.innerHTML = "";
   LIB.filter(([k]) => libShown(k)).forEach(([k, name]) => { const b = document.createElement("button"); b.type = "button"; b.setAttribute("role", "tab"); b.setAttribute("aria-selected", String(k === tab)); b.dataset.tab = k; b.textContent = name; b.addEventListener("click", () => setLib(k)); tb.appendChild(b); });
+  $("#tabs").hidden = tab !== "lessons";
   $("#paneLessons").hidden = tab !== "lessons"; $("#paneLineups").hidden = tab !== "lineups"; $("#paneMine").hidden = tab !== "mine";
   renderLib();
 }
@@ -182,14 +208,14 @@ function renderLessons(){
     list.appendChild(row.b);
   });
   /* where the list scrolls on its own (a laptop), the lesson on the board is brought into view */
-  { const on = list.querySelector(".topic.on"), pane = $("#paneLessons"); if (on && pane.scrollHeight > pane.clientHeight + 4) pane.scrollTop = Math.max(0, on.offsetTop - pane.offsetTop - 70); }
+  { const on = list.querySelector(".topic.on"), pane = $("#paneLessons"); if (on && pane.scrollHeight > pane.clientHeight + 4) pane.scrollTop = Math.max(0, on.offsetTop - list.offsetTop - 70); }
 }
 /* the line-ups (and the field) of the play on the board */
 function renderLineups(){
   const ok = Maker.on, note = $("#lineupNote");
   $("#mkSetupBody").hidden = !ok; note.hidden = ok;
   if (ok) mkPaintSetup();
-  else note.textContent = canMake(state.sport) ? "This diagram only plays: it is not drawn from above, so there is nothing to line up. Load another play, or start a new one in your playbook." : `${SPORT[state.sport].name} plays only play here: this board cannot be rearranged yet.`;
+  else note.textContent = canMake(state.sport) ? "This diagram only plays: it is not drawn from above, so there is nothing to line up. Load another play, or create a new one." : `${SPORT[state.sport].name} plays only play here: this board cannot be rearranged yet.`;
 }
 function renderMine(){
   const sp = SPORT[state.sport], list = $("#mineList"); list.innerHTML = "";

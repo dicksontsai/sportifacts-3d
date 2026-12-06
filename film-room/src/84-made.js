@@ -91,22 +91,89 @@ function moveMade(id, dir){
 const playOut = m => ({sport:m.sport, level:m.level, title:m.title, desc:m.desc, text:m.text, board:m.board});
 const lessonCode = m => JSON.stringify({kind:"filmroom-play", v:1, ...playOut(m)});
 const bookCode = (sportKey, name, plays) => JSON.stringify({kind:"filmroom-playbook", v:1, sport:sportKey, name:bookName(name) || BOOK0, plays:plays.map(playOut)});
-/* Reads a file or pasted text: one play, a playbook, or a bare list of plays. Text around the JSON (a sentence, a code
-   fence) is ignored. Every play is read the way the page reads any board, so an odd one is put right or left out.
-   Answers {name, plays}, where name is the playbook's name or "" for loose plays; null when nothing in it is a play. */
-function readFile(text){
-  text = String(text || "");
-  let v = null;
-  for (const [o, c] of [["{", "}"], ["[", "]"]]) { const a = text.indexOf(o), z = text.lastIndexOf(c); if (v == null && a >= 0 && z > a) { try { v = JSON.parse(text.slice(a, z + 1)); } catch (e) { v = null; } } }
-  if (!v || typeof v !== "object") return null;
-  const isBook = !Array.isArray(v) && (v.kind === "filmroom-playbook" || (v.kind == null && Array.isArray(v.plays)));
-  if (!Array.isArray(v) && !isBook && !(v.kind === "filmroom-play" || v.kind === "filmroom-lesson" || (v.kind == null && v.board && typeof v.board === "object"))) return null;
-  const list = Array.isArray(v) ? v : isBook ? (Array.isArray(v.plays) ? v.plays : []) : [v];
-  const plays = list.slice(0, 60).map(x => x && typeof x === "object" && x.board && typeof x.board === "object" ? madeClean({...x, sport: typeof x.sport === "string" ? x.sport : v.sport, id:null, book:"", at:Date.now()}) : null)
-    .filter(m => m && m.board.players.length);
-  if (!plays.length) return null;
-  return {name: isBook ? bookName(v.name) || "Playbook" : "", plays};
+/* ----- reading a file or pasted text ----- */
+/* Every {...} that stands on its own in a text, read one by one: an answer that holds two plays in two code fences. */
+function jsonChunks(text){
+  const out = []; let depth = 0, start = -1, inStr = false, esc = false;
+  for (let i = 0; i < text.length; i++) { const c = text[i];
+    if (inStr) { if (esc) esc = false; else if (c === "\\") esc = true; else if (c === '"') inStr = false; continue; }
+    if (c === '"' && depth) inStr = true;
+    else if (c === "{") { if (!depth) start = i; depth++; }
+    else if (c === "}" && depth) { depth--; if (!depth) { try { out.push(JSON.parse(text.slice(start, i + 1))); } catch (e) {} } } }
+  return out;
 }
+/* The JSON in a text, with a sentence or a code fence around it left out. What an AI assistant often gets slightly wrong is
+   put right first: curly quotes, a comma before a closing bracket, a line that is a comment. Answers {v} or {why}. */
+function parseLoose(text){
+  const a = text.indexOf("{"), b = text.indexOf("[");
+  if (a < 0 && b < 0) return {why:"This is not a play yet. A play's text starts with { and ends with }."};
+  const list = b >= 0 && (a < 0 || b < a), o = list ? "[" : "{", c = list ? "]" : "}";
+  const from = list ? b : a, to = text.lastIndexOf(c);
+  let err = "";
+  if (to > from) {
+    const raw = text.slice(from, to + 1);
+    const tries = [raw, raw.replace(/[“”]/g, '"').replace(/[‘’]/g, "'"), raw.replace(/[“”]/g, '"').replace(/^\s*\/\/.*$/gm, "").replace(/,(\s*[}\]])/g, "$1")];
+    for (const t of tries) { try { const v = JSON.parse(t); if (v && typeof v === "object") return {v}; } catch (e) { if (!err) err = String(e && e.message || ""); } }
+  }
+  if (!list) { const many = jsonChunks(text); if (many.length === 1) return {v:many[0]}; if (many.length > 1) return {v:many}; }
+  const count = ch => text.split(ch).length - 1, open = count("{") - count("}") + count("[") - count("]");
+  if (open > 0 || to <= from) return {why:"The text stops part-way: a bracket is opened and never closed. Copy the whole play again, from the first { to the last }."};
+  return {why:"This is not valid JSON yet" + (err ? ` (${err.replace(/\s+/g, " ").slice(0, 90)})` : "") + ". Ask the AI assistant to answer with one JSON object and nothing else."};
+}
+const quoteList = list => list.map(x => `"${x}"`).join(", ");
+/* One play out of a file: the play as it will be kept (m), or why it cannot be one, and what was put right on the way in. */
+function checkPlay(x, sportHint){
+  if (!x || typeof x !== "object" || Array.isArray(x)) return {why:"it is not a play"};
+  if (x.kind != null && x.kind !== "filmroom-play" && x.kind !== "filmroom-lesson") return {why:`its "kind" is "${String(x.kind).slice(0, 30)}"; a play's is "filmroom-play"`};
+  if (!x.board || typeof x.board !== "object") return {why:`it has no "board". The play format under Create a play shows what a play holds`};
+  const able = SPORTS.filter(s => canMake(s.key)), norm = v => String(v).trim().toLowerCase().replace(/[\s-]+/g, "_");
+  const raw = typeof x.sport === "string" && x.sport.trim() ? x.sport : typeof sportHint === "string" ? sportHint : "";
+  if (!raw.trim()) return {why:`it does not say its sport. Add "sport": one of ${quoteList(able.map(s => s.key))}`};
+  const sp = able.find(s => s.key === norm(raw) || norm(s.name) === norm(raw));
+  if (!sp) return {why:`"${raw.trim().slice(0, 30)}" is not a sport here. Use one of ${quoteList(able.map(s => s.key))}`};
+  const bd = x.board, Fd = fieldFor(sp.key, bd), aOk = typeof bd.a !== "string" || !!(Fd.a && Fd.a[bd.a]);
+  const m = madeClean({...x, sport:sp.key, id:null, book:"", at:Date.now()});
+  if (!m || !m.board.players.length) return {why: !aOk
+    ? `the team a line-up "${String(bd.a).slice(0, 30)}" is not one ${sp.name.toLowerCase()} has. Use one of ${quoteList(Object.keys(Fd.a || {}))}, or list every player with x and y`
+    : `its board has no players. Name a line-up in "a" and "b", or list "players" with x and y`};
+  const notes = [], n = (k, one, many) => k === 1 ? one : many.replace("#", k);
+  if (!aOk) notes.push(`The team a line-up "${String(bd.a).slice(0, 30)}" is not known, so it was left out.`);
+  if (typeof bd.b === "string" && !presetB(Fd, bd.b, (typeof bd.a === "string" && Fd.a && Fd.a[bd.a]) || []) && !(Fd.mirror && Fd.a && Fd.a[bd.b]))
+    notes.push(`The team b line-up "${String(bd.b).slice(0, 30)}" is not known, so that team was left off. ${sp.name} has ${quoteList(teamPresets(m.board, sp.key, "b"))}.`);
+  { const off = (Array.isArray(bd.players) ? bd.players : []).filter(p => p && p.id != null && typeof p.x === "number" && typeof p.y === "number").filter(p => { const q = m.board.players.find(z => z.id === String(p.id).slice(0, 12)); return q && (Math.abs(q.x - p.x) > 0.5 || Math.abs(q.y - p.y) > 0.5); }).length;
+    if (off) notes.push(n(off, "1 player was off the field and was brought back on.", "# players were off the field and were brought back on.")); }
+  { const steps = Array.isArray(bd.steps) ? bd.steps.filter(Boolean) : [], asked = steps.slice(0, MAX_STEPS).reduce((s, st) => s + (Array.isArray(st.moves) ? Math.min(30, st.moves.length) : 0), 0), kept = m.board.steps.reduce((s, st) => s + st.moves.length, 0);
+    if (steps.length > MAX_STEPS) notes.push(`Only the first ${MAX_STEPS} steps were kept.`);
+    if (asked > kept) notes.push(n(asked - kept, "1 move was for a player who is not on the board and was dropped.", "# moves were for players who are not on the board and were dropped."));
+    if (!m.board.steps.length) notes.push("It has no steps yet: add the first one under the board."); }
+  return {m, notes};
+}
+/* Reads a file or pasted text: one play, a playbook, or a list of plays. Answers {ok:true, name, plays, all, say, notes}, where
+   name is the playbook's name ("" for loose plays), plays are the ones of the first play's sport (a playbook is for one sport)
+   and say is one line on what was read; or {ok:false, why}, with why saying what is wrong in words someone can act on. */
+function checkFile(text){
+  text = String(text || "").replace(/^﻿/, "");
+  if (!text.trim()) return {ok:false, empty:true, why:""};
+  const p = parseLoose(text); if (!p.v) return {ok:false, why:p.why};
+  let v = p.v;
+  if (!Array.isArray(v)) { if (v.play && typeof v.play === "object" && !v.board) v = v.play; else if (v.playbook && typeof v.playbook === "object" && !v.plays) v = v.playbook; }
+  const isBook = !Array.isArray(v) && (v.kind === "filmroom-playbook" || (v.kind == null && Array.isArray(v.plays)));
+  const list = Array.isArray(v) ? v : isBook ? (Array.isArray(v.plays) ? v.plays : []) : [v];
+  if (!list.length) return {ok:false, why: isBook ? "This playbook has no plays in it." : "There is no play in this."};
+  const all = [], bad = [], notes = [];
+  list.slice(0, 60).forEach((x, i) => { const r = checkPlay(x, Array.isArray(v) ? null : v.sport); if (r.m) { all.push(r.m); r.notes.forEach(t => notes.push(list.length > 1 ? `Play ${i + 1}: ${t}` : t)); } else bad.push({i, why:r.why}); });
+  if (!all.length) return {ok:false, why: list.length === 1 ? `This is not a play yet: ${bad[0].why}.` : `None of the ${list.length} plays here reads. The first: ${bad[0].why}.`};
+  const k = all[0].sport, plays = all.filter(m => m.sport === k), other = all.length - plays.length, sp = SPORT[k].name.toLowerCase();
+  if (list.length > 60) notes.unshift("Only the first 60 plays were read.");
+  if (other) notes.unshift(`${other === 1 ? "1 play is" : other + " plays are"} for another sport and will be left out: a playbook is for one sport. Open ${other === 1 ? "it" : "them"} separately.`);
+  if (bad.length) notes.unshift(`${bad.length === 1 ? "1 play" : bad.length + " plays"} will be left out. Play ${bad[0].i + 1}: ${bad[0].why}.`);
+  const name = isBook ? bookName(v.name) || "Playbook" : "", one = plays[0];
+  const say = !name && plays.length === 1 ? `Reads as a ${sp} play: “${one.title || "Untitled play"}”, ${one.board.steps.length === 1 ? "1 step" : one.board.steps.length + " steps"}.`
+    : `Reads as ${name ? `the ${sp} playbook “${name}”` : `${sp} plays`}: ${plays.length === 1 ? "1 play" : plays.length + " plays"}.`;
+  return {ok:true, name, plays, all, say, notes};
+}
+/* the plays in a text, or null: {name, plays}, where name is the playbook's name or "" for loose plays */
+function readFile(text){ const r = checkFile(text); return r.ok ? {name:r.name, plays:r.all} : null; }
 /* one play from text, or null */
 function readLessonCode(text){ const r = readFile(text); return r && !r.name && r.plays.length === 1 ? r.plays[0] : null; }
 
@@ -124,22 +191,22 @@ function lineupText(Fd){
 }
 function formatText(sportKey, example){
   const sp = SPORT[sportKey], Fd = FIELDS[sportKey];
-  return `Film Room play file: ${sp.name}
+  return `Sportifacts Playbook play file: ${sp.name}
 
-Write ONE JSON object and nothing else. It opens in Film Room with Open a play, at the top of the page (a .json or .txt file, or pasted text).
+Write ONE JSON object and nothing else. It opens in Sportifacts Playbook with Open a play, at the top of the page (a .json or .txt file, or pasted text).
 
 A play:
-{"kind":"filmroom-play","sport":"${sportKey}","title":"up to 60 characters","desc":"one line, up to 100 characters","text":"optional longer words, plain text","board":{...}}
+{"kind":"filmroom-play","sport":"${sportKey}","title":"up to 60 characters","desc":"one line, up to 100 characters","text":"optional longer words, plain text; a player's id in double square brackets, like [[${(Object.values(Fd.a || {})[0] || [{id:"1"}])[0].id}]], becomes a tag the reader can tap","board":{...}}
 
 A playbook, which is several plays in one file (up to 60):
 {"kind":"filmroom-playbook","sport":"${sportKey}","name":"up to 40 characters","plays":[{"title":"...","desc":"...","text":"...","board":{...}}]}
 
 The board is the field seen from straight above:
-- "a", "b": the name of a line-up for team a and for team b (listed below). Or leave them out and list every player yourself.
-- "players": [{"id","label","team","x","y","name","job"}]. With a line-up, list only the players you move ({"id","x","y"}) or add. "id" is short and unique. "label" is up to 4 characters, drawn on the dot. "team" is "a", "b" or "ref" (an official). "name" (up to 28 characters) and "job" (up to 90) are optional and are shown when the dot is tapped. "remove": [ids] takes line-up players off.
+- "a", "b": the name of a line-up for team a and for team b, spelled exactly as listed below (a name that is not listed leaves that team off). Or leave them out and list every player yourself.
+- "players": [{"id","label","team","x","y","name","job"}]. With a line-up, list only the players who start somewhere other than their line-up spot ({"id","x","y"}) and any extra people. "id" is short and unique. "label" is up to 4 characters, drawn on the dot. "team" is "a", "b" or "ref" (an official). "name" (up to 28 characters) and "job" (up to 90) are optional and are shown when the dot is tapped. "remove": [ids] takes line-up players off.
 - "ball": {"holder": id} or {"x","y"}.
 - "steps": 1 to ${MAX_STEPS}, played in order. Each is {"caption": up to 140 characters, "dur": seconds, 0.8 to 6, "moves":[{"id","path":[[x,y]],"kind","delay","end"}], "ball":{"to": id,"at": 0 to 0.9}}.
-  A move takes one player from where they stand through 1 to 6 points; they stay where they arrive for the next step. "kind" is one of ${KINDS.join(", ")}. "delay" and "end" (0 to 1, optional) say when in the step the move starts and finishes. A step's "ball" passes the ball to a player, or to a spot with {"x","y","at"}; "at" is when in the step it leaves.
+  A move takes one player from where they stand through 1 to 6 points; each point is a place on the field (the same x and y as the players), not a distance. They stay where they arrive for the next step. "kind" says how the line is drawn and is one of ${KINDS.join(", ")}: route, cut and run are plain arrows (run is heavier), rush is a heavy arrow, drop and motion are dashed, dribble is a zigzag, block and screen end in a bar. Use only the ones that fit the sport; any other word is drawn as route. "delay" and "end" are optional fractions of the step, from 0 to 1 (not seconds), for when the move starts and finishes. A step's "ball" passes the ball to a player, or to a spot with {"x","y","at"}; "at" is the fraction of the step at which it leaves. A pass or a shot is the step's "ball", never a move.
 - "zones": [{"shape":"rect" or "ellipse","x","y","w","h","label": up to 22 characters,"team":"a" or "b","step","until"}]. Shaded areas; x and y are the centre.
 - "notes": [{"x","y","text": up to 24 characters,"step","until"}]. Labels on the field. "step" and "until" are optional and count steps from 1.
 - "focus": up to 4 ids to ring.${Fd.fixedView ? "" : `
@@ -148,7 +215,9 @@ The board is the field seen from straight above:
 Coordinates (${Fd.unit}): ${Fd.coords}
 ${lineupText(Fd)}
 
-Anything odd is put right when the file is opened: a player off the field is brought back on, a move for a player who is not there is dropped.${example ? `
+"level" (optional, beside "sport") is one of ${quoteList(sp.levels)} and picks the field markings. "v" in the example is the format's version and can be left out.
+
+When the file is opened, a player off the field is brought back on and a move for a player who is not there is dropped. Open a play says what it changed, and what is wrong if the text cannot be read.${example ? `
 
 An example, a real play:
 ${example}` : ""}`;

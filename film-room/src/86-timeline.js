@@ -47,9 +47,9 @@ function tlRender(){
   /* the steps */
   /* the steps, in order. Ahead of the first one is the picture before anything moves: in the editor that is the set-up, where
      dragging a player changes where they start; in a step, dragging draws where they go. */
-  const start = mk("button", "tl-start", edit ? "Set-up" : "Start"); start.type = "button"; start.title = edit ? "Where everyone starts: drag players to place them" : "Back to the start";
+  const start = mk("button", "tl-start", edit ? "Set-up" : "Restart"); start.type = "button"; start.title = edit ? "Where everyone starts: drag players to place them" : "Play it again from the start";
   if (edit) start.setAttribute("aria-pressed", String(Maker.step === 0));
-  start.addEventListener("click", () => { if (Maker.on) mkGoStep(0); else { clock.pause(); playState.step = -1; clock.seek(0); } });
+  start.addEventListener("click", () => { if (Maker.on) mkGoStep(0); else { clock.pause(); playState.step = -1; clock.seek(0); if (n) setPlaying(true); } });
   const steps = rowOf("steps", start);
   for (let i = 0; i < n; i++) {
     const st = V.steps[i], w = mk("div", "tl-clipw"); w.style.left = tlPct(V.starts[i] / total); w.style.width = tlPct(st.dur / total);
@@ -57,7 +57,8 @@ function tlRender(){
     c.append(mk("b", "", String(i + 1)), mk("span", "", st.caption || `Step ${i + 1}`), mk("small", "", `${+st.dur.toFixed(1)} s`));
     c.title = `Step ${i + 1}${st.caption ? ": " + st.caption : ""}`;
     if (edit) c.setAttribute("aria-pressed", String(Maker.step === i + 1));
-    c.addEventListener("click", () => { if (Maker.on) mkGoStep(i + 1); else { clock.pause(); clock.seek(V.starts[i] + 0.001); } });
+    /* watching: a step's clip plays the play from that step */
+    c.addEventListener("click", () => { if (Maker.on) mkGoStep(i + 1); else { clock.pause(); clock.seek(V.starts[i] + 0.001); setPlaying(true); } });
     w.appendChild(c); TL.clips.push(c);
     /* the end of the clip is a handle: drag it, or with the keyboard use the arrow keys, to make the step longer or shorter.
        (A real button, so a finger that lands a little off it is still given to it and not to the clip beside it.) */
@@ -201,22 +202,29 @@ tlGrid.addEventListener("pointerup", ev => { if (TL.drag && ev.pointerId === TL.
 tlGrid.addEventListener("pointercancel", ev => { if (TL.drag && ev.pointerId === TL.drag.pid) tlDragEnd(); });
 addEventListener("resize", () => { if (state.screen === "board" && V && !TL.drag) tlRender(); });
 
-/* ================= Save, export, open a play ================= */
+/* ================= Export, create a play, open a play ================= */
 /* A play of the viewer's own is kept in this browser. To take it anywhere else it is written out as a small file, or as the same
    text to copy; either can be opened here again, on any device. Saving a file needs the page's host to offer it, so the text is
-   always there as well. */
+   always there as well. All of this happens in one box over the page. While it is up the page behind is still: a layer takes
+   every tap (a tap there closes the box), the page does not scroll, and Tab stays inside the box. */
 let saver = null;
 (async () => { try { const d = window.claude && typeof window.claude.use === "function" ? await window.claude.use("downloads") : null; saver = d && typeof d.save === "function" ? d : null; } catch (e) { saver = null; } })();
-const ioBox = $("#ioBox");
-function closeIo(){ if (ioBox.hidden) return; ioBox.hidden = true; ioBox.innerHTML = ""; $("#exportBtn").setAttribute("aria-expanded", "false"); }
-/* what had the focus when the box came up: Escape hands the focus back to it */
+const ioBox = $("#ioBox"), ioBack = $("#ioBack");
+/* what had the focus when the box came up: closing hands the focus back to it */
 let ioFrom = null;
+function closeIo(){
+  if (ioBox.hidden) return;
+  ioBox.hidden = true; ioBack.hidden = true; ioBox.innerHTML = ""; document.documentElement.classList.remove("io-open");
+  const f = ioFrom; ioFrom = null;
+  if (f && f.isConnected && f.offsetParent && f !== document.body) f.focus({preventScroll:true});
+}
+ioBack.addEventListener("click", closeIo);
 function ioShell(title, sub){
-  if (ioBox.hidden) ioFrom = document.activeElement;
-  ioBox.innerHTML = ""; ioBox.hidden = false;
+  if (ioBox.hidden) { ioFrom = document.activeElement; setPlaying(false); }
+  ioBox.innerHTML = ""; ioBox.hidden = false; ioBack.hidden = false; document.documentElement.classList.add("io-open");
   const head = document.createElement("div"); head.className = "io-head";
-  const h = document.createElement("h2"); h.textContent = title; h.tabIndex = -1;
-  const x = mkBtn("Close", "mk-btn sm", closeIo);
+  const h = document.createElement("h2"); h.id = "ioTitle"; h.textContent = title; h.tabIndex = -1;
+  const x = mkBtn("×", "io-x", closeIo); x.setAttribute("aria-label", "Close"); x.title = "Close";
   head.append(h, x); ioBox.appendChild(head);
   if (sub) { const p = document.createElement("p"); p.className = "note"; p.textContent = sub; ioBox.appendChild(p); }
   ioBox.scrollTop = 0;
@@ -225,7 +233,7 @@ function ioShell(title, sub){
 const ioNote = text => { let n = ioBox.querySelector(".io-msg"); if (!n) { n = document.createElement("p"); n.className = "io-msg"; n.setAttribute("role", "status"); ioBox.appendChild(n); } n.textContent = text; };
 const fileName = (text, fallback) => (text || fallback).toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 40) || fallback;
 /* text the viewer takes away. A play or a playbook can be saved as a file where the host lets the page, and copied in any case;
-   text that is only ever pasted somewhere (the file format, the text for Claude) is copied and nothing else. */
+   text that is only ever pasted somewhere (the play format, the text for Claude) is copied and nothing else. */
 function ioTake(text, name, label, o){
   o = o || {};
   const box = document.createElement("textarea"); box.readOnly = true; box.rows = 5; box.value = text; box.setAttribute("aria-label", label); box.addEventListener("focus", () => box.select());
@@ -261,39 +269,37 @@ function formatExample(k){
     return e ? lessonCode(e) : "";
   } catch (e) { return ""; }
 }
+/* a whole playbook as one file */
+function exportBook(sportKey, id){
+  mkSaveNow();
+  const book = booksFor(sportKey).find(b => b.id === id), plays = bookPlays(sportKey, id); if (!book || !plays.length) return;
+  ioBox.dataset.mode = "export";
+  const h = ioShell("Export this playbook", `Every play in “${book.name}” goes into one file. Opening it with Open a play, here or on any device, adds the playbook and its plays.`);
+  ioTake(bookCode(sportKey, book.name, plays), fileName(book.name, "playbook") + "-playbook.json", "The playbook as text");
+  h.focus({preventScroll:true});
+}
 function openIo(mode, what){
-  if (!ioBox.hidden && ioBox.dataset.mode === mode && !what && mode !== "format") { closeIo(); return; }
   ioBox.dataset.mode = mode;
-  $("#exportBtn").setAttribute("aria-expanded", String(mode === "export"));
   const sp = SPORT[state.sport];
   if (mode === "export") {
-    /* the play on the board, or the whole playbook that is open */
+    /* the play on the board (a playbook is exported from its own buttons) */
     mkSaveNow();
-    const it = Maker.it, cur = curBook(sp.key), book = booksFor(sp.key).find(b => b.id === cur), plays = bookPlays(sp.key, cur);
-    if (!it && !plays.length) { ioShell("Export", "There is nothing to export yet: this diagram only plays, and the playbook is empty."); return; }
-    if (what !== "book" && what !== "play") what = it ? "play" : "book";
-    if (what === "play" && !it) what = "book"; if (what === "book" && !plays.length) what = "play";
-    const h = ioShell("Export", what === "play"
-      ? "The whole play goes with it: the line-ups, every step and its timing, the labels and the words. Bring it back, on any device, with Open a play at the top of the page."
-      : `Every play in “${book.name}” goes into one file. Opening it, here or on any device, adds the playbook and its plays.`);
-    if (it && plays.length) { const pickRow = document.createElement("div"); pickRow.className = "mk-chips"; pickRow.setAttribute("role", "group"); pickRow.setAttribute("aria-label", "What to export");
-      [["play", "This play"], ["book", `The playbook (${plays.length} ${plays.length === 1 ? "play" : "plays"})`]].forEach(([k, t]) => { const c = mkBtn(t, "mk-chip", () => openIo("export", k)); c.setAttribute("aria-pressed", String(k === what)); pickRow.appendChild(c); });
-      ioBox.appendChild(pickRow); }
-    if (what === "play") ioTake(lessonCode(it), fileName(it.title, "play") + ".json", "The play as text");
-    else ioTake(bookCode(sp.key, book.name, plays), fileName(book.name, "playbook") + "-playbook.json", "The playbook as text");
+    const it = Maker.it; if (!it) return;
+    const h = ioShell("Export this play", "The whole play goes with it: the line-ups, every step and its timing, the labels and the words. Bring it back, on any device, with Open a play at the top of the page.");
+    ioTake(lessonCode(it), fileName(it.title, "play") + ".json", "The play as text");
     h.focus({preventScroll:true});
   } else if (mode === "ask") {
-    /* the play and its file format as one text to paste into a chat with Claude. The page talks to no AI itself. */
+    /* the play and its format as one text to paste into a chat with Claude. The page talks to no AI itself. */
     mkSaveNow();
     const it = Maker.it; if (!it) { closeIo(); return; }
     /* a new play with nothing drawn yet is created; any other play is changed */
     const fresh = mkEmpty(it);
     const h = ioShell(fresh ? "Create this play with Claude" : "Change this play with Claude", "");
     const text = (fresh
-      ? `I am using Film Room, a coaching clipboard that reads a play as one JSON object. Create the play I describe, starting from the line-up below, and answer with the whole play as ONE JSON object and nothing else.\n\nThe play I want: (write it here)\n\nMy starting line-up:\n`
-      : `I am using Film Room, a coaching clipboard that reads a play as one JSON object. Change my play as I describe, and answer with the whole changed play as ONE JSON object and nothing else.\n\nWhat I want changed: (write it here)\n\nMy play:\n`)
+      ? `I am using Sportifacts Playbook, a coaching clipboard that reads a play as one JSON object. Create the play I describe, starting from the line-up below, and answer with the whole play as ONE JSON object and nothing else.\n\nThe play I want: (write it here)\n\nMy starting line-up:\n`
+      : `I am using Sportifacts Playbook, a coaching clipboard that reads a play as one JSON object. Change my play as I describe, and answer with the whole changed play as ONE JSON object and nothing else.\n\nWhat I want changed: (write it here)\n\nMy play:\n`)
       + `${lessonCode(it)}\n\n${formatText(sp.key, "")}`;
-    const t = ioTake(text, "", "The play and its file format, for Claude", {copyOnly:true});
+    const t = ioTake(text, "", "The play and its format, for Claude", {copyOnly:true});
     ioSteps([
       ["Copy the text below.", t.copy, ioSaid()],
       [fresh ? "Paste it into a chat with Claude and, on its first lines, describe the play you want." : "Paste it into a chat with Claude and, on its first lines, say what you want changed."],
@@ -301,36 +307,46 @@ function openIo(mode, what){
     t.box.rows = 8; ioBox.appendChild(t.box);
     h.focus({preventScroll:true});
   } else if (mode === "format") {
-    /* Create a play. Two ways, for the sport picked at the top: draw it on the board, starting from the usual line-ups; or
-       have an AI assistant write it from the file format, a description of a play as one JSON object. The shape is the same
-       for every sport; the field's coordinates, the line-ups and the example are the chosen sport's. */
+    /* Create a play. Two ways, for the sport picked at the top. First: have an AI assistant write it from the play format, a
+       description of a play as one JSON object (the shape is the same for every sport; the field's coordinates, the line-ups
+       and the example are the chosen sport's). Second: draw it on the board, starting from the usual line-ups. */
     const k = SPORT[what] ? what : state.sport && SPORT[state.sport] ? state.sport : SPORTS[0].key, low = SPORT[k].name.toLowerCase();
     const h = ioShell("Create a play", "");
     const part = text => { const e = document.createElement("h3"); e.className = "io-part"; e.textContent = text; ioBox.appendChild(e); };
     const pick = mkSelect(SPORTS.map(s => [s.key, s.name]), k, v => openIo("format", v)); pick.querySelector("select").id = "createSport";
     const sport = document.createElement("label"); sport.className = "mk-row io-pick"; sport.append("Sport", pick); ioBox.appendChild(sport);
-    if (canMake(k)) {
-      part("Draw it yourself");
-      const draw = document.createElement("div"); draw.className = "io-step"; const say = document.createElement("span"); say.textContent = "Start from the usual line-ups, drag the players and add steps.";
-      draw.append(say, mkBtn(`New ${low} play`, "mk-go", () => createIn(k))); ioBox.appendChild(draw);
-      part("Or have an AI assistant write it");
-    }
-    const t = ioTake(formatText(k, formatExample(k)), "", "The file format", {copyOnly:true}); t.copy.className = "mk-btn sm";
+    part("Have an AI assistant write it");
+    const t = ioTake(formatText(k, formatExample(k)), "", "The play format", {copyOnly:true}); t.copy.textContent = "Copy the format";
     ioSteps([
-      ["Copy the file format below. It describes a play as one JSON object.", t.copy, ioSaid()],
-      [`Paste it into an AI assistant and describe the ${low} play, or the whole playbook, you want.`],
-      ["Bring back what it writes.", mkBtn("Open a play", "mk-btn sm", () => openIo("open"))]]);
-    t.box.rows = 9; ioBox.appendChild(t.box);
+      ["Copy the play format. It tells an AI assistant how to write a play this page can open.", t.copy, ioSaid()],
+      [`Paste it into your AI assistant and describe the ${low} play, or the whole playbook, you want.`],
+      ["Copy what it writes and bring it back here.", mkBtn("Open a play", "mk-btn sm", () => openIo("open"))]]);
+    const more = document.createElement("details"); more.className = "io-more"; const sum = document.createElement("summary"); sum.textContent = "Read the play format"; t.box.rows = 9; more.append(sum, t.box); ioBox.appendChild(more);
+    if (canMake(k)) {
+      part("Or draw it yourself");
+      const draw = document.createElement("div"); draw.className = "io-step"; const say = document.createElement("span"); say.textContent = "Start from the usual line-ups, drag the players and add steps.";
+      draw.append(say, mkBtn(`New ${low} play`, "mk-btn", () => createIn(k))); ioBox.appendChild(draw);
+    }
     h.focus({preventScroll:true});
   } else {
-    const h = ioShell("Open a play", "Choose a play or a playbook file, or paste its text. It can come from Export here, or be written by an AI assistant from the file format under Create a play.");
+    /* Open a play: a file, or pasted text. The text is checked as it is typed or pasted, and the line under the box says what it
+       reads as, what will be put right, or what is wrong with it. */
+    const h = ioShell("Open a play", "Bring in a play or a playbook: choose its file or paste its text. It can come from Export here, or from an AI assistant that was given the play format under Create a play.");
     const row = document.createElement("div"); row.className = "mk-row";
     const file = document.createElement("input"); file.type = "file"; file.accept = ".json,.txt,application/json,text/plain"; file.setAttribute("aria-label", "A play or playbook file");
-    const box = document.createElement("textarea"); box.rows = 3; box.placeholder = "Or paste a play's or a playbook's text here"; box.setAttribute("aria-label", "A play or a playbook as text");
-    const take = text => {
-      const r = readFile(text);
-      if (!r) { ioNote("That does not read as a Film Room play or playbook. Create a play has the file format, which says what one holds."); return; }
-      const k = r.plays[0].sport, plays = r.plays.filter(m => m.sport === k);
+    const box = document.createElement("textarea"); box.rows = 6; box.id = "openText"; box.placeholder = "Or paste a play's or a playbook's text here"; box.setAttribute("aria-label", "A play or a playbook as text"); box.setAttribute("aria-describedby", "openCheck"); box.spellcheck = false;
+    const say = document.createElement("div"); say.className = "io-check"; say.id = "openCheck"; say.setAttribute("role", "status");
+    const go = mkBtn("Open it", "mk-go", () => { const r = checkFile(box.value); tell(r); if (r.ok) take(r); }); go.id = "openGo"; go.disabled = true;
+    /* the line under the box: nothing yet, what it reads as (and what will be put right), or what is wrong */
+    function tell(r, from){
+      say.innerHTML = ""; say.className = "io-check" + (r.empty ? "" : r.ok ? " good" : " bad");
+      box.setAttribute("aria-invalid", String(!r.ok && !r.empty)); go.disabled = !r.ok;
+      if (r.empty) return;
+      const p = document.createElement("p"); p.textContent = (from ? from + ": " : "") + (r.ok ? r.say : r.why); say.appendChild(p);
+      if (r.ok && r.notes.length) { const ul = document.createElement("ul"); r.notes.slice(0, 5).forEach(t => { const li = document.createElement("li"); li.textContent = t; ul.appendChild(li); }); if (r.notes.length > 5) { const li = document.createElement("li"); li.textContent = `And ${r.notes.length - 5} more.`; ul.appendChild(li); } say.appendChild(ul); }
+    }
+    const take = r => {
+      const k = r.plays[0].sport, plays = r.plays, fix = r.notes.length ? ` ${r.notes.length === 1 ? "1 thing was" : r.notes.length + " things were"} put right on the way in.` : "";
       let said = "";
       if (r.name || plays.length > 1) {
         /* a playbook arrives as a new playbook; a name already taken gets a number */
@@ -338,66 +354,56 @@ function openIo(mode, what){
         for (let n = 2; taken.has(name) && n < 99; n++) name = `${r.name || "Opened plays"} (${n})`.slice(0, 40);
         const id = saveBook(k, null, name), into = id == null ? curBook(k) : id;
         let kept = 0; plays.forEach(m => { m.book = into; if (saveMade(m)) kept++; });
-        if (!kept) { ioNote("This browser has no room to keep those plays."); return; }
+        if (!kept) { tell({ok:false, why:"This browser has no room to keep those plays."}); return; }
         state.book[k] = into;
-        said = `Added ${kept} ${kept === 1 ? "play" : "plays"}${id == null ? "" : ` as “${name}”`}`;
+        said = `Added ${kept} ${kept === 1 ? "play" : "plays"} ${id == null ? `to “${bookTitle(k, into)}”` : `as the playbook “${name}”`}.`;
         closeIo(); closePlay(); openMaker(madeAll().find(m => m.id === plays[0].id) || plays[0], true);
       } else {
         const m = plays[0]; m.book = curBook(k);
         closeIo(); closePlay(); openMaker(m, true); Maker.dirty = true; mkSaveNow();
-        said = Maker.dirty ? "This browser would not save it" : "Added to your playbook";
+        said = Maker.dirty ? "This browser would not save it" : `Added to “${bookTitle(k, m.book)}”.`;
       }
-      renderCrumbs(); setLib("mine"); autoPlay(); ioDone(said);
+      renderCrumbs(); setLib("mine"); autoPlay(); mkNote(said + fix);
     };
-    file.addEventListener("change", () => { const f = file.files && file.files[0]; if (!f) return; if (f.size > 3000000) { ioNote("That file is too big to be a playbook."); return; }
-      const rd = new FileReader(); rd.onload = () => take(String(rd.result || "")); rd.onerror = () => ioNote("That file could not be read."); rd.readAsText(f); });
-    row.append(file); ioBox.append(row, box);
-    const go = document.createElement("div"); go.className = "mk-row"; go.append(mkBtn("Open it", "mk-go", () => take(box.value))); ioBox.appendChild(go);
+    let wait = 0;
+    box.addEventListener("input", () => { clearTimeout(wait); wait = setTimeout(() => tell(checkFile(box.value)), 140); });
+    box.addEventListener("paste", () => { clearTimeout(wait); wait = setTimeout(() => tell(checkFile(box.value)), 0); });
+    box.addEventListener("keydown", e => { if (e.key === "Enter" && (e.metaKey || e.ctrlKey) && !go.disabled) { e.preventDefault(); go.click(); } });
+    file.addEventListener("change", () => { const f = file.files && file.files[0]; if (!f) return; if (f.size > 3000000) { tell({ok:false, why:"That file is too big to be a playbook."}, f.name); return; }
+      const rd = new FileReader(); rd.onload = () => { const r = checkFile(String(rd.result || "")); if (r.ok) take(r); else tell(r.empty ? {ok:false, why:"The file is empty."} : r, f.name); }; rd.onerror = () => tell({ok:false, why:"That file could not be read."}, f.name); rd.readAsText(f); });
+    row.append(file); ioBox.append(row, box, say);
+    const act = document.createElement("div"); act.className = "mk-row"; act.append(go); ioBox.appendChild(act);
+    const mine = document.createElement("div"); mine.className = "io-step io-aside"; const q = document.createElement("span"); q.textContent = "Looking for a play you already saved?";
+    mine.append(q, mkBtn("My playbooks", "mk-btn sm", () => { closeIo(); show("books"); })); ioBox.appendChild(mine);
     h.focus({preventScroll:true});
   }
 }
-/* a word about what just happened, where it will be seen: beside Save when the editor is out, else at the top of the playbook */
-function ioDone(text){
-  if (!text) return;
-  if (state.edit) { mkNote(text); return; }
-  const list = $("#mineList"); if (!list) return;
-  const p = document.createElement("p"); p.className = "io-msg"; p.setAttribute("role", "status"); p.textContent = text; list.prepend(p); setTimeout(() => p.remove(), 6000);
-}
-/* asks for one name (a play's, a playbook's) in the box under the ribbon */
+/* asks for one name (a new playbook's) in the box over the page */
 function askName(o){
-  if (!ioBox.hidden && ioBox.dataset.mode === o.mode && !o.again) { closeIo(); return; }
-  ioBox.dataset.mode = o.mode; $("#exportBtn").setAttribute("aria-expanded", "false");
+  ioBox.dataset.mode = o.mode;
   ioShell(o.title, o.sub || "");
   const form = document.createElement("form"); form.className = "mk-row"; form.autocomplete = "off";
   const name = document.createElement("input"); name.type = "text"; name.maxLength = o.max || 40; name.placeholder = o.hint || ""; name.setAttribute("aria-label", o.label); name.value = o.value || "";
   const go = document.createElement("button"); go.type = "submit"; go.className = "mk-go"; go.textContent = o.go || "Save";
   form.append(name, go); ioBox.appendChild(form);
-  form.addEventListener("submit", e => { e.preventDefault(); const v = name.value.replace(/\s+/g, " ").trim().slice(0, o.max || 40); if (!v && !o.empty) { name.focus(); return; } closeIo(); o.done(v); });
+  form.addEventListener("submit", e => { e.preventDefault(); const v = name.value.replace(/\s+/g, " ").trim().slice(0, o.max || 40);
+    if (!v && !o.empty) { ioNote("Type a name first."); name.focus(); return; }
+    const no = o.check ? o.check(v) : ""; if (no) { ioNote(no); name.focus(); return; }
+    closeIo(); o.done(v); });
   name.focus({preventScroll:true}); name.select();
 }
 $("#exportBtn").addEventListener("click", () => openIo("export"));
-/* Save: a starter lesson that was changed (or not) becomes one of the viewer's own plays. The first time, and for a play with
-   no name yet, it asks what to call it; after that a play of the viewer's own is kept as it changes and Save only says so. */
-function nameBox(){
-  const it = Maker.it; if (!Maker.on || !it) return;
-  const first = !Maker.kept;
-  askName({mode:"name", max:60, empty:true, title: first ? "Save this play" : "Name this play", label:"The play's name", hint:"Name your play",
-    sub: first ? "It is kept in your playbook, in this browser. The preset it came from stays as it was." : "",
-    value: first && it.from && it.title ? `${it.title} (my version)`.slice(0, 60) : it.title,
-    done:v => { it.title = v; $("#mkTitle").value = it.title;
-      $("#visualTitle").textContent = it.title || "Your play"; svg.setAttribute("aria-label", it.title || "Your play");
-      saveNow(); }});
-}
-function saveNow(){
-  if (!Maker.kept) Maker.it.book = curBook(Maker.it.sport);
-  Maker.kept = true; Maker.dirty = true; mkSaveNow(); $("#saveBtn").classList.remove("need");
-  mkNote(Maker.dirty ? "This browser would not save it" : "Saved in your playbook"); mkLost(null);
-  renderCrumbs(); setLib("mine");
-}
-$("#saveBtn").addEventListener("click", () => {
-  if (!Maker.on) return;
-  if (!Maker.kept || !Maker.it.title) nameBox(); else { saveNow(); }
-});
-$("#aiTipHow").addEventListener("click", () => openIo("ask", "again"));
+$("#aiTipHow").addEventListener("click", () => openIo("ask"));
 $("#aiTipNo").addEventListener("click", () => { lsSet(TIP_KEY, 1); $("#aiTip").hidden = true; });
-document.addEventListener("keydown", e => { if (e.key === "Escape" && !ioBox.hidden) { const m = ioBox.dataset.mode; closeIo(); if (ioFrom && ioFrom.isConnected && ioFrom.offsetParent && ioFrom !== document.body) { ioFrom.focus(); return; } const b = m === "format" ? $("#createBtn") : m === "books" ? $("#booksBtn") : m === "open" || m === "book" ? $("#mineList .mk-btn") : m === "name" ? $("#saveBtn") : $("#exportBtn"); if (b && b.offsetParent) b.focus(); } });
+/* while the box is up: Escape closes it, and Tab goes round inside it */
+document.addEventListener("keydown", e => {
+  if (ioBox.hidden) return;
+  if (e.key === "Escape") { e.preventDefault(); closeIo(); return; }
+  if (e.key !== "Tab") return;
+  const can = [...ioBox.querySelectorAll('button, [href], input, select, textarea, summary, [tabindex]:not([tabindex="-1"])')].filter(el => !el.disabled && el.offsetParent);
+  if (!can.length) { e.preventDefault(); return; }
+  const first = can[0], last = can[can.length - 1], at = document.activeElement;
+  if (!ioBox.contains(at) || at === ioBox.querySelector("h2")) { e.preventDefault(); (e.shiftKey ? last : first).focus(); }
+  else if (e.shiftKey && at === first) { e.preventDefault(); last.focus(); }
+  else if (!e.shiftKey && at === last) { e.preventDefault(); first.focus(); }
+});

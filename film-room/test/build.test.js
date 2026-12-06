@@ -30,3 +30,10 @@ assert.equal((html.match(/saver\.save\(/g) || []).length, 1, 'one place saves a 
 for (const id of ['createBtn', 'openBtn', 'booksBtn']) assert.ok(new RegExp(`<nav class="ribbon-nav"[^]*id="${id}"[^]*</nav>`).test(html), `the ribbon has #${id}`);
 assert.ok(!/Open a file/.test(html), 'a play is opened with "Open a play"');
 console.log(`film room build: ${sourceParts().length} source parts, ${(html.length / 1024).toFixed(0)} KB`);
+// one mode: no Edit or Save button in the top bar (a preset is saved to a playbook, the viewer's own plays are always open to change)
+assert.ok(!/id="(editBtn|saveBtn)"/.test(html) && /id="keepBtn"/.test(html), 'no Edit mode: a preset has "Save to my playbook"');
+// the playbooks are a page of their own, and the page has no footer
+assert.ok(/<section class="screen" id="scrBooks"/.test(html), 'My playbooks is a screen');
+assert.ok(!/<footer/.test(html) && !/Built by/.test(html), 'no footer');
+// a box over the page has a layer behind it that takes the taps
+assert.ok(/id="ioBack"/.test(html) && /aria-modal="true"/.test(html), 'the box over the page is modal');

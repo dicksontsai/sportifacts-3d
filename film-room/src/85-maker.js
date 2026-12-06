@@ -21,7 +21,8 @@ function newLesson(sport, level){
   const sp = SPORT[sport], lv = sp.levels.includes(level) ? level : sp.levels[sp.levels.length - 1];
   return {id:newId(), sport, level:lv, title:"", desc:"", text:"", board:seedBoard(sport, lv), at:Date.now()};
 }
-/* a play goes on the board. kept: it is one of the viewer's own, so every change is saved as it is made */
+/* a play goes on the board. kept: it is one of the viewer's own, so the editor is out and every change is saved as it is made.
+   A preset arrives not kept: it only plays, until the viewer saves it to a playbook (keepPlay). */
 function openMaker(entry, kept){
   if (!entry || !canMake(entry.sport)) return;
   if (state.sport !== entry.sport) setSport(entry.sport);
@@ -31,6 +32,7 @@ function openMaker(entry, kept){
   if (!state.cur || kept) state.cur = {from:null, title:entry.title, desc:entry.desc, text:entry.text, sources:entry.sources, tag:""};
   if (kept) state.book[entry.sport] = bookOf(entry);
   Object.assign(Maker, {it:entry, kept:!!kept, step:0, sel:null, hist:[], redo:[], dirty:false, drawn:false, playing:false});
+  state.edit = !!kept;
   mkMode(state.edit);
   $("#mkTitle").value = entry.title; $("#mkDesc").value = entry.desc; $("#mkText").value = entry.text;
   $("#mkSaved").textContent = "";
@@ -39,40 +41,31 @@ function openMaker(entry, kept){
 /* a play with nothing drawn yet (a new play: the line-ups and no steps). Claude is asked to create it, not to change it. */
 const mkEmpty = it => !!it && !(it.board.steps || []).length;
 function mkTip(){ $("#aiTipSay").textContent = mkEmpty(Maker.it) ? "ask Claude to create the play for you, then open what it writes." : "ask Claude to change this play for you, then open what it writes."; }
-/* on: the play on the board can be changed, so the tools and handles are out. A play that can be changed is still only
-   watched until the viewer presses Edit (state.edit): then Maker.it is on the board and Maker.on is false. */
+/* on: the play on the board is the viewer's own, so the tools and handles are out. A preset is on the board as Maker.it with
+   Maker.on false: it plays, and "Save to my playbook" makes it the viewer's. */
 function mkMode(on){
   Maker.on = !!(on && Maker.it);
   $("#tl").classList.toggle("editing", Maker.on);
   $("#aiTip").hidden = !Maker.on || !!lsGet(TIP_KEY, 0); mkTip();
-  $("#saveBtn").hidden = $("#exportBtn").hidden = !state.edit;
-  $("#saveBtn").disabled = $("#exportBtn").disabled = !Maker.on;
-  $("#saveBtn").classList.toggle("need", Maker.on && !Maker.kept && Maker.dirty);
-  { const b = $("#editBtn"); b.textContent = state.edit ? "Done" : "Edit"; b.setAttribute("aria-pressed", String(!!state.edit)); b.disabled = !state.edit && !Maker.it;
-    b.title = b.disabled ? "This diagram only plays" : state.edit ? "Put the editor away" : "Move the players, draw routes, change the timing"; }
+  $("#keepBtn").hidden = !(Maker.it && !Maker.kept);
+  $("#exportBtn").hidden = !(Maker.it && Maker.kept);
   $("#editBar").hidden = !Maker.on;
   boardEl.classList.toggle("editing", Maker.on);
-  if (!Maker.on) { $("#mkAdd").innerHTML = ""; $("#mkHint").textContent = ""; $("#mkSel").hidden = true; $("#mkStepBox").hidden = true;
-    $("#mkSaved").textContent = Maker.it && Maker.dirty && !Maker.kept ? "Your changes are not saved yet. Press Edit, then Save, to keep them." : ""; }
+  if (!Maker.on) { $("#mkAdd").innerHTML = ""; $("#mkHint").textContent = ""; $("#mkSel").hidden = true; $("#mkStepBox").hidden = true; $("#mkSaved").textContent = ""; }
 }
-/* the editor comes out, or is put away. The play stays on the board, at the moment it was showing. */
-function setEdit(on){
-  on = !!on; if (state.edit === on) return;
-  state.edit = on; closeIo(); setPlaying(false);
-  const t = clock.t;
-  if (Maker.it) {
-    mkDragEnd(); Maker.sel = null;
-    /* the step on screen is the one that opens: the start of the play is the set-up */
-    Maker.step = !on || !V || !V.steps.length || t <= 0.001 ? 0 : t >= V.total - 1e-3 ? V.steps.length : stepAt(t).i + 1;
-    mkMode(on); mkRender(); mkPaint();
-    if (!on && V) clock.seek(clamp(t, 0, V.total));
-  } else mkMode(on);
-  renderCrumbs(); setLib(state.lib);
+/* the preset on the board becomes one of the viewer's own plays, in the playbook that is open for its sport. The preset itself
+   stays as it was. */
+function keepPlay(){
+  const it = Maker.it; if (!it || Maker.kept) return;
+  const book = curBook(it.sport), mine = madeClean({...JSON.parse(JSON.stringify(it)), id:newId(), book, at:Date.now()});
+  if (!mine || !saveMade(mine)) { mkNote("This browser has no room to keep it"); return; }
+  closePlay(); openMaker(mine, true);
+  renderCrumbs(); setLib("mine"); autoPlay();
+  mkNote(`Saved to “${bookTitle(it.sport, book)}”. It is yours to change.`);
 }
-$("#editBtn").addEventListener("click", () => setEdit(!state.edit));
+$("#keepBtn").addEventListener("click", keepPlay);
 function mkLeave(){
   if (!Maker.it) return;
-  if (!Maker.kept && Maker.hist.length) mkLost(JSON.parse(JSON.stringify(Maker.it)));
   mkSaveNow();
   mkDragEnd();
   if (Maker.layer) { Maker.layer.remove(); Maker.layer = null; }
@@ -82,33 +75,21 @@ function mkLeave(){
 }
 
 /* ----- keeping it ----- */
-/* A preset that was changed and then left without Save is not thrown away at once: a line above the board offers to keep it. */
-function mkLost(entry){
-  const bar = $("#lostBar"); bar.innerHTML = ""; bar.hidden = !entry; if (!entry) return;
-  const p = document.createElement("p"); p.textContent = `Your changes to “${entry.title || "Untitled play"}” were not saved.`;
-  const keep = mkBtn("Keep them in my playbook", "mk-go", () => { entry.id = newId(); entry.at = Date.now(); entry.book = curBook(entry.sport); const ok = saveMade(entry); mkLost(null); mkNote(ok ? "Kept in your playbook" : "This browser would not save it"); setLib(state.lib); });
-  bar.append(p, keep, mkBtn("Discard", "mk-btn", () => mkLost(null)));
-}
-/* a short word beside Save, where the eye is when it is pressed */
+/* a short word beside the play's name, where the eye is */
 function mkNote(text){
-  const n = $("#saveNote"), b = $("#saveBtn"), ok = /^(Saved|Kept)/.test(text); n.textContent = text; if (ok) b.textContent = "Saved";
-  clearTimeout(mkNote.t); mkNote.t = setTimeout(() => { n.textContent = ""; b.textContent = "Save"; }, 3200);
+  const n = $("#saveNote"); n.textContent = text;
+  clearTimeout(mkNote.t); mkNote.t = setTimeout(() => { n.textContent = ""; }, 4500);
 }
-function mkTouch(){
-  Maker.dirty = true; clearTimeout(Maker.saveT); Maker.saveT = setTimeout(mkSaveNow, 400);
-  $("#saveBtn").classList.toggle("need", !Maker.kept);
-  if (!Maker.kept) $("#mkSaved").textContent = "Changed. Press Save to keep your version in your playbook.";
-}
+/* a play of the viewer's own is kept as it changes */
+function mkTouch(){ Maker.dirty = true; clearTimeout(Maker.saveT); Maker.saveT = setTimeout(mkSaveNow, 400); }
 function mkSaveNow(){
   clearTimeout(Maker.saveT); Maker.saveT = 0;
-  const it = Maker.it; if (!it || !Maker.dirty) return;
+  const it = Maker.it; if (!it || !Maker.dirty || !Maker.kept) return;
   it.board.title = it.title;
-  /* a starter lesson that was changed is the viewer's to keep or not: Save (in the ribbon) keeps it */
-  if (!Maker.kept) { $("#mkSaved").textContent = "Changed. Press Save to keep your version in your playbook."; return; }
   it.at = Date.now();
   const ok = saveMade(JSON.parse(JSON.stringify(it)));
   Maker.dirty = !ok;
-  $("#mkSaved").textContent = ok ? "Saved in this browser" : "This browser would not save it. Export it to keep it.";
+  $("#mkSaved").textContent = ok ? "Every change is saved in this browser." : "This browser would not save it. Export it to keep it.";
 }
 /* one change to the board: remembered for Undo, drawn, saved */
 /* (merge: a name for a run of changes that Undo should take back together, such as the letters typed into one box) */
@@ -561,7 +542,9 @@ function mkSay(){
   const b = document.createElement("b"); b.textContent = Maker.playing ? "Playing" : away ? "Paused" : k ? `Step ${k}` : "Set-up"; say.append(b, " ", text);
 }
 $("#mkUndo").addEventListener("click", mkUndo); $("#mkRedo").addEventListener("click", mkRedo);
-$("#mkTitle").addEventListener("input", () => { const it = Maker.it; if (!it) return; it.title = $("#mkTitle").value.replace(/\s+/g, " ").trim().slice(0, 60); $("#visualTitle").textContent = it.title || "Your play"; svg.setAttribute("aria-label", it.title || "Your play"); renderCrumbs(); mkTouch(); });
+$("#mkTitle").addEventListener("input", () => { const it = Maker.it; if (!it) return; it.title = $("#mkTitle").value.replace(/\s+/g, " ").trim().slice(0, 60); $("#visualTitle").textContent = it.title || "Your play"; svg.setAttribute("aria-label", it.title || "Your play"); renderCrumbs(); mkTouch();
+  /* (its row in the list is renamed as it is typed) */
+  const row = document.querySelector(`#mineList .topic[data-id="${it.id}"] .tx b`); if (row) row.textContent = it.title || "Untitled play"; });
 $("#mkDesc").addEventListener("input", () => { const it = Maker.it; if (!it) return; it.desc = $("#mkDesc").value.replace(/\s+/g, " ").trim().slice(0, 100); mkTouch(); });
 $("#mkText").addEventListener("input", () => { const it = Maker.it; if (!it) return; it.text = $("#mkText").value.slice(0, 4000); mkTouch(); });
 /* ----- one of the viewer's own plays goes back on the board ----- */
@@ -572,68 +555,163 @@ function openMade(m){
   renderCrumbs(); renderLib(); autoPlay();
   if (innerWidth < 900) $(".film").scrollIntoView({behavior: reduceMotion ? "auto" : "smooth", block:"start"});
 }
-/* a new play: the sport's usual line-ups, nothing drawn yet */
+/* a new play: the sport's usual line-ups, nothing drawn yet. It is the viewer's from the start, so it is in the open playbook
+   at once, and its name is the first thing asked for. */
 function newPlay(){
   const it = newLesson(state.sport, topLevel(SPORT[state.sport])), Fd = fieldFor(it.sport, it.board);
   it.book = curBook(it.sport);
   if (!Fd.fixedView && !Fd.pool) mkFitView(it.board, Fd);
-  closeIo(); closePlay(); state.edit = true; openMaker(it, true); renderCrumbs(); setLib("lineups");
-  if (innerWidth < 1000) scrollTo(0, 0);
+  closeIo(); closePlay(); openMaker(it, true); Maker.dirty = true; mkSaveNow(); renderCrumbs(); setLib("lineups");
+  mkNote(`New play, kept in “${bookTitle(it.sport, it.book)}”.`);
+  if (innerWidth < 1000) scrollTo(0, 0); else $("#mkTitle").focus({preventScroll:true});
 }
 
-/* ----- the playbook: the viewer's own plays for this sport ----- */
+/* ----- the playbooks: the viewer's own plays for this sport ----- */
 /* the playbook that is open for a sport (the first one, until another is picked or a play from another is opened) */
 const curBook = k => { const id = state.book[k] || ""; return booksFor(k).some(b => b.id === id) ? id : ""; };
+const bookTitle = (k, id) => (booksFor(k).find(b => b.id === id) || booksFor(k)[0]).name;
+const elOf = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
+
+/* Removing is one press, and for a few seconds one press takes it back: what was kept is put back exactly as it was. */
+const keptNow = () => ({made:lsGet(MADE_KEY, []), books:lsGet(BOOK_KEY, [])});
+function offerUndo(text, snap, play){
+  state.undo = {text, snap, play};
+  clearTimeout(offerUndo.t); offerUndo.t = setTimeout(() => { state.undo = null; document.querySelectorAll(".undo-row").forEach(e => e.remove()); }, 10000);
+}
+function undoRow(){
+  const u = state.undo; if (!u) return null;
+  const row = elOf("div", "undo-row"); row.setAttribute("role", "status");
+  row.append(elOf("span", "", u.text), mkBtn("Undo", "mk-btn sm", () => {
+    clearTimeout(offerUndo.t); state.undo = null;
+    lsSet(BOOK_KEY, u.snap.books); lsSet(MADE_KEY, u.snap.made);
+    /* a play that was taken off the board goes back on it */
+    const m = u.play && state.screen === "board" ? madeAll().find(x => x.id === u.play && x.sport === state.sport) : null;
+    if (m) openMade(m); else if (state.screen === "books") renderBooks(); else renderLib();
+  }));
+  return row;
+}
+/* the play that was on the board is gone from its playbook, so it leaves the board too: the next play of that playbook goes
+   up, or, when the playbook is empty, the sport's own first preset */
+function afterRemove(sportKey, at){
+  clearTimeout(Maker.saveT); Maker.dirty = false;
+  const rest = bookPlays(sportKey, curBook(sportKey));
+  if (rest.length) { openMade(rest[clamp(num(at, 0), 0, rest.length - 1)]); return; }
+  const all = allTopics(sportKey), first = all.find(t => t.id === HUB_PLAY[sportKey]) || all[0];
+  closePlay();
+  if (first) loadLesson(first, true); else { renderCrumbs(); renderLib(); }
+}
+function removePlay(m){
+  const snap = keptNow(), on = !!(Maker.it && Maker.kept && Maker.it.id === m.id), at = bookPlays(m.sport, bookOf(m)).findIndex(x => x.id === m.id);
+  if (on) { clearTimeout(Maker.saveT); Maker.dirty = false; }
+  removeMade(m.id);
+  offerUndo(`Removed “${m.title || "Untitled play"}”.`, snap, m.id);
+  if (state.screen === "books") renderBooks();
+  else if (on) afterRemove(m.sport, at); else renderLib();
+}
+function removeBookNow(sportKey, b){
+  const snap = keptNow(), n = bookPlays(sportKey, b.id).length;
+  mkSaveNow(); removeBook(sportKey, b.id);
+  if (Maker.it && Maker.kept && Maker.it.sport === sportKey && Maker.it.book === b.id) Maker.it.book = "";
+  if (state.book[sportKey] === b.id) state.book[sportKey] = "";
+  offerUndo(`Removed “${b.name}”.${n ? ` Its ${n === 1 ? "play" : n + " plays"} moved to “${bookTitle(sportKey, "")}”.` : ""}`, snap, null);
+  if (state.screen === "books") renderBooks(); else renderLib();
+}
+/* A playbook's name. Double-click it (or press F2 on it, or the Rename playbook button) and it becomes a box to type in:
+   Enter or a click elsewhere keeps the new name, Escape leaves the old one. */
+function bookNameEl(sportKey, b, tag){
+  const name = elOf(tag || "b", "bk-name", b.name); name.title = "Double-click to rename"; name.dataset.book = b.id;
+  name.addEventListener("dblclick", e => { e.preventDefault(); renameBook(sportKey, b, name); });
+  return name;
+}
+function renameBook(sportKey, b, nameEl){
+  if (!nameEl || !nameEl.isConnected || nameEl.hidden) return;
+  const box = document.createElement("input"); box.type = "text"; box.className = "bk-edit"; box.maxLength = 40; box.value = b.name; box.setAttribute("aria-label", `New name for the playbook “${b.name}”`);
+  const say = elOf("small", "bk-err"); say.setAttribute("role", "status");
+  nameEl.hidden = true; nameEl.after(box, say);
+  let done = false;
+  const end = keep => {
+    if (done) return;
+    const v = bookName(box.value);
+    if (keep && v !== b.name) {
+      if (!v) { say.textContent = "A playbook needs a name."; box.focus(); return; }
+      if (booksFor(sportKey).some(x => x.id !== b.id && x.name.toLowerCase() === v.toLowerCase())) { say.textContent = `There is already a playbook called “${v}”.`; box.focus(); return; }
+      done = true; saveBook(sportKey, b.id, v);
+      if (state.screen === "books") renderBooks(); else renderLib();
+      return;
+    }
+    done = true; box.remove(); say.remove(); nameEl.hidden = false;
+  };
+  box.addEventListener("keydown", e => { e.stopPropagation(); if (e.key === "Enter") { e.preventDefault(); end(true); } else if (e.key === "Escape") { e.preventDefault(); end(false); } });
+  box.addEventListener("blur", () => setTimeout(() => end(true), 0));
+  box.addEventListener("click", e => e.stopPropagation()); box.addEventListener("dblclick", e => e.stopPropagation());
+  box.focus(); box.select();
+}
+function newBook(sportKey){
+  askName({mode:"book", title:`New ${SPORT[sportKey].name.toLowerCase()} playbook`, sub:"A playbook is a set of your plays for one sport, kept in this browser. Export it as one file to share it.", label:"The playbook's name", hint:"Red zone, Corner kicks, Under-12s…", go:"Make it",
+    check:name => booksFor(sportKey).some(x => x.name.toLowerCase() === name.toLowerCase()) ? `There is already a playbook called “${name}”.` : "",
+    done:name => { const id = saveBook(sportKey, null, name); if (id == null) { mkNote("No room for another playbook"); return; } state.book[sportKey] = id; if (state.screen === "books") renderBooks(); else setLib("mine"); }});
+}
+/* one of the viewer's plays as a row: its still, its name and line, and a way to remove it */
+function madeRow(sp, m, onOpen){
+  const name = m.title || "Untitled play", row = topicRow(name, m.desc || "", onOpen);
+  row.b.dataset.id = m.id;
+  if (Maker.it && Maker.kept && Maker.it.id === m.id && (state.screen === "board" || state.held)) row.b.classList.add("on");
+  if (m.board.players && m.board.players.length) wantThumb(row.art, "made:" + m.id + ":" + m.at, sp.key, {...m.board, lines:linesFor(m.level)});
+  else row.b.classList.add("plain");
+  const wrap = elOf("div", "topic-wrap made"); wrap.appendChild(row.b);
+  const x = mkBtn("×", "topic-x", () => removePlay(m)); x.setAttribute("aria-label", `Remove “${name}”`); x.title = "Remove this play";
+  const acts = elOf("div", "made-acts"); acts.append(x); wrap.appendChild(acts);
+  return {wrap, row};
+}
+/* The side list's "My plays": this sport's playbooks, one of them open with its plays under it. A new, saved or opened play
+   goes into the open one. */
 function mkList(sp, list){
-  const books = booksFor(sp.key), cur = curBook(sp.key), book = books.find(b => b.id === cur), made = bookPlays(sp.key, cur);
-  /* which playbook, and a way to start another */
-  const pick = mkSelect(books.map(b => [b.id, b.name]).concat([["+", "New playbook…"]]), cur, v => {
-    if (v === "+") { pickSel.value = cur; askName({mode:"book", title:"New playbook", sub:"A playbook is a set of your plays for one sport, kept in this browser. Export it as one file to share it.", label:"The playbook's name", hint:"Red zone, Corner kicks, Under-12s…", go:"Make it",
-      done:name => { const id = saveBook(sp.key, null, name); if (id == null) { mkNote("No room for another playbook"); return; } state.book[sp.key] = id; setLib("mine"); }}); return; }
-    state.book[sp.key] = v; renderLib();
+  const books = booksFor(sp.key), cur = curBook(sp.key);
+  const undo = undoRow(); if (undo) list.appendChild(undo);
+  books.forEach(b => {
+    const open = b.id === cur, made = bookPlays(sp.key, b.id);
+    const sec = elOf("section", "bk" + (open ? " open" : "")); sec.dataset.book = b.id;
+    const head = elOf("div", "bk-head"), tog = elOf("button", "bk-tog"); tog.type = "button"; tog.setAttribute("aria-expanded", String(open));
+    tog.setAttribute("aria-label", open ? `${b.name}, open` : `Open the playbook “${b.name}”`); tog.appendChild(elOf("i", "bk-chev"));
+    const name = bookNameEl(sp.key, b, "b");
+    head.append(tog, name, elOf("small", "", made.length === 1 ? "1 play" : `${made.length} plays`));
+    /* the whole line opens the playbook; a double-click on the name renames it */
+    head.addEventListener("click", e => { if (open || e.target.closest("input")) return; state.book[sp.key] = b.id; renderLib(); const again = $(`#mineList .bk[data-book="${b.id}"] .bk-tog`); if (again) again.focus({preventScroll:true}); });
+    tog.addEventListener("keydown", e => { if (e.key === "F2") { e.preventDefault(); renameBook(sp.key, b, name); } });
+    sec.appendChild(head);
+    if (open) {
+      const body = elOf("div", "bk-body");
+      if (!made.length) body.appendChild(elOf("p", "note", "No plays here yet. Press Save to my playbook on any preset, or use Create a play or Open a play at the top. Plays are kept in this browser."));
+      made.forEach((m, i) => {
+        const {wrap} = madeRow(sp, m, () => openMade(m));
+        /* the play on the board can be moved up or down its playbook, or to another playbook */
+        if (Maker.it && Maker.kept && Maker.it.id === m.id && (made.length > 1 || books.length > 1)) {
+          const bar = elOf("div", "made-move");
+          if (made.length > 1) [[-1, "Move up"], [1, "Move down"]].forEach(([d, text]) => {
+            const mv = mkBtn(text, "mk-btn sm", () => { mkSaveNow(); if (moveMade(m.id, d)) { renderLib(); const same = $(`#mineList [data-move="${d}"]`); if (same && !same.disabled) same.focus(); } });
+            mv.dataset.move = d; mv.disabled = d < 0 ? i === 0 : i === made.length - 1; bar.append(mv); });
+          if (books.length > 1) { const to = mkSelect([["", "Move to…"]].concat(books.filter(x => x.id !== b.id).map(x => ["b:" + x.id, x.name])), "", v => {
+            if (!v) return; const id = v.slice(2); mkSaveNow(); Maker.it.book = id; Maker.dirty = true; mkSaveNow(); state.book[sp.key] = id; renderLib(); mkNote(`Moved to “${bookTitle(sp.key, id)}”`); });
+            to.querySelector("select").setAttribute("aria-label", "Move this play to another playbook"); bar.append(to); }
+          wrap.classList.add("has-move"); wrap.appendChild(bar);
+        }
+        body.appendChild(wrap);
+      });
+      /* what can be done with the playbook as a whole: each button says it is the playbook's */
+      const foot = elOf("div", "bk-foot");
+      foot.append(mkBtn("Rename playbook", "mk-btn sm", () => renameBook(sp.key, b, name)));
+      if (made.length) foot.append(mkBtn("Export playbook", "mk-btn sm", () => exportBook(sp.key, b.id)));
+      if (b.id) foot.append(mkBtn("Remove playbook", "mk-btn sm", () => removeBookNow(sp.key, b)));
+      body.appendChild(foot); sec.appendChild(body);
+    }
+    list.appendChild(sec);
   });
-  const pickSel = pick.querySelector("select"); pickSel.id = "bookPick"; pickSel.setAttribute("aria-label", "Playbook");
-  const head = document.createElement("div"); head.className = "mk-listtop book-head"; head.append(pick);
-  const top = document.createElement("div"); top.className = "mk-listtop";
-  top.append(mkBtn("New play", "mk-go", newPlay), mkBtn("Open a play", "mk-btn", () => openIo("open")));
-  list.append(head, top);
-  if (!made.length) { const p = document.createElement("p"); p.className = "note"; p.textContent = "Nothing in this playbook yet. Start a new play, change a preset and press Save, or open a play from a file. Plays are kept in this browser."; list.appendChild(p); }
-  made.forEach((m, i) => {
-    const row = topicRow(m.title || "Untitled play", m.desc || "", () => openMade(m));
-    if (Maker.it && Maker.kept && Maker.it.id === m.id) row.b.classList.add("on");
-    if (m.board.players && m.board.players.length) wantThumb(row.art, "made:" + m.id + ":" + m.at, sp.key, {...m.board, lines:linesFor(m.level)});
-    else row.b.classList.add("plain");
-    const wrap = document.createElement("div"); wrap.className = "topic-wrap made"; wrap.appendChild(row.b);
-    const name = m.title || "Untitled play";
-    const x = mkBtn("×", "topic-x", () => {
-      if (!x.dataset.sure) { x.dataset.sure = "1"; x.textContent = "Remove?"; x.classList.add("sure"); setTimeout(() => { delete x.dataset.sure; x.textContent = "×"; x.classList.remove("sure"); }, 3500); return; }
-      /* the play on the board stays there, as a copy that is no longer kept */
-      if (Maker.it && Maker.it.id === m.id) { clearTimeout(Maker.saveT); Maker.kept = false; Maker.dirty = false; $("#mkSaved").textContent = "Removed from your playbook. Press Save to keep it again."; }
-      removeMade(m.id); renderLib();
-    });
-    x.setAttribute("aria-label", `Remove “${name}”`); x.title = "Remove";
-    const acts = document.createElement("div"); acts.className = "made-acts";
-    if (state.edit && made.length > 1) wrap.classList.add("sort");
-    /* with the editor out, a play can be moved up or down its playbook */
-    if (state.edit && made.length > 1) [[-1, "↑", "up"], [1, "↓", "down"]].forEach(([d, sign, word]) => {
-      const mv = mkBtn(sign, "topic-x", () => { mkSaveNow(); if (moveMade(m.id, d)) { renderLib(); const again = $(`#mineList .topic[data-id="${m.id}"]`); const same = again && again.parentNode.querySelector(`[data-move="${d}"]`); if (same && !same.disabled) same.focus(); else if (again) again.focus(); } });
-      mv.dataset.move = d; mv.disabled = d < 0 ? i === 0 : i === made.length - 1; mv.setAttribute("aria-label", `Move “${name}” ${word}`); mv.title = "Move " + word; acts.append(mv); });
-    row.b.dataset.id = m.id;
-    acts.append(x); wrap.appendChild(acts); list.appendChild(wrap);
-  });
-  /* what can be done with the playbook as a whole */
-  const foot = document.createElement("div"); foot.className = "mk-listtop book-foot";
-  if (made.length) foot.append(mkBtn("Export playbook", "mk-btn sm", () => openIo("export", "book")));
-  foot.append(mkBtn("Rename", "mk-btn sm", () => askName({mode:"book", title:"Rename this playbook", label:"The playbook's name", value:book.name, go:"Rename", done:name => { saveBook(sp.key, cur, name); setLib("mine"); }})));
-  if (cur) { const rm = mkBtn("Remove playbook", "mk-btn sm", () => {
-    if (!rm.dataset.sure) { rm.dataset.sure = "1"; rm.textContent = made.length ? `Remove? Its plays move to ${books[0].name}` : "Remove?"; setTimeout(() => { delete rm.dataset.sure; rm.textContent = "Remove playbook"; }, 4000); return; }
-    mkSaveNow(); removeBook(sp.key, cur); if (Maker.it && Maker.kept && Maker.it.book === cur) Maker.it.book = ""; state.book[sp.key] = ""; renderLib(); }); foot.append(rm); }
-  list.append(foot);
-  return made.length;
+  list.appendChild(mkBtn("New playbook", "mk-btn sm bk-new", () => newBook(sp.key)));
+  return bookPlays(sp.key, cur).length;
 }
 
 /* for the dev tools and tests */
-window.__filmroomMaker = {Maker, openMaker, newLesson, newPlay, openMade, madeAll, madeClean, saveMade, lessonCode, readLessonCode, explicitBoard, canMake, readFile, bookCode, booksFor, bookPlays, formatText,
+window.__filmroomMaker = {Maker, openMaker, newLesson, newPlay, openMade, keepPlay, madeAll, madeClean, saveMade, lessonCode, readLessonCode, explicitBoard, canMake, readFile, checkFile, bookCode, booksFor, bookPlays, formatText,
   /* where a player stands on the screen at the step being edited, and the same for the ball */
   spot:id => { const at = mkAt(id); if (!at) return null; const m = svg.getScreenCTM(), [x, y] = T(at[0], at[1]), p = new DOMPoint(x, y).matrixTransform(m); return [p.x, p.y]; },
   toScreen:(wx, wy) => { const m = svg.getScreenCTM(), [x, y] = T(wx, wy), p = new DOMPoint(x, y).matrixTransform(m); return [p.x, p.y]; }};
