@@ -23,8 +23,12 @@ function newLesson(sport, level){
 }
 /* a play goes on the board. kept: it is one of the viewer's own, so the editor is out and every change is saved as it is made.
    A preset arrives not kept: it only plays, until the viewer saves it to a playbook (keepPlay). */
-function openMaker(entry, kept){
+/* edit: the editor is out from the start. A play of the viewer's own opens to be watched, and "Edit" brings the editor out;
+   a play with nothing drawn yet has nothing to watch, and the play that was being edited stays in the editor when it is
+   opened again. A preset is only ever watched. */
+function openMaker(entry, kept, edit){
   if (!entry || !canMake(entry.sport)) return;
+  edit = !!kept && (!!edit || mkEmpty(entry) || Maker.editId === entry.id);
   if (state.sport !== entry.sport) setSport(entry.sport);
   if (state.screen !== "board") show("board");
   mkLeave(); giveBack(true);
@@ -32,7 +36,7 @@ function openMaker(entry, kept){
   if (!state.cur || kept) state.cur = {from:null, title:entry.title, desc:entry.desc, text:entry.text, sources:entry.sources, tag:""};
   if (kept) state.book[entry.sport] = bookOf(entry);
   Object.assign(Maker, {it:entry, kept:!!kept, step:0, sel:null, hist:[], redo:[], dirty:false, drawn:false, playing:false});
-  state.edit = !!kept;
+  state.edit = edit; Maker.editId = edit ? entry.id : null;
   mkMode(state.edit);
   $("#mkTitle").value = entry.title; $("#mkDesc").value = entry.desc; $("#mkText").value = entry.text;
   $("#mkSaved").textContent = "";
@@ -41,18 +45,37 @@ function openMaker(entry, kept){
 /* a play with nothing drawn yet (a new play: the line-ups and no steps). Claude is asked to create it, not to change it. */
 const mkEmpty = it => !!it && !(it.board.steps || []).length;
 function mkTip(){ $("#aiTipSay").textContent = mkEmpty(Maker.it) ? "ask Claude to create the play for you, then open what it writes." : "ask Claude to change this play for you, then open what it writes."; }
-/* on: the play on the board is the viewer's own, so the tools and handles are out. A preset is on the board as Maker.it with
-   Maker.on false: it plays, and "Save to my playbook" makes it the viewer's. */
+/* on: the editor is out (the tools and handles), which only a play of the viewer's own can have. Any play is on the board as
+   Maker.it; with Maker.on false it plays. A preset then offers "Save to my playbook", and a play of the viewer's own the
+   switch between Watch and Edit. */
 function mkMode(on){
   Maker.on = !!(on && Maker.it);
   $("#tl").classList.toggle("editing", Maker.on);
-  $("#aiTip").hidden = !Maker.on || !!lsGet(TIP_KEY, 0); mkTip();
+  $("#aiTip").hidden = !Maker.on || !!lsGet(TIP_KEY, 0) || Maker.it.via === "open"; mkTip();
+  $("#viewSw").hidden = !(Maker.it && Maker.kept);
+  $("#viewWatch").setAttribute("aria-pressed", String(!Maker.on)); $("#viewEdit").setAttribute("aria-pressed", String(Maker.on));
   $("#keepBtn").hidden = !(Maker.it && !Maker.kept);
   $("#exportBtn").hidden = !(Maker.it && Maker.kept);
   $("#editBar").hidden = !Maker.on;
   boardEl.classList.toggle("editing", Maker.on);
   if (!Maker.on) { $("#mkAdd").innerHTML = ""; $("#mkHint").textContent = ""; $("#mkSel").hidden = true; $("#mkStepBox").hidden = true; $("#mkSaved").textContent = ""; }
 }
+/* Watch or Edit, on a play of the viewer's own: the editor comes out or is put away, and the play stays where it was */
+function setEdit(on){
+  on = !!on; const it = Maker.it; if (!it || !Maker.kept || state.edit === on) return;
+  closeIo(); setPlaying(false); mkSaveNow(); mkDragEnd();
+  clearTimeout(mkNote.t); $("#saveNote").textContent = "";
+  const t = clock.t;
+  state.edit = on; Maker.editId = on ? it.id : null; Maker.sel = null;
+  /* the step on screen is the one that opens: the start of the play is the set-up */
+  Maker.step = !on || !V || !V.steps.length || t <= 0.001 ? 0 : t >= V.total - 1e-3 ? V.steps.length : stepAt(t).i + 1;
+  mkMode(on); mkRender(); mkPaint();
+  if (!on && V) clock.seek(clamp(t, 0, V.total));
+  renderCrumbs(); setLib(!on && state.lib === "lineups" ? "mine" : state.lib);
+  (on ? $("#viewEdit") : $("#viewWatch")).focus({preventScroll:true});
+}
+$("#viewWatch").addEventListener("click", () => setEdit(false));
+$("#viewEdit").addEventListener("click", () => setEdit(true));
 /* the preset on the board becomes one of the viewer's own plays, in the playbook that is open for its sport. The preset itself
    stays as it was. */
 function keepPlay(){
@@ -61,7 +84,7 @@ function keepPlay(){
   if (!mine || !saveMade(mine)) { mkNote("This browser has no room to keep it"); return; }
   closePlay(); openMaker(mine, true);
   renderCrumbs(); setLib("mine"); autoPlay();
-  mkNote(`Saved to “${bookTitle(it.sport, book)}”. It is yours to change.`);
+  mkNote(`Saved to “${bookTitle(it.sport, book)}”. Press Edit to change it.`);
 }
 $("#keepBtn").addEventListener("click", keepPlay);
 function mkLeave(){
@@ -563,7 +586,7 @@ function newPlay(){
   const it = newLesson(state.sport, topLevel(SPORT[state.sport])), Fd = fieldFor(it.sport, it.board);
   it.book = curBook(it.sport);
   if (!Fd.fixedView && !Fd.pool) mkFitView(it.board, Fd);
-  closeIo(); closePlay(); openMaker(it, true); Maker.dirty = true; mkSaveNow(); renderCrumbs(); setLib("lineups");
+  closeIo(); closePlay(); openMaker(it, true, true); Maker.dirty = true; mkSaveNow(); renderCrumbs(); setLib("lineups");
   mkNote(`New play, kept in “${bookTitle(it.sport, it.book)}”.`);
   if (innerWidth < 1000) scrollTo(0, 0); else $("#mkTitle").focus({preventScroll:true});
 }

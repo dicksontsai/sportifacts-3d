@@ -227,21 +227,30 @@ for (const phone of [false, true]) {
           }
         }
         if (t === 0 && await page.locator('#keepBtn').isVisible()) {
-          // Save to my playbook: the preset becomes a play of the viewer's own, with the editor out. (It starts to play by itself; it is stopped so the board is the set-up.)
+          // Save to my playbook: the preset becomes a play of the viewer's own, to be watched until Edit is pressed; Edit brings the editor out. (It starts to play by itself; it is stopped so the board is the set-up.)
           await page.evaluate(() => scrollTo(0, 0));
           await page.locator('#keepBtn').click(); await settle(); await page.waitForTimeout(800);
           await page.evaluate(() => { window.__filmroom.seek(0); scrollTo(0, 0); }); await page.waitForTimeout(120);
           note(at + ' · saved', await page.evaluate(lookAround, phone));
+          note(at + ' · saved', await page.evaluate(() => {
+            const out = [], M = window.__filmroomMaker.Maker, vis = sel => { const e = document.querySelector(sel); return !!e && !!e.offsetParent; };
+            if (!M.kept || M.on || vis('#editBar') || document.querySelectorAll('#mkAdd button').length || vis('#aiTip')) out.push('a saved play does not open to be watched, with the editor put away');
+            if (!vis('#viewSw') || document.querySelector('#viewWatch').getAttribute('aria-pressed') !== 'true') out.push('no Watch and Edit switch over a saved play, or it does not say Watch');
+            if (!/My playbook/.test(document.querySelector('#saveNote').textContent)) out.push('nothing by the play\'s name says which playbook it was saved to');
+            return out;
+          }));
+          await page.locator('#viewEdit').click(); await page.waitForTimeout(200);
+          await page.evaluate(() => scrollTo(0, 0)); await page.waitForTimeout(80);
+          note(at + ' · saved', await page.evaluate(lookAround, phone));
           note(at + ' · saved', await page.evaluate(([title, TABS]) => {
             const out = [], W = window.__filmroomMaker, M = W.Maker, v = window.__filmroom.visual(), vis = sel => { const e = document.querySelector(sel); return !!e && !!e.offsetParent; };
-            if (!M.on || !M.kept) { out.push('Save to my playbook did not make the preset a play of the viewer\'s own, with the editor out'); return out; }
+            if (!M.on || !M.kept) { out.push('Edit did not bring the editor out on the saved play'); return out; }
             if (!W.madeAll().some(m => m.id === M.it.id && m.title === title)) out.push('the saved play is not kept under the preset\'s name');
             if (document.querySelectorAll('#mkAdd button').length < 3 || !vis('#exportBtn') || vis('#keepBtn')) out.push('a saved play has no tools or no Export, or can be saved again');
             if (!/drag/i.test(document.querySelector('#mkHint').textContent)) out.push('nothing over the board says what a drag does');
             if (!document.querySelector('#mkUndo').offsetParent || !document.querySelector('#mkRedo').offsetParent) out.push('no Undo and Redo by the board');
             if (v && v.kind === 'field' && document.querySelectorAll('#tlGrid .tl-row.trk').length < 1 && M.it.board.steps.some(s => s.moves.length)) out.push('players move but no player has a track');
             const r = document.querySelector('#board').getBoundingClientRect(); if (r.bottom > innerHeight + 1 || r.top < 0) out.push('with the editor out the diagram does not fit on the screen');
-            if (!/My playbook/.test(document.querySelector('#saveNote').textContent)) out.push('nothing by the play\'s name says which playbook it was saved to');
             if (document.querySelector('#paneMine').hidden || !document.querySelector('#mineList .bk.open .topic.on')) out.push('the saved play is not shown, marked, in its playbook under My plays');
             { const tabs = [...document.querySelectorAll('#libTabs [data-tab]')].map(b => b.dataset.tab + ':' + b.textContent).join(); if (tabs !== TABS) out.push(`on a saved play the side list's tabs are not Presets, Line-ups and My plays (they are ${tabs})`); }
             return out;

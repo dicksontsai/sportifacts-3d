@@ -123,6 +123,11 @@ for (const phone of [false, true]) {
   check(await mk(() => window.__filmroom.state.screen === 'board' && !!window.__filmroom.state.cur), 'board', 'picking a sport did not open its board with a play on it');
   await shot('01-board'); await look('board, first play');
   // a preset is only watched: no tools, no tracks, nothing to export, and a drag moves nobody. What it offers is Save to my playbook.
+  // a play of the viewer's own opens to be watched, under a switch between Watch and Edit; Edit brings the editor out
+  const watchingOwn = () => mk(() => { const M = window.__filmroomMaker.Maker, vis = s => { const e = document.querySelector(s); return !!e && !!e.offsetParent; };
+    return !!M.it && M.kept && !M.on && vis('#viewSw') && document.querySelector('#viewWatch').getAttribute('aria-pressed') === 'true' && document.querySelector('#viewEdit').getAttribute('aria-pressed') === 'false' && vis('#exportBtn') && !vis('#keepBtn') && !vis('#editBar') && !vis('#aiTip') && !vis('#mkTitle') && vis('#playTitle') && !document.querySelector('#mkAdd button') && !document.querySelector('#tlGrid .tl-row.trk')
+      && document.querySelector('#tlGrid .tl-start').textContent === 'Restart'; });
+  const toEdit = async () => { await mk(() => window.scrollTo(0, 0)); if (!(await mk(() => window.__filmroomMaker.Maker.on))) { await tapOn('#viewEdit'); await page.waitForTimeout(150); } };
   const watching = () => mk(() => { const M = window.__filmroomMaker.Maker, vis = s => { const e = document.querySelector(s); return !!e && !!e.offsetParent; }, keep = document.querySelector('#keepBtn');
     return !!M.it && !M.on && !M.kept && vis('#keepBtn') && keep.textContent.trim() === 'Save to my playbook' && !vis('#exportBtn') && !vis('#editBar') && !vis('#aiTip') && !vis('#mkTitle') && vis('#playTitle') && !document.querySelector('#mkAdd button') && !document.querySelector('#tlGrid .tl-row.trk') && !document.querySelector('#tlGrid .tl-add') && !document.querySelector('#tlGrid .tl-grip')
       && document.querySelector('#tlGrid .tl-start').textContent === 'Restart'; });
@@ -313,7 +318,7 @@ for (const phone of [false, true]) {
   p = await spot('RW'); await tap(p);
   check(await mk(() => !document.querySelector('#board').classList.contains('mk-off') && !document.querySelector('#board').classList.contains('mk-play')), 'playing', 'a touch after playing did not go back to editing');
 
-  // 9. it is under My plays, and still there after a reload, with the editor out as soon as it is opened
+  // 9. it is under My plays, and still there after a reload; it opens to be watched, and Edit brings the editor out (and Watch puts it away)
   await page.waitForTimeout(500);
   await lib('mine'); await settle();
   check(await mk(() => { const r = document.querySelector('.topic-wrap.made'); return r && r.querySelector('b').textContent === 'My winger cut' && !!r.querySelector('.art svg') && r.querySelector('.topic').classList.contains('on'); }), 'my plays', 'the play is not in the list with its picture, marked as the one on the board');
@@ -323,7 +328,12 @@ for (const phone of [false, true]) {
   await lib('mine'); await settle();
   check(await mk(() => !!document.querySelector('.topic-wrap.made')), 'my plays', 'the play was gone after a reload');
   await tapOn('.topic-wrap.made .topic'); await settle();
-  check(await mk(() => { const M = window.__filmroomMaker.Maker; return M.on && M.kept && !!document.querySelector('#editBar').offsetParent && document.querySelector('#mkTitle').value === 'My winger cut'; }), 'my plays', 'a play of the viewer\'s own did not open with the editor out');
+  check(await watchingOwn() && await mk(() => document.querySelector('#playTitle').textContent === 'My winger cut'), 'my plays', 'a play of the viewer\'s own did not open to be watched, with the Watch and Edit switch over it');
+  await toEdit();
+  check(await mk(() => { const M = window.__filmroomMaker.Maker; return M.on && M.kept && !!document.querySelector('#editBar').offsetParent && document.querySelector('#mkTitle').value === 'My winger cut' && document.querySelector('#viewEdit').getAttribute('aria-pressed') === 'true' && document.querySelectorAll('#libTabs [data-tab]').length === 3; }), 'my plays', 'Edit did not bring the editor out on a play of the viewer\'s own');
+  await tapOn('#viewWatch'); await page.waitForTimeout(150);
+  check(await watchingOwn(), 'my plays', 'Watch did not put the editor away again');
+  await toEdit();
   b = await board(); check(b.steps.length === 2 && b.notes.length === 1, 'my plays', 'opening a kept play did not bring it back as it was');
   check(!(await seen('#aiTip')), 'tip', 'the tip came back after a reload, though it was put away');
 
@@ -343,7 +353,7 @@ for (const phone of [false, true]) {
   check(await seen('#mineList .undo-row button'), 'my plays', 'no Undo is offered after a play is removed');
   await shot('10b-removed'); await look('play removed');
   await tapOn('#mineList .undo-row button'); await settle();
-  check(await mk(() => { const W = window.__filmroomMaker, M = W.Maker; return W.madeAll().length === 1 && M.on && M.kept && M.it.title === 'My winger cut' && !!document.querySelector('.topic-wrap.made .topic.on') && !document.querySelector('.undo-row'); }), 'my plays', 'Undo did not put the removed play back, on the board and in the list');
+  check(await mk(() => { const W = window.__filmroomMaker, M = W.Maker; return W.madeAll().length === 1 && M.kept && M.it.title === 'My winger cut' && !!document.querySelector('.topic-wrap.made .topic.on') && !document.querySelector('.undo-row'); }), 'my plays', 'Undo did not put the removed play back, on the board and in the list');
   await tapOn('.topic-wrap.made .topic-x'); await settle();
   const gone = Date.now();
   check(await mk(() => !document.querySelector('.topic-wrap.made') && window.__filmroomMaker.madeAll().length === 0), 'my plays', 'Remove did not remove the play the second time');
@@ -357,9 +367,14 @@ for (const phone of [false, true]) {
   { const r = await reads('Here it is: ' + code); check(!r.off && /soccer play/.test(r.say) && /My winger cut/.test(r.say), 'open', 'a play\'s text is not said to read as a play, by its name'); }
   await tapOn('#openGo');
   await page.waitForTimeout(200); await settle();
-  check(await mk(() => window.__filmroomMaker.Maker.on && window.__filmroomMaker.Maker.kept && window.__filmroomMaker.Maker.it.title === 'My winger cut' && window.__filmroomMaker.madeAll().length === 1 && document.querySelectorAll('#svg .tok').length === 22), 'open', 'the exported text did not open as the same play, kept under My plays');
+  check(await mk(() => window.__filmroomMaker.Maker.kept && window.__filmroomMaker.Maker.it.title === 'My winger cut' && window.__filmroomMaker.madeAll().length === 1 && document.querySelectorAll('#svg .tok').length === 22), 'open', 'the exported text did not open as the same play, kept under My plays');
+  check(await watchingOwn(), 'open', 'an opened play did not arrive to be watched, with the editor put away');
   check(await mk(() => /Added to/.test(document.querySelector('#saveNote').textContent)), 'open', 'nothing by the play\'s name says which playbook the opened play went to');
   b = await board(); check(b.steps[1].moves.some(m => m.id === 'LW' && m.delay > 0), 'open', 'the opened play lost a move\'s timing');
+  // (a play that came in as text was written elsewhere: the tip about asking for one stays away from it, in the editor too)
+  await mk(() => localStorage.removeItem('filmroom.tip.claude')); await toEdit();
+  check(await mk(() => window.__filmroomMaker.Maker.on) && !(await seen('#aiTip')), 'tip', 'the tip about asking Claude shows on a play that was opened from text');
+  await mk(() => localStorage.setItem('filmroom.tip.claude', '1'));
   // the Undo for a removal is offered for ten seconds and then goes
   await page.waitForTimeout(Math.max(0, 10600 - (Date.now() - gone)));
   check(await mk(() => !document.querySelector('.undo-row')), 'my plays', 'the Undo for a removed play is still offered after ten seconds');
@@ -375,8 +390,9 @@ for (const phone of [false, true]) {
   check(await rows() === 'Second play|My winger cut', 'playbook', 'Move up did not move the play up');
   // with another play in the playbook, removing the one on the board puts the next one up; Undo puts it back where it was
   await tapOn('#mineList .topic.on ~ .made-acts .topic-x'); await settle();
-  check(await mk(() => { const W = window.__filmroomMaker, M = W.Maker; return W.madeAll().length === 1 && M.on && M.kept && M.it.title === 'My winger cut'; }), 'playbook', 'removing the play on the board did not put the next play of the playbook on it');
+  check(await mk(() => { const W = window.__filmroomMaker, M = W.Maker; return W.madeAll().length === 1 && M.kept && M.it.title === 'My winger cut'; }), 'playbook', 'removing the play on the board did not put the next play of the playbook on it');
   // (what is changed while the Undo is still offered must not be lost when it is pressed: here, the one line of the play that came up)
+  await toEdit();
   await type('#mkDesc', 'The striker drops, the winger cuts in. Twice.'); await page.waitForTimeout(600);
   await tapOn('#mineList .undo-row button'); await settle();
   check(await rows() === 'Second play|My winger cut' && await mk(() => window.__filmroomMaker.Maker.it.title === 'Second play'), 'playbook', 'Undo did not put the play back in its place and on the board');
@@ -427,11 +443,11 @@ for (const phone of [false, true]) {
   check(await mk(() => { const s = document.querySelector('#booksPage .pb-sport[data-sport="soccer"]'), names = s ? [...s.querySelectorAll('.bk-name')].map(e => e.textContent) : []; return !!s && names.includes('Saturday') && s.querySelectorAll('.topic').length === 2 && !!s.querySelector('.topic .art svg'); }), 'my playbooks', 'the page does not show the soccer playbook with its two plays and their pictures');
   await shot('11d-my-playbooks'); await look('my playbooks');
   await tapOn('#backBtn'); await settle();
-  check(await page.evaluate(id => { const M = window.__filmroomMaker.Maker; return window.__filmroom.state.screen === 'board' && window.__filmroom.state.sport === 'soccer' && !!M.it && M.it.id === id && M.on && document.querySelectorAll('#svg .tok').length === 22; }, onBoard), 'my playbooks', 'Back from My playbooks did not return to the board with its play');
+  check(await page.evaluate(id => { const M = window.__filmroomMaker.Maker; return window.__filmroom.state.screen === 'board' && window.__filmroom.state.sport === 'soccer' && !!M.it && M.it.id === id && document.querySelectorAll('#svg .tok').length === 22; }, onBoard), 'my playbooks', 'Back from My playbooks did not return to the board with its play');
   // a play picked on the page goes onto its board
   await tapOn('#booksBtn'); await settle();
   await tapOn('#booksPage .topic'); await settle();
-  check(await mk(() => { const M = window.__filmroomMaker.Maker; return window.__filmroom.state.screen === 'board' && M.on && M.kept && M.it.title === 'Second play'; }), 'my playbooks', 'a play picked on the My playbooks page did not open on its board');
+  check(await mk(() => { const M = window.__filmroomMaker.Maker; return window.__filmroom.state.screen === 'board' && M.kept && M.it.title === 'Second play'; }), 'my playbooks', 'a play picked on the My playbooks page did not open on its board');
 
   // 11. up to the hub; from there My playbooks goes back to the hub
   await mk(() => window.scrollTo(0, 0));
@@ -452,9 +468,11 @@ for (const phone of [false, true]) {
   check(await watching(), 'preset', 'a preset drawn from above did not arrive as a play that only plays, with Save to my playbook');
   check(b.steps.length === before.length && b.steps[0].caption === before[0], 'preset', 'the play on the board does not hold the preset\'s steps');
   await mk(() => window.scrollTo(0, 0)); await tapOn('#keepBtn'); await settle();
-  check(await page.evaluate(t => { const M = window.__filmroomMaker.Maker; return M.on && M.kept && M.it.title === t && !!document.querySelector('#editBar').offsetParent && !document.querySelector('#keepBtn').offsetParent; }, title), 'preset', 'Save to my playbook did not reopen the preset as a play of the viewer\'s own, with the editor out');
+  check(await watchingOwn() && await page.evaluate(t => window.__filmroomMaker.Maker.it.title === t, title), 'preset', 'Save to my playbook did not reopen the preset as a play of the viewer\'s own, to be watched until Edit is pressed');
   check((await made()).filter(m => m.sport === 'basketball' && m.title === title).length === 1, 'preset', 'Save to my playbook did not keep a copy under My plays');
   check(await mk(() => /My playbook/.test(document.querySelector('#saveNote').textContent) && !document.querySelector('#paneMine').hidden && !!document.querySelector('#mineList .topic.on')), 'preset', 'nothing by the play\'s name says which playbook it was saved to, or the list does not show it there');
+  await toEdit();
+  check(await mk(() => window.__filmroomMaker.Maker.on && !!document.querySelector('#editBar').offsetParent), 'preset', 'Edit did not bring the editor out on the saved copy');
   await tapOn('#tlGrid .tl-clip[data-step="1"]');
   const mover = b.steps[0].moves[0].id, end = (bd, id) => { const m = bd.steps[0].moves.find(x => x.id === id); return m ? m.path[m.path.length - 1] : [NaN, NaN]; }, far = (u, v) => Math.hypot(u[0] - v[0], u[1] - v[1]);
   p = await spot(mover); await drag(p, [p[0] + 24, p[1] + 18]);
@@ -472,7 +490,7 @@ for (const phone of [false, true]) {
   await tapOn('[data-sport="basketball"]'); await settle();
   await lib('mine'); await settle();
   await tapOn('.topic-wrap.made .topic'); await settle();
-  check(await page.evaluate(t => { const M = window.__filmroomMaker.Maker; return M.on && M.kept && M.it.title === t; }, title) && far(end(await board(), mover), mine) < 0.05, 'preset', 'the changed copy was not as it was left after going to the hub and coming back');
+  check(await page.evaluate(t => { const M = window.__filmroomMaker.Maker; return M.kept && M.it.title === t; }, title) && far(end(await board(), mover), mine) < 0.05, 'preset', 'the changed copy was not as it was left after going to the hub and coming back');
   // a second preset saved lands in the same playbook, after the first
   const title2 = await pick(1);
   await page.waitForTimeout(200); await settle();

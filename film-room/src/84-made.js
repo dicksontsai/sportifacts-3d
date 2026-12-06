@@ -48,7 +48,9 @@ function madeClean(x){
   const line = (v, n) => typeof v === "string" ? v.replace(/\s+/g, " ").trim().slice(0, n) : "";
   return {id: typeof x.id === "string" && /^[a-z0-9]{4,24}$/.test(x.id) ? x.id : newId(), sport:x.sport, level, title:line(x.title, 60), desc:line(x.desc, 100),
     text: typeof x.text === "string" ? x.text.replace(/\r/g, "").slice(0, 4000) : "", board:explicitBoard(x.board, x.sport, linesFor(level)), at:num(x.at, Date.now()),
-    book: typeof x.book === "string" && /^[a-z0-9]{1,24}$/.test(x.book) ? x.book : ""};
+    book: typeof x.book === "string" && /^[a-z0-9]{1,24}$/.test(x.book) ? x.book : "",
+    /* (a play that came in through Open a play says so: it was written elsewhere, so the tip about asking for one stays away) */
+    ...(x.via === "open" ? {via:"open"} : {})};
 }
 const madeAll = () => { const v = lsGet(MADE_KEY, []); return (Array.isArray(v) ? v : []).filter(x => x && typeof x === "object" && typeof x.id === "string" && canMake(x.sport) && x.board && typeof x.board === "object"); };
 const madeFor = sp => madeAll().filter(x => x.sport === sp.key);
