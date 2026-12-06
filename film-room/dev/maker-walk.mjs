@@ -1,11 +1,13 @@
 // A first-time viewer uses the board as a clipboard, on a desktop and on a phone.
 //   NODE_PATH=$(npm root -g) node film-room/dev/maker-walk.mjs [outdir]
-// From the hub: open soccer, start a new play, set a step by dragging a player,
-// pass the ball, bend a run, add a label and a zone, undo, then work the
-// timeline (stretch a step, change when a player sets off, move the pass,
-// scrub), write the words, play it, find it again under My plays after a
-// reload, export it, remove it and open it again from the exported text, and
-// change a starter lesson and save the changed copy.
+// From the hub: open soccer and see that a preset only plays, start a new play
+// from Create a play, set a step by dragging a player, pass the ball, bend a
+// run, add a label and a zone, undo, then work the timeline (stretch a step,
+// change when a player sets off, move the pass, scrub), write the words, play
+// it, find it again under My plays after a reload, export it, remove it (and
+// take that back) and open it again from the exported text, keep a second play
+// and a second playbook, see them on the My playbooks page, and save a preset
+// to the playbook and change the copy.
 // Then every sport the board can rearrange gets a short play of its own. On the
 // phone the drags are real touches. With an outdir it saves a picture of each
 // screen. Exit code 1 if anything a viewer would notice went wrong.
@@ -24,6 +26,9 @@ const pagePath = join(tmpdir(), `film-room-maker-${process.pid}.html`);
 writeFileSync(pagePath, buildPage());
 
 const findings = [];
+// the side list's tabs, on every play: what there is to load into the board
+// (the line-ups are the editor's: the tab is there for a play of the viewer's own, not for a preset)
+const TABS = 'lessons:Presets,lineups:Line-ups,mine:My plays', WATCH_TABS = 'lessons:Presets,mine:My plays';
 const browser = await chromium.launch();
 
 // What a viewer would notice on the screen in front of them.
@@ -33,11 +38,11 @@ const lookAround = phone => {
   const name = el => (el.id ? '#' + el.id : el.className && typeof el.className === 'string' ? '.' + el.className.split(' ')[0] : el.tagName.toLowerCase()) + ' "' + (el.textContent || el.getAttribute('aria-label') || el.placeholder || '').trim().slice(0, 30) + '"';
   if (document.documentElement.scrollWidth > innerWidth + 1) out.push(`the page scrolls sideways (${document.documentElement.scrollWidth} px wide on a ${innerWidth} px screen)`);
   const screen = [...document.querySelectorAll('.screen')].find(s => !s.hidden);
-  [document.querySelector('header.ribbon'), screen].filter(Boolean).forEach(root => root.querySelectorAll('button, a, h1, h2, h3, select, input, textarea, summary').forEach(el => {
+  [document.querySelector('#top'), screen, document.querySelector('#ioBox:not([hidden])')].filter(Boolean).forEach(root => root.querySelectorAll('button, a, h1, h2, h3, select, input, textarea, summary').forEach(el => {
     if (!vis(el) || el.matches('#libTabs button:not([aria-selected="true"])') || el.closest('.pb, .board')) return;
     const r = el.getBoundingClientRect();
     if (r.right > innerWidth + 1 || r.left < -1) out.push(`off the side of the screen: ${name(el)}`);
-    if (el.matches('button, h1, h2, h3') && !el.matches('.here.rename[title]') && el.scrollWidth > el.clientWidth + 2 && getComputedStyle(el).overflow !== 'visible') out.push(`text cut off: ${name(el)}`);
+    if (el.matches('button, h1, h2, h3') && el.scrollWidth > el.clientWidth + 2 && getComputedStyle(el).overflow !== 'visible') out.push(`text cut off: ${name(el)}`);
     if (phone && el.matches('button, a, select, input, summary') && !el.matches('.ptag, .sources a, .tl-clip') && (r.height < 28 || r.width < 28)) out.push(`small tap target (${Math.round(r.width)}×${Math.round(r.height)}): ${name(el)}`);
   }));
   return out;
@@ -88,7 +93,7 @@ for (const phone of [false, true]) {
     const r = e.getBoundingClientRect(); if (r.top < top + 4 || r.bottom > bottom - 4) window.scrollBy(0, r.top + r.height / 2 - (top + bottom) / 2);
   });
   const tapOn = async sel => { const el = page.locator(sel).first(); await reach(el); await el.click(); await page.waitForTimeout(50); };
-  const btn = async text => { const el = page.locator('#ioBox button:visible, #scrBoard button:visible', { hasText: text }).first(); await reach(el); await el.click(); await page.waitForTimeout(50); };
+  const btn = async text => { const el = page.locator('#ioBox button:visible, #scrBoard button:visible, #scrBooks button:visible', { hasText: text }).first(); await reach(el); await el.click(); await page.waitForTimeout(50); };
   const type = async (sel, text) => { const el = page.locator(sel).first(); await reach(el); await el.fill(text); };
   const lib = tab => tapOn(`#libTabs [data-tab="${tab}"]`);
   const settle = () => page.waitForFunction(() => window.__filmroom.thumbsLeft() === 0 && !document.querySelector('.board.lent'));
@@ -97,45 +102,85 @@ for (const phone of [false, true]) {
   const mid = async sel => { const el = page.locator(sel).first(); if (!(await el.count())) return null; await reach(el); return el.evaluate(e => { const r = e.getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2]; }); };
   const made = () => mk(() => window.__filmroomMaker.madeAll().map(m => ({ sport: m.sport, title: m.title })));
 
-  // 1. from the hub to a sport's board, and a new play
+  // the box over the page goes away three ways: its × button, Escape, or a tap on the layer behind it
+  const shut = async how => {
+    if (how === 'x') await tapOn('#ioBox .io-x');
+    else if (how === 'esc') await page.keyboard.press('Escape');
+    else { const at = await mk(() => { const r = document.querySelector('#ioBox').getBoundingClientRect(); return [innerWidth / 2, r.bottom < innerHeight - 12 ? innerHeight - 5 : r.top / 2]; }); if (phone) await page.touchscreen.tap(at[0], at[1]); else await page.mouse.click(at[0], at[1]); }
+    await page.waitForTimeout(80);
+    check(await mk(() => document.querySelector('#ioBox').hidden && document.querySelector('#ioBack').hidden), 'box', `${how === 'x' ? 'the × button' : how === 'esc' ? 'Escape' : 'a tap outside the box'} did not close it`);
+  };
+  const seen = sel => page.evaluate(s => { const e = document.querySelector(s); return !!e && !!e.offsetParent; }, sel);
+  // the side list's tabs, and the names of the plays in the playbook that is open, in order
+  const tabs = () => mk(() => [...document.querySelectorAll('#libTabs [data-tab]')].map(t => t.dataset.tab + ':' + t.textContent).join());
+  const rows = () => mk(() => [...document.querySelectorAll('#mineList .bk.open .topic b')].map(x => x.textContent).join('|'));
+
+  // 1. from the hub to a sport's board: a preset is on it, and a preset only plays
+  check(await mk(() => document.title === 'Sportifacts Playbook' && document.querySelector('#brandWord').textContent === 'Sportifacts Playbook'), 'hub', 'the page does not call itself Sportifacts Playbook in its title and its wordmark');
+  check(await mk(() => ['#createBtn', '#openBtn', '#booksBtn'].every(s => { const e = document.querySelector(s); return !!e && !!e.offsetParent; })), 'hub', 'Create a play, Open a play and My playbooks are not all on the hub');
   await tapOn('[data-sport="soccer"]');
   await settle();
   check(await mk(() => window.__filmroom.state.screen === 'board' && !!window.__filmroom.state.cur), 'board', 'picking a sport did not open its board with a play on it');
   await shot('01-board'); await look('board, first play');
-  // a play is only watched until Edit is pressed: no tools, no tracks, nothing to save, and a drag moves nobody
-  const quiet = () => mk(() => { const M = window.__filmroomMaker.Maker, vis = s => { const e = document.querySelector(s); return !!e && !!e.offsetParent; };
-    return !M.on && !vis('#saveBtn') && !vis('#exportBtn') && !vis('#editBar') && !document.querySelector('#mkAdd button') && !document.querySelector('#tlGrid .tl-row.trk') && !document.querySelector('#tlGrid .tl-add') && !document.querySelector('#tlGrid .tl-grip')
-      && [...document.querySelectorAll('#libTabs [data-tab]')].map(t => t.dataset.tab).join() === 'lessons,mine'; });
-  check(await quiet(), 'watching', 'the editor is out before Edit was pressed');
-  { await tapOn('#tlGrid .tl-start'); const b0 = JSON.stringify(await board()), id0 = JSON.parse(b0).players[0].id, q = await spot(id0);
-    if (q) { await drag(q, [q[0] + 40, q[1] + 30]); check(JSON.stringify(await board()) === b0, 'watching', 'a drag changed the play before Edit was pressed'); } }
+  // a preset is only watched: no tools, no tracks, nothing to export, and a drag moves nobody. What it offers is Save to my playbook.
+  const watching = () => mk(() => { const M = window.__filmroomMaker.Maker, vis = s => { const e = document.querySelector(s); return !!e && !!e.offsetParent; }, keep = document.querySelector('#keepBtn');
+    return !!M.it && !M.on && !M.kept && vis('#keepBtn') && keep.textContent.trim() === 'Save to my playbook' && !vis('#exportBtn') && !vis('#editBar') && !vis('#aiTip') && !vis('#mkTitle') && vis('#playTitle') && !document.querySelector('#mkAdd button') && !document.querySelector('#tlGrid .tl-row.trk') && !document.querySelector('#tlGrid .tl-add') && !document.querySelector('#tlGrid .tl-grip')
+      && document.querySelector('#tlGrid .tl-start').textContent === 'Restart'; });
+  check(await watching(), 'watching', 'a preset does not only play: the editor is out, or Save to my playbook is not what it offers');
+  check(await mk(() => !document.querySelector('#editBtn, #saveBtn, #lostBar')), 'watching', 'an Edit button, a Save button or a not-saved bar is still on the page');
+  check(await tabs() === WATCH_TABS, 'watching', `on a preset the side list's tabs are not Presets and My plays (they are ${await tabs()})`);
+  { await tapOn('#tlGrid .tl-start'); await page.waitForTimeout(150);
+    check(await mk(() => /pause/i.test(document.querySelector('#controls .pp').getAttribute('aria-label') || '')), 'watching', 'Restart did not play the preset from the start');
+    await mk(() => window.__filmroom.seek(0)); await page.waitForTimeout(80);
+    // (a preset may show only part of the field: the player tried is one who is in the picture)
+    const b0 = JSON.stringify(await board()), id0 = await mk(() => { const W = window.__filmroomMaker, r = document.querySelector('#board').getBoundingClientRect(); const p = W.Maker.it.board.players.find(q => { const at = W.spot(q.id); return at && at[0] > r.left + 30 && at[0] < r.right - 30 && at[1] > r.top + 30 && at[1] < r.bottom - 30; }); return p ? p.id : null; }); let q = id0 && await spot(id0);
+    if (q) { await drag(q, [q[0] + 40, q[1] + 30]); check(JSON.stringify(await board()) === b0, 'watching', 'a drag changed a preset');
+      // a tap on a player says who they are
+      await mk(() => window.__filmroom.seek(0)); q = await spot(id0); await tap(q);
+      check(await mk(() => { const pop = document.querySelector('#pop'); return !pop.hidden && pop.textContent.trim().length > 0; }), 'watching', 'a tap on a player of a preset does not say who they are'); }
+    else note('watching', 'no player of the preset is in the picture'); }
+  // the side list can be put away so the board has the whole width, and brought back; on a phone it sits under the board, and the button by the play's name goes down to it
   await mk(() => window.scrollTo(0, 0));
-  await tapOn('#editBtn');
-  // the tip about asking Claude: there with the editor, it opens the text to paste, and it stays away once put away
-  check(await mk(() => { const t = document.querySelector('#aiTip'); return !!t.offsetParent && /Claude/.test(t.textContent); }), 'tip', 'no tip about asking Claude when the editor opens');
-  await tapOn('#aiTipHow');
-  check(await mk(() => { const b = document.querySelector('#ioBox'), t = b.querySelector('textarea'); return !b.hidden && t && /What I want changed/.test(t.value) && /"kind":"filmroom-play"/.test(t.value) && /Coordinates/.test(t.value); }), 'tip', 'Show me how does not give the play and its file format to paste');
-  await shot('01b-ask-claude'); await look('asking Claude');
-  await btn('Close');
-  await tapOn('#aiTipNo');
-  check(await mk(() => !document.querySelector('#aiTip').offsetParent && !!localStorage.getItem('filmroom.tip.claude')), 'tip', 'Not now did not put the tip away');
-  await mk(() => window.scrollTo(0, 0));
-  check(await mk(() => { const M = window.__filmroomMaker.Maker, bar = document.querySelector('#editBar'); return M.on && bar.offsetParent && /drag/i.test(bar.textContent) && document.querySelectorAll('#mkAdd button').length >= 3 && document.querySelectorAll('#libTabs [data-tab]').length === 3 && document.querySelector('#editBtn').textContent === 'Done'; }), 'edit', 'Edit did not bring out the tools, the tabs and the line that says what a drag does');
-  await shot('01b-editing'); await look('editing, first play');
-  await tapOn('#editBtn');
-  check(await quiet(), 'watching', 'Done did not put the editor away');
-  await tapOn('#editBtn');
+  if (!phone) {
+    await tapOn('#libHide');
+    check(!(await seen('#lib')) && await seen('#libBtn'), 'list', 'Hide did not put the side list away and leave a button that brings it back');
+    await shot('01a-list-hidden'); await look('list hidden');
+    await tapOn('#libBtn');
+    check(await seen('#lib') && !(await seen('#libBtn')), 'list', 'Show the list did not bring the side list back');
+  } else {
+    check(!(await seen('#libHide')) && await seen('#libBtn'), 'list', 'on a phone the list should have no Hide, and a button by the play\'s name that goes to it');
+    await tapOn('#libBtn'); await page.waitForTimeout(700);
+    check(await mk(() => { const r = document.querySelector('#lib').getBoundingClientRect(); return r.top < innerHeight - 80 && r.bottom > 0; }), 'list', 'on a phone the button by the play\'s name did not go down to the list');
+    await mk(() => window.scrollTo(0, 0));
+  }
+  // My plays, with nothing kept yet: one playbook, open and empty, as a section of the list and not a pick-list
   await lib('mine');
+  check(await mk(() => { const bk = document.querySelectorAll('#mineList .bk'); return bk.length === 1 && bk[0].classList.contains('open') && bk[0].querySelector('.bk-name').textContent === 'My playbook' && /0 plays/.test(bk[0].querySelector('.bk-head').textContent) && !document.querySelector('.topic-wrap.made') && !document.querySelector('#paneMine select'); }), 'my plays, empty', 'My plays does not open on one empty playbook, My playbook, as a section of the list');
   await shot('02-my-plays-empty'); await look('my plays, empty');
-  await btn('New play');
-  check(await mk(() => window.__filmroomMaker.Maker.on && window.__filmroomMaker.Maker.kept), 'new play', 'New play did not put a play of the viewer\'s own on the board');
+  // Create a play, in the top bar: having an AI assistant write it comes first, drawing it second, and the box closes with its ×
+  await tapOn('#createBtn');
+  check(await mk(() => { const b = document.querySelector('#ioBox'), parts = [...b.querySelectorAll('.io-part')].map(e => e.textContent), x = b.querySelector('.io-x');
+    return !b.hidden && /AI assistant/.test(parts[0] || '') && /draw it yourself/i.test(parts[1] || '') && !!x && x.textContent.trim() === '×' && x.getAttribute('aria-label') === 'Close' && ![...b.querySelectorAll('button')].some(q => q.textContent.trim() === 'Close'); }), 'create a play', 'Create a play should lead with the AI assistant, then drawing, and close with a × and no Close button');
+  await shot('02b-create'); await look('create a play');
+  await shut('x');
+  await tapOn('#createBtn'); await btn('New soccer play');
+  check(await mk(() => { const W = window.__filmroomMaker, M = W.Maker; return M.on && M.kept && W.madeAll().some(m => m.id === M.it.id) && /My playbook/.test(document.querySelector('#saveNote').textContent); }), 'new play', 'New soccer play did not put a play of the viewer\'s own on the board, kept in the playbook at once');
   check((await board()).players.length === 22, 'new play', 'a new soccer play should start with both line-ups');
   check(await mk(() => !document.querySelector('#backBtn').hidden && !document.querySelector('#paneLineups').hidden && document.querySelectorAll('#mkSetupBody .mk-chip').length > 4), 'new play', 'a new play does not open on the line-ups');
-  // nothing is drawn yet, so the tip (when it is still out) offers to create the play, and its text asks for one
-  check(await mk(() => /create the play/.test(document.querySelector('#aiTipSay').textContent)), 'tip', 'on a new play the tip should offer to create the play');
-  await mk(() => document.querySelector('#aiTipHow').click());
-  check(await mk(() => { const b = document.querySelector('#ioBox'), t = b.querySelector('textarea'); return /^Create/.test(b.querySelector('h2').textContent) && /The play I want/.test(t.value) && !/What I want changed/.test(t.value) && ![...b.querySelectorAll('button')].some(x => x.textContent === 'Save a file'); }), 'tip', 'on a new play Show me how should ask Claude to create the play, as text to copy');
-  await btn('Close');
+  // a play of the viewer's own always has the editor out: the tools, the line that says what a drag does, a name to type, Export
+  check(await mk(() => { const bar = document.querySelector('#editBar'), vis = s => { const e = document.querySelector(s); return !!e && !!e.offsetParent; };
+    return !!bar.offsetParent && /drag/i.test(bar.textContent) && document.querySelectorAll('#mkAdd button').length >= 3 && vis('#exportBtn') && !vis('#keepBtn') && vis('#mkTitle') && !vis('#playTitle') && document.querySelector('#tlGrid .tl-start').textContent === 'Set-up'; }), 'editing', 'a play of the viewer\'s own does not have the tools, the line that says what a drag does and Export');
+  check(await tabs() === TABS, 'editing', `on a play of the viewer's own the side list's tabs are not Presets, Line-ups and My plays (they are ${await tabs()})`);
+  // the tip about asking an AI assistant is there with the editor. Nothing is drawn yet, so it offers to create the play, and its text asks for one, as text to copy
+  check(await mk(() => { const t = document.querySelector('#aiTip'); return !!t.offsetParent && /create the play/.test(document.querySelector('#aiTipSay').textContent); }), 'tip', 'on a new play there is no tip that offers to have the play created');
+  await tapOn('#aiTipHow');
+  check(await mk(() => { const b = document.querySelector('#ioBox'), t = b.querySelector('textarea'); return !b.hidden && !!t && /^Create/.test(b.querySelector('h2').textContent) && /The play I want/.test(t.value) && !/What I want changed/.test(t.value) && /"kind":"filmroom-play"/.test(t.value) && /Coordinates/.test(t.value) && ![...b.querySelectorAll('button')].some(x => x.textContent === 'Save a file'); }), 'tip', 'on a new play Show me how should ask for the play to be created, with its line-up and the file format as text to copy');
+  await shot('03a-ask-ai'); await look('asking an AI assistant');
+  await shut('esc');
+  // Not now puts the tip away
+  await tapOn('#aiTipNo');
+  check(!(await seen('#aiTip')), 'tip', 'Not now did not put the tip away');
+  await mk(() => window.scrollTo(0, 0));
   await shot('03-new-play'); await look('new play');
   // a line-up is one tap
   const lineup = await mk(() => { const c = [...document.querySelectorAll('#mkSetupBody .mk-chip')].find(b => b.getAttribute('aria-pressed') !== 'true' && b.textContent !== 'None'); return c ? c.textContent : null; });
@@ -161,6 +206,11 @@ for (const phone of [false, true]) {
   await drag(p, [p[0] - 30, p[1] - 60]);
   b = await board();
   check(b.steps.length === 1 && b.steps[0].moves.some(m => m.id === 'ST'), 'step 1', 'dragging a player in a step did not draw their move');
+  // with a step drawn the tip (put away, but still what Show me how would say) asks for the play to be changed
+  check(await mk(() => /change this play/.test(document.querySelector('#aiTipSay').textContent)), 'tip', 'on a play with a step the tip should offer to have the play changed');
+  await mk(() => document.querySelector('#aiTipHow').click());
+  check(await mk(() => { const b = document.querySelector('#ioBox'), t = b.querySelector('textarea'); return !b.hidden && !!t && /^Change/.test(b.querySelector('h2').textContent) && /What I want changed/.test(t.value) && /"kind":"filmroom-play"/.test(t.value) && /Coordinates/.test(t.value); }), 'tip', 'on a play with a step Show me how does not give the play and its file format to paste');
+  await shut('back');
   await type('#mkCap', 'The striker drops off the front line');
   check(await mk(() => document.querySelector('#caption').textContent.includes('The striker drops off')), 'step 1', 'the caption is not shown under the board');
   await btn('Give ST the ball');
@@ -205,7 +255,7 @@ for (const phone of [false, true]) {
   await tapOn('#mkUndo'); await tapOn('#mkUndo');
   b = await board(); check(b.zones.length === 0, 'tools', 'Undo did not take the zone back');
 
-  // 5b. a new person: a name, the letters on their dot, a side and a job; a viewer who taps them reads the name and the job
+  // 5b. a new person: a name, the letters on their dot, a side and a job; picked, the box beside the board is headed with their name
   await mk(() => window.scrollTo(0, 0));
   await btn('Add player');
   await type('#mkSel [data-k="name"]', 'Side judge'); await page.waitForTimeout(60);
@@ -215,11 +265,10 @@ for (const phone of [false, true]) {
   { const sj = b.players.find(q => q.name === 'Side judge');
     check(!!sj && sj.label === 'SJ' && sj.team === 'ref' && sj.job === 'Watches the far touchline', 'people', 'a new person did not take a name, letters for the dot, a side and a job');
     check(await mk(() => [...document.querySelectorAll('#svg .tok text.tag')].some(t => t.textContent === 'Side judge')), 'people', 'the name is not written under the dot');
-    await mk(() => window.scrollTo(0, 0)); await tapOn('#editBtn');
-    if (sj) { const q = await page.evaluate(id => window.__filmroomMaker.spot(id), sj.id); await mk(() => window.__filmroom.seek(0)); await page.waitForTimeout(80); const q0 = await page.evaluate(id => window.__filmroomMaker.spot(id), sj.id); await tap(q0 || q);
-      check(await mk(() => { const pop = document.querySelector('#pop'); return !pop.hidden && /Side judge/.test(pop.textContent) && /Watches the far touchline/.test(pop.textContent); }), 'people', 'a viewer who taps the new person does not see their name and job'); }
-    await mk(() => window.scrollTo(0, 0)); await tapOn('#editBtn');
-    if (sj) { const q = await spot(sj.id); await tap(q); await btn('Remove this player'); b = await board(); check(b.players.length === 22, 'people', 'Remove this player did not remove the new person'); } }
+    await mk(() => window.scrollTo(0, 0));
+    if (sj) { const q = await spot(sj.id); await tap(q);
+      check(await mk(() => { const box = document.querySelector('#mkSel'), h = box.querySelector('.mk-selhead b'), job = box.querySelector('[data-k="job"]'); return !box.hidden && !!h && h.textContent === 'Side judge' && !!job && job.value === 'Watches the far touchline' && document.querySelector('#pop').hidden; }), 'people', 'picking the new person does not show their name and job to change');
+      await btn('Remove this player'); b = await board(); check(b.players.length === 22, 'people', 'Remove this player did not remove the new person'); } }
 
   // 6. the timeline: one clip per step, a track for the ball and for each player who moves
   check(await mk(() => document.querySelectorAll('#tlGrid .tl-clip').length === 2 && !!document.querySelector('#tlGrid .tl-row.ball .tl-pass') && document.querySelectorAll('#tlGrid .tl-move').length >= 2), 'timeline', 'the timeline does not show the two steps, the pass and the moves');
@@ -243,20 +292,18 @@ for (const phone of [false, true]) {
   await tapOn('#tlGrid .tl-clip[data-step="2"]');
   check(await mk(() => window.__filmroomMaker.Maker.step === 2 && !document.querySelector('#board').classList.contains('mk-off')), 'timeline', 'a tap on a clip did not open that step');
   await tapOn('#tlGrid .tl-start');
-  check(await mk(() => window.__filmroomMaker.Maker.step === 0), 'timeline', 'Start did not go back to the picture before anything moves');
+  check(await mk(() => window.__filmroomMaker.Maker.step === 0), 'timeline', 'Set-up did not go back to the picture before anything moves');
   await shot('06-timeline'); await look('timeline');
 
-  // 7. the name over the board and the words under the timeline, written where they are read
-  check(await mk(() => { const n = document.querySelector('#mkTitle'), f = document.querySelector('#wordsForm'); return n.offsetParent && f.offsetParent && !document.querySelector('#playTitle').offsetParent; }), 'words', 'with the editor out the name and the words cannot be typed in place');
+  // 7. the name over the board and the words under the timeline, written where they are read, and kept as they are typed
+  check(await mk(() => { const n = document.querySelector('#mkTitle'), f = document.querySelector('#wordsForm'), tl = document.querySelector('#tl'); return n.offsetParent && f.offsetParent && !document.querySelector('#playTitle').offsetParent && n.getBoundingClientRect().bottom <= document.querySelector('.film').getBoundingClientRect().top + 1 && f.getBoundingClientRect().top >= tl.getBoundingClientRect().bottom - 1; }), 'words', 'the name cannot be typed over the board and the words under the timeline');
   await type('#mkTitle', 'My winger cut');
   await type('#mkDesc', 'The striker drops, the winger cuts in.');
   await type('#mkText', 'The **striker** [[ST]] drops off and [[LW]] cuts inside.');
   await shot('07-words-form'); await look('words, writing');
-  await page.evaluate(() => scrollTo(0, 0)); await tapOn('#editBtn');
-  check(await mk(() => { const h = document.querySelector('#playTitle'), a = document.querySelector('#about'), tl = document.querySelector('#tl'); return h.offsetParent && h.textContent === 'My winger cut' && !document.querySelector('#mkTitle').offsetParent && a.querySelector('.lead').textContent === 'The striker drops, the winger cuts in.' && a.querySelectorAll('.ptag').length === 2 && h.getBoundingClientRect().bottom <= document.querySelector('.film').getBoundingClientRect().top + 1 && a.getBoundingClientRect().top >= tl.getBoundingClientRect().bottom - 1; }), 'words', 'watching, the name is not over the board with the line and two player tags under the timeline');
+  await page.waitForTimeout(600);
+  check(await mk(() => { const W = window.__filmroomMaker, m = W.madeAll().find(x => x.id === W.Maker.it.id); return !!m && m.title === 'My winger cut' && m.desc === 'The striker drops, the winger cuts in.' && /\[\[LW\]\] cuts inside/.test(m.text) && /saved/i.test(document.querySelector('#mkSaved').textContent); }), 'words', 'the name and the words were not kept as they were typed, or nothing says so');
   check(await mk(() => !document.querySelector('#libTabs [data-tab="words"]')), 'words', 'there is still a Words tab');
-  await shot('08-words'); await look('words');
-  await page.evaluate(() => scrollTo(0, 0)); await tapOn('#editBtn');
 
   // 8. play it: the handles step aside, and the first touch afterwards goes back to editing
   await mk(() => window.scrollTo(0, 0));
@@ -266,7 +313,7 @@ for (const phone of [false, true]) {
   p = await spot('RW'); await tap(p);
   check(await mk(() => !document.querySelector('#board').classList.contains('mk-off') && !document.querySelector('#board').classList.contains('mk-play')), 'playing', 'a touch after playing did not go back to editing');
 
-  // 9. it is under My plays, and still there after a reload
+  // 9. it is under My plays, and still there after a reload, with the editor out as soon as it is opened
   await page.waitForTimeout(500);
   await lib('mine'); await settle();
   check(await mk(() => { const r = document.querySelector('.topic-wrap.made'); return r && r.querySelector('b').textContent === 'My winger cut' && !!r.querySelector('.art svg') && r.querySelector('.topic').classList.contains('on'); }), 'my plays', 'the play is not in the list with its picture, marked as the one on the board');
@@ -275,12 +322,12 @@ for (const phone of [false, true]) {
   await tapOn('[data-sport="soccer"]'); await settle();
   await lib('mine'); await settle();
   check(await mk(() => !!document.querySelector('.topic-wrap.made')), 'my plays', 'the play was gone after a reload');
-  await tapOn('.topic-wrap.made .topic');
-  check(await mk(() => !window.__filmroomMaker.Maker.on), 'my plays', 'a saved play opened with the editor out before Edit was pressed');
-  await mk(() => window.scrollTo(0, 0)); await tapOn('#editBtn');
-  b = await board(); check(b.steps.length === 2 && b.notes.length === 1 && await mk(() => window.__filmroomMaker.Maker.kept), 'my plays', 'opening a saved play did not bring it back as it was');
+  await tapOn('.topic-wrap.made .topic'); await settle();
+  check(await mk(() => { const M = window.__filmroomMaker.Maker; return M.on && M.kept && !!document.querySelector('#editBar').offsetParent && document.querySelector('#mkTitle').value === 'My winger cut'; }), 'my plays', 'a play of the viewer\'s own did not open with the editor out');
+  b = await board(); check(b.steps.length === 2 && b.notes.length === 1, 'my plays', 'opening a kept play did not bring it back as it was');
+  check(!(await seen('#aiTip')), 'tip', 'the tip came back after a reload, though it was put away');
 
-  // 10. export it, remove it, open it again from the exported text
+  // 10. export it, remove it (and take that back), open it again from the exported text
   await mk(() => window.scrollTo(0, 0));
   await tapOn('#exportBtn');
   const code = await page.inputValue('#ioBox textarea');
@@ -288,102 +335,158 @@ for (const phone of [false, true]) {
   if (!phone) { await btn('Save a file'); await page.waitForTimeout(100); check(await mk(() => window.__saved && /\.json$/.test(window.__saved.filename) && window.__saved.data.includes('filmroom-play')), 'export', 'Save a file did not hand the host a .json file of the play'); }
   else check(await mk(() => ![...document.querySelectorAll('#ioBox button')].some(x => x.textContent === 'Save a file')), 'export', 'Save a file is offered where the host cannot save one');
   await shot('10-export'); await look('export');
-  await btn('Close');
-  await lib('mine');
-  await tapOn('.topic-wrap.made .topic-x'); await tapOn('.topic-wrap.made .topic-x');
-  check(await mk(() => !document.querySelector('.topic-wrap.made') && window.__filmroomMaker.madeAll().length === 0), 'my plays', 'Remove did not remove the play');
-  await btn('Open a play');
-  await type('#ioBox textarea', 'not a play'); await btn('Open it');
-  check(await mk(() => { const n = document.querySelector('#ioBox .io-msg'); return n && n.textContent.length > 0; }), 'open', 'text that is not a play was taken without a word');
-  await shot('11-open'); await look('open a play');
-  await type('#ioBox textarea', 'Here it is: ' + code); await btn('Open it');
-  await page.waitForTimeout(200);
-  check(await mk(() => window.__filmroomMaker.Maker.on && window.__filmroomMaker.Maker.it.title === 'My winger cut' && window.__filmroomMaker.madeAll().length === 1 && document.querySelectorAll('#svg .tok').length === 22), 'open', 'the exported text did not open as the same play, kept under My plays');
-  b = await board(); check(b.steps[1].moves.some(m => m.id === 'LW' && m.delay > 0), 'open', 'the opened play lost a move\'s timing');
-
-  // 10b. the playbook: a second play, the order changed, the whole playbook exported, emptied and opened again from that text
-  await mk(() => window.scrollTo(0, 0));
-  await lib('mine'); await btn('New play'); await page.waitForTimeout(200);
-  p = await spot('ST'); await drag(p, [p[0] + 30, p[1] + 20]); await page.waitForTimeout(600);
-  await mk(() => window.scrollTo(0, 0)); await tapOn('#saveBtn');
-  if (await mk(() => !document.querySelector('#ioBox').hidden)) { await type('#ioBox input[type=text]', 'Second play'); await tapOn('#ioBox button[type=submit]'); }
+  await shut('x');
+  // removing is one press, with a few seconds to take it back; the playbook is then empty, so the board goes to the sport's own preset
   await lib('mine'); await settle();
-  check(await mk(() => [...document.querySelectorAll('#mineList .topic b')].map(x => x.textContent).join('|') === 'My winger cut|Second play'), 'playbook', 'a new play did not go to the end of the playbook');
+  await tapOn('.topic-wrap.made .topic-x'); await settle();
+  check(await mk(() => { const W = window.__filmroomMaker, M = W.Maker; return !document.querySelector('.topic-wrap.made') && W.madeAll().length === 0 && !!M.it && !M.kept && !M.on && !!document.querySelector('#keepBtn').offsetParent && !/Untitled/.test(document.querySelector('#playTitle').textContent); }), 'my plays', 'one press on × did not remove the play and put the sport\'s preset on the board');
+  check(await seen('#mineList .undo-row button'), 'my plays', 'no Undo is offered after a play is removed');
+  await shot('10b-removed'); await look('play removed');
+  await tapOn('#mineList .undo-row button'); await settle();
+  check(await mk(() => { const W = window.__filmroomMaker, M = W.Maker; return W.madeAll().length === 1 && M.on && M.kept && M.it.title === 'My winger cut' && !!document.querySelector('.topic-wrap.made .topic.on') && !document.querySelector('.undo-row'); }), 'my plays', 'Undo did not put the removed play back, on the board and in the list');
+  await tapOn('.topic-wrap.made .topic-x'); await settle();
+  const gone = Date.now();
+  check(await mk(() => !document.querySelector('.topic-wrap.made') && window.__filmroomMaker.madeAll().length === 0), 'my plays', 'Remove did not remove the play the second time');
+  // Open a play, in the top bar: the text is read as it is typed, and Open it waits until it reads as a play
+  await tapOn('#openBtn');
+  check(await mk(() => document.querySelector('#openGo').disabled && !document.querySelector('#openCheck').textContent.trim()), 'open', 'Open it is ready before there is anything to open');
+  const reads = async text => { await type('#openText', text); await page.waitForTimeout(260); return mk(() => ({ say: document.querySelector('#openCheck').textContent.trim(), off: document.querySelector('#openGo').disabled })); };
+  { const r = await reads('not a play'); check(r.off && r.say.length > 0, 'open', 'text that is not a play was taken without a word'); }
+  { const r = await reads(code.slice(0, 200)); check(r.off && /part-way/.test(r.say), 'open', 'half of a play\'s text is not said to stop part-way'); }
+  await shot('11-open'); await look('open a play');
+  { const r = await reads('Here it is: ' + code); check(!r.off && /soccer play/.test(r.say) && /My winger cut/.test(r.say), 'open', 'a play\'s text is not said to read as a play, by its name'); }
+  await tapOn('#openGo');
+  await page.waitForTimeout(200); await settle();
+  check(await mk(() => window.__filmroomMaker.Maker.on && window.__filmroomMaker.Maker.kept && window.__filmroomMaker.Maker.it.title === 'My winger cut' && window.__filmroomMaker.madeAll().length === 1 && document.querySelectorAll('#svg .tok').length === 22), 'open', 'the exported text did not open as the same play, kept under My plays');
+  check(await mk(() => /Added to/.test(document.querySelector('#saveNote').textContent)), 'open', 'nothing by the play\'s name says which playbook the opened play went to');
+  b = await board(); check(b.steps[1].moves.some(m => m.id === 'LW' && m.delay > 0), 'open', 'the opened play lost a move\'s timing');
+  // the Undo for a removal is offered for ten seconds and then goes
+  await page.waitForTimeout(Math.max(0, 10600 - (Date.now() - gone)));
+  check(await mk(() => !document.querySelector('.undo-row')), 'my plays', 'the Undo for a removed play is still offered after ten seconds');
+
+  // 10b. the playbook: a second play, the order changed, a remove that goes to the next play, the playbook renamed, a second playbook, the whole playbook exported, emptied and opened again from that text
+  await mk(() => window.scrollTo(0, 0));
+  await tapOn('#createBtn'); await btn('New soccer play'); await page.waitForTimeout(200);
+  await type('#mkTitle', 'Second play');
+  p = await spot('ST'); await drag(p, [p[0] + 30, p[1] + 20]); await page.waitForTimeout(600);
+  await lib('mine'); await settle();
+  check(await rows() === 'My winger cut|Second play', 'playbook', 'a new play did not go to the end of the playbook');
   await tapOn('#mineList [data-move="-1"]:not([disabled])');
-  check(await mk(() => [...document.querySelectorAll('#mineList .topic b')].map(x => x.textContent).join('|') === 'Second play|My winger cut'), 'playbook', 'the up arrow did not move the play up');
+  check(await rows() === 'Second play|My winger cut', 'playbook', 'Move up did not move the play up');
+  // with another play in the playbook, removing the one on the board puts the next one up; Undo puts it back where it was
+  await tapOn('#mineList .topic.on ~ .made-acts .topic-x'); await settle();
+  check(await mk(() => { const W = window.__filmroomMaker, M = W.Maker; return W.madeAll().length === 1 && M.on && M.kept && M.it.title === 'My winger cut'; }), 'playbook', 'removing the play on the board did not put the next play of the playbook on it');
+  // (what is changed while the Undo is still offered must not be lost when it is pressed: here, the one line of the play that came up)
+  await type('#mkDesc', 'The striker drops, the winger cuts in. Twice.'); await page.waitForTimeout(600);
+  await tapOn('#mineList .undo-row button'); await settle();
+  check(await rows() === 'Second play|My winger cut' && await mk(() => window.__filmroomMaker.Maker.it.title === 'Second play'), 'playbook', 'Undo did not put the play back in its place and on the board');
+  check(await mk(() => /Twice\.$/.test(window.__filmroomMaker.madeAll().find(m => m.title === 'My winger cut').desc)), 'playbook', 'Undo for a removed play threw away a change made to another play after the removal');
   await shot('11b-playbook'); await look('playbook');
-  await btn('Rename'); await type('#ioBox input[type=text]', 'Saturday'); await tapOn('#ioBox button[type=submit]');
-  check(await mk(() => document.querySelector('#bookPick').selectedOptions[0].textContent === 'Saturday'), 'playbook', 'Rename did not rename the playbook');
+  // the playbook's name: a double-click on it (or the Rename playbook button) turns it into a box, and Enter keeps what is typed
+  if (!phone) { const n = page.locator('#mineList .bk.open .bk-name').first(); await reach(n); await n.dblclick(); } else await btn('Rename playbook');
+  await page.waitForTimeout(80);
+  check(await seen('#mineList .bk-edit'), 'playbook', 'the playbook\'s name did not turn into a box to type in');
+  await type('#mineList .bk-edit', 'Saturday'); await page.locator('#mineList .bk-edit').press('Enter'); await settle();
+  check(await mk(() => { const n = document.querySelector('#mineList .bk.open .bk-name'); return !!n && n.textContent === 'Saturday' && !document.querySelector('#mineList .bk-edit'); }), 'playbook', 'Enter did not keep the playbook\'s new name');
+  // a second playbook: a name already taken is refused, the new one opens, and one playbook is open at a time
+  await tapOn('#mineList .bk-new');
+  await type('#ioBox input[type=text]', 'saturday'); await tapOn('#ioBox button[type=submit]');
+  check(await mk(() => { const b = document.querySelector('#ioBox'), n = b.querySelector('.io-msg'); return !b.hidden && !!n && /already/.test(n.textContent); }), 'playbook', 'a second playbook with a name already taken was not refused');
+  await type('#ioBox input[type=text]', 'Away days'); await tapOn('#ioBox button[type=submit]'); await settle();
+  check(await mk(() => { const bk = [...document.querySelectorAll('#mineList .bk')], open = bk.filter(x => x.classList.contains('open')); return bk.length === 2 && open.length === 1 && open[0].querySelector('.bk-name').textContent === 'Away days' && !open[0].querySelector('.topic'); }), 'playbook', 'a new playbook is not listed, open and empty, under the first');
+  await shot('11b-two-playbooks'); await look('two playbooks');
+  await tapOn('#mineList .bk:not(.open) .bk-head'); await settle();
+  check(await mk(() => document.querySelectorAll('#mineList .bk.open').length === 1 && document.querySelector('#mineList .bk.open .bk-name').textContent === 'Saturday') && await rows() === 'Second play|My winger cut', 'playbook', 'a press on a closed playbook did not open it and close the other');
+  await tapOn('#mineList .bk:not(.open) .bk-head'); await btn('Remove playbook'); await settle();
+  check(await mk(() => document.querySelectorAll('#mineList .bk').length === 1 && document.querySelector('#mineList .bk.open .bk-name').textContent === 'Saturday' && window.__filmroomMaker.madeAll().length === 2), 'playbook', 'Remove playbook did not take the empty playbook away and leave the plays');
   await btn('Export playbook');
   const bookText = await page.inputValue('#ioBox textarea');
   { let bk = null; try { bk = JSON.parse(bookText); } catch (e) {}
     check(!!bk && bk.kind === 'filmroom-playbook' && bk.name === 'Saturday' && bk.plays.map(x => x.title).join('|') === 'Second play|My winger cut', 'playbook', 'Export playbook did not give one text with both plays'); }
-  // Create a play, in the ribbon: the two ways to make one, and the file format an AI assistant writes from
-  await btn('Close'); await tapOn('#createBtn');
+  // Create a play, in the top bar: the two ways to make one, and the file format an AI assistant writes from
+  await shut('back'); await tapOn('#createBtn');
   check(await mk(() => { const t = document.querySelector('#ioBox textarea').value; return /filmroom-play/.test(t) && /filmroom-playbook/.test(t) && /Coordinates/.test(t) && /"steps"/.test(t) && t.length > 2000; }), 'file format', 'the file format is not described');
   // the format is only ever pasted somewhere: it is copied, never saved as a file, and what to do with it is numbered
-  check(await mk(() => { const b = [...document.querySelectorAll('#ioBox button')].map(x => x.textContent); return b.includes('Copy') && !b.includes('Save a file') && document.querySelectorAll('#ioBox .io-steps li').length === 3 && b.some(x => /^New \w+ play$/.test(x)); }), 'create a play', 'Create a play should offer a new play to draw, and the file format with Copy alone under numbered steps');
+  check(await mk(() => { const b = [...document.querySelectorAll('#ioBox button')].map(x => x.textContent); return b.some(x => /^Copy/.test(x)) && !b.includes('Save a file') && document.querySelectorAll('#ioBox .io-steps li').length === 3 && b.some(x => /^New \w+ play$/.test(x)); }), 'create a play', 'Create a play should offer the file format with Copy alone under numbered steps, and a new play to draw');
   // every action on the page is a button: nothing that acts is underlined text
   check(await mk(() => ![...document.querySelectorAll('button')].some(b => b.offsetParent && /underline/.test(getComputedStyle(b).textDecorationLine))), 'buttons', 'an action is drawn as underlined text');
   await shot('11c-format'); await look('the file format');
-  await btn('Close');
+  await shut('x');
   await mk(() => { localStorage.removeItem('filmroom.made'); localStorage.removeItem('filmroom.books'); });
   await lib('lessons'); await lib('mine');
   check(await mk(() => !document.querySelector('.topic-wrap.made')), 'playbook', 'the playbook did not empty');
-  await btn('Open a play'); await type('#ioBox textarea', 'Sure, here you go:\n```json\n' + bookText + '\n```'); await btn('Open it'); await page.waitForTimeout(300);
-  check(await mk(() => document.querySelector('#bookPick').selectedOptions[0].textContent === 'Saturday' && [...document.querySelectorAll('#mineList .topic b')].map(x => x.textContent).join('|') === 'Second play|My winger cut' && window.__filmroomMaker.madeAll().length === 2), 'playbook', 'the playbook did not open again from its text, in order, under its name');
+  await tapOn('#openBtn');
+  { const r = await reads('Sure, here you go:\n```json\n' + bookText + '\n```'); check(!r.off && /playbook/.test(r.say) && /Saturday/.test(r.say) && /2 plays/.test(r.say), 'playbook', 'a playbook\'s text is not said to read as a playbook, by its name and how many plays'); }
+  await tapOn('#openGo'); await page.waitForTimeout(300); await settle();
+  check(await mk(() => { const n = document.querySelector('#mineList .bk.open .bk-name'); return !!n && n.textContent === 'Saturday' && window.__filmroomMaker.madeAll().length === 2; }) && await rows() === 'Second play|My winger cut', 'playbook', 'the playbook did not open again from its text, in order, under its name');
 
-  // 11. up to the hub
-  await tapOn('#backBtn');
-  check(await mk(() => window.__filmroom.state.screen === 'home'), 'back', 'Back from the board did not go to the hub');
+  // 10c. My playbooks, in the top bar: a page of its own, and Back from it returns to the board as it was
+  const onBoard = await mk(() => window.__filmroomMaker.Maker.it.id);
+  await tapOn('#booksBtn'); await settle();
+  check(await mk(() => window.__filmroom.state.screen === 'books' && !document.querySelector('#scrBooks').hidden && document.querySelector('#scrBoard').hidden && document.querySelector('#ioBox').hidden && /My playbooks/.test(document.querySelector('#crumbs').textContent)), 'my playbooks', 'My playbooks is not a page of its own, named in the top bar');
+  check(await mk(() => { const s = document.querySelector('#booksPage .pb-sport[data-sport="soccer"]'), names = s ? [...s.querySelectorAll('.bk-name')].map(e => e.textContent) : []; return !!s && names.includes('Saturday') && s.querySelectorAll('.topic').length === 2 && !!s.querySelector('.topic .art svg'); }), 'my playbooks', 'the page does not show the soccer playbook with its two plays and their pictures');
+  await shot('11d-my-playbooks'); await look('my playbooks');
+  await tapOn('#backBtn'); await settle();
+  check(await page.evaluate(id => { const M = window.__filmroomMaker.Maker; return window.__filmroom.state.screen === 'board' && window.__filmroom.state.sport === 'soccer' && !!M.it && M.it.id === id && M.on && document.querySelectorAll('#svg .tok').length === 22; }, onBoard), 'my playbooks', 'Back from My playbooks did not return to the board with its play');
+  // a play picked on the page goes onto its board
+  await tapOn('#booksBtn'); await settle();
+  await tapOn('#booksPage .topic'); await settle();
+  check(await mk(() => { const M = window.__filmroomMaker.Maker; return window.__filmroom.state.screen === 'board' && M.on && M.kept && M.it.title === 'Second play'; }), 'my playbooks', 'a play picked on the My playbooks page did not open on its board');
 
-  // 12. a starter lesson can be changed at once, and is only kept when the viewer saves it
+  // 11. up to the hub; from there My playbooks goes back to the hub
+  await mk(() => window.scrollTo(0, 0));
+  await tapOn('#backBtn'); await settle();
+  check(await mk(() => window.__filmroom.state.screen === 'books'), 'back', 'Back from a play picked on the My playbooks page did not go back to that page');
+  await tapOn('#backBtn'); await settle();
+  check(await mk(() => window.__filmroom.state.screen === 'home'), 'back', 'Back from the My playbooks page did not go to the hub');
+  await tapOn('#booksBtn'); await settle(); await tapOn('#backBtn');
+  check(await mk(() => window.__filmroom.state.screen === 'home'), 'back', 'Back from My playbooks, opened on the hub, did not go to the hub');
+
+  // 12. a preset only plays until it is saved to the playbook; the copy is the viewer's to change, and every change to it is kept
   await tapOn('[data-sport="basketball"]'); await settle();
-  await mk(() => { const F = window.__filmroom; const t = Object.values(F.CONTENT.basketball.topics).flat().find(x => x.lesson && x.lesson.board && x.lesson.board.visual !== 'body' && (x.lesson.board.steps || []).length > 1); F.loadLesson(t); });
-  await page.waitForTimeout(200);
+  const pick = n => page.evaluate(n => { const F = window.__filmroom; const t = Object.values(F.CONTENT.basketball.topics).flat().filter(x => x.lesson && x.lesson.board && x.lesson.board.visual !== 'body' && (x.lesson.board.steps || []).length > 1)[n]; F.loadLesson(t); return t.title; }, n);
+  const title = await pick(0);
+  await page.waitForTimeout(200); await settle();
   const before = await mk(() => window.__filmroom.visual().captions);
   b = await board();
-  check(await mk(() => !!window.__filmroomMaker.Maker.it && !window.__filmroomMaker.Maker.on && !window.__filmroomMaker.Maker.kept), 'starter lesson', 'a starter lesson drawn from above did not arrive as a copy that can be changed once Edit is pressed');
-  await mk(() => window.scrollTo(0, 0)); await tapOn('#editBtn');
-  check(await mk(() => window.__filmroomMaker.Maker.on), 'starter lesson', 'Edit did not open the starter lesson for changes');
-  check(b.steps.length === before.length && b.steps[0].caption === before[0], 'starter lesson', 'the copy does not hold the lesson\'s steps');
+  check(await watching(), 'preset', 'a preset drawn from above did not arrive as a play that only plays, with Save to my playbook');
+  check(b.steps.length === before.length && b.steps[0].caption === before[0], 'preset', 'the play on the board does not hold the preset\'s steps');
+  await mk(() => window.scrollTo(0, 0)); await tapOn('#keepBtn'); await settle();
+  check(await page.evaluate(t => { const M = window.__filmroomMaker.Maker; return M.on && M.kept && M.it.title === t && !!document.querySelector('#editBar').offsetParent && !document.querySelector('#keepBtn').offsetParent; }, title), 'preset', 'Save to my playbook did not reopen the preset as a play of the viewer\'s own, with the editor out');
+  check((await made()).filter(m => m.sport === 'basketball' && m.title === title).length === 1, 'preset', 'Save to my playbook did not keep a copy under My plays');
+  check(await mk(() => /My playbook/.test(document.querySelector('#saveNote').textContent) && !document.querySelector('#paneMine').hidden && !!document.querySelector('#mineList .topic.on')), 'preset', 'nothing by the play\'s name says which playbook it was saved to, or the list does not show it there');
   await tapOn('#tlGrid .tl-clip[data-step="1"]');
-  const mover = b.steps[0].moves[0].id;
+  const mover = b.steps[0].moves[0].id, end = (bd, id) => { const m = bd.steps[0].moves.find(x => x.id === id); return m ? m.path[m.path.length - 1] : [NaN, NaN]; }, far = (u, v) => Math.hypot(u[0] - v[0], u[1] - v[1]);
   p = await spot(mover); await drag(p, [p[0] + 24, p[1] + 18]);
-  check((await made()).every(m => m.sport !== 'basketball'), 'starter lesson', 'a changed lesson was saved before the viewer asked');
-  check(await mk(() => /Save/.test(document.querySelector('#mkSaved').textContent)), 'starter lesson', 'nothing says a changed lesson has to be saved to be kept');
   check(await mk(() => /^Step 1/.test(document.querySelector('#mkHint').textContent)), 'guide', 'the line over the board does not name the step being edited');
-  // Done puts the editor away and keeps the changed play on the board, still not saved
-  await mk(() => window.scrollTo(0, 0)); await tapOn('#editBtn');
-  { const b2 = await board(); check(JSON.stringify(b2.steps[0].moves) !== JSON.stringify(b.steps[0].moves) && await mk(() => !window.__filmroomMaker.Maker.on && /not saved/.test(document.querySelector('#mkSaved').textContent)), 'starter lesson', 'Done lost the change, or did not say it is not saved'); }
-  await tapOn('#editBtn');
-  await shot('12-starter-changed'); await look('starter lesson, changed');
-  await mk(() => window.scrollTo(0, 0));
-  // Save asks what to call it the first time, then says it is saved where the eye is
-  await tapOn('#saveBtn');
-  check(await mk(() => { const i = document.querySelector('#ioBox input[type=text]'); return !!i && /my version/.test(i.value); }), 'starter lesson', 'Save did not ask for a name');
-  await tapOn('#ioBox button[type=submit]');
-  check((await made()).some(m => m.sport === 'basketball' && /my version/.test(m.title)), 'starter lesson', 'Save did not keep the changed lesson under My plays');
-  check(await mk(() => document.querySelector('#saveBtn').textContent === 'Saved' && !document.querySelector('#paneMine').hidden), 'starter lesson', 'nothing by the Save button says it was saved');
-  // a changed lesson that is left without saving can still be kept
-  await mk(() => { const F = window.__filmroom; const t = Object.values(F.CONTENT.basketball.topics).flat().filter(x => x.lesson && x.lesson.board && x.lesson.board.visual !== 'body' && (x.lesson.board.steps || []).length > 1)[1]; F.loadLesson(t); });
-  await page.waitForTimeout(200);
-  await tapOn('#tlGrid .tl-clip[data-step="1"]');
-  b = await board(); { const id = b.steps[0].moves[0].id, q = await spot(id); await drag(q, [q[0] + 22, q[1] + 16]); }
-  await mk(() => { const F = window.__filmroom; const t = Object.values(F.CONTENT.basketball.topics).flat().filter(x => x.lesson && x.lesson.board && x.lesson.board.visual !== 'body')[3]; F.loadLesson(t); });
-  await page.waitForTimeout(200);
-  check(await mk(() => { const bar = document.querySelector('#lostBar'); return !bar.hidden && /not saved/.test(bar.textContent); }), 'starter lesson', 'leaving a changed lesson without saving says nothing');
-  await btn('Keep them in my playbook');
-  check((await made()).filter(m => m.sport === 'basketball').length === 2 && await mk(() => document.querySelector('#lostBar').hidden), 'starter lesson', 'Keep them under My plays did not keep the changed lesson');
-  await tapOn('#backBtn');
+  await page.waitForTimeout(600);
+  const mine = end(await board(), mover);
+  check(far(mine, end(b, mover)) > 0.3, 'preset', 'a drag did not change the saved copy');
+  check(far(await page.evaluate(([t, id]) => { const m = window.__filmroomMaker.madeAll().find(x => x.sport === 'basketball' && x.title === t), mv = m && m.board.steps[0].moves.find(x => x.id === id); return mv ? mv.path[mv.path.length - 1] : [NaN, NaN]; }, [title, mover]), mine) < 0.05 && await mk(() => /saved/i.test(document.querySelector('#mkSaved').textContent)), 'preset', 'a change to the saved copy was not kept as it was made, or nothing says it is');
+  await shot('12-preset-saved-changed'); await look('preset, saved and changed');
+  // the preset itself stays as it was, and still only plays
+  await pick(0); await page.waitForTimeout(200); await settle();
+  check(await watching() && far(end(await board(), mover), end(b, mover)) < 0.05, 'preset', 'saving and changing a copy changed the preset itself, or left it open to change');
+  // going away and coming back: the copy is as it was left
+  await mk(() => window.scrollTo(0, 0)); await tapOn('#backBtn');
+  await tapOn('[data-sport="basketball"]'); await settle();
+  await lib('mine'); await settle();
+  await tapOn('.topic-wrap.made .topic'); await settle();
+  check(await page.evaluate(t => { const M = window.__filmroomMaker.Maker; return M.on && M.kept && M.it.title === t; }, title) && far(end(await board(), mover), mine) < 0.05, 'preset', 'the changed copy was not as it was left after going to the hub and coming back');
+  // a second preset saved lands in the same playbook, after the first
+  const title2 = await pick(1);
+  await page.waitForTimeout(200); await settle();
+  await mk(() => window.scrollTo(0, 0)); await tapOn('#keepBtn'); await settle();
+  check((await made()).filter(m => m.sport === 'basketball').map(m => m.title).join('|') === title + '|' + title2 && await rows() === title + '|' + title2, 'preset', 'a second preset saved did not land in the playbook after the first');
+  await mk(() => window.scrollTo(0, 0)); await tapOn('#backBtn');
 
   // 13. every sport the board can rearrange: a new play, one step, one move, play it
   const sports = await mk(() => Object.keys(window.__filmroom.CONTENT).filter(k => window.__filmroomMaker.canMake(k)));
   for (const sport of sports) {
     await tapOn(`[data-sport="${sport}"]`); await settle();
-    await tapOn('#editBtn');
-    await lib('mine');
-    await btn('New play');
+    await tapOn('#createBtn');
+    await tapOn('#ioBox button:text-matches("^New .+ play$")');
+    check(await page.evaluate(k => { const W = window.__filmroomMaker, M = W.Maker; return M.on && M.kept && M.it.sport === k && W.madeAll().some(m => m.id === M.it.id); }, sport), `${sport}`, 'Create a play did not start a new play of this sport, kept at once');
     b = await board(); check(b.players.length > 0, `${sport}`, 'a new play starts with an empty board');
     await look(`${sport}, new play`);
     await tapOn('#tlGrid .tl-add');
@@ -401,11 +504,17 @@ for (const phone of [false, true]) {
     await page.waitForTimeout(450);
     await lib('mine'); await settle();
     check(await mk(() => !!document.querySelector('.topic-wrap.made')), `${sport}`, 'the new play is not under My plays');
-    await tapOn('#backBtn');
+    await mk(() => window.scrollTo(0, 0)); await tapOn('#backBtn');
   }
   await ctx.close();
 }
 await browser.close();
 
-if (findings.length) { for (const f of findings) console.log(`[${f.where}] ${f.at}: ${f.what}`); console.log(`\n${findings.length} findings`); process.exit(1); }
+// the same thing seen on many screens is one finding: show it once, with how often and where first
+if (findings.length) {
+  const groups = new Map();
+  for (const f of findings) { const what = `[${f.where}] ${f.what}`, g = groups.get(what) || { n: 0, first: f.at }; g.n++; groups.set(what, g); }
+  for (const [what, g] of groups) console.log(g.n > 1 ? `${what}  (${g.n}×, first at ${g.first})` : what.replace('] ', `] ${g.first}: `));
+  console.log(`\n${groups.size} findings`); process.exit(1);
+}
 console.log('maker walk: nothing a viewer would trip on, on a desktop or a phone');

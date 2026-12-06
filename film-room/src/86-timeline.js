@@ -230,7 +230,7 @@ function ioShell(title, sub){
   ioBox.scrollTop = 0;
   return h;
 }
-const ioNote = text => { let n = ioBox.querySelector(".io-msg"); if (!n) { n = document.createElement("p"); n.className = "io-msg"; n.setAttribute("role", "status"); ioBox.appendChild(n); } n.textContent = text; };
+const ioNote = (text, bad) => { let n = ioBox.querySelector(".io-msg"); if (!n) { n = document.createElement("p"); n.className = "io-msg"; n.setAttribute("role", "status"); ioBox.appendChild(n); } n.textContent = text; n.classList.toggle("bad", !!bad); };
 const fileName = (text, fallback) => (text || fallback).toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 40) || fallback;
 /* text the viewer takes away. A play or a playbook can be saved as a file where the host lets the page, and copied in any case;
    text that is only ever pasted somewhere (the play format, the text for Claude) is copied and nothing else. */
@@ -274,7 +274,7 @@ function exportBook(sportKey, id){
   mkSaveNow();
   const book = booksFor(sportKey).find(b => b.id === id), plays = bookPlays(sportKey, id); if (!book || !plays.length) return;
   ioBox.dataset.mode = "export";
-  const h = ioShell("Export this playbook", `Every play in “${book.name}” goes into one file. Opening it with Open a play, here or on any device, adds the playbook and its plays.`);
+  const h = ioShell("Export this playbook", `Every play in “${book.name}” goes out together. Opening it with Open a play, here or on any device, adds the playbook and its plays.`);
   ioTake(bookCode(sportKey, book.name, plays), fileName(book.name, "playbook") + "-playbook.json", "The playbook as text");
   h.focus({preventScroll:true});
 }
@@ -387,8 +387,8 @@ function askName(o){
   const go = document.createElement("button"); go.type = "submit"; go.className = "mk-go"; go.textContent = o.go || "Save";
   form.append(name, go); ioBox.appendChild(form);
   form.addEventListener("submit", e => { e.preventDefault(); const v = name.value.replace(/\s+/g, " ").trim().slice(0, o.max || 40);
-    if (!v && !o.empty) { ioNote("Type a name first."); name.focus(); return; }
-    const no = o.check ? o.check(v) : ""; if (no) { ioNote(no); name.focus(); return; }
+    if (!v && !o.empty) { ioNote("Type a name first.", true); name.focus(); return; }
+    const no = o.check ? o.check(v) : ""; if (no) { ioNote(no, true); name.focus(); return; }
     closeIo(); o.done(v); });
   name.focus({preventScroll:true}); name.select();
 }

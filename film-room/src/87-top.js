@@ -18,7 +18,7 @@ function goToMade(m){
   mkSaveNow(); closeIo(); closePlay();
   openMaker(it, true);
   renderCrumbs(); setLib("mine"); autoPlay();
-  if (innerWidth < 900) $(".film").scrollIntoView({behavior: reduceMotion ? "auto" : "smooth", block:"start"});
+  toBoard();
 }
 /* what the viewer keeps: for each sport, its playbooks that hold a play or were named by the viewer */
 function shelves(){
@@ -33,7 +33,7 @@ function renderBooks(){
   dropThumbJobs();
   const all = shelves();
   const head = elOf("div", "books-head"); head.append(elOf("h1", "", "My playbooks"),
-    elOf("p", "", all.length ? "The plays you saved, created or opened, kept in this browser. Pick a play to put it on its board. Double-click a playbook's name to rename it." : "Nothing here yet. Save any preset to your playbook, create a play, or open one someone sent you. What you keep stays in this browser."));
+    elOf("p", "", all.length ? "The plays you saved, created or opened, kept in this browser. Pick a play to put it on its board." : "Nothing here yet. Save any preset to your playbook, create a play, or open one someone sent you. What you keep stays in this browser."));
   page.appendChild(head);
   const undo = undoRow(); if (undo) page.appendChild(undo);
   if (!all.length) {
@@ -73,6 +73,11 @@ function setLibHidden(on){ $("#work").classList.toggle("nolib", !!on); lsSet(LIB
 $("#work").classList.toggle("nolib", !!lsGet(LIB_HIDE, 0));
 $("#libHide").addEventListener("click", () => { setLibHidden(true); $("#libBtn").focus({preventScroll:true}); });
 $("#libBtn").addEventListener("click", () => {
-  if (innerWidth < 1000) { $("#lib").scrollIntoView({behavior: reduceMotion ? "auto" : "smooth", block:"start"}); return; }
+  if (innerWidth < 1000) {
+    /* (the board may be pinned under the top line: the list comes up below it, not behind it) */
+    const film = $(".film"), pinned = getComputedStyle(film).position === "sticky";
+    scrollTo({top: Math.max(0, $("#lib").getBoundingClientRect().top + scrollY - 60 - (pinned ? film.offsetHeight + 4 : 0)), behavior: reduceMotion ? "auto" : "smooth"});
+    return;
+  }
   setLibHidden(false); $("#libHide").focus({preventScroll:true});
 });

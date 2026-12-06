@@ -5,7 +5,7 @@
 /* edit: the play on the board is one of the viewer's own, so the editor is out. A preset is only watched until the viewer saves
    it to a playbook: no tools, no tracks, nothing to lose.
    held: the board was left for the playbooks page with its play still on it, so Back can return to it as it was. */
-const state = {screen:"home", sport:null, goal:null, lib:"lessons", level:null, board:null, cur:null, tabs:{}, edit:false, book:{}, held:null};
+const state = {screen:"home", sport:null, goal:null, lib:"lessons", level:null, board:null, cur:null, tabs:{}, edit:false, book:{}, held:null, from:null};
 const SCREENS = {home:"Home", board:"Board", books:"Books"};
 const LIB_HIDE = "filmroom.lib.hidden";
 /* the board is put away for good: its play is closed (and kept first, if it is one of the viewer's own) */
@@ -13,7 +13,7 @@ function leaveBoard(){ dropThumbJobs(); giveBack(true); setPlaying(false); state
 function show(screen, o){
   const from = state.screen; o = o || {};
   closeIo();
-  if (from === "board" && screen === "books") {
+  if (from === "board" && screen === "books" && !o.leave) {
     /* the play stays as it is, behind the playbooks page */
     dropThumbJobs(); giveBack(true); setPlaying(false); mkSaveNow(); mkDragEnd(); hidePop();
     state.held = {t: clock.t}; thumbing = true; Maker.hold = true;
@@ -21,6 +21,8 @@ function show(screen, o){
   else if (from === "board" && screen !== "board") leaveBoard();
   else if (from === "books" && state.held && !(screen === "board" && o.held)) leaveBoard();
   if (from === "books" && screen !== "books") dropThumbJobs();
+  /* where a board was come to from, so Back goes one level back and not straight to the hub */
+  state.from = screen !== "board" ? null : from === "books" && !o.held ? "books" : from === "board" ? state.from : null;
   state.screen = screen;
   Object.entries(SCREENS).forEach(([k, n]) => $("#scr"+n).hidden = k !== screen);
   $("#backBtn").hidden = screen === "home";
@@ -36,8 +38,13 @@ function show(screen, o){
   renderCrumbs(); window.scrollTo(0,0);
 }
 function back(){
-  if (state.screen === "books" && state.held && state.sport) show("board", {held:true}); else show("home");
+  if (state.screen === "books" && state.held && state.sport) show("board", {held:true});
+  /* a play picked on the playbooks page goes back to that page */
+  else if (state.screen === "board" && state.from === "books") show("books", {leave:true});
+  else show("home");
 }
+/* on a small screen a newly picked play is shown from its name down (the board is pinned there, so it alone would not move) */
+function toBoard(){ if (innerWidth < 1000) scrollTo({top:0, behavior: reduceMotion ? "auto" : "smooth"}); }
 $("#backBtn").addEventListener("click", back);
 $("#homeBtn").addEventListener("click", () => show("home"));
 /* the trail: the product (the way home) and the sport, or the playbooks. The play names itself over its board. */
@@ -178,6 +185,8 @@ function setLib(tab){
 }
 function renderLib(){
   if (state.screen !== "board" || !state.sport) return;
+  /* the tabs follow the play on the board (the line-ups come with a play of the viewer's own) */
+  if ($("#libTabs").children.length !== LIB.filter(([k]) => libShown(k)).length) { setLib(state.lib); return; }
   if (state.lib === "lessons") renderLessons();
   else if (state.lib === "lineups") renderLineups();
   else renderMine();
@@ -242,7 +251,7 @@ function buildAny(spec, level){
   const b = buildBoard(atLevel(spec, level), state.sport); return b.players.length ? b : null;
 }
 /* the play is taken off the board (kept first, if it is one of the viewer's own) */
-function closePlay(){ mkLeave(); state.board = null; state.cur = null; }
+function closePlay(){ mkLeave(); state.board = null; state.cur = null; clearTimeout(mkNote.t); $("#saveNote").textContent = ""; }
 /* the play as it stands is drawn again: after the board was lent out for stills */
 function redrawPlay(t){
   /* (the editor draws the end of its open step; a play that was part-way through goes back to where it was) */
@@ -289,5 +298,5 @@ function loadLesson(tp, quiet){
   renderCrumbs();
   renderLib();
   autoPlay();
-  if (!quiet && innerWidth < 900) $(".film").scrollIntoView({behavior: reduceMotion ? "auto" : "smooth", block:"start"});
+  if (!quiet) toBoard();
 }

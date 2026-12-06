@@ -387,7 +387,7 @@ function mkPaintSel(){
       const own = q.id === q.label; q.label = lab;
       /* a player the viewer named is tagged by that name, so the tag follows the label */
       if (own) { const base = lab.replace(/[^A-Za-z0-9_]/g, "") || q.id; let id = base, n = 2; while (id !== q.id && bd.players.some(x => x.id === id)) id = base + n++; if (renamePlayer(m, q.id, id)) Maker.sel = {kind:"player", id}; } };
-    row(mkField("Name", mkType("name", p.name || "", 28, "Side judge", v => mkEdit((bd, m) => { const q = me(bd); if (!q) return;
+    row(mkField("Name", mkType("name", p.name || "", 28, "Optional", v => mkEdit((bd, m) => { const q = me(bd); if (!q) return;
         const was = q.name || "", name = v.replace(/\s+/g, " ").slice(0, 28), auto = /^[ABR]\d+$/.test(q.label) || (was && q.label === mkAbbrev(was));
         if (name.trim()) q.name = name; else delete q.name;
         if (auto && mkAbbrev(name)) setLabel(bd, m, q, mkAbbrev(name)); }, "name:" + p.id))),
@@ -404,7 +404,7 @@ function mkPaintSel(){
         const offs = [0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8].filter(f => f <= e0 - 0.15 + 1e-6), ends = [1, 0.9, 0.8, 0.7, 0.6, 0.5, 0.4, 0.3, 0.2].filter(f => f >= d0 + 0.15 - 1e-6);
         if (!offs.includes(d0)) offs.push(d0); if (!ends.includes(e0)) ends.push(e0);
         const setT = (key, v) => mkEdit(bd => { const m2 = mkStepOf(bd).moves.find(q => q.id === sel.id); if (!m2) return; const f = +v; if (key === "delay") { if (f > 0) m2.delay = f; else delete m2.delay; } else if (f < 1) m2.end = f; else delete m2.end; });
-        row(mkField("Sets off", mkSelect(offs.sort((x, y) => x - y).map(f => [String(f), f ? sec(f) + " in" : "As the step starts"]), String(d0), v => setT("delay", v))),
+        row(mkField("Sets off", mkSelect(offs.sort((x, y) => x - y).map(f => [String(f), f ? sec(f) + " in" : "At the start"]), String(d0), v => setT("delay", v))),
           mkField("Arrives", mkSelect(ends.sort((x, y) => y - x).map(f => [String(f), f < 1 ? sec(1 - f) + " early" : "As the step ends"]), String(e0), v => setT("end", v)))); }
       else { const n = document.createElement("p"); n.className = "mk-note"; n.textContent = `Drag ${p.name || p.label}, or use the arrows, to draw where they go in step ${k}.`; box.appendChild(n); }
     }
@@ -495,7 +495,9 @@ function mkPaint(){
   if (k) {
     const st = board.steps[k-1];
     const cap = document.createElement("textarea"); cap.rows = 2; cap.maxLength = 140; cap.value = st.caption || ""; cap.placeholder = "What happens in this step?"; cap.id = "mkCap";
-    cap.addEventListener("input", () => { st.caption = cap.value.replace(/\s+/g, " ").slice(0, 140); if (V && V.steps[k-1]) { V.steps[k-1].caption = str(st.caption, 140); frame(clock.t); } mkTouch(); });
+    cap.addEventListener("input", () => { st.caption = cap.value.replace(/\s+/g, " ").slice(0, 140); if (V && V.steps[k-1]) { V.steps[k-1].caption = str(st.caption, 140); frame(clock.t); }
+      const clip = document.querySelector(`#tlGrid .tl-clip[data-step="${k}"] span`); if (clip) clip.textContent = st.caption || `Step ${k}`;
+      mkTouch(); });
     box.appendChild(mkField(`Caption for step ${k}`, cap));
     const row = document.createElement("div"); row.className = "mk-row";
     if (st.ball) row.appendChild(mkBtn("Remove this step's pass", "mk-btn", () => mkEdit(bd => { delete bd.steps[k-1].ball; })));
@@ -553,7 +555,7 @@ function openMade(m){
   closeIo(); closePlay();
   openMaker(it, true);
   renderCrumbs(); renderLib(); autoPlay();
-  if (innerWidth < 900) $(".film").scrollIntoView({behavior: reduceMotion ? "auto" : "smooth", block:"start"});
+  toBoard();
 }
 /* a new play: the sport's usual line-ups, nothing drawn yet. It is the viewer's from the start, so it is in the open playbook
    at once, and its name is the first thing asked for. */
@@ -572,10 +574,10 @@ const curBook = k => { const id = state.book[k] || ""; return booksFor(k).some(b
 const bookTitle = (k, id) => (booksFor(k).find(b => b.id === id) || booksFor(k)[0]).name;
 const elOf = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
 
-/* Removing is one press, and for a few seconds one press takes it back: what was kept is put back exactly as it was. */
-const keptNow = () => ({made:lsGet(MADE_KEY, []), books:lsGet(BOOK_KEY, [])});
-function offerUndo(text, snap, play){
-  state.undo = {text, snap, play};
+/* Removing is one press, and for a few seconds one press takes it back. Only what was removed is put back (the play where it
+   was in the list; the playbook with the plays that were in it), so nothing done in between is lost. */
+function offerUndo(text, redo, play){
+  state.undo = {text, redo, play};
   clearTimeout(offerUndo.t); offerUndo.t = setTimeout(() => { state.undo = null; document.querySelectorAll(".undo-row").forEach(e => e.remove()); }, 10000);
 }
 function undoRow(){
@@ -583,7 +585,7 @@ function undoRow(){
   const row = elOf("div", "undo-row"); row.setAttribute("role", "status");
   row.append(elOf("span", "", u.text), mkBtn("Undo", "mk-btn sm", () => {
     clearTimeout(offerUndo.t); state.undo = null;
-    lsSet(BOOK_KEY, u.snap.books); lsSet(MADE_KEY, u.snap.made);
+    mkSaveNow(); u.redo();
     /* a play that was taken off the board goes back on it */
     const m = u.play && state.screen === "board" ? madeAll().find(x => x.id === u.play && x.sport === state.sport) : null;
     if (m) openMade(m); else if (state.screen === "books") renderBooks(); else renderLib();
@@ -601,19 +603,30 @@ function afterRemove(sportKey, at){
   if (first) loadLesson(first, true); else { renderCrumbs(); renderLib(); }
 }
 function removePlay(m){
-  const snap = keptNow(), on = !!(Maker.it && Maker.kept && Maker.it.id === m.id), at = bookPlays(m.sport, bookOf(m)).findIndex(x => x.id === m.id);
-  if (on) { clearTimeout(Maker.saveT); Maker.dirty = false; }
+  const on = !!(Maker.it && Maker.kept && Maker.it.id === m.id), at = bookPlays(m.sport, bookOf(m)).findIndex(x => x.id === m.id);
+  if (on) mkSaveNow();
+  const was = madeAll(), i = was.findIndex(x => x.id === m.id), kept = was[i] || m;
   removeMade(m.id);
-  offerUndo(`Removed “${m.title || "Untitled play"}”.`, snap, m.id);
+  offerUndo(`Removed “${m.title || "Untitled play"}”.`, () => {
+    const all = madeAll(); if (all.some(x => x.id === kept.id)) return;
+    all.splice(clamp(i < 0 ? all.length : i, 0, all.length), 0, kept); lsSet(MADE_KEY, all);
+  }, m.id);
   if (state.screen === "books") renderBooks();
   else if (on) afterRemove(m.sport, at); else renderLib();
 }
 function removeBookNow(sportKey, b){
-  const snap = keptNow(), n = bookPlays(sportKey, b.id).length;
-  mkSaveNow(); removeBook(sportKey, b.id);
+  mkSaveNow();
+  const was = booksKept(), i = was.findIndex(x => x.sport === sportKey && x.id === b.id), ids = bookPlays(sportKey, b.id).map(x => x.id), n = ids.length;
+  removeBook(sportKey, b.id);
   if (Maker.it && Maker.kept && Maker.it.sport === sportKey && Maker.it.book === b.id) Maker.it.book = "";
   if (state.book[sportKey] === b.id) state.book[sportKey] = "";
-  offerUndo(`Removed “${b.name}”.${n ? ` Its ${n === 1 ? "play" : n + " plays"} moved to “${bookTitle(sportKey, "")}”.` : ""}`, snap, null);
+  offerUndo(`Removed “${b.name}”.${n ? ` Its ${n === 1 ? "play" : n + " plays"} moved to “${bookTitle(sportKey, "")}”.` : ""}`, () => {
+    const all = booksKept();
+    if (!all.some(x => x.sport === sportKey && x.id === b.id)) { all.splice(clamp(i < 0 ? all.length : i, 0, all.length), 0, {id:b.id, sport:sportKey, name:b.name}); lsSet(BOOK_KEY, all); }
+    /* its plays go back into it, unless they were moved on since */
+    lsSet(MADE_KEY, madeAll().map(x => ids.includes(x.id) && x.sport === sportKey && !x.book ? {...x, book:b.id} : x));
+    if (Maker.it && Maker.kept && ids.includes(Maker.it.id) && !Maker.it.book) Maker.it.book = b.id;
+  }, null);
   if (state.screen === "books") renderBooks(); else renderLib();
 }
 /* A playbook's name. Double-click it (or press F2 on it, or the Rename playbook button) and it becomes a box to type in:
@@ -647,7 +660,7 @@ function renameBook(sportKey, b, nameEl){
   box.focus(); box.select();
 }
 function newBook(sportKey){
-  askName({mode:"book", title:`New ${SPORT[sportKey].name.toLowerCase()} playbook`, sub:"A playbook is a set of your plays for one sport, kept in this browser. Export it as one file to share it.", label:"The playbook's name", hint:"Red zone, Corner kicks, Under-12s…", go:"Make it",
+  askName({mode:"book", title:`New ${SPORT[sportKey].name.toLowerCase()} playbook`, sub:"A playbook is a set of your plays for one sport, kept in this browser. Export it as one file to share it.", label:"The playbook's name", hint:"Name this playbook", go:"Make it",
     check:name => booksFor(sportKey).some(x => x.name.toLowerCase() === name.toLowerCase()) ? `There is already a playbook called “${name}”.` : "",
     done:name => { const id = saveBook(sportKey, null, name); if (id == null) { mkNote("No room for another playbook"); return; } state.book[sportKey] = id; if (state.screen === "books") renderBooks(); else setLib("mine"); }});
 }
@@ -676,7 +689,13 @@ function mkList(sp, list){
     const name = bookNameEl(sp.key, b, "b");
     head.append(tog, name, elOf("small", "", made.length === 1 ? "1 play" : `${made.length} plays`));
     /* the whole line opens the playbook; a double-click on the name renames it */
-    head.addEventListener("click", e => { if (open || e.target.closest("input")) return; state.book[sp.key] = b.id; renderLib(); const again = $(`#mineList .bk[data-book="${b.id}"] .bk-tog`); if (again) again.focus({preventScroll:true}); });
+    /* (a click on the name waits a moment before it opens the playbook, so a double-click still lands on the name and renames it) */
+    head.addEventListener("click", e => {
+      if (open || e.target.closest("input")) return;
+      const go = () => { state.book[sp.key] = b.id; renderLib(); const again = $(`#mineList .bk[data-book="${b.id}"] .bk-tog`); if (again) again.focus({preventScroll:true}); };
+      clearTimeout(head.t);
+      if (!e.target.closest(".bk-name")) go(); else if (e.detail < 2) head.t = setTimeout(go, 260);
+    });
     tog.addEventListener("keydown", e => { if (e.key === "F2") { e.preventDefault(); renameBook(sp.key, b, name); } });
     sec.appendChild(head);
     if (open) {

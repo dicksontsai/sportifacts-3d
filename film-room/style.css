@@ -372,6 +372,7 @@ input.bk-edit{flex:1 1 120px;min-width:0;font:600 15.5px/1.25 var(--f-display)!i
 .io input[type=file]{font-size:14px;max-width:100%;color:var(--muted)}
 .io input[type=file]::file-selector-button{font:600 14px/1.2 var(--f-body);color:var(--ink);background:var(--card);border:1px solid var(--hair-2);border-radius:999px;min-height:40px;padding:7px 15px;margin-right:12px;cursor:pointer}
 .io-msg{margin:0;font-weight:600;font-size:14px;color:var(--click)}
+.io-msg.bad{color:var(--bad)}
 /* what to do with the text in the box, as numbered steps, each with the control it needs beside its words */
 .io-steps{margin:0;padding-left:1.5em;display:flex;flex-direction:column;gap:6px;font-size:15px}
 .io-steps li::marker{font-weight:700;color:var(--click)}
@@ -485,7 +486,7 @@ input.bk-edit{flex:1 1 120px;min-width:0;font:600 15.5px/1.25 var(--f-display)!i
 /* a small laptop: on a board the back button stands in for the wordmark, so the top bar keeps its one line */
 @media (max-width:1179px){
   .on-board .brand b{display:none}
-  .on-board .brand{margin-right:-2px}
+  .on-board .brand{margin-right:-6px;min-width:40px;justify-content:center}
 }
 /* a short laptop window: tighter above the board, so the play and its timeline fit */
 @media (min-width:1000px) and (max-height:760px){
@@ -533,6 +534,9 @@ input.bk-edit{flex:1 1 120px;min-width:0;font:600 15.5px/1.25 var(--f-display)!i
   .ribbon{gap:10px}
   .brand b{font-size:clamp(17px,5vw,21px)}
   .on-books .brand b{display:none}
+  .on-books .brand{min-width:40px;justify-content:center}
+  input.bk-edit{font-size:16px!important;min-height:40px}
+  .pill-sel select,.made-move .pill-sel select{font-size:16px;min-height:40px}
   .here{font-size:17px}
   .ribbon-link{padding:10px 13px}
   .editbar{padding:6px 8px 6px 12px;gap:8px;min-height:0}
@@ -590,4 +594,14 @@ input.bk-edit{flex:1 1 120px;min-width:0;font:600 15.5px/1.25 var(--f-display)!i
   .sport{transition:none}
   .art .thumb{animation:none}
   .bk-chev{transition:none}
+}
+
+/* with the list hidden the board takes the room: it grows down as well as across */
+@media (min-width:1000px){
+  #work.nolib .board svg{max-height:max(360px,calc(100vh - 330px))}
+  #work.nolib .film:has(.editbar:not([hidden])) .board svg{max-height:max(360px,calc(100vh - 376px))}
+  .screen:has(.tip:not([hidden])) #work.nolib .board svg{max-height:max(360px,calc(100vh - 442px))}
+}
+@media (max-width:379px){
+  .ribbon-link{padding:10px 9px;font-size:14px}
 }

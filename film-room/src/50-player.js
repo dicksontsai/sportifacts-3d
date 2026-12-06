@@ -228,7 +228,7 @@ function fieldLegend(){
   const light = F.surface === "light";
   const A = light ? "#16233D" : "#F5F2E7", Bc = light ? "#FFF6EA" : "#FF8A4C";
   const sw = inner => `<svg viewBox="0 0 22 12" aria-hidden="true">${inner}</svg>`;
-  const items = [[sw(`<circle cx="11" cy="6" r="5" fill="${A}" stroke="#000" stroke-opacity=".4"/>`), nm.a],[sw(`<path d="M11 0.5L16.5 6 11 11.5 5.5 6z" fill="${Bc}" stroke="#C2410C" stroke-opacity=".7"/>`), nm.b]];
+  const items = [[sw(`<circle cx="11" cy="6" r="5" fill="${A}" stroke="#fff" stroke-opacity=".55"/>`), nm.a],[sw(`<path d="M11 0.5L16.5 6 11 11.5 5.5 6z" fill="${Bc}" stroke="#C2410C" stroke-opacity=".7"/>`), nm.b]];
   if (B.players.some(p => p.team === "ref")) items.push([sw(`<rect x="6" y="1" width="10" height="10" rx="2" fill="#fff"/><path d="M7.5 1v10M14.5 1v10" stroke="#111" stroke-width="2.5"/>`), nm.ref]);
   if (F.pool) {
     items.push([sw(`<path d="M1 6H17" stroke="#E9EFE9" stroke-width="1.6"/><path d="M15 2.5L21 6 15 9.5z" fill="#E9EFE9"/>`), "swimming"]);
@@ -347,6 +347,7 @@ function paintSwipe(){
   }
   paintSwipe.armAt = Date.now() + 400;   // ignore the scroll our own centering causes
   tip.classList.remove("gone"); boardEl.classList.remove("swiped");
+  clearTimeout(paintSwipe.t); paintSwipe.t = setTimeout(() => tip.classList.add("gone"), 2600);   // it sits over players, so it steps aside
   tip.hidden = !more; boardEl.classList.toggle("more", more);
   if (more) tip.style.top = (boardEl.offsetTop + boardEl.offsetHeight - 38) + "px";
   if (more) requestAnimationFrame(() => tip.classList.remove("gone"));
