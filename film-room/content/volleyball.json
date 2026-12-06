@@ -1,0 +1,3620 @@
+{
+ "sport": "volleyball",
+ "levels": [
+  "Youth club",
+  "High school",
+  "College",
+  "International"
+ ],
+ "tabs": [
+  {
+   "key": "receive",
+   "title": "Serve receive"
+  },
+  {
+   "key": "attack",
+   "title": "Attack"
+  },
+  {
+   "key": "defense",
+   "title": "Defense"
+  }
+ ],
+ "topics": {
+  "receive": [
+   {
+    "id": "yc_w_receive",
+    "title": "W serve receive",
+    "desc": "Five passers in a W cover the whole court.",
+    "levels": [
+     0
+    ],
+    "lesson": {
+     "board": {
+      "title": "The W receive",
+      "players": [
+       {
+        "id": "OH",
+        "x": 1.5,
+        "y": 5,
+        "label": "OH"
+       },
+       {
+        "id": "MB",
+        "x": 4.5,
+        "y": 5.2,
+        "label": "MB"
+       },
+       {
+        "id": "S",
+        "x": 6.6,
+        "y": 8.3,
+        "label": "S"
+       },
+       {
+        "id": "OH2",
+        "x": 3,
+        "y": 2.2,
+        "label": "OH"
+       },
+       {
+        "id": "L",
+        "x": 6,
+        "y": 2.2,
+        "label": "L"
+       },
+       {
+        "id": "DS",
+        "x": 7.6,
+        "y": 5,
+        "label": "DS"
+       },
+       {
+        "id": "bS",
+        "x": 4.5,
+        "y": 18.7,
+        "label": "S",
+        "team": "b"
+       }
+      ],
+      "ball": {
+       "holder": "bS"
+      },
+      "focus": [
+       "OH",
+       "MB"
+      ],
+      "view": [
+       -1,
+       19
+      ],
+      "zones": [
+       {
+        "shape": "ellipse",
+        "x": 3,
+        "y": 5.4,
+        "w": 1.6,
+        "h": 1.4,
+        "label": "Seam",
+        "team": "a",
+        "step": 1,
+        "until": 1
+       }
+      ],
+      "steps": [
+       {
+        "caption": "The serve floats toward the gap between two front passers.",
+        "moves": [
+         {
+          "id": "OH",
+          "path": [
+           [
+            2.3,
+            5.2
+           ]
+          ],
+          "kind": "run",
+          "delay": 0.5
+         },
+         {
+          "id": "MB",
+          "path": [
+           [
+            3.7,
+            5.3
+           ]
+          ],
+          "kind": "run",
+          "delay": 0.5
+         }
+        ],
+        "ball": {
+         "x": 3,
+         "y": 5.5,
+         "at": 0.85
+        },
+        "dur": 2.2
+       },
+       {
+        "caption": "One calls it and passes to the setter; the other backs out of the way.",
+        "moves": [
+         {
+          "id": "MB",
+          "path": [
+           [
+            3.3,
+            5.4
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "OH",
+          "path": [
+           [
+            0.7,
+            6
+           ]
+          ],
+          "kind": "run",
+          "delay": 0.2
+         }
+        ],
+        "ball": {
+         "to": "S",
+         "at": 0.4
+        }
+       },
+       {
+        "caption": "High set to the left. The passer who backed out now attacks.",
+        "moves": [
+         {
+          "id": "OH",
+          "path": [
+           [
+            1.4,
+            8.2
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "ball": {
+         "to": "OH",
+         "at": 0.35
+        },
+        "dur": 1.8
+       }
+      ]
+     }
+    }
+   },
+   {
+    "id": "hs_three_passers",
+    "title": "Three-passer receive",
+    "desc": "The libero and two outside hitters take every serve.",
+    "levels": [
+     1
+    ],
+    "lesson": {
+     "board": {
+      "title": "Three passers, three hiding",
+      "b": "base_defense",
+      "players": [
+       {
+        "id": "OPP",
+        "x": 0.8,
+        "y": 8.4,
+        "label": "OPP"
+       },
+       {
+        "id": "MB",
+        "x": 1.8,
+        "y": 8.4,
+        "label": "MB"
+       },
+       {
+        "id": "OH",
+        "x": 2.8,
+        "y": 4.8,
+        "label": "OH"
+       },
+       {
+        "id": "OH2",
+        "x": 4.2,
+        "y": 3.4,
+        "label": "OH"
+       },
+       {
+        "id": "L",
+        "x": 6.6,
+        "y": 3.4,
+        "label": "L"
+       },
+       {
+        "id": "S",
+        "x": 8.4,
+        "y": 2.6,
+        "label": "S"
+       },
+       {
+        "id": "bS",
+        "x": 1.6,
+        "y": 18.7
+       }
+      ],
+      "ball": {
+       "holder": "bS"
+      },
+      "focus": [
+       "L",
+       "OH",
+       "OH2"
+      ],
+      "view": [
+       -1,
+       19
+      ],
+      "steps": [
+       {
+        "caption": "The serve comes in. Three passers; the other three are out of the way.",
+        "moves": [
+         {
+          "id": "bS",
+          "path": [
+           [
+            1.6,
+            15.2
+           ]
+          ],
+          "kind": "run",
+          "delay": 0.4
+         },
+         {
+          "id": "OH2",
+          "path": [
+           [
+            4.6,
+            3.6
+           ]
+          ],
+          "kind": "run",
+          "delay": 0.5
+         },
+         {
+          "id": "S",
+          "path": [
+           [
+            7.6,
+            5.2
+           ]
+          ],
+          "kind": "run",
+          "delay": 0.6
+         }
+        ],
+        "ball": {
+         "to": "OH2",
+         "at": 0.85
+        },
+        "dur": 2.2
+       },
+       {
+        "caption": "Pass up. The setter reaches the net; the opposite runs to the right side.",
+        "moves": [
+         {
+          "id": "S",
+          "path": [
+           [
+            6,
+            8.3
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "OPP",
+          "path": [
+           [
+            3,
+            7.6
+           ],
+           [
+            7.8,
+            7
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "OH",
+          "path": [
+           [
+            0.8,
+            6
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "MB",
+          "path": [
+           [
+            4.5,
+            6.6
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "ball": {
+         "to": "S",
+         "at": 0.45
+        },
+        "dur": 2.2
+       },
+       {
+        "caption": "Three hitters ready. The set goes to the outside.",
+        "moves": [
+         {
+          "id": "OH",
+          "path": [
+           [
+            1.4,
+            8.2
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "MB",
+          "path": [
+           [
+            5.1,
+            8.4
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "OPP",
+          "path": [
+           [
+            7.8,
+            8.2
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "bOPP",
+          "path": [
+           [
+            1.6,
+            9.6
+           ]
+          ],
+          "kind": "block"
+         },
+         {
+          "id": "bMB",
+          "path": [
+           [
+            2.6,
+            9.6
+           ]
+          ],
+          "kind": "block",
+          "delay": 0.3
+         }
+        ],
+        "ball": {
+         "to": "OH",
+         "at": 0.45
+        },
+        "dur": 1.8
+       }
+      ]
+     }
+    }
+   },
+   {
+    "id": "yc_42",
+    "title": "4-2 system",
+    "desc": "Two setters; whichever is in the front row sets.",
+    "levels": [
+     0
+    ],
+    "lesson": {
+     "board": {
+      "title": "4-2: setter already at the net",
+      "b": "base_defense",
+      "players": [
+       {
+        "id": "OH",
+        "x": 1.6,
+        "y": 5,
+        "label": "OH"
+       },
+       {
+        "id": "S",
+        "x": 4.5,
+        "y": 8.3,
+        "label": "S"
+       },
+       {
+        "id": "RS",
+        "x": 7.6,
+        "y": 7.6,
+        "label": "RS"
+       },
+       {
+        "id": "OH2",
+        "x": 2,
+        "y": 3,
+        "label": "OH"
+       },
+       {
+        "id": "S2",
+        "x": 4.5,
+        "y": 3.2,
+        "label": "S2"
+       },
+       {
+        "id": "L",
+        "x": 7.2,
+        "y": 3.4,
+        "label": "L"
+       },
+       {
+        "id": "bS",
+        "x": 7.4,
+        "y": 18.7
+       }
+      ],
+      "ball": {
+       "holder": "bS"
+      },
+      "focus": [
+       "S",
+       "S2"
+      ],
+      "view": [
+       -1,
+       19
+      ],
+      "steps": [
+       {
+        "caption": "The serve goes to the back-row setter, who passes like any other player.",
+        "moves": [
+         {
+          "id": "bS",
+          "path": [
+           [
+            7.4,
+            15.2
+           ]
+          ],
+          "kind": "run",
+          "delay": 0.4
+         },
+         {
+          "id": "S2",
+          "path": [
+           [
+            4,
+            3.6
+           ]
+          ],
+          "kind": "run",
+          "delay": 0.4
+         }
+        ],
+        "ball": {
+         "to": "S2",
+         "at": 0.85
+        },
+        "dur": 2.2
+       },
+       {
+        "caption": "The pass goes straight to the front-row setter, already at the net.",
+        "moves": [
+         {
+          "id": "OH",
+          "path": [
+           [
+            0.7,
+            6
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "RS",
+          "path": [
+           [
+            8.4,
+            6.4
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "ball": {
+         "to": "S",
+         "at": 0.4
+        }
+       },
+       {
+        "caption": "Two options only. High set to the left; two far blockers are waiting.",
+        "moves": [
+         {
+          "id": "OH",
+          "path": [
+           [
+            1.4,
+            8.2
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "bOPP",
+          "path": [
+           [
+            1.6,
+            9.6
+           ]
+          ],
+          "kind": "block"
+         },
+         {
+          "id": "bMB",
+          "path": [
+           [
+            2.5,
+            9.6
+           ]
+          ],
+          "kind": "block",
+          "delay": 0.2
+         }
+        ],
+        "ball": {
+         "to": "OH",
+         "at": 0.35
+        },
+        "dur": 1.8
+       }
+      ]
+     }
+    }
+   },
+   {
+    "id": "yc_62",
+    "title": "6-2 system",
+    "desc": "Two setters; the back-row one sets, so three hitters stay in front.",
+    "levels": [
+     0
+    ],
+    "lesson": {
+     "board": {
+      "title": "6-2: setter in from the back",
+      "b": "base_defense",
+      "players": [
+       {
+        "id": "S2",
+        "x": 0.8,
+        "y": 8.4,
+        "label": "S2"
+       },
+       {
+        "id": "MB",
+        "x": 1.8,
+        "y": 8.4,
+        "label": "MB"
+       },
+       {
+        "id": "OH",
+        "x": 2.8,
+        "y": 4.8,
+        "label": "OH"
+       },
+       {
+        "id": "OH2",
+        "x": 4,
+        "y": 3.4,
+        "label": "OH"
+       },
+       {
+        "id": "L",
+        "x": 6.6,
+        "y": 3.4,
+        "label": "L"
+       },
+       {
+        "id": "S",
+        "x": 8.4,
+        "y": 2.6,
+        "label": "S"
+       },
+       {
+        "id": "bS",
+        "x": 1.6,
+        "y": 18.7
+       }
+      ],
+      "ball": {
+       "holder": "bS"
+      },
+      "focus": [
+       "S",
+       "S2"
+      ],
+      "view": [
+       -1,
+       19
+      ],
+      "steps": [
+       {
+        "caption": "Serve hit: the back-row setter sprints from the corner to the net.",
+        "moves": [
+         {
+          "id": "bS",
+          "path": [
+           [
+            1.6,
+            15.2
+           ]
+          ],
+          "kind": "run",
+          "delay": 0.4
+         },
+         {
+          "id": "S",
+          "path": [
+           [
+            6,
+            8.3
+           ]
+          ],
+          "kind": "run",
+          "delay": 0.35
+         },
+         {
+          "id": "S2",
+          "path": [
+           [
+            3,
+            7.4
+           ],
+           [
+            7.6,
+            6.8
+           ]
+          ],
+          "kind": "run",
+          "delay": 0.35
+         }
+        ],
+        "ball": {
+         "to": "L",
+         "at": 0.85
+        },
+        "dur": 2.4
+       },
+       {
+        "caption": "Pass to the setter. Three hitters get ready: left, middle and right.",
+        "moves": [
+         {
+          "id": "OH",
+          "path": [
+           [
+            0.8,
+            6
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "MB",
+          "path": [
+           [
+            4.6,
+            6.6
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "ball": {
+         "to": "S",
+         "at": 0.4
+        }
+       },
+       {
+        "caption": "The set goes right, to the other setter playing hitter.",
+        "moves": [
+         {
+          "id": "S2",
+          "path": [
+           [
+            7.8,
+            8.3
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "MB",
+          "path": [
+           [
+            5.2,
+            8.4
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "OH",
+          "path": [
+           [
+            1.4,
+            8
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "bMB",
+          "path": [
+           [
+            5,
+            9.6
+           ]
+          ],
+          "kind": "block"
+         }
+        ],
+        "ball": {
+         "to": "S2",
+         "at": 0.4
+        },
+        "dur": 1.8
+       }
+      ]
+     }
+    }
+   }
+  ],
+  "attack": [
+   {
+    "id": "yc_high_outside",
+    "title": "High outside set",
+    "desc": "Pass, then a high set to the left side.",
+    "levels": [
+     0
+    ],
+    "lesson": {
+     "board": {
+      "title": "The high ball outside",
+      "b": "base_defense",
+      "players": [
+       {
+        "id": "OH",
+        "x": 1.6,
+        "y": 5,
+        "label": "OH"
+       },
+       {
+        "id": "MB",
+        "x": 4.5,
+        "y": 5.2,
+        "label": "MB"
+       },
+       {
+        "id": "S",
+        "x": 6.6,
+        "y": 8.3,
+        "label": "S"
+       },
+       {
+        "id": "OH2",
+        "x": 3,
+        "y": 2.2,
+        "label": "OH"
+       },
+       {
+        "id": "L",
+        "x": 6,
+        "y": 2.2,
+        "label": "L"
+       },
+       {
+        "id": "DS",
+        "x": 7.6,
+        "y": 5,
+        "label": "DS"
+       }
+      ],
+      "ball": {
+       "holder": "L"
+      },
+      "focus": [
+       "OH"
+      ],
+      "view": [
+       -1,
+       16
+      ],
+      "steps": [
+       {
+        "caption": "The pass goes up to the setter at the net. The outside backs out wide.",
+        "moves": [
+         {
+          "id": "OH",
+          "path": [
+           [
+            -0.2,
+            5.6
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "MB",
+          "path": [
+           [
+            4.6,
+            6.4
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "ball": {
+         "to": "S",
+         "at": 0.5
+        },
+        "dur": 2
+       },
+       {
+        "caption": "High set to the left. The hitter starts the approach as it goes up.",
+        "moves": [
+         {
+          "id": "OH",
+          "path": [
+           [
+            0.6,
+            6.8
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "bOPP",
+          "path": [
+           [
+            1.6,
+            9.6
+           ]
+          ],
+          "kind": "block",
+          "delay": 0.3
+         }
+        ],
+        "ball": {
+         "to": "OH",
+         "at": 0.6
+        },
+        "dur": 2.4
+       },
+       {
+        "caption": "Jump and swing past the single block, cross-court.",
+        "moves": [
+         {
+          "id": "OH",
+          "path": [
+           [
+            1.4,
+            8.2
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "bL",
+          "path": [
+           [
+            4.2,
+            15
+           ]
+          ],
+          "kind": "run",
+          "delay": 0.2
+         }
+        ],
+        "ball": {
+         "x": 5,
+         "y": 14.2,
+         "at": 0.4
+        },
+        "dur": 1.6
+       }
+      ]
+     }
+    }
+   },
+   {
+    "id": "hs_quick",
+    "title": "Quick set",
+    "desc": "A fast, low set to the middle hitter.",
+    "levels": [
+     1
+    ],
+    "lesson": {
+     "board": {
+      "title": "Quick set as a decoy",
+      "a": "serve_receive",
+      "b": "base_defense",
+      "players": [
+       {
+        "id": "OH",
+        "x": 1.6,
+        "y": 4.8
+       },
+       {
+        "id": "OH2",
+        "x": 3.7,
+        "y": 3.6
+       },
+       {
+        "id": "L",
+        "x": 6,
+        "y": 4
+       },
+       {
+        "id": "MB",
+        "x": 4.5,
+        "y": 8.2
+       },
+       {
+        "id": "OPP",
+        "x": 8.2,
+        "y": 7.6
+       },
+       {
+        "id": "S",
+        "x": 7.9,
+        "y": 2.9
+       }
+      ],
+      "ball": {
+       "holder": "L"
+      },
+      "focus": [
+       "MB",
+       "bMB"
+      ],
+      "view": [
+       0,
+       14
+      ],
+      "steps": [
+       {
+        "caption": "The pass goes up. The middle is already approaching before the setter touches it.",
+        "moves": [
+         {
+          "id": "S",
+          "path": [
+           [
+            6,
+            8.3
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "MB",
+          "path": [
+           [
+            5.1,
+            6.6
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "OH",
+          "path": [
+           [
+            0.9,
+            5.6
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "ball": {
+         "to": "S",
+         "at": 0.45
+        },
+        "dur": 2
+       },
+       {
+        "caption": "He's in the air; the far middle has to jump with him or give up an easy kill.",
+        "moves": [
+         {
+          "id": "MB",
+          "path": [
+           [
+            5.4,
+            8.4
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "bMB",
+          "path": [
+           [
+            5.3,
+            9.6
+           ]
+          ],
+          "kind": "block",
+          "delay": 0.1
+         },
+         {
+          "id": "OH",
+          "path": [
+           [
+            1.3,
+            7.3
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "dur": 1.4
+       },
+       {
+        "caption": "The setter goes outside instead. One blocker against the outside hitter.",
+        "moves": [
+         {
+          "id": "OH",
+          "path": [
+           [
+            1.6,
+            8.1
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "bOPP",
+          "path": [
+           [
+            1.7,
+            9.6
+           ]
+          ],
+          "kind": "block"
+         },
+         {
+          "id": "bMB",
+          "path": [
+           [
+            3.5,
+            9.6
+           ]
+          ],
+          "kind": "block",
+          "delay": 0.35
+         }
+        ],
+        "ball": {
+         "to": "OH",
+         "at": 0.15
+        },
+        "dur": 1.8
+       }
+      ]
+     }
+    }
+   },
+   {
+    "id": "s_slide",
+    "title": "Slide",
+    "desc": "The middle runs behind the setter and takes off from one foot.",
+    "levels": [
+     2
+    ],
+    "lesson": {
+     "board": {
+      "title": "The slide",
+      "a": "serve_receive",
+      "b": "base_defense",
+      "players": [
+       {
+        "id": "OH",
+        "x": 1.6,
+        "y": 4.8
+       },
+       {
+        "id": "OH2",
+        "x": 3.7,
+        "y": 3.6
+       },
+       {
+        "id": "L",
+        "x": 6,
+        "y": 4
+       },
+       {
+        "id": "MB",
+        "x": 4.5,
+        "y": 8.2
+       },
+       {
+        "id": "OPP",
+        "x": 8.2,
+        "y": 7.6
+       },
+       {
+        "id": "S",
+        "x": 7.9,
+        "y": 2.9
+       }
+      ],
+      "ball": {
+       "holder": "L"
+      },
+      "focus": [
+       "MB",
+       "bMB"
+      ],
+      "view": [
+       0,
+       15
+      ],
+      "steps": [
+       {
+        "caption": "Pass up. The middle starts running behind the setter toward the right side.",
+        "moves": [
+         {
+          "id": "S",
+          "path": [
+           [
+            6,
+            8.3
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "MB",
+          "path": [
+           [
+            5.4,
+            6.6
+           ],
+           [
+            6.9,
+            7.2
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "ball": {
+         "to": "S",
+         "at": 0.45
+        },
+        "dur": 2
+       },
+       {
+        "caption": "One-foot takeoff near the sideline; the far middle chases along the net.",
+        "moves": [
+         {
+          "id": "MB",
+          "path": [
+           [
+            7.9,
+            8.4
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "bMB",
+          "path": [
+           [
+            6.4,
+            9.6
+           ]
+          ],
+          "kind": "block",
+          "delay": 0.2
+         },
+         {
+          "id": "bOH",
+          "path": [
+           [
+            7.6,
+            9.6
+           ]
+          ],
+          "kind": "block",
+          "delay": 0.3
+         }
+        ],
+        "ball": {
+         "to": "MB",
+         "at": 0.45
+        },
+        "dur": 1.8
+       },
+       {
+        "caption": "The block is late and split. She hits into the open middle of the court.",
+        "moves": [
+         {
+          "id": "bL",
+          "path": [
+           [
+            4.8,
+            14.6
+           ]
+          ],
+          "kind": "run",
+          "delay": 0.2
+         }
+        ],
+        "ball": {
+         "x": 4,
+         "y": 13.4,
+         "at": 0.2
+        },
+        "dur": 1.6
+       }
+      ]
+     }
+    }
+   },
+   {
+    "id": "col_pipe",
+    "title": "Pipe",
+    "desc": "A back-row attack through the middle from behind the 3 m line.",
+    "levels": [
+     2
+    ],
+    "lesson": {
+     "board": {
+      "title": "The pipe",
+      "a": "serve_receive",
+      "b": "base_defense",
+      "players": [
+       {
+        "id": "OH",
+        "x": 1.6,
+        "y": 4.8
+       },
+       {
+        "id": "OH2",
+        "x": 3.7,
+        "y": 3.6
+       },
+       {
+        "id": "L",
+        "x": 6,
+        "y": 4
+       },
+       {
+        "id": "MB",
+        "x": 4.5,
+        "y": 8.2
+       },
+       {
+        "id": "OPP",
+        "x": 8.2,
+        "y": 7.6
+       },
+       {
+        "id": "S",
+        "x": 7.9,
+        "y": 2.9
+       }
+      ],
+      "ball": {
+       "holder": "L"
+      },
+      "focus": [
+       "OH2",
+       "bMB"
+      ],
+      "view": [
+       0,
+       14
+      ],
+      "zones": [
+       {
+        "shape": "rect",
+        "x": 4.5,
+        "y": 6,
+        "w": 9,
+        "h": 0.25,
+        "label": "3 m line",
+        "team": "a"
+       }
+      ],
+      "steps": [
+       {
+        "caption": "Good pass. The middle runs a quick while the back-row hitter starts his approach.",
+        "moves": [
+         {
+          "id": "S",
+          "path": [
+           [
+            6,
+            8.3
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "MB",
+          "path": [
+           [
+            5,
+            6.8
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "OH2",
+          "path": [
+           [
+            4,
+            4.3
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "OH",
+          "path": [
+           [
+            0.9,
+            5.6
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "ball": {
+         "to": "S",
+         "at": 0.4
+        },
+        "dur": 2
+       },
+       {
+        "caption": "The middle jumps for the quick. The far middle blocker has to jump with him.",
+        "moves": [
+         {
+          "id": "MB",
+          "path": [
+           [
+            5.5,
+            8.4
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "bMB",
+          "path": [
+           [
+            5.3,
+            9.6
+           ]
+          ],
+          "kind": "block",
+          "delay": 0.1
+         },
+         {
+          "id": "OH2",
+          "path": [
+           [
+            4.2,
+            5.4
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "dur": 1.6
+       },
+       {
+        "caption": "Set goes behind: the back-row hitter takes off before the 3 m line and swings.",
+        "moves": [
+         {
+          "id": "OH2",
+          "path": [
+           [
+            4.3,
+            6.7
+           ]
+          ],
+          "kind": "run",
+          "delay": 0.1
+         }
+        ],
+        "ball": {
+         "to": "OH2",
+         "at": 0.25
+        },
+        "dur": 1.8
+       }
+      ]
+     }
+    }
+   },
+   {
+    "id": "s_tandem",
+    "title": "Tandem",
+    "desc": "A second hitter attacks right behind the quick.",
+    "levels": [
+     3
+    ],
+    "lesson": {
+     "board": {
+      "title": "Tandem behind the quick",
+      "a": "serve_receive",
+      "b": "base_defense",
+      "players": [
+       {
+        "id": "OH",
+        "x": 1.6,
+        "y": 4.8
+       },
+       {
+        "id": "OH2",
+        "x": 3.7,
+        "y": 3.6
+       },
+       {
+        "id": "L",
+        "x": 6,
+        "y": 4
+       },
+       {
+        "id": "MB",
+        "x": 4.5,
+        "y": 8.2
+       },
+       {
+        "id": "OPP",
+        "x": 8.2,
+        "y": 7.6
+       },
+       {
+        "id": "S",
+        "x": 7.9,
+        "y": 2.9
+       }
+      ],
+      "ball": {
+       "holder": "L"
+      },
+      "focus": [
+       "OH",
+       "bMB"
+      ],
+      "view": [
+       0,
+       14
+      ],
+      "steps": [
+       {
+        "caption": "Perfect pass. The middle approaches for a quick; the outside runs in behind him.",
+        "moves": [
+         {
+          "id": "S",
+          "path": [
+           [
+            6,
+            8.3
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "MB",
+          "path": [
+           [
+            5.1,
+            6.8
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "OH",
+          "path": [
+           [
+            2.6,
+            6
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "ball": {
+         "to": "S",
+         "at": 0.45
+        },
+        "dur": 2
+       },
+       {
+        "caption": "The middle jumps and the far middle blocker jumps with him.",
+        "moves": [
+         {
+          "id": "MB",
+          "path": [
+           [
+            5.4,
+            8.4
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "bMB",
+          "path": [
+           [
+            5.2,
+            9.6
+           ]
+          ],
+          "kind": "block"
+         },
+         {
+          "id": "OH",
+          "path": [
+           [
+            3.9,
+            7.3
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "dur": 1.4
+       },
+       {
+        "caption": "Half a beat later the outside takes off just behind the quick. No block left.",
+        "moves": [
+         {
+          "id": "OH",
+          "path": [
+           [
+            4.3,
+            8.3
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "ball": {
+         "to": "OH",
+         "at": 0.3
+        },
+        "dur": 1.6
+       }
+      ]
+     }
+    }
+   },
+   {
+    "id": "hs_tip",
+    "title": "Tip",
+    "desc": "A soft push into the space behind the block.",
+    "levels": [
+     1
+    ],
+    "lesson": {
+     "board": {
+      "title": "The tip into the hole",
+      "b": "base_defense",
+      "players": [
+       {
+        "id": "OH",
+        "x": 0.8,
+        "y": 6.4,
+        "label": "OH"
+       },
+       {
+        "id": "MB",
+        "x": 4.6,
+        "y": 7.4,
+        "label": "MB"
+       },
+       {
+        "id": "S",
+        "x": 6,
+        "y": 8.3,
+        "label": "S"
+       },
+       {
+        "id": "OPP",
+        "x": 7.6,
+        "y": 6.8,
+        "label": "OPP"
+       },
+       {
+        "id": "OH2",
+        "x": 2.4,
+        "y": 3.6,
+        "label": "OH"
+       },
+       {
+        "id": "L",
+        "x": 4.5,
+        "y": 2.4,
+        "label": "L"
+       }
+      ],
+      "ball": {
+       "holder": "S"
+      },
+      "focus": [
+       "OH",
+       "bOH"
+      ],
+      "view": [
+       0,
+       18
+      ],
+      "zones": [
+       {
+        "shape": "ellipse",
+        "x": 3.6,
+        "y": 11.8,
+        "w": 2.6,
+        "h": 2.2,
+        "label": "Nobody here",
+        "team": "a",
+        "step": 1,
+        "until": 2
+       }
+      ],
+      "steps": [
+       {
+        "caption": "Set outside. The far defense goes deep to the lines; the off-blocker drops off.",
+        "moves": [
+         {
+          "id": "OH",
+          "path": [
+           [
+            1.4,
+            8.2
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "bOPP",
+          "path": [
+           [
+            1.6,
+            9.6
+           ]
+          ],
+          "kind": "block"
+         },
+         {
+          "id": "bMB",
+          "path": [
+           [
+            2.6,
+            9.6
+           ]
+          ],
+          "kind": "block"
+         },
+         {
+          "id": "bOH",
+          "path": [
+           [
+            6.8,
+            12.4
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "bL",
+          "path": [
+           [
+            4.2,
+            16.4
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "bS",
+          "path": [
+           [
+            1,
+            15.2
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "ball": {
+         "to": "OH",
+         "at": 0.4
+        },
+        "dur": 2
+       },
+       {
+        "caption": "Instead of swinging, the hitter tips it just over the hands.",
+        "moves": [
+         {
+          "id": "bOH",
+          "path": [
+           [
+            5.4,
+            12
+           ]
+          ],
+          "kind": "run",
+          "delay": 0.4
+         }
+        ],
+        "ball": {
+         "x": 3.4,
+         "y": 11.6,
+         "at": 0.4
+        },
+        "dur": 1.4
+       },
+       {
+        "caption": "It drops into the empty middle. Point.",
+        "moves": [
+         {
+          "id": "bOH",
+          "path": [
+           [
+            4.4,
+            11.8
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "dur": 1.2
+       }
+      ]
+     }
+    }
+   },
+   {
+    "id": "yc_coverage",
+    "title": "Hitter coverage",
+    "desc": "Teammates ring the hitter to save a blocked ball.",
+    "levels": [
+     0
+    ],
+    "lesson": {
+     "board": {
+      "title": "Coverage",
+      "a": "attack_coverage",
+      "b": "base_defense",
+      "ball": {
+       "holder": "S"
+      },
+      "focus": [
+       "L",
+       "OH"
+      ],
+      "view": [
+       0,
+       13
+      ],
+      "steps": [
+       {
+        "caption": "Set to the outside. Everyone else moves toward the hitter and gets low.",
+        "moves": [
+         {
+          "id": "MB",
+          "path": [
+           [
+            2.6,
+            6.8
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "L",
+          "path": [
+           [
+            1.6,
+            5.8
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "OPP",
+          "path": [
+           [
+            4,
+            5.6
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "OH2",
+          "path": [
+           [
+            2.8,
+            3.8
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "S",
+          "path": [
+           [
+            3.4,
+            7.6
+           ]
+          ],
+          "kind": "run",
+          "delay": 0.2
+         },
+         {
+          "id": "OH",
+          "path": [
+           [
+            1.4,
+            8.2
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "ball": {
+         "to": "OH",
+         "at": 0.3
+        },
+        "dur": 1.8
+       },
+       {
+        "caption": "The block stuffs the spike. It falls right into the ring.",
+        "moves": [
+         {
+          "id": "bOPP",
+          "path": [
+           [
+            1.6,
+            9.6
+           ]
+          ],
+          "kind": "block"
+         },
+         {
+          "id": "bMB",
+          "path": [
+           [
+            2.5,
+            9.6
+           ]
+          ],
+          "kind": "block"
+         }
+        ],
+        "ball": {
+         "x": 1.8,
+         "y": 6.4,
+         "at": 0.5
+        },
+        "dur": 1.4
+       },
+       {
+        "caption": "The libero digs it up. Another chance to attack.",
+        "moves": [
+         {
+          "id": "L",
+          "path": [
+           [
+            1.8,
+            6
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "S",
+          "path": [
+           [
+            5.4,
+            8.2
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "ball": {
+         "to": "S",
+         "at": 0.4
+        },
+        "dur": 1.8
+       }
+      ]
+     }
+    }
+   },
+   {
+    "id": "yc_free_ball",
+    "title": "Free ball",
+    "desc": "When an easy ball is coming, everyone drops back to attack it.",
+    "levels": [
+     0
+    ],
+    "lesson": {
+     "board": {
+      "title": "Free ball",
+      "b": "base_defense",
+      "players": [
+       {
+        "id": "OH",
+        "x": 1.5,
+        "y": 8.3,
+        "label": "OH"
+       },
+       {
+        "id": "MB",
+        "x": 4.5,
+        "y": 8.3,
+        "label": "MB"
+       },
+       {
+        "id": "S",
+        "x": 7.2,
+        "y": 8.3,
+        "label": "S"
+       },
+       {
+        "id": "OH2",
+        "x": 1.5,
+        "y": 3,
+        "label": "OH"
+       },
+       {
+        "id": "L",
+        "x": 4.5,
+        "y": 2.2,
+        "label": "L"
+       },
+       {
+        "id": "DS",
+        "x": 7.5,
+        "y": 3,
+        "label": "DS"
+       },
+       {
+        "id": "bL",
+        "x": 4.5,
+        "y": 14.2
+       }
+      ],
+      "ball": {
+       "holder": "bL"
+      },
+      "focus": [
+       "OH",
+       "MB"
+      ],
+      "view": [
+       -1,
+       16
+      ],
+      "notes": [
+       {
+        "x": 4.5,
+        "y": 11.6,
+        "text": "Free!",
+        "step": 1,
+        "until": 1
+       }
+      ],
+      "steps": [
+       {
+        "caption": "The far team can only bump it over. \"Free!\" Hitters drop to the 3 m line.",
+        "moves": [
+         {
+          "id": "OH",
+          "path": [
+           [
+            1.2,
+            6
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "MB",
+          "path": [
+           [
+            4.5,
+            5.8
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "L",
+          "path": [
+           [
+            4.5,
+            3.6
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "S",
+          "path": [
+           [
+            6,
+            8.3
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "ball": {
+         "to": "L",
+         "at": 0.85
+        },
+        "dur": 2.4
+       },
+       {
+        "caption": "An easy pass to the target. The hitters start their approaches.",
+        "moves": [
+         {
+          "id": "OH",
+          "path": [
+           [
+            0.6,
+            6.4
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "MB",
+          "path": [
+           [
+            4.8,
+            6.8
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "ball": {
+         "to": "S",
+         "at": 0.5
+        },
+        "dur": 1.8
+       },
+       {
+        "caption": "A full attack from a free ball. Set outside, swing.",
+        "moves": [
+         {
+          "id": "OH",
+          "path": [
+           [
+            1.4,
+            8.2
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "MB",
+          "path": [
+           [
+            5.2,
+            8.4
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "bOPP",
+          "path": [
+           [
+            1.6,
+            9.6
+           ]
+          ],
+          "kind": "block"
+         }
+        ],
+        "ball": {
+         "to": "OH",
+         "at": 0.35
+        },
+        "dur": 1.8
+       }
+      ]
+     }
+    }
+   }
+  ],
+  "defense": [
+   {
+    "id": "yc_middle_up",
+    "title": "Middle-up defense",
+    "desc": "One defender stands behind the block for tips.",
+    "levels": [
+     0
+    ],
+    "lesson": {
+     "board": {
+      "title": "Middle-up vs a tip",
+      "b": "base_defense",
+      "players": [
+       {
+        "id": "LF",
+        "x": 1.5,
+        "y": 8.3,
+        "label": "LF"
+       },
+       {
+        "id": "MF",
+        "x": 4.5,
+        "y": 8.3,
+        "label": "MF"
+       },
+       {
+        "id": "RF",
+        "x": 7.5,
+        "y": 8.3,
+        "label": "RF"
+       },
+       {
+        "id": "LB",
+        "x": 1.4,
+        "y": 3,
+        "label": "LB"
+       },
+       {
+        "id": "MU",
+        "x": 4.5,
+        "y": 2.4,
+        "label": "MU"
+       },
+       {
+        "id": "RB",
+        "x": 7.6,
+        "y": 3,
+        "label": "RB"
+       },
+       {
+        "id": "bS",
+        "x": 3,
+        "y": 9.9
+       },
+       {
+        "id": "bOH",
+        "x": 8,
+        "y": 11.4
+       }
+      ],
+      "ball": {
+       "holder": "bS"
+      },
+      "focus": [
+       "MU"
+      ],
+      "view": [
+       0,
+       13
+      ],
+      "steps": [
+       {
+        "caption": "Set to the far outside. Two block; the back-middle player moves up behind them.",
+        "moves": [
+         {
+          "id": "MF",
+          "path": [
+           [
+            6.7,
+            8.6
+           ]
+          ],
+          "kind": "block"
+         },
+         {
+          "id": "RF",
+          "path": [
+           [
+            7.6,
+            8.6
+           ]
+          ],
+          "kind": "block"
+         },
+         {
+          "id": "LF",
+          "path": [
+           [
+            1.6,
+            6.2
+           ]
+          ],
+          "kind": "drop"
+         },
+         {
+          "id": "MU",
+          "path": [
+           [
+            5.8,
+            5.8
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "bOH",
+          "path": [
+           [
+            7.6,
+            9.9
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "ball": {
+         "to": "bOH",
+         "at": 0.3
+        },
+        "dur": 2
+       },
+       {
+        "caption": "The hitter tips over the block. The middle-up player is right there.",
+        "moves": [
+         {
+          "id": "MU",
+          "path": [
+           [
+            5.9,
+            6.8
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "ball": {
+         "x": 6,
+         "y": 7.2,
+         "at": 0.4
+        },
+        "dur": 1.2
+       },
+       {
+        "caption": "Dug up to the net. Now the team can attack it.",
+        "moves": [
+         {
+          "id": "MF",
+          "path": [
+           [
+            5.2,
+            7.2
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "LF",
+          "path": [
+           [
+            0.8,
+            6
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "ball": {
+         "x": 5.4,
+         "y": 8,
+         "at": 0.3
+        },
+        "dur": 1.6
+       }
+      ]
+     }
+    }
+   },
+   {
+    "id": "hs_perimeter",
+    "title": "Perimeter defense",
+    "desc": "The diggers guard the edges around the block.",
+    "levels": [
+     1
+    ],
+    "lesson": {
+     "board": {
+      "title": "Perimeter defense",
+      "a": "base_rotation",
+      "b": "attack_coverage",
+      "players": [
+       {
+        "id": "OH",
+        "x": 1.8,
+        "y": 8.5
+       },
+       {
+        "id": "MB",
+        "x": 4.5,
+        "y": 8.5
+       },
+       {
+        "id": "OPP",
+        "x": 7.2,
+        "y": 8.5
+       },
+       {
+        "id": "bOH",
+        "x": 8,
+        "y": 11.2
+       }
+      ],
+      "ball": {
+       "holder": "bS"
+      },
+      "focus": [
+       "OH2"
+      ],
+      "view": [
+       -1,
+       13
+      ],
+      "zones": [
+       {
+        "shape": "ellipse",
+        "x": 6.6,
+        "y": 6.2,
+        "w": 2,
+        "h": 3.5,
+        "label": "Block shadow",
+        "team": "a",
+        "step": 2
+       }
+      ],
+      "steps": [
+       {
+        "caption": "Set to the far outside. Two blockers form; the off-blocker drops off the net.",
+        "moves": [
+         {
+          "id": "bOH",
+          "path": [
+           [
+            7.6,
+            9.9
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "MB",
+          "path": [
+           [
+            6.4,
+            8.6
+           ]
+          ],
+          "kind": "block"
+         },
+         {
+          "id": "OPP",
+          "path": [
+           [
+            7.3,
+            8.6
+           ]
+          ],
+          "kind": "block"
+         },
+         {
+          "id": "OH",
+          "path": [
+           [
+            1.8,
+            6.2
+           ]
+          ],
+          "kind": "drop"
+         },
+         {
+          "id": "S",
+          "path": [
+           [
+            8.3,
+            3.4
+           ]
+          ],
+          "kind": "drop"
+         },
+         {
+          "id": "OH2",
+          "path": [
+           [
+            1.3,
+            3.8
+           ]
+          ],
+          "kind": "drop"
+         },
+         {
+          "id": "L",
+          "path": [
+           [
+            4.8,
+            1.3
+           ]
+          ],
+          "kind": "drop"
+         }
+        ],
+        "ball": {
+         "to": "bOH",
+         "at": 0.15
+        },
+        "dur": 2.2
+       },
+       {
+        "caption": "Diggers stand outside the block's shadow. The hit goes cross-court.",
+        "moves": [
+         {
+          "id": "OH2",
+          "path": [
+           [
+            1.7,
+            4.1
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "ball": {
+         "to": "OH2",
+         "at": 0.35
+        },
+        "dur": 1.6
+       },
+       {
+        "caption": "Dug up to the target; the setter runs to the net to start the counterattack.",
+        "moves": [
+         {
+          "id": "S",
+          "path": [
+           [
+            6,
+            8
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "MB",
+          "path": [
+           [
+            5,
+            6.5
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "ball": {
+         "to": "S",
+         "at": 0.6
+        },
+        "dur": 2
+       }
+      ]
+     }
+    }
+   },
+   {
+    "id": "col_rotation_def",
+    "title": "Rotation defense",
+    "desc": "The right back moves up behind the block.",
+    "levels": [
+     2
+    ],
+    "lesson": {
+     "board": {
+      "title": "Rotation defense vs a tip",
+      "b": "base_defense",
+      "players": [
+       {
+        "id": "OH",
+        "x": 1.6,
+        "y": 8.4,
+        "label": "OH"
+       },
+       {
+        "id": "MB",
+        "x": 4.5,
+        "y": 8.4,
+        "label": "MB"
+       },
+       {
+        "id": "OPP",
+        "x": 7.4,
+        "y": 8.4,
+        "label": "OPP"
+       },
+       {
+        "id": "OH2",
+        "x": 1.4,
+        "y": 3.2,
+        "label": "OH"
+       },
+       {
+        "id": "L",
+        "x": 4.5,
+        "y": 2,
+        "label": "L"
+       },
+       {
+        "id": "S",
+        "x": 7.6,
+        "y": 3.2,
+        "label": "S"
+       },
+       {
+        "id": "bS",
+        "x": 3,
+        "y": 9.9
+       },
+       {
+        "id": "bOH",
+        "x": 8,
+        "y": 11.4
+       }
+      ],
+      "ball": {
+       "holder": "bS"
+      },
+      "focus": [
+       "S",
+       "L"
+      ],
+      "view": [
+       0,
+       13
+      ],
+      "steps": [
+       {
+        "caption": "Set outside. The back row rotates: right back up, libero to the line, left back over.",
+        "moves": [
+         {
+          "id": "MB",
+          "path": [
+           [
+            6.7,
+            8.6
+           ]
+          ],
+          "kind": "block"
+         },
+         {
+          "id": "OPP",
+          "path": [
+           [
+            7.6,
+            8.6
+           ]
+          ],
+          "kind": "block"
+         },
+         {
+          "id": "OH",
+          "path": [
+           [
+            1.6,
+            6.2
+           ]
+          ],
+          "kind": "drop"
+         },
+         {
+          "id": "S",
+          "path": [
+           [
+            6.8,
+            6
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "L",
+          "path": [
+           [
+            8.2,
+            1.8
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "OH2",
+          "path": [
+           [
+            3,
+            2.2
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "bOH",
+          "path": [
+           [
+            7.6,
+            9.9
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "ball": {
+         "to": "bOH",
+         "at": 0.3
+        },
+        "dur": 2.2
+       },
+       {
+        "caption": "The hitter tips over the block. The right back digs it.",
+        "moves": [
+         {
+          "id": "S",
+          "path": [
+           [
+            6.6,
+            6.8
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "ball": {
+         "x": 6.6,
+         "y": 7.2,
+         "at": 0.4
+        },
+        "dur": 1.2
+       },
+       {
+        "caption": "The setter dug, so the libero sets from behind the attack line.",
+        "moves": [
+         {
+          "id": "L",
+          "path": [
+           [
+            5,
+            5.2
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "OH",
+          "path": [
+           [
+            0.8,
+            6
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "ball": {
+         "to": "L",
+         "at": 0.8
+        },
+        "dur": 2
+       },
+       {
+        "caption": "Overhand set to the outside: legal, because the libero is behind the line.",
+        "moves": [
+         {
+          "id": "OH",
+          "path": [
+           [
+            1.4,
+            8.2
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "ball": {
+         "to": "OH",
+         "at": 0.4
+        },
+        "dur": 1.6
+       }
+      ]
+     }
+    }
+   },
+   {
+    "id": "hs_double_block",
+    "title": "Double block",
+    "desc": "The middle slides out to close the block with the outside blocker.",
+    "levels": [
+     1
+    ],
+    "lesson": {
+     "board": {
+      "title": "Block, then attack the quick",
+      "a": "base_rotation",
+      "b": "attack_coverage",
+      "players": [
+       {
+        "id": "OH",
+        "x": 1.8,
+        "y": 8.5
+       },
+       {
+        "id": "MB",
+        "x": 4.5,
+        "y": 8.5
+       },
+       {
+        "id": "OPP",
+        "x": 7.2,
+        "y": 8.5
+       },
+       {
+        "id": "S",
+        "x": 7.6,
+        "y": 3.2
+       },
+       {
+        "id": "bOH",
+        "x": 8,
+        "y": 11.2
+       }
+      ],
+      "ball": {
+       "holder": "bS"
+      },
+      "focus": [
+       "MB"
+      ],
+      "view": [
+       0,
+       14
+      ],
+      "steps": [
+       {
+        "caption": "The far team sets their outside. The middle slides over to close the block.",
+        "moves": [
+         {
+          "id": "bOH",
+          "path": [
+           [
+            7.6,
+            9.9
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "MB",
+          "path": [
+           [
+            6.4,
+            8.6
+           ]
+          ],
+          "kind": "block"
+         },
+         {
+          "id": "OPP",
+          "path": [
+           [
+            7.3,
+            8.6
+           ]
+          ],
+          "kind": "block"
+         }
+        ],
+        "ball": {
+         "to": "bOH",
+         "at": 0.15
+        },
+        "dur": 1.8
+       },
+       {
+        "caption": "The block softens the hit; the setter runs it down while the middle backs off.",
+        "moves": [
+         {
+          "id": "MB",
+          "path": [
+           [
+            5.4,
+            6.4
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "S",
+          "path": [
+           [
+            6,
+            8.2
+           ]
+          ],
+          "kind": "run",
+          "delay": 0.1
+         }
+        ],
+        "ball": {
+         "to": "S",
+         "at": 0.6
+        },
+        "dur": 2
+       },
+       {
+        "caption": "Quick set right into his hand. Ball down before the far block can form.",
+        "moves": [
+         {
+          "id": "MB",
+          "path": [
+           [
+            5.4,
+            8.4
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "ball": {
+         "to": "MB",
+         "at": 0.45
+        },
+        "dur": 1.6
+       }
+      ]
+     }
+    }
+   },
+   {
+    "id": "hs_commit",
+    "title": "Commit block",
+    "desc": "The middle blocker jumps with the quick.",
+    "levels": [
+     1
+    ],
+    "lesson": {
+     "board": {
+      "title": "Commit, then caught",
+      "b": "base_defense",
+      "players": [
+       {
+        "id": "OH",
+        "x": 1.6,
+        "y": 8.4,
+        "label": "OH"
+       },
+       {
+        "id": "MB",
+        "x": 4.5,
+        "y": 8.6,
+        "label": "MB"
+       },
+       {
+        "id": "OPP",
+        "x": 7.4,
+        "y": 8.4,
+        "label": "OPP"
+       },
+       {
+        "id": "OH2",
+        "x": 1.4,
+        "y": 3,
+        "label": "OH"
+       },
+       {
+        "id": "L",
+        "x": 4.5,
+        "y": 1.8,
+        "label": "L"
+       },
+       {
+        "id": "S",
+        "x": 7.6,
+        "y": 3,
+        "label": "S"
+       },
+       {
+        "id": "bS",
+        "x": 3,
+        "y": 9.9
+       },
+       {
+        "id": "bMB",
+        "x": 4.2,
+        "y": 11.4
+       },
+       {
+        "id": "bOH",
+        "x": 8.2,
+        "y": 11.6
+       }
+      ],
+      "ball": {
+       "holder": "bS"
+      },
+      "focus": [
+       "MB",
+       "bMB"
+      ],
+      "view": [
+       0,
+       14
+      ],
+      "steps": [
+       {
+        "caption": "The far middle approaches for a quick. The near middle commits and jumps with them.",
+        "moves": [
+         {
+          "id": "bMB",
+          "path": [
+           [
+            3.9,
+            9.8
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "MB",
+          "path": [
+           [
+            3.9,
+            8.6
+           ]
+          ],
+          "kind": "block",
+          "delay": 0.2
+         },
+         {
+          "id": "bOH",
+          "path": [
+           [
+            8,
+            10.4
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "dur": 1.4
+       },
+       {
+        "caption": "The setter goes outside instead. Only one blocker can get there.",
+        "moves": [
+         {
+          "id": "bOH",
+          "path": [
+           [
+            7.6,
+            9.9
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "OPP",
+          "path": [
+           [
+            7.6,
+            8.6
+           ]
+          ],
+          "kind": "block"
+         },
+         {
+          "id": "MB",
+          "path": [
+           [
+            5.6,
+            8.6
+           ]
+          ],
+          "kind": "block",
+          "delay": 0.4
+         }
+        ],
+        "ball": {
+         "to": "bOH",
+         "at": 0.3
+        },
+        "dur": 1.6
+       },
+       {
+        "caption": "One-on-one: the hitter swings past the single block, cross-court.",
+        "moves": [
+         {
+          "id": "OH2",
+          "path": [
+           [
+            2.2,
+            3.4
+           ]
+          ],
+          "kind": "run",
+          "delay": 0.2
+         }
+        ],
+        "ball": {
+         "x": 3.2,
+         "y": 3,
+         "at": 0.3
+        },
+        "dur": 1.4
+       }
+      ]
+     }
+    }
+   },
+   {
+    "id": "col_read_block",
+    "title": "Read block",
+    "desc": "The middle blocker waits for the set, then goes.",
+    "levels": [
+     2
+    ],
+    "lesson": {
+     "board": {
+      "title": "Read block: wait, then close",
+      "a": "base_rotation",
+      "b": "attack_coverage",
+      "players": [
+       {
+        "id": "OH",
+        "x": 1.8,
+        "y": 8.5
+       },
+       {
+        "id": "MB",
+        "x": 4.5,
+        "y": 8.5
+       },
+       {
+        "id": "OPP",
+        "x": 7.2,
+        "y": 8.5
+       },
+       {
+        "id": "S",
+        "x": 7.6,
+        "y": 3.2
+       },
+       {
+        "id": "OH2",
+        "x": 1.6,
+        "y": 3.4
+       },
+       {
+        "id": "L",
+        "x": 4.5,
+        "y": 1.8
+       },
+       {
+        "id": "bOH",
+        "x": 8.3,
+        "y": 12.6
+       },
+       {
+        "id": "bOPP",
+        "x": 0.9,
+        "y": 12.4
+       },
+       {
+        "id": "bMB",
+        "x": 4.9,
+        "y": 12
+       }
+      ],
+      "ball": {
+       "holder": "bS"
+      },
+      "focus": [
+       "MB",
+       "bS"
+      ],
+      "view": [
+       0,
+       14
+      ],
+      "steps": [
+       {
+        "caption": "Three far hitters approach. The near middle waits, eyes on the setter.",
+        "moves": [
+         {
+          "id": "bMB",
+          "path": [
+           [
+            4.8,
+            9.9
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "bOH",
+          "path": [
+           [
+            8,
+            11
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "bOPP",
+          "path": [
+           [
+            1.2,
+            11.2
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "dur": 1.8
+       },
+       {
+        "caption": "Set goes outside. The middle reads it off the hands and slides over to block.",
+        "moves": [
+         {
+          "id": "bOH",
+          "path": [
+           [
+            7.6,
+            9.9
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "MB",
+          "path": [
+           [
+            6.4,
+            8.6
+           ]
+          ],
+          "kind": "block",
+          "delay": 0.2
+         },
+         {
+          "id": "OPP",
+          "path": [
+           [
+            7.3,
+            8.6
+           ]
+          ],
+          "kind": "block"
+         }
+        ],
+        "ball": {
+         "to": "bOH",
+         "at": 0.15
+        },
+        "dur": 2
+       },
+       {
+        "caption": "Block closed. The hit goes cross-court, where the back row is waiting.",
+        "moves": [
+         {
+          "id": "OH2",
+          "path": [
+           [
+            2.1,
+            3.8
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "L",
+          "path": [
+           [
+            4.4,
+            2.2
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "OH",
+          "path": [
+           [
+            1.8,
+            6.6
+           ]
+          ],
+          "kind": "drop"
+         }
+        ],
+        "ball": {
+         "to": "OH2",
+         "at": 0.35
+        },
+        "dur": 1.8
+       }
+      ]
+     }
+    }
+   },
+   {
+    "id": "intl_bunch",
+    "title": "Bunch block",
+    "desc": "Three blockers start close together, then move out to the set.",
+    "levels": [
+     3
+    ],
+    "lesson": {
+     "board": {
+      "title": "Bunch to a triple",
+      "b": "base_defense",
+      "players": [
+       {
+        "id": "OH",
+        "x": 3.8,
+        "y": 8.6,
+        "label": "OH"
+       },
+       {
+        "id": "MB",
+        "x": 4.6,
+        "y": 8.6,
+        "label": "MB"
+       },
+       {
+        "id": "OPP",
+        "x": 5.4,
+        "y": 8.6,
+        "label": "OPP"
+       },
+       {
+        "id": "OH2",
+        "x": 1.4,
+        "y": 3.2,
+        "label": "OH"
+       },
+       {
+        "id": "L",
+        "x": 4.5,
+        "y": 1.6,
+        "label": "L"
+       },
+       {
+        "id": "S",
+        "x": 7.6,
+        "y": 3.2,
+        "label": "S"
+       },
+       {
+        "id": "bS",
+        "x": 3,
+        "y": 9.9
+       },
+       {
+        "id": "bOH",
+        "x": 8,
+        "y": 11.4
+       },
+       {
+        "id": "bMB",
+        "x": 4.2,
+        "y": 11.4
+       }
+      ],
+      "ball": {
+       "holder": "bS"
+      },
+      "focus": [
+       "OH",
+       "MB",
+       "OPP"
+      ],
+      "view": [
+       0,
+       14
+      ],
+      "steps": [
+       {
+        "caption": "Three blockers bunched in the middle. The far middle threatens a quick.",
+        "moves": [
+         {
+          "id": "bMB",
+          "path": [
+           [
+            4,
+            10
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "bOH",
+          "path": [
+           [
+            8,
+            10.6
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "dur": 1.2
+       },
+       {
+        "caption": "The setter goes high outside. All three blockers swing out along the net.",
+        "moves": [
+         {
+          "id": "OPP",
+          "path": [
+           [
+            7.8,
+            8.6
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "MB",
+          "path": [
+           [
+            7,
+            8.6
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "OH",
+          "path": [
+           [
+            6.2,
+            8.6
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "bOH",
+          "path": [
+           [
+            7.6,
+            9.9
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "ball": {
+         "to": "bOH",
+         "at": 0.6
+        },
+        "dur": 1.8
+       },
+       {
+        "caption": "Triple block. The hitter tries the deep corner over the top.",
+        "moves": [
+         {
+          "id": "L",
+          "path": [
+           [
+            2.2,
+            1.4
+           ]
+          ],
+          "kind": "run",
+          "delay": 0.2
+         }
+        ],
+        "ball": {
+         "x": 2,
+         "y": 1.2,
+         "at": 0.3
+        },
+        "dur": 1.4
+       }
+      ]
+     }
+    }
+   },
+   {
+    "id": "col_swing_block",
+    "title": "Swing block",
+    "desc": "Blockers run along the net and swing their arms into the jump.",
+    "levels": [
+     2
+    ],
+    "lesson": {
+     "board": {
+      "title": "The swing block",
+      "b": "base_defense",
+      "players": [
+       {
+        "id": "OH",
+        "x": 1.6,
+        "y": 8.4,
+        "label": "OH"
+       },
+       {
+        "id": "MB",
+        "x": 4.5,
+        "y": 8.6,
+        "label": "MB"
+       },
+       {
+        "id": "OPP",
+        "x": 7.6,
+        "y": 8.6,
+        "label": "OPP"
+       },
+       {
+        "id": "OH2",
+        "x": 1.4,
+        "y": 3.2,
+        "label": "OH"
+       },
+       {
+        "id": "L",
+        "x": 4.5,
+        "y": 2,
+        "label": "L"
+       },
+       {
+        "id": "S",
+        "x": 7.6,
+        "y": 3.2,
+        "label": "S"
+       },
+       {
+        "id": "bS",
+        "x": 3,
+        "y": 9.9
+       },
+       {
+        "id": "bOH",
+        "x": 8,
+        "y": 11.4
+       }
+      ],
+      "ball": {
+       "holder": "bS"
+      },
+      "focus": [
+       "MB"
+      ],
+      "view": [
+       0,
+       14
+      ],
+      "steps": [
+       {
+        "caption": "The middle reads the set to the far outside and starts running along the net.",
+        "moves": [
+         {
+          "id": "MB",
+          "path": [
+           [
+            5.6,
+            8.5
+           ]
+          ],
+          "kind": "run",
+          "delay": 0.3
+         },
+         {
+          "id": "bOH",
+          "path": [
+           [
+            7.8,
+            10.4
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "ball": {
+         "to": "bOH",
+         "at": 0.3
+        },
+        "dur": 1
+       },
+       {
+        "caption": "Two quick steps and an arm swing: the middle lands next to the outside blocker.",
+        "moves": [
+         {
+          "id": "MB",
+          "path": [
+           [
+            6.8,
+            8.6
+           ]
+          ],
+          "kind": "block"
+         },
+         {
+          "id": "bOH",
+          "path": [
+           [
+            7.6,
+            9.9
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "dur": 0.9
+       },
+       {
+        "caption": "A closed, high block. The spike comes straight back down.",
+        "moves": [
+         {
+          "id": "bS",
+          "path": [
+           [
+            4,
+            11.4
+           ]
+          ],
+          "kind": "run",
+          "delay": 0.3
+         }
+        ],
+        "ball": {
+         "x": 7.2,
+         "y": 10.6,
+         "at": 0.4
+        },
+        "dur": 1.4
+       }
+      ]
+     }
+    }
+   }
+  ]
+ }
+}

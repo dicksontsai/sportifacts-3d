@@ -1,0 +1,3191 @@
+{
+ "sport": "baseball",
+ "levels": [
+  "Youth",
+  "High school",
+  "College",
+  "Pro"
+ ],
+ "tabs": [
+  {
+   "key": "defense",
+   "title": "Defense"
+  },
+  {
+   "key": "offense",
+   "title": "Offense"
+  }
+ ],
+ "topics": {
+  "defense": [
+   {
+    "id": "hs_bunt_d",
+    "title": "Bunt defense: runner on first",
+    "desc": "Corners charge, second baseman covers first, shortstop covers second.",
+    "levels": [
+     1
+    ],
+    "lesson": {
+     "board": {
+      "title": "Sacrifice bunt coverage",
+      "a": "runner_on_first",
+      "b": "standard",
+      "view": [
+       -20,
+       160
+      ],
+      "focus": [
+       "1B",
+       "2B",
+       "C"
+      ],
+      "players": [
+       {
+        "id": "R1",
+        "x": 54,
+        "y": 74
+       },
+       {
+        "id": "1B",
+        "x": 62,
+        "y": 67
+       }
+      ],
+      "steps": [
+       {
+        "caption": "The batter squares to bunt. Both corner infielders charge.",
+        "dur": 1.8,
+        "moves": [
+         {
+          "id": "1B",
+          "path": [
+           [
+            40,
+            48
+           ]
+          ],
+          "kind": "rush",
+          "delay": 0.3
+         },
+         {
+          "id": "3B",
+          "path": [
+           [
+            -40,
+            50
+           ]
+          ],
+          "kind": "rush",
+          "delay": 0.2
+         },
+         {
+          "id": "2B",
+          "path": [
+           [
+            52,
+            100
+           ]
+          ],
+          "kind": "run",
+          "delay": 0.3
+         },
+         {
+          "id": "SS",
+          "path": [
+           [
+            -10,
+            130
+           ]
+          ],
+          "kind": "run",
+          "delay": 0.3
+         },
+         {
+          "id": "R1",
+          "path": [
+           [
+            44,
+            84
+           ]
+          ],
+          "kind": "run",
+          "delay": 0.4
+         }
+        ],
+        "ball": {
+         "x": 20,
+         "y": 32,
+         "at": 0.6
+        }
+       },
+       {
+        "caption": "1B fields the bunt. \"One!\" calls the catcher, so he throws to 2B covering first.",
+        "dur": 1.6,
+        "moves": [
+         {
+          "id": "1B",
+          "path": [
+           [
+            22,
+            34
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "2B",
+          "path": [
+           [
+            62,
+            66
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "B",
+          "path": [
+           [
+            30,
+            30
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "R1",
+          "path": [
+           [
+            20,
+            108
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "ball": {
+         "to": "1B",
+         "at": 0.15
+        }
+       },
+       {
+        "caption": "Batter out, but R1 reaches second: a runner in scoring position.",
+        "dur": 1.6,
+        "moves": [
+         {
+          "id": "B",
+          "path": [
+           [
+            54,
+            54
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "R1",
+          "path": [
+           [
+            3,
+            125
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "ball": {
+         "to": "2B",
+         "at": 0.2
+        }
+       }
+      ]
+     }
+    }
+   },
+   {
+    "id": "col_wheel",
+    "title": "Wheel play",
+    "desc": "Bunt with runners on first and second: the shortstop covers third.",
+    "levels": [
+     2
+    ],
+    "lesson": {
+     "board": {
+      "title": "The wheel vs. a bunt",
+      "a": "batter",
+      "b": "standard",
+      "view": [
+       -20,
+       150
+      ],
+      "focus": [
+       "SS",
+       "3B",
+       "R2"
+      ],
+      "players": [
+       {
+        "id": "R1",
+        "x": 54,
+        "y": 74
+       },
+       {
+        "id": "R2",
+        "label": "R2",
+        "team": "a",
+        "x": -16,
+        "y": 116
+       }
+      ],
+      "steps": [
+       {
+        "caption": "Runners on first and second. With the pitch, the infield rotates.",
+        "dur": 1.8,
+        "moves": [
+         {
+          "id": "3B",
+          "path": [
+           [
+            -36,
+            46
+           ]
+          ],
+          "kind": "rush",
+          "delay": 0.2
+         },
+         {
+          "id": "1B",
+          "path": [
+           [
+            42,
+            48
+           ]
+          ],
+          "kind": "rush",
+          "delay": 0.2
+         },
+         {
+          "id": "SS",
+          "path": [
+           [
+            -40,
+            112
+           ],
+           [
+            -58,
+            76
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "2B",
+          "path": [
+           [
+            52,
+            104
+           ],
+           [
+            60,
+            74
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "R2",
+          "path": [
+           [
+            -26,
+            106
+           ]
+          ],
+          "kind": "run",
+          "delay": 0.5
+         },
+         {
+          "id": "R1",
+          "path": [
+           [
+            44,
+            84
+           ]
+          ],
+          "kind": "run",
+          "delay": 0.5
+         }
+        ],
+        "ball": {
+         "x": -22,
+         "y": 36,
+         "at": 0.8
+        }
+       },
+       {
+        "caption": "The bunt goes toward third. 3B fields it and throws to SS at the bag.",
+        "dur": 1.4,
+        "moves": [
+         {
+          "id": "3B",
+          "path": [
+           [
+            -24,
+            38
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "SS",
+          "path": [
+           [
+            -62,
+            66
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "R2",
+          "path": [
+           [
+            -48,
+            82
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "R1",
+          "path": [
+           [
+            22,
+            106
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "B",
+          "path": [
+           [
+            18,
+            18
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "ball": {
+         "to": "3B",
+         "at": 0.15
+        }
+       },
+       {
+        "caption": "Force out at third. The lead runner is gone.",
+        "dur": 1.2,
+        "moves": [
+         {
+          "id": "R2",
+          "path": [
+           [
+            -55,
+            75
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "B",
+          "path": [
+           [
+            44,
+            44
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "ball": {
+         "to": "SS",
+         "at": 0.3
+        }
+       }
+      ]
+     }
+    }
+   },
+   {
+    "id": "hs_cut_play",
+    "title": "First and third: cut play",
+    "desc": "The catcher throws toward second; a middle infielder cuts it and throws home.",
+    "levels": [
+     1
+    ],
+    "lesson": {
+     "board": {
+      "title": "Double steal vs. the cut play",
+      "a": "runners_on_corners",
+      "b": "standard",
+      "view": [
+       -25,
+       160
+      ],
+      "focus": [
+       "C",
+       "2B",
+       "R3"
+      ],
+      "players": [
+       {
+        "id": "1B",
+        "x": 62,
+        "y": 67
+       },
+       {
+        "id": "R1",
+        "x": 54,
+        "y": 74
+       },
+       {
+        "id": "R3",
+        "x": -56,
+        "y": 54
+       }
+      ],
+      "steps": [
+       {
+        "caption": "R1 takes off for second on the pitch. R3 takes his lead off third.",
+        "dur": 1.8,
+        "moves": [
+         {
+          "id": "R1",
+          "path": [
+           [
+            38,
+            90
+           ],
+           [
+            28,
+            100
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "R3",
+          "path": [
+           [
+            -50,
+            48
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "2B",
+          "path": [
+           [
+            16,
+            120
+           ]
+          ],
+          "kind": "run",
+          "delay": 0.3
+         },
+         {
+          "id": "SS",
+          "path": [
+           [
+            -14,
+            134
+           ]
+          ],
+          "kind": "run",
+          "delay": 0.3
+         }
+        ],
+        "ball": {
+         "to": "C",
+         "at": 0.5
+        }
+       },
+       {
+        "caption": "The catcher throws toward second. R3 breaks for home.",
+        "dur": 1.4,
+        "moves": [
+         {
+          "id": "R3",
+          "path": [
+           [
+            -34,
+            32
+           ]
+          ],
+          "kind": "run",
+          "delay": 0.2
+         },
+         {
+          "id": "2B",
+          "path": [
+           [
+            8,
+            112
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "R1",
+          "path": [
+           [
+            16,
+            112
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "ball": {
+         "to": "2B",
+         "at": 0.4
+        }
+       },
+       {
+        "caption": "2B cuts it in front of the bag and fires home. Close play at the plate.",
+        "dur": 1.8,
+        "moves": [
+         {
+          "id": "R3",
+          "path": [
+           [
+            -14,
+            12
+           ],
+           [
+            -7,
+            5
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "C",
+          "path": [
+           [
+            4,
+            -3
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "R1",
+          "path": [
+           [
+            3,
+            124
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "B",
+          "path": [
+           [
+            -20,
+            -10
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "ball": {
+         "to": "C",
+         "at": 0.25
+        }
+       }
+      ]
+     }
+    }
+   },
+   {
+    "id": "hs_cutoff_right",
+    "title": "Cutoff: single to right",
+    "desc": "The shortstop lines up the throw, and the pitcher backs up third base.",
+    "levels": [
+     1
+    ],
+    "lesson": {
+     "board": {
+      "title": "Single to right, throw to third",
+      "a": "runner_on_first",
+      "b": "standard",
+      "view": [
+       -25,
+       270
+      ],
+      "focus": [
+       "SS",
+       "P",
+       "3B"
+      ],
+      "players": [
+       {
+        "id": "R1",
+        "x": 54,
+        "y": 74
+       }
+      ],
+      "steps": [
+       {
+        "caption": "Single to right. SS lines up between RF and third; the pitcher heads to back up.",
+        "dur": 2.4,
+        "moves": [
+         {
+          "id": "R1",
+          "path": [
+           [
+            36,
+            94
+           ],
+           [
+            8,
+            122
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "B",
+          "path": [
+           [
+            20,
+            20
+           ],
+           [
+            44,
+            44
+           ]
+          ],
+          "kind": "run",
+          "delay": 0.2
+         },
+         {
+          "id": "RF",
+          "path": [
+           [
+            120,
+            212
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "SS",
+          "path": [
+           [
+            -12,
+            108
+           ]
+          ],
+          "kind": "run",
+          "delay": 0.2
+         },
+         {
+          "id": "3B",
+          "path": [
+           [
+            -60,
+            70
+           ]
+          ],
+          "kind": "run",
+          "delay": 0.3
+         },
+         {
+          "id": "P",
+          "path": [
+           [
+            -40,
+            46
+           ]
+          ],
+          "kind": "run",
+          "delay": 0.3
+         },
+         {
+          "id": "2B",
+          "path": [
+           [
+            8,
+            132
+           ]
+          ],
+          "kind": "run",
+          "delay": 0.3
+         }
+        ],
+        "ball": {
+         "x": 118,
+         "y": 210,
+         "at": 0.7
+        }
+       },
+       {
+        "caption": "R1 rounds second for third. RF throws on a line through the cutoff.",
+        "dur": 2,
+        "moves": [
+         {
+          "id": "R1",
+          "path": [
+           [
+            -12,
+            120
+           ],
+           [
+            -40,
+            94
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "P",
+          "path": [
+           [
+            -92,
+            38
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "B",
+          "path": [
+           [
+            62,
+            66
+           ],
+           [
+            64,
+            70
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "ball": {
+         "to": "3B",
+         "at": 0.85
+        }
+       },
+       {
+        "caption": "SS lets it go. 3B tags R1 sliding in. Out at third.",
+        "dur": 1.2,
+        "moves": [
+         {
+          "id": "R1",
+          "path": [
+           [
+            -58,
+            72
+           ]
+          ],
+          "kind": "run"
+         }
+        ]
+       }
+      ]
+     }
+    }
+   },
+   {
+    "id": "col_relay",
+    "title": "Tandem relay",
+    "desc": "Two infielders go out in line on a ball hit to the gap.",
+    "levels": [
+     2
+    ],
+    "lesson": {
+     "board": {
+      "title": "Double to the gap: relay home",
+      "a": "runner_on_first",
+      "b": "standard",
+      "view": [
+       -40,
+       335
+      ],
+      "ball": {
+       "x": 0,
+       "y": 60.5
+      },
+      "players": [
+       {
+        "id": "R1",
+        "x": 56,
+        "y": 72
+       }
+      ],
+      "focus": [
+       "SS",
+       "2B",
+       "C"
+      ],
+      "steps": [
+       {
+        "caption": "Two outs, runner on first. A drive splits the left-center gap.",
+        "dur": 4.2,
+        "moves": [
+         {
+          "id": "LF",
+          "path": [
+           [
+            -110,
+            285
+           ]
+          ],
+          "kind": "run",
+          "delay": 0.2
+         },
+         {
+          "id": "CF",
+          "path": [
+           [
+            -60,
+            315
+           ]
+          ],
+          "kind": "run",
+          "delay": 0.2
+         },
+         {
+          "id": "SS",
+          "path": [
+           [
+            -60,
+            175
+           ],
+           [
+            -80,
+            215
+           ]
+          ],
+          "kind": "run",
+          "delay": 0.3
+         },
+         {
+          "id": "2B",
+          "path": [
+           [
+            -20,
+            160
+           ],
+           [
+            -64,
+            190
+           ]
+          ],
+          "kind": "run",
+          "delay": 0.3
+         },
+         {
+          "id": "R1",
+          "path": [
+           [
+            20,
+            115
+           ],
+           [
+            -2,
+            130
+           ],
+           [
+            -30,
+            110
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "B",
+          "path": [
+           [
+            40,
+            40
+           ],
+           [
+            65,
+            68
+           ]
+          ],
+          "kind": "run",
+          "delay": 0.2
+         }
+        ],
+        "ball": {
+         "x": -90,
+         "y": 310,
+         "at": 0.55
+        }
+       },
+       {
+        "caption": "CF hits the lead relay. 2B trails him; 1B moves to the cutoff spot.",
+        "dur": 2.6,
+        "moves": [
+         {
+          "id": "1B",
+          "path": [
+           [
+            20,
+            50
+           ],
+           [
+            -18,
+            42
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "P",
+          "path": [
+           [
+            -4,
+            20
+           ],
+           [
+            6,
+            -28
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "R1",
+          "path": [
+           [
+            -60,
+            70
+           ],
+           [
+            -50,
+            45
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "B",
+          "path": [
+           [
+            40,
+            115
+           ],
+           [
+            10,
+            128
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "ball": {
+         "to": "SS",
+         "at": 0.4
+        }
+       },
+       {
+        "caption": "SS throws home through the cutoff. The catcher takes it and tags R1.",
+        "dur": 2,
+        "moves": [
+         {
+          "id": "R1",
+          "path": [
+           [
+            -10,
+            6
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "C",
+          "path": [
+           [
+            -3,
+            1
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "ball": {
+         "to": "C",
+         "at": 0.3
+        }
+       }
+      ]
+     }
+    }
+   },
+   {
+    "id": "hs_rundown",
+    "title": "Rundown",
+    "desc": "Run the runner back toward the last base; one or two throws.",
+    "levels": [
+     1
+    ],
+    "lesson": {
+     "board": {
+      "title": "Pickoff and rundown",
+      "a": "runner_on_first",
+      "b": "standard",
+      "view": [
+       -20,
+       150
+      ],
+      "focus": [
+       "R1",
+       "SS"
+      ],
+      "players": [
+       {
+        "id": "R1",
+        "x": 50,
+        "y": 78
+       },
+       {
+        "id": "1B",
+        "x": 64,
+        "y": 70
+       }
+      ],
+      "steps": [
+       {
+        "caption": "Pickoff throw. R1 is caught off first and breaks for second.",
+        "dur": 1.6,
+        "moves": [
+         {
+          "id": "R1",
+          "path": [
+           [
+            34,
+            94
+           ]
+          ],
+          "kind": "run",
+          "delay": 0.3
+         },
+         {
+          "id": "SS",
+          "path": [
+           [
+            -6,
+            124
+           ]
+          ],
+          "kind": "run",
+          "delay": 0.3
+         },
+         {
+          "id": "2B",
+          "path": [
+           [
+            50,
+            112
+           ]
+          ],
+          "kind": "run",
+          "delay": 0.3
+         }
+        ],
+        "ball": {
+         "to": "1B",
+         "at": 0.3
+        }
+       },
+       {
+        "caption": "1B throws to SS in front of second. SS runs at him, driving him back.",
+        "dur": 1.6,
+        "moves": [
+         {
+          "id": "SS",
+          "path": [
+           [
+            18,
+            106
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "R1",
+          "path": [
+           [
+            28,
+            100
+           ],
+           [
+            34,
+            94
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "2B",
+          "path": [
+           [
+            62,
+            76
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "1B",
+          "path": [
+           [
+            80,
+            98
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "ball": {
+         "to": "SS",
+         "at": 0.15
+        }
+       },
+       {
+        "caption": "A short flip to 2B covering first, and the tag. One throw, one out.",
+        "dur": 1.2,
+        "moves": [
+         {
+          "id": "R1",
+          "path": [
+           [
+            52,
+            78
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "SS",
+          "path": [
+           [
+            38,
+            92
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "ball": {
+         "to": "2B",
+         "at": 0.4
+        }
+       }
+      ]
+     }
+    }
+   },
+   {
+    "id": "col_daylight",
+    "title": "Daylight pickoff",
+    "desc": "The shortstop breaks behind the runner at second; the pitcher turns and throws.",
+    "levels": [
+     2
+    ],
+    "lesson": {
+     "board": {
+      "title": "Daylight pick at second",
+      "a": "batter",
+      "b": "standard",
+      "view": [
+       -20,
+       165
+      ],
+      "focus": [
+       "SS",
+       "R2",
+       "P"
+      ],
+      "players": [
+       {
+        "id": "R2",
+        "label": "R2",
+        "team": "a",
+        "x": -12,
+        "y": 116
+       }
+      ],
+      "steps": [
+       {
+        "caption": "Runner on second. SS breaks in behind him toward the bag.",
+        "dur": 1.6,
+        "moves": [
+         {
+          "id": "SS",
+          "path": [
+           [
+            -22,
+            136
+           ],
+           [
+            -8,
+            132
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "R2",
+          "path": [
+           [
+            -18,
+            110
+           ]
+          ],
+          "kind": "run",
+          "delay": 0.2
+         }
+        ]
+       },
+       {
+        "caption": "Daylight. The pitcher spins and throws as R2 dives back.",
+        "dur": 1,
+        "moves": [
+         {
+          "id": "R2",
+          "path": [
+           [
+            -6,
+            120
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "SS",
+          "path": [
+           [
+            -2,
+            130
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "ball": {
+         "to": "SS",
+         "at": 0.5
+        }
+       },
+       {
+        "caption": "The tag beats his hand to the bag. Out.",
+        "dur": 0.9,
+        "moves": [
+         {
+          "id": "R2",
+          "path": [
+           [
+            -5,
+            121
+           ]
+          ],
+          "kind": "run"
+         }
+        ]
+       }
+      ]
+     }
+    }
+   },
+   {
+    "id": "pro_no_doubles",
+    "title": "No-doubles defense",
+    "desc": "Corners guard the lines and the outfield plays deep.",
+    "levels": [
+     3
+    ],
+    "lesson": {
+     "board": {
+      "title": "Guarding the lines late",
+      "a": "batter",
+      "b": "standard",
+      "view": [
+       -20,
+       350
+      ],
+      "focus": [
+       "3B",
+       "1B"
+      ],
+      "steps": [
+       {
+        "caption": "Ninth inning, a one-run lead. The corners hug the lines; the outfield backs up.",
+        "dur": 2.4,
+        "moves": [
+         {
+          "id": "3B",
+          "path": [
+           [
+            -74,
+            84
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "1B",
+          "path": [
+           [
+            74,
+            84
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "LF",
+          "path": [
+           [
+            -140,
+            290
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "CF",
+          "path": [
+           [
+            0,
+            345
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "RF",
+          "path": [
+           [
+            140,
+            290
+           ]
+          ],
+          "kind": "run"
+         }
+        ]
+       },
+       {
+        "caption": "A hard grounder down the third-base line. 3B is right there.",
+        "dur": 1.4,
+        "moves": [
+         {
+          "id": "3B",
+          "path": [
+           [
+            -72,
+            80
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "B",
+          "path": [
+           [
+            10,
+            8
+           ]
+          ],
+          "kind": "run",
+          "delay": 0.4
+         }
+        ],
+        "ball": {
+         "x": -72,
+         "y": 78,
+         "at": 0.6
+        }
+       },
+       {
+        "caption": "He throws across the diamond. Out instead of a double.",
+        "dur": 1.8,
+        "moves": [
+         {
+          "id": "B",
+          "path": [
+           [
+            46,
+            46
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "1B",
+          "path": [
+           [
+            64,
+            70
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "ball": {
+         "to": "1B",
+         "at": 0.6
+        }
+       }
+      ]
+     }
+    }
+   },
+   {
+    "id": "pro_infield_in",
+    "title": "Infield in",
+    "desc": "With a runner on third, the infield moves up to cut off the run.",
+    "levels": [
+     3
+    ],
+    "lesson": {
+     "board": {
+      "title": "Infield in, throw home",
+      "a": "batter",
+      "b": "infield_in",
+      "view": [
+       -25,
+       150
+      ],
+      "focus": [
+       "SS",
+       "R3",
+       "C"
+      ],
+      "players": [
+       {
+        "id": "R3",
+        "label": "R3",
+        "team": "a",
+        "x": -56,
+        "y": 54
+       }
+      ],
+      "steps": [
+       {
+        "caption": "Runner on third, one out. The infield plays in on the grass.",
+        "dur": 1.8,
+        "moves": [
+         {
+          "id": "R3",
+          "path": [
+           [
+            -50,
+            48
+           ]
+          ],
+          "kind": "run",
+          "delay": 0.6
+         },
+         {
+          "id": "B",
+          "path": [
+           [
+            8,
+            6
+           ]
+          ],
+          "kind": "run",
+          "delay": 0.7
+         }
+        ],
+        "ball": {
+         "x": -26,
+         "y": 98,
+         "at": 0.9
+        }
+       },
+       {
+        "caption": "A grounder to short. R3 breaks; SS fields it on the grass.",
+        "dur": 1.2,
+        "moves": [
+         {
+          "id": "SS",
+          "path": [
+           [
+            -26,
+            100
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "R3",
+          "path": [
+           [
+            -30,
+            28
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "B",
+          "path": [
+           [
+            28,
+            28
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "ball": {
+         "to": "SS",
+         "at": 0.2
+        }
+       },
+       {
+        "caption": "SS throws home. The catcher tags R3 before he reaches the plate.",
+        "dur": 1.2,
+        "moves": [
+         {
+          "id": "R3",
+          "path": [
+           [
+            -10,
+            9
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "C",
+          "path": [
+           [
+            -3,
+            2
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "B",
+          "path": [
+           [
+            50,
+            50
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "ball": {
+         "to": "C",
+         "at": 0.5
+        }
+       }
+      ]
+     }
+    }
+   },
+   {
+    "id": "yth_backup_first",
+    "title": "Backing up first",
+    "desc": "On a ground ball, the right fielder backs up the throw to first.",
+    "levels": [
+     0
+    ],
+    "lesson": {
+     "board": {
+      "diamond": 60,
+      "title": "RF backs up a throw to first",
+      "a": "batter",
+      "b": "standard",
+      "view": [
+       -18,
+       140
+      ],
+      "focus": [
+       "RF",
+       "1B"
+      ],
+      "steps": [
+       {
+        "caption": "Grounder to short. The right fielder sprints in behind first base.",
+        "dur": 2.6,
+        "moves": [
+         {
+          "id": "SS",
+          "path": [
+           [
+            -20,
+            80
+           ]
+          ],
+          "kind": "run",
+          "delay": 0.4
+         },
+         {
+          "id": "B",
+          "path": [
+           [
+            10,
+            8
+           ]
+          ],
+          "kind": "run",
+          "delay": 0.6
+         },
+         {
+          "id": "RF",
+          "path": [
+           [
+            70,
+            100
+           ],
+           [
+            62,
+            64
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "2B",
+          "path": [
+           [
+            8,
+            82
+           ]
+          ],
+          "kind": "run",
+          "delay": 0.5
+         }
+        ],
+        "ball": {
+         "x": -20,
+         "y": 82,
+         "at": 0.7
+        }
+       },
+       {
+        "caption": "The throw sails wide of first. RF is already there to stop it.",
+        "dur": 1.6,
+        "moves": [
+         {
+          "id": "B",
+          "path": [
+           [
+            32,
+            30
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "1B",
+          "path": [
+           [
+            48,
+            46
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "RF",
+          "path": [
+           [
+            60,
+            54
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "ball": {
+         "to": "RF",
+         "at": 0.55
+        }
+       },
+       {
+        "caption": "RF throws to second right away. The runner has to stay at first.",
+        "dur": 1.4,
+        "moves": [
+         {
+          "id": "B",
+          "path": [
+           [
+            42,
+            40
+           ],
+           [
+            40,
+            36
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "ball": {
+         "to": "2B",
+         "at": 0.45
+        }
+       }
+      ]
+     }
+    }
+   }
+  ],
+  "offense": [
+   {
+    "id": "hit_and_run",
+    "title": "Hit-and-run",
+    "desc": "The runner goes, and the batter swings to hit it on the ground.",
+    "levels": [
+     1
+    ],
+    "lesson": {
+     "board": {
+      "title": "Hit-and-run through the hole",
+      "a": "runner_on_first",
+      "b": "standard",
+      "view": [
+       -20,
+       275
+      ],
+      "focus": [
+       "R1",
+       "2B"
+      ],
+      "players": [
+       {
+        "id": "1B",
+        "x": 62,
+        "y": 67
+       },
+       {
+        "id": "R1",
+        "x": 54,
+        "y": 74
+       }
+      ],
+      "steps": [
+       {
+        "caption": "R1 runs with the pitch. The second baseman breaks to cover second.",
+        "dur": 1.4,
+        "moves": [
+         {
+          "id": "R1",
+          "path": [
+           [
+            40,
+            88
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "2B",
+          "path": [
+           [
+            18,
+            134
+           ]
+          ],
+          "kind": "run",
+          "delay": 0.2
+         },
+         {
+          "id": "1B",
+          "path": [
+           [
+            60,
+            78
+           ]
+          ],
+          "kind": "run",
+          "delay": 0.3
+         }
+        ]
+       },
+       {
+        "caption": "The batter slaps a grounder right where 2B just was.",
+        "dur": 3,
+        "moves": [
+         {
+          "id": "R1",
+          "path": [
+           [
+            18,
+            110
+           ],
+           [
+            2,
+            126
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "2B",
+          "path": [
+           [
+            30,
+            140
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "RF",
+          "path": [
+           [
+            110,
+            210
+           ]
+          ],
+          "kind": "run",
+          "delay": 0.3
+         },
+         {
+          "id": "B",
+          "path": [
+           [
+            24,
+            24
+           ]
+          ],
+          "kind": "run",
+          "delay": 0.2
+         }
+        ],
+        "ball": {
+         "x": 100,
+         "y": 200,
+         "at": 0.5
+        }
+       },
+       {
+        "caption": "R1 never stopped: he rounds second and slides into third ahead of the throw.",
+        "dur": 2.6,
+        "moves": [
+         {
+          "id": "R1",
+          "path": [
+           [
+            -30,
+            100
+           ],
+           [
+            -60,
+            64
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "3B",
+          "path": [
+           [
+            -66,
+            76
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "B",
+          "path": [
+           [
+            66,
+            70
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "ball": {
+         "to": "3B",
+         "at": 0.6
+        }
+       }
+      ]
+     }
+    }
+   },
+   {
+    "id": "hs_sac_bunt",
+    "title": "Sacrifice bunt",
+    "desc": "Runners on first and second; the bunt goes toward third base.",
+    "levels": [
+     1
+    ],
+    "lesson": {
+     "board": {
+      "title": "Sacrifice bunt toward third",
+      "a": "batter",
+      "b": "standard",
+      "view": [
+       -20,
+       150
+      ],
+      "focus": [
+       "3B",
+       "R2"
+      ],
+      "players": [
+       {
+        "id": "R1",
+        "x": 54,
+        "y": 74
+       },
+       {
+        "id": "R2",
+        "label": "R2",
+        "team": "a",
+        "x": -18,
+        "y": 116
+       },
+       {
+        "id": "SS",
+        "x": -24,
+        "y": 128
+       }
+      ],
+      "steps": [
+       {
+        "caption": "Runners on first and second. The batter bunts toward third.",
+        "dur": 2,
+        "moves": [
+         {
+          "id": "P",
+          "path": [
+           [
+            -14,
+            46
+           ]
+          ],
+          "kind": "run",
+          "delay": 0.4
+         },
+         {
+          "id": "1B",
+          "path": [
+           [
+            42,
+            48
+           ]
+          ],
+          "kind": "rush",
+          "delay": 0.3
+         },
+         {
+          "id": "3B",
+          "path": [
+           [
+            -54,
+            76
+           ]
+          ],
+          "kind": "run",
+          "delay": 0.4
+         },
+         {
+          "id": "2B",
+          "path": [
+           [
+            56,
+            80
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "SS",
+          "path": [
+           [
+            -8,
+            128
+           ]
+          ],
+          "kind": "run",
+          "delay": 0.3
+         },
+         {
+          "id": "R2",
+          "path": [
+           [
+            -28,
+            104
+           ]
+          ],
+          "kind": "run",
+          "delay": 0.5
+         },
+         {
+          "id": "R1",
+          "path": [
+           [
+            42,
+            86
+           ]
+          ],
+          "kind": "run",
+          "delay": 0.5
+         }
+        ],
+        "ball": {
+         "x": -30,
+         "y": 38,
+         "at": 0.75
+        }
+       },
+       {
+        "caption": "It's past the pitcher, so 3B must field it. Third base is left empty.",
+        "dur": 1.6,
+        "moves": [
+         {
+          "id": "3B",
+          "path": [
+           [
+            -36,
+            42
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "R2",
+          "path": [
+           [
+            -52,
+            78
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "R1",
+          "path": [
+           [
+            18,
+            110
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "B",
+          "path": [
+           [
+            24,
+            24
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "2B",
+          "path": [
+           [
+            62,
+            68
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "ball": {
+         "to": "3B",
+         "at": 0.6
+        }
+       },
+       {
+        "caption": "3B throws to first for the out. Runners on second and third.",
+        "dur": 1.4,
+        "moves": [
+         {
+          "id": "R2",
+          "path": [
+           [
+            -62,
+            66
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "R1",
+          "path": [
+           [
+            3,
+            124
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "B",
+          "path": [
+           [
+            54,
+            54
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "ball": {
+         "to": "2B",
+         "at": 0.4
+        }
+       }
+      ]
+     }
+    }
+   },
+   {
+    "id": "squeeze",
+    "title": "Suicide squeeze",
+    "desc": "The runner breaks from third on the pitch, and the batter must bunt.",
+    "levels": [
+     1
+    ],
+    "lesson": {
+     "board": {
+      "title": "Suicide squeeze",
+      "a": "batter",
+      "b": "standard",
+      "view": [
+       -25,
+       120
+      ],
+      "focus": [
+       "R3",
+       "B"
+      ],
+      "players": [
+       {
+        "id": "R3",
+        "label": "R3",
+        "team": "a",
+        "x": -56,
+        "y": 54
+       }
+      ],
+      "steps": [
+       {
+        "caption": "Runner on third, one out. As the pitcher commits, R3 breaks for home.",
+        "dur": 1.4,
+        "moves": [
+         {
+          "id": "R3",
+          "path": [
+           [
+            -36,
+            34
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "2B",
+          "path": [
+           [
+            50,
+            112
+           ]
+          ],
+          "kind": "run",
+          "delay": 0.4
+         }
+        ],
+        "ball": {
+         "x": -2,
+         "y": 6,
+         "at": 0.85
+        }
+       },
+       {
+        "caption": "The batter gets the bunt down toward first. The corners charge.",
+        "dur": 1.4,
+        "moves": [
+         {
+          "id": "R3",
+          "path": [
+           [
+            -14,
+            12
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "B",
+          "path": [
+           [
+            10,
+            8
+           ]
+          ],
+          "kind": "run",
+          "delay": 0.3
+         },
+         {
+          "id": "1B",
+          "path": [
+           [
+            32,
+            38
+           ]
+          ],
+          "kind": "rush"
+         },
+         {
+          "id": "3B",
+          "path": [
+           [
+            -44,
+            62
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "2B",
+          "path": [
+           [
+            62,
+            68
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "ball": {
+         "x": 26,
+         "y": 32,
+         "at": 0.5
+        }
+       },
+       {
+        "caption": "No chance at home. 1B takes the out at first and the run scores.",
+        "dur": 1.4,
+        "moves": [
+         {
+          "id": "R3",
+          "path": [
+           [
+            -6,
+            3
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "B",
+          "path": [
+           [
+            36,
+            36
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "ball": {
+         "to": "2B",
+         "at": 0.5
+        }
+       }
+      ]
+     }
+    }
+   },
+   {
+    "id": "col_safety_squeeze",
+    "title": "Safety squeeze",
+    "desc": "The runner on third waits until the bunt is down, then breaks.",
+    "levels": [
+     2
+    ],
+    "lesson": {
+     "board": {
+      "title": "Safety squeeze",
+      "a": "batter",
+      "b": "standard",
+      "view": [
+       -25,
+       120
+      ],
+      "focus": [
+       "R3",
+       "B",
+       "1B"
+      ],
+      "players": [
+       {
+        "id": "R3",
+        "label": "R3",
+        "team": "a",
+        "x": -56,
+        "y": 54
+       }
+      ],
+      "steps": [
+       {
+        "caption": "Runner on third, one out. The batter squares; R3 takes a walking lead.",
+        "dur": 1.4,
+        "moves": [
+         {
+          "id": "R3",
+          "path": [
+           [
+            -48,
+            46
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "1B",
+          "path": [
+           [
+            48,
+            70
+           ]
+          ],
+          "kind": "rush",
+          "delay": 0.5
+         },
+         {
+          "id": "2B",
+          "path": [
+           [
+            50,
+            110
+           ]
+          ],
+          "kind": "run",
+          "delay": 0.4
+         }
+        ],
+        "ball": {
+         "x": -2,
+         "y": 6,
+         "at": 0.85
+        }
+       },
+       {
+        "caption": "The bunt is down toward first. Only now does R3 break for home.",
+        "dur": 1.6,
+        "moves": [
+         {
+          "id": "R3",
+          "path": [
+           [
+            -42,
+            40
+           ],
+           [
+            -24,
+            22
+           ]
+          ],
+          "kind": "run",
+          "delay": 0.2
+         },
+         {
+          "id": "1B",
+          "path": [
+           [
+            32,
+            38
+           ]
+          ],
+          "kind": "rush"
+         },
+         {
+          "id": "B",
+          "path": [
+           [
+            12,
+            10
+           ]
+          ],
+          "kind": "run",
+          "delay": 0.2
+         },
+         {
+          "id": "2B",
+          "path": [
+           [
+            62,
+            68
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "ball": {
+         "x": 28,
+         "y": 34,
+         "at": 0.5
+        }
+       },
+       {
+        "caption": "1B sees he can't get R3, so he throws to first. A run scores.",
+        "dur": 1.4,
+        "moves": [
+         {
+          "id": "R3",
+          "path": [
+           [
+            -6,
+            3
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "B",
+          "path": [
+           [
+            36,
+            36
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "ball": {
+         "to": "2B",
+         "at": 0.5
+        }
+       }
+      ]
+     }
+    }
+   },
+   {
+    "id": "col_delayed_steal",
+    "title": "Delayed steal",
+    "desc": "The runner goes after the catch, when the middle infielders relax.",
+    "levels": [
+     2
+    ],
+    "lesson": {
+     "board": {
+      "title": "Delayed steal of second",
+      "a": "runner_on_first",
+      "b": "standard",
+      "view": [
+       -20,
+       160
+      ],
+      "focus": [
+       "R1",
+       "SS"
+      ],
+      "players": [
+       {
+        "id": "R1",
+        "x": 54,
+        "y": 74
+       },
+       {
+        "id": "1B",
+        "x": 62,
+        "y": 67
+       }
+      ],
+      "steps": [
+       {
+        "caption": "The pitch. R1 takes two shuffle steps, the same as every pitch.",
+        "dur": 1.6,
+        "moves": [
+         {
+          "id": "R1",
+          "path": [
+           [
+            46,
+            82
+           ]
+          ],
+          "kind": "run",
+          "delay": 0.4
+         },
+         {
+          "id": "1B",
+          "path": [
+           [
+            60,
+            80
+           ]
+          ],
+          "kind": "run",
+          "delay": 0.5
+         }
+        ],
+        "ball": {
+         "to": "C",
+         "at": 0.8
+        }
+       },
+       {
+        "caption": "The catcher lobs it back. The infielders relax, and R1 breaks.",
+        "dur": 1.6,
+        "moves": [
+         {
+          "id": "R1",
+          "path": [
+           [
+            30,
+            98
+           ],
+           [
+            16,
+            112
+           ]
+          ],
+          "kind": "run",
+          "delay": 0.3
+         },
+         {
+          "id": "SS",
+          "path": [
+           [
+            -18,
+            134
+           ]
+          ],
+          "kind": "run",
+          "delay": 0.6
+         }
+        ],
+        "ball": {
+         "to": "P",
+         "at": 0.3
+        }
+       },
+       {
+        "caption": "SS is late to the bag and so is the throw. Stolen base.",
+        "dur": 1.4,
+        "moves": [
+         {
+          "id": "R1",
+          "path": [
+           [
+            3,
+            124
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "SS",
+          "path": [
+           [
+            -6,
+            130
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "ball": {
+         "to": "SS",
+         "at": 0.6
+        }
+       }
+      ]
+     }
+    }
+   },
+   {
+    "id": "col_drag_bunt",
+    "title": "Drag bunt",
+    "desc": "A left-handed batter bunts past the pitcher for a hit.",
+    "levels": [
+     2
+    ],
+    "lesson": {
+     "board": {
+      "title": "Drag bunt past the pitcher",
+      "a": "batter",
+      "b": "standard",
+      "view": [
+       -20,
+       150
+      ],
+      "focus": [
+       "B",
+       "1B",
+       "2B"
+      ],
+      "players": [
+       {
+        "id": "B",
+        "x": 8,
+        "y": 2
+       }
+      ],
+      "steps": [
+       {
+        "caption": "A left-handed batter drags a bunt past the pitcher, running as he does it.",
+        "dur": 1.4,
+        "moves": [
+         {
+          "id": "B",
+          "path": [
+           [
+            18,
+            12
+           ]
+          ],
+          "kind": "run",
+          "delay": 0.3
+         },
+         {
+          "id": "1B",
+          "path": [
+           [
+            46,
+            62
+           ]
+          ],
+          "kind": "rush",
+          "delay": 0.3
+         },
+         {
+          "id": "P",
+          "path": [
+           [
+            10,
+            52
+           ]
+          ],
+          "kind": "run",
+          "delay": 0.4
+         },
+         {
+          "id": "2B",
+          "path": [
+           [
+            44,
+            116
+           ]
+          ],
+          "kind": "run",
+          "delay": 0.4
+         }
+        ],
+        "ball": {
+         "x": 26,
+         "y": 50,
+         "at": 0.7
+        }
+       },
+       {
+        "caption": "1B has to come get it. 2B sprints to cover first.",
+        "dur": 1.4,
+        "moves": [
+         {
+          "id": "1B",
+          "path": [
+           [
+            30,
+            50
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "2B",
+          "path": [
+           [
+            58,
+            82
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "B",
+          "path": [
+           [
+            42,
+            38
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "ball": {
+         "to": "1B",
+         "at": 0.5
+        }
+       },
+       {
+        "caption": "The throw and the batter arrive together. Safe: a bunt single.",
+        "dur": 1.2,
+        "moves": [
+         {
+          "id": "B",
+          "path": [
+           [
+            60,
+            58
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "2B",
+          "path": [
+           [
+            64,
+            70
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "ball": {
+         "to": "2B",
+         "at": 0.6
+        }
+       }
+      ]
+     }
+    }
+   },
+   {
+    "id": "yth_tag_up",
+    "title": "Tag up",
+    "desc": "On a caught fly ball, the runner leaves third as the ball is touched.",
+    "levels": [
+     0
+    ],
+    "lesson": {
+     "board": {
+      "diamond": 60,
+      "title": "Tag up from third",
+      "a": "batter",
+      "b": "standard",
+      "view": [
+       -18,
+       175
+      ],
+      "focus": [
+       "R3",
+       "CF"
+      ],
+      "players": [
+       {
+        "id": "R3",
+        "label": "R3",
+        "team": "a",
+        "x": -42.4,
+        "y": 42.4
+       }
+      ],
+      "steps": [
+       {
+        "caption": "Runner on third, one out. A fly ball to center. R3 stays on the bag.",
+        "dur": 2.4,
+        "moves": [
+         {
+          "id": "CF",
+          "path": [
+           [
+            -6,
+            150
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "B",
+          "path": [
+           [
+            12,
+            10
+           ],
+           [
+            24,
+            22
+           ]
+          ],
+          "kind": "run",
+          "delay": 0.4
+         }
+        ],
+        "ball": {
+         "x": -6,
+         "y": 152,
+         "at": 0.95
+        }
+       },
+       {
+        "caption": "The ball touches the glove and R3 leaves. CF throws home.",
+        "dur": 2.2,
+        "moves": [
+         {
+          "id": "R3",
+          "path": [
+           [
+            -20,
+            20
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "C",
+          "path": [
+           [
+            2,
+            -3
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "ball": {
+         "to": "C",
+         "at": 0.85
+        }
+       },
+       {
+        "caption": "He slides in ahead of the throw. A run scores on a sacrifice fly.",
+        "dur": 1.2,
+        "moves": [
+         {
+          "id": "R3",
+          "path": [
+           [
+            -6,
+            3
+           ]
+          ],
+          "kind": "run"
+         }
+        ]
+       }
+      ]
+     }
+    }
+   },
+   {
+    "id": "pro_first_to_third",
+    "title": "First to third",
+    "desc": "On a single to right, the runner on first takes third.",
+    "levels": [
+     3
+    ],
+    "lesson": {
+     "board": {
+      "title": "First to third on a single",
+      "a": "runner_on_first",
+      "b": "standard",
+      "view": [
+       -25,
+       240
+      ],
+      "focus": [
+       "R1",
+       "RF",
+       "B"
+      ],
+      "players": [
+       {
+        "id": "R1",
+        "x": 54,
+        "y": 74
+       }
+      ],
+      "steps": [
+       {
+        "caption": "Single to right. R1 sees it in front of him and runs hard.",
+        "dur": 2.4,
+        "moves": [
+         {
+          "id": "R1",
+          "path": [
+           [
+            36,
+            94
+           ],
+           [
+            8,
+            122
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "B",
+          "path": [
+           [
+            20,
+            20
+           ],
+           [
+            44,
+            44
+           ]
+          ],
+          "kind": "run",
+          "delay": 0.2
+         },
+         {
+          "id": "RF",
+          "path": [
+           [
+            126,
+            214
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "SS",
+          "path": [
+           [
+            -12,
+            108
+           ]
+          ],
+          "kind": "run",
+          "delay": 0.2
+         },
+         {
+          "id": "3B",
+          "path": [
+           [
+            -60,
+            70
+           ]
+          ],
+          "kind": "run",
+          "delay": 0.3
+         },
+         {
+          "id": "2B",
+          "path": [
+           [
+            8,
+            136
+           ]
+          ],
+          "kind": "run",
+          "delay": 0.4
+         }
+        ],
+        "ball": {
+         "x": 124,
+         "y": 212,
+         "at": 0.7
+        }
+       },
+       {
+        "caption": "He rounds second and goes. RF throws all the way to third.",
+        "dur": 2,
+        "moves": [
+         {
+          "id": "R1",
+          "path": [
+           [
+            -12,
+            120
+           ],
+           [
+            -40,
+            94
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "B",
+          "path": [
+           [
+            62,
+            66
+           ],
+           [
+            58,
+            76
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "ball": {
+         "to": "3B",
+         "at": 0.9
+        }
+       },
+       {
+        "caption": "Safe at third. On the throw, the batter takes second.",
+        "dur": 2.2,
+        "moves": [
+         {
+          "id": "R1",
+          "path": [
+           [
+            -60,
+            72
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "B",
+          "path": [
+           [
+            30,
+            102
+           ],
+           [
+            8,
+            120
+           ]
+          ],
+          "kind": "run"
+         }
+        ]
+       }
+      ]
+     }
+    }
+   },
+   {
+    "id": "pro_steal_third",
+    "title": "Steal of third",
+    "desc": "From second, the runner times the pitcher and goes.",
+    "levels": [
+     3
+    ],
+    "lesson": {
+     "board": {
+      "title": "Steal of third",
+      "a": "batter",
+      "b": "standard",
+      "view": [
+       -25,
+       160
+      ],
+      "focus": [
+       "R2",
+       "3B"
+      ],
+      "players": [
+       {
+        "id": "R2",
+        "label": "R2",
+        "team": "a",
+        "x": -10,
+        "y": 118
+       }
+      ],
+      "steps": [
+       {
+        "caption": "Runner on second. The pitcher looks home; R2 starts walking off.",
+        "dur": 1.4,
+        "moves": [
+         {
+          "id": "R2",
+          "path": [
+           [
+            -20,
+            108
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "SS",
+          "path": [
+           [
+            -26,
+            136
+           ]
+          ],
+          "kind": "run",
+          "delay": 0.3
+         }
+        ]
+       },
+       {
+        "caption": "The leg lifts and R2 runs. 3B races to the bag.",
+        "dur": 1.6,
+        "moves": [
+         {
+          "id": "R2",
+          "path": [
+           [
+            -40,
+            88
+           ],
+           [
+            -52,
+            76
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "3B",
+          "path": [
+           [
+            -62,
+            70
+           ]
+          ],
+          "kind": "run",
+          "delay": 0.2
+         }
+        ],
+        "ball": {
+         "to": "C",
+         "at": 0.6
+        }
+       },
+       {
+        "caption": "The catcher's throw is a beat late. Safe at third.",
+        "dur": 1.2,
+        "moves": [
+         {
+          "id": "R2",
+          "path": [
+           [
+            -55,
+            77
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "ball": {
+         "to": "3B",
+         "at": 0.5
+        }
+       }
+      ]
+     }
+    }
+   }
+  ]
+ }
+}

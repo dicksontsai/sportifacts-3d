@@ -1,0 +1,3496 @@
+{
+ "sport": "hockey",
+ "levels": [
+  "Youth",
+  "College",
+  "Pro"
+ ],
+ "tabs": [
+  {
+   "key": "systems",
+   "title": "Systems"
+  },
+  {
+   "key": "special_teams",
+   "title": "Special teams"
+  },
+  {
+   "key": "plays",
+   "title": "Plays"
+  }
+ ],
+ "topics": {
+  "systems": [
+   {
+    "id": "y_dzone",
+    "title": "Defensive zone coverage",
+    "desc": "Strong-side defenseman in the corner, partner in front, wingers high.",
+    "levels": [
+     0
+    ],
+    "lesson": {
+     "board": {
+      "title": "Everyone has a spot",
+      "a": "offensive_zone",
+      "b": "zone_defense",
+      "view": [
+       115,
+       200
+      ],
+      "remove": [
+       "G"
+      ],
+      "players": [
+       {
+        "id": "RW",
+        "x": 75,
+        "y": 182
+       },
+       {
+        "id": "C",
+        "x": 56,
+        "y": 160
+       },
+       {
+        "id": "bLD",
+        "x": 60,
+        "y": 180
+       },
+       {
+        "id": "bRD",
+        "x": 40,
+        "y": 181
+       },
+       {
+        "id": "bC",
+        "x": 50,
+        "y": 166
+       }
+      ],
+      "ball": {
+       "holder": "RW"
+      },
+      "focus": [
+       "bLD",
+       "bRD"
+      ],
+      "steps": [
+       {
+        "caption": "The puck is in the corner. bLD pressures it; bRD guards the front of the net.",
+        "moves": [
+         {
+          "id": "bLD",
+          "path": [
+           [
+            69,
+            183
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "bRD",
+          "path": [
+           [
+            44,
+            182
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "bC",
+          "path": [
+           [
+            58,
+            172
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "C",
+          "path": [
+           [
+            62,
+            164
+           ]
+          ],
+          "kind": "run"
+         }
+        ]
+       },
+       {
+        "caption": "RW passes up to RD at the point. bLW, the winger on that side, steps out to RD.",
+        "moves": [
+         {
+          "id": "bLW",
+          "path": [
+           [
+            65,
+            135
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "bRW",
+          "path": [
+           [
+            34,
+            150
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "RW",
+          "path": [
+           [
+            74,
+            174
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "ball": {
+         "to": "RD",
+         "at": 0.3
+        }
+       },
+       {
+        "caption": "RD goes across to LD. bRW steps out on LD, and bLW sinks back toward the slot.",
+        "moves": [
+         {
+          "id": "bRW",
+          "path": [
+           [
+            22,
+            136
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "bLW",
+          "path": [
+           [
+            54,
+            152
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "bC",
+          "path": [
+           [
+            52,
+            172
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "ball": {
+         "to": "LD",
+         "at": 0.3
+        }
+       }
+      ]
+     }
+    }
+   },
+   {
+    "id": "f122",
+    "title": "1-2-2 forecheck",
+    "desc": "One forechecker, four waiting.",
+    "levels": [
+     1,
+     2
+    ],
+    "lesson": {
+     "board": {
+      "title": "Force it, then squeeze the wall",
+      "view": [
+       95,
+       203
+      ],
+      "remove": [],
+      "players": [
+       {
+        "id": "C",
+        "x": 42.5,
+        "y": 158,
+        "team": "a",
+        "label": "C"
+       },
+       {
+        "id": "LW",
+        "x": 20,
+        "y": 140,
+        "team": "a",
+        "label": "LW"
+       },
+       {
+        "id": "RW",
+        "x": 66,
+        "y": 140,
+        "team": "a",
+        "label": "RW"
+       },
+       {
+        "id": "LD",
+        "x": 26,
+        "y": 110,
+        "team": "a",
+        "label": "LD"
+       },
+       {
+        "id": "RD",
+        "x": 60,
+        "y": 110,
+        "team": "a",
+        "label": "RD"
+       },
+       {
+        "id": "bRD",
+        "x": 42,
+        "y": 195,
+        "team": "b",
+        "label": "D"
+       },
+       {
+        "id": "bLD",
+        "x": 66,
+        "y": 184,
+        "team": "b",
+        "label": "D"
+       },
+       {
+        "id": "bC",
+        "x": 50,
+        "y": 170,
+        "team": "b",
+        "label": "C"
+       },
+       {
+        "id": "bLW",
+        "x": 80,
+        "y": 160,
+        "team": "b",
+        "label": "W"
+       },
+       {
+        "id": "bRW",
+        "x": 6,
+        "y": 160,
+        "team": "b",
+        "label": "W"
+       },
+       {
+        "id": "bG",
+        "x": 42.5,
+        "y": 186,
+        "team": "b",
+        "label": "G"
+       }
+      ],
+      "ball": {
+       "holder": "bRD"
+      },
+      "focus": [
+       "C",
+       "LW",
+       "LD"
+      ],
+      "steps": [
+       {
+        "caption": "F1 (C) comes in from the right and forces bRD toward the left wall.",
+        "moves": [
+         {
+          "id": "C",
+          "path": [
+           [
+            48,
+            176
+           ],
+           [
+            44,
+            188
+           ]
+          ],
+          "kind": "rush"
+         },
+         {
+          "id": "bRD",
+          "path": [
+           [
+            24,
+            194
+           ]
+          ],
+          "kind": "dribble"
+         },
+         {
+          "id": "bC",
+          "path": [
+           [
+            56,
+            176
+           ]
+          ],
+          "kind": "run"
+         }
+        ]
+       },
+       {
+        "caption": "bRD rims it up the left wall. LW steps up to bRW and LD slides up behind.",
+        "moves": [
+         {
+          "id": "LW",
+          "path": [
+           [
+            12,
+            152
+           ]
+          ],
+          "kind": "rush"
+         },
+         {
+          "id": "LD",
+          "path": [
+           [
+            18,
+            128
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "RW",
+          "path": [
+           [
+            48,
+            142
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "RD",
+          "path": [
+           [
+            40,
+            116
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "ball": {
+         "to": "bRW",
+         "at": 0.3
+        }
+       },
+       {
+        "caption": "No room and no pass to the middle: LW and LD win the puck on the wall.",
+        "moves": [
+         {
+          "id": "LW",
+          "path": [
+           [
+            9,
+            158
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "LD",
+          "path": [
+           [
+            12,
+            142
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "bRW",
+          "path": [
+           [
+            5,
+            154
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "ball": {
+         "to": "LW",
+         "at": 0.6
+        }
+       }
+      ]
+     }
+    }
+   },
+   {
+    "id": "forecheck_212",
+    "title": "2-1-2 forecheck",
+    "desc": "Two forwards go in deep, one stays high.",
+    "levels": [
+     1,
+     2
+    ],
+    "lesson": {
+     "board": {
+      "title": "Trapping the puck on the wall",
+      "a": "breakout",
+      "b": "forecheck_212",
+      "view": [
+       0,
+       100
+      ],
+      "remove": [
+       "bG"
+      ],
+      "ball": {
+       "holder": "LD"
+      },
+      "focus": [
+       "bC",
+       "bLW",
+       "bRW"
+      ],
+      "players": [
+       {
+        "id": "LD",
+        "x": 20,
+        "y": 14
+       }
+      ],
+      "steps": [
+       {
+        "caption": "F1 (bC) attacks LD fast and angles LD toward the boards.",
+        "moves": [
+         {
+          "id": "bC",
+          "path": [
+           [
+            22,
+            16
+           ]
+          ],
+          "kind": "rush"
+         },
+         {
+          "id": "LD",
+          "path": [
+           [
+            12,
+            12
+           ]
+          ],
+          "kind": "dribble"
+         },
+         {
+          "id": "bLW",
+          "path": [
+           [
+            48,
+            22
+           ]
+          ],
+          "kind": "rush"
+         }
+        ]
+       },
+       {
+        "caption": "F2 (bLW) cuts off the pass to RD, so LD has to rim it up the wall to LW.",
+        "moves": [
+         {
+          "id": "bLW",
+          "path": [
+           [
+            47,
+            22
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "bRW",
+          "path": [
+           [
+            14,
+            56
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "bRD",
+          "path": [
+           [
+            12,
+            74
+           ]
+          ],
+          "kind": "rush"
+         }
+        ],
+        "ball": {
+         "to": "LW",
+         "at": 0.4
+        }
+       },
+       {
+        "caption": "F3 (bRW) and the pinching bRD squeeze LW against the boards and strip the puck.",
+        "moves": [
+         {
+          "id": "bRW",
+          "path": [
+           [
+            10,
+            60
+           ]
+          ],
+          "kind": "rush"
+         },
+         {
+          "id": "bRD",
+          "path": [
+           [
+            8,
+            68
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "LW",
+          "path": [
+           [
+            5,
+            63
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "ball": {
+         "to": "bRW",
+         "at": 0.6
+        }
+       },
+       {
+        "caption": "bRW feeds bC, who is wide open in front of the net.",
+        "moves": [
+         {
+          "id": "bC",
+          "path": [
+           [
+            34,
+            24
+           ]
+          ],
+          "kind": "cut"
+         },
+         {
+          "id": "LD",
+          "path": [
+           [
+            26,
+            18
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "ball": {
+         "to": "bC",
+         "at": 0.3
+        },
+        "dur": 1.8
+       }
+      ]
+     }
+    }
+   },
+   {
+    "id": "c_trap131",
+    "title": "1-3-1 trap",
+    "desc": "Clog the middle of the ice and wait for the carrier.",
+    "levels": [
+     1
+    ],
+    "lesson": {
+     "board": {
+      "title": "Into the trap",
+      "view": [
+       0,
+       180
+      ],
+      "remove": [],
+      "players": [
+       {
+        "id": "C",
+        "x": 42.5,
+        "y": 138,
+        "team": "a",
+        "label": "C"
+       },
+       {
+        "id": "LW",
+        "x": 12,
+        "y": 108,
+        "team": "a",
+        "label": "LW"
+       },
+       {
+        "id": "LD",
+        "x": 42.5,
+        "y": 104,
+        "team": "a",
+        "label": "LD"
+       },
+       {
+        "id": "RW",
+        "x": 73,
+        "y": 108,
+        "team": "a",
+        "label": "RW"
+       },
+       {
+        "id": "RD",
+        "x": 42.5,
+        "y": 70,
+        "team": "a",
+        "label": "RD"
+       },
+       {
+        "id": "G",
+        "x": 42.5,
+        "y": 14,
+        "team": "a",
+        "label": "G"
+       },
+       {
+        "id": "bC",
+        "x": 42.5,
+        "y": 168,
+        "team": "b",
+        "label": "C"
+       },
+       {
+        "id": "bLW",
+        "x": 72,
+        "y": 162,
+        "team": "b",
+        "label": "W"
+       },
+       {
+        "id": "bRW",
+        "x": 14,
+        "y": 162,
+        "team": "b",
+        "label": "W"
+       }
+      ],
+      "ball": {
+       "holder": "bC"
+      },
+      "focus": [
+       "C",
+       "RW",
+       "LD"
+      ],
+      "steps": [
+       {
+        "caption": "bC carries up ice. C, the top of the trap, steers bC toward the right side.",
+        "moves": [
+         {
+          "id": "bC",
+          "path": [
+           [
+            58,
+            148
+           ]
+          ],
+          "kind": "dribble"
+         },
+         {
+          "id": "C",
+          "path": [
+           [
+            44,
+            146
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "bLW",
+          "path": [
+           [
+            76,
+            140
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "bRW",
+          "path": [
+           [
+            20,
+            140
+           ]
+          ],
+          "kind": "run"
+         }
+        ]
+       },
+       {
+        "caption": "bC reaches the red line on the right, where RW and LD are waiting.",
+        "moves": [
+         {
+          "id": "bC",
+          "path": [
+           [
+            68,
+            102
+           ]
+          ],
+          "kind": "dribble"
+         },
+         {
+          "id": "RW",
+          "path": [
+           [
+            76,
+            98
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "LD",
+          "path": [
+           [
+            58,
+            100
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "LW",
+          "path": [
+           [
+            30,
+            104
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "bLW",
+          "path": [
+           [
+            80,
+            118
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "bRW",
+          "path": [
+           [
+            24,
+            114
+           ]
+          ],
+          "kind": "run"
+         }
+        ]
+       },
+       {
+        "caption": "No lane through the middle: bC dumps it in, and RD is first to the puck.",
+        "moves": [
+         {
+          "id": "RD",
+          "path": [
+           [
+            62,
+            22
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "bC",
+          "path": [
+           [
+            66,
+            92
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "C",
+          "path": [
+           [
+            50,
+            120
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "ball": {
+         "x": 70,
+         "y": 8,
+         "at": 0.2
+        }
+       }
+      ]
+     }
+    }
+   }
+  ],
+  "special_teams": [
+   {
+    "id": "pp_131",
+    "title": "1-3-1 power play",
+    "desc": "One at the point, three across, one at the net.",
+    "levels": [
+     1,
+     2
+    ],
+    "lesson": {
+     "board": {
+      "title": "1-3-1 seam pass",
+      "a": "power_play_umbrella",
+      "b": "penalty_kill_box",
+      "view": [
+       110,
+       200
+      ],
+      "remove": [
+       "G"
+      ],
+      "players": [
+       {
+        "id": "LD",
+        "x": 42.5,
+        "y": 134
+       },
+       {
+        "id": "RD",
+        "x": 70,
+        "y": 158
+       },
+       {
+        "id": "LW",
+        "x": 16,
+        "y": 160
+       },
+       {
+        "id": "C",
+        "x": 42.5,
+        "y": 160
+       },
+       {
+        "id": "RW",
+        "x": 42.5,
+        "y": 182
+       }
+      ],
+      "ball": {
+       "holder": "LD"
+      },
+      "focus": [
+       "LW",
+       "C"
+      ],
+      "steps": [
+       {
+        "caption": "The quarterback LD moves it to RD on the right flank; the box shifts toward RD.",
+        "moves": [
+         {
+          "id": "bC",
+          "path": [
+           [
+            58,
+            160
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "bLD",
+          "path": [
+           [
+            56,
+            176
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "bRW",
+          "path": [
+           [
+            38,
+            158
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "ball": {
+         "to": "RD",
+         "at": 0.3
+        }
+       },
+       {
+        "caption": "RD fakes a shot; C, the bumper, slides into the slot and pulls bRW in too.",
+        "moves": [
+         {
+          "id": "C",
+          "path": [
+           [
+            48,
+            166
+           ]
+          ],
+          "kind": "cut"
+         },
+         {
+          "id": "bRW",
+          "path": [
+           [
+            42,
+            162
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "RD",
+          "path": [
+           [
+            68,
+            162
+           ]
+          ],
+          "kind": "dribble"
+         }
+        ]
+       },
+       {
+        "caption": "The seam opens: RD threads it across to LW in the left circle.",
+        "moves": [
+         {
+          "id": "LW",
+          "path": [
+           [
+            18,
+            165
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "bRD",
+          "path": [
+           [
+            35,
+            178
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "ball": {
+         "to": "LW",
+         "at": 0.3
+        },
+        "dur": 1.8
+       },
+       {
+        "caption": "LW one-times it while RW screens the goalie.",
+        "moves": [
+         {
+          "id": "bG",
+          "path": [
+           [
+            39,
+            186
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "RW",
+          "path": [
+           [
+            44,
+            183
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "ball": {
+         "x": 42.5,
+         "y": 190,
+         "at": 0.15
+        },
+        "dur": 1.6
+       }
+      ]
+     }
+    }
+   },
+   {
+    "id": "y_pk_box",
+    "title": "Box penalty kill",
+    "desc": "Four killers stay between the puck and the net.",
+    "levels": [
+     0
+    ],
+    "lesson": {
+     "board": {
+      "title": "Box, pressure, clear",
+      "a": "power_play_umbrella",
+      "b": "penalty_kill_box",
+      "view": [
+       100,
+       200
+      ],
+      "remove": [
+       "G"
+      ],
+      "ball": {
+       "holder": "LD"
+      },
+      "focus": [
+       "bC"
+      ],
+      "steps": [
+       {
+        "caption": "The killers hold a box: two forwards high, two defensemen low.",
+        "moves": [
+         {
+          "id": "LD",
+          "path": [
+           [
+            46,
+            134
+           ]
+          ],
+          "kind": "dribble"
+         },
+         {
+          "id": "bC",
+          "path": [
+           [
+            50,
+            156
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "bRW",
+          "path": [
+           [
+            35,
+            156
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "dur": 1.8
+       },
+       {
+        "caption": "The puck goes to C on the half-wall. bC steps up and bLD guards the low pass.",
+        "moves": [
+         {
+          "id": "bC",
+          "path": [
+           [
+            58,
+            163
+           ]
+          ],
+          "kind": "rush"
+         },
+         {
+          "id": "bLD",
+          "path": [
+           [
+            56,
+            177
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "bRW",
+          "path": [
+           [
+            42,
+            160
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "ball": {
+         "to": "C",
+         "at": 0.3
+        }
+       },
+       {
+        "caption": "C bobbles it, and bC pokes the puck free.",
+        "moves": [
+         {
+          "id": "bC",
+          "path": [
+           [
+            61,
+            166
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "C",
+          "path": [
+           [
+            64,
+            170
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "ball": {
+         "to": "bC",
+         "at": 0.6
+        },
+        "dur": 1.8
+       },
+       {
+        "caption": "bC clears it out of the zone. The power play has to skate back and start over.",
+        "moves": [
+         {
+          "id": "LD",
+          "path": [
+           [
+            44,
+            118
+           ]
+          ],
+          "kind": "run",
+          "delay": 0.2
+         },
+         {
+          "id": "RD",
+          "path": [
+           [
+            66,
+            124
+           ]
+          ],
+          "kind": "run",
+          "delay": 0.2
+         }
+        ],
+        "ball": {
+         "x": 42,
+         "y": 100,
+         "at": 0.1
+        }
+       }
+      ]
+     }
+    }
+   },
+   {
+    "id": "n_6on5",
+    "title": "Six on five",
+    "desc": "With the goalie pulled, the extra attacker looks for the back post.",
+    "levels": [
+     2
+    ],
+    "lesson": {
+     "board": {
+      "title": "Six on five",
+      "view": [
+       115,
+       200
+      ],
+      "remove": [],
+      "players": [
+       {
+        "id": "LD",
+        "x": 42.5,
+        "y": 132,
+        "team": "a",
+        "label": "LD"
+       },
+       {
+        "id": "RD",
+        "x": 70,
+        "y": 156,
+        "team": "a",
+        "label": "RD"
+       },
+       {
+        "id": "LW",
+        "x": 16,
+        "y": 160,
+        "team": "a",
+        "label": "LW"
+       },
+       {
+        "id": "C",
+        "x": 42.5,
+        "y": 157,
+        "team": "a",
+        "label": "C"
+       },
+       {
+        "id": "RW",
+        "x": 48,
+        "y": 177,
+        "team": "a",
+        "label": "RW"
+       },
+       {
+        "id": "X",
+        "x": 24,
+        "y": 182,
+        "team": "a",
+        "label": "X"
+       },
+       {
+        "id": "bG",
+        "x": 42.5,
+        "y": 186,
+        "team": "b",
+        "label": "G"
+       },
+       {
+        "id": "bLD",
+        "x": 62,
+        "y": 166,
+        "team": "b",
+        "label": "D"
+       },
+       {
+        "id": "bRD",
+        "x": 44,
+        "y": 181,
+        "team": "b",
+        "label": "D"
+       },
+       {
+        "id": "bC",
+        "x": 52,
+        "y": 150,
+        "team": "b",
+        "label": "C"
+       },
+       {
+        "id": "bRW",
+        "x": 34,
+        "y": 165,
+        "team": "b",
+        "label": "W"
+       },
+       {
+        "id": "bLW",
+        "x": 28,
+        "y": 141,
+        "team": "b",
+        "label": "W"
+       }
+      ],
+      "ball": {
+       "holder": "RD"
+      },
+      "focus": [
+       "X",
+       "bRD"
+      ],
+      "steps": [
+       {
+        "caption": "Six on five. RD has the puck on the right wall, and the diamond leans toward it.",
+        "moves": [
+         {
+          "id": "RD",
+          "path": [
+           [
+            72,
+            160
+           ]
+          ],
+          "kind": "dribble"
+         },
+         {
+          "id": "bLD",
+          "path": [
+           [
+            64,
+            164
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "bC",
+          "path": [
+           [
+            56,
+            152
+           ]
+          ],
+          "kind": "run"
+         }
+        ]
+       },
+       {
+        "caption": "RD walks down the wall. bRD has to shade toward the puck and the near post.",
+        "moves": [
+         {
+          "id": "RD",
+          "path": [
+           [
+            74,
+            172
+           ]
+          ],
+          "kind": "dribble"
+         },
+         {
+          "id": "bLD",
+          "path": [
+           [
+            66,
+            176
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "bRD",
+          "path": [
+           [
+            48,
+            182
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "bRW",
+          "path": [
+           [
+            42,
+            169
+           ]
+          ],
+          "kind": "run"
+         }
+        ]
+       },
+       {
+        "caption": "RD slides it across the crease to X, alone at the back post.",
+        "moves": [
+         {
+          "id": "X",
+          "path": [
+           [
+            30,
+            185
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "ball": {
+         "to": "X",
+         "at": 0.3
+        },
+        "dur": 1.8
+       },
+       {
+        "caption": "X taps it in before bG can push across.",
+        "moves": [
+         {
+          "id": "bG",
+          "path": [
+           [
+            39,
+            186
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "ball": {
+         "x": 41,
+         "y": 190,
+         "at": 0.2
+        },
+        "dur": 1.6
+       }
+      ]
+     }
+    }
+   }
+  ],
+  "plays": [
+   {
+    "id": "y_breakout_wall",
+    "title": "Breakout up the boards",
+    "desc": "Defenseman to the winger on the boards, then out.",
+    "levels": [
+     0
+    ],
+    "lesson": {
+     "board": {
+      "title": "Win the wall",
+      "a": "breakout",
+      "b": "forecheck_212",
+      "view": [
+       0,
+       100
+      ],
+      "remove": [
+       "bG"
+      ],
+      "ball": {
+       "holder": "LD"
+      },
+      "focus": [
+       "LW",
+       "bRD"
+      ],
+      "players": [
+       {
+        "id": "bRD",
+        "x": 24,
+        "y": 90
+       }
+      ],
+      "steps": [
+       {
+        "caption": "LD has the puck. LW posts up on the wall near the hash marks, back to the boards.",
+        "moves": [
+         {
+          "id": "LW",
+          "path": [
+           [
+            4,
+            50
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "LD",
+          "path": [
+           [
+            18,
+            14
+           ]
+          ],
+          "kind": "dribble"
+         },
+         {
+          "id": "bC",
+          "path": [
+           [
+            24,
+            20
+           ]
+          ],
+          "kind": "rush"
+         }
+        ]
+       },
+       {
+        "caption": "LD rims it up the boards to LW, and bRD pinches down to take it away.",
+        "moves": [
+         {
+          "id": "bRD",
+          "path": [
+           [
+            16,
+            72
+           ],
+           [
+            9,
+            58
+           ]
+          ],
+          "kind": "rush"
+         },
+         {
+          "id": "C",
+          "path": [
+           [
+            30,
+            56
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "bRW",
+          "path": [
+           [
+            16,
+            52
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "ball": {
+         "to": "LW",
+         "at": 0.3
+        }
+       },
+       {
+        "caption": "LW chips it off the boards past bRD, and C skates onto it with speed.",
+        "moves": [
+         {
+          "id": "C",
+          "path": [
+           [
+            24,
+            88
+           ]
+          ],
+          "kind": "cut"
+         },
+         {
+          "id": "bRD",
+          "path": [
+           [
+            7,
+            55
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "LW",
+          "path": [
+           [
+            10,
+            70
+           ]
+          ],
+          "kind": "run",
+          "delay": 0.3
+         }
+        ],
+        "ball": {
+         "to": "C",
+         "at": 0.5
+        }
+       }
+      ]
+     }
+    }
+   },
+   {
+    "id": "breakout",
+    "title": "Breakout: D-to-D",
+    "desc": "Defenseman to defenseman, then up the weak side.",
+    "levels": [
+     1,
+     2
+    ],
+    "lesson": {
+     "board": {
+      "title": "D-to-D breakout",
+      "a": "breakout",
+      "b": "forecheck_212",
+      "view": [
+       0,
+       100
+      ],
+      "remove": [
+       "bG"
+      ],
+      "ball": {
+       "holder": "LD"
+      },
+      "focus": [
+       "LD",
+       "RD"
+      ],
+      "players": [
+       {
+        "id": "LD",
+        "x": 22,
+        "y": 12
+       }
+      ],
+      "steps": [
+       {
+        "caption": "LD picks up the puck behind the net with bC chasing.",
+        "moves": [
+         {
+          "id": "LD",
+          "path": [
+           [
+            34,
+            5
+           ]
+          ],
+          "kind": "dribble"
+         },
+         {
+          "id": "bC",
+          "path": [
+           [
+            26,
+            10
+           ]
+          ],
+          "kind": "rush"
+         },
+         {
+          "id": "RD",
+          "path": [
+           [
+            58,
+            14
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "bRW",
+          "path": [
+           [
+            18,
+            46
+           ]
+          ],
+          "kind": "run"
+         }
+        ]
+       },
+       {
+        "caption": "The near side is clogged, so LD reverses it D-to-D to RD on the open side.",
+        "moves": [
+         {
+          "id": "RD",
+          "path": [
+           [
+            56,
+            9
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "C",
+          "path": [
+           [
+            54,
+            30
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "bC",
+          "path": [
+           [
+            33,
+            10
+           ]
+          ],
+          "kind": "rush"
+         },
+         {
+          "id": "bLW",
+          "path": [
+           [
+            60,
+            30
+           ]
+          ],
+          "kind": "rush"
+         }
+        ],
+        "ball": {
+         "to": "RD",
+         "at": 0.4
+        }
+       },
+       {
+        "caption": "RD rips it up the wall to RW before bLW can close.",
+        "moves": [
+         {
+          "id": "RW",
+          "path": [
+           [
+            79,
+            50
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "C",
+          "path": [
+           [
+            62,
+            42
+           ]
+          ],
+          "kind": "cut"
+         },
+         {
+          "id": "bLW",
+          "path": [
+           [
+            64,
+            22
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "ball": {
+         "to": "RW",
+         "at": 0.25
+        },
+        "dur": 1.8
+       },
+       {
+        "caption": "RW bumps it to C flying through the middle, and the team is out with speed.",
+        "moves": [
+         {
+          "id": "C",
+          "path": [
+           [
+            56,
+            78
+           ]
+          ],
+          "kind": "dribble"
+         },
+         {
+          "id": "LW",
+          "path": [
+           [
+            18,
+            92
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "RW",
+          "path": [
+           [
+            76,
+            74
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "ball": {
+         "to": "C",
+         "at": 0.2
+        }
+       }
+      ]
+     }
+    }
+   },
+   {
+    "id": "y_regroup",
+    "title": "Regroup",
+    "desc": "Pass back, build speed, and come again.",
+    "levels": [
+     0
+    ],
+    "lesson": {
+     "board": {
+      "title": "Back, then forward",
+      "view": [
+       60,
+       200
+      ],
+      "remove": [],
+      "players": [
+       {
+        "id": "C",
+        "x": 42.5,
+        "y": 102,
+        "team": "a",
+        "label": "C"
+       },
+       {
+        "id": "LW",
+        "x": 12,
+        "y": 104,
+        "team": "a",
+        "label": "LW"
+       },
+       {
+        "id": "RW",
+        "x": 74,
+        "y": 104,
+        "team": "a",
+        "label": "RW"
+       },
+       {
+        "id": "LD",
+        "x": 34,
+        "y": 80,
+        "team": "a",
+        "label": "LD"
+       },
+       {
+        "id": "RD",
+        "x": 56,
+        "y": 80,
+        "team": "a",
+        "label": "RD"
+       },
+       {
+        "id": "bLD",
+        "x": 56,
+        "y": 134,
+        "team": "b",
+        "label": "D"
+       },
+       {
+        "id": "bRD",
+        "x": 30,
+        "y": 134,
+        "team": "b",
+        "label": "D"
+       },
+       {
+        "id": "bG",
+        "x": 42.5,
+        "y": 186,
+        "team": "b",
+        "label": "G"
+       }
+      ],
+      "ball": {
+       "holder": "C"
+      },
+      "focus": [
+       "C",
+       "RW"
+      ],
+      "steps": [
+       {
+        "caption": "C carries toward the blue line, but bLD and bRD stand up. There’s no room.",
+        "moves": [
+         {
+          "id": "C",
+          "path": [
+           [
+            42.5,
+            114
+           ]
+          ],
+          "kind": "dribble"
+         },
+         {
+          "id": "LW",
+          "path": [
+           [
+            12,
+            116
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "RW",
+          "path": [
+           [
+            74,
+            116
+           ]
+          ],
+          "kind": "run"
+         }
+        ]
+       },
+       {
+        "caption": "C passes back to LD, and LW and RW curl back to build speed.",
+        "moves": [
+         {
+          "id": "LW",
+          "path": [
+           [
+            6,
+            112
+           ],
+           [
+            16,
+            94
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "RW",
+          "path": [
+           [
+            80,
+            112
+           ],
+           [
+            66,
+            94
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "C",
+          "path": [
+           [
+            50,
+            106
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "LD",
+          "path": [
+           [
+            36,
+            86
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "ball": {
+         "to": "LD",
+         "at": 0.3
+        }
+       },
+       {
+        "caption": "LD hits RW at full speed, and RW carries over the line past the defenders.",
+        "moves": [
+         {
+          "id": "RW",
+          "path": [
+           [
+            72,
+            112
+           ],
+           [
+            76,
+            138
+           ]
+          ],
+          "kind": "dribble"
+         },
+         {
+          "id": "C",
+          "path": [
+           [
+            46,
+            130
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "LW",
+          "path": [
+           [
+            18,
+            130
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "bLD",
+          "path": [
+           [
+            62,
+            144
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "ball": {
+         "to": "RW",
+         "at": 0.15
+        }
+       }
+      ]
+     }
+    }
+   },
+   {
+    "id": "c_dump_chase",
+    "title": "Dump and chase",
+    "desc": "Shoot it in deep and win it back.",
+    "levels": [
+     1
+    ],
+    "lesson": {
+     "board": {
+      "title": "Chip it in, win it back",
+      "a": "offensive_zone",
+      "b": "zone_defense",
+      "view": [
+       85,
+       200
+      ],
+      "players": [
+       {
+        "id": "C",
+        "x": 42.5,
+        "y": 104
+       },
+       {
+        "id": "LW",
+        "x": 16,
+        "y": 108
+       },
+       {
+        "id": "RW",
+        "x": 68,
+        "y": 106
+       },
+       {
+        "id": "LD",
+        "x": 26,
+        "y": 88
+       },
+       {
+        "id": "RD",
+        "x": 58,
+        "y": 88
+       },
+       {
+        "id": "bLD",
+        "x": 55,
+        "y": 134
+       },
+       {
+        "id": "bRD",
+        "x": 30,
+        "y": 134
+       },
+       {
+        "id": "bC",
+        "x": 42.5,
+        "y": 146
+       },
+       {
+        "id": "bLW",
+        "x": 66,
+        "y": 152
+       },
+       {
+        "id": "bRW",
+        "x": 20,
+        "y": 152
+       }
+      ],
+      "remove": [
+       "G"
+      ],
+      "ball": {
+       "holder": "C"
+      },
+      "focus": [
+       "RW",
+       "bLD"
+      ],
+      "steps": [
+       {
+        "caption": "bLD and bRD stand up at their blue line with a tight gap: no room to carry in.",
+        "moves": [
+         {
+          "id": "C",
+          "path": [
+           [
+            44,
+            118
+           ]
+          ],
+          "kind": "dribble"
+         },
+         {
+          "id": "bLD",
+          "path": [
+           [
+            52,
+            130
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "bRD",
+          "path": [
+           [
+            34,
+            130
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "RW",
+          "path": [
+           [
+            70,
+            118
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "LW",
+          "path": [
+           [
+            17,
+            118
+           ]
+          ],
+          "kind": "run"
+         }
+        ]
+       },
+       {
+        "caption": "C chips the puck past the defense into the far corner, away from the goalie.",
+        "moves": [
+         {
+          "id": "C",
+          "path": [
+           [
+            50,
+            138
+           ]
+          ],
+          "kind": "run",
+          "delay": 0.2
+         },
+         {
+          "id": "RW",
+          "path": [
+           [
+            73,
+            148
+           ]
+          ],
+          "kind": "run",
+          "delay": 0.15
+         },
+         {
+          "id": "bLD",
+          "path": [
+           [
+            62,
+            160
+           ]
+          ],
+          "kind": "drop"
+         },
+         {
+          "id": "LW",
+          "path": [
+           [
+            20,
+            140
+           ]
+          ],
+          "kind": "run",
+          "delay": 0.2
+         }
+        ],
+        "ball": {
+         "x": 72,
+         "y": 191,
+         "at": 0.15
+        }
+       },
+       {
+        "caption": "RW wins the race and pins bLD on the wall; C swoops in to grab the loose puck.",
+        "moves": [
+         {
+          "id": "RW",
+          "path": [
+           [
+            70,
+            180
+           ]
+          ],
+          "kind": "rush"
+         },
+         {
+          "id": "bLD",
+          "path": [
+           [
+            75,
+            186
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "C",
+          "path": [
+           [
+            60,
+            172
+           ]
+          ],
+          "kind": "cut"
+         }
+        ],
+        "ball": {
+         "to": "C",
+         "at": 0.6
+        },
+        "dur": 2.4
+       }
+      ]
+     }
+    }
+   },
+   {
+    "id": "y_2on1",
+    "title": "Two-on-one",
+    "desc": "Carrier wide, partner to the far post, and read the defender.",
+    "levels": [
+     0
+    ],
+    "lesson": {
+     "board": {
+      "title": "Two on one",
+      "view": [
+       90,
+       200
+      ],
+      "remove": [],
+      "players": [
+       {
+        "id": "RW",
+        "x": 70,
+        "y": 108,
+        "team": "a",
+        "label": "RW"
+       },
+       {
+        "id": "C",
+        "x": 40,
+        "y": 106,
+        "team": "a",
+        "label": "C"
+       },
+       {
+        "id": "bLD",
+        "x": 47,
+        "y": 150,
+        "team": "b",
+        "label": "D"
+       },
+       {
+        "id": "bG",
+        "x": 46,
+        "y": 186,
+        "team": "b",
+        "label": "G"
+       }
+      ],
+      "ball": {
+       "holder": "RW"
+      },
+      "focus": [
+       "bLD"
+      ],
+      "steps": [
+       {
+        "caption": "RW carries wide, C drives the middle lane, and bLD skates back between them.",
+        "moves": [
+         {
+          "id": "RW",
+          "path": [
+           [
+            68,
+            140
+           ]
+          ],
+          "kind": "dribble"
+         },
+         {
+          "id": "C",
+          "path": [
+           [
+            40,
+            142
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "bLD",
+          "path": [
+           [
+            52,
+            165
+           ]
+          ],
+          "kind": "run"
+         }
+        ]
+       },
+       {
+        "caption": "bLD slides toward RW, so the pass across to C opens up.",
+        "moves": [
+         {
+          "id": "RW",
+          "path": [
+           [
+            66,
+            162
+           ]
+          ],
+          "kind": "dribble"
+         },
+         {
+          "id": "bLD",
+          "path": [
+           [
+            58,
+            170
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "C",
+          "path": [
+           [
+            40,
+            170
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "ball": {
+         "to": "C",
+         "at": 0.75
+        }
+       },
+       {
+        "caption": "C shoots into the open side before bG can slide across.",
+        "moves": [
+         {
+          "id": "bG",
+          "path": [
+           [
+            43,
+            186
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "ball": {
+         "x": 40,
+         "y": 190,
+         "at": 0.2
+        },
+        "dur": 1.6
+       }
+      ]
+     }
+    }
+   },
+   {
+    "id": "c_3on2",
+    "title": "Three-on-two",
+    "desc": "The middle driver pushes the defense back; the trailer gets the shot.",
+    "levels": [
+     1
+    ],
+    "lesson": {
+     "board": {
+      "title": "Three on two",
+      "view": [
+       90,
+       200
+      ],
+      "remove": [],
+      "players": [
+       {
+        "id": "RW",
+        "x": 70,
+        "y": 98,
+        "team": "a",
+        "label": "RW"
+       },
+       {
+        "id": "C",
+        "x": 44,
+        "y": 96,
+        "team": "a",
+        "label": "C"
+       },
+       {
+        "id": "LW",
+        "x": 18,
+        "y": 98,
+        "team": "a",
+        "label": "LW"
+       },
+       {
+        "id": "bLD",
+        "x": 56,
+        "y": 140,
+        "team": "b",
+        "label": "D"
+       },
+       {
+        "id": "bRD",
+        "x": 30,
+        "y": 140,
+        "team": "b",
+        "label": "D"
+       },
+       {
+        "id": "bG",
+        "x": 42.5,
+        "y": 186,
+        "team": "b",
+        "label": "G"
+       }
+      ],
+      "ball": {
+       "holder": "RW"
+      },
+      "focus": [
+       "C",
+       "LW"
+      ],
+      "steps": [
+       {
+        "caption": "Three attackers against two: RW wide, C up the middle, LW a step behind.",
+        "moves": [
+         {
+          "id": "RW",
+          "path": [
+           [
+            70,
+            130
+           ]
+          ],
+          "kind": "dribble"
+         },
+         {
+          "id": "C",
+          "path": [
+           [
+            44,
+            132
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "LW",
+          "path": [
+           [
+            20,
+            118
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "bLD",
+          "path": [
+           [
+            56,
+            156
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "bRD",
+          "path": [
+           [
+            32,
+            156
+           ]
+          ],
+          "kind": "run"
+         }
+        ]
+       },
+       {
+        "caption": "C drives hard to the net and pushes both defenders back toward their goalie.",
+        "moves": [
+         {
+          "id": "C",
+          "path": [
+           [
+            46,
+            174
+           ]
+          ],
+          "kind": "cut"
+         },
+         {
+          "id": "bLD",
+          "path": [
+           [
+            54,
+            171
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "bRD",
+          "path": [
+           [
+            36,
+            175
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "RW",
+          "path": [
+           [
+            70,
+            156
+           ]
+          ],
+          "kind": "dribble"
+         },
+         {
+          "id": "LW",
+          "path": [
+           [
+            30,
+            146
+           ]
+          ],
+          "kind": "run"
+         }
+        ]
+       },
+       {
+        "caption": "The ice behind them is open: RW passes across to LW, the late trailer.",
+        "moves": [
+         {
+          "id": "LW",
+          "path": [
+           [
+            36,
+            154
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "ball": {
+         "to": "LW",
+         "at": 0.3
+        },
+        "dur": 1.8
+       },
+       {
+        "caption": "LW shoots through C’s screen.",
+        "moves": [],
+        "ball": {
+         "x": 42.5,
+         "y": 190,
+         "at": 0.2
+        },
+        "dur": 1.4
+       }
+      ]
+     }
+    }
+   },
+   {
+    "id": "y_cycle",
+    "title": "Cycle",
+    "desc": "Work the puck low along the boards until a defender breaks.",
+    "levels": [
+     0
+    ],
+    "lesson": {
+     "board": {
+      "title": "Cycling down low",
+      "a": "offensive_zone",
+      "b": "zone_defense",
+      "view": [
+       115,
+       200
+      ],
+      "players": [
+       {
+        "id": "RW",
+        "x": 74,
+        "y": 182
+       },
+       {
+        "id": "C",
+        "x": 62,
+        "y": 160
+       },
+       {
+        "id": "LW",
+        "x": 30,
+        "y": 172
+       },
+       {
+        "id": "LD",
+        "x": 20,
+        "y": 132
+       },
+       {
+        "id": "RD",
+        "x": 65,
+        "y": 132
+       },
+       {
+        "id": "bLD",
+        "x": 66,
+        "y": 185
+       },
+       {
+        "id": "bRD",
+        "x": 38,
+        "y": 180
+       },
+       {
+        "id": "bC",
+        "x": 52,
+        "y": 168
+       },
+       {
+        "id": "bLW",
+        "x": 62,
+        "y": 145
+       },
+       {
+        "id": "bRW",
+        "x": 25,
+        "y": 145
+       }
+      ],
+      "remove": [
+       "G"
+      ],
+      "ball": {
+       "holder": "RW"
+      },
+      "focus": [
+       "RW",
+       "C"
+      ],
+      "steps": [
+       {
+        "caption": "RW protects the puck in the corner, skating up the wall with bLD right behind.",
+        "moves": [
+         {
+          "id": "RW",
+          "path": [
+           [
+            79,
+            168
+           ]
+          ],
+          "kind": "dribble"
+         },
+         {
+          "id": "bLD",
+          "path": [
+           [
+            74,
+            174
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "C",
+          "path": [
+           [
+            66,
+            166
+           ]
+          ],
+          "kind": "run"
+         }
+        ]
+       },
+       {
+        "caption": "RW leaves the puck along the boards for C, who swings in low behind RW.",
+        "moves": [
+         {
+          "id": "RW",
+          "path": [
+           [
+            76,
+            156
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "C",
+          "path": [
+           [
+            74,
+            180
+           ]
+          ],
+          "kind": "cut"
+         },
+         {
+          "id": "bLD",
+          "path": [
+           [
+            76,
+            165
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "bC",
+          "path": [
+           [
+            58,
+            174
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "ball": {
+         "to": "C",
+         "at": 0.5
+        }
+       },
+       {
+        "caption": "bLD is caught too high. C walks out of the corner and finds LW at the far post.",
+        "moves": [
+         {
+          "id": "C",
+          "path": [
+           [
+            63,
+            184
+           ]
+          ],
+          "kind": "dribble"
+         },
+         {
+          "id": "LW",
+          "path": [
+           [
+            34,
+            182
+           ]
+          ],
+          "kind": "cut"
+         },
+         {
+          "id": "bC",
+          "path": [
+           [
+            56,
+            180
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "ball": {
+         "to": "LW",
+         "at": 0.6
+        }
+       }
+      ]
+     }
+    }
+   },
+   {
+    "id": "c_pinch",
+    "title": "Pinch",
+    "desc": "A defenseman steps down the boards to keep the puck in; a forward covers.",
+    "levels": [
+     1
+    ],
+    "lesson": {
+     "board": {
+      "title": "The pinch and the cover",
+      "a": "offensive_zone",
+      "b": "zone_defense",
+      "view": [
+       110,
+       200
+      ],
+      "players": [
+       {
+        "id": "bLD",
+        "x": 56,
+        "y": 180
+       }
+      ],
+      "remove": [
+       "G"
+      ],
+      "ball": {
+       "holder": "bLD"
+      },
+      "focus": [
+       "RD",
+       "C"
+      ],
+      "steps": [
+       {
+        "caption": "bLD rims the puck up the boards to get it out of the zone.",
+        "moves": [
+         {
+          "id": "bLW",
+          "path": [
+           [
+            74,
+            144
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "RW",
+          "path": [
+           [
+            70,
+            170
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "ball": {
+         "x": 80,
+         "y": 148,
+         "at": 0.3
+        },
+        "dur": 1.8
+       },
+       {
+        "caption": "RD pinches: charging down the wall and beats bLW to the puck.",
+        "moves": [
+         {
+          "id": "RD",
+          "path": [
+           [
+            78,
+            144
+           ]
+          ],
+          "kind": "rush"
+         },
+         {
+          "id": "bLW",
+          "path": [
+           [
+            76,
+            138
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "C",
+          "path": [
+           [
+            56,
+            140
+           ],
+           [
+            62,
+            132
+           ]
+          ],
+          "kind": "run",
+          "delay": 0.2
+         }
+        ],
+        "ball": {
+         "to": "RD",
+         "at": 0.6
+        }
+       },
+       {
+        "caption": "C covers RD's spot at the point. RD sends it back low to RW to keep the attack alive.",
+        "moves": [
+         {
+          "id": "C",
+          "path": [
+           [
+            66,
+            128
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "RD",
+          "path": [
+           [
+            76,
+            150
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "RW",
+          "path": [
+           [
+            72,
+            168
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "ball": {
+         "to": "RW",
+         "at": 0.4
+        }
+       }
+      ]
+     }
+    }
+   },
+   {
+    "id": "n_stretch",
+    "title": "Stretch pass",
+    "desc": "A long pass from the defensive end to a forward at the far blue line.",
+    "levels": [
+     2
+    ],
+    "lesson": {
+     "board": {
+      "title": "Stretch pass",
+      "view": [
+       0,
+       200
+      ],
+      "remove": [],
+      "players": [
+       {
+        "id": "LD",
+        "x": 30,
+        "y": 22,
+        "team": "a",
+        "label": "LD"
+       },
+       {
+        "id": "RD",
+        "x": 60,
+        "y": 18,
+        "team": "a",
+        "label": "RD"
+       },
+       {
+        "id": "C",
+        "x": 44,
+        "y": 42,
+        "team": "a",
+        "label": "C"
+       },
+       {
+        "id": "LW",
+        "x": 12,
+        "y": 56,
+        "team": "a",
+        "label": "LW"
+       },
+       {
+        "id": "RW",
+        "x": 76,
+        "y": 50,
+        "team": "a",
+        "label": "RW"
+       },
+       {
+        "id": "G",
+        "x": 42.5,
+        "y": 14,
+        "team": "a",
+        "label": "G"
+       },
+       {
+        "id": "bC",
+        "x": 38,
+        "y": 34,
+        "team": "b",
+        "label": "C"
+       },
+       {
+        "id": "bRW",
+        "x": 18,
+        "y": 66,
+        "team": "b",
+        "label": "W"
+       },
+       {
+        "id": "bLD",
+        "x": 58,
+        "y": 150,
+        "team": "b",
+        "label": "D"
+       },
+       {
+        "id": "bRD",
+        "x": 28,
+        "y": 150,
+        "team": "b",
+        "label": "D"
+       },
+       {
+        "id": "bG",
+        "x": 42.5,
+        "y": 186,
+        "team": "b",
+        "label": "G"
+       }
+      ],
+      "ball": {
+       "holder": "LD"
+      },
+      "focus": [
+       "RW",
+       "LD"
+      ],
+      "notes": [
+       {
+        "x": 70,
+        "y": 131,
+        "text": "Far blue line"
+       }
+      ],
+      "steps": [
+       {
+        "caption": "LD wins the puck in their own end. RW leaves early and sprints up the far wall.",
+        "moves": [
+         {
+          "id": "LD",
+          "path": [
+           [
+            32,
+            26
+           ]
+          ],
+          "kind": "dribble"
+         },
+         {
+          "id": "RW",
+          "path": [
+           [
+            78,
+            96
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "bC",
+          "path": [
+           [
+            36,
+            34
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "C",
+          "path": [
+           [
+            46,
+            56
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "dur": 2.4
+       },
+       {
+        "caption": "LD fires a long pass over two lines to RW, just short of the far blue line.",
+        "moves": [
+         {
+          "id": "RW",
+          "path": [
+           [
+            78,
+            120
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "bLD",
+          "path": [
+           [
+            62,
+            142
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "C",
+          "path": [
+           [
+            48,
+            76
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "ball": {
+         "to": "RW",
+         "at": 0.25
+        }
+       },
+       {
+        "caption": "RW takes it in stride, onside, and attacks with speed.",
+        "moves": [
+         {
+          "id": "RW",
+          "path": [
+           [
+            70,
+            152
+           ]
+          ],
+          "kind": "dribble"
+         },
+         {
+          "id": "bLD",
+          "path": [
+           [
+            62,
+            162
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "bRD",
+          "path": [
+           [
+            36,
+            162
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "C",
+          "path": [
+           [
+            48,
+            100
+           ]
+          ],
+          "kind": "run"
+         }
+        ]
+       }
+      ]
+     }
+    }
+   },
+   {
+    "id": "n_backcheck",
+    "title": "Backcheck",
+    "desc": "A forward races back and takes the trailer.",
+    "levels": [
+     2
+    ],
+    "lesson": {
+     "board": {
+      "title": "Backcheck through the middle",
+      "view": [
+       20,
+       165
+      ],
+      "remove": [],
+      "players": [
+       {
+        "id": "LD",
+        "x": 28,
+        "y": 72,
+        "team": "a",
+        "label": "LD"
+       },
+       {
+        "id": "RD",
+        "x": 58,
+        "y": 72,
+        "team": "a",
+        "label": "RD"
+       },
+       {
+        "id": "C",
+        "x": 48,
+        "y": 150,
+        "team": "a",
+        "label": "C"
+       },
+       {
+        "id": "G",
+        "x": 42.5,
+        "y": 14,
+        "team": "a",
+        "label": "G"
+       },
+       {
+        "id": "bLW",
+        "x": 72,
+        "y": 120,
+        "team": "b",
+        "label": "W"
+       },
+       {
+        "id": "bC",
+        "x": 44,
+        "y": 122,
+        "team": "b",
+        "label": "C"
+       },
+       {
+        "id": "bRW",
+        "x": 20,
+        "y": 134,
+        "team": "b",
+        "label": "W"
+       }
+      ],
+      "ball": {
+       "holder": "bLW"
+      },
+      "focus": [
+       "C",
+       "bRW"
+      ],
+      "steps": [
+       {
+        "caption": "Turnover: three attackers against two. C sprints back through the middle.",
+        "moves": [
+         {
+          "id": "bLW",
+          "path": [
+           [
+            70,
+            90
+           ]
+          ],
+          "kind": "dribble"
+         },
+         {
+          "id": "bC",
+          "path": [
+           [
+            44,
+            90
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "bRW",
+          "path": [
+           [
+            26,
+            112
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "C",
+          "path": [
+           [
+            40,
+            118
+           ]
+          ],
+          "kind": "rush"
+         },
+         {
+          "id": "LD",
+          "path": [
+           [
+            30,
+            62
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "RD",
+          "path": [
+           [
+            58,
+            62
+           ]
+          ],
+          "kind": "run"
+         }
+        ]
+       },
+       {
+        "caption": "RD takes the carrier, LD takes bC driving the net, and C picks up the trailer.",
+        "moves": [
+         {
+          "id": "bLW",
+          "path": [
+           [
+            68,
+            62
+           ]
+          ],
+          "kind": "dribble"
+         },
+         {
+          "id": "RD",
+          "path": [
+           [
+            62,
+            52
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "bC",
+          "path": [
+           [
+            44,
+            50
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "LD",
+          "path": [
+           [
+            38,
+            42
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "bRW",
+          "path": [
+           [
+            30,
+            82
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "C",
+          "path": [
+           [
+            36,
+            90
+           ]
+          ],
+          "kind": "rush"
+         }
+        ]
+       },
+       {
+        "caption": "bLW looks for the trailer, but C gets a stick in the lane and takes the pass.",
+        "moves": [
+         {
+          "id": "C",
+          "path": [
+           [
+            33,
+            80
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "bRW",
+          "path": [
+           [
+            28,
+            74
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "ball": {
+         "to": "C",
+         "at": 0.5
+        }
+       }
+      ]
+     }
+    }
+   }
+  ]
+ }
+}

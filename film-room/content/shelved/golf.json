@@ -1,0 +1,4280 @@
+{
+ "sport": "golf",
+ "levels": [
+  "Weekend golfer",
+  "College",
+  "Tour"
+ ],
+ "levelNotes": [
+  "Handicaps let anyone play anyone; scrambles, casual local rules and picking up keep rounds moving.",
+  "Five play and four count for the team, coaches may advise on the course, and the title ends in match play.",
+  "Seventy-two holes with a cut, long and firm courses with fast greens, and a caddie helping on every shot."
+ ],
+ "tabs": [
+  {
+   "key": "basics",
+   "title": "How golf works",
+   "text": "The parts of a hole, scoring and the formats you'll see."
+  },
+  {
+   "key": "strategy",
+   "title": "Playing the hole",
+   "text": "Where to aim and when to take a risk, seen from above."
+  },
+  {
+   "key": "technique",
+   "title": "The swing and short game",
+   "text": "How the shots are hit, step by step."
+  },
+  {
+   "key": "rules",
+   "title": "Rules and relief",
+   "text": "Penalty areas, drops and relief, drawn where they happen."
+  }
+ ],
+ "topics": {
+  "basics": [
+   {
+    "id": "hole_layout",
+    "title": "Tee to green: how one hole is played",
+    "desc": "Drive, approach, two putts. The parts of a hole and what par means.",
+    "lesson": {
+     "text": "A round is 18 holes, and each one has the same parts.\n\n- **Tee box:** where every hole starts. The first shot, the **tee shot**, can be hit off a small peg.\n- **Fairway:** the short grass down the middle, the best place to hit from.\n- **Rough:** longer grass on both sides. Harder to control the ball from.\n- **Bunkers:** hollows filled with sand.\n- **Penalty areas:** water and other trouble, marked with red or yellow stakes or lines. Going in costs a stroke.\n- **Green:** the very short grass around the hole and flag.\n\nEvery hole has a **par**, the number of strokes a skilled player expects to need. On this par 4, [[A]] drives into the fairway, hits an iron onto the green, and takes two putts: four strokes, a **par**. One fewer is a **birdie**, one more a **bogey**. Every swing counts, including misses and penalty strokes, and the lowest total wins.",
+     "board": {
+      "title": "A par 4, tee to green",
+      "hole": "par4",
+      "view": [
+       -12,
+       445
+      ],
+      "a": "on_tee",
+      "ball": {
+       "x": 0,
+       "y": 0
+      },
+      "steps": [
+       {
+        "caption": "Stroke 1: the tee shot finds the fairway.",
+        "dur": 2.6,
+        "ball": {
+         "x": -4,
+         "y": 262,
+         "at": 0.1,
+         "bend": -0.15
+        }
+       },
+       {
+        "caption": "Stroke 2: the approach shot lands on the green.",
+        "dur": 2.6,
+        "moves": [
+         {
+          "id": "A",
+          "path": [
+           [
+            -7,
+            259
+           ]
+          ],
+          "kind": "motion"
+         }
+        ],
+        "ball": {
+         "x": 5,
+         "y": 416,
+         "at": 0.4
+        }
+       },
+       {
+        "caption": "Strokes 3 and 4: two putts. Four strokes on a par 4 is a par.",
+        "dur": 2.2,
+        "moves": [
+         {
+          "id": "A",
+          "path": [
+           [
+            5,
+            410
+           ]
+          ],
+          "kind": "motion"
+         }
+        ],
+        "ball": {
+         "x": 2,
+         "y": 424,
+         "at": 0.5
+        }
+       }
+      ]
+     },
+     "sources": [
+      {
+       "name": "Official Rules of Golf, Rule 2: the course",
+       "url": "https://www.randa.org/rog/the-rules-of-golf/rule-2"
+      }
+     ],
+     "followups": [
+      "What's the difference between a par 3 and a par 5?",
+      "What do red and yellow stakes mean?",
+      "Why do golfers carry so many clubs?"
+     ]
+    }
+   },
+   {
+    "id": "who_plays_next",
+    "title": "Who plays next: farthest from the hole",
+    "desc": "After the tee shots, the ball farthest away goes first.",
+    "lesson": {
+     "text": "Golfers play in small groups, and there is a normal order.\n\n- **On the tee**, the player with the lowest score on the last hole goes first. That's called having the **honour**.\n- **After that**, whoever is **farthest from the hole** plays next. Here [[C]]'s drive is shortest, so [[C]] plays first, then [[A]], then [[D]], then [[B]].\n- Everyone else stands still, out of the way, and quiet. Nobody walks ahead of a player who is about to hit.\n\nIn ordinary stroke play the rules also allow **ready golf**: if the farther player isn't ready, someone else may go first, as long as it's safe. It keeps the round moving.\n\nOrder matters more in **match play**, where one player plays against another hole by hole: if you play out of turn there, your opponent may make you play the shot again.",
+     "board": {
+      "title": "The order of play",
+      "hole": "par4",
+      "view": [
+       190,
+       432
+      ],
+      "cx": -4,
+      "players": [
+       {
+        "id": "A",
+        "x": -10,
+        "y": 255
+       },
+       {
+        "id": "B",
+        "x": 8,
+        "y": 276
+       },
+       {
+        "id": "C",
+        "x": -26,
+        "y": 224
+       },
+       {
+        "id": "D",
+        "x": 14,
+        "y": 247
+       }
+      ],
+      "ball": {
+       "x": -24,
+       "y": 226
+      },
+      "notes": [
+       {
+        "x": -26,
+        "y": 211,
+        "text": "1st",
+        "step": 1
+       },
+       {
+        "x": -10,
+        "y": 242,
+        "text": "2nd",
+        "step": 2
+       },
+       {
+        "x": 14,
+        "y": 234,
+        "text": "3rd",
+        "step": 3
+       },
+       {
+        "x": 8,
+        "y": 289,
+        "text": "4th",
+        "step": 3
+       }
+      ],
+      "steps": [
+       {
+        "caption": "After four tee shots, C is farthest from the hole, so C plays first.",
+        "dur": 2.6,
+        "ball": {
+         "x": -6,
+         "y": 414,
+         "at": 0.25
+        }
+       },
+       {
+        "caption": "C's ball is now on the green. Next farthest is A.",
+        "dur": 2.2,
+        "moves": [
+         {
+          "id": "C",
+          "path": [
+           [
+            -30,
+            240
+           ]
+          ],
+          "kind": "motion"
+         }
+        ]
+       },
+       {
+        "caption": "Then D, then B, whose drive went longest.",
+        "dur": 2.2,
+        "moves": [
+         {
+          "id": "C",
+          "path": [
+           [
+            -30,
+            262
+           ]
+          ],
+          "kind": "motion"
+         }
+        ]
+       }
+      ]
+     },
+     "sources": [
+      {
+       "name": "Official Rules of Golf, Rule 6.4: order of play",
+       "url": "https://www.randa.org/rog/the-rules-of-golf/rule-6"
+      }
+     ],
+     "followups": [
+      "What is ready golf?",
+      "Why is the farthest player first?",
+      "What happens if you play out of turn?"
+     ]
+    }
+   },
+   {
+    "id": "match_play_basics",
+    "title": "Match play: win the hole, not the total",
+    "desc": "One against one, hole by hole. A big number only loses one hole.",
+    "lesson": {
+     "text": "Most golf on TV is **stroke play**: count every stroke, lowest total wins. **Match play** is the other way to play, one side against another, **hole by hole**.\n\n- Lower score on a hole **wins** it. The same score **halves** it.\n- The match is told in holes, like \"**2 up with 3 to play**.\" It ends when one side leads by more holes than are left.\n- A disaster only costs **one hole**. Here [[B]] hits into the pond and makes a 5, but [[A]] wins the hole with a 3, and that's all [[B]] loses.\n- A player can **concede** an opponent's next stroke, a hole or the match: \"That's good\" means the short putt counts as holed without being hit.\n\nBecause of this, players watch each other. When an opponent is in trouble, the smart play is often safe. When an opponent is close to the hole, you have to attack.",
+     "board": {
+      "title": "Winning a hole in match play",
+      "hole": "par3",
+      "view": [
+       -14,
+       196
+      ],
+      "cx": -4,
+      "players": [
+       {
+        "id": "A",
+        "x": -3,
+        "y": -4
+       },
+       {
+        "id": "B",
+        "x": 3,
+        "y": -4,
+        "team": "b",
+        "label": "B"
+       }
+      ],
+      "ball": {
+       "x": 1,
+       "y": 0
+      },
+      "steps": [
+       {
+        "caption": "B tees off first and comes up short, into the red-staked pond.",
+        "dur": 2.4,
+        "ball": {
+         "x": -8,
+         "y": 149,
+         "at": 0.1,
+         "bend": -0.2
+        }
+       },
+       {
+        "caption": "A now plays safely to the middle of the green.",
+        "dur": 2.4,
+        "ball": {
+         "x": 2,
+         "y": 172,
+         "at": 0.1
+        }
+       },
+       {
+        "caption": "B drops and finishes with a 5; A two-putts for 3. A wins the hole, 1 up.",
+        "dur": 2.4,
+        "moves": [
+         {
+          "id": "A",
+          "path": [
+           [
+            5,
+            168
+           ]
+          ],
+          "kind": "motion"
+         },
+         {
+          "id": "B",
+          "path": [
+           [
+            -22,
+            160
+           ]
+          ],
+          "kind": "motion"
+         }
+        ],
+        "ball": {
+         "x": -6,
+         "y": 176,
+         "at": 0.5
+        }
+       }
+      ]
+     },
+     "sources": [
+      {
+       "name": "Official Rules of Golf, Rule 3.2: match play",
+       "url": "https://www.randa.org/rog/the-rules-of-golf/rule-3"
+      }
+     ],
+     "followups": [
+      "What does dormie mean?",
+      "Can you refuse a conceded putt?",
+      "Why are team cups played as match play?"
+     ]
+    }
+   },
+   {
+    "id": "scramble",
+    "levels": [
+     0
+    ],
+    "title": "The scramble: everyone plays the best shot",
+    "desc": "The favorite format of charity days and club outings.",
+    "lesson": {
+     "text": "Most weekend events, from charity outings to club nights, are **scrambles**, a team format that isn't in the Rules of Golf but follows them for everything else.\n\nHow it works on each shot:\n- All four players hit.\n- The team picks the **best ball**. Here [[B]]'s drive is longest and in the fairway.\n- Everyone else picks up their ball and plays the next shot from that spot, usually within a club-length of it.\n- Repeat until the ball is in the hole. The team writes down **one score**.\n\nIt's fast, friendly and forgiving: a bad swing doesn't matter if a teammate hits a good one, and even beginners help on putts. That's why scramble scores look very low; a team of average golfers often finishes well under par.\n\nThe other common team games: **best ball** (each player plays their own ball and the best score counts) and **Stableford** (points per hole instead of strokes).",
+     "board": {
+      "title": "A scramble tee shot",
+      "hole": "par4",
+      "view": [
+       180,
+       432
+      ],
+      "cx": -2,
+      "players": [
+       {
+        "id": "A",
+        "x": -30,
+        "y": 228
+       },
+       {
+        "id": "B",
+        "x": 2,
+        "y": 272
+       },
+       {
+        "id": "C",
+        "x": 26,
+        "y": 240
+       },
+       {
+        "id": "D",
+        "x": -8,
+        "y": 205
+       }
+      ],
+      "ball": {
+       "x": 4,
+       "y": 274
+      },
+      "focus": [
+       "B"
+      ],
+      "steps": [
+       {
+        "caption": "Four tee shots. The team picks B's: longest, and in the fairway.",
+        "dur": 2.4,
+        "moves": []
+       },
+       {
+        "caption": "Everyone walks to B's ball and plays the next shot from that spot.",
+        "dur": 2.6,
+        "moves": [
+         {
+          "id": "A",
+          "path": [
+           [
+            -8,
+            270
+           ]
+          ],
+          "kind": "motion"
+         },
+         {
+          "id": "C",
+          "path": [
+           [
+            12,
+            266
+           ]
+          ],
+          "kind": "motion"
+         },
+         {
+          "id": "D",
+          "path": [
+           [
+            -4,
+            260
+           ]
+          ],
+          "kind": "motion"
+         }
+        ]
+       },
+       {
+        "caption": "The best of the four approaches finishes close: the team putts from there.",
+        "dur": 2.4,
+        "ball": {
+         "x": 1,
+         "y": 418,
+         "at": 0.1
+        }
+       }
+      ]
+     },
+     "sources": [
+      {
+       "name": "Official Rules of Golf, Rule 22 and 23: team formats",
+       "url": "https://www.randa.org/rog/the-rules-of-golf/rule-23"
+      }
+     ],
+     "followups": [
+      "How are scramble teams handicapped?",
+      "What is a Stableford?",
+      "What's the difference between best ball and scramble?"
+     ]
+    }
+   },
+   {
+    "id": "college_team",
+    "levels": [
+     1
+    ],
+    "title": "College golf: five play, four count",
+    "desc": "Team golf with individual scores, and one score thrown out each round.",
+    "lesson": {
+     "text": "College golf is a **team** sport played with individual scores.\n\n- Each team sends **five players** to an event. Each plays their own ball in stroke play.\n- After each round, the team score is the total of its **best four** scores. The fifth is **dropped**.\n- Most events are 54 holes over two or three days, and there's an **individual** title too, for the lowest player total.\n\nOne bad round can disappear, but only one: a second high score has to count. So you'll hear coaches talk about the **counting** scores and the \"drop\" score as the day goes on.\n\nThe national championship ends differently: 54 holes, a cut to 15 teams, a fourth round that decides the individual champion, and then a **match play** bracket for the **top eight teams**: five matches at a time, and the first team to win three advances.\n\nThere are no caddies. Coaches walk the course, and the rules let them give advice during the round.",
+     "board": null,
+     "sources": [
+      {
+       "name": "College men's golf championship manual, 2025-26",
+       "url": "https://ncaaorg.s3.amazonaws.com/championships/sports/golf/d1/men/2025-26D1MGO_PreChampsManual.pdf"
+      }
+     ],
+     "followups": [
+      "How does the college match play bracket work?",
+      "What can a coach say during a round?",
+      "How do teams choose their five players?"
+     ]
+    }
+   },
+   {
+    "id": "tour_week",
+    "levels": [
+     2
+    ],
+    "title": "Four rounds and a cut: a tournament week",
+    "desc": "Thursday to Sunday, 72 holes, and half the field goes home Friday.",
+    "lesson": {
+     "text": "A typical professional tournament is **72 holes of stroke play** over four days.\n\n- **Rounds 1 and 2:** the whole field plays, usually in groups of three, with morning and afternoon tee times swapped between the two days.\n- **The cut:** after 36 holes, only the top part of the field keeps playing. On the main US men's tour that's the top 65 and ties. Everyone else goes home without prize money.\n- **Rounds 3 and 4:** groups of two, sent out in reverse order, so the leaders play last.\n- **Lowest total wins.** A tie for first goes to a **playoff**, usually sudden death: play holes until one player wins one.\n\nThe leaderboard shows each score **relative to par**: \"-12\" means twelve under. \"Thru 14\" means the player has finished 14 holes of today's round.",
+     "board": null,
+     "sources": [
+      {
+       "name": "Official Rules of Golf, Rule 3.3: stroke play",
+       "url": "https://www.randa.org/rog/the-rules-of-golf/rule-3"
+      }
+     ],
+     "followups": [
+      "What does 'thru 14' mean on the leaderboard?",
+      "How does a sudden-death playoff work?",
+      "Why are rounds 3 and 4 played in pairs?"
+     ]
+    }
+   }
+  ],
+  "strategy": [
+   {
+    "id": "middle_of_green",
+    "levels": [
+     0
+    ],
+    "title": "Aim at the middle of the green, not the flag",
+    "desc": "Your shots land in a spread. Put the middle of the spread on the green.",
+    "lesson": {
+     "text": "Nobody hits the same shot twice. Every golfer's shots land in a **pattern**, an oval that's longer than it is wide. Strokes-gained research found the typical shot from 125 yards by a golfer who scores in the 90s finishes about **45 feet** from the target, with misses about three times longer in distance than in direction.\n\nSo the question isn't \"can I hit it at the flag?\" It's \"where should the **middle of my pattern** go?\"\n\n- Here the flag is tucked left, just past a bunker. Aimed at the flag, about half of [[A]]'s pattern finishes in the bunker or short-sided in the rough.\n- Aimed at the **middle of the green**, almost the whole pattern is on the putting surface. The worst result is a long putt.\n\nA two-putt from 30 feet beats a bunker shot nearly every time. The flag only becomes the target when it's in the middle of the green, or when the shot is short enough that the pattern shrinks.",
+     "board": {
+      "title": "Where to aim from 150 yards",
+      "hole": {
+       "preset": "par4",
+       "pin": [
+        -9,
+        428
+       ],
+       "bunkers": [
+        {
+         "x": 25,
+         "y": 262,
+         "w": 15,
+         "h": 24
+        },
+        {
+         "x": -19,
+         "y": 420,
+         "w": 9,
+         "h": 20
+        },
+        {
+         "x": 19,
+         "y": 432,
+         "w": 9,
+         "h": 13
+        }
+       ]
+      },
+      "view": [
+       262,
+       448
+      ],
+      "cx": 0,
+      "players": [
+       {
+        "id": "A",
+        "x": 2.5,
+        "y": 278
+       }
+      ],
+      "ball": {
+       "x": 0,
+       "y": 280
+      },
+      "zones": [
+       {
+        "shape": "ellipse",
+        "x": -9,
+        "y": 426,
+        "w": 30,
+        "h": 44,
+        "label": "Aim at flag",
+        "team": "b",
+        "step": 1,
+        "until": 1
+       },
+       {
+        "shape": "ellipse",
+        "x": 1,
+        "y": 420,
+        "w": 30,
+        "h": 44,
+        "label": "Aim at middle",
+        "team": "a",
+        "step": 2
+       }
+      ],
+      "steps": [
+       {
+        "caption": "Aimed at the flag, half of a typical 150-yard pattern ends in the bunker or rough.",
+        "dur": 2.6,
+        "moves": []
+       },
+       {
+        "caption": "Aimed at the middle of the green, almost all of it stays on the putting surface.",
+        "dur": 2.6,
+        "moves": []
+       },
+       {
+        "caption": "The shot lands right of the flag: a long putt instead of a bunker shot.",
+        "dur": 2.6,
+        "ball": {
+         "x": 4,
+         "y": 418,
+         "at": 0.05,
+         "bend": 0.1
+        }
+       }
+      ]
+     },
+     "sources": [
+      {
+       "name": "Strokes-gained research on tour shot values",
+       "url": "https://business.columbia.edu/sites/default/files-efs/pubfiles/4996/assessing_golfer_performance.full.pdf"
+      }
+     ],
+     "followups": [
+      "How big is a weekend golfer's shot pattern?",
+      "When should I aim at the flag?",
+      "What does short-sided mean?"
+     ]
+    }
+   },
+   {
+    "id": "trouble_off_tee",
+    "levels": [
+     0
+    ],
+    "title": "Out of bounds on the right: aim down the left",
+    "desc": "If your miss is a slice, start it where a slice can't hurt you.",
+    "lesson": {
+     "text": "A ball **out of bounds** costs a stroke plus the distance of the shot, so one tee shot over the white stakes can turn a 5 into a 7. When the stakes run down one side, aim so your usual miss stays in play.\n\n[[A]]'s usual miss is a slice, to the right. On this hole the white stakes run down the right, so [[A]]:\n- **Tees up on the right side** of the tee box, which angles the shot away from the stakes.\n- **Aims at the left edge of the fairway**. A straight shot finishes in the left rough at worst. The usual slice curves back into the fairway.\n- Considers a **less club**, like a hybrid, if the driver's miss is too big. Shorter and in play beats long and out.\n\nAimed down the middle instead, the right half of the same pattern is out of bounds. The swing doesn't have to change at all. Only the aim does.",
+     "board": {
+      "title": "OB right: where to aim",
+      "hole": {
+       "preset": "par4",
+       "ob": [
+        {
+         "line": [
+          [
+           44,
+           30
+          ],
+          [
+           44,
+           440
+          ]
+         ]
+        }
+       ],
+       "trees": [
+        [
+         -62,
+         60,
+         410
+        ]
+       ],
+       "bunkers": [
+        {
+         "x": -21,
+         "y": 410,
+         "w": 9,
+         "h": 18
+        },
+        {
+         "x": 19,
+         "y": 432,
+         "w": 9,
+         "h": 13
+        }
+       ]
+      },
+      "view": [
+       -12,
+       300
+      ],
+      "cx": 6,
+      "players": [
+       {
+        "id": "A",
+        "x": 6,
+        "y": -4
+       }
+      ],
+      "ball": {
+       "x": 4,
+       "y": 0
+      },
+      "zones": [
+       {
+        "shape": "ellipse",
+        "x": 16,
+        "y": 225,
+        "w": 64,
+        "h": 60,
+        "label": "Aim middle",
+        "team": "b",
+        "step": 1,
+        "until": 1
+       },
+       {
+        "shape": "ellipse",
+        "x": -6,
+        "y": 225,
+        "w": 64,
+        "h": 60,
+        "label": "Aim left edge",
+        "team": "a",
+        "step": 2
+       }
+      ],
+      "notes": [
+       {
+        "x": 46,
+        "y": 120,
+        "text": "Out of bounds"
+       }
+      ],
+      "steps": [
+       {
+        "caption": "Aimed down the middle, the right side of this slicer's pattern crosses the white stakes.",
+        "dur": 2.6,
+        "moves": []
+       },
+       {
+        "caption": "Teed up on the right and aimed at the left edge, the whole pattern stays in play.",
+        "dur": 2.6,
+        "moves": []
+       },
+       {
+        "caption": "The usual slice starts left and curves back into the fairway.",
+        "dur": 2.8,
+        "ball": {
+         "x": 6,
+         "y": 222,
+         "at": 0.05,
+         "bend": 0.45
+        }
+       }
+      ]
+     },
+     "sources": [
+      {
+       "name": "Official Rules of Golf, Rule 18: stroke and distance, lost ball, out of bounds",
+       "url": "https://www.randa.org/rog/the-rules-of-golf/rule-18"
+      },
+      {
+       "name": "Official: launch conditions of golfers of different skill levels",
+       "url": "https://usga.org/content/dam/usga/pdf/Equipment/R22-01%20Launch%20conditions%20of%20male%20and%20female%20golfers%20of%20different%20skill%20levels.pdf"
+      }
+     ],
+     "followups": [
+      "Why is out of bounds so costly?",
+      "Should I hit driver at all here?",
+      "What if my miss is a hook?"
+     ]
+    }
+   },
+   {
+    "id": "punch_out",
+    "levels": [
+     0
+    ],
+    "title": "In the trees: chip back to the fairway",
+    "desc": "The hero shot through a gap usually costs two strokes. Take one.",
+    "lesson": {
+     "text": "A drive into the trees leaves a choice. There's often a small **gap** toward the green, and the hero shot through it looks tempting. The smart play is usually to **chip out sideways** to the fairway.\n\nWhy, for [[A]]:\n- Through the gap, the ball has to start on a very precise line and stay low. If it clips a branch, it can drop deeper into trouble, and the hole turns into a 6 or 7.\n- Chipping out costs **one stroke**. From the fairway, a wedge or short iron to the green leaves a putt for par, or at worst an easy bogey.\n\nThe rule of thumb: if you wouldn't make the gap shot at least eight times in ten, punch out. Pick the **shortest, safest route** to short grass, even if it's sideways or backward, and play the next shot from a good spot.\n\nWeekend scores rarely balloon because of one bad swing. They balloon because of the second one, from a bad spot.",
+     "board": {
+      "title": "Punch out from the trees",
+      "hole": "par4",
+      "view": [
+       180,
+       440
+      ],
+      "cx": -18,
+      "players": [
+       {
+        "id": "A",
+        "x": -60,
+        "y": 236
+       }
+      ],
+      "ball": {
+       "x": -58,
+       "y": 238
+      },
+      "zones": [
+       {
+        "shape": "line",
+        "pts": [
+         [
+          -58,
+          238
+         ],
+         [
+          2,
+          424
+         ]
+        ],
+        "label": "Small gap",
+        "team": "b",
+        "step": 1,
+        "until": 1
+       }
+      ],
+      "steps": [
+       {
+        "caption": "In the trees. There's a narrow gap toward the green, through branches.",
+        "dur": 2.4,
+        "moves": []
+       },
+       {
+        "caption": "The safe play: a low punch sideways back to the fairway. One stroke.",
+        "dur": 2.4,
+        "ball": {
+         "x": -8,
+         "y": 262,
+         "at": 0.2
+        }
+       },
+       {
+        "caption": "From the fairway, a short iron onto the green. Par is still possible.",
+        "dur": 2.6,
+        "moves": [
+         {
+          "id": "A",
+          "path": [
+           [
+            -12,
+            258
+           ]
+          ],
+          "kind": "motion"
+         }
+        ],
+        "ball": {
+         "x": 3,
+         "y": 420,
+         "at": 0.45
+        }
+       }
+      ]
+     },
+     "sources": [
+      {
+       "name": "Official Rules of Golf, Rule 19: unplayable ball",
+       "url": "https://www.randa.org/rog/the-rules-of-golf/rule-19"
+      }
+     ],
+     "followups": [
+      "When is the gap shot worth it?",
+      "How do you hit a low punch shot?",
+      "Can I declare it unplayable instead?"
+     ]
+    }
+   },
+   {
+    "id": "layup_creek",
+    "levels": [
+     0
+    ],
+    "title": "A creek across the fairway: lay up short of it",
+    "desc": "Play to a spot you can reach every time, not one you reach on a good day.",
+    "lesson": {
+     "text": "On this par 5 a **creek** crosses the fairway, and the yellow edge means it's a penalty area: a ball in it costs a stroke.\n\n[[A]] has hit a decent drive and is about 160 yards from the creek, with more than 300 to the green. A fairway wood would have to carry the creek cleanly; a thin or topped one runs straight into it.\n\nThe better plan:\n- **Lay up** with a club whose longest shot still stops short of the creek. Even a great strike can't reach the water.\n- Pick a spot on the **wide part** of the fairway, not the edge.\n- That leaves the creek just ahead, where any solid third shot flies over it with room to spare.\n\nWhat matters is the club's longest shot, not its average one. If a solid 7-iron carries 150 and a perfect one 160, it's the 160 that has to stay dry.",
+     "board": {
+      "title": "Laying up short of a creek",
+      "hole": "par5",
+      "view": [
+       215,
+       590
+      ],
+      "cx": 0,
+      "players": [
+       {
+        "id": "A",
+        "x": 4.5,
+        "y": 248
+       }
+      ],
+      "ball": {
+       "x": 2,
+       "y": 250
+      },
+      "zones": [
+       {
+        "shape": "rect",
+        "x": 0,
+        "y": 392,
+        "w": 60,
+        "h": 12,
+        "label": "Lay-up zone",
+        "team": "a",
+        "step": 1
+       }
+      ],
+      "steps": [
+       {
+        "caption": "A creek crosses the fairway about 160 yards ahead. A wood over it is risky.",
+        "dur": 2.4,
+        "moves": []
+       },
+       {
+        "caption": "Lay up with a club that can't reach the water, to the wide part of the fairway.",
+        "dur": 2.6,
+        "ball": {
+         "x": -2,
+         "y": 388,
+         "at": 0.1
+        }
+       },
+       {
+        "caption": "Now the creek is easy to carry: a full shot to the middle of the green.",
+        "dur": 2.6,
+        "moves": [
+         {
+          "id": "A",
+          "path": [
+           [
+            -4,
+            384
+           ]
+          ],
+          "kind": "motion"
+         }
+        ],
+        "ball": {
+         "x": -4,
+         "y": 556,
+         "at": 0.45
+        }
+       }
+      ]
+     },
+     "sources": [
+      {
+       "name": "Official Rules of Golf, Rule 17: penalty areas",
+       "url": "https://www.randa.org/rog/the-rules-of-golf/rule-17"
+      }
+     ],
+     "followups": [
+      "What does the yellow line mean?",
+      "How do I know how far my clubs go?",
+      "When is going over worth it?"
+     ]
+    }
+   },
+   {
+    "id": "match_attack",
+    "levels": [
+     1
+    ],
+    "title": "Match play: your opponent is close, so attack",
+    "desc": "In match play the right target depends on where the other ball is.",
+    "lesson": {
+     "text": "In stroke play you play the course. In **match play** you also play the person, and where their ball sits changes your target.\n\nOn this hole [[B]], the opponent, has just hit an approach to about **six feet**. A safe shot to the middle of the green now probably loses the hole, because [[B]] is likely to make birdie. So [[A]] has to **attack the flag**, even though it's tucked behind a bunker.\n\nFlip it around: if [[B]] had found the water, [[A]] would aim for the fat part of the green and make the opponent beat a par.\n\nThat's also why the order of play matters so much in match play: the player farther away hits first, and the one who goes second knows exactly what's needed. In the college championship's team match play, players and coaches also watch the other matches on the scoreboard. A player whose team already has a match in hand can play differently from one whose match decides the day.",
+     "board": {
+      "title": "Attacking after the opponent hits close",
+      "hole": {
+       "preset": "par4",
+       "pin": [
+        -9,
+        428
+       ],
+       "bunkers": [
+        {
+         "x": 25,
+         "y": 262,
+         "w": 15,
+         "h": 24
+        },
+        {
+         "x": -19,
+         "y": 420,
+         "w": 9,
+         "h": 20
+        },
+        {
+         "x": 19,
+         "y": 432,
+         "w": 9,
+         "h": 13
+        }
+       ]
+      },
+      "view": [
+       262,
+       448
+      ],
+      "cx": 0,
+      "players": [
+       {
+        "id": "A",
+        "x": 6,
+        "y": 282
+       },
+       {
+        "id": "B",
+        "x": -12,
+        "y": 300,
+        "team": "b",
+        "label": "B"
+       }
+      ],
+      "ball": {
+       "x": 4,
+       "y": 284
+      },
+      "notes": [
+       {
+        "x": -9,
+        "y": 437,
+        "text": "B: 6 feet"
+       }
+      ],
+      "steps": [
+       {
+        "caption": "B, farther away, hits first and finishes about six feet from the flag.",
+        "dur": 2.2,
+        "moves": [
+         {
+          "id": "B",
+          "path": [
+           [
+            -14,
+            320
+           ],
+           [
+            -18,
+            380
+           ]
+          ],
+          "kind": "motion"
+         }
+        ]
+       },
+       {
+        "caption": "A safe shot to the middle likely loses the hole, so A goes at the flag.",
+        "dur": 2.8,
+        "ball": {
+         "x": -7,
+         "y": 425,
+         "at": 0.05,
+         "bend": -0.1
+        }
+       },
+       {
+        "caption": "Over the bunker and close. Now B has to make the putt to win.",
+        "dur": 2,
+        "moves": [
+         {
+          "id": "A",
+          "path": [
+           [
+            2,
+            350
+           ],
+           [
+            -4,
+            421
+           ]
+          ],
+          "kind": "motion"
+         }
+        ]
+       }
+      ]
+     },
+     "sources": [
+      {
+       "name": "Official Rules of Golf, Rule 3.2: match play",
+       "url": "https://www.randa.org/rog/the-rules-of-golf/rule-3"
+      },
+      {
+       "name": "College men's golf championship manual, 2025-26",
+       "url": "https://ncaaorg.s3.amazonaws.com/championships/sports/golf/d1/men/2025-26D1MGO_PreChampsManual.pdf"
+      }
+     ],
+     "followups": [
+      "When should you play safe in match play?",
+      "What does dormie mean?",
+      "How does college team match play work?"
+     ]
+    }
+   },
+   {
+    "id": "fairway_pinch",
+    "levels": [
+     1
+    ],
+    "title": "Where the fairway pinches: driver or 3-wood?",
+    "desc": "Carry numbers to every bunker decide the club off the tee.",
+    "lesson": {
+     "text": "Good players don't decide the tee club by feel. They know two numbers for every club: how far it **carries** in the air and how far it **runs out**. Then they check the hole.\n\nOn this par 4 the fairway **pinches** between two bunkers about 270 to 300 yards out. For [[A]]:\n- A driver that runs out to around 290 finishes right in the narrowest part, with sand on both sides.\n- A **3-wood** that stops around 255 leaves a wider fairway and a mid-iron in.\n- A driver would only make sense if it could **carry** past the bunkers, where the fairway opens again.\n\nThe tools are allowed: in college golf players may use **distance-measuring devices**, and they carry a **yardage book** of the course with carry distances to each bunker and the slopes of each green. Coaches walking the course help with these calls too.\n\nLonger isn't always better; the right club puts the ball where the fairway is widest.",
+     "board": {
+      "title": "A fairway that pinches",
+      "hole": {
+       "preset": "par4",
+       "bunkers": [
+        {
+         "x": 22,
+         "y": 280,
+         "w": 14,
+         "h": 26
+        },
+        {
+         "x": -22,
+         "y": 290,
+         "w": 14,
+         "h": 24
+        },
+        {
+         "x": -21,
+         "y": 410,
+         "w": 9,
+         "h": 18
+        },
+        {
+         "x": 19,
+         "y": 432,
+         "w": 9,
+         "h": 13
+        }
+       ]
+      },
+      "view": [
+       -12,
+       360
+      ],
+      "cx": 0,
+      "players": [
+       {
+        "id": "A",
+        "x": -2.5,
+        "y": -4
+       }
+      ],
+      "ball": {
+       "x": 0,
+       "y": 0
+      },
+      "zones": [
+       {
+        "shape": "line",
+        "pts": [
+         [
+          -40,
+          270
+         ],
+         [
+          40,
+          270
+         ]
+        ],
+        "label": "270",
+        "team": "b",
+        "step": 1
+       },
+       {
+        "shape": "line",
+        "pts": [
+         [
+          -40,
+          302
+         ],
+         [
+          40,
+          302
+         ]
+        ],
+        "label": "300",
+        "team": "b",
+        "step": 1
+       },
+       {
+        "shape": "ellipse",
+        "x": 0,
+        "y": 255,
+        "w": 30,
+        "h": 26,
+        "label": "3-wood",
+        "team": "a",
+        "step": 2
+       }
+      ],
+      "steps": [
+       {
+        "caption": "Bunkers squeeze the fairway between 270 and 300 yards: the driver's landing zone.",
+        "dur": 2.6,
+        "moves": []
+       },
+       {
+        "caption": "A 3-wood stops around 255, where the fairway is still wide.",
+        "dur": 2.4,
+        "moves": []
+       },
+       {
+        "caption": "In the fairway, with a mid-iron left to the green.",
+        "dur": 2.6,
+        "ball": {
+         "x": -2,
+         "y": 255,
+         "at": 0.05,
+         "bend": 0.1
+        }
+       }
+      ]
+     },
+     "sources": [
+      {
+       "name": "College golf: advice and conditions of competition, 2025-26",
+       "url": "https://ncaaorg.s3.amazonaws.com/championships/sports/golf/d1/men/2025-26D1MGO_AdviceLocalRule.pdf"
+      }
+     ],
+     "followups": [
+      "How far do college players hit the driver?",
+      "What's in a yardage book?",
+      "When is driver still the right club?"
+     ]
+    }
+   },
+   {
+    "id": "dogleg_corner",
+    "levels": [
+     1
+    ],
+    "title": "Cutting the corner of a dogleg",
+    "desc": "Carry the corner for a short approach, or play around it.",
+    "lesson": {
+     "text": "A **dogleg** is a hole that bends. This one turns left, with trees and a bunker guarding the inside of the corner.\n\n[[A]] has two plans off the tee:\n- **Play around the corner:** a 3-wood or long iron straight out to the wide part of the fairway, leaving a mid-iron to the green. Low risk.\n- **Cut the corner:** a driver started over the bunker on the left. If it carries, it finishes far closer, with a wedge in. If it comes up short, it's in the sand or the trees.\n\nThe decision comes down to the **carry** needed over the corner and the player's honest carry distance, with a margin. Wind matters: into the wind, the carry gets longer. A miss to the right side here has its own trouble too, with white out-of-bounds stakes down that edge.\n\nWatch where players stand on the tee: teeing up on the right side of the box angles the shot across the corner.",
+     "board": {
+      "title": "Cutting a dogleg left",
+      "hole": "dogleg_left",
+      "view": [
+       -14,
+       420
+      ],
+      "cx": -18,
+      "players": [
+       {
+        "id": "A",
+        "x": 5,
+        "y": -4
+       }
+      ],
+      "ball": {
+       "x": 3,
+       "y": 0
+      },
+      "zones": [
+       {
+        "shape": "line",
+        "pts": [
+         [
+          3,
+          0
+         ],
+         [
+          -24,
+          262
+         ]
+        ],
+        "label": "Carry the corner",
+        "team": "a",
+        "step": 1
+       },
+       {
+        "shape": "line",
+        "pts": [
+         [
+          3,
+          0
+         ],
+         [
+          2,
+          240
+         ]
+        ],
+        "label": "Around",
+        "team": "b",
+        "step": 1
+       }
+      ],
+      "steps": [
+       {
+        "caption": "Around: a safe shot to the wide fairway leaves a mid-iron. Over the corner: a wedge.",
+        "dur": 2.8,
+        "moves": []
+       },
+       {
+        "caption": "The driver starts over the bunker and carries the corner.",
+        "dur": 2.6,
+        "ball": {
+         "x": -40,
+         "y": 318,
+         "at": 0.05,
+         "bend": -0.1
+        }
+       },
+       {
+        "caption": "A wedge into the green instead of a mid-iron.",
+        "dur": 2.4,
+        "moves": [
+         {
+          "id": "A",
+          "path": [
+           [
+            -40,
+            300
+           ]
+          ],
+          "kind": "motion"
+         }
+        ],
+        "ball": {
+         "x": -100,
+         "y": 400,
+         "at": 0.45
+        }
+       }
+      ]
+     },
+     "sources": [
+      {
+       "name": "Official: launch conditions of golfers of different skill levels",
+       "url": "https://usga.org/content/dam/usga/pdf/Equipment/R22-01%20Launch%20conditions%20of%20male%20and%20female%20golfers%20of%20different%20skill%20levels.pdf"
+      }
+     ],
+     "followups": [
+      "How much does wind change a carry?",
+      "What if the corner has out of bounds?",
+      "Why tee up on one side of the box?"
+     ]
+    }
+   },
+   {
+    "id": "short_side",
+    "levels": [
+     2
+    ],
+    "title": "Short-sided: missing on the wrong side",
+    "desc": "With the flag near the edge, the miss away from it is the safe miss.",
+    "lesson": {
+     "text": "When the flag is cut close to one edge of the green, a pro's first question is which side to **miss** on.\n\n- Missing on the **same side as the flag**, here over the bunker on the left, leaves the player **short-sided**: little green between the ball and the hole, and a delicate shot that has to stop fast.\n- Missing on the **other side** leaves a long putt or an easy chip across lots of green.\n\nSo [[A]] aims at the **right-center** of the green and plays a shot that, at worst, finishes 30 feet away on the putting surface. If it drifts toward the flag, it's a birdie chance. If it drifts away, it's still on the green.\n\nResearch that rates how short-sided a ball is found that, from 29 yards in the rough, a badly short-sided ball costs about a **third of a stroke** more than a comfortable one. When a broadcast says a player \"took the flag on\", it usually means the miss would have been short-sided.",
+     "board": {
+      "title": "Avoiding the short side",
+      "hole": {
+       "preset": "par4",
+       "pin": [
+        -9,
+        428
+       ],
+       "bunkers": [
+        {
+         "x": 25,
+         "y": 262,
+         "w": 15,
+         "h": 24
+        },
+        {
+         "x": -19,
+         "y": 420,
+         "w": 9,
+         "h": 20
+        },
+        {
+         "x": 19,
+         "y": 432,
+         "w": 9,
+         "h": 13
+        }
+       ]
+      },
+      "view": [
+       300,
+       450
+      ],
+      "cx": 0,
+      "players": [
+       {
+        "id": "A",
+        "x": 6,
+        "y": 312
+       }
+      ],
+      "ball": {
+       "x": 4,
+       "y": 314
+      },
+      "zones": [
+       {
+        "shape": "ellipse",
+        "x": -20,
+        "y": 430,
+        "w": 14,
+        "h": 26,
+        "label": "Short side",
+        "team": "b",
+        "step": 1
+       },
+       {
+        "shape": "ellipse",
+        "x": 8,
+        "y": 422,
+        "w": 14,
+        "h": 24,
+        "label": "Safe miss",
+        "team": "a",
+        "step": 1
+       }
+      ],
+      "steps": [
+       {
+        "caption": "Flag tucked left over a bunker. Missing left leaves almost no green to work with.",
+        "dur": 2.6,
+        "moves": []
+       },
+       {
+        "caption": "Aim right-center: a miss right still leaves a putt or a simple chip.",
+        "dur": 2.6,
+        "ball": {
+         "x": 4,
+         "y": 420,
+         "at": 0.05,
+         "bend": -0.1
+        }
+       },
+       {
+        "caption": "On the green, about 30 feet away. Two putts for par, maybe one.",
+        "dur": 2,
+        "moves": [
+         {
+          "id": "A",
+          "path": [
+           [
+            4,
+            370
+           ],
+           [
+            2,
+            417
+           ]
+          ],
+          "kind": "motion"
+         }
+        ]
+       }
+      ]
+     },
+     "sources": [
+      {
+       "name": "Short-sided index research",
+       "url": "https://www.golf.com/instruction/2019/02/26/mark-broadie-new-pga-tour-stats-statistic-short-sided-index"
+      }
+     ],
+     "followups": [
+      "How often do pros get up and down?",
+      "When do pros go right at the flag?",
+      "What makes a chip from the short side hard?"
+     ]
+    }
+   },
+   {
+    "id": "driver_anyway",
+    "levels": [
+     2
+    ],
+    "title": "Driver anyway: why pros take the long club",
+    "desc": "Strokes-gained numbers show what 50 extra yards are worth.",
+    "lesson": {
+     "text": "Tour players hit driver on holes where viewers expect a safer club. The reason is in the **strokes-gained** numbers, which compare every shot with what an average tour player scores from the same spot.\n\nThe tour baseline from the **fairway**:\n- From **173 yards**, an average of **3.00** strokes to hole out.\n- From **120 yards**, **2.85**. Fifty yards closer is worth about 0.15 strokes, on every hole it happens.\n\nFrom the **rough** at 120 the average is **3.08**, so the rough costs about a quarter of a stroke. That's the trade: a driver that finds the fairway nearly as often as a 3-wood wins easily, and even its misses only cost a little.\n\nOn this hole a 3-wood leaves [[A]] about 170 yards. The driver carries the fairway bunker and leaves a wedge. Unless there's real trouble in the driver's range, like water, out of bounds or rough too deep to reach the green from, the long club wins over a round. That's why distance has become such a weapon on tour.",
+     "board": {
+      "title": "Driver past the bunker",
+      "hole": "par4",
+      "view": [
+       -12,
+       440
+      ],
+      "cx": 4,
+      "players": [
+       {
+        "id": "A",
+        "x": -2.5,
+        "y": -4
+       }
+      ],
+      "ball": {
+       "x": 0,
+       "y": 0
+      },
+      "zones": [
+       {
+        "shape": "ellipse",
+        "x": -3,
+        "y": 250,
+        "w": 30,
+        "h": 20,
+        "label": "3-wood",
+        "team": "b",
+        "step": 1,
+        "until": 1
+       }
+      ],
+      "steps": [
+       {
+        "caption": "A 3-wood stops short of the fairway bunker, about 170 yards from the flag.",
+        "dur": 2.4,
+        "moves": []
+       },
+       {
+        "caption": "The driver carries the bunker and stays in the fairway, 120 yards out.",
+        "dur": 2.8,
+        "ball": {
+         "x": 4,
+         "y": 302,
+         "at": 0.05,
+         "bend": 0.12
+        }
+       },
+       {
+        "caption": "A wedge instead of a mid-iron: closer on average, shot after shot.",
+        "dur": 2.6,
+        "moves": [
+         {
+          "id": "A",
+          "path": [
+           [
+            -2,
+            150
+           ],
+           [
+            0,
+            298
+           ]
+          ],
+          "kind": "motion"
+         }
+        ],
+        "ball": {
+         "x": 1,
+         "y": 421,
+         "at": 0.45
+        }
+       }
+      ]
+     },
+     "sources": [
+      {
+       "name": "Strokes-gained research on tour shot values",
+       "url": "https://business.columbia.edu/sites/default/files-efs/pubfiles/4996/assessing_golfer_performance.full.pdf"
+      },
+      {
+       "name": "Tour strokes-gained baselines from the fairway",
+       "url": "https://mikkelgolf.substack.com/p/what-separates-college-and-tour-players"
+      }
+     ],
+     "followups": [
+      "What does strokes gained measure?",
+      "When is driver the wrong club?",
+      "How far do tour players drive it?"
+     ]
+    }
+   },
+   {
+    "id": "par5_in_two",
+    "levels": [
+     2
+    ],
+    "title": "Going for a par 5 in two",
+    "desc": "A long iron to the green, with water waiting on one side.",
+    "lesson": {
+     "text": "Par 5s are where tour players make birdies. A long drive leaves many of them **within reach in two**: a hybrid or long iron to the green, then two putts for birdie or one for eagle.\n\nOn this hole, [[A]] has about 260 yards left after the drive. The decision:\n- **Go for it** if the lie is good and the shot fits the club. Even a miss short or left leaves a chip, which tour players get up and down often enough to make birdie likely.\n- **Lay up** if the lie is poor, or if the miss brings the **red-staked pond** on the right into play.\n\nHere [[A]] aims at the **left half** of the green, away from the water, and accepts a miss into the left rough or bunker. From there a chip and a putt is still a birdie.\n\nTour players average about **4.6** on par 5s and go for the green in two well over half the time it's possible. A player who makes par on one is quietly losing ground.",
+     "board": {
+      "title": "Going for the green in two",
+      "hole": "par5",
+      "view": [
+       270,
+       595
+      ],
+      "cx": 0,
+      "players": [
+       {
+        "id": "A",
+        "x": 2.5,
+        "y": 296
+       }
+      ],
+      "ball": {
+       "x": 0,
+       "y": 298
+      },
+      "zones": [
+       {
+        "shape": "line",
+        "pts": [
+         [
+          0,
+          298
+         ],
+         [
+          -12,
+          562
+         ]
+        ],
+        "label": "Left half",
+        "team": "a",
+        "step": 1
+       }
+      ],
+      "steps": [
+       {
+        "caption": "About 260 to the flag, water right of the green. Aim at the left half.",
+        "dur": 2.4,
+        "moves": []
+       },
+       {
+        "caption": "A long iron carries the creek and finishes on the left side of the green.",
+        "dur": 3,
+        "ball": {
+         "x": -12,
+         "y": 560,
+         "at": 0.05,
+         "bend": 0.1
+        }
+       },
+       {
+        "caption": "Two putts for birdie. One would be an eagle.",
+        "dur": 2.4,
+        "moves": [
+         {
+          "id": "A",
+          "path": [
+           [
+            0,
+            380
+           ],
+           [
+            -6,
+            470
+           ],
+           [
+            -16,
+            556
+           ]
+          ],
+          "kind": "motion"
+         }
+        ]
+       }
+      ]
+     },
+     "sources": [
+      {
+       "name": "Tour statistics: par 5 scoring average",
+       "url": "https://www.pgatour.com/stats/stat.144.html"
+      },
+      {
+       "name": "Tour statistics: going for the green in two",
+       "url": "https://www.pgatour.com/stats/detail/436"
+      }
+     ],
+     "followups": [
+      "What do tour players average on par 5s?",
+      "When should a pro lay up?",
+      "Why lay up to a full wedge?"
+     ]
+    }
+   },
+   {
+    "id": "lead_last_hole",
+    "levels": [
+     2
+    ],
+    "title": "Two-shot lead on the last hole",
+    "desc": "The leader plays for the middle of the green. A bogey still wins.",
+    "lesson": {
+     "text": "On the 72nd hole with a **two-shot lead**, the leader's job changes. A birdie doesn't matter much. Only a double bogey or worse can lose.\n\nSo [[A]] plays the hole backwards from that:\n- **Off the tee:** the club that's surest to find the fairway, often not driver, especially with water or out-of-bounds in play.\n- **Into the green:** the **middle**, or even the side away from the water, whatever the flag position. Final-round flags are usually set in tougher spots, and the leader doesn't need to chase this one.\n- **On the green:** a first putt that finishes close. Two putts wins.\n\nThe chaser in the group ahead is doing the opposite, firing at the flag because only a birdie helps. That contrast is the drama of a final hour: one player taking every risk, the other taking none.",
+     "board": {
+      "title": "Protecting a lead",
+      "hole": {
+       "preset": "par4",
+       "pin": [
+        9,
+        428
+       ],
+       "water": [
+        {
+         "x": 30,
+         "y": 420,
+         "w": 16,
+         "h": 50,
+         "color": "red"
+        }
+       ],
+       "bunkers": [
+        {
+         "x": 25,
+         "y": 262,
+         "w": 15,
+         "h": 24
+        },
+        {
+         "x": -21,
+         "y": 410,
+         "w": 9,
+         "h": 18
+        }
+       ]
+      },
+      "view": [
+       250,
+       450
+      ],
+      "cx": 4,
+      "players": [
+       {
+        "id": "A",
+        "x": -4.5,
+        "y": 276
+       }
+      ],
+      "ball": {
+       "x": -2,
+       "y": 278
+      },
+      "zones": [
+       {
+        "shape": "ellipse",
+        "x": -2,
+        "y": 418,
+        "w": 18,
+        "h": 24,
+        "label": "Middle-left",
+        "team": "a",
+        "step": 1
+       }
+      ],
+      "steps": [
+       {
+        "caption": "Flag on the right, close to the water. The leader doesn't need it.",
+        "dur": 2.4,
+        "moves": []
+       },
+       {
+        "caption": "The approach goes to the middle-left of the green, far from the pond.",
+        "dur": 2.8,
+        "ball": {
+         "x": -3,
+         "y": 418,
+         "at": 0.05
+        }
+       },
+       {
+        "caption": "About 35 feet away. Two putts wins the tournament.",
+        "dur": 2.2,
+        "moves": [
+         {
+          "id": "A",
+          "path": [
+           [
+            -3,
+            350
+           ],
+           [
+            -6,
+            414
+           ]
+          ],
+          "kind": "motion"
+         }
+        ]
+       }
+      ]
+     },
+     "sources": [
+      {
+       "name": "Official Rules of Golf, Rule 3.3: stroke play",
+       "url": "https://www.randa.org/rog/the-rules-of-golf/rule-3"
+      }
+     ],
+     "followups": [
+      "Why are final-round flags harder?",
+      "Should the leader ever hit driver?",
+      "What happens if they tie?"
+     ]
+    }
+   }
+  ],
+  "technique": [
+   {
+    "id": "slice_from_above",
+    "levels": [
+     0
+    ],
+    "title": "Why the ball slices: face open to the path",
+    "desc": "Seen from above, a slice is two lines that don't match.",
+    "lesson": {
+     "text": "A **slice** curves hard to the right (for a right-handed golfer). From above you can see what causes it.\n\n- The **club path** cuts across the ball from outside to inside, so the club is travelling left of the target.\n- At impact the **clubface** points to the right of that path, even if it looks square to the target.\n- The face mostly decides where the ball **starts**. The gap between face and path decides how much it **curves**. Open to the path means spin tilted to the right, and the ball bends right.\n\nSo [[A]]'s drive starts at the flag line and then peels off toward the trees. Governing-body launch data shows the average golfer swings out-to-in, and more so as the handicap rises, so the slice is a common weekend miss.\n\nThe instinct makes it worse: aiming farther left to allow for the slice swings the path even more left. The fix starts at address: shoulders square to the target, a grip that lets the face close, and a downswing that comes from the inside.",
+     "board": {
+      "title": "A slice from above",
+      "hole": "par4",
+      "view": [
+       -12,
+       250
+      ],
+      "cx": 12,
+      "players": [
+       {
+        "id": "A",
+        "x": -2.5,
+        "y": -4
+       }
+      ],
+      "ball": {
+       "x": 0,
+       "y": 0
+      },
+      "zones": [
+       {
+        "shape": "line",
+        "pts": [
+         [
+          0,
+          0
+         ],
+         [
+          0,
+          235
+         ]
+        ],
+        "label": "Target",
+        "team": "a"
+       },
+       {
+        "shape": "line",
+        "pts": [
+         [
+          0,
+          0
+         ],
+         [
+          -21,
+          235
+         ]
+        ],
+        "label": "Club path",
+        "step": 1
+       },
+       {
+        "shape": "line",
+        "pts": [
+         [
+          0,
+          0
+         ],
+         [
+          7,
+          235
+         ]
+        ],
+        "label": "Face",
+        "step": 2
+       }
+      ],
+      "steps": [
+       {
+        "caption": "The club swings across the ball, its path pointing left of the target.",
+        "dur": 2.2,
+        "moves": []
+       },
+       {
+        "caption": "At impact the face points right of that path: open to it.",
+        "dur": 2.2,
+        "moves": []
+       },
+       {
+        "caption": "The ball starts near the face line, then curves right into the trees.",
+        "dur": 3,
+        "ball": {
+         "x": 40,
+         "y": 212,
+         "at": 0.05,
+         "bend": 0.65
+        }
+       }
+      ]
+     },
+     "sources": [
+      {
+       "name": "Official: launch conditions of golfers of different skill levels",
+       "url": "https://usga.org/content/dam/usga/pdf/Equipment/R22-01%20Launch%20conditions%20of%20male%20and%20female%20golfers%20of%20different%20skill%20levels.pdf"
+      }
+     ],
+     "followups": [
+      "Why does aiming left make a slice worse?",
+      "What grip change helps a slice?",
+      "What's the difference between a fade and a slice?"
+     ]
+    }
+   },
+   {
+    "id": "chip_basic",
+    "levels": [
+     0
+    ],
+    "title": "The chip: a putting stroke with a lofted club",
+    "desc": "Ball back, weight forward, hands ahead. Carry it on, let it roll.",
+    "lesson": {
+     "text": "Just off the green, the simplest shot is a **chip**: a low shot that carries a yard or two onto the green and rolls the rest of the way like a putt.\n\nThe setup does most of the work, as [[golfer]] shows:\n- **Narrow stance** with the ball **back** of center.\n- **Weight on the lead foot**, and it stays there for the whole stroke.\n- **Hands ahead** of the ball, so the shaft leans toward the target.\n\nThen the shoulders rock like a putting stroke while the wrists stay quiet. The club still moves slightly **down** into the back of the ball; the loft on the face does the lifting.\n\nThe classic mistake is trying to **scoop** the ball into the air: the weight hangs back, the wrists flip, and the club hits the ground behind the ball. The result is a chunk that moves a few feet or a thin one that races across the green. Pick a landing spot just onto the putting surface and let the roll do the rest.",
+     "board": {
+      "visual": "body",
+      "title": "A basic chip",
+      "backdrop": "grass",
+      "figures": [
+       {
+        "id": "golfer",
+        "view": "front",
+        "tool": "club",
+        "x": 0,
+        "pose": {
+         "torso": -3,
+         "head": -3,
+         "x": 0.03,
+         "arm1": [
+          190,
+          180
+         ],
+         "arm2": [
+          163,
+          168
+         ],
+         "leg1": [
+          174,
+          178
+         ],
+         "leg2": [
+          186,
+          182
+         ],
+         "tool": 194
+        }
+       }
+      ],
+      "steps": [
+       {
+        "caption": "Setup: narrow stance, ball back, weight left, hands ahead.",
+        "dur": 1.2,
+        "pose": {
+         "torso": -3,
+         "head": -3,
+         "x": 0.03,
+         "arm1": [
+          190,
+          180
+         ],
+         "arm2": [
+          163,
+          168
+         ],
+         "leg1": [
+          174,
+          178
+         ],
+         "leg2": [
+          186,
+          182
+         ],
+         "tool": 194
+        }
+       },
+       {
+        "caption": "A small backswing with the shoulders. The wrists stay firm.",
+        "dur": 1,
+        "pose": {
+         "torso": -2,
+         "head": -3,
+         "x": 0.03,
+         "arm1": [
+          206,
+          204
+         ],
+         "arm2": [
+          182,
+          194
+         ],
+         "leg1": [
+          174,
+          178
+         ],
+         "leg2": [
+          186,
+          182
+         ],
+         "tool": 226
+        }
+       },
+       {
+        "caption": "Through: the loft pops it up. It lands just on the green...",
+        "dur": 0.9,
+        "pose": {
+         "torso": -4,
+         "head": -2,
+         "x": 0.04,
+         "arm1": [
+          174,
+          160
+         ],
+         "arm2": [
+          148,
+          150
+         ],
+         "leg1": [
+          174,
+          178
+         ],
+         "leg2": [
+          186,
+          182
+         ],
+         "tool": 150
+        },
+        "ball": {
+         "x": 0.9,
+         "y": 0.35,
+         "at": 0.3
+        }
+       },
+       {
+        "caption": "...and rolls the rest of the way like a putt.",
+        "dur": 1.5,
+        "pose": {
+         "torso": -4,
+         "head": -2,
+         "x": 0.04,
+         "arm1": [
+          174,
+          160
+         ],
+         "arm2": [
+          148,
+          150
+         ],
+         "leg1": [
+          174,
+          178
+         ],
+         "leg2": [
+          186,
+          182
+         ],
+         "tool": 150
+        },
+        "ball": {
+         "x": 2.6,
+         "y": 0.02,
+         "at": 0
+        }
+       }
+      ],
+      "ball": {
+       "x": -0.06,
+       "y": 0.02
+      }
+     },
+     "sources": [
+      {
+       "name": "Official: launch conditions of golfers of different skill levels",
+       "url": "https://usga.org/content/dam/usga/pdf/Equipment/R22-01%20Launch%20conditions%20of%20male%20and%20female%20golfers%20of%20different%20skill%20levels.pdf"
+      }
+     ],
+     "followups": [
+      "Which club should I chip with?",
+      "When should I putt from off the green?",
+      "Why do I keep chunking chips?"
+     ]
+    }
+   },
+   {
+    "id": "bunker_splash",
+    "levels": [
+     0
+    ],
+    "title": "Out of the bunker: hit the sand, not the ball",
+    "desc": "The club splashes sand onto the green and the ball rides along.",
+    "lesson": {
+     "text": "A greenside bunker shot is the one swing in golf where the club is **not supposed to touch the ball**.\n\nHow [[golfer]] does it:\n- **Open the clubface** first, then take the grip. That exposes the **bounce**, the rounded sole of a sand wedge that skids through sand instead of digging.\n- Wiggle the feet in for a firm stance, ball a little forward, weight slightly on the lead side.\n- Make a **full, committed swing**, much bigger than a grass shot of the same length.\n- The club enters the sand about **one to two inches behind the ball** and slides under it. The sand throws the ball out, high and soft.\n\nThe two weekend misses come from fear of hitting it too far. Hitting the ball first sends it screaming over the green; decelerating into the sand leaves it in the bunker. A good thought: splash a handful of sand onto the green, and finish the swing.",
+     "board": {
+      "visual": "body",
+      "title": "Greenside bunker",
+      "backdrop": "grass",
+      "figures": [
+       {
+        "id": "golfer",
+        "view": "front",
+        "tool": "club",
+        "x": 0,
+        "pose": {
+         "torso": -8,
+         "head": -5,
+         "arm1": [
+          196,
+          194
+         ],
+         "arm2": [
+          170,
+          174
+         ],
+         "leg1": [
+          160,
+          176
+         ],
+         "leg2": [
+          200,
+          184
+         ],
+         "tool": 200
+        }
+       }
+      ],
+      "steps": [
+       {
+        "caption": "Wider stance, open face, club held above the sand.",
+        "dur": 1.2,
+        "pose": {
+         "torso": -8,
+         "head": -5,
+         "arm1": [
+          196,
+          194
+         ],
+         "arm2": [
+          170,
+          174
+         ],
+         "leg1": [
+          160,
+          176
+         ],
+         "leg2": [
+          200,
+          184
+         ],
+         "tool": 200
+        }
+       },
+       {
+        "caption": "A full, committed backswing, even for a short shot.",
+        "dur": 1.3,
+        "pose": {
+         "preset": "golf_top",
+         "leg1": [
+          168,
+          176
+         ],
+         "leg2": [
+          198,
+          184
+         ]
+        }
+       },
+       {
+        "caption": "The club enters the sand two inches behind the ball and slides under it.",
+        "dur": 0.6,
+        "pose": {
+         "preset": "golf_impact",
+         "x": 0.04,
+         "leg1": [
+          162,
+          178
+         ],
+         "leg2": [
+          202,
+          190
+         ],
+         "tool": 186
+        },
+        "ball": {
+         "x": 0.9,
+         "y": 1.3,
+         "at": 0.4
+        }
+       },
+       {
+        "caption": "Full finish. The ball floats out high on a cushion of sand.",
+        "dur": 1.3,
+        "pose": {
+         "preset": "golf_finish",
+         "x": 0.08,
+         "leg1": [
+          170,
+          182
+         ],
+         "leg2": [
+          168,
+          200
+         ]
+        },
+        "ball": {
+         "x": 2,
+         "y": 0.02,
+         "at": 0
+        }
+       }
+      ],
+      "ball": {
+       "x": -0.23,
+       "y": 0.02
+      },
+      "notes": [
+       {
+        "x": -0.1,
+        "y": 0.18,
+        "text": "Sand",
+        "until": 2
+       }
+      ]
+     },
+     "sources": [
+      {
+       "name": "Teaching pros association: bunker fundamentals",
+       "url": "https://www.pga.com/story/these-5-bunker-tips-will-instantly-improve-your-sand-shots"
+      }
+     ],
+     "followups": [
+      "Why does the open face help in sand?",
+      "How do I hit from wet or hard sand?",
+      "What if the ball is buried?"
+     ]
+    }
+   },
+   {
+    "id": "lag_putt",
+    "levels": [
+     0
+    ],
+    "title": "Long putts: speed first, then line",
+    "desc": "Get the first putt close and the three-putts disappear.",
+    "lesson": {
+     "text": "On a long putt the goal is not to hole it. It's to leave a tap-in. Weekend three-putts almost always start with a first putt that finishes **well short or well past**, not one that was badly off line.\n\nWhat [[A]] does from 40 feet:\n- Picks the **speed** first: walk to the side of the line and look at the whole putt, uphill or downhill.\n- Pictures a **circle about three feet around the hole** and tries to finish inside it. Anything in there is a short, makeable second putt.\n- Makes a few practice strokes while looking at the hole, so the eyes set the length of the stroke.\n- Rolls it with the same rhythm as a short putt, only a longer stroke. A longer stroke, not a harder hit, makes the ball go farther.\n\nThe circle also takes pressure off: aiming at a bigger target makes the stroke smoother, and the occasional one drops.",
+     "board": {
+      "title": "A 40-foot lag putt",
+      "hole": {
+       "preset": "flat",
+       "green": {
+        "x": 0,
+        "y": 8,
+        "w": 30,
+        "h": 34
+       },
+       "pin": [
+        0,
+        13.3
+       ]
+      },
+      "view": [
+       -3,
+       17
+      ],
+      "cx": 0,
+      "players": [
+       {
+        "id": "A",
+        "x": -1.2,
+        "y": -1.2
+       }
+      ],
+      "ball": {
+       "x": 0,
+       "y": 0
+      },
+      "zones": [
+       {
+        "shape": "ellipse",
+        "x": 0,
+        "y": 13.3,
+        "w": 2,
+        "h": 2,
+        "label": "3 ft circle",
+        "team": "a",
+        "step": 1
+       }
+      ],
+      "steps": [
+       {
+        "caption": "Forty feet. Walk the side of the line to judge the slope, and picture a 3-foot circle.",
+        "dur": 2.4,
+        "moves": [
+         {
+          "id": "A",
+          "path": [
+           [
+            -3,
+            6.5
+           ]
+          ],
+          "kind": "motion"
+         }
+        ]
+       },
+       {
+        "caption": "Back behind the ball: a longer stroke, the same rhythm, not a harder hit.",
+        "dur": 2.6,
+        "moves": [
+         {
+          "id": "A",
+          "path": [
+           [
+            -1.2,
+            -1.2
+           ]
+          ],
+          "kind": "motion"
+         }
+        ],
+        "ball": {
+         "x": 0.4,
+         "y": 12.8,
+         "at": 0.35,
+         "bend": -0.1
+        }
+       },
+       {
+        "caption": "It finishes inside the circle: a tap-in two-putt.",
+        "dur": 2,
+        "moves": [
+         {
+          "id": "A",
+          "path": [
+           [
+            1.4,
+            12.2
+           ]
+          ],
+          "kind": "motion"
+         }
+        ],
+        "ball": {
+         "x": 0,
+         "y": 13.3,
+         "at": 0.6
+        }
+       }
+      ]
+     },
+     "sources": [
+      {
+       "name": "Research on putting stroke timing",
+       "url": "https://arxiv.org/pdf/1103.2827"
+      }
+     ],
+     "followups": [
+      "How do I judge an uphill putt's speed?",
+      "Should I charge it or die it in the hole?",
+      "How do I practice lag putting?"
+     ]
+    }
+   },
+   {
+    "id": "speed_from_ground",
+    "levels": [
+     1
+    ],
+    "title": "Speed comes from the ground up, in order",
+    "desc": "Elite swings speed up from the middle out, in a strict order.",
+    "lesson": {
+     "text": "Club speed doesn't come from arm strength. It comes from an **order**. Studies of skilled players show each part of the body reaching its fastest turn in sequence: **pelvis, then chest, then lead arm, then club**. Each one speeds up as the one before it slows, like cracking a whip.\n\nWatch [[golfer]]:\n- **Shift:** starting down, pressure moves into the lead foot while the arms are still at the top. Hips and shoulders briefly separate further.\n- **Squat:** knees flex and bow out and the hips drop a little, loading the legs like a jump.\n- **Push and post:** the lead leg **straightens hard** just before impact. That upward push spins the hips and chest open and slings the arms and club through.\n- The wrist angle holds late, so the club reaches its top speed right at the ball.\n\nOn TV the tells are the head dipping early in the downswing, then the lead knee snapping straight. Force-plate research links bigger and earlier pushes against the ground to faster clubs.",
+     "board": {
+      "visual": "body",
+      "title": "Using the ground",
+      "backdrop": "grass",
+      "figures": [
+       {
+        "id": "golfer",
+        "view": "front",
+        "tool": "club",
+        "x": 0,
+        "pose": "golf_top"
+       }
+      ],
+      "steps": [
+       {
+        "caption": "Top: pressure is already moving into the lead foot.",
+        "dur": 1.2,
+        "pose": "golf_top"
+       },
+       {
+        "caption": "The squat: knees bow out and the hips drop, loading the legs.",
+        "dur": 0.8,
+        "pose": {
+         "preset": "golf_downswing",
+         "x": 0.06,
+         "torso": -14,
+         "leg1": [
+          154,
+          196
+         ],
+         "leg2": [
+          208,
+          168
+         ]
+        }
+       },
+       {
+        "caption": "Push: the lead leg straightens hard and the hips whip open into impact.",
+        "dur": 0.5,
+        "pose": {
+         "preset": "golf_impact",
+         "x": 0.09,
+         "torso": -21,
+         "head": -15,
+         "leg1": [
+          184,
+          178
+         ],
+         "leg2": [
+          204,
+          200
+         ]
+        },
+        "ball": {
+         "x": 1.4,
+         "y": 1.4,
+         "at": 0.6
+        }
+       },
+       {
+        "caption": "The body rises into a balanced finish on the lead leg.",
+        "dur": 1.2,
+        "pose": "golf_finish"
+       }
+      ],
+      "ball": {
+       "x": 0,
+       "y": 0.02
+      },
+      "notes": [
+       {
+        "x": 0.5,
+        "y": 0.75,
+        "text": "Squat",
+        "step": 2,
+        "until": 2
+       },
+       {
+        "x": 0.9,
+        "y": 0.5,
+        "text": "Lead leg posts",
+        "step": 3
+       }
+      ]
+     },
+     "sources": [
+      {
+       "name": "Peer-reviewed study: body segment sequencing in the golf swing",
+       "url": "https://pubmed.ncbi.nlm.nih.gov/21309298/"
+      },
+      {
+       "name": "Systematic review: ground reaction forces in the golf swing",
+       "url": "https://link.springer.com/article/10.1007/s40279-025-02391-3"
+      }
+     ],
+     "followups": [
+      "What is a kinematic sequence?",
+      "How do players train for more speed?",
+      "Does a bigger shoulder turn add speed?"
+     ]
+    }
+   },
+   {
+    "id": "wedge_clock",
+    "levels": [
+     1
+    ],
+    "title": "Wedge distances by the clock",
+    "desc": "Same tempo, three backswing lengths, three known carries.",
+    "lesson": {
+     "text": "From 50 to 110 yards a full swing goes too far, so good players control distance with **backswing length**, not effort. The usual method is the **clock**.\n\nPicture the golfer from the front with the lead arm as a clock hand:\n- A backswing to **7:30** is a short pitch.\n- To **9:00**, lead arm level with the ground, as [[golfer]] shows, is the stock partial wedge.\n- To **10:30** is a longer one, short of full.\n\nThe **tempo stays the same** every time and the finish roughly mirrors the backswing (9:00 back, 3:00 through). Each length with each wedge gives a repeatable carry, so three wedges times three lengths gives nine numbers to pick from. Players chart them on the range and keep them on a card.\n\nThis is the scoring zone. A player who knows the 9:00 sand wedge carries 72 yards can attack a flag at 72 instead of guessing at a soft full swing.",
+     "board": {
+      "visual": "body",
+      "title": "A 9 o'clock wedge",
+      "backdrop": "grass",
+      "figures": [
+       {
+        "id": "golfer",
+        "view": "front",
+        "tool": "club",
+        "x": 0,
+        "pose": {
+         "preset": "golf_address",
+         "leg1": [
+          172,
+          176
+         ],
+         "leg2": [
+          188,
+          184
+         ]
+        }
+       }
+      ],
+      "steps": [
+       {
+        "caption": "Address with a narrower stance for a partial wedge.",
+        "dur": 1,
+        "pose": {
+         "preset": "golf_address",
+         "leg1": [
+          172,
+          176
+         ],
+         "leg2": [
+          188,
+          184
+         ]
+        }
+       },
+       {
+        "caption": "Backswing to 9 o'clock: lead arm parallel to the ground, wrists hinged.",
+        "dur": 1.2,
+        "pose": {
+         "preset": "golf_top",
+         "torso": -12,
+         "arm1": [
+          250,
+          268
+         ],
+         "arm2": [
+          222,
+          300
+         ],
+         "tool": 0
+        }
+       },
+       {
+        "caption": "Same tempo down. Crisp contact, ball first.",
+        "dur": 0.6,
+        "pose": "golf_impact",
+        "ball": {
+         "x": 1.3,
+         "y": 1.3,
+         "at": 0.6
+        }
+       },
+       {
+        "caption": "The finish mirrors the backswing: 3 o'clock. Same length, same distance.",
+        "dur": 1.1,
+        "pose": {
+         "preset": "golf_finish",
+         "torso": -6,
+         "head": -6,
+         "x": 0.07,
+         "arm1": [
+          110,
+          92
+         ],
+         "arm2": [
+          98,
+          88
+         ],
+         "leg1": [
+          178,
+          180
+         ],
+         "leg2": [
+          170,
+          200
+         ],
+         "tool": 15
+        }
+       }
+      ],
+      "ball": {
+       "x": 0,
+       "y": 0.02
+      },
+      "notes": [
+       {
+        "x": -0.9,
+        "y": 1.35,
+        "text": "9:00",
+        "step": 2
+       },
+       {
+        "x": 0.95,
+        "y": 1.35,
+        "text": "3:00",
+        "step": 4
+       }
+      ]
+     },
+     "sources": [
+      {
+       "name": "Official: launch conditions of golfers of different skill levels",
+       "url": "https://usga.org/content/dam/usga/pdf/Equipment/R22-01%20Launch%20conditions%20of%20male%20and%20female%20golfers%20of%20different%20skill%20levels.pdf"
+      }
+     ],
+     "followups": [
+      "Why not just swing softer?",
+      "How many wedges do good players carry?",
+      "How do players hit wedges lower?"
+     ]
+    }
+   },
+   {
+    "id": "shape_on_purpose",
+    "levels": [
+     1
+    ],
+    "title": "A fade on purpose: one shape, one miss",
+    "desc": "Start it at the safe side, curve it toward the flag.",
+    "lesson": {
+     "text": "Good players don't try to hit the ball dead straight. They pick a **stock shape**, usually a small fade or draw, and play it nearly every time. That way a miss only goes one way.\n\nWith the flag on the right, [[A]] plays a **fade** (left to right for a right-hander):\n- Body lined up a little **left**, so the club path swings slightly left.\n- Face aimed between the path and the flag: left of the target but **open to the path**. The ball starts left of the flag and curves gently right.\n- A small curve, a few yards. A slice is the same physics with a much bigger gap between face and path.\n\nWhy it pays: the ball **starts over the middle** of the green. If it doesn't curve, it finishes in the middle. If it curves too much, it reaches the flag. Only a ball that curves the wrong way (a hook) is in trouble, and that's the shot the player has trained out.",
+     "board": {
+      "title": "A fade toward a right flag",
+      "hole": {
+       "preset": "par4",
+       "pin": [
+        9,
+        425
+       ]
+      },
+      "view": [
+       262,
+       440
+      ],
+      "cx": 4,
+      "players": [
+       {
+        "id": "A",
+        "x": -4.5,
+        "y": 279
+       }
+      ],
+      "ball": {
+       "x": -2,
+       "y": 280
+      },
+      "zones": [
+       {
+        "shape": "line",
+        "pts": [
+         [
+          -2,
+          280
+         ],
+         [
+          -6,
+          425
+         ]
+        ],
+        "label": "Start line",
+        "team": "a",
+        "step": 1
+       }
+      ],
+      "steps": [
+       {
+        "caption": "Flag on the right, a bunker behind it. Aim the start at the middle-left of the green.",
+        "dur": 2.2,
+        "moves": []
+       },
+       {
+        "caption": "A small fade: starts left of the flag, drifts right, lands near the hole.",
+        "dur": 2.8,
+        "ball": {
+         "x": 6,
+         "y": 422,
+         "at": 0.05,
+         "bend": 0.25
+        }
+       },
+       {
+        "caption": "The miss that doesn't curve still finishes on the green, not in the bunker.",
+        "dur": 2,
+        "moves": [
+         {
+          "id": "A",
+          "path": [
+           [
+            -2,
+            300
+           ],
+           [
+            0,
+            330
+           ]
+          ],
+          "kind": "motion"
+         }
+        ]
+       }
+      ]
+     },
+     "sources": [
+      {
+       "name": "Official: launch conditions of golfers of different skill levels",
+       "url": "https://usga.org/content/dam/usga/pdf/Equipment/R22-01%20Launch%20conditions%20of%20male%20and%20female%20golfers%20of%20different%20skill%20levels.pdf"
+      }
+     ],
+     "followups": [
+      "How do you hit a draw on purpose?",
+      "Why not aim straight at the flag?",
+      "Which is easier to control, fade or draw?"
+     ]
+    }
+   },
+   {
+    "id": "flyer",
+    "levels": [
+     1
+    ],
+    "title": "Flyers: why shots from light rough run long",
+    "desc": "Grass on the face kills the spin, and the ball won't stop.",
+    "lesson": {
+     "text": "When the ball sits up in **light rough**, blades of grass get trapped between the clubface and the ball. The grooves can't grip the cover, so the ball comes off with **much less backspin**. Governing-body groove research measured big spin losses from grass-covered contact.\n\nLess spin means a flatter flight that carries a bit farther and **rolls out** instead of stopping. That's a **flyer**.\n\nOn the board, [[A]] has 150 yards to a front flag from the rough:\n- From the fairway, a 150-yard club lands near the flag and stops.\n- From this lie, the same club flies past the target and runs through the green into the back bunker.\n\nThe adjustment is to take **less club**, or to land the ball short and let it run up. Deeper rough is the opposite problem: grass wraps the hosel and the ball comes out short and left. Reading which lie it is, before choosing the club, is the skill.",
+     "board": {
+      "title": "A flyer from light rough",
+      "hole": {
+       "preset": "par4",
+       "pin": [
+        0,
+        410
+       ],
+       "bunkers": [
+        {
+         "x": -21,
+         "y": 410,
+         "w": 9,
+         "h": 18
+        },
+        {
+         "x": 2,
+         "y": 444,
+         "w": 18,
+         "h": 7
+        }
+       ]
+      },
+      "view": [
+       255,
+       455
+      ],
+      "cx": 6,
+      "players": [
+       {
+        "id": "A",
+        "x": 25.5,
+        "y": 268
+       }
+      ],
+      "ball": {
+       "x": 28,
+       "y": 270
+      },
+      "zones": [
+       {
+        "shape": "ellipse",
+        "x": 28,
+        "y": 270,
+        "w": 10,
+        "h": 14,
+        "label": "Light rough",
+        "team": "b"
+       }
+      ],
+      "steps": [
+       {
+        "caption": "150 yards to a front flag. The ball sits up in light rough.",
+        "dur": 2,
+        "moves": []
+       },
+       {
+        "caption": "Grass on the face: little spin. It flies a touch long and lands past the flag.",
+        "dur": 2.6,
+        "ball": {
+         "x": 2,
+         "y": 425,
+         "at": 0.05
+        }
+       },
+       {
+        "caption": "With no spin to stop it, it runs through the green into the back bunker.",
+        "dur": 2,
+        "ball": {
+         "x": 2,
+         "y": 443,
+         "at": 0
+        }
+       }
+      ]
+     },
+     "sources": [
+      {
+       "name": "Governing-body groove research: spin from grass-contaminated contact",
+       "url": "https://www.jga.or.jp/jga/html/rules/image/info_groove_second_report_spin_generation_en.pdf"
+      }
+     ],
+     "followups": [
+      "How can you tell a flyer lie?",
+      "Why does backspin stop a ball?",
+      "What happens from thick rough?"
+     ]
+    }
+   },
+   {
+    "id": "shaft_lean",
+    "levels": [
+     2
+    ],
+    "title": "Hands ahead at impact: hitting down on irons",
+    "desc": "The shaft leans forward, the club is still falling, the divot comes after.",
+    "lesson": {
+     "text": "Freeze a tour iron shot at impact and two things stand out: the **hands are ahead of the ball** and the club is still **moving down**.\n\n- **Shaft lean:** the shaft tilts toward the target, which takes loft off the face. A 6-iron built with roughly 26 to 27 degrees of loft arrives with about 20.\n- **Attack angle:** governing-body launch data puts the tour average with a 6-iron at about **4 degrees down**.\n- **Low point past the ball:** the bottom of the swing comes a few inches in front of the ball, so the ball is struck first and the **divot starts after it**.\n\nHow [[golfer]] gets there: the hips shift and open toward the target in the downswing, the weight is mostly on the lead foot at impact, and the wrists keep their angle until late.\n\nThe result is the flight you see on TV: a strong, piercing iron shot with enough spin to stop quickly, and a distance that repeats within a few yards.",
+     "board": {
+      "visual": "body",
+      "title": "Hitting down on an iron",
+      "backdrop": "grass",
+      "figures": [
+       {
+        "id": "golfer",
+        "view": "front",
+        "tool": "club",
+        "x": 0,
+        "pose": "golf_address"
+       }
+      ],
+      "steps": [
+       {
+        "caption": "Address: ball in the middle of the stance for a mid-iron.",
+        "dur": 1.1,
+        "pose": "golf_address"
+       },
+       {
+        "caption": "Top of the backswing.",
+        "dur": 1.3,
+        "pose": "golf_top"
+       },
+       {
+        "caption": "Hips lead toward the target; the weight moves onto the lead foot.",
+        "dur": 0.8,
+        "pose": "golf_downswing"
+       },
+       {
+        "caption": "Impact: hands ahead, club still descending. Ball first, then the divot.",
+        "dur": 0.6,
+        "pose": "golf_impact",
+        "ball": {
+         "x": 1.3,
+         "y": 1.3,
+         "at": 0.5
+        }
+       }
+      ],
+      "ball": {
+       "x": 0,
+       "y": 0.02
+      },
+      "notes": [
+       {
+        "x": 0.45,
+        "y": 0.12,
+        "text": "Divot",
+        "step": 4
+       }
+      ]
+     },
+     "sources": [
+      {
+       "name": "Official: launch conditions of golfers of different skill levels",
+       "url": "https://usga.org/content/dam/usga/pdf/Equipment/R22-01%20Launch%20conditions%20of%20male%20and%20female%20golfers%20of%20different%20skill%20levels.pdf"
+      }
+     ],
+     "followups": [
+      "Why do tour divots point at the target?",
+      "Does more shaft lean mean more distance?",
+      "How do they control spin on wedges?"
+     ]
+    }
+   },
+   {
+    "id": "knockdown",
+    "levels": [
+     2
+    ],
+    "title": "The knockdown: flighting it under the wind",
+    "desc": "Ball back, three-quarter swing, short low finish.",
+    "lesson": {
+     "text": "In wind, the best players don't swing harder. They hit it **lower**. More speed means more spin, spin makes the ball climb, and a high ball gets pushed around. So they **flight it down**.\n\nThe **knockdown**, as [[golfer]] shows:\n- **Ball back** about a ball's width and hands ahead, which takes loft off the face. Often one more club, gripped down an inch.\n- A **three-quarter backswing**: less speed, less spin.\n- **Hands well ahead at impact**, then a **short, low finish** with the arms pointing at the target instead of wrapping around the body.\n\nThe ball comes out on a flat, boring line, lands short and releases. Into the wind it holds its line; downwind it stays under the gusts.\n\nThe tell on TV is the finish: the club stops around chest or shoulder height and the player holds it there. When a whole field is fighting wind, the scores separate on who can do this with every iron in the bag.",
+     "board": {
+      "visual": "body",
+      "title": "The knockdown",
+      "backdrop": "grass",
+      "figures": [
+       {
+        "id": "golfer",
+        "view": "front",
+        "tool": "club",
+        "x": 0,
+        "pose": {
+         "preset": "golf_address",
+         "x": 0.02
+        }
+       }
+      ],
+      "steps": [
+       {
+        "caption": "Ball back in the stance, hands ahead: loft comes off the face.",
+        "dur": 1.1,
+        "pose": {
+         "preset": "golf_address",
+         "x": 0.02,
+         "tool": 196
+        }
+       },
+       {
+        "caption": "Only a three-quarter backswing. Less speed means less spin.",
+        "dur": 1.2,
+        "pose": {
+         "preset": "golf_top",
+         "arm1": [
+          258,
+          285
+         ],
+         "arm2": [
+          232,
+          335
+         ],
+         "tool": 15
+        }
+       },
+       {
+        "caption": "Hands lead well ahead of the clubhead at impact.",
+        "dur": 0.6,
+        "pose": {
+         "preset": "golf_impact",
+         "x": 0.08,
+         "tool": 190
+        },
+        "ball": {
+         "x": 1.15,
+         "y": 0.4,
+         "at": 0.5
+        }
+       },
+       {
+        "caption": "Short, low finish. The ball bores under the wind and runs out.",
+        "dur": 1.2,
+        "pose": {
+         "preset": "golf_finish",
+         "torso": -4,
+         "head": -4,
+         "x": 0.08,
+         "arm1": [
+          118,
+          100
+         ],
+         "arm2": [
+          100,
+          96
+         ],
+         "leg1": [
+          178,
+          180
+         ],
+         "leg2": [
+          166,
+          202
+         ],
+         "tool": 90
+        },
+        "ball": {
+         "x": 1.6,
+         "y": 0.3,
+         "at": 0
+        }
+       }
+      ],
+      "ball": {
+       "x": -0.17,
+       "y": 0.02
+      },
+      "notes": [
+       {
+        "x": 0.9,
+        "y": 1.6,
+        "text": "Low finish",
+        "step": 4
+       }
+      ]
+     },
+     "sources": [
+      {
+       "name": "Official: launch conditions of golfers of different skill levels",
+       "url": "https://usga.org/content/dam/usga/pdf/Equipment/R22-01%20Launch%20conditions%20of%20male%20and%20female%20golfers%20of%20different%20skill%20levels.pdf"
+      }
+     ],
+     "followups": [
+      "How is a stinger different from a knockdown?",
+      "Why does spin make a ball balloon?",
+      "When would a pro hit it high on purpose?"
+     ]
+    }
+   },
+   {
+    "id": "driver_up",
+    "levels": [
+     2
+    ],
+    "title": "Hitting up on the driver",
+    "desc": "Ball forward, spine tilted back, club rising at impact.",
+    "lesson": {
+     "text": "With irons, good players hit down. With the driver, the longest hitters hit **up**. The ball sits on a tee off the lead heel, so the club reaches the bottom of its arc **before** the ball and catches it on the way up.\n\nThat **upward attack angle** launches the ball higher with less backspin, and the same speed carries farther. Governing-body launch data shows women professionals averaging close to 3 degrees up, and many long hitters swing up several degrees.\n\nWhat it looks like on [[golfer]]:\n- **Ball off the lead heel**, teed so about half the ball sits above the top of the clubhead.\n- A wider stance with the **spine tilted away** from the target, trail shoulder lower.\n- At impact the **head stays behind the ball** while the hips move forward and open.\n\nOn TV it shows up as a drive that launches high and seems to hang, then lands far down the fairway. Combined with club speeds around 114 mph on average, that's how carries near 300 yards happen.",
+     "board": {
+      "visual": "body",
+      "title": "Driver: launch it up",
+      "backdrop": "grass",
+      "figures": [
+       {
+        "id": "golfer",
+        "view": "front",
+        "tool": "driver",
+        "x": 0,
+        "pose": {
+         "torso": -13,
+         "head": -10,
+         "arm1": [
+          196,
+          190
+         ],
+         "arm2": [
+          170,
+          172
+         ],
+         "leg1": [
+          163,
+          174
+         ],
+         "leg2": [
+          197,
+          186
+         ],
+         "tool": 160
+        }
+       }
+      ],
+      "steps": [
+       {
+        "caption": "Ball off the lead heel, teed high; spine tilts away from the target.",
+        "dur": 1.1,
+        "pose": {
+         "torso": -13,
+         "head": -10,
+         "arm1": [
+          196,
+          190
+         ],
+         "arm2": [
+          170,
+          172
+         ],
+         "leg1": [
+          163,
+          174
+         ],
+         "leg2": [
+          197,
+          186
+         ],
+         "tool": 160
+        }
+       },
+       {
+        "caption": "A full turn to the top with the longest club.",
+        "dur": 1.4,
+        "pose": {
+         "preset": "golf_top",
+         "torso": -16,
+         "head": -8,
+         "leg1": [
+          178,
+          170
+         ],
+         "leg2": [
+          195,
+          186
+         ]
+        }
+       },
+       {
+        "caption": "Impact: head behind the ball, club past its low point and moving up.",
+        "dur": 0.5,
+        "pose": {
+         "preset": "golf_impact",
+         "torso": -22,
+         "head": -18,
+         "x": 0.05,
+         "leg1": [
+          166,
+          178
+         ],
+         "leg2": [
+          198,
+          192
+         ],
+         "tool": 164
+        },
+        "ball": {
+         "x": 3.2,
+         "y": 1.7,
+         "at": 0.55
+        }
+       },
+       {
+        "caption": "Full release to a balanced finish. High launch, low spin.",
+        "dur": 1.2,
+        "pose": {
+         "preset": "golf_finish",
+         "leg1": [
+          174,
+          180
+         ],
+         "leg2": [
+          160,
+          205
+         ]
+        }
+       }
+      ],
+      "ball": {
+       "x": 0.21,
+       "y": 0.06
+      },
+      "notes": [
+       {
+        "x": -0.45,
+        "y": 1.95,
+        "text": "Head behind",
+        "step": 3,
+        "until": 3
+       }
+      ]
+     },
+     "sources": [
+      {
+       "name": "Official: launch conditions of golfers of different skill levels",
+       "url": "https://usga.org/content/dam/usga/pdf/Equipment/R22-01%20Launch%20conditions%20of%20male%20and%20female%20golfers%20of%20different%20skill%20levels.pdf"
+      },
+      {
+       "name": "Official: clubhead speed of golfers by skill level",
+       "url": "https://assets.randa.org/c42c7bf4-dca7-00ea-4f2e-373223f80f76/55727333-c10e-40f7-b40d-a70ee264ca81/R12%20-%20Clubhead%20Speed.pdf"
+      }
+     ],
+     "followups": [
+      "What is smash factor?",
+      "Why do long hitters tee it so high?",
+      "Why do tour drives curve so little?"
+     ]
+    }
+   },
+   {
+    "id": "breaking_putt",
+    "levels": [
+     2
+    ],
+    "title": "Reading a breaking putt: aim above the hole",
+    "desc": "The line curves, so the aim point isn't the cup.",
+    "lesson": {
+     "text": "A putt on a side slope **curves downhill** as it slows. So the player doesn't aim at the hole. They aim at a point **above** it and let the slope bring the ball down.\n\nHow [[A]] reads this 20-footer:\n- Find the **fall line**: the straight-downhill direction through the cup. A putt straight down or up it doesn't break; a putt across it breaks most.\n- Feel the tilt through the feet while standing astride the line, then pick an **aim point** a set distance above the hole for that slope and speed.\n- Commit to a **speed**: firmer means less break, softer means more. Research on ideal pace found the best make rate when a missed putt would roll about **17 inches past** the hole.\n\nEven so, tour players hole only about four in ten from 10 feet. From 20, the realistic goal is a make now and then and a tap-in otherwise, which is why caddies and players spend so long on the read.",
+     "board": {
+      "title": "A 20-foot breaking putt",
+      "hole": {
+       "preset": "flat",
+       "green": {
+        "x": 0,
+        "y": 8,
+        "w": 30,
+        "h": 34
+       },
+       "pin": [
+        0,
+        9.7
+       ]
+      },
+      "view": [
+       -3,
+       14
+      ],
+      "cx": 0,
+      "players": [
+       {
+        "id": "A",
+        "x": -1.5,
+        "y": 1.2
+       }
+      ],
+      "ball": {
+       "x": -1.6,
+       "y": 3
+      },
+      "zones": [
+       {
+        "shape": "line",
+        "pts": [
+         [
+          -1.6,
+          3
+         ],
+         [
+          -2.2,
+          10.4
+         ]
+        ],
+        "label": "Aim point",
+        "team": "a",
+        "step": 1
+       },
+       {
+        "shape": "line",
+        "pts": [
+         [
+          -3.6,
+          11.8
+         ],
+         [
+          3.6,
+          7.6
+         ]
+        ],
+        "label": "Fall line",
+        "step": 1
+       }
+      ],
+      "steps": [
+       {
+        "caption": "The green falls from upper left to lower right. Aim above the hole.",
+        "dur": 2.4,
+        "moves": [
+         {
+          "id": "A",
+          "path": [
+           [
+            -2.3,
+            1.6
+           ]
+          ],
+          "kind": "motion"
+         }
+        ]
+       },
+       {
+        "caption": "Started on the aim line at the right pace, it curves down toward the cup.",
+        "dur": 2.8,
+        "ball": {
+         "x": 0,
+         "y": 9.7,
+         "at": 0.05,
+         "bend": 0.55
+        }
+       },
+       {
+        "caption": "Firm enough to hold its line: a miss would finish just past, not short.",
+        "dur": 1.6,
+        "moves": [
+         {
+          "id": "A",
+          "path": [
+           [
+            -1.2,
+            6.5
+           ]
+          ],
+          "kind": "motion"
+         }
+        ]
+       }
+      ]
+     },
+     "sources": [
+      {
+       "name": "Tour putting statistics: made from 10 feet",
+       "url": "https://www.pgatour.com/stats/detail/348"
+      }
+     ],
+     "followups": [
+      "How do players feel slope with their feet?",
+      "Why do putts break more near the hole?",
+      "What does grain do to a putt?"
+     ]
+    }
+   }
+  ],
+  "rules": [
+   {
+    "id": "penalty_area_relief",
+    "title": "Into the water: red and yellow options",
+    "desc": "Where the ball last crossed the edge decides where you drop.",
+    "lesson": {
+     "text": "Water and other trouble are **penalty areas**, marked by **red** or **yellow** stakes or lines. The ball may be played as it lies, free. Otherwise every option costs **one stroke**, and they all start from the spot where the ball **last crossed the edge**.\n\nFor [[A]]'s ball in this red pond:\n- **Stroke and distance:** go back and replay from where the last shot was hit.\n- **Back on the line:** keep that crossing point between you and the hole, go back as far as you like on that line, and drop within one club-length of a spot you choose on it.\n- **Lateral relief (red only):** drop within **two club-lengths** of the crossing point, no nearer the hole.\n\nA **yellow** penalty area has only the first two options, which is why creeks that cross the fairway are usually yellow.\n\nA drop is from **knee height**, and the ball must come to rest inside the relief area.",
+     "board": {
+      "title": "Relief from a red penalty area",
+      "hole": {
+       "preset": "par3",
+       "trees": []
+      },
+      "view": [
+       112,
+       182
+      ],
+      "cx": -14,
+      "players": [
+       {
+        "id": "A",
+        "x": -27,
+        "y": 124
+       }
+      ],
+      "ball": {
+       "x": -20.6,
+       "y": 145.5
+      },
+      "notes": [
+       {
+        "x": -26,
+        "y": 138,
+        "text": "Crossed here"
+       }
+      ],
+      "zones": [
+       {
+        "shape": "line",
+        "pts": [
+         [
+          -15.9,
+          112
+         ],
+         [
+          -20,
+          141
+         ]
+        ],
+        "label": "Flight",
+        "team": "b"
+       },
+       {
+        "shape": "relief",
+        "x": -20,
+        "y": 141,
+        "w": 4.8,
+        "label": "2 club-lengths",
+        "team": "a",
+        "step": 2,
+        "until": 2
+       },
+       {
+        "shape": "line",
+        "pts": [
+         [
+          -6,
+          176
+         ],
+         [
+          -20,
+          141
+         ],
+         [
+          -29,
+          118.5
+         ]
+        ],
+        "label": "Back on the line",
+        "team": "a",
+        "step": 3
+       }
+      ],
+      "steps": [
+       {
+        "caption": "The tee shot crossed the red edge here and is in the water.",
+        "dur": 2.2,
+        "moves": [
+         {
+          "id": "A",
+          "path": [
+           [
+            -23,
+            134
+           ]
+          ],
+          "kind": "motion"
+         }
+        ]
+       },
+       {
+        "caption": "Lateral relief: drop within two club-lengths of the crossing, no nearer the hole.",
+        "dur": 2.6,
+        "moves": [
+         {
+          "id": "A",
+          "path": [
+           [
+            -23.5,
+            138.5
+           ]
+          ],
+          "kind": "motion"
+         }
+        ],
+        "ball": {
+         "x": -21.6,
+         "y": 138.6,
+         "at": 0.55
+        }
+       },
+       {
+        "caption": "Or go back on the line from the hole through the crossing, as far as you like.",
+        "dur": 2.6,
+        "moves": [
+         {
+          "id": "A",
+          "path": [
+           [
+            -28,
+            125
+           ]
+          ],
+          "kind": "motion"
+         }
+        ],
+        "ball": {
+         "x": -26,
+         "y": 126,
+         "at": 0.55
+        }
+       }
+      ]
+     },
+     "sources": [
+      {
+       "name": "Official Rules of Golf, Rule 17: penalty areas",
+       "url": "https://www.randa.org/rog/the-rules-of-golf/rule-17"
+      }
+     ],
+     "followups": [
+      "Can I play the ball out of the water?",
+      "Why are some penalty areas yellow?",
+      "What is a club-length exactly?"
+     ]
+    }
+   },
+   {
+    "id": "unplayable",
+    "title": "Unplayable: three ways out for one stroke",
+    "desc": "Any ball, anywhere but a penalty area, can be declared unplayable.",
+    "lesson": {
+     "text": "A player may call their ball **unplayable** anywhere on the course except in a penalty area, and only the player decides. It costs **one stroke**, with three options, measured from where the ball lies:\n\n- **Stroke and distance:** replay from where the last shot was hit.\n- **Back on the line:** keep the ball's spot between you and the hole and go back as far as you like on that line, then drop within one club-length.\n- **Lateral relief:** drop within **two club-lengths** of the ball, no nearer the hole.\n\nHere [[A]]'s ball is wedged against a tree root. Two club-lengths to the side gets it clear of the trunk.\n\nIn a **bunker** the back-on-the-line and lateral options keep the ball in the bunker. There's an extra choice there: go back on the line **outside** the bunker for **two** penalty strokes in total.",
+     "board": {
+      "title": "Unplayable against a tree",
+      "hole": {
+       "preset": "par4",
+       "trees": [
+        [
+         -62,
+         60,
+         410
+        ]
+       ]
+      },
+      "view": [
+       200,
+       270
+      ],
+      "cx": -48,
+      "players": [
+       {
+        "id": "A",
+        "x": -55,
+        "y": 232
+       }
+      ],
+      "ball": {
+       "x": -61,
+       "y": 237
+      },
+      "zones": [
+       {
+        "shape": "relief",
+        "x": -61,
+        "y": 237,
+        "w": 4.8,
+        "label": "2 club-lengths",
+        "team": "a",
+        "step": 2,
+        "until": 2
+       },
+       {
+        "shape": "line",
+        "pts": [
+         [
+          2,
+          424
+         ],
+         [
+          -61,
+          237
+         ],
+         [
+          -68,
+          216
+         ]
+        ],
+        "label": "Back on the line",
+        "team": "a",
+        "step": 3
+       }
+      ],
+      "steps": [
+       {
+        "caption": "The ball sits against a tree root. No swing is possible.",
+        "dur": 2.2,
+        "moves": [
+         {
+          "id": "A",
+          "path": [
+           [
+            -58,
+            236
+           ]
+          ],
+          "kind": "motion"
+         }
+        ]
+       },
+       {
+        "caption": "Lateral: drop within two club-lengths of the ball, no nearer the hole.",
+        "dur": 2.4,
+        "moves": [
+         {
+          "id": "A",
+          "path": [
+           [
+            -56,
+            233
+           ]
+          ],
+          "kind": "motion"
+         }
+        ],
+        "ball": {
+         "x": -58.8,
+         "y": 235.6,
+         "at": 0.5
+        }
+       },
+       {
+        "caption": "Or go back on the line from the hole through the ball's spot, as far as needed.",
+        "dur": 2.4,
+        "moves": [
+         {
+          "id": "A",
+          "path": [
+           [
+            -64,
+            221
+           ]
+          ],
+          "kind": "motion"
+         }
+        ],
+        "ball": {
+         "x": -66,
+         "y": 222,
+         "at": 0.5
+        }
+       }
+      ]
+     },
+     "sources": [
+      {
+       "name": "Official Rules of Golf, Rule 19: unplayable ball",
+       "url": "https://www.randa.org/rog/the-rules-of-golf/rule-19"
+      }
+     ],
+     "followups": [
+      "Can I declare a ball unplayable in water?",
+      "What about a ball in a bunker?",
+      "Who decides it's unplayable?"
+     ]
+    }
+   },
+   {
+    "id": "e5_drop",
+    "levels": [
+     0
+    ],
+    "title": "Lost or out of bounds: a fairway drop for two",
+    "desc": "A casual-golf local rule that saves the walk back to the tee.",
+    "lesson": {
+     "text": "The standard rule for a ball that's **lost** or **out of bounds** is stroke and distance: one stroke, and go back to where you hit it. On a busy course that walk back slows everyone down.\n\nSo many courses adopt a **local rule** for casual play. Instead of going back, [[A]] can drop near where the ball was lost, for **two penalty strokes**:\n- Find where the ball went out or was likely lost, and the **nearest edge of the fairway** that isn't nearer the hole.\n- Drop anywhere between those two points, and up to **two club-lengths** into the fairway beyond the edge, no nearer the hole than the ball.\n\nIt counts the same as replaying a decent shot from the tee: two penalty strokes ends up about where stroke and distance would. It's meant for casual rounds and club competitions, not elite events. It can't be used for a ball in a penalty area, or once a provisional ball has been played.",
+     "board": {
+      "title": "The two-stroke fairway drop",
+      "hole": {
+       "preset": "par4",
+       "ob": [
+        {
+         "line": [
+          [
+           44,
+           30
+          ],
+          [
+           44,
+           440
+          ]
+         ]
+        }
+       ],
+       "trees": [
+        [
+         -62,
+         60,
+         410
+        ]
+       ]
+      },
+      "view": [
+       -12,
+       300
+      ],
+      "cx": 10,
+      "players": [
+       {
+        "id": "A",
+        "x": 2.5,
+        "y": -4
+       }
+      ],
+      "ball": {
+       "x": 0,
+       "y": 0
+      },
+      "zones": [
+       {
+        "shape": "rect",
+        "x": 26,
+        "y": 246,
+        "w": 36,
+        "h": 10,
+        "label": "Drop anywhere here",
+        "team": "a",
+        "step": 2
+       }
+      ],
+      "notes": [
+       {
+        "x": 47,
+        "y": 248,
+        "text": "Out here",
+        "step": 1
+       }
+      ],
+      "steps": [
+       {
+        "caption": "The drive slices over the white stakes on the right: out of bounds.",
+        "dur": 2.6,
+        "ball": {
+         "x": 52,
+         "y": 248,
+         "at": 0.05,
+         "bend": 0.6
+        }
+       },
+       {
+        "caption": "No re-tee: drop between where it went out and the fairway, plus two club-lengths.",
+        "dur": 2.8,
+        "moves": [
+         {
+          "id": "A",
+          "path": [
+           [
+            16,
+            120
+           ],
+           [
+            20,
+            240
+           ]
+          ],
+          "kind": "motion"
+         }
+        ]
+       },
+       {
+        "caption": "Two penalty strokes: the next shot is the golfer's fourth.",
+        "dur": 2.2,
+        "moves": [
+         {
+          "id": "A",
+          "path": [
+           [
+            16,
+            243
+           ]
+          ],
+          "kind": "motion"
+         }
+        ],
+        "ball": {
+         "x": 14,
+         "y": 246,
+         "at": 0.4
+        }
+       }
+      ]
+     },
+     "sources": [
+      {
+       "name": "Official Committee Procedures: Model Local Rule E-5",
+       "url": "https://www.randa.org/rog/committee-procedures/8"
+      },
+      {
+       "name": "Official Rules of Golf, Rule 18: stroke and distance, lost ball, out of bounds",
+       "url": "https://www.randa.org/rog/the-rules-of-golf/rule-18"
+      }
+     ],
+     "followups": [
+      "Can I use this rule in a club championship?",
+      "What's a provisional ball?",
+      "Does this count for my handicap?"
+     ]
+    }
+   },
+   {
+    "id": "cart_path_relief",
+    "levels": [
+     0
+    ],
+    "title": "On the cart path: free relief, nearest point",
+    "desc": "Free relief, but to the nearest spot, not the best one.",
+    "lesson": {
+     "text": "A cart path is an **immovable obstruction**, and the rules give **free relief** when it interferes with your stance or swing. But the relief is to a specific place, not anywhere you like.\n\nHow [[A]] does it:\n- Find the **nearest point of complete relief**: the closest spot, no nearer the hole, where neither the ball nor the stance touches the path. For a right-hander with the ball on the left edge of a path, that's often on the far side.\n- From that point, drop within **one club-length**, no nearer the hole, in the same area of the course.\n\nThe nearest point can be worse than the path, in thicker rough or behind a tree. That's the price of free relief, and the player may instead play it from the path.\n\nThe same procedure covers **ground under repair** and **temporary water**, such as puddles after rain.",
+     "board": {
+      "title": "Relief from a cart path",
+      "hole": {
+       "preset": "par4",
+       "path": [
+        [
+         -30,
+         150
+        ],
+        [
+         -28,
+         250
+        ],
+        [
+         -24,
+         330
+        ]
+       ]
+      },
+      "view": [
+       226,
+       264
+      ],
+      "cx": -24,
+      "players": [
+       {
+        "id": "A",
+        "x": -32,
+        "y": 240
+       }
+      ],
+      "ball": {
+       "x": -28.4,
+       "y": 244
+      },
+      "notes": [
+       {
+        "x": -25.5,
+        "y": 240.5,
+        "text": "Nearest point",
+        "step": 1
+       }
+      ],
+      "zones": [
+       {
+        "shape": "relief",
+        "x": -25.6,
+        "y": 244,
+        "w": 2.4,
+        "label": "1 club-length",
+        "team": "a",
+        "step": 2
+       }
+      ],
+      "steps": [
+       {
+        "caption": "The ball rests on the path. Find the nearest spot where ball and stance are clear of it.",
+        "dur": 2.6,
+        "moves": [
+         {
+          "id": "A",
+          "path": [
+           [
+            -30,
+            246
+           ]
+          ],
+          "kind": "motion"
+         }
+        ]
+       },
+       {
+        "caption": "Drop within one club-length of that point, no nearer the hole.",
+        "dur": 2.4,
+        "moves": [
+         {
+          "id": "A",
+          "path": [
+           [
+            -28,
+            241.5
+           ]
+          ],
+          "kind": "motion"
+         }
+        ],
+        "ball": {
+         "x": -25,
+         "y": 243.5,
+         "at": 0.5
+        }
+       }
+      ]
+     },
+     "sources": [
+      {
+       "name": "Official Rules of Golf, Rule 16: abnormal course conditions",
+       "url": "https://www.randa.org/rog/the-rules-of-golf/rule-16"
+      }
+     ],
+     "followups": [
+      "What if the nearest point is behind a tree?",
+      "Is a gravel path the same?",
+      "What counts as ground under repair?"
+     ]
+    }
+   },
+   {
+    "id": "provisional",
+    "levels": [
+     1
+    ],
+    "title": "Hit a provisional: saving the walk back",
+    "desc": "If the ball might be lost or out of bounds, play a second one now.",
+    "lesson": {
+     "text": "In competition, a ball that's **lost** or **out of bounds** means stroke and distance: one penalty stroke and a replay from where the last shot was hit. Walking 250 yards back to the tee would wreck the pace of play, so the rules allow a **provisional ball**.\n\n- If the original **might** be lost outside a penalty area or out of bounds, [[A]] hits another ball right away and must say it's a **provisional**.\n- Players then have **three minutes** to search for the original.\n- Found in bounds in time: the provisional is picked up and play goes on with the original, no penalty.\n- Not found, or out of bounds: the provisional becomes the ball in play, with the penalty. Here, that's [[A]]'s third shot from the fairway.\n\nWithout the word \"provisional\", the second ball is the ball in play at once, even if the first turns up.",
+     "board": {
+      "title": "Playing a provisional",
+      "hole": {
+       "preset": "par4",
+       "ob": [
+        {
+         "line": [
+          [
+           44,
+           30
+          ],
+          [
+           44,
+           440
+          ]
+         ]
+        }
+       ]
+      },
+      "view": [
+       -12,
+       300
+      ],
+      "cx": 10,
+      "players": [
+       {
+        "id": "A",
+        "x": 2.5,
+        "y": -4
+       }
+      ],
+      "ball": {
+       "x": 0,
+       "y": 0
+      },
+      "zones": [
+       {
+        "shape": "line",
+        "pts": [
+         [
+          0,
+          0
+         ],
+         [
+          22,
+          160
+         ],
+         [
+          42,
+          262
+         ]
+        ],
+        "label": "First ball",
+        "team": "b",
+        "step": 1
+       }
+      ],
+      "notes": [
+       {
+        "x": 44,
+        "y": 250,
+        "text": "In or out?",
+        "step": 1
+       }
+      ],
+      "steps": [
+       {
+        "caption": "The drive heads for the white stakes. It might be out of bounds.",
+        "dur": 2.4,
+        "moves": []
+       },
+       {
+        "caption": "A says 'provisional' and hits a second ball. This one finds the fairway.",
+        "dur": 2.6,
+        "ball": {
+         "x": 2,
+         "y": 255,
+         "at": 0.05
+        }
+       },
+       {
+        "caption": "Three minutes to search. Not found, so the provisional is in play, hitting 3.",
+        "dur": 2.6,
+        "moves": [
+         {
+          "id": "A",
+          "path": [
+           [
+            30,
+            140
+           ],
+           [
+            40,
+            252
+           ],
+           [
+            6,
+            251
+           ]
+          ],
+          "kind": "motion"
+         }
+        ]
+       }
+      ]
+     },
+     "sources": [
+      {
+       "name": "Official Rules of Golf, Rule 18: stroke and distance, lost ball, out of bounds",
+       "url": "https://www.randa.org/rog/the-rules-of-golf/rule-18"
+      }
+     ],
+     "followups": [
+      "What if the original is found in a penalty area?",
+      "Can I keep hitting the provisional?",
+      "Why must you announce it?"
+     ]
+    }
+   },
+   {
+    "id": "coach_advice",
+    "levels": [
+     1
+    ],
+    "title": "The coach on the course: who can give advice",
+    "desc": "In team golf, the coach is allowed to help; most others aren't.",
+    "lesson": {
+     "text": "During a round a player may not ask for or receive **advice**, meaning anything that could influence a club choice, a target or how to play a shot, except from a small circle of people.\n\nIn college golf there are **no caddies**, so that circle is the **coaches**. The Rules let a team competition name advice-givers, and each college team may name **two**, usually the head coach and an assistant. They can walk with a player, discuss the club and line, help read a putt, and talk through strategy.\n\nWhat stays forbidden:\n- Advice from **opponents**, spectators or teammates outside the allowed circle.\n- Standing on the line behind the player once the stroke begins, or helping with the player's **alignment**.\n\n**Information that's public** isn't advice: distances, where a penalty area is, or where the flag is. Players may use **distance-measuring devices**, but not ones that measure elevation or suggest a club.",
+     "board": null,
+     "sources": [
+      {
+       "name": "Official Rules of Golf, Rule 24: team competitions",
+       "url": "https://www.randa.org/rog/the-rules-of-golf/rule-24"
+      },
+      {
+       "name": "College golf: advice and conditions of competition, 2025-26",
+       "url": "https://ncaaorg.s3.amazonaws.com/championships/sports/golf/d1/men/2025-26D1MGO_AdviceLocalRule.pdf"
+      }
+     ],
+     "followups": [
+      "Can a teammate help read a putt?",
+      "Do college players have caddies?",
+      "What counts as advice?"
+     ]
+    }
+   },
+   {
+    "id": "grandstand_relief",
+    "levels": [
+     2
+    ],
+    "title": "A grandstand in the way: line-of-sight relief",
+    "desc": "Tournament structures are temporary, and the relief is generous.",
+    "lesson": {
+     "text": "Tournaments build **grandstands**, TV towers and scoreboards that aren't there the rest of the year. These are **temporary immovable obstructions**, and the local rule for them goes further than normal relief.\n\nNormal relief only covers a structure that's in the stance or the swing. Here [[A]] has a clear swing, but the grandstand sits **on the line** to the green. The local rule allows **line-of-sight relief**:\n- Find the nearest point, no nearer the hole, where the structure is **no longer on the line** to the hole.\n- Drop within **one club-length** of it, in the same area of the course.\n\nThat's why you'll see a player wander sideways, often with a rules official, picking a spot with a clear view of the flag. Sometimes the committee sets up a **drop zone** instead, a marked area to drop into.",
+     "board": {
+      "title": "Relief from a grandstand",
+      "hole": {
+       "preset": "par4",
+       "stands": [
+        {
+         "x": 28,
+         "y": 378,
+         "w": 16,
+         "h": 30
+        }
+       ],
+       "trees": [
+        [
+         -62,
+         60,
+         410
+        ]
+       ]
+      },
+      "view": [
+       300,
+       445
+      ],
+      "cx": 22,
+      "players": [
+       {
+        "id": "A",
+        "x": 54,
+        "y": 330
+       },
+       {
+        "id": "R",
+        "x": 60,
+        "y": 344,
+        "team": "ref",
+        "label": "R"
+       }
+      ],
+      "ball": {
+       "x": 52,
+       "y": 332
+      },
+      "zones": [
+       {
+        "shape": "line",
+        "pts": [
+         [
+          52,
+          332
+         ],
+         [
+          2,
+          424
+         ]
+        ],
+        "label": "Blocked",
+        "team": "b",
+        "step": 1,
+        "until": 1
+       },
+       {
+        "shape": "line",
+        "pts": [
+         [
+          34,
+          332
+         ],
+         [
+          2,
+          424
+         ]
+        ],
+        "label": "Clear view",
+        "team": "a",
+        "step": 2
+       }
+      ],
+      "steps": [
+       {
+        "caption": "Clear swing, but the grandstand blocks the line to the flag.",
+        "dur": 2.4,
+        "moves": [
+         {
+          "id": "R",
+          "path": [
+           [
+            58,
+            338
+           ]
+          ],
+          "kind": "motion"
+         }
+        ]
+       },
+       {
+        "caption": "With the official: the nearest point where the stand is off the line, no nearer.",
+        "dur": 2.6,
+        "moves": [
+         {
+          "id": "A",
+          "path": [
+           [
+            36,
+            329
+           ]
+          ],
+          "kind": "motion"
+         },
+         {
+          "id": "R",
+          "path": [
+           [
+            40,
+            322
+           ]
+          ],
+          "kind": "motion"
+         }
+        ],
+        "ball": {
+         "x": 34,
+         "y": 332,
+         "at": 0.5
+        }
+       },
+       {
+        "caption": "Dropped within a club-length. Now a clear shot at the green.",
+        "dur": 2.4,
+        "ball": {
+         "x": 0,
+         "y": 420,
+         "at": 0.25
+        }
+       }
+      ]
+     },
+     "sources": [
+      {
+       "name": "Official Committee Procedures: Model Local Rule F-23",
+       "url": "https://www.randa.org/rog/committee-procedures/8"
+      }
+     ],
+     "followups": [
+      "Why is this rule only at some events?",
+      "What is a drop zone?",
+      "Can a TV camera get relief?"
+     ]
+    }
+   },
+   {
+    "id": "rules_official",
+    "levels": [
+     2
+    ],
+    "title": "Calling an official: how a ruling happens",
+    "desc": "Rules officials cover zones of the course, and a radio gets one fast.",
+    "lesson": {
+     "text": "At a professional event, **rules officials** are spread around the course, each covering a few holes, usually in a cart with a radio. The final groups often have an official walking with them.\n\nWhen [[A]] isn't sure of a ruling, the player stops and asks for one. The official on that stretch of course drives over, hears what happened, looks at the ball, and makes a ruling. If an official isn't available, a player in stroke play who is unsure can play **two balls**, one each way, and report it before signing the scorecard; the committee decides which score counts.\n\nOfficials also time **pace of play**. A group that falls behind gets put **on the clock**, with each player limited to a set time per shot.\n\nThe player is still responsible for knowing the Rules. A ruling made by an official is final, even if it later turns out to be wrong.",
+     "board": {
+      "title": "Getting a ruling",
+      "hole": {
+       "preset": "par4",
+       "path": [
+        [
+         -30,
+         150
+        ],
+        [
+         -28,
+         250
+        ],
+        [
+         -24,
+         330
+        ]
+       ]
+      },
+      "view": [
+       180,
+       330
+      ],
+      "cx": -10,
+      "players": [
+       {
+        "id": "A",
+        "x": -38,
+        "y": 262
+       },
+       {
+        "id": "R",
+        "x": -26,
+        "y": 190,
+        "team": "ref",
+        "label": "R"
+       }
+      ],
+      "ball": {
+       "x": -36,
+       "y": 265
+      },
+      "steps": [
+       {
+        "caption": "A's ball sits near a sprinkler and a cart path. A asks for an official.",
+        "dur": 2.2,
+        "moves": [
+         {
+          "id": "A",
+          "path": [
+           [
+            -38,
+            258
+           ]
+          ],
+          "kind": "motion"
+         }
+        ]
+       },
+       {
+        "caption": "The official covering these holes drives up the cart path.",
+        "dur": 2.6,
+        "moves": [
+         {
+          "id": "R",
+          "path": [
+           [
+            -28,
+            230
+           ],
+           [
+            -30,
+            258
+           ]
+          ],
+          "kind": "run"
+         }
+        ]
+       },
+       {
+        "caption": "Together they find the nearest point of relief. A drops and plays on.",
+        "dur": 2.4,
+        "moves": [
+         {
+          "id": "A",
+          "path": [
+           [
+            -40,
+            262
+           ]
+          ],
+          "kind": "motion"
+         }
+        ],
+        "ball": {
+         "x": -41,
+         "y": 266,
+         "at": 0.5
+        }
+       }
+      ]
+     },
+     "sources": [
+      {
+       "name": "Official Rules of Golf, Rule 20: rulings",
+       "url": "https://www.randa.org/rog/the-rules-of-golf/rule-20"
+      }
+     ],
+     "followups": [
+      "What does 'on the clock' mean?",
+      "Can TV viewers report a rules breach?",
+      "What happens if a player signs a wrong card?"
+     ]
+    }
+   }
+  ]
+ }
+}

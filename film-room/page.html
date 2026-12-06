@@ -1,0 +1,126 @@
+<title>Sportifacts Playbook</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700&family=Barlow+Condensed:wght@600;700&display=swap">
+<style>
+/*{{STYLE}}*/
+</style>
+
+<div class="app" id="app">
+  <!-- the top bar: the way back, the wordmark, where you are, and the three doors to the viewer's own plays. On a phone the
+       first line stays at the top of the screen and the three doors are a line under it. -->
+  <div class="top" id="top">
+    <header class="ribbon">
+      <button class="back" id="backBtn" type="button" aria-label="Back" title="Back" hidden><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 8H3M7 3.5L2.5 8 7 12.5"/></svg></button>
+      <button class="brand" id="homeBtn" type="button"><b id="brandWord">Sportifacts Playbook</b></button>
+      <div class="crumbs" id="crumbs"></div>
+    </header>
+    <!-- on every screen: start a play (written by an AI assistant from the file format, or drawn), bring one in from a file or pasted text, and the viewer's own playbooks across the sports -->
+    <nav class="ribbon-nav" id="ribbonNav" aria-label="Your plays">
+      <button type="button" class="ribbon-link" id="createBtn" aria-haspopup="dialog">Create a play</button>
+      <button type="button" class="ribbon-link" id="openBtn" aria-haspopup="dialog">Open a play</button>
+      <button type="button" class="ribbon-link" id="booksBtn">My playbooks</button>
+    </nav>
+  </div>
+  <!-- one box over the page: create a play, open one, export. The layer behind it takes every tap, so the page under it is still. -->
+  <div class="io-back" id="ioBack" hidden></div>
+  <div class="io card" id="ioBox" role="dialog" aria-modal="true" aria-labelledby="ioTitle" hidden></div>
+
+  <!-- 1. the hub: pick a sport -->
+  <section class="screen" id="scrHome">
+    <div class="intro">
+      <h1>Visualize every play</h1>
+      <p>Watch a preset play run step by step, or bring your own: hand our play format to your AI assistant, describe the play you want and open what it writes. Then adjust it on the board and keep it in a playbook you can share.</p>
+    </div>
+    <div class="hub">
+      <h2 class="hub-lab">Pick a sport</h2>
+      <div class="sport-grid" id="sportGrid"></div>
+      <div class="sport-chips" id="sportChips"></div>
+    </div>
+  </section>
+
+  <!-- 2. a sport's board: the play in the middle, what can be loaded into it at the side, its timeline underneath -->
+  <section class="screen" id="scrBoard" hidden>
+    <!-- on a play of the viewer's own: asking an AI assistant is quicker than dragging. The page itself calls no AI; it hands over text. -->
+    <div class="tip card" id="aiTip" hidden>
+      <p><b>Quicker than dragging:</b> <span id="aiTipSay">ask an AI assistant to change this play for you, then open what it writes.</span></p>
+      <button type="button" class="mk-btn sm" id="aiTipHow">Show me how</button>
+      <button type="button" class="mk-btn sm" id="aiTipNo">Not now</button>
+    </div>
+    <div class="lesson work" id="work">
+      <div class="stage">
+        <!-- the play's name (typed, on a play of the viewer's own) and what can be done with the play -->
+        <div class="play-head" id="playHead">
+          <button type="button" class="mk-btn sm lib-show" id="libBtn"><span class="wide">Show the list</span><span class="narrow">More plays</span></button>
+          <h2 id="playTitle"></h2>
+          <input type="text" id="mkTitle" maxlength="60" placeholder="Name your play" aria-label="The play's name" autocomplete="off" hidden>
+          <span class="saved-note" id="saveNote" role="status" aria-live="polite"></span>
+          <button type="button" class="mk-go" id="keepBtn" hidden>Save to my playbook</button>
+          <button type="button" class="mk-btn" id="exportBtn" aria-haspopup="dialog" hidden>Export</button>
+        </div>
+        <div class="film mount">
+          <p class="vh" id="visualTitle"></p>
+          <div class="editbar" id="editBar" hidden>
+            <p class="eb-say" id="mkHint" aria-live="polite"></p>
+            <div class="eb-acts"><button type="button" id="mkUndo" title="Take back the last change (Ctrl or Cmd+Z)" disabled>Undo</button><button type="button" id="mkRedo" title="Put back what Undo took away" disabled>Redo</button></div>
+          </div>
+          <div class="board-area" id="boardArea">
+            <div class="board dark" id="board"><svg id="svg" role="img" aria-label="Diagram"></svg></div>
+            <div class="pop" id="pop" hidden></div>
+          </div>
+          <!-- what the step on screen is, and the Key, which stands off the field so it never covers a player -->
+          <div class="caption"><div class="cap" id="caption" aria-live="polite"></div><button class="keybtn" id="keyBtn" type="button" aria-expanded="false" aria-controls="legend">Key</button></div>
+          <div class="legend" id="legend" hidden></div>
+        </div>
+        <div class="reel card" id="tl">
+          <div class="tl-bar">
+            <div class="controls" id="controls"></div>
+            <div class="tl-tools" id="mkAdd"></div>
+          </div>
+          <div class="tl-scroll" id="tlScroll"><div class="tl-grid" id="tlGrid"></div></div>
+          <div class="mk-boxes" id="mkBoxes">
+            <div class="mk-box" id="mkStepBox" hidden></div>
+            <div class="mk-box" id="mkSel" hidden></div>
+          </div>
+          <span class="hint" id="mkSaved" aria-live="polite"></span>
+        </div>
+        <!-- what the play is about: read it, or with the editor out, write it -->
+        <section class="about card" id="about" aria-label="About this play" hidden>
+          <div class="prose" id="lessonBody"></div>
+          <div class="words-form" id="wordsForm" hidden>
+            <label class="mk-field"><span>One line about it</span><input type="text" id="mkDesc" maxlength="100" placeholder="Shown under the name in your playbook" autocomplete="off"></label>
+            <label class="mk-field"><span>Description</span><textarea id="mkText" rows="5" maxlength="4000" placeholder="Explain what happens and why. Write a player's tag in double square brackets, like [[5]], and readers can tap it to find that player."></textarea></label>
+          </div>
+        </section>
+      </div>
+      <aside class="lib card" id="lib" aria-label="Preset plays, line-ups and your playbooks">
+        <div class="sel-dock" id="selDock"></div>
+        <div class="lib-top">
+          <div class="tabs" id="libTabs" role="tablist" aria-label="What to load into the board"></div>
+          <button type="button" class="mk-btn sm lib-hide" id="libHide" title="Hide this list to give the board the whole width">Hide</button>
+        </div>
+        <!-- the lists of presets stay put above the rows, which scroll under them -->
+        <div class="chips" id="tabs" role="group" aria-label="Lists of preset plays"></div>
+        <div class="lib-pane" id="paneLessons" role="tabpanel">
+          <div class="topic-list" id="topicList"></div>
+        </div>
+        <div class="lib-pane" id="paneLineups" role="tabpanel" hidden>
+          <div class="mk-setup" id="mkSetupBody"></div>
+          <p class="note" id="lineupNote" hidden></p>
+        </div>
+        <div class="lib-pane" id="paneMine" role="tabpanel" hidden>
+          <div class="topic-list" id="mineList"></div>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- 3. my playbooks: every playbook the viewer keeps, sport by sport -->
+  <section class="screen" id="scrBooks" hidden>
+    <div class="books" id="booksPage"></div>
+  </section>
+</div>
+<script>
+/*{{SCRIPT}}*/
+</script>

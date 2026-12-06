@@ -1,0 +1,2269 @@
+{
+ "sport": "cricket",
+ "levels": [
+  "T20",
+  "One-day",
+  "Test"
+ ],
+ "tabs": [
+  {
+   "key": "fields",
+   "title": "Field settings"
+  },
+  {
+   "key": "bowling",
+   "title": "Bowling"
+  },
+  {
+   "key": "batting",
+   "title": "Batting"
+  },
+  {
+   "key": "fielding",
+   "title": "Fielding"
+  }
+ ],
+ "topics": {
+  "fields": [
+   {
+    "id": "attacking_pace",
+    "title": "Attacking field for pace",
+    "desc": "Three slips and a gully wait for the edge off the new ball.",
+    "levels": [
+     2
+    ],
+    "lesson": {
+     "board": {
+      "title": "Attacking field for pace",
+      "a": "batters",
+      "b": "pace_attacking",
+      "view": [
+       -44,
+       72
+      ],
+      "players": [],
+      "ball": {
+       "holder": "BWL"
+      },
+      "focus": [
+       "1S",
+       "2S",
+       "3S",
+       "GLY"
+      ],
+      "steps": [
+       {
+        "caption": "The bowler runs in. Four catchers wait behind the bat on the off side.",
+        "moves": [
+         {
+          "id": "BWL",
+          "path": [
+           [
+            -2.2,
+            -11
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "dur": 2.6
+       },
+       {
+        "caption": "The new ball moves away from the bat.",
+        "moves": [],
+        "ball": {
+         "to": "S",
+         "at": 0
+        },
+        "dur": 1.2
+       },
+       {
+        "caption": "It takes the outside edge and carries to second slip (2S).",
+        "moves": [],
+        "ball": {
+         "to": "2S",
+         "at": 0
+        },
+        "dur": 1.4
+       }
+      ]
+     }
+    }
+   },
+   {
+    "id": "ring_field",
+    "title": "Ring field",
+    "desc": "Five fielders save the single inside the circle; four guard the boundary.",
+    "levels": [
+     2
+    ],
+    "lesson": {
+     "board": {
+      "title": "Ring field",
+      "a": "batters",
+      "b": "ring_field",
+      "players": [],
+      "ball": {
+       "holder": "BWL"
+      },
+      "focus": [
+       "PT",
+       "CV",
+       "MOF",
+       "MON",
+       "MW"
+      ],
+      "steps": [
+       {
+        "caption": "The bowler runs in. Five fielders stand on the edge of the 30-yard circle.",
+        "moves": [
+         {
+          "id": "BWL",
+          "path": [
+           [
+            -2.2,
+            -11
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "dur": 2.6
+       },
+       {
+        "caption": "The striker pushes the ball into the covers.",
+        "moves": [],
+        "ball": {
+         "to": "S",
+         "at": 0
+        },
+        "dur": 1.2
+       },
+       {
+        "caption": "Cover (CV) moves across and stops it. No run.",
+        "moves": [
+         {
+          "id": "CV",
+          "path": [
+           [
+            -21,
+            1.5
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "ball": {
+         "to": "CV",
+         "at": 0.1
+        },
+        "dur": 1.6
+       }
+      ]
+     }
+    }
+   },
+   {
+    "id": "powerplay",
+    "title": "Powerplay field",
+    "desc": "Only two fielders may stand outside the circle, so a lofted hit is safe.",
+    "levels": [
+     2
+    ],
+    "lesson": {
+     "board": {
+      "title": "Powerplay field",
+      "a": "batters",
+      "b": "powerplay",
+      "players": [],
+      "ball": {
+       "holder": "BWL"
+      },
+      "focus": [
+       "3M",
+       "FL"
+      ],
+      "steps": [
+       {
+        "caption": "In the powerplay only third man (3M) and fine leg (FL) are back.",
+        "moves": [
+         {
+          "id": "BWL",
+          "path": [
+           [
+            -2.2,
+            -11
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "dur": 2.6
+       },
+       {
+        "caption": "The bowler pitches it up.",
+        "moves": [],
+        "ball": {
+         "to": "S",
+         "at": 0
+        },
+        "dur": 1.2
+       },
+       {
+        "caption": "The striker lofts it over mid-off. Nobody is back there: four runs.",
+        "moves": [
+         {
+          "id": "MOF",
+          "path": [
+           [
+            -16,
+            -34
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "ball": {
+         "x": -24,
+         "y": -65.5,
+         "at": 0.05
+        },
+        "dur": 2.6
+       }
+      ]
+     }
+    }
+   },
+   {
+    "id": "death_field",
+    "title": "Death-overs field",
+    "desc": "Five fielders on the boundary for the big hits at the end of an innings.",
+    "levels": [
+     2
+    ],
+    "lesson": {
+     "board": {
+      "title": "Death-overs field",
+      "a": "batters",
+      "b": "death_overs",
+      "players": [],
+      "ball": {
+       "holder": "BWL"
+      },
+      "focus": [
+       "3M",
+       "LOF",
+       "LON",
+       "DMW",
+       "DSQ"
+      ],
+      "steps": [
+       {
+        "caption": "Late in the innings the striker will swing at everything. Five go back.",
+        "moves": [
+         {
+          "id": "BWL",
+          "path": [
+           [
+            -2.2,
+            -11
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "dur": 2.6
+       },
+       {
+        "caption": "The bowler aims full and straight.",
+        "moves": [],
+        "ball": {
+         "to": "S",
+         "at": 0
+        },
+        "dur": 1.2
+       },
+       {
+        "caption": "The striker hits hard to the leg side. Deep midwicket (DMW) is under it.",
+        "moves": [
+         {
+          "id": "DMW",
+          "path": [
+           [
+            52,
+            -33
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "ball": {
+         "to": "DMW",
+         "at": 0.05
+        },
+        "dur": 2.6
+       }
+      ]
+     }
+    }
+   },
+   {
+    "id": "attacking_spin",
+    "title": "Attacking field for spin",
+    "desc": "Catchers crowd the bat: slip, short leg and silly point.",
+    "levels": [
+     2
+    ],
+    "lesson": {
+     "board": {
+      "title": "Attacking field for spin",
+      "a": "batters",
+      "b": "spin_attacking",
+      "view": [
+       -19,
+       33
+      ],
+      "players": [],
+      "ball": {
+       "holder": "BWL"
+      },
+      "focus": [
+       "1S",
+       "SLG",
+       "SP"
+      ],
+      "steps": [
+       {
+        "caption": "The spinner comes in off a few steps. Three fielders stand close to the bat.",
+        "moves": [
+         {
+          "id": "BWL",
+          "path": [
+           [
+            -1.7,
+            -10.8
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "dur": 2
+       },
+       {
+        "caption": "The ball dips, turns and bounces.",
+        "moves": [],
+        "ball": {
+         "x": 0.2,
+         "y": 4.6,
+         "at": 0
+        },
+        "dur": 1.4
+       },
+       {
+        "caption": "It comes off bat and pad and loops to short leg (SLG).",
+        "moves": [],
+        "ball": {
+         "to": "SLG",
+         "at": 0
+        },
+        "dur": 1.4
+       }
+      ]
+     }
+    }
+   },
+   {
+    "id": "spin_ring",
+    "title": "Spin field with boundary riders",
+    "desc": "One slip stays in; three fielders on the rope allow one run, not four.",
+    "levels": [
+     2
+    ],
+    "lesson": {
+     "board": {
+      "title": "Spin field with boundary riders",
+      "a": "batters",
+      "b": "spin_ring",
+      "players": [],
+      "ball": {
+       "holder": "BWL"
+      },
+      "focus": [
+       "LOF",
+       "LON",
+       "DMW"
+      ],
+      "steps": [
+       {
+        "caption": "The spinner bowls with long-off, long-on and deep midwicket on the boundary.",
+        "moves": [
+         {
+          "id": "BWL",
+          "path": [
+           [
+            -1.7,
+            -10.8
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "dur": 2
+       },
+       {
+        "caption": "The striker comes forward and drives.",
+        "moves": [],
+        "ball": {
+         "to": "S",
+         "at": 0
+        },
+        "dur": 1.2
+       },
+       {
+        "caption": "It goes down the ground to long-on (LON). The batters jog one run.",
+        "moves": [
+         {
+          "id": "S",
+          "path": [
+           [
+            2.5,
+            2
+           ],
+           [
+            2.5,
+            -9
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "NS",
+          "path": [
+           [
+            -2.4,
+            -3
+           ],
+           [
+            -2.4,
+            8.8
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "LON",
+          "path": [
+           [
+            20,
+            -58
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "ball": {
+         "to": "LON",
+         "at": 0
+        },
+        "dur": 3.2
+       }
+      ]
+     }
+    }
+   },
+   {
+    "id": "bouncer_field",
+    "title": "Bouncer field",
+    "desc": "Two fielders back on the leg side for the hook shot.",
+    "levels": [
+     2
+    ],
+    "lesson": {
+     "board": {
+      "title": "Bouncer field",
+      "a": "batters",
+      "view": [
+       -44,
+       72
+      ],
+      "players": [
+       {
+        "id": "BWL",
+        "label": "BWL",
+        "team": "b",
+        "x": -3,
+        "y": -30
+       },
+       {
+        "id": "WK",
+        "label": "WK",
+        "team": "b",
+        "x": -0.4,
+        "y": 27.6
+       },
+       {
+        "id": "1S",
+        "label": "1S",
+        "team": "b",
+        "x": -5.4,
+        "y": 27.6
+       },
+       {
+        "id": "GLY",
+        "label": "GLY",
+        "team": "b",
+        "x": -20,
+        "y": 19
+       },
+       {
+        "id": "PT",
+        "label": "PT",
+        "team": "b",
+        "x": -23.9,
+        "y": 10.9
+       },
+       {
+        "id": "CV",
+        "label": "CV",
+        "team": "b",
+        "x": -23.2,
+        "y": -0.6
+       },
+       {
+        "id": "MOF",
+        "label": "MOF",
+        "team": "b",
+        "x": -11.2,
+        "y": -19
+       },
+       {
+        "id": "MON",
+        "label": "MON",
+        "team": "b",
+        "x": 11.2,
+        "y": -19
+       },
+       {
+        "id": "SQ",
+        "label": "SQ",
+        "team": "b",
+        "x": 24,
+        "y": 9.6
+       },
+       {
+        "id": "FL",
+        "label": "FL",
+        "team": "b",
+        "x": 29.5,
+        "y": 59.8
+       },
+       {
+        "id": "DSQ",
+        "label": "DSQ",
+        "team": "b",
+        "x": 60.2,
+        "y": 16.2
+       }
+      ],
+      "ball": {
+       "holder": "BWL"
+      },
+      "focus": [
+       "FL",
+       "DSQ"
+      ],
+      "steps": [
+       {
+        "caption": "Fine leg (FL) and deep square leg (DSQ) wait on the boundary.",
+        "moves": [
+         {
+          "id": "BWL",
+          "path": [
+           [
+            -2.2,
+            -11
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "dur": 2.6
+       },
+       {
+        "caption": "The bowler drops it short, and it rises at the body.",
+        "moves": [],
+        "ball": {
+         "x": 0.5,
+         "y": -0.5,
+         "at": 0
+        },
+        "dur": 1.2
+       },
+       {
+        "caption": "The striker hooks it in the air. DSQ takes the catch on the rope.",
+        "moves": [
+         {
+          "id": "DSQ",
+          "path": [
+           [
+            58,
+            20
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "ball": {
+         "to": "DSQ",
+         "at": 0
+        },
+        "dur": 2.6
+       }
+      ]
+     }
+    }
+   }
+  ],
+  "bowling": [
+   {
+    "id": "outswinger",
+    "title": "Outswinger",
+    "desc": "A full ball that swings away late and finds the outside edge.",
+    "levels": [
+     2
+    ],
+    "lesson": {
+     "board": {
+      "title": "Outswinger",
+      "a": "batters",
+      "b": "pace_attacking",
+      "view": [
+       -19,
+       33
+      ],
+      "players": [
+       {
+        "id": "BWL",
+        "x": -2.6,
+        "y": -17
+       }
+      ],
+      "ball": {
+       "holder": "BWL"
+      },
+      "focus": [
+       "BWL",
+       "2S"
+      ],
+      "zones": [
+       {
+        "shape": "rect",
+        "x": 0,
+        "y": 4.4,
+        "w": 2.9,
+        "h": 3.2,
+        "label": "FULL",
+        "team": "b"
+       }
+      ],
+      "steps": [
+       {
+        "caption": "The bowler runs in close to the stumps.",
+        "moves": [
+         {
+          "id": "BWL",
+          "path": [
+           [
+            -2.2,
+            -11
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "dur": 2
+       },
+       {
+        "caption": "The ball pitches full, on off stump, and swings away.",
+        "moves": [],
+        "ball": {
+         "x": -0.2,
+         "y": 4.4,
+         "at": 0
+        },
+        "dur": 1.2
+       },
+       {
+        "caption": "The striker drives at it and gets an outside edge.",
+        "moves": [],
+        "ball": {
+         "x": -0.5,
+         "y": 8.3,
+         "at": 0
+        },
+        "dur": 1
+       },
+       {
+        "caption": "Second slip (2S) takes the catch.",
+        "moves": [],
+        "ball": {
+         "to": "2S",
+         "at": 0
+        },
+        "dur": 1.2
+       }
+      ]
+     }
+    }
+   },
+   {
+    "id": "inswinger",
+    "title": "Inswinger",
+    "desc": "A full ball that swings in toward the pads and the stumps.",
+    "levels": [
+     2
+    ],
+    "lesson": {
+     "board": {
+      "title": "Inswinger",
+      "a": "batters",
+      "b": "pace_attacking",
+      "view": [
+       -19,
+       33
+      ],
+      "players": [
+       {
+        "id": "BWL",
+        "x": -2.6,
+        "y": -17
+       }
+      ],
+      "ball": {
+       "holder": "BWL"
+      },
+      "focus": [
+       "BWL"
+      ],
+      "zones": [
+       {
+        "shape": "rect",
+        "x": 0,
+        "y": 4.4,
+        "w": 2.9,
+        "h": 3.2,
+        "label": "FULL",
+        "team": "b"
+       }
+      ],
+      "steps": [
+       {
+        "caption": "The bowler runs in.",
+        "moves": [
+         {
+          "id": "BWL",
+          "path": [
+           [
+            -2.2,
+            -11
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "dur": 2
+       },
+       {
+        "caption": "The ball starts outside off stump.",
+        "moves": [],
+        "ball": {
+         "x": -0.7,
+         "y": 4.2,
+         "at": 0
+        },
+        "dur": 1.2
+       },
+       {
+        "caption": "It swings back in, past the inside edge.",
+        "moves": [],
+        "ball": {
+         "x": 0.2,
+         "y": 8.4,
+         "at": 0
+        },
+        "dur": 1
+       },
+       {
+        "caption": "It hits the stumps. Bowled.",
+        "moves": [],
+        "ball": {
+         "x": 0,
+         "y": 10.06,
+         "at": 0
+        },
+        "dur": 0.8
+       }
+      ]
+     }
+    }
+   },
+   {
+    "id": "yorker",
+    "title": "Yorker",
+    "desc": "A ball that lands at the striker's feet, too full to hit hard.",
+    "levels": [
+     2
+    ],
+    "lesson": {
+     "board": {
+      "title": "Yorker",
+      "a": "batters",
+      "b": "death_overs",
+      "view": [
+       -19,
+       33
+      ],
+      "players": [
+       {
+        "id": "BWL",
+        "x": -2.6,
+        "y": -17
+       }
+      ],
+      "ball": {
+       "holder": "BWL"
+      },
+      "focus": [
+       "BWL"
+      ],
+      "zones": [
+       {
+        "shape": "rect",
+        "x": 0,
+        "y": 8.5,
+        "w": 2.9,
+        "h": 1.5,
+        "label": "YORKER",
+        "team": "b"
+       }
+      ],
+      "steps": [
+       {
+        "caption": "Late in the innings, the bowler runs in.",
+        "moves": [
+         {
+          "id": "BWL",
+          "path": [
+           [
+            -2.2,
+            -11
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "dur": 2
+       },
+       {
+        "caption": "The ball lands right on the crease, under the bat.",
+        "moves": [],
+        "ball": {
+         "x": 0.3,
+         "y": 8.5,
+         "at": 0
+        },
+        "dur": 1.2
+       },
+       {
+        "caption": "The striker can only jam it back down the pitch. No run.",
+        "moves": [
+         {
+          "id": "BWL",
+          "path": [
+           [
+            -1.2,
+            -6
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "ball": {
+         "x": 0.4,
+         "y": 1,
+         "at": 0.1
+        },
+        "dur": 1.4
+       }
+      ]
+     }
+    }
+   },
+   {
+    "id": "slower_ball",
+    "title": "Slower ball",
+    "desc": "The same action with less pace: the striker swings too early.",
+    "levels": [
+     2
+    ],
+    "lesson": {
+     "board": {
+      "title": "Slower ball",
+      "a": "batters",
+      "b": "death_overs",
+      "players": [],
+      "ball": {
+       "holder": "BWL"
+      },
+      "focus": [
+       "BWL",
+       "LON"
+      ],
+      "steps": [
+       {
+        "caption": "The bowler runs in as usual but rolls the fingers over the ball.",
+        "moves": [
+         {
+          "id": "BWL",
+          "path": [
+           [
+            -2.2,
+            -11
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "dur": 2.6
+       },
+       {
+        "caption": "It arrives later than the striker expects.",
+        "moves": [],
+        "ball": {
+         "to": "S",
+         "at": 0
+        },
+        "dur": 1.8
+       },
+       {
+        "caption": "The striker is through the shot early and lifts it to long-on (LON).",
+        "moves": [
+         {
+          "id": "LON",
+          "path": [
+           [
+            20,
+            -62
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "ball": {
+         "to": "LON",
+         "at": 0
+        },
+        "dur": 2.8
+       }
+      ]
+     }
+    }
+   },
+   {
+    "id": "off_break",
+    "title": "Off-break",
+    "desc": "A spinning ball that turns from the off side in to a right-hander.",
+    "levels": [
+     2
+    ],
+    "lesson": {
+     "board": {
+      "title": "Off-break",
+      "a": "batters",
+      "b": "spin_attacking",
+      "view": [
+       -19,
+       33
+      ],
+      "players": [],
+      "ball": {
+       "holder": "BWL"
+      },
+      "focus": [
+       "BWL"
+      ],
+      "zones": [
+       {
+        "shape": "rect",
+        "x": 0,
+        "y": 3.6,
+        "w": 2.9,
+        "h": 2.6,
+        "label": "GOOD LENGTH",
+        "team": "b"
+       }
+      ],
+      "steps": [
+       {
+        "caption": "The spinner comes in and gives the ball air.",
+        "moves": [
+         {
+          "id": "BWL",
+          "path": [
+           [
+            -1.7,
+            -10.8
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "dur": 2
+       },
+       {
+        "caption": "It pitches outside off stump.",
+        "moves": [],
+        "ball": {
+         "x": -1,
+         "y": 3.8,
+         "at": 0
+        },
+        "dur": 1.6
+       },
+       {
+        "caption": "It turns in sharply, between bat and pad.",
+        "moves": [],
+        "ball": {
+         "x": 0.2,
+         "y": 8.5,
+         "at": 0
+        },
+        "dur": 1
+       },
+       {
+        "caption": "It hits the stumps. Bowled through the gate.",
+        "moves": [],
+        "ball": {
+         "x": 0,
+         "y": 10.06,
+         "at": 0
+        },
+        "dur": 0.8
+       }
+      ]
+     }
+    }
+   },
+   {
+    "id": "stumping",
+    "title": "Stumping",
+    "desc": "The striker leaves the crease and misses; the keeper breaks the wicket.",
+    "levels": [
+     2
+    ],
+    "lesson": {
+     "board": {
+      "title": "Stumping",
+      "a": "batters",
+      "b": "spin_ring",
+      "view": [
+       -19,
+       33
+      ],
+      "players": [],
+      "ball": {
+       "holder": "BWL"
+      },
+      "focus": [
+       "S",
+       "WK"
+      ],
+      "steps": [
+       {
+        "caption": "The spinner tosses it up. The striker comes down the pitch to drive.",
+        "moves": [
+         {
+          "id": "BWL",
+          "path": [
+           [
+            -1.7,
+            -10.8
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "S",
+          "path": [
+           [
+            0.9,
+            6
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "dur": 2
+       },
+       {
+        "caption": "The ball dips and turns past the bat.",
+        "moves": [],
+        "ball": {
+         "x": -0.4,
+         "y": 5.4,
+         "at": 0
+        },
+        "dur": 1.4
+       },
+       {
+        "caption": "The keeper (WK) takes it.",
+        "moves": [],
+        "ball": {
+         "to": "WK",
+         "at": 0
+        },
+        "dur": 0.9
+       },
+       {
+        "caption": "The keeper breaks the wicket before the striker can get back. Out, stumped.",
+        "moves": [
+         {
+          "id": "WK",
+          "path": [
+           [
+            -0.5,
+            11.2
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "S",
+          "path": [
+           [
+            0.9,
+            7.6
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "dur": 1.2
+       }
+      ]
+     }
+    }
+   }
+  ],
+  "batting": [
+   {
+    "id": "quick_single",
+    "title": "Quick single",
+    "desc": "Drop the ball close to the pitch and run before a fielder can get to it.",
+    "levels": [
+     2
+    ],
+    "lesson": {
+     "board": {
+      "title": "Quick single",
+      "a": "batters",
+      "b": "ring_field",
+      "view": [
+       -32,
+       38
+      ],
+      "players": [
+       {
+        "id": "BWL",
+        "x": -2.6,
+        "y": -17
+       }
+      ],
+      "ball": {
+       "holder": "BWL"
+      },
+      "focus": [
+       "S",
+       "NS"
+      ],
+      "steps": [
+       {
+        "caption": "The bowler bowls. The ring fielders are 25 meters from the bat.",
+        "moves": [
+         {
+          "id": "BWL",
+          "path": [
+           [
+            -2.2,
+            -11
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "ball": {
+         "to": "S",
+         "at": 0.7
+        },
+        "dur": 2.4
+       },
+       {
+        "caption": "The striker drops it softly toward cover and calls for the run.",
+        "moves": [
+         {
+          "id": "S",
+          "path": [
+           [
+            2.5,
+            2
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "NS",
+          "path": [
+           [
+            -2.4,
+            -3
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "CV",
+          "path": [
+           [
+            -14,
+            1.5
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "ball": {
+         "x": -7,
+         "y": 3,
+         "at": 0
+        },
+        "dur": 1.8
+       },
+       {
+        "caption": "Cover (CV) picks up, but both batters are in before the throw.",
+        "moves": [
+         {
+          "id": "S",
+          "path": [
+           [
+            2.5,
+            -9
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "NS",
+          "path": [
+           [
+            -2.4,
+            8.8
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "CV",
+          "path": [
+           [
+            -8.4,
+            2.8
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "ball": {
+         "to": "CV",
+         "at": 0.3
+        },
+        "dur": 1.8
+       }
+      ]
+     }
+    }
+   },
+   {
+    "id": "running_two",
+    "title": "Running two",
+    "desc": "Run the first hard, turn fast, and come back while the ball is in the deep.",
+    "levels": [
+     2
+    ],
+    "lesson": {
+     "board": {
+      "title": "Running two",
+      "a": "batters",
+      "b": "ring_field",
+      "players": [],
+      "ball": {
+       "holder": "BWL"
+      },
+      "focus": [
+       "S",
+       "NS",
+       "DCV"
+      ],
+      "steps": [
+       {
+        "caption": "The bowler bowls, and the striker drives into the gap wide of cover.",
+        "moves": [
+         {
+          "id": "BWL",
+          "path": [
+           [
+            -2.2,
+            -11
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "ball": {
+         "to": "S",
+         "at": 0.7
+        },
+        "dur": 2.4
+       },
+       {
+        "caption": "The ball runs toward the boundary. The batters run the first one hard.",
+        "moves": [
+         {
+          "id": "S",
+          "path": [
+           [
+            2.5,
+            2
+           ],
+           [
+            2.5,
+            -9
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "NS",
+          "path": [
+           [
+            -2.4,
+            -3
+           ],
+           [
+            -2.4,
+            8.8
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "DCV",
+          "path": [
+           [
+            -52,
+            -2
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "ball": {
+         "x": -50,
+         "y": -1,
+         "at": 0
+        },
+        "dur": 3
+       },
+       {
+        "caption": "Deep cover (DCV) picks up. They turn and run a second.",
+        "moves": [
+         {
+          "id": "S",
+          "path": [
+           [
+            2.5,
+            -2
+           ],
+           [
+            2.5,
+            8.8
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "NS",
+          "path": [
+           [
+            -2.4,
+            3
+           ],
+           [
+            -2.4,
+            -9
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "WK",
+          "path": [
+           [
+            -0.7,
+            11.6
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "ball": {
+         "to": "DCV",
+         "at": 0
+        },
+        "dur": 3
+       },
+       {
+        "caption": "The throw comes in to the keeper. Both are home: two runs.",
+        "moves": [],
+        "ball": {
+         "to": "WK",
+         "at": 0
+        },
+        "dur": 1.8
+       }
+      ]
+     }
+    }
+   },
+   {
+    "id": "cover_drive",
+    "title": "Cover drive",
+    "desc": "A full ball outside off stump is driven along the ground through the gap.",
+    "levels": [
+     2
+    ],
+    "lesson": {
+     "board": {
+      "title": "Cover drive",
+      "a": "batters",
+      "b": "powerplay",
+      "players": [],
+      "ball": {
+       "holder": "BWL"
+      },
+      "focus": [
+       "S"
+      ],
+      "steps": [
+       {
+        "caption": "The bowler bowls full and wide of off stump.",
+        "moves": [
+         {
+          "id": "BWL",
+          "path": [
+           [
+            -2.2,
+            -11
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "ball": {
+         "to": "S",
+         "at": 0.7
+        },
+        "dur": 2.4
+       },
+       {
+        "caption": "The striker leans into it and drives between cover and mid-off.",
+        "moves": [
+         {
+          "id": "CV",
+          "path": [
+           [
+            -30,
+            -12
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "MOF",
+          "path": [
+           [
+            -22,
+            -27
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "ball": {
+         "x": -32,
+         "y": -23,
+         "at": 0
+        },
+        "dur": 1.6
+       },
+       {
+        "caption": "Neither can cut it off. It runs to the rope: four.",
+        "moves": [
+         {
+          "id": "CV",
+          "path": [
+           [
+            -38,
+            -24
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "MOF",
+          "path": [
+           [
+            -33,
+            -34
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "ball": {
+         "x": -52.4,
+         "y": -43.6,
+         "at": 0
+        },
+        "dur": 2.4
+       }
+      ]
+     }
+    }
+   },
+   {
+    "id": "sweep",
+    "title": "Sweep shot",
+    "desc": "Against spin, hit across the line to the leg side, behind square.",
+    "levels": [
+     2
+    ],
+    "lesson": {
+     "board": {
+      "title": "Sweep shot",
+      "a": "batters",
+      "b": "spin_ring",
+      "players": [],
+      "ball": {
+       "holder": "BWL"
+      },
+      "focus": [
+       "S"
+      ],
+      "steps": [
+       {
+        "caption": "The spinner bowls on the stumps.",
+        "moves": [
+         {
+          "id": "BWL",
+          "path": [
+           [
+            -1.7,
+            -10.8
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "ball": {
+         "x": 0.5,
+         "y": 5,
+         "at": 0.6
+        },
+        "dur": 2.2
+       },
+       {
+        "caption": "The striker goes down on one knee and sweeps it behind square leg.",
+        "moves": [
+         {
+          "id": "SQ",
+          "path": [
+           [
+            32,
+            24
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "ball": {
+         "x": 30,
+         "y": 25,
+         "at": 0
+        },
+        "dur": 1.6
+       },
+       {
+        "caption": "It beats square leg (SQ) and reaches the boundary.",
+        "moves": [
+         {
+          "id": "SQ",
+          "path": [
+           [
+            42,
+            33
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "ball": {
+         "x": 54,
+         "y": 40,
+         "at": 0
+        },
+        "dur": 2.2
+       }
+      ]
+     }
+    }
+   }
+  ],
+  "fielding": [
+   {
+    "id": "walking_in",
+    "title": "Walking in",
+    "desc": "The ring fielders walk toward the bat as the bowler runs in.",
+    "levels": [
+     2
+    ],
+    "lesson": {
+     "board": {
+      "title": "Walking in",
+      "a": "batters",
+      "b": "ring_field",
+      "view": [
+       -32,
+       38
+      ],
+      "players": [
+       {
+        "id": "BWL",
+        "x": -2.6,
+        "y": -17
+       }
+      ],
+      "ball": {
+       "holder": "BWL"
+      },
+      "focus": [
+       "PT",
+       "CV",
+       "MOF",
+       "MON",
+       "MW"
+      ],
+      "steps": [
+       {
+        "caption": "As the bowler runs in, the five ring fielders walk in too.",
+        "moves": [
+         {
+          "id": "BWL",
+          "path": [
+           [
+            -2.2,
+            -11
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "PT",
+          "path": [
+           [
+            -20,
+            10.6
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "CV",
+          "path": [
+           [
+            -19.5,
+            1
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "MOF",
+          "path": [
+           [
+            -9.6,
+            -15
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "MON",
+          "path": [
+           [
+            9.6,
+            -15
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "MW",
+          "path": [
+           [
+            17.8,
+            -2.2
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "dur": 2.4
+       },
+       {
+        "caption": "They are moving and balanced when the ball is hit.",
+        "moves": [],
+        "ball": {
+         "to": "S",
+         "at": 0
+        },
+        "dur": 1.2
+       },
+       {
+        "caption": "The striker pushes toward point (PT), who is on it at once. No run.",
+        "moves": [
+         {
+          "id": "PT",
+          "path": [
+           [
+            -15,
+            10
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "ball": {
+         "to": "PT",
+         "at": 0.1
+        },
+        "dur": 1.6
+       }
+      ]
+     }
+    }
+   },
+   {
+    "id": "run_out",
+    "title": "Run-out with a direct hit",
+    "desc": "A ring fielder picks up and throws down the stumps.",
+    "levels": [
+     2
+    ],
+    "lesson": {
+     "board": {
+      "title": "Run-out with a direct hit",
+      "a": "batters",
+      "b": "ring_field",
+      "view": [
+       -32,
+       38
+      ],
+      "players": [
+       {
+        "id": "BWL",
+        "x": -2.6,
+        "y": -17
+       }
+      ],
+      "ball": {
+       "holder": "BWL"
+      },
+      "focus": [
+       "MW"
+      ],
+      "steps": [
+       {
+        "caption": "The bowler bowls. The striker pushes to midwicket and sets off.",
+        "moves": [
+         {
+          "id": "BWL",
+          "path": [
+           [
+            -2.2,
+            -11
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "ball": {
+         "to": "S",
+         "at": 0.7
+        },
+        "dur": 2.4
+       },
+       {
+        "caption": "Midwicket (MW) charges in as the batters cross.",
+        "moves": [
+         {
+          "id": "S",
+          "path": [
+           [
+            2.5,
+            2
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "NS",
+          "path": [
+           [
+            -2.4,
+            -2
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "MW",
+          "path": [
+           [
+            15,
+            -3.4
+           ]
+          ],
+          "kind": "rush"
+         }
+        ],
+        "ball": {
+         "x": 14,
+         "y": -3,
+         "at": 0
+        },
+        "dur": 1.6
+       },
+       {
+        "caption": "MW picks up in one hand.",
+        "moves": [
+         {
+          "id": "S",
+          "path": [
+           [
+            2.5,
+            -3
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "NS",
+          "path": [
+           [
+            -2.4,
+            4
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "ball": {
+         "to": "MW",
+         "at": 0
+        },
+        "dur": 0.9
+       },
+       {
+        "caption": "MW throws down the stumps at the bowler's end. The striker is short: run out.",
+        "moves": [
+         {
+          "id": "S",
+          "path": [
+           [
+            2.5,
+            -6.6
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "NS",
+          "path": [
+           [
+            -2.4,
+            8.8
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "ball": {
+         "x": 0,
+         "y": -10.06,
+         "at": 0
+        },
+        "dur": 1
+       }
+      ]
+     }
+    }
+   },
+   {
+    "id": "relay_throw",
+    "title": "Relay throw",
+    "desc": "A long throw from the boundary goes through a fielder halfway in.",
+    "levels": [
+     2
+    ],
+    "lesson": {
+     "board": {
+      "title": "Relay throw",
+      "a": "batters",
+      "b": "ring_field",
+      "players": [],
+      "ball": {
+       "holder": "BWL"
+      },
+      "focus": [
+       "DSQ",
+       "MW"
+      ],
+      "steps": [
+       {
+        "caption": "The bowler bowls, and the striker pulls it square on the leg side.",
+        "moves": [
+         {
+          "id": "BWL",
+          "path": [
+           [
+            -2.2,
+            -11
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "ball": {
+         "to": "S",
+         "at": 0.7
+        },
+        "dur": 2.4
+       },
+       {
+        "caption": "It runs to the boundary. DSQ chases; midwicket (MW) runs out to be the relay.",
+        "moves": [
+         {
+          "id": "S",
+          "path": [
+           [
+            2.5,
+            2
+           ],
+           [
+            2.5,
+            -9
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "NS",
+          "path": [
+           [
+            -2.4,
+            -3
+           ],
+           [
+            -2.4,
+            8.8
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "DSQ",
+          "path": [
+           [
+            57,
+            22
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "MW",
+          "path": [
+           [
+            34,
+            13
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "WK",
+          "path": [
+           [
+            -0.7,
+            11.6
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "ball": {
+         "x": 56,
+         "y": 23,
+         "at": 0
+        },
+        "dur": 3
+       },
+       {
+        "caption": "DSQ picks up and throws flat to MW, halfway in.",
+        "moves": [
+         {
+          "id": "S",
+          "path": [
+           [
+            2.5,
+            -2
+           ],
+           [
+            2.5,
+            3
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "NS",
+          "path": [
+           [
+            -2.4,
+            3
+           ],
+           [
+            -2.4,
+            -2
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "ball": {
+         "to": "MW",
+         "at": 0.2
+        },
+        "dur": 2
+       },
+       {
+        "caption": "MW turns and throws to the keeper over the stumps.",
+        "moves": [
+         {
+          "id": "S",
+          "path": [
+           [
+            2.5,
+            8.8
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "NS",
+          "path": [
+           [
+            -2.4,
+            -9
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "ball": {
+         "to": "WK",
+         "at": 0.1
+        },
+        "dur": 1.6
+       }
+      ]
+     }
+    }
+   },
+   {
+    "id": "backing_up",
+    "title": "Backing up the throw",
+    "desc": "A second fielder stands behind the stumps in case the throw misses.",
+    "levels": [
+     2
+    ],
+    "lesson": {
+     "board": {
+      "title": "Backing up the throw",
+      "a": "batters",
+      "b": "ring_field",
+      "view": [
+       -32,
+       38
+      ],
+      "players": [
+       {
+        "id": "BWL",
+        "x": -2.6,
+        "y": -17
+       }
+      ],
+      "ball": {
+       "holder": "BWL"
+      },
+      "focus": [
+       "MON"
+      ],
+      "steps": [
+       {
+        "caption": "The bowler bowls. The striker pushes toward cover and runs.",
+        "moves": [
+         {
+          "id": "BWL",
+          "path": [
+           [
+            -2.2,
+            -11
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "ball": {
+         "to": "S",
+         "at": 0.7
+        },
+        "dur": 2.4
+       },
+       {
+        "caption": "Cover (CV) fields. The bowler goes to the stumps; mid-on (MON) lines up behind.",
+        "moves": [
+         {
+          "id": "S",
+          "path": [
+           [
+            2.5,
+            2
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "NS",
+          "path": [
+           [
+            -2.4,
+            -3
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "CV",
+          "path": [
+           [
+            -17,
+            0.5
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "BWL",
+          "path": [
+           [
+            -0.9,
+            -11.2
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "MON",
+          "path": [
+           [
+            11.5,
+            -15.4
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "ball": {
+         "to": "CV",
+         "at": 0.2
+        },
+        "dur": 2
+       },
+       {
+        "caption": "Cover throws at the bowler's end and misses.",
+        "moves": [
+         {
+          "id": "S",
+          "path": [
+           [
+            2.5,
+            -9
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "NS",
+          "path": [
+           [
+            -2.4,
+            8.8
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "ball": {
+         "x": 2,
+         "y": -11,
+         "at": 0
+        },
+        "dur": 1
+       },
+       {
+        "caption": "MON stops it behind the stumps. No extra runs.",
+        "moves": [],
+        "ball": {
+         "to": "MON",
+         "at": 0
+        },
+        "dur": 1
+       }
+      ]
+     }
+    }
+   }
+  ]
+ }
+}

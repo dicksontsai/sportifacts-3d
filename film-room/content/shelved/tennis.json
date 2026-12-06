@@ -1,0 +1,7225 @@
+{
+ "sport": "tennis",
+ "levels": [
+  "Club",
+  "College",
+  "Pro tour"
+ ],
+ "levelNotes": [
+  "Mostly doubles with no umpire: players call their own lines, and the serve gives the server little edge.",
+  "Team duals: three doubles, six singles. One deciding point at 40-40, no lets, coaching between points.",
+  "Big serves decide short points. Cameras call the lines at most events; men play best of five at the majors."
+ ],
+ "tabs": [
+  {
+   "key": "basics",
+   "title": "How tennis works",
+   "text": "Scoring, serving and how a match is won."
+  },
+  {
+   "key": "formations",
+   "title": "Court positions",
+   "text": "Where players stand in singles and doubles, and why."
+  },
+  {
+   "key": "plays",
+   "title": "Point patterns",
+   "text": "The patterns players use to build and finish a point."
+  },
+  {
+   "key": "technique",
+   "title": "Strokes",
+   "text": "How the shots are hit, step by step."
+  },
+  {
+   "key": "rules",
+   "title": "Rules and officials",
+   "text": "Lines, lets and faults, and who makes the call."
+  }
+ ],
+ "topics": {
+  "basics": [
+   {
+    "id": "scoring",
+    "title": "How tennis scoring works: 15, 30, 40, game",
+    "desc": "Points, games and sets, plus what 'love', 'deuce' and 'ad' mean.",
+    "levels": [
+     0,
+     2
+    ],
+    "lesson": {
+     "text": "Tennis is scored in three layers: **points** make a **game**, games make a **set**, sets make the **match**.\n\n- **Points:** zero is called **love**, then 15, 30, 40, and the next point wins the game. The server's score is always said first, so \"30-15\" means the server leads.\n- **Deuce:** at 40-40 a player must win two points in a row. Winning one gives the **advantage** (\"ad\"); losing the next goes back to deuce.\n- **Sets:** first to six games, ahead by two. At 6-6 they play a **tiebreak**: first to seven points, ahead by two.\n\nOn the board, [[A]] serves at 30-15 and wins the point to lead 40-15. Watch the second bounce: the point ends the moment the ball bounces twice on [[B]]'s side.",
+     "board": {
+      "title": "One point: 30-15 to 40-15",
+      "a": "serve_deuce",
+      "b": "return_deuce",
+      "ball": {
+       "holder": "A"
+      },
+      "view": [
+       -3,
+       27.5
+      ],
+      "focus": [
+       "A"
+      ],
+      "steps": [
+       {
+        "caption": "30-15, server first. A serves crosscourt into the box; B gets it back.",
+        "dur": 2,
+        "moves": [
+         {
+          "id": "B",
+          "path": [
+           [
+            2,
+            24
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "A",
+          "path": [
+           [
+            5.6,
+            -0.6
+           ]
+          ],
+          "kind": "run",
+          "delay": 0.5
+         }
+        ],
+        "ball": {
+         "to": "B",
+         "at": 0.1
+        }
+       },
+       {
+        "caption": "The rally: any ball that bounces once inside the lines is still in play.",
+        "dur": 2,
+        "moves": [
+         {
+          "id": "A",
+          "path": [
+           [
+            3.6,
+            -0.8
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "B",
+          "path": [
+           [
+            4.6,
+            24.6
+           ]
+          ],
+          "kind": "run",
+          "delay": 0.4
+         }
+        ],
+        "ball": {
+         "to": "A",
+         "at": 0.1
+        }
+       },
+       {
+        "caption": "A hits to the open corner. Two bounces before B gets there: 40-15.",
+        "dur": 2,
+        "moves": [
+         {
+          "id": "B",
+          "path": [
+           [
+            7.2,
+            24.2
+           ]
+          ],
+          "kind": "run",
+          "delay": 0.2
+         },
+         {
+          "id": "A",
+          "path": [
+           [
+            5,
+            -0.6
+           ]
+          ],
+          "kind": "run",
+          "delay": 0.3
+         }
+        ],
+        "ball": {
+         "x": 8.9,
+         "y": 21.5,
+         "at": 0.1
+        }
+       }
+      ]
+     },
+     "sources": [
+      {
+       "name": "International Rules of Tennis 2026",
+       "url": "https://www.world.tennis/media/7221/2026-rules-of-tennis-english.pdf"
+      }
+     ],
+     "followups": [
+      "What happens in a tiebreak?",
+      "Why is zero called 'love'?",
+      "Why does the server's score go first?"
+     ]
+    }
+   },
+   {
+    "id": "scoring_noad",
+    "title": "Scoring: 15, 30, 40, then one deciding point",
+    "desc": "Points, games and sets, and the single point that settles 40-40.",
+    "levels": [
+     1
+    ],
+    "lesson": {
+     "text": "Tennis is scored in three layers: **points** make a **game**, games make a **set**, sets make the **match**.\n\n- **Points:** zero is called **love**, then 15, 30, 40, and the next point wins the game. The server's score is said first, so \"30-15\" means the server leads.\n- **The deciding point:** at 40-40 there is no \"deuce\". One point settles the game, and the **receiver chooses** which side to receive it on, deuce side or ad side.\n- **Sets:** first to six games, ahead by two. At 6-6 a **tiebreak** decides it: first to seven points, ahead by two.\n\nOn the board it is 40-40. [[B]] picks the ad side, the side that suits the backhand return. [[A]] serves there, and that single point decides the game.",
+     "board": {
+      "title": "40-40: one point for the game",
+      "a": "serve_deuce",
+      "b": "return_deuce",
+      "ball": {
+       "holder": "A"
+      },
+      "view": [
+       -3,
+       27.5
+      ],
+      "focus": [
+       "B"
+      ],
+      "notes": [
+       {
+        "x": 13,
+        "y": 1,
+        "text": "40-40",
+        "until": 2
+       }
+      ],
+      "steps": [
+       {
+        "caption": "40-40. B chooses to receive on the ad side, so both players walk across.",
+        "dur": 2.2,
+        "moves": [
+         {
+          "id": "B",
+          "path": [
+           [
+            8.8,
+            24.6
+           ]
+          ],
+          "kind": "motion"
+         },
+         {
+          "id": "A",
+          "path": [
+           [
+            4.6,
+            -0.4
+           ]
+          ],
+          "kind": "motion"
+         }
+        ]
+       },
+       {
+        "caption": "A serves into the ad box. B's return lands deep.",
+        "dur": 2,
+        "moves": [
+         {
+          "id": "B",
+          "path": [
+           [
+            8.4,
+            24.2
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "A",
+          "path": [
+           [
+            5.4,
+            -0.6
+           ]
+          ],
+          "kind": "run",
+          "delay": 0.5
+         }
+        ],
+        "ball": {
+         "to": "B",
+         "at": 0.1
+        }
+       },
+       {
+        "caption": "A's reply goes long. Game to B on a single point.",
+        "dur": 2,
+        "moves": [
+         {
+          "id": "B",
+          "path": [
+           [
+            6.4,
+            24.6
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "ball": {
+         "to": "B",
+         "at": 0.15
+        }
+       }
+      ]
+     },
+     "sources": [
+      {
+       "name": "College Rulebook 2026-27",
+       "url": "https://drive.google.com/file/d/1uu98kRk5RkTxHpnPJrh1-06iwmAlGI9w/view"
+      },
+      {
+       "name": "International Rules of Tennis 2026",
+       "url": "https://www.world.tennis/media/7221/2026-rules-of-tennis-english.pdf"
+      }
+     ],
+     "followups": [
+      "Why choose one side over the other?",
+      "How does a tiebreak work?",
+      "Who serves first in a set?"
+     ]
+    }
+   },
+   {
+    "id": "court_lines",
+    "title": "Singles or doubles: which lines are in",
+    "desc": "Two sets of sidelines, and the doubles alleys that only count in doubles.",
+    "lesson": {
+     "text": "The court is **23.77 m** long and has two sets of sidelines.\n\n- **Singles** uses the inner sidelines: 8.23 m wide.\n- **Doubles** adds a 1.37 m strip on each side, the **alley**, for 10.97 m.\n\nThe **serve** must land in the diagonal **service box**, in singles and in doubles. The alleys are not part of the box, so a serve that lands in the alley is a fault. Once the serve is in, the alleys are fair game in doubles.\n\nAny ball touching any part of a line is **in**. The **net** is 0.914 m high in the middle and 1.07 m at the posts, which is one reason most rallies go crosscourt over the low middle.\n\nOn the board, [[B]] returns into the alley beside [[A]]: in during doubles, but the same ball would be out in singles.",
+     "board": {
+      "title": "Where the alley counts",
+      "a": "doubles_serve",
+      "b": "doubles_return",
+      "ball": {
+       "holder": "A"
+      },
+      "view": [
+       -3,
+       27.5
+      ],
+      "zones": [
+       {
+        "shape": "rect",
+        "x": 3.43,
+        "y": 15.09,
+        "w": 4.12,
+        "h": 6.4,
+        "label": "Service box",
+        "team": "a",
+        "until": 1
+       },
+       {
+        "shape": "rect",
+        "x": 10.285,
+        "y": 5.94,
+        "w": 1.37,
+        "h": 11.89,
+        "label": "Alley",
+        "team": "b",
+        "step": 2
+       },
+       {
+        "shape": "rect",
+        "x": 0.685,
+        "y": 5.94,
+        "w": 1.37,
+        "h": 11.89,
+        "label": "Alley",
+        "team": "b",
+        "step": 2
+       }
+      ],
+      "notes": [
+       {
+        "x": 12.4,
+        "y": 3.2,
+        "text": "In: doubles",
+        "step": 2
+       },
+       {
+        "x": 12.4,
+        "y": 1.8,
+        "text": "Out: singles",
+        "step": 2
+       }
+      ],
+      "steps": [
+       {
+        "caption": "The serve must land in the diagonal service box. The alley doesn't count yet.",
+        "dur": 2,
+        "moves": [
+         {
+          "id": "B",
+          "path": [
+           [
+            2.3,
+            23.8
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "ball": {
+         "to": "B",
+         "at": 0.1
+        }
+       },
+       {
+        "caption": "After the serve, the alley is in. B's return lands beside the singles line.",
+        "dur": 2,
+        "moves": [
+         {
+          "id": "A",
+          "path": [
+           [
+            9,
+            1
+           ],
+           [
+            10,
+            2.6
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "A2",
+          "path": [
+           [
+            4,
+            8.6
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "ball": {
+         "to": "A",
+         "at": 0.1
+        }
+       },
+       {
+        "caption": "A stretches and goes down the line; B2 slides across to cover it.",
+        "dur": 2,
+        "moves": [
+         {
+          "id": "B2",
+          "path": [
+           [
+            8.6,
+            17
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "A",
+          "path": [
+           [
+            8,
+            1.2
+           ]
+          ],
+          "kind": "run",
+          "delay": 0.4
+         }
+        ],
+        "ball": {
+         "to": "B2",
+         "at": 0.1
+        }
+       }
+      ]
+     },
+     "sources": [
+      {
+       "name": "International Rules of Tennis 2026",
+       "url": "https://www.world.tennis/media/7221/2026-rules-of-tennis-english.pdf"
+      }
+     ],
+     "followups": [
+      "Why is the net lower in the middle?",
+      "Is a ball touching the line in?",
+      "Why is the alley out on the serve?"
+     ]
+    }
+   },
+   {
+    "id": "serve_basics",
+    "title": "The serve: two tries into the diagonal box",
+    "desc": "Who serves, from where, and why they switch sides every point.",
+    "lesson": {
+     "text": "One player serves a whole **game**, then the other player serves the next one.\n\n- The first point is served from the right of the center mark, the **deuce side**, diagonally into the opponent's box. The next point is from the left, the **ad side**, and so on, alternating.\n- The server gets **two tries**. A miss is a **fault**; two misses is a **double fault**, and the point goes to the receiver. That's why first serves are hit hard and second serves are safer, with more spin.\n- The server must stand **behind the baseline** and may not step on it before hitting the ball.\n- Players **change ends** after the first game and then after every two games (games 1, 3, 5 and so on).\n\nOn the board, [[A]]'s first serve hits the net, the second lands in, and then both players shift to the ad side.",
+     "board": {
+      "title": "First serve, second serve, switch",
+      "a": "serve_deuce",
+      "b": "return_deuce",
+      "ball": {
+       "holder": "A"
+      },
+      "view": [
+       -3,
+       27
+      ],
+      "zones": [
+       {
+        "shape": "rect",
+        "x": 3.43,
+        "y": 15.09,
+        "w": 4.12,
+        "h": 6.4,
+        "label": "Deuce box",
+        "team": "a",
+        "until": 2
+       },
+       {
+        "shape": "rect",
+        "x": 7.55,
+        "y": 15.09,
+        "w": 4.12,
+        "h": 6.4,
+        "label": "Ad box",
+        "team": "a",
+        "step": 3
+       }
+      ],
+      "steps": [
+       {
+        "caption": "First serve, hit hard, catches the tape and stays on A's side: fault.",
+        "dur": 1.6,
+        "moves": [
+         {
+          "id": "B",
+          "path": [
+           [
+            2.4,
+            24
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "ball": {
+         "x": 3.9,
+         "y": 11.5,
+         "at": 0.1
+        }
+       },
+       {
+        "caption": "Second serve: slower, with more spin, safely into the deuce box.",
+        "dur": 2,
+        "moves": [
+         {
+          "id": "B",
+          "path": [
+           [
+            2.2,
+            24.4
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "ball": {
+         "x": 2.9,
+         "y": 16.4,
+         "at": 0.15
+        }
+       },
+       {
+        "caption": "Next point: both move to the ad side and the serve goes the other diagonal.",
+        "dur": 2.2,
+        "moves": [
+         {
+          "id": "A",
+          "path": [
+           [
+            4.6,
+            -0.4
+           ]
+          ],
+          "kind": "motion"
+         },
+         {
+          "id": "B",
+          "path": [
+           [
+            8.8,
+            24.6
+           ]
+          ],
+          "kind": "motion"
+         }
+        ],
+        "ball": {
+         "to": "A",
+         "at": 0.3
+        }
+       }
+      ]
+     },
+     "sources": [
+      {
+       "name": "International Rules of Tennis 2026",
+       "url": "https://www.world.tennis/media/7221/2026-rules-of-tennis-english.pdf"
+      }
+     ],
+     "followups": [
+      "Why do second serves have more spin?",
+      "What is a foot fault?",
+      "Why do players change ends?"
+     ]
+    }
+   },
+   {
+    "id": "club_format",
+    "title": "Club doubles: four players, one serving order",
+    "desc": "How a league match is played, who serves when, and who calls the lines.",
+    "levels": [
+     0
+    ],
+    "lesson": {
+     "text": "Most club league tennis is **doubles**, and nobody sits in a chair to umpire.\n\n- **Serving order:** each team picks who serves first, and the serve rotates through all four players: [[A]], then [[B]], then [[A2]], then [[B2]]. A team keeps that order for the whole set.\n- **Match tiebreak:** the usual league format is two sets. If they split 1-1, a **match tiebreak**, first to 10 points and ahead by two, decides it instead of a third set.\n- **Line calls:** each team calls the balls landing on its own side of the net. If you are not sure a ball was out, it was in.\n- **No coaching** during play. Teammates and captains watch from outside the court.\n\nOn the board, watch the serve move around the four players over four games.",
+     "board": {
+      "title": "Doubles: who serves when",
+      "a": "doubles_serve",
+      "b": "doubles_return",
+      "ball": {
+       "holder": "A"
+      },
+      "view": [
+       -3,
+       27.5
+      ],
+      "steps": [
+       {
+        "caption": "Game 1: A serves, partner A2 at the net. B and B2 receive.",
+        "dur": 1.8,
+        "moves": [
+         {
+          "id": "B",
+          "path": [
+           [
+            2.2,
+            24
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "ball": {
+         "to": "B",
+         "at": 0.1
+        }
+       },
+       {
+        "caption": "Game 2: the other team serves. B takes the ball, B2 goes to the net.",
+        "dur": 2.4,
+        "moves": [
+         {
+          "id": "B",
+          "path": [
+           [
+            3.8,
+            24.4
+           ]
+          ],
+          "kind": "motion"
+         },
+         {
+          "id": "B2",
+          "path": [
+           [
+            7.2,
+            15.6
+           ]
+          ],
+          "kind": "motion"
+         },
+         {
+          "id": "A",
+          "path": [
+           [
+            8.8,
+            -0.6
+           ]
+          ],
+          "kind": "motion"
+         },
+         {
+          "id": "A2",
+          "path": [
+           [
+            2.6,
+            -0.4
+           ]
+          ],
+          "kind": "motion"
+         }
+        ],
+        "ball": {
+         "to": "B",
+         "at": 0.5
+        }
+       },
+       {
+        "caption": "Game 3: back to A's team, but now partner A2 serves. A plays the net.",
+        "dur": 2.4,
+        "moves": [
+         {
+          "id": "A2",
+          "path": [
+           [
+            6.6,
+            -0.4
+           ]
+          ],
+          "kind": "motion"
+         },
+         {
+          "id": "A",
+          "path": [
+           [
+            3.4,
+            8.4
+           ]
+          ],
+          "kind": "motion"
+         },
+         {
+          "id": "B",
+          "path": [
+           [
+            2.4,
+            24.4
+           ]
+          ],
+          "kind": "motion"
+         },
+         {
+          "id": "B2",
+          "path": [
+           [
+            7.6,
+            17.8
+           ]
+          ],
+          "kind": "motion"
+         }
+        ],
+        "ball": {
+         "to": "A2",
+         "at": 0.5
+        }
+       },
+       {
+        "caption": "Game 4: B2 serves. The same A, B, A2, B2 order holds all set.",
+        "dur": 2.4,
+        "moves": [
+         {
+          "id": "B2",
+          "path": [
+           [
+            4.4,
+            24.4
+           ]
+          ],
+          "kind": "motion"
+         },
+         {
+          "id": "B",
+          "path": [
+           [
+            7.4,
+            15.6
+           ]
+          ],
+          "kind": "motion"
+         },
+         {
+          "id": "A2",
+          "path": [
+           [
+            2.4,
+            -0.4
+           ]
+          ],
+          "kind": "motion"
+         },
+         {
+          "id": "A",
+          "path": [
+           [
+            8.6,
+            -0.4
+           ]
+          ],
+          "kind": "motion"
+         }
+        ],
+        "ball": {
+         "to": "B2",
+         "at": 0.5
+        }
+       }
+      ]
+     },
+     "sources": [
+      {
+       "name": "National League National Regulations 2026",
+       "url": "https://www.usta.com/content/dam/usta/sections/eastern/article/2026-pdfs/nationalregulations26.pdf"
+      },
+      {
+       "name": "National Friend at Court 2026 (The Code)",
+       "url": "https://www.usta.com/content/dam/usta/2026-pdfs/2026-friend-at-court.pdf"
+      },
+      {
+       "name": "International Rules of Tennis 2026",
+       "url": "https://www.world.tennis/media/7221/2026-rules-of-tennis-english.pdf"
+      }
+     ],
+     "followups": [
+      "How does a match tiebreak work?",
+      "Can partners switch who receives?",
+      "What if partners disagree on a call?"
+     ]
+    }
+   },
+   {
+    "id": "college_format",
+    "title": "College dual match: doubles point, then singles",
+    "desc": "Two schools, seven points, and the first team to four wins.",
+    "levels": [
+     1
+    ],
+    "lesson": {
+     "text": "A college **dual match** is a team event between two schools, worth **seven points**.\n\n- **Doubles point:** three doubles matches start together. Each is one set to six games, with a tiebreak at 6-6. The school that wins two of the three gets **one point**.\n- **Singles:** then six singles matches, best of three sets, each worth a point. Players are ranked in order, so each school's No. 1 plays the other's No. 1.\n- **First to four** points wins the dual match.\n- **Deciding points:** every game at 40-40 is settled by a single point.\n\nCoaches can talk to their players between points, and a roving official watches several courts at once rather than one umpire per court.\n\nOn the board, a doubles point in the opening set: server [[A]] follows the serve to the net while [[A2]] holds it.",
+     "board": {
+      "title": "College doubles: serve and come in",
+      "a": "doubles_serve",
+      "b": "doubles_return",
+      "ball": {
+       "holder": "A"
+      },
+      "view": [
+       -3,
+       27
+      ],
+      "focus": [
+       "A"
+      ],
+      "steps": [
+       {
+        "caption": "A serves and runs in behind it; A2 holds the net.",
+        "dur": 2,
+        "moves": [
+         {
+          "id": "A",
+          "path": [
+           [
+            6.9,
+            4.2
+           ]
+          ],
+          "kind": "rush",
+          "delay": 0.2
+         },
+         {
+          "id": "B",
+          "path": [
+           [
+            2.2,
+            23.8
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "ball": {
+         "to": "B",
+         "at": 0.1
+        }
+       },
+       {
+        "caption": "B dips the return at A's feet. A splits and plays a low volley deep.",
+        "dur": 2,
+        "moves": [
+         {
+          "id": "A",
+          "path": [
+           [
+            6.8,
+            6.6
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "ball": {
+         "to": "A",
+         "at": 0.1
+        }
+       },
+       {
+        "caption": "Both A players are now at the net. The next ball goes between B and B2.",
+        "dur": 2,
+        "moves": [
+         {
+          "id": "A",
+          "path": [
+           [
+            7,
+            8.4
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "B2",
+          "path": [
+           [
+            6.8,
+            17.4
+           ]
+          ],
+          "kind": "run",
+          "delay": 0.3
+         }
+        ],
+        "ball": {
+         "x": 5.2,
+         "y": 20.5,
+         "at": 0.1
+        }
+       }
+      ]
+     },
+     "sources": [
+      {
+       "name": "College Rulebook 2026-27",
+       "url": "https://drive.google.com/file/d/1uu98kRk5RkTxHpnPJrh1-06iwmAlGI9w/view"
+      }
+     ],
+     "followups": [
+      "How does the deciding point work?",
+      "Who plays No. 1 singles?",
+      "Can coaches talk during a match?"
+     ]
+    }
+   },
+   {
+    "id": "pro_format",
+    "title": "Pro matches: best of three, five at the majors",
+    "desc": "How long a match lasts, and the 10-point tiebreak that ends a final set.",
+    "levels": [
+     2
+    ],
+    "lesson": {
+     "text": "A pro match is **best of three sets** almost everywhere: the first player to win two sets wins.\n\n- **The four majors** are the exception for men's singles: **best of five** sets.\n- **Sets** go to six games, ahead by two, with a **tiebreak** at 6-6: first to seven points, ahead by two.\n- **Final set at the majors:** at 6-6 in the last set, the players play a longer tiebreak, **first to 10 points**, ahead by two.\n- **Lines** at most events are called by cameras and an electronic system, not by people.\n\nOn the board it's 9-8 in a first-to-10 final-set tiebreak: match point. [[A]] serves wide and follows it in.",
+     "board": {
+      "title": "Match point in a final-set tiebreak",
+      "a": "serve_deuce",
+      "b": "return_deuce",
+      "ball": {
+       "holder": "A"
+      },
+      "view": [
+       -3,
+       27.5
+      ],
+      "focus": [
+       "A"
+      ],
+      "notes": [
+       {
+        "x": 13.2,
+        "y": 1,
+        "text": "9-8",
+        "until": 1
+       }
+      ],
+      "steps": [
+       {
+        "caption": "9-8 in a first-to-10 tiebreak: match point. A slices the serve wide.",
+        "dur": 1.8,
+        "moves": [
+         {
+          "id": "B",
+          "path": [
+           [
+            0.4,
+            22.9
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "A",
+          "path": [
+           [
+            6.4,
+            1.6
+           ]
+          ],
+          "kind": "rush",
+          "delay": 0.4
+         }
+        ],
+        "ball": {
+         "to": "B",
+         "at": 0.1
+        }
+       },
+       {
+        "caption": "B lunges and floats the return; A keeps running forward.",
+        "dur": 1.8,
+        "moves": [
+         {
+          "id": "A",
+          "path": [
+           [
+            5.8,
+            7.6
+           ]
+          ],
+          "kind": "rush"
+         },
+         {
+          "id": "B",
+          "path": [
+           [
+            1.6,
+            24
+           ]
+          ],
+          "kind": "run",
+          "delay": 0.3
+         }
+        ],
+        "ball": {
+         "to": "A",
+         "at": 0.15
+        }
+       },
+       {
+        "caption": "Volley into the open court. 10-8: game, set and match.",
+        "dur": 2,
+        "moves": [
+         {
+          "id": "B",
+          "path": [
+           [
+            4.8,
+            23.8
+           ]
+          ],
+          "kind": "run",
+          "delay": 0.1
+         }
+        ],
+        "ball": {
+         "x": 8.6,
+         "y": 19.5,
+         "at": 0.1
+        }
+       }
+      ]
+     },
+     "sources": [
+      {
+       "name": "Major tournament Rulebook 2026",
+       "url": "https://www.world.tennis/media/5986/grand-slam-rulebook-2026-f2.pdf"
+      },
+      {
+       "name": "International Rules of Tennis 2026",
+       "url": "https://www.world.tennis/media/7221/2026-rules-of-tennis-english.pdf"
+      },
+      {
+       "name": "Pro tour: electronic line calling at all events",
+       "url": "https://www.atptour.com/en/news/electronic-line-calling-release-april-2023"
+      }
+     ],
+     "followups": [
+      "Why do men play best of five at the majors?",
+      "How does a 10-point tiebreak work?",
+      "Who calls the lines in a pro match?"
+     ]
+    }
+   }
+  ],
+  "formations": [
+   {
+    "id": "club_doubles_setup",
+    "title": "One up, one back: where club teams stand",
+    "desc": "Server out wide, partner mid-box: two moves that win club points.",
+    "levels": [
+     0
+    ],
+    "lesson": {
+     "text": "Most club doubles starts in **one up, one back**: server and returner on the baseline, their partners at the net. Two spots decide how well it works.\n\n- **The server stands wide**, close to the doubles alley, not at the center mark as in singles. From there [[A]] is already near where the crosscourt return comes back.\n- **The net player stands in the middle of the service box**, not on the alley line. Hugging the alley leaves the middle open, and the middle is where most returns go.\n- The **returner's partner** ([[B2]]) waits near the service line, in the middle of the box, ready to defend if [[A2]] volleys at them.\n\nOn the board, [[A]] and [[A2]] start where club players often stand, then slide to better spots. Now the crosscourt return passes within reach of [[A2]].",
+     "board": {
+      "title": "Two small moves before the serve",
+      "a": "doubles_serve",
+      "b": "doubles_return",
+      "players": [
+       {
+        "id": "A",
+        "x": 6,
+        "y": -0.4
+       },
+       {
+        "id": "A2",
+        "x": 1.7,
+        "y": 9.2
+       }
+      ],
+      "ball": {
+       "holder": "A"
+      },
+      "view": [
+       -3,
+       27
+      ],
+      "focus": [
+       "A",
+       "A2"
+      ],
+      "zones": [
+       {
+        "shape": "rect",
+        "x": 3.43,
+        "y": 8.7,
+        "w": 4.1,
+        "h": 6.2,
+        "label": "Middle of the box",
+        "team": "a",
+        "step": 2,
+        "until": 2
+       }
+      ],
+      "steps": [
+       {
+        "caption": "The server starts near the center mark. Move wide, close to the alley.",
+        "dur": 1.8,
+        "moves": [
+         {
+          "id": "A",
+          "path": [
+           [
+            8.9,
+            -0.4
+           ]
+          ],
+          "kind": "motion"
+         }
+        ]
+       },
+       {
+        "caption": "The net player is hugging the alley. Move to the middle of the box.",
+        "dur": 1.8,
+        "moves": [
+         {
+          "id": "A2",
+          "path": [
+           [
+            3.4,
+            8.7
+           ]
+          ],
+          "kind": "motion"
+         }
+        ]
+       },
+       {
+        "caption": "A serves. B's crosscourt return now passes right by A2's racket.",
+        "dur": 2,
+        "moves": [
+         {
+          "id": "B",
+          "path": [
+           [
+            2.2,
+            23.8
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "A2",
+          "path": [
+           [
+            4.6,
+            9.4
+           ]
+          ],
+          "kind": "cut",
+          "delay": 0.45
+         }
+        ],
+        "ball": {
+         "to": "B",
+         "at": 0.1
+        }
+       }
+      ]
+     },
+     "sources": [
+      {
+       "name": "National federation: four fixes for doubles",
+       "url": "https://www.lta.org.uk/advantage-home/content/four-easy-fixes-to-help-you-win-more-doubles-matches/"
+      },
+      {
+       "name": "National federation: doubles tactics and hand signals",
+       "url": "https://www.lta.org.uk/play/tennis-tips-and-techniques/essential-doubles-tactics-and-hand-signals"
+      }
+     ],
+     "followups": [
+      "When should the net player poach?",
+      "Why not stand on the alley line?",
+      "Where should the returner stand?"
+     ]
+    }
+   },
+   {
+    "id": "club_no_mans_land",
+    "title": "Get out of no man's land",
+    "desc": "Between the baseline and the service line, the ball lands at your feet.",
+    "levels": [
+     0
+    ],
+    "lesson": {
+     "text": "The strip between the **service line** and the **baseline** is called **no man's land**. A player standing there is too far from the net to volley down at the ball and too close to the baseline to let it bounce comfortably. Balls land right at their feet.\n\nAt club level, it is where points are lost after the return: the returner hits, takes a few steps forward out of habit, and stops.\n\nThe fix is to pick one of two spots and get there before the opponent hits:\n- **Back** behind the baseline, ready for a groundstroke, or\n- **Up** at the service line or closer, next to the partner, ready to volley.\n\nOn the board, [[B]] returns and drifts into no man's land. [[A]] dips the next ball at [[B]]'s feet. Then [[B]] moves through it to the net instead.",
+     "board": {
+      "title": "No man's land",
+      "a": "doubles_serve",
+      "b": "doubles_return",
+      "ball": {
+       "holder": "A"
+      },
+      "view": [
+       -3,
+       27
+      ],
+      "focus": [
+       "B"
+      ],
+      "zones": [
+       {
+        "shape": "rect",
+        "x": 5.49,
+        "y": 21,
+        "w": 10.97,
+        "h": 5.4,
+        "label": "No man's land",
+        "team": "b"
+       }
+      ],
+      "steps": [
+       {
+        "caption": "A serves; B returns crosscourt, then drifts forward and stops mid-court.",
+        "dur": 2.2,
+        "moves": [
+         {
+          "id": "B",
+          "path": [
+           [
+            2.2,
+            23.6
+           ],
+           [
+            3,
+            21
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "ball": {
+         "to": "B",
+         "at": 0.1
+        }
+       },
+       {
+        "caption": "A dips the ball at B's feet. B can only scoop it up, short.",
+        "dur": 1.8,
+        "moves": [
+         {
+          "id": "A",
+          "path": [
+           [
+            8.4,
+            1.2
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "B",
+          "path": [
+           [
+            3.2,
+            20.6
+           ]
+          ],
+          "kind": "run",
+          "delay": 0.4
+         }
+        ],
+        "ball": {
+         "to": "B",
+         "at": 0.15
+        }
+       },
+       {
+        "caption": "Better: after the return, keep going up to the net beside B2.",
+        "dur": 2.2,
+        "moves": [
+         {
+          "id": "B",
+          "path": [
+           [
+            3.6,
+            16.8
+           ]
+          ],
+          "kind": "rush"
+         },
+         {
+          "id": "B2",
+          "path": [
+           [
+            7,
+            15.8
+           ]
+          ],
+          "kind": "run"
+         }
+        ]
+       }
+      ]
+     },
+     "sources": [
+      {
+       "name": "Coaching column: no man's land",
+       "url": "https://newyorktennismagazine.com/?p=14712"
+      },
+      {
+       "name": "National federation: four fixes for doubles",
+       "url": "https://www.lta.org.uk/advantage-home/content/four-easy-fixes-to-help-you-win-more-doubles-matches/"
+      }
+     ],
+     "followups": [
+      "What is a half volley?",
+      "When should both players come to the net?",
+      "Should the returner stay back?"
+     ]
+    }
+   },
+   {
+    "id": "club_singles_recovery",
+    "title": "After a crosscourt, recover off the center mark",
+    "desc": "Where to stand while the opponent hits: the middle of their angles.",
+    "levels": [
+     0
+    ],
+    "lesson": {
+     "text": "In singles, after you hit, you **recover** to a spot and wait. Many club players run back to the **center mark**. That's often the wrong spot.\n\nThe right one is the middle of the shots your opponent **can** hit from where they are. After [[A]] hits crosscourt to [[B]]'s wide forehand, [[B]] can go down the line, crosscourt, or even sharper crosscourt into the service box. The middle of those angles is about a meter to the **crosscourt side** of the center mark.\n\nSo after a crosscourt ball, [[A]] recovers only part of the way. That leaves a short run to the down-the-line ball and a short run to the sharp angle. Running all the way to the center leaves the sharp crosscourt wide open.\n\nOn the board, [[A]] recovers to the spot, and [[B]]'s down-the-line reply is still within reach.",
+     "board": {
+      "title": "Recover to the middle of the angles",
+      "a": "baseline",
+      "b": "baseline",
+      "players": [
+       {
+        "id": "A",
+        "x": 8.6,
+        "y": -0.6
+       },
+       {
+        "id": "B",
+        "x": 3.6,
+        "y": 24.6
+       }
+      ],
+      "ball": {
+       "holder": "A"
+      },
+      "view": [
+       -4,
+       27.5
+      ],
+      "focus": [
+       "A"
+      ],
+      "notes": [
+       {
+        "x": 3.6,
+        "y": -3.4,
+        "text": "Center mark",
+        "step": 2,
+        "until": 2
+       }
+      ],
+      "zones": [
+       {
+        "shape": "ellipse",
+        "x": 6.6,
+        "y": -0.8,
+        "w": 1.8,
+        "h": 1.6,
+        "label": "Recover here",
+        "team": "a",
+        "step": 2
+       }
+      ],
+      "steps": [
+       {
+        "caption": "A hits a crosscourt forehand that pulls B wide of the singles line.",
+        "dur": 2,
+        "moves": [
+         {
+          "id": "B",
+          "path": [
+           [
+            1,
+            24.4
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "ball": {
+         "to": "B",
+         "at": 0.1
+        }
+       },
+       {
+        "caption": "A recovers to the middle of B's angles: a meter right of the center mark.",
+        "dur": 1.6,
+        "moves": [
+         {
+          "id": "A",
+          "path": [
+           [
+            6.6,
+            -0.8
+           ]
+          ],
+          "kind": "run"
+         }
+        ]
+       },
+       {
+        "caption": "B goes down the line. From there A reaches it in a few steps.",
+        "dur": 1.9,
+        "moves": [
+         {
+          "id": "A",
+          "path": [
+           [
+            3,
+            0.2
+           ]
+          ],
+          "kind": "run",
+          "delay": 0.25
+         },
+         {
+          "id": "B",
+          "path": [
+           [
+            3.8,
+            24.6
+           ]
+          ],
+          "kind": "run",
+          "delay": 0.4
+         }
+        ],
+        "ball": {
+         "to": "A",
+         "at": 0.05
+        }
+       }
+      ]
+     },
+     "sources": [
+      {
+       "name": "Coaching guide: the recovery position",
+       "url": "https://www.tennismindgame.com/recovery-position.html"
+      }
+     ],
+     "followups": [
+      "Why not run back to the center?",
+      "What is the sharp crosscourt?",
+      "How far behind the baseline to stand?"
+     ]
+    }
+   },
+   {
+    "id": "college_deciding_point",
+    "title": "Deciding point: the receivers choose the side",
+    "desc": "At 40-40 the returning team puts its best return where it wants it.",
+    "levels": [
+     1
+    ],
+    "lesson": {
+     "text": "In college doubles, every game at 40-40 is settled by one **deciding point**, and the **receiving team chooses** which side to receive it on.\n\nThat choice really picks **which player returns**. The receivers keep the sides they've played all set, so choosing the ad side means the ad-court player ([[B2]] here) takes the serve, and [[B]] goes to the net.\n\nTeams use it to put their best return, or a returner's best wing, on the ball. The serving team answers with its own setup: serve from the ad side, and often a formation such as the **I-formation** or a planned poach to take away the return the receivers want. If the point is replayed, the receivers cannot change their choice.\n\nOn the board, the receivers switch the point to the ad side, and the serving team has to line up for it.",
+     "board": {
+      "title": "40-40: receivers pick the ad side",
+      "a": "doubles_serve",
+      "b": "doubles_return",
+      "ball": {
+       "holder": "A"
+      },
+      "view": [
+       -3,
+       27
+      ],
+      "focus": [
+       "B2"
+      ],
+      "notes": [
+       {
+        "x": 13,
+        "y": 1,
+        "text": "40-40",
+        "until": 2
+       }
+      ],
+      "steps": [
+       {
+        "caption": "40-40. The receivers pick the ad side, so B2 drops back to return and B goes up.",
+        "dur": 2.2,
+        "moves": [
+         {
+          "id": "B2",
+          "path": [
+           [
+            8.8,
+            24.4
+           ]
+          ],
+          "kind": "motion"
+         },
+         {
+          "id": "B",
+          "path": [
+           [
+            3.4,
+            17.8
+           ]
+          ],
+          "kind": "motion"
+         }
+        ]
+       },
+       {
+        "caption": "The serving team switches too: A serves from the ad side, A2 moves across.",
+        "dur": 2.2,
+        "moves": [
+         {
+          "id": "A",
+          "path": [
+           [
+            3,
+            -0.4
+           ]
+          ],
+          "kind": "motion"
+         },
+         {
+          "id": "A2",
+          "path": [
+           [
+            7.6,
+            8.4
+           ]
+          ],
+          "kind": "motion"
+         }
+        ]
+       },
+       {
+        "caption": "A serves to B2's chosen side. One point decides the game.",
+        "dur": 2,
+        "moves": [
+         {
+          "id": "B2",
+          "path": [
+           [
+            8.4,
+            23.8
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "ball": {
+         "to": "B2",
+         "at": 0.1
+        }
+       }
+      ]
+     },
+     "sources": [
+      {
+       "name": "College Rulebook 2026-27",
+       "url": "https://drive.google.com/file/d/1uu98kRk5RkTxHpnPJrh1-06iwmAlGI9w/view"
+      },
+      {
+       "name": "International Rules of Tennis 2026",
+       "url": "https://www.world.tennis/media/7221/2026-rules-of-tennis-english.pdf"
+      },
+      {
+       "name": "Analysis: what no-ad does to holds",
+       "url": "https://www.tennisabstract.com/blog/?p=1337"
+      }
+     ],
+     "followups": [
+      "Why not always pick the deuce side?",
+      "How does no-ad change a match?",
+      "What is the I-formation?"
+     ]
+    }
+   },
+   {
+    "id": "i_formation",
+    "title": "The I-formation: net player on the center line",
+    "desc": "Crouched in the middle, the net player hides which way they'll go.",
+    "levels": [
+     1,
+     2
+    ],
+    "lesson": {
+     "text": "In the **I-formation**, the server's partner [[A2]] crouches on the **center line**, low enough that the serve flies over. The server [[A]] stands close to the center mark instead of out wide. From the returner's side it looks like a single line, the letter I.\n\nBefore the point, the net player gives a **hand signal** behind the back: which way they'll break. After the serve, [[A2]] moves to one side and [[A]] runs to the **other**.\n\nWhy line up this way? The returner's safest ball is crosscourt, and from the I the net player can be standing on it. Because [[B]] can't see which way [[A2]] will go, the usual return becomes a guess.\n\nIt's legal because the server's partner may stand anywhere on their own side of the net, inside or outside the court.",
+     "board": {
+      "title": "I-formation: A2 breaks right",
+      "a": "doubles_serve",
+      "b": "doubles_return",
+      "players": [
+       {
+        "id": "A",
+        "x": 5.9,
+        "y": -0.4
+       },
+       {
+        "id": "A2",
+        "x": 5.5,
+        "y": 9.6
+       }
+      ],
+      "ball": {
+       "holder": "A"
+      },
+      "view": [
+       -3,
+       27
+      ],
+      "focus": [
+       "A2"
+      ],
+      "steps": [
+       {
+        "caption": "A2 crouches on the center line. A serves; only then does A2 move.",
+        "dur": 1.8,
+        "moves": [
+         {
+          "id": "B",
+          "path": [
+           [
+            2.2,
+            23.8
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "A2",
+          "path": [
+           [
+            7,
+            9.8
+           ]
+          ],
+          "kind": "cut",
+          "delay": 0.55
+         },
+         {
+          "id": "A",
+          "path": [
+           [
+            4.2,
+            0.6
+           ]
+          ],
+          "kind": "run",
+          "delay": 0.55
+         }
+        ],
+        "ball": {
+         "to": "B",
+         "at": 0.1
+        }
+       },
+       {
+        "caption": "B returns crosscourt, the usual safe ball, straight into A2.",
+        "dur": 1.6,
+        "moves": [
+         {
+          "id": "A2",
+          "path": [
+           [
+            7.4,
+            10
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "ball": {
+         "to": "A2",
+         "at": 0.2
+        }
+       },
+       {
+        "caption": "A2 volleys between B and B2. Point over in three shots.",
+        "dur": 1.6,
+        "moves": [
+         {
+          "id": "B2",
+          "path": [
+           [
+            6.6,
+            17.2
+           ]
+          ],
+          "kind": "run",
+          "delay": 0.3
+         }
+        ],
+        "ball": {
+         "x": 5,
+         "y": 19.5,
+         "at": 0.05
+        }
+       }
+      ]
+     },
+     "sources": [
+      {
+       "name": "International Rules of Tennis 2026",
+       "url": "https://www.world.tennis/media/7221/2026-rules-of-tennis-english.pdf"
+      },
+      {
+       "name": "National federation: doubles tactics and hand signals",
+       "url": "https://www.lta.org.uk/play/tennis-tips-and-techniques/essential-doubles-tactics-and-hand-signals"
+      }
+     ],
+     "followups": [
+      "Doesn't the serve hit the net player?",
+      "What do the hand signals mean?",
+      "How do you return against the I?"
+     ]
+    }
+   },
+   {
+    "id": "australian",
+    "title": "Australian: both players on the server's side",
+    "desc": "The net player lines up on the same side, blocking the crosscourt return.",
+    "levels": [
+     1,
+     2
+    ],
+    "lesson": {
+     "text": "In the **Australian formation**, the server's partner [[A2]] stands at the net on the **same side** as the server, directly across from where a crosscourt return would go. The server [[A]] starts near the center mark.\n\nTeams use it against a returner whose **crosscourt return** keeps hurting them. With [[A2]] standing in that lane, the crosscourt ball goes straight to a volley. That leaves [[B]] the harder return: **down the line**, over the higher part of the net, into a shorter court.\n\nAfter serving, [[A]] moves across to cover the open side, the half [[A2]] left empty.\n\nOn the board, [[B]] has to change the return. The down-the-line ball goes right to where [[A]] has already moved.",
+     "board": {
+      "title": "Australian: close the crosscourt",
+      "a": "doubles_serve",
+      "b": "doubles_return",
+      "players": [
+       {
+        "id": "A",
+        "x": 6.1,
+        "y": -0.4
+       },
+       {
+        "id": "A2",
+        "x": 7.4,
+        "y": 8.7
+       }
+      ],
+      "ball": {
+       "holder": "A"
+      },
+      "view": [
+       -3,
+       27
+      ],
+      "focus": [
+       "A2"
+      ],
+      "zones": [
+       {
+        "shape": "ellipse",
+        "x": 7.6,
+        "y": 6,
+        "w": 4,
+        "h": 4,
+        "label": "Crosscourt lane",
+        "team": "a",
+        "until": 1
+       }
+      ],
+      "steps": [
+       {
+        "caption": "A2 stands on the server's side, right in the crosscourt lane.",
+        "dur": 2,
+        "moves": [
+         {
+          "id": "B",
+          "path": [
+           [
+            2.2,
+            23.8
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "A",
+          "path": [
+           [
+            3.6,
+            -0.2
+           ]
+          ],
+          "kind": "run",
+          "delay": 0.5
+         }
+        ],
+        "ball": {
+         "to": "B",
+         "at": 0.1
+        }
+       },
+       {
+        "caption": "B can't go crosscourt, so tries down the line. A is already there.",
+        "dur": 2,
+        "moves": [
+         {
+          "id": "A",
+          "path": [
+           [
+            2.6,
+            1
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "ball": {
+         "to": "A",
+         "at": 0.2
+        }
+       },
+       {
+        "caption": "A drives it back crosscourt; A2 waits for a weak reply.",
+        "dur": 2,
+        "moves": [
+         {
+          "id": "A2",
+          "path": [
+           [
+            6.8,
+            9.2
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "B2",
+          "path": [
+           [
+            6.6,
+            18
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "ball": {
+         "x": 2.6,
+         "y": 21.6,
+         "at": 0.1
+        }
+       }
+      ]
+     },
+     "sources": [
+      {
+       "name": "National: the Australian formation",
+       "url": "https://www.usta.com/en/home/improve/tips-and-instruction/national/improve-your-tennis-game--australian-formation-doubles.html"
+      },
+      {
+       "name": "Coaching guide: doubles strategy",
+       "url": "https://thetennistribe.com/tennis-doubles-strategy/"
+      }
+     ],
+     "followups": [
+      "When should a team use it?",
+      "How is it different from the I?",
+      "Where should the returner aim?"
+     ]
+    }
+   },
+   {
+    "id": "pro_return_depth",
+    "title": "Returners back up for the first serve",
+    "desc": "Deep on the first serve, inside the baseline on the second.",
+    "levels": [
+     2
+    ],
+    "lesson": {
+     "text": "Watch where the returner stands before each serve. Against a pro **first serve**, returners back up. Ball tracking on tour shows most first-serve returns struck up to **2 m behind the baseline**. The deepest returners make contact about **4 m back**, some 16 m from the net, most often on clay.\n\nThe reason is time. A first serve at tour level is close to unplayable: about 16% are aces and another 22% don't come back. Standing deep gives [[B]] a few more hundredths of a second to see the ball, at the cost of a longer return and a wider angle for the server.\n\nAgainst the **second serve** most returners **walk in**, to the baseline or inside it. The ball is slower and spins more, so taking it early steals time from the server and starts the rally on even terms.\n\nOn the board, [[B]] starts deep, the first serve misses, and [[B]] steps in for the second.",
+     "board": {
+      "title": "First serve deep, second serve in",
+      "a": "serve_deuce",
+      "b": "return_deuce",
+      "players": [
+       {
+        "id": "B",
+        "x": 2.2,
+        "y": 27.4
+       }
+      ],
+      "ball": {
+       "holder": "A"
+      },
+      "view": [
+       -3,
+       29.3
+      ],
+      "notes": [
+       {
+        "x": 4.6,
+        "y": 28.6,
+        "text": "Deep",
+        "until": 1
+       },
+       {
+        "x": 4.6,
+        "y": 22.4,
+        "text": "Stepping in",
+        "step": 2,
+        "until": 3
+       }
+      ],
+      "steps": [
+       {
+        "caption": "First serve: B waits 3.5 m behind the baseline. The serve is long: fault.",
+        "dur": 1.8,
+        "moves": [
+         {
+          "id": "B",
+          "path": [
+           [
+            2.4,
+            27
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "ball": {
+         "x": 3,
+         "y": 19.4,
+         "at": 0.1
+        }
+       },
+       {
+        "caption": "Second serve coming: B walks in to just inside the baseline.",
+        "dur": 2.2,
+        "moves": [
+         {
+          "id": "B",
+          "path": [
+           [
+            2.6,
+            23.4
+           ]
+          ],
+          "kind": "motion"
+         }
+        ],
+        "ball": {
+         "to": "A",
+         "at": 0.2
+        }
+       },
+       {
+        "caption": "B takes the slower serve early and drives it back deep.",
+        "dur": 1.8,
+        "moves": [
+         {
+          "id": "B",
+          "path": [
+           [
+            2.9,
+            23
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "ball": {
+         "to": "B",
+         "at": 0.1
+        }
+       },
+       {
+        "caption": "The return lands at A's feet. Now the server is defending.",
+        "dur": 1.8,
+        "moves": [
+         {
+          "id": "A",
+          "path": [
+           [
+            6,
+            -1
+           ]
+          ],
+          "kind": "drop"
+         },
+         {
+          "id": "B",
+          "path": [
+           [
+            4.8,
+            24.2
+           ]
+          ],
+          "kind": "run",
+          "delay": 0.4
+         }
+        ],
+        "ball": {
+         "to": "A",
+         "at": 0.1
+        }
+       }
+      ]
+     },
+     "sources": [
+      {
+       "name": "Charting analysis: return position",
+       "url": "https://skoval.github.io/2020/11/28/return-impact/"
+      },
+      {
+       "name": "Pro tour: serve effectiveness",
+       "url": "https://www.atptour.com/en/news/insights-serve-effectiveness"
+      },
+      {
+       "name": "Tracking study: return positions on tour",
+       "url": "https://arxiv.org/pdf/2202.00583"
+      }
+     ],
+     "followups": [
+      "Doesn't standing deep give up angles?",
+      "Why are second serves easier to attack?",
+      "What is a chip return?"
+     ]
+    }
+   },
+   {
+    "id": "pro_doubles_both_back",
+    "title": "Pro doubles: both back to return a first serve",
+    "desc": "Against a big first serve, the returner's partner gives up the net.",
+    "levels": [
+     2
+    ],
+    "lesson": {
+     "text": "In pro doubles the returner's partner doesn't always stand at the net. In a study of elite men's doubles, the receiving team had **both players on the baseline** for **53%** of first-serve returns, but only **18%** of second-serve returns.\n\nWhy give up the net? A big first serve often produces a weak or high return. The server's partner [[A2]] is waiting to **poach** it and volley down at whoever is at the net. If [[B2]] is back at the baseline instead, that volley has to beat a player with time to react.\n\nAgainst a **second serve** the return is stronger, so [[B2]] moves up to the service line, ready to pick off the server's first volley.\n\nOn the board, [[B2]] starts back for the first serve, then moves up for the second.",
+     "board": {
+      "title": "First serve: both back",
+      "a": "doubles_serve",
+      "b": "doubles_return",
+      "players": [
+       {
+        "id": "B2",
+        "x": 7.8,
+        "y": 24.4
+       }
+      ],
+      "ball": {
+       "holder": "A"
+      },
+      "view": [
+       -3,
+       27.5
+      ],
+      "focus": [
+       "B2"
+      ],
+      "steps": [
+       {
+        "caption": "First serve. B returns; A2 poaches the floated ball.",
+        "dur": 2,
+        "moves": [
+         {
+          "id": "B",
+          "path": [
+           [
+            2.4,
+            23.8
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "A2",
+          "path": [
+           [
+            5,
+            9.6
+           ]
+          ],
+          "kind": "cut",
+          "delay": 0.45
+         }
+        ],
+        "ball": {
+         "to": "A2",
+         "at": 0.5
+        }
+       },
+       {
+        "caption": "A2's volley goes at B2, but B2 is back on the baseline and gets it back.",
+        "dur": 1.8,
+        "moves": [
+         {
+          "id": "B2",
+          "path": [
+           [
+            6.8,
+            23.4
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "ball": {
+         "to": "B2",
+         "at": 0.1
+        }
+       },
+       {
+        "caption": "Next point, a second serve: B2 moves up to the service line again.",
+        "dur": 2.2,
+        "moves": [
+         {
+          "id": "B2",
+          "path": [
+           [
+            7.4,
+            17.8
+           ]
+          ],
+          "kind": "motion"
+         },
+         {
+          "id": "A2",
+          "path": [
+           [
+            3.4,
+            8.4
+           ]
+          ],
+          "kind": "motion"
+         },
+         {
+          "id": "B",
+          "path": [
+           [
+            2,
+            24.4
+           ]
+          ],
+          "kind": "motion"
+         }
+        ],
+        "ball": {
+         "to": "A",
+         "at": 0.3
+        }
+       }
+      ]
+     },
+     "sources": [
+      {
+       "name": "Study: formations in elite men's doubles",
+       "url": "https://www.scilit.com/publications/2ab3adb5e79d2bc56093940b4432122a"
+      }
+     ],
+     "followups": [
+      "Why move up for the second serve?",
+      "What is a poach?",
+      "How does the I-formation help the server?"
+     ]
+    }
+   }
+  ],
+  "plays": [
+   {
+    "id": "club_return_deep",
+    "title": "Club points: the return makes it even",
+    "desc": "A deep return erases the serve, so the rally decides the point.",
+    "levels": [
+     0
+    ],
+    "lesson": {
+     "text": "At club level the serve rarely wins the point by itself. In charted league matches only **13%** of serves went unreturned, and the server won no more points than the returner.\n\nSo the most important ball is the **return**. A deep return, landing past the service line, takes away the server's chance to attack. Most club points then end soon after: **67%** of rallies lasted four shots or fewer, usually on an error rather than a winner.\n\nThe pattern to watch:\n- [[A]] serves; [[B]] blocks the return **deep** down the middle.\n- [[A]] has to back up and hits a shorter ball.\n- [[B]] steps in and plays to the open court, and [[A]] has to defend.\n\nThe point was won by the return, not by the winner at the end.",
+     "board": {
+      "title": "Serve, deep return, even rally",
+      "a": "serve_deuce",
+      "b": "return_deuce",
+      "ball": {
+       "holder": "A"
+      },
+      "view": [
+       -3,
+       27.5
+      ],
+      "focus": [
+       "B"
+      ],
+      "zones": [
+       {
+        "shape": "rect",
+        "x": 5.49,
+        "y": 2.7,
+        "w": 8.23,
+        "h": 5.4,
+        "label": "Deep",
+        "team": "b",
+        "step": 2,
+        "until": 2
+       }
+      ],
+      "steps": [
+       {
+        "caption": "A serves into the deuce box. Nothing special: B gets a racket on it.",
+        "dur": 1.8,
+        "moves": [
+         {
+          "id": "B",
+          "path": [
+           [
+            2.6,
+            24
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "ball": {
+         "to": "B",
+         "at": 0.1
+        }
+       },
+       {
+        "caption": "B's return lands deep down the middle. A has to back up.",
+        "dur": 2,
+        "moves": [
+         {
+          "id": "A",
+          "path": [
+           [
+            5.6,
+            -1.6
+           ]
+          ],
+          "kind": "drop"
+         },
+         {
+          "id": "B",
+          "path": [
+           [
+            4.6,
+            24.2
+           ]
+          ],
+          "kind": "run",
+          "delay": 0.4
+         }
+        ],
+        "ball": {
+         "to": "A",
+         "at": 0.15
+        }
+       },
+       {
+        "caption": "A's reply lands short. B steps in and hits to the open corner.",
+        "dur": 2,
+        "moves": [
+         {
+          "id": "B",
+          "path": [
+           [
+            5,
+            20.8
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "A",
+          "path": [
+           [
+            3.8,
+            -0.8
+           ]
+          ],
+          "kind": "run",
+          "delay": 0.5
+         }
+        ],
+        "ball": {
+         "to": "B",
+         "at": 0.15
+        }
+       }
+      ]
+     },
+     "sources": [
+      {
+       "name": "League vs. tour match-charting study",
+       "url": "https://tennisplayer.net/members/strategy/chris_foy/pro_statistics_league_statistics"
+      }
+     ],
+     "followups": [
+      "Where should a club returner aim?",
+      "Why do most club points end on errors?",
+      "What is a deep ball?"
+     ]
+    }
+   },
+   {
+    "id": "club_crosscourt",
+    "title": "Crosscourt until someone changes direction",
+    "desc": "Why rallies go corner to corner, and when to go down the line.",
+    "levels": [
+     0
+    ],
+    "lesson": {
+     "text": "Most rallies are **crosscourt**, corner to diagonal corner. Three reasons:\n\n- The net is lowest in the middle: **0.914 m**, against 1.07 m at the posts.\n- The diagonal is about **1.4 m longer** than the line, so there's more room for the ball to come down.\n- After a crosscourt shot you're already near the middle, so the recovery is short.\n\n**Down the line** is the opposite: higher net, shorter court, and it opens your own crosscourt. So the key moment is the **change of direction**. Make it off a short or comfortable ball, not while stretched.\n\nOn the board, [[A]] and [[B]] trade crosscourt forehands until [[B]] lands one short. [[A]] steps in and changes direction down the line.",
+     "board": {
+      "title": "Crosscourt, crosscourt, down the line",
+      "a": "baseline",
+      "b": "baseline",
+      "players": [
+       {
+        "id": "A",
+        "x": 8.6,
+        "y": -0.8
+       },
+       {
+        "id": "B",
+        "x": 2.4,
+        "y": 24.8
+       }
+      ],
+      "ball": {
+       "holder": "A"
+      },
+      "view": [
+       -3,
+       27.5
+      ],
+      "zones": [
+       {
+        "shape": "ellipse",
+        "x": 5.5,
+        "y": 11.9,
+        "w": 4,
+        "h": 1.4,
+        "label": "Net lowest",
+        "team": "a",
+        "until": 2
+       }
+      ],
+      "steps": [
+       {
+        "caption": "A sends a forehand crosscourt over the low middle of the net.",
+        "dur": 1.9,
+        "moves": [
+         {
+          "id": "B",
+          "path": [
+           [
+            2,
+            24.9
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "A",
+          "path": [
+           [
+            7.6,
+            -0.6
+           ]
+          ],
+          "kind": "run",
+          "delay": 0.5
+         }
+        ],
+        "ball": {
+         "to": "B",
+         "at": 0.1
+        }
+       },
+       {
+        "caption": "B goes crosscourt too, but lands it short. A moves up to it.",
+        "dur": 1.9,
+        "moves": [
+         {
+          "id": "A",
+          "path": [
+           [
+            8.4,
+            1.6
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "B",
+          "path": [
+           [
+            3.2,
+            24.6
+           ]
+          ],
+          "kind": "run",
+          "delay": 0.5
+         }
+        ],
+        "ball": {
+         "to": "A",
+         "at": 0.15
+        }
+       },
+       {
+        "caption": "Change of direction: down the line into the empty side. B is too far away.",
+        "dur": 2,
+        "moves": [
+         {
+          "id": "B",
+          "path": [
+           [
+            7.4,
+            24.4
+           ]
+          ],
+          "kind": "run",
+          "delay": 0.1
+         }
+        ],
+        "ball": {
+         "x": 8.7,
+         "y": 21.2,
+         "at": 0.1
+        }
+       }
+      ]
+     },
+     "sources": [
+      {
+       "name": "International Rules of Tennis 2026",
+       "url": "https://www.world.tennis/media/7221/2026-rules-of-tennis-english.pdf"
+      }
+     ],
+     "followups": [
+      "When should a player go down the line?",
+      "Why are crosscourt rallies so long?",
+      "What counts as a short ball?"
+     ]
+    }
+   },
+   {
+    "id": "club_middle",
+    "title": "Down the middle: the ball between two partners",
+    "desc": "A low ball through the center makes both opponents hesitate.",
+    "levels": [
+     0
+    ],
+    "lesson": {
+     "text": "\"**Down the middle solves the riddle**\" is one of the oldest club doubles sayings, and the board shows why.\n\n- The net is **lowest in the middle**, so the shot is safer.\n- A ball between two opponents makes them **decide who takes it**. Club partners often both hold back, or both lunge and get in each other's way.\n- It takes away their angles: a ball hit from the middle of the court can't be angled off the side.\n\nHere [[B]] and [[B2]] are both back. [[A2]] at the net volleys between them, low. Both move toward it, both pull up, and it goes through. The usual rule is that the player hitting a **forehand** takes the middle ball, but in the moment someone has to call it.",
+     "board": {
+      "title": "Through the middle",
+      "a": "doubles_serve",
+      "b": "doubles_return",
+      "players": [
+       {
+        "id": "B2",
+        "x": 7.8,
+        "y": 24.4
+       },
+       {
+        "id": "A",
+        "x": 7.6,
+        "y": 6.2
+       }
+      ],
+      "ball": {
+       "holder": "B"
+      },
+      "view": [
+       -3,
+       27
+      ],
+      "focus": [
+       "A2"
+      ],
+      "zones": [
+       {
+        "shape": "rect",
+        "x": 5.49,
+        "y": 21.4,
+        "w": 2.4,
+        "h": 4.4,
+        "label": "The middle",
+        "team": "a",
+        "step": 2
+       }
+      ],
+      "steps": [
+       {
+        "caption": "B and B2 are both back. B drives a ball at A2 at the net.",
+        "dur": 1.8,
+        "moves": [
+         {
+          "id": "A2",
+          "path": [
+           [
+            4.4,
+            9.4
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "ball": {
+         "to": "A2",
+         "at": 0.15
+        }
+       },
+       {
+        "caption": "A2 volleys low, right between B and B2.",
+        "dur": 1.8,
+        "moves": [
+         {
+          "id": "B",
+          "path": [
+           [
+            3.6,
+            24
+           ]
+          ],
+          "kind": "run",
+          "delay": 0.2
+         },
+         {
+          "id": "B2",
+          "path": [
+           [
+            6.8,
+            24
+           ]
+          ],
+          "kind": "run",
+          "delay": 0.2
+         }
+        ],
+        "ball": {
+         "x": 5.4,
+         "y": 20.6,
+         "at": 0.05
+        }
+       },
+       {
+        "caption": "Both hesitate, nobody calls it, and the ball goes through.",
+        "dur": 1.6,
+        "moves": [
+         {
+          "id": "B",
+          "path": [
+           [
+            4.3,
+            23.4
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "B2",
+          "path": [
+           [
+            6.4,
+            23.4
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "ball": {
+         "x": 5.5,
+         "y": 26.4,
+         "at": 0.1
+        }
+       }
+      ]
+     },
+     "sources": [
+      {
+       "name": "Coaching guide: doubles strategy",
+       "url": "https://thetennistribe.com/tennis-doubles-strategy/"
+      }
+     ],
+     "followups": [
+      "Who should take the middle ball?",
+      "Why is the net lower in the middle?",
+      "How do partners call the ball?"
+     ]
+    }
+   },
+   {
+    "id": "club_lob_switch",
+    "title": "Lob the net player, then switch sides",
+    "desc": "A lob over the net player sends both opponents scrambling.",
+    "levels": [
+     0
+    ],
+    "lesson": {
+     "text": "In club doubles the net player [[A2]] often stands close to the net to cut off returns. That leaves the court behind them empty, and a **lob** over their head goes there.\n\nWhat happens next is the **switch**:\n- [[A2]] can't reach the lob, so the server [[A]] runs **across** behind to chase it.\n- [[A2]] moves to the **other side**, the side [[A]] left empty.\n\nTeams that don't switch end up with both players on one half and the other half open.\n\nThe lobbing team has a move too. [[B]] follows the lob forward, and [[B]] and [[B2]] take over the net while [[A]] is still running down the ball. A lob over the backhand side of the net player is the hardest to cover.",
+     "board": {
+      "title": "Lob the net player, take the net",
+      "a": "doubles_serve",
+      "b": "doubles_return",
+      "ball": {
+       "holder": "A"
+      },
+      "view": [
+       -3,
+       27
+      ],
+      "focus": [
+       "B",
+       "A2"
+      ],
+      "steps": [
+       {
+        "caption": "A serves and stays back; A2 crowds the net.",
+        "dur": 1.8,
+        "moves": [
+         {
+          "id": "B",
+          "path": [
+           [
+            2.2,
+            23.8
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "A2",
+          "path": [
+           [
+            3.4,
+            9
+           ]
+          ],
+          "kind": "run",
+          "delay": 0.4
+         }
+        ],
+        "ball": {
+         "to": "B",
+         "at": 0.1
+        }
+       },
+       {
+        "caption": "B lobs over A2's backhand side. A2 backpedals; A switches across to chase.",
+        "dur": 2.4,
+        "moves": [
+         {
+          "id": "A2",
+          "path": [
+           [
+            3.2,
+            6.4
+           ]
+          ],
+          "kind": "drop"
+         },
+         {
+          "id": "A",
+          "path": [
+           [
+            5,
+            0.4
+           ],
+           [
+            3.4,
+            1.2
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "ball": {
+         "to": "A",
+         "at": 0.2
+        }
+       },
+       {
+        "caption": "B follows the lob in. Now B and B2 own the net while A defends.",
+        "dur": 2.4,
+        "moves": [
+         {
+          "id": "B",
+          "path": [
+           [
+            2.8,
+            19
+           ],
+           [
+            3.4,
+            16
+           ]
+          ],
+          "kind": "rush"
+         },
+         {
+          "id": "B2",
+          "path": [
+           [
+            7.2,
+            15.8
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "A2",
+          "path": [
+           [
+            7.2,
+            1
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "ball": {
+         "to": "B",
+         "at": 0.6
+        }
+       }
+      ]
+     },
+     "sources": [
+      {
+       "name": "Coaching article: who covers the lob",
+       "url": "https://www.tennislifemag.com/in-doubles-tennis-who-covers-the-lob-over-your-head/"
+      },
+      {
+       "name": "Coaching guide: doubles strategy",
+       "url": "https://thetennistribe.com/tennis-doubles-strategy/"
+      }
+     ],
+     "followups": [
+      "Who should call the switch?",
+      "When is a lob better than a drive?",
+      "How close should the net player stand?"
+     ]
+    }
+   },
+   {
+    "id": "poach",
+    "title": "The poach: the net player crosses for the volley",
+    "desc": "A hand signal, a cross at the right moment, and the server switches.",
+    "levels": [
+     1
+    ],
+    "lesson": {
+     "text": "A **poach** is the server's partner crossing the middle to volley a return meant for the server. Done right it ends the point at once.\n\n- **The signal:** before the point, [[A2]] signals behind the back. In a common code an open hand means \"I'm crossing\", a fist means \"I'm staying\".\n- **The timing:** [[A2]] waits until [[B]] commits to the swing, then cuts across on a diagonal toward the net. Leaving early lets [[B]] see it and go down the line.\n- **The switch:** [[A]] knows the plan, so after serving runs to the side [[A2]] left.\n- **The target:** the volley goes at the feet of the returner's partner [[B2]], or into the gap between [[B]] and [[B2]].\n\nWatch for it on important points: one poach makes the returner think about the net player on every return after it.",
+     "board": {
+      "title": "Poach and switch",
+      "a": "doubles_serve",
+      "b": "doubles_return",
+      "ball": {
+       "holder": "A"
+      },
+      "view": [
+       -3,
+       27
+      ],
+      "focus": [
+       "A2"
+      ],
+      "steps": [
+       {
+        "caption": "A serves to B. A2 waits at the net, giving nothing away.",
+        "dur": 1.8,
+        "moves": [
+         {
+          "id": "B",
+          "path": [
+           [
+            2.2,
+            23.8
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "A",
+          "path": [
+           [
+            7,
+            0.8
+           ]
+          ],
+          "kind": "run",
+          "delay": 0.5
+         }
+        ],
+        "ball": {
+         "to": "B",
+         "at": 0.1
+        }
+       },
+       {
+        "caption": "As B swings, A2 cuts across. A switches to cover the side A2 left.",
+        "dur": 1.8,
+        "moves": [
+         {
+          "id": "A2",
+          "path": [
+           [
+            4.6,
+            9.2
+           ],
+           [
+            6.2,
+            9.8
+           ]
+          ],
+          "kind": "cut"
+         },
+         {
+          "id": "A",
+          "path": [
+           [
+            4.2,
+            1.6
+           ]
+          ],
+          "kind": "run",
+          "delay": 0.2
+         }
+        ],
+        "ball": {
+         "to": "A2",
+         "at": 0.35
+        }
+       },
+       {
+        "caption": "A2 volleys at B2's feet. No time to react.",
+        "dur": 1.6,
+        "moves": [
+         {
+          "id": "B2",
+          "path": [
+           [
+            7.2,
+            17.4
+           ]
+          ],
+          "kind": "run",
+          "delay": 0.3
+         }
+        ],
+        "ball": {
+         "x": 7,
+         "y": 16.6,
+         "at": 0.05
+        }
+       }
+      ]
+     },
+     "sources": [
+      {
+       "name": "National federation: doubles tactics and hand signals",
+       "url": "https://www.lta.org.uk/play/tennis-tips-and-techniques/essential-doubles-tactics-and-hand-signals"
+      },
+      {
+       "name": "Coaching guide: doubles strategy",
+       "url": "https://thetennistribe.com/tennis-doubles-strategy/"
+      }
+     ],
+     "followups": [
+      "What if the returner goes down the line?",
+      "What other signals do teams use?",
+      "How do you return against a poacher?"
+     ]
+    }
+   },
+   {
+    "id": "college_close_together",
+    "title": "Closing the net together, as if roped",
+    "desc": "Both partners move forward and slide to the ball's side as one.",
+    "levels": [
+     1
+    ],
+    "lesson": {
+     "text": "Once both players are at the net, the team moves as a **unit**, as if tied together by a rope a few meters long.\n\n- **Forward together:** after a deep approach, [[A]] joins [[A2]]. Ending up level with each other keeps the middle covered; a gap between them is where the next ball goes.\n- **Slide to the ball:** when the ball goes wide to [[B]]'s side, both shift toward it. The player in front of the ball covers the line; the partner slides toward the middle.\n- **Stagger for lobs:** the player nearer the ball is a little closer to the net; the other sits a step deeper, ready to turn and chase a lob.\n\nOn the board [[A]] closes in behind a deep ball, and the pair slide together as the ball moves. [[B]] has no gap left to hit through.",
+     "board": {
+      "title": "Moving as one",
+      "a": "doubles_serve",
+      "b": "doubles_return",
+      "players": [
+       {
+        "id": "A",
+        "x": 7.8,
+        "y": 2
+       },
+       {
+        "id": "A2",
+        "x": 3.6,
+        "y": 8.6
+       },
+       {
+        "id": "B2",
+        "x": 7.6,
+        "y": 23.8
+       }
+      ],
+      "ball": {
+       "holder": "A"
+      },
+      "view": [
+       -3,
+       27
+      ],
+      "focus": [
+       "A",
+       "A2"
+      ],
+      "steps": [
+       {
+        "caption": "A hits a deep crosscourt ball and moves in level with A2.",
+        "dur": 2,
+        "moves": [
+         {
+          "id": "A",
+          "path": [
+           [
+            7.2,
+            7.8
+           ]
+          ],
+          "kind": "rush",
+          "delay": 0.2
+         },
+         {
+          "id": "B",
+          "path": [
+           [
+            1.2,
+            24.2
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "ball": {
+         "to": "B",
+         "at": 0.1
+        }
+       },
+       {
+        "caption": "B is pulled wide. Both slide left: A2 covers the line, A the middle.",
+        "dur": 1.8,
+        "moves": [
+         {
+          "id": "A2",
+          "path": [
+           [
+            2.4,
+            9.4
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "A",
+          "path": [
+           [
+            5.6,
+            8.2
+           ]
+          ],
+          "kind": "run"
+         }
+        ]
+       },
+       {
+        "caption": "B goes through the middle, but A is there and volleys into the gap.",
+        "dur": 1.8,
+        "moves": [
+         {
+          "id": "A",
+          "path": [
+           [
+            5,
+            8.6
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "B2",
+          "path": [
+           [
+            6.8,
+            22
+           ]
+          ],
+          "kind": "run",
+          "delay": 0.4
+         }
+        ],
+        "ball": {
+         "to": "A",
+         "at": 0.15
+        }
+       }
+      ]
+     },
+     "sources": [
+      {
+       "name": "National federation: doubles tactics and hand signals",
+       "url": "https://www.lta.org.uk/play/tennis-tips-and-techniques/essential-doubles-tactics-and-hand-signals"
+      },
+      {
+       "name": "National federation: four fixes for doubles",
+       "url": "https://www.lta.org.uk/advantage-home/content/four-easy-fixes-to-help-you-win-more-doubles-matches/"
+      }
+     ],
+     "followups": [
+      "Who covers the lob when both are up?",
+      "Why stand staggered?",
+      "How far apart should partners be?"
+     ]
+    }
+   },
+   {
+    "id": "college_return_feet",
+    "title": "Return at the server's feet as they come in",
+    "desc": "A low crosscourt return makes the serve-and-volleyer hit up.",
+    "levels": [
+     1
+    ],
+    "lesson": {
+     "text": "When the server follows the serve to the net, the best return is **low and crosscourt**, dipping at the server's feet around the service line.\n\n- A ball at the feet has to be volleyed **up**. A rising volley is slow and high, and it comes back toward the returning team.\n- That's the moment for the **returner's partner**. [[B2]] waits near the service line and moves in to pick off the rising volley.\n- If the return floats instead, the server volleys down and the point is gone. So the return is hit with topspin, to dip just over the net.\n\nOn the board [[A]] serves and comes in, [[B]] dips the return at [[A]]'s feet, and [[B2]] steps in to finish the weak volley.",
+     "board": {
+      "title": "Dip it at the feet",
+      "a": "doubles_serve",
+      "b": "doubles_return",
+      "ball": {
+       "holder": "A"
+      },
+      "view": [
+       -3,
+       27
+      ],
+      "focus": [
+       "B",
+       "B2"
+      ],
+      "steps": [
+       {
+        "caption": "A serves and runs in behind it. B swings at the return.",
+        "dur": 2,
+        "moves": [
+         {
+          "id": "A",
+          "path": [
+           [
+            6.9,
+            4.4
+           ]
+          ],
+          "kind": "rush",
+          "delay": 0.2
+         },
+         {
+          "id": "B",
+          "path": [
+           [
+            2.2,
+            23.8
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "ball": {
+         "to": "B",
+         "at": 0.1
+        }
+       },
+       {
+        "caption": "The return dips crosscourt at A's feet. A has to volley up.",
+        "dur": 1.8,
+        "moves": [
+         {
+          "id": "A",
+          "path": [
+           [
+            7,
+            5.6
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "ball": {
+         "to": "A",
+         "at": 0.1
+        }
+       },
+       {
+        "caption": "B2 moves in from the service line and volleys the floater away.",
+        "dur": 1.8,
+        "moves": [
+         {
+          "id": "B2",
+          "path": [
+           [
+            6.2,
+            15
+           ]
+          ],
+          "kind": "cut"
+         }
+        ],
+        "ball": {
+         "to": "B2",
+         "at": 0.25
+        }
+       }
+      ]
+     },
+     "sources": [
+      {
+       "name": "Coaching guide: doubles strategy",
+       "url": "https://thetennistribe.com/tennis-doubles-strategy/"
+      },
+      {
+       "name": "National federation: four fixes for doubles",
+       "url": "https://www.lta.org.uk/advantage-home/content/four-easy-fixes-to-help-you-win-more-doubles-matches/"
+      }
+     ],
+     "followups": [
+      "What if the server stays back?",
+      "When should the returner lob?",
+      "Where does the returner's partner stand?"
+     ]
+    }
+   },
+   {
+    "id": "serve_plus_one",
+    "title": "Serve +1: wide serve, forehand to the open court",
+    "desc": "Pros plan the first two shots before they toss the ball.",
+    "levels": [
+     2
+    ],
+    "lesson": {
+     "text": "Most pro points are short: counts at the majors put between **half and 70%** of them at four shots or fewer. So servers plan the **serve +1**: the serve and the shot right after it.\n\nThe classic version on the deuce side:\n- A **wide slice serve** drags [[B]] off the court.\n- The return comes back toward the middle.\n- [[A]] has already moved to hit a **forehand** and sends it into the **open court** [[B]] just left.\n\nOn tour, a first serve wins the point or sets up an attacking next ball about **58%** of the time: aces, unreturned serves, and returns the server can attack, as here.\n\nWhat to watch: where the server stands after the serve. A step to the left, to get around the ball for a forehand, gives the pattern away.",
+     "board": {
+      "title": "Wide serve, forehand to the open court",
+      "a": "serve_deuce",
+      "b": "return_deuce",
+      "ball": {
+       "holder": "A"
+      },
+      "view": [
+       -3,
+       27.5
+      ],
+      "focus": [
+       "A"
+      ],
+      "zones": [
+       {
+        "shape": "ellipse",
+        "x": 7.8,
+        "y": 20.4,
+        "w": 3.6,
+        "h": 5,
+        "label": "Open court",
+        "team": "a",
+        "step": 2
+       }
+      ],
+      "steps": [
+       {
+        "caption": "Slice serve out wide on the deuce side. B is dragged outside the alley.",
+        "dur": 1.8,
+        "moves": [
+         {
+          "id": "B",
+          "path": [
+           [
+            1,
+            23.6
+           ],
+           [
+            0.1,
+            22.9
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "ball": {
+         "to": "B",
+         "at": 0.1
+        }
+       },
+       {
+        "caption": "The return comes back to the middle. A is already set for a forehand.",
+        "dur": 2,
+        "moves": [
+         {
+          "id": "A",
+          "path": [
+           [
+            6,
+            0.6
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "B",
+          "path": [
+           [
+            1.8,
+            24
+           ]
+          ],
+          "kind": "run",
+          "delay": 0.35
+         }
+        ],
+        "ball": {
+         "to": "A",
+         "at": 0.15
+        }
+       },
+       {
+        "caption": "The +1: forehand into the open court. B can't recover in time.",
+        "dur": 2,
+        "moves": [
+         {
+          "id": "B",
+          "path": [
+           [
+            5.6,
+            24.2
+           ]
+          ],
+          "kind": "run",
+          "delay": 0.1
+         }
+        ],
+        "ball": {
+         "x": 8.6,
+         "y": 21,
+         "at": 0.1
+        }
+       }
+      ]
+     },
+     "sources": [
+      {
+       "name": "Pro tour: serve effectiveness",
+       "url": "https://www.atptour.com/en/news/insights-serve-effectiveness"
+      },
+      {
+       "name": "Major-event analysis: the first four shots",
+       "url": "https://www.braingametennis.com/2016-us-open-analysis-the-first-4-shots/"
+      },
+      {
+       "name": "Study: rally length at three majors",
+       "url": "https://doaj.org/article/1a9e875beecb4197a2b942c1e06a7bdf"
+      }
+     ],
+     "followups": [
+      "What does the returner do to stop it?",
+      "Why the forehand, not the backhand?",
+      "What is a slice serve?"
+     ]
+    }
+   },
+   {
+    "id": "serve_targets",
+    "title": "Pro serves go to the backhand corner first",
+    "desc": "Down the T on the deuce side, out wide on the ad side.",
+    "levels": [
+     2
+    ],
+    "lesson": {
+     "text": "Pro servers aim at three targets: **wide**, **body** and the **T** (the middle line). Against a right-hander, the backhand is the T on the deuce side and wide on the ad side.\n\nTour charting shows how often servers go there: about **50%** of serves go to the **backhand corner**, about **35%** at the body, and only about **15%** to the forehand corner.\n\nThe backhand usually gives a flatter, safer return. But returners know the odds and lean that way, so the forehand serve is the surprise: second serves to the forehand corner rose from **15% to 22%** in ten years.\n\nOn the board, [[A]] serves down the T to [[B]]'s backhand on the deuce side, then wide to the backhand on the ad side.",
+     "board": {
+      "title": "Backhand corner, both sides",
+      "a": "serve_deuce",
+      "b": "return_deuce",
+      "ball": {
+       "holder": "A"
+      },
+      "view": [
+       -3,
+       27.5
+      ],
+      "focus": [
+       "B"
+      ],
+      "zones": [
+       {
+        "shape": "rect",
+        "x": 4.6,
+        "y": 16.6,
+        "w": 1.6,
+        "h": 2.6,
+        "label": "T",
+        "team": "a",
+        "until": 1
+       },
+       {
+        "shape": "rect",
+        "x": 8.8,
+        "y": 16.6,
+        "w": 1.6,
+        "h": 2.6,
+        "label": "Wide",
+        "team": "a",
+        "step": 3
+       }
+      ],
+      "steps": [
+       {
+        "caption": "Deuce side: A serves down the T, into a right-hander's backhand.",
+        "dur": 1.6,
+        "moves": [
+         {
+          "id": "B",
+          "path": [
+           [
+            3.6,
+            24
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "ball": {
+         "x": 5.2,
+         "y": 17.8,
+         "at": 0.1
+        }
+       },
+       {
+        "caption": "Next point: both cross to the ad side.",
+        "dur": 1.8,
+        "moves": [
+         {
+          "id": "A",
+          "path": [
+           [
+            4.6,
+            -0.4
+           ]
+          ],
+          "kind": "motion"
+         },
+         {
+          "id": "B",
+          "path": [
+           [
+            8.8,
+            24.6
+           ]
+          ],
+          "kind": "motion"
+         }
+        ],
+        "ball": {
+         "to": "A",
+         "at": 0.2
+        }
+       },
+       {
+        "caption": "Ad side: A serves wide, again to the backhand, and drags B off the court.",
+        "dur": 1.8,
+        "moves": [
+         {
+          "id": "B",
+          "path": [
+           [
+            10.6,
+            23
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "ball": {
+         "x": 9.4,
+         "y": 16.8,
+         "at": 0.1
+        }
+       }
+      ]
+     },
+     "sources": [
+      {
+       "name": "Pro tour: serving to the forehand",
+       "url": "https://www.atptour.com/en/news/players-find-success-serving-to-forehand"
+      }
+     ],
+     "followups": [
+      "Why serve to the body?",
+      "When does the forehand serve work?",
+      "How do returners guess the serve?"
+     ]
+    }
+   },
+   {
+    "id": "inside_out",
+    "title": "Inside-out forehand: running around the backhand",
+    "desc": "A forehand from the backhand corner, then the switch down the line.",
+    "levels": [
+     2
+    ],
+    "lesson": {
+     "text": "When a ball comes to the **backhand corner**, a pro with a big forehand often runs around it. In charting of tour matches, about **14%** of shots from that corner were forehands.\n\nFrom there the forehand has two directions:\n- **Inside-out:** crosscourt, into the opponent's backhand. It's the more common choice, about **52%** of those forehands, and it keeps the rally going on the hitter's terms.\n- **Inside-in:** down the line, into the forehand side. Used about **35%** of the time, it changes direction and won **58.5%** of points, against 54.9% for inside-out.\n\nThe cost: running around leaves the **forehand side open**. So it's used on balls the player can reach early.\n\nOn the board, [[A]] hits inside-out twice, then goes inside-in when [[B]]'s backhand lands short.",
+     "board": {
+      "title": "Inside-out, then inside-in",
+      "a": "baseline",
+      "b": "baseline",
+      "ball": {
+       "holder": "B"
+      },
+      "view": [
+       -3,
+       27.5
+      ],
+      "focus": [
+       "A"
+      ],
+      "zones": [
+       {
+        "shape": "rect",
+        "x": 8,
+        "y": 2.5,
+        "w": 3,
+        "h": 5,
+        "label": "Open corner",
+        "team": "b",
+        "step": 2,
+        "until": 3
+       }
+      ],
+      "steps": [
+       {
+        "caption": "B hits to A's backhand corner. A runs around it to hit a forehand.",
+        "dur": 2,
+        "moves": [
+         {
+          "id": "A",
+          "path": [
+           [
+            3.4,
+            -0.8
+           ],
+           [
+            2.3,
+            -0.6
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "ball": {
+         "to": "A",
+         "at": 0.2
+        }
+       },
+       {
+        "caption": "Inside-out forehand to B's backhand. A stays left, ready for another.",
+        "dur": 2,
+        "moves": [
+         {
+          "id": "B",
+          "path": [
+           [
+            7.4,
+            24.8
+           ],
+           [
+            8.6,
+            25
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "A",
+          "path": [
+           [
+            3.8,
+            -0.4
+           ]
+          ],
+          "kind": "run",
+          "delay": 0.5
+         }
+        ],
+        "ball": {
+         "to": "B",
+         "at": 0.1
+        }
+       },
+       {
+        "caption": "B's backhand comes back short. A steps in.",
+        "dur": 1.8,
+        "moves": [
+         {
+          "id": "A",
+          "path": [
+           [
+            3.6,
+            1.2
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "B",
+          "path": [
+           [
+            7.4,
+            24.6
+           ]
+          ],
+          "kind": "run",
+          "delay": 0.4
+         }
+        ],
+        "ball": {
+         "to": "A",
+         "at": 0.15
+        }
+       },
+       {
+        "caption": "Inside-in: down the line into B's empty forehand side.",
+        "dur": 1.8,
+        "moves": [
+         {
+          "id": "B",
+          "path": [
+           [
+            4.4,
+            24.4
+           ]
+          ],
+          "kind": "run",
+          "delay": 0.1
+         }
+        ],
+        "ball": {
+         "x": 2,
+         "y": 21.4,
+         "at": 0.1
+        }
+       }
+      ]
+     },
+     "sources": [
+      {
+       "name": "Charting analysis: the backhand corner",
+       "url": "https://www.tennisabstract.com/blog/2020/01/02/weighing-options-from-the-backhand-corner/"
+      }
+     ],
+     "followups": [
+      "Why not just hit the backhand?",
+      "What is an inside-in forehand?",
+      "How do opponents punish it?"
+     ]
+    }
+   },
+   {
+    "id": "pro_approach",
+    "title": "Approach to the backhand, then cover the line",
+    "desc": "Where pros hit the approach, and where they stand after it.",
+    "levels": [
+     2
+    ],
+    "lesson": {
+     "text": "An **approach shot** is the ball a player hits while moving forward to the net. Charting of tour matches shows the net rusher wins about **70%** of these points, and where the approach goes matters:\n\n- **To the backhand:** about **62%** of approaches go there.\n- **Down the line** from the forehand side is slightly better than crosscourt. It also lets the approacher follow the ball and **cover the line**.\n- **Down the middle from a corner** does worst, about **51%**, because it opens both sides.\n\nAfter the approach, [[A]] runs in and stops a little to the side the ball went, covering the passing shot down the line and leaving the crosscourt, which is longer and has to dip over the middle of the net.\n\nOn the board, [[B]] tries the down-the-line pass, and [[A]] is already there.",
+     "board": {
+      "title": "Approach down the line, cover it",
+      "a": "baseline",
+      "b": "baseline",
+      "players": [
+       {
+        "id": "A",
+        "x": 7.8,
+        "y": 3.6
+       },
+       {
+        "id": "B",
+        "x": 3.2,
+        "y": 24.2
+       }
+      ],
+      "ball": {
+       "holder": "A"
+      },
+      "view": [
+       -3,
+       27.5
+      ],
+      "focus": [
+       "A"
+      ],
+      "notes": [
+       {
+        "x": 9.6,
+        "y": 13.6,
+        "text": "Cover the line",
+        "step": 2,
+        "until": 2
+       }
+      ],
+      "steps": [
+       {
+        "caption": "A short ball. A approaches down the line to B's backhand corner.",
+        "dur": 2,
+        "moves": [
+         {
+          "id": "B",
+          "path": [
+           [
+            8.6,
+            24.8
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "A",
+          "path": [
+           [
+            7.6,
+            6.6
+           ]
+          ],
+          "kind": "rush",
+          "delay": 0.35
+         }
+        ],
+        "ball": {
+         "to": "B",
+         "at": 0.05
+        }
+       },
+       {
+        "caption": "A follows the ball in and stops slightly toward the line.",
+        "dur": 1.6,
+        "moves": [
+         {
+          "id": "A",
+          "path": [
+           [
+            7,
+            9.4
+           ]
+          ],
+          "kind": "rush"
+         }
+        ]
+       },
+       {
+        "caption": "B goes down the line. A volleys crosscourt into the open court.",
+        "dur": 1.8,
+        "moves": [
+         {
+          "id": "A",
+          "path": [
+           [
+            8.2,
+            9.8
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "B",
+          "path": [
+           [
+            6.6,
+            24.6
+           ]
+          ],
+          "kind": "run",
+          "delay": 0.5
+         }
+        ],
+        "ball": {
+         "to": "A",
+         "at": 0.15
+        }
+       }
+      ]
+     },
+     "sources": [
+      {
+       "name": "Charting analysis: approach shots",
+       "url": "https://tennisabstract.com/blog/2026/10/15/where-should-you-hit-an-approach-shot"
+      }
+     ],
+     "followups": [
+      "What is a passing shot?",
+      "Why not approach crosscourt?",
+      "When should a player come in?"
+     ]
+    }
+   }
+  ],
+  "technique": [
+   {
+    "id": "club_serve",
+    "title": "The serve: continental grip, knees bent, hit up",
+    "desc": "Five checkpoints, and the 'waiter's tray' fault that slows most serves.",
+    "levels": [
+     0
+    ],
+    "lesson": {
+     "text": "Every good serve passes the same checkpoints, and the grip comes first: the **continental grip**, held like a hammer. It lets the racket swing up **edge first** and turn over at the last moment.\n\n- **Toss:** the tossing arm lifts straight up, releasing the ball a little in front.\n- **Trophy position:** elbow up, racket up, **knees bent**. In measured servers the knees bend about 75°; a shallower bend cost a few km/h of racket speed.\n- **Racket drop:** as the legs drive up, the racket falls behind the back.\n- **Contact:** reaching up, swinging **up and out**. The forearm turns over just before contact, so the strings face the ball only at impact.\n- **Landing:** inside the court, racket finishing past the opposite hip.\n\nThe common fault is the **waiter's tray**: the palm and strings face the sky early, like carrying a tray, and the ball gets pushed instead of hit.",
+     "board": {
+      "visual": "body",
+      "title": "The serve, side-on",
+      "backdrop": "floor",
+      "ball": {
+       "x": 0.45,
+       "y": 1.1
+      },
+      "figures": [
+       {
+        "id": "server",
+        "view": "side",
+        "facing": 1,
+        "tool": "racket",
+        "x": 0,
+        "pose": {
+         "torso": 0,
+         "head": 5,
+         "arm1": [
+          170,
+          140
+         ],
+         "arm2": [
+          150,
+          100
+         ],
+         "leg1": [
+          192,
+          182
+         ],
+         "leg2": [
+          160,
+          178
+         ],
+         "tool": 120
+        }
+       }
+      ],
+      "steps": [
+       {
+        "caption": "Toss: the tossing arm lifts straight up as the knees start to bend.",
+        "dur": 1.2,
+        "pose": {
+         "torso": -12,
+         "head": 10,
+         "arm1": [
+          230,
+          200
+         ],
+         "arm2": [
+          15,
+          10
+         ],
+         "leg1": [
+          175,
+          215
+         ],
+         "leg2": [
+          150,
+          198
+         ],
+         "tool": 250
+        },
+        "ball": {
+         "x": 0.5,
+         "y": 3,
+         "at": 0.3
+        }
+       },
+       {
+        "caption": "Trophy position: elbow up, racket up, knees loaded, back arched.",
+        "dur": 0.9,
+        "pose": {
+         "torso": -15,
+         "head": 10,
+         "arm1": [
+          255,
+          350
+         ],
+         "arm2": [
+          12,
+          8
+         ],
+         "leg1": [
+          165,
+          220
+         ],
+         "leg2": [
+          140,
+          205
+         ],
+         "tool": 330
+        }
+       },
+       {
+        "caption": "Racket drop: the legs drive up and the racket falls behind the back.",
+        "dur": 0.4,
+        "pose": {
+         "torso": -6,
+         "head": 15,
+         "arm1": [
+          330,
+          195
+         ],
+         "arm2": [
+          120,
+          150
+         ],
+         "leg1": [
+          185,
+          185
+         ],
+         "leg2": [
+          172,
+          182
+         ],
+         "tool": 185
+        }
+       },
+       {
+        "caption": "Contact: full reach, swinging up and out, ball slightly in front.",
+        "dur": 0.3,
+        "pose": {
+         "torso": 12,
+         "head": 20,
+         "arm1": [
+          20,
+          22
+         ],
+         "arm2": [
+          160,
+          150
+         ],
+         "leg1": [
+          188,
+          182
+         ],
+         "leg2": [
+          178,
+          176
+         ],
+         "tool": 28,
+         "air": true,
+         "y": 1.05,
+         "x": 0.15
+        },
+        "ball": {
+         "x": 0.85,
+         "y": 2.6,
+         "at": 0.8
+        }
+       },
+       {
+        "caption": "Landing: front foot lands inside the court, racket finishes past the hip.",
+        "dur": 0.8,
+        "pose": {
+         "torso": 28,
+         "head": 35,
+         "arm1": [
+          175,
+          215
+         ],
+         "arm2": [
+          140,
+          160
+         ],
+         "leg1": [
+          235,
+          250
+         ],
+         "leg2": [
+          165,
+          185
+         ],
+         "tool": 225,
+         "air": false,
+         "x": 0.55
+        },
+        "ball": {
+         "x": 2.4,
+         "y": 2.2,
+         "at": 0
+        }
+       }
+      ]
+     },
+     "sources": [
+      {
+       "name": "Serve kinematics review (Frontiers, 2024)",
+       "url": "https://frontiersin.org/articles/10.3389/fspor.2024.1451174/full"
+      },
+      {
+       "name": "National: the continental grip",
+       "url": "https://www.usta.com/en/home/improve/tips-and-instruction/national/improve-your-tennis-game--the-continental-grip.html"
+      }
+     ],
+     "followups": [
+      "How do I find the continental grip?",
+      "Why bend the knees so much?",
+      "What's the difference between flat and kick?"
+     ]
+    }
+   },
+   {
+    "id": "split_step",
+    "title": "The split step: a hop timed to the hit",
+    "desc": "Why players hop just as the opponent swings, and how to time it.",
+    "levels": [
+     0,
+     1
+    ],
+    "lesson": {
+     "text": "Watch a player's feet just as the opponent hits: they make a small **hop**, called the **split step**.\n\n- **Ready:** feet a bit wider than the hips, knees soft, weight on the balls of the feet.\n- **Hop:** a small jump timed to the start of the opponent's swing.\n- **Land:** at about the moment of contact, wide with knees bent. By now the direction of the ball is known.\n- **Push off:** the leg away from the ball drives, and the first step goes toward it.\n\nLanding loaded stretches the leg muscles like a spring, so the first step comes faster than from standing still. Timing is everything: a serve at about 130 km/h reaches the returner in under a second, so hop too early and you're flat-footed, too late and you're still in the air.",
+     "board": {
+      "visual": "body",
+      "title": "The split step, front-on",
+      "backdrop": "floor",
+      "figures": [
+       {
+        "id": "player",
+        "view": "front",
+        "tool": "racket",
+        "x": 0,
+        "pose": {
+         "torso": 0,
+         "head": 0,
+         "arm1": [
+          200,
+          245
+         ],
+         "arm2": [
+          160,
+          115
+         ],
+         "leg1": [
+          165,
+          190
+         ],
+         "leg2": [
+          195,
+          170
+         ],
+         "tool": 55
+        }
+       }
+      ],
+      "steps": [
+       {
+        "caption": "Ready: feet a bit wider than the hips, weight on the balls of the feet.",
+        "dur": 1,
+        "pose": {
+         "torso": 0,
+         "arm1": [
+          200,
+          245
+         ],
+         "arm2": [
+          160,
+          115
+         ],
+         "leg1": [
+          162,
+          198
+         ],
+         "leg2": [
+          198,
+          162
+         ],
+         "tool": 55
+        }
+       },
+       {
+        "caption": "Hop: a small jump just as the opponent starts the swing.",
+        "dur": 0.35,
+        "pose": {
+         "air": true,
+         "y": 1.12,
+         "leg1": [
+          172,
+          184
+         ],
+         "leg2": [
+          188,
+          176
+         ]
+        }
+       },
+       {
+        "caption": "Land as they hit: feet wide, knees bent. Now the direction is known.",
+        "dur": 0.3,
+        "pose": {
+         "air": false,
+         "leg1": [
+          148,
+          205
+         ],
+         "leg2": [
+          212,
+          155
+         ]
+        }
+       },
+       {
+        "caption": "Push off: the outside leg drives and the first step goes toward the ball.",
+        "dur": 0.6,
+        "pose": {
+         "torso": 18,
+         "head": 12,
+         "x": 0.35,
+         "arm1": [
+          110,
+          95
+         ],
+         "arm2": [
+          200,
+          215
+         ],
+         "leg1": [
+          125,
+          175
+         ],
+         "leg2": [
+          215,
+          215
+         ],
+         "tool": 75
+        }
+       }
+      ]
+     },
+     "sources": [
+      {
+       "name": "Split-step timing study (J. Human Kinetics)",
+       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5304278"
+      }
+     ],
+     "followups": [
+      "Should you split step at the net too?",
+      "What if you land before the hit?",
+      "Which foot lands first?"
+     ]
+    }
+   },
+   {
+    "id": "club_volley",
+    "title": "The volley: short punch, step in",
+    "desc": "No backswing: catch the ball out front with the continental grip.",
+    "levels": [
+     0
+    ],
+    "lesson": {
+     "text": "At the net there is no time for a swing. The **volley** is a short punch, and most club volleys go wrong because the swing is too big.\n\n- **Grip:** the same **continental grip** as the serve, so forehand and backhand volleys need no change of grip.\n- **Ready:** racket out in front, head up above the wrist.\n- **Turn, not swing:** a small shoulder turn sets the racket beside the body. It barely goes back.\n- **Step and punch:** step forward with the **opposite foot** and meet the ball **in front**, as if catching it. The step gives the power.\n- **Short finish:** the racket stops soon after contact, still in front, ready for the next ball.\n\nThe racket head stays above the wrist through the whole move. Low balls are reached by bending the knees, not by dropping the racket head.",
+     "board": {
+      "visual": "body",
+      "title": "Forehand volley, side-on",
+      "backdrop": "floor",
+      "ball": {
+       "x": 2.6,
+       "y": 1.7
+      },
+      "figures": [
+       {
+        "id": "player",
+        "view": "side",
+        "facing": 1,
+        "tool": "racket",
+        "x": 0,
+        "pose": {
+         "torso": 12,
+         "head": 18,
+         "arm1": [
+          150,
+          60
+         ],
+         "arm2": [
+          150,
+          60
+         ],
+         "leg1": [
+          168,
+          192
+         ],
+         "leg2": [
+          192,
+          168
+         ],
+         "tool": 20
+        }
+       }
+      ],
+      "steps": [
+       {
+        "caption": "Ready: racket out in front, head up, knees soft.",
+        "dur": 0.8,
+        "pose": {
+         "torso": 12,
+         "head": 18,
+         "arm1": [
+          150,
+          60
+         ],
+         "arm2": [
+          150,
+          60
+         ],
+         "leg1": [
+          168,
+          192
+         ],
+         "leg2": [
+          192,
+          168
+         ],
+         "tool": 20
+        }
+       },
+       {
+        "caption": "Small turn: the racket moves beside the body. Almost no backswing.",
+        "dur": 0.5,
+        "pose": {
+         "torso": 8,
+         "arm1": [
+          175,
+          40
+         ],
+         "arm2": [
+          140,
+          80
+         ],
+         "tool": 10
+        },
+        "ball": {
+         "x": 1.8,
+         "y": 1.65,
+         "at": 0.2
+        }
+       },
+       {
+        "caption": "Step and punch: front foot steps in, contact out in front.",
+        "dur": 0.35,
+        "pose": {
+         "torso": 14,
+         "x": 0.25,
+         "arm1": [
+          125,
+          70
+         ],
+         "arm2": [
+          165,
+          150
+         ],
+         "leg1": [
+          190,
+          185
+         ],
+         "leg2": [
+          150,
+          175
+         ],
+         "tool": 45
+        },
+        "ball": {
+         "x": 1.1,
+         "y": 1.6,
+         "at": 0.4
+        }
+       },
+       {
+        "caption": "Short finish: the racket stops in front, head still above the wrist.",
+        "dur": 0.6,
+        "pose": {
+         "arm1": [
+          115,
+          75
+         ],
+         "tool": 40
+        },
+        "ball": {
+         "x": -1.6,
+         "y": 1.6,
+         "at": 0
+        }
+       }
+      ]
+     },
+     "sources": [
+      {
+       "name": "National: the continental grip",
+       "url": "https://www.usta.com/en/home/improve/tips-and-instruction/national/improve-your-tennis-game--the-continental-grip.html"
+      }
+     ],
+     "followups": [
+      "What is a half volley?",
+      "How do you volley a low ball?",
+      "Why the continental grip?"
+     ]
+    }
+   },
+   {
+    "id": "club_forehand",
+    "title": "The forehand: contact in front, low to high",
+    "desc": "Turn, drop the racket below the ball, meet it ahead of the front hip.",
+    "levels": [
+     0
+    ],
+    "lesson": {
+     "text": "A steady forehand comes from two things: meeting the ball **in front** and swinging **from low to high**.\n\n- **Unit turn:** shoulders, hips and racket turn back together. The free hand stays out in front, pointing at the ball.\n- **Racket drop:** the racket head falls **below the ball**. That's what makes the swing go up.\n- **Contact:** ahead of the front hip, with the strings facing straight forward. In measured strokes the face is close to vertical at contact; the spin comes from the upward path, not from tilting the face.\n- **Finish:** high, over the opposite shoulder.\n\nIn measured players an intermediate swing rises about 20° and an advanced one about 30°. A steeper path lifts the ball over the net with more spin, so it drops back into the court instead of flying long.",
+     "board": {
+      "visual": "body",
+      "title": "Forehand basics, side-on",
+      "backdrop": "floor",
+      "ball": {
+       "x": 2.6,
+       "y": 1.4
+      },
+      "figures": [
+       {
+        "id": "player",
+        "view": "side",
+        "facing": 1,
+        "tool": "racket",
+        "x": 0,
+        "pose": {
+         "torso": 10,
+         "head": 15,
+         "arm1": [
+          150,
+          80
+         ],
+         "arm2": [
+          150,
+          80
+         ],
+         "leg1": [
+          165,
+          195
+         ],
+         "leg2": [
+          160,
+          195
+         ],
+         "tool": 50
+        }
+       }
+      ],
+      "steps": [
+       {
+        "caption": "Unit turn: shoulders and racket turn back together; free hand stays out front.",
+        "dur": 1,
+        "pose": {
+         "torso": 3,
+         "head": 20,
+         "arm1": [
+          215,
+          285
+         ],
+         "arm2": [
+          115,
+          95
+         ],
+         "leg1": [
+          195,
+          200
+         ],
+         "leg2": [
+          160,
+          190
+         ],
+         "tool": 275
+        },
+        "ball": {
+         "x": 1.9,
+         "y": 1.6,
+         "at": 0.2
+        }
+       },
+       {
+        "caption": "Racket drop: the head falls below the ball so the swing can go low to high.",
+        "dur": 0.6,
+        "pose": {
+         "torso": 5,
+         "head": 25,
+         "arm1": [
+          205,
+          225
+         ],
+         "arm2": [
+          130,
+          120
+         ],
+         "leg1": [
+          192,
+          195
+         ],
+         "leg2": [
+          160,
+          192
+         ],
+         "tool": 215
+        },
+        "ball": {
+         "x": 1.3,
+         "y": 1.15,
+         "at": 0.1
+        }
+       },
+       {
+        "caption": "Contact: ahead of the front hip, strings facing forward.",
+        "dur": 0.35,
+        "pose": {
+         "torso": 5,
+         "head": 30,
+         "arm1": [
+          140,
+          95
+         ],
+         "arm2": [
+          165,
+          200
+         ],
+         "leg1": [
+          185,
+          190
+         ],
+         "leg2": [
+          165,
+          185
+         ],
+         "tool": 95
+        },
+        "ball": {
+         "x": 1.1,
+         "y": 1.1,
+         "at": 0.3
+        }
+       },
+       {
+        "caption": "Finish high: the racket ends up over the opposite shoulder.",
+        "dur": 0.8,
+        "pose": {
+         "torso": 0,
+         "head": 25,
+         "arm1": [
+          60,
+          330
+         ],
+         "arm2": [
+          170,
+          190
+         ],
+         "leg1": [
+          195,
+          220
+         ],
+         "leg2": [
+          172,
+          182
+         ],
+         "tool": 320
+        },
+        "ball": {
+         "x": 3.2,
+         "y": 2,
+         "at": 0.05
+        }
+       }
+      ]
+     },
+     "sources": [
+      {
+       "name": "Forehand mechanics review (sports science journal, 2013)",
+       "url": "https://jssm.org/jssm-12-225.xml-Fulltext"
+      }
+     ],
+     "followups": [
+      "What grip should a forehand use?",
+      "Why does topspin keep the ball in?",
+      "Open stance or closed stance?"
+     ]
+    }
+   },
+   {
+    "id": "kick_serve",
+    "title": "The kick second serve: brush up, jump high",
+    "desc": "A toss over the head and an upward brush make the ball dip and kick up.",
+    "levels": [
+     1
+    ],
+    "lesson": {
+     "text": "A second serve can't miss, so most college players hit a **kick serve**: lots of topspin and sidespin, which makes the ball dip into the box and **jump up high** after the bounce, out of the returner's strike zone.\n\n- **Toss:** higher **over the head** and less into the court than a first serve.\n- **Trophy:** more arch in the back and a deeper bend to the side.\n- **Contact:** the racket brushes **up** the back of the ball and out toward the side fence, instead of driving through it.\n- **Finish:** the racket swings out to the side; the server lands later and less far into the court.\n\nIn a lab study of high-performance players, the racket moved about as fast as on a flat serve (40 against 43 m/s at contact), but sideways at about **10 m/s** at impact against 1.4 m/s. That sideways brush is the spin. Second serves average about a quarter slower than first serves.",
+     "board": {
+      "visual": "body",
+      "title": "Kick serve, side-on",
+      "backdrop": "floor",
+      "ball": {
+       "x": 0.1,
+       "y": 1.1
+      },
+      "figures": [
+       {
+        "id": "server",
+        "view": "side",
+        "facing": 1,
+        "tool": "racket",
+        "x": 0,
+        "pose": {
+         "torso": 0,
+         "head": 5,
+         "arm1": [
+          170,
+          140
+         ],
+         "arm2": [
+          150,
+          100
+         ],
+         "leg1": [
+          192,
+          182
+         ],
+         "leg2": [
+          160,
+          178
+         ],
+         "tool": 120
+        }
+       }
+      ],
+      "steps": [
+       {
+        "caption": "Toss: higher over the head and less into the court than a first serve.",
+        "dur": 1.2,
+        "pose": {
+         "torso": -12,
+         "head": 10,
+         "arm1": [
+          230,
+          200
+         ],
+         "arm2": [
+          15,
+          10
+         ],
+         "leg1": [
+          175,
+          215
+         ],
+         "leg2": [
+          150,
+          198
+         ],
+         "tool": 250
+        },
+        "ball": {
+         "x": 0.1,
+         "y": 3.1,
+         "at": 0.3
+        }
+       },
+       {
+        "caption": "Trophy: more arch in the back and a deeper side bend.",
+        "dur": 0.9,
+        "pose": {
+         "torso": -24,
+         "head": 5,
+         "arm1": [
+          255,
+          350
+         ],
+         "arm2": [
+          12,
+          8
+         ],
+         "leg1": [
+          165,
+          220
+         ],
+         "leg2": [
+          140,
+          205
+         ],
+         "tool": 330
+        }
+       },
+       {
+        "caption": "Racket drop: the racket falls low behind the back, ready to swing up.",
+        "dur": 0.4,
+        "pose": {
+         "torso": -18,
+         "head": 15,
+         "arm1": [
+          330,
+          195
+         ],
+         "arm2": [
+          120,
+          150
+         ],
+         "leg1": [
+          185,
+          185
+         ],
+         "leg2": [
+          172,
+          182
+         ],
+         "tool": 185
+        }
+       },
+       {
+        "caption": "Contact: above the head, brushing up the back of the ball, not through it.",
+        "dur": 0.3,
+        "pose": {
+         "torso": -2,
+         "head": 20,
+         "arm1": [
+          8,
+          10
+         ],
+         "arm2": [
+          160,
+          150
+         ],
+         "leg1": [
+          188,
+          182
+         ],
+         "leg2": [
+          178,
+          176
+         ],
+         "tool": 15,
+         "air": true,
+         "y": 1.05,
+         "x": 0
+        },
+        "ball": {
+         "x": 0.25,
+         "y": 2.7,
+         "at": 0.8
+        }
+       },
+       {
+        "caption": "Finish: the racket swings out to the side, the body lands later and higher.",
+        "dur": 0.8,
+        "pose": {
+         "torso": 15,
+         "head": 35,
+         "arm1": [
+          175,
+          215
+         ],
+         "arm2": [
+          140,
+          160
+         ],
+         "leg1": [
+          235,
+          250
+         ],
+         "leg2": [
+          165,
+          185
+         ],
+         "tool": 225,
+         "air": false,
+         "x": 0.35
+        },
+        "ball": {
+         "x": 2.4,
+         "y": 2.2,
+         "at": 0
+        }
+       }
+      ]
+     },
+     "sources": [
+      {
+       "name": "Flat vs. kick serve study (sports medicine journal, 2007)",
+       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2658985"
+      },
+      {
+       "name": "Serve speeds at the majors, 2004-2019",
+       "url": "https://revistaseug.ugr.es/index.php/IJRSS/article/download/33238/29315/148309"
+      }
+     ],
+     "followups": [
+      "Why does a kick serve bounce high?",
+      "How do returners handle a kick?",
+      "Is the kick serve hard on the back?"
+     ]
+    }
+   },
+   {
+    "id": "open_stance_forehand",
+    "title": "The open-stance forehand: load the outside leg",
+    "desc": "Facing the net, the hips coil against the shoulders and fire upward.",
+    "levels": [
+     1
+    ],
+    "lesson": {
+     "text": "In an **open stance** the feet stay roughly parallel to the baseline instead of stepping across. It saves a step on wide balls and lets the player recover faster.\n\n- **Load:** the player plants the **outside leg** (the right leg for a right-hander) and sits into it.\n- **Coil:** the hips turn about 90° and the shoulders further, about 110°. That **20-30° difference** stretches the trunk like a spring.\n- **Uncoil:** the legs push up, the hips turn, then the shoulders follow.\n- **Contact and finish:** contact out in front; the shoulders end facing the net and the weight moves onto the other leg.\n\nThe swing climbs steeply, about **40°** upward on a topspin drive, so the ball clears the net high and dips. From the front, watch the body rise out of the load as the racket swings through.",
+     "board": {
+      "visual": "body",
+      "title": "Open stance, front-on",
+      "backdrop": "floor",
+      "ball": {
+       "x": -0.9,
+       "y": 1.6
+      },
+      "figures": [
+       {
+        "id": "player",
+        "view": "front",
+        "tool": "racket",
+        "x": 0,
+        "pose": {
+         "torso": 0,
+         "head": 0,
+         "arm1": [
+          195,
+          160
+         ],
+         "arm2": [
+          165,
+          200
+         ],
+         "leg1": [
+          168,
+          182
+         ],
+         "leg2": [
+          192,
+          178
+         ],
+         "tool": 10
+        }
+       }
+      ],
+      "steps": [
+       {
+        "caption": "Load: the right leg plants wide and sits low; the racket goes back.",
+        "dur": 0.9,
+        "pose": {
+         "torso": -12,
+         "head": -6,
+         "x": -0.1,
+         "arm2": [
+          235,
+          260
+         ],
+         "arm1": [
+          235,
+          255
+         ],
+         "leg2": [
+          208,
+          182
+         ],
+         "leg1": [
+          162,
+          176
+         ],
+         "tool": 255
+        },
+        "ball": {
+         "x": -0.85,
+         "y": 1.3,
+         "at": 0.3
+        }
+       },
+       {
+        "caption": "Coil: hips turned, shoulders turned further. The racket drops below the ball.",
+        "dur": 0.5,
+        "pose": {
+         "torso": -14,
+         "arm2": [
+          215,
+          215
+         ],
+         "arm1": [
+          215,
+          230
+         ],
+         "tool": 205
+        },
+        "ball": {
+         "x": -0.8,
+         "y": 1.05,
+         "at": 0.2
+        }
+       },
+       {
+        "caption": "Uncoil: the legs push up, hips then shoulders turn, contact out in front.",
+        "dur": 0.3,
+        "pose": {
+         "torso": -2,
+         "head": 0,
+         "x": 0,
+         "arm2": [
+          225,
+          200
+         ],
+         "arm1": [
+          160,
+          190
+         ],
+         "leg2": [
+          195,
+          180
+         ],
+         "leg1": [
+          168,
+          180
+         ],
+         "tool": 245
+        },
+        "ball": {
+         "x": -0.88,
+         "y": 0.88,
+         "at": 0.4
+        }
+       },
+       {
+        "caption": "Finish: the weight moves across and the racket ends over the left shoulder.",
+        "dur": 0.8,
+        "pose": {
+         "torso": 8,
+         "head": 4,
+         "x": 0.12,
+         "arm2": [
+          100,
+          20
+         ],
+         "arm1": [
+          190,
+          200
+         ],
+         "leg2": [
+          214,
+          200
+         ],
+         "leg1": [
+          172,
+          184
+         ],
+         "tool": 305
+        },
+        "ball": {
+         "x": -0.6,
+         "y": 1.7,
+         "at": 0
+        }
+       }
+      ]
+     },
+     "sources": [
+      {
+       "name": "Forehand mechanics review (sports science journal, 2013)",
+       "url": "https://jssm.org/jssm-12-225.xml-Fulltext"
+      }
+     ],
+     "followups": [
+      "When is a closed stance better?",
+      "Why does hip-shoulder separation matter?",
+      "What grip goes with an open stance?"
+     ]
+    }
+   },
+   {
+    "id": "swinging_volley",
+    "title": "The swinging volley: a groundstroke in the air",
+    "desc": "From mid-court, a full swing at a floating ball before it bounces.",
+    "levels": [
+     1
+    ],
+    "lesson": {
+     "text": "A **swinging volley** is a full groundstroke hit out of the air. It's the answer to a slow, floating ball when the player is still in mid-court, too far back for a normal punch volley.\n\n- **Move in:** the player sees the floater and runs forward instead of waiting for the bounce.\n- **Backswing:** a normal forehand take-back, with the racket at about **shoulder height**, the height of the ball.\n- **Contact:** out in front, in the air, with a full swing through the ball. Keeping the swing level, not low to high, stops the ball from flying long.\n- **Finish:** across the body, and keep moving forward to the net for the next ball.\n\nThe risk is the timing: without a bounce to judge the ball, it's easy to mistime. Players use it when the floater is slow and high, not when it's fast or dipping.",
+     "board": {
+      "visual": "body",
+      "title": "Swinging volley, side-on",
+      "backdrop": "floor",
+      "ball": {
+       "x": 2.4,
+       "y": 2
+      },
+      "figures": [
+       {
+        "id": "player",
+        "view": "side",
+        "facing": 1,
+        "tool": "racket",
+        "x": -0.6,
+        "pose": {
+         "preset": "run_a",
+         "torso": 10,
+         "arm1": [
+          190,
+          140
+         ],
+         "arm2": [
+          150,
+          90
+         ],
+         "tool": 60
+        }
+       }
+      ],
+      "steps": [
+       {
+        "caption": "Move in: the floater is coming, so run forward to meet it.",
+        "dur": 0.8,
+        "pose": {
+         "preset": "run_b",
+         "torso": 10,
+         "x": -0.2,
+         "arm1": [
+          190,
+          140
+         ],
+         "arm2": [
+          150,
+          90
+         ],
+         "tool": 60
+        },
+        "ball": {
+         "x": 2,
+         "y": 1.9,
+         "at": 0.2
+        }
+       },
+       {
+        "caption": "Backswing at shoulder height, the height of the ball.",
+        "dur": 0.6,
+        "pose": {
+         "preset": "stand",
+         "torso": 2,
+         "head": 15,
+         "x": 0,
+         "arm1": [
+          255,
+          290
+         ],
+         "arm2": [
+          110,
+          90
+         ],
+         "leg1": [
+          190,
+          190
+         ],
+         "leg2": [
+          160,
+          180
+         ],
+         "tool": 280
+        },
+        "ball": {
+         "x": 1.2,
+         "y": 1.6,
+         "at": 0.2
+        }
+       },
+       {
+        "caption": "Contact out in front, in the air, with a level swing.",
+        "dur": 0.3,
+        "pose": {
+         "torso": 6,
+         "arm1": [
+          110,
+          90
+         ],
+         "arm2": [
+          180,
+          200
+         ],
+         "leg1": [
+          180,
+          185
+         ],
+         "leg2": [
+          165,
+          180
+         ],
+         "tool": 85
+        },
+        "ball": {
+         "x": 0.75,
+         "y": 1.5,
+         "at": 0.4
+        }
+       },
+       {
+        "caption": "Finish across the body and keep moving in.",
+        "dur": 0.8,
+        "pose": {
+         "torso": 8,
+         "x": 0.4,
+         "arm1": [
+          40,
+          290
+         ],
+         "arm2": [
+          175,
+          190
+         ],
+         "leg1": [
+          200,
+          210
+         ],
+         "leg2": [
+          165,
+          178
+         ],
+         "tool": 240
+        },
+        "ball": {
+         "x": -1.3,
+         "y": 1.6,
+         "at": 0
+        }
+       }
+      ]
+     },
+     "sources": [
+      {
+       "name": "Forehand mechanics review (sports science journal, 2013)",
+       "url": "https://jssm.org/jssm-12-225.xml-Fulltext"
+      }
+     ],
+     "followups": [
+      "When is a swinging volley the right shot?",
+      "Why keep the swing level?",
+      "What is a drive volley?"
+     ]
+    }
+   },
+   {
+    "id": "pro_serve_legs",
+    "title": "The pro serve: legs first, racket last",
+    "desc": "Deep knee bend, a fast leg drive and a jump into the court.",
+    "levels": [
+     2
+    ],
+    "lesson": {
+     "text": "Pro serves are fast because the motion starts in the **legs** and ends in the racket, each part speeding up the next.\n\n- **Stance:** many pros slide the back foot up next to the front foot during the toss (**pinpoint** stance); others keep the feet apart (**platform**). Both work.\n- **Load:** at the trophy position the knees bend deeply, about **65-75°** in measured servers.\n- **Drive:** the legs straighten **fast**. In one study, the speed of that knee straightening was the strongest single predictor of serve speed.\n- **Release:** the shoulder rotates the arm inward, adding about half of the racket-head speed, and the forward swing to contact takes only about **0.11-0.13 seconds**.\n- **Land:** the server is in the air at contact and lands well inside the baseline.\n\nThe result: the 20 fastest servers at the majors average about **215 km/h** in men's tennis and **185 km/h** in women's.",
+     "board": {
+      "visual": "body",
+      "title": "Leg drive, side-on",
+      "backdrop": "floor",
+      "ball": {
+       "x": 0.45,
+       "y": 1.1
+      },
+      "figures": [
+       {
+        "id": "server",
+        "view": "side",
+        "facing": 1,
+        "tool": "racket",
+        "x": 0,
+        "pose": {
+         "torso": 0,
+         "head": 5,
+         "arm1": [
+          170,
+          140
+         ],
+         "arm2": [
+          150,
+          100
+         ],
+         "leg1": [
+          192,
+          182
+         ],
+         "leg2": [
+          160,
+          178
+         ],
+         "tool": 120
+        }
+       }
+      ],
+      "steps": [
+       {
+        "caption": "Toss: the tossing arm lifts and the weight rocks onto the front foot.",
+        "dur": 1.2,
+        "pose": {
+         "torso": -12,
+         "head": 10,
+         "arm1": [
+          230,
+          200
+         ],
+         "arm2": [
+          15,
+          10
+         ],
+         "leg1": [
+          175,
+          215
+         ],
+         "leg2": [
+          150,
+          198
+         ],
+         "tool": 250
+        },
+        "ball": {
+         "x": 0.5,
+         "y": 3,
+         "at": 0.3
+        }
+       },
+       {
+        "caption": "Trophy: the back foot slides up to the front foot; knees bend about 70°.",
+        "dur": 0.9,
+        "pose": {
+         "torso": -15,
+         "head": 10,
+         "arm1": [
+          255,
+          350
+         ],
+         "arm2": [
+          12,
+          8
+         ],
+         "leg1": [
+          160,
+          222
+         ],
+         "leg2": [
+          150,
+          214
+         ],
+         "tool": 330,
+         "x": 0.15
+        }
+       },
+       {
+        "caption": "Leg drive: the knees straighten fast and launch the body up.",
+        "dur": 0.4,
+        "pose": {
+         "torso": -6,
+         "head": 15,
+         "arm1": [
+          330,
+          195
+         ],
+         "arm2": [
+          120,
+          150
+         ],
+         "leg1": [
+          185,
+          185
+         ],
+         "leg2": [
+          172,
+          182
+         ],
+         "tool": 185
+        }
+       },
+       {
+        "caption": "Contact in the air, well above standing reach.",
+        "dur": 0.3,
+        "pose": {
+         "torso": 12,
+         "head": 20,
+         "arm1": [
+          20,
+          22
+         ],
+         "arm2": [
+          160,
+          150
+         ],
+         "leg1": [
+          188,
+          182
+         ],
+         "leg2": [
+          178,
+          176
+         ],
+         "tool": 28,
+         "air": true,
+         "y": 1.25,
+         "x": 0.3
+        },
+        "ball": {
+         "x": 0.85,
+         "y": 2.6,
+         "at": 0.8
+        }
+       },
+       {
+        "caption": "Landing: front foot lands inside the court, racket finishes past the hip.",
+        "dur": 0.8,
+        "pose": {
+         "torso": 28,
+         "head": 35,
+         "arm1": [
+          175,
+          215
+         ],
+         "arm2": [
+          140,
+          160
+         ],
+         "leg1": [
+          235,
+          250
+         ],
+         "leg2": [
+          165,
+          185
+         ],
+         "tool": 225,
+         "air": false,
+         "x": 0.95
+        },
+        "ball": {
+         "x": 2.4,
+         "y": 2.2,
+         "at": 0
+        }
+       }
+      ]
+     },
+     "sources": [
+      {
+       "name": "Serve kinematics review (Frontiers, 2024)",
+       "url": "https://frontiersin.org/articles/10.3389/fspor.2024.1451174/full"
+      },
+      {
+       "name": "Serve velocity determinants study",
+       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4096092"
+      },
+      {
+       "name": "International State of the Game report",
+       "url": "https://m.itftennis.com/media/2239/2018-itf-state-of-the-game-report.pdf"
+      }
+     ],
+     "followups": [
+      "Pinpoint or platform: which is faster?",
+      "Why do servers land inside the court?",
+      "How fast is the fastest serve?"
+     ]
+    }
+   },
+   {
+    "id": "pro_return",
+    "title": "Returning a 200 km/h serve: turn and block",
+    "desc": "Half a second to react, so the backswing all but disappears.",
+    "levels": [
+     2
+    ],
+    "lesson": {
+     "text": "A serve at **200 km/h** gives the returner about **half a second** to see it, move and hit. There's no time for a full swing.\n\n- **Split step in the air** as the server hits: pros land about **0.3 seconds** after the server's contact, just as they know which way the ball is going.\n- **Shoulder turn, not a backswing:** the turn of the body takes the racket back. The arm barely moves.\n- **Block in front:** a short, firm swing meets the ball out front and uses the serve's own pace.\n- **Recover:** a short finish, then back to position for the next ball.\n\nThe aim of the return is just to get the ball back deep. When a serve still travels faster than about **110 km/h** after the bounce, it is returned less than half the time.",
+     "board": {
+      "visual": "body",
+      "title": "The return, side-on",
+      "backdrop": "floor",
+      "ball": {
+       "x": 3,
+       "y": 1.5
+      },
+      "figures": [
+       {
+        "id": "player",
+        "view": "side",
+        "facing": 1,
+        "tool": "racket",
+        "x": 0,
+        "pose": {
+         "torso": 18,
+         "head": 22,
+         "arm1": [
+          150,
+          60
+         ],
+         "arm2": [
+          150,
+          60
+         ],
+         "leg1": [
+          165,
+          200
+         ],
+         "leg2": [
+          195,
+          170
+         ],
+         "tool": 20
+        }
+       }
+      ],
+      "steps": [
+       {
+        "caption": "Split step: in the air as the server hits.",
+        "dur": 0.4,
+        "pose": {
+         "air": true,
+         "y": 1.02,
+         "torso": 16,
+         "leg1": [
+          172,
+          190
+         ],
+         "leg2": [
+          188,
+          176
+         ]
+        }
+       },
+       {
+        "caption": "Land and turn the shoulders. The arm stays close; no big backswing.",
+        "dur": 0.25,
+        "pose": {
+         "air": false,
+         "torso": 10,
+         "arm1": [
+          210,
+          260
+         ],
+         "arm2": [
+          140,
+          110
+         ],
+         "leg1": [
+          160,
+          200
+         ],
+         "leg2": [
+          200,
+          165
+         ],
+         "tool": 300
+        },
+        "ball": {
+         "x": 1.5,
+         "y": 1.2,
+         "at": 0.1
+        }
+       },
+       {
+        "caption": "Block: a short, firm swing meets the ball out in front.",
+        "dur": 0.2,
+        "pose": {
+         "torso": 12,
+         "arm1": [
+          140,
+          95
+         ],
+         "arm2": [
+          170,
+          170
+         ],
+         "leg1": [
+          180,
+          190
+         ],
+         "leg2": [
+          160,
+          180
+         ],
+         "tool": 80
+        },
+        "ball": {
+         "x": 0.95,
+         "y": 1.15,
+         "at": 0.3
+        }
+       },
+       {
+        "caption": "Short finish, then recover for the next ball.",
+        "dur": 0.6,
+        "pose": {
+         "torso": 10,
+         "arm1": [
+          80,
+          60
+         ],
+         "arm2": [
+          175,
+          180
+         ],
+         "tool": 40
+        },
+        "ball": {
+         "x": 3.2,
+         "y": 1.6,
+         "at": 0
+        }
+       }
+      ]
+     },
+     "sources": [
+      {
+       "name": "Split-step timing study (J. Human Kinetics)",
+       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5304278"
+      },
+      {
+       "name": "International State of the Game report",
+       "url": "https://m.itftennis.com/media/2239/2018-itf-state-of-the-game-report.pdf"
+      }
+     ],
+     "followups": [
+      "Why do some returners stand so far back?",
+      "How do returners read the serve?",
+      "What is a chip return?"
+     ]
+    }
+   },
+   {
+    "id": "pro_forehand",
+    "title": "The pro forehand: drop, rotate, wiper finish",
+    "desc": "Heavy topspin from a low-to-high swing that turns over at the end.",
+    "levels": [
+     2
+    ],
+    "lesson": {
+     "text": "The pro forehand is built for **heavy topspin**: the racket swings from well below the ball to above it, so the ball clears the net high and dips back into the court.\n\n- **Unit turn:** shoulders, hips and racket turn back together. The free hand stays out in front to track the ball.\n- **Racket drop:** the racket head falls below the height of the ball.\n- **Contact:** out in front of the front hip, legs pushing up, body rotating forward. The racket is moving at about **33 m/s** at contact.\n- **Windshield-wiper finish:** the forearm turns over so the racket wipes across the ball and finishes over the far shoulder, or low around the side for even more spin.\n\nWatch the loop: low to high is what lets a ball hit that hard still land in.",
+     "board": {
+      "visual": "body",
+      "title": "Forehand, side-on",
+      "backdrop": "floor",
+      "ball": {
+       "x": 2.6,
+       "y": 1.4
+      },
+      "figures": [
+       {
+        "id": "player",
+        "view": "side",
+        "facing": 1,
+        "tool": "racket",
+        "x": 0,
+        "pose": {
+         "torso": 10,
+         "head": 15,
+         "arm1": [
+          150,
+          80
+         ],
+         "arm2": [
+          150,
+          80
+         ],
+         "leg1": [
+          165,
+          195
+         ],
+         "leg2": [
+          160,
+          195
+         ],
+         "tool": 50
+        }
+       }
+      ],
+      "steps": [
+       {
+        "caption": "Unit turn: shoulders and racket turn back together; free hand stays out front.",
+        "dur": 1,
+        "pose": {
+         "torso": 3,
+         "head": 20,
+         "arm1": [
+          215,
+          285
+         ],
+         "arm2": [
+          115,
+          95
+         ],
+         "leg1": [
+          195,
+          200
+         ],
+         "leg2": [
+          160,
+          190
+         ],
+         "tool": 275
+        },
+        "ball": {
+         "x": 1.9,
+         "y": 1.6,
+         "at": 0.2
+        }
+       },
+       {
+        "caption": "Racket drop: the head falls below the ball so the swing can go low to high.",
+        "dur": 0.6,
+        "pose": {
+         "torso": 5,
+         "head": 25,
+         "arm1": [
+          205,
+          225
+         ],
+         "arm2": [
+          130,
+          120
+         ],
+         "leg1": [
+          192,
+          195
+         ],
+         "leg2": [
+          160,
+          192
+         ],
+         "tool": 215
+        },
+        "ball": {
+         "x": 1.3,
+         "y": 1.15,
+         "at": 0.1
+        }
+       },
+       {
+        "caption": "Contact: out in front of the front hip, racket face square, legs pushing up.",
+        "dur": 0.35,
+        "pose": {
+         "torso": 5,
+         "head": 30,
+         "arm1": [
+          140,
+          95
+         ],
+         "arm2": [
+          165,
+          200
+         ],
+         "leg1": [
+          185,
+          190
+         ],
+         "leg2": [
+          165,
+          185
+         ],
+         "tool": 95
+        },
+        "ball": {
+         "x": 1.1,
+         "y": 1.1,
+         "at": 0.3
+        }
+       },
+       {
+        "caption": "Wiper finish: the forearm turns over and the racket ends over the far shoulder.",
+        "dur": 0.8,
+        "pose": {
+         "torso": 0,
+         "head": 25,
+         "arm1": [
+          35,
+          280
+         ],
+         "arm2": [
+          170,
+          190
+         ],
+         "leg1": [
+          195,
+          225
+         ],
+         "leg2": [
+          172,
+          182
+         ],
+         "tool": 220
+        },
+        "ball": {
+         "x": 3.2,
+         "y": 2,
+         "at": 0.05
+        }
+       }
+      ]
+     },
+     "sources": [
+      {
+       "name": "Forehand mechanics review (sports science journal, 2013)",
+       "url": "https://jssm.org/jssm-12-225.xml-Fulltext"
+      }
+     ],
+     "followups": [
+      "What grip do most pros use?",
+      "Why does topspin make the ball dip?",
+      "Open stance or closed stance?"
+     ]
+    }
+   },
+   {
+    "id": "backhand_tech",
+    "title": "Two-handed vs. one-handed backhand",
+    "desc": "Why the two-hander dominates, and what the one-hander does better.",
+    "levels": [
+     2
+    ],
+    "lesson": {
+     "text": "Both backhands start the same way: a big **shoulder turn**, so the back faces the net a little, and the racket goes back early. The differences show up at contact.\n\n- **Two-handed** ([[two_hander]]): the second hand adds power and control. Contact is closer to the body, beside the front hip, so it handles **fast and high balls** well and is easier to use on the return.\n- **One-handed** ([[one_hander]]): contact is further out in front, and the finish spreads both arms wide like wings. It has more reach and a natural slice, but **high balls** above the shoulder are hard to handle with one arm.\n\nThat's why most players on the tours now hit two-handers, and why opponents aim high, heavy topspin at the one-handers that remain.",
+     "board": {
+      "visual": "body",
+      "title": "Two hands vs. one",
+      "backdrop": "floor",
+      "figures": [
+       {
+        "id": "two_hander",
+        "label": "Two hands",
+        "view": "side",
+        "facing": 1,
+        "tool": "racket",
+        "x": 0,
+        "pose": {
+         "torso": 10,
+         "head": 15,
+         "arm1": [
+          150,
+          80
+         ],
+         "arm2": [
+          150,
+          80
+         ],
+         "leg1": [
+          165,
+          195
+         ],
+         "leg2": [
+          160,
+          195
+         ],
+         "tool": 50
+        }
+       },
+       {
+        "id": "one_hander",
+        "label": "One hand",
+        "view": "side",
+        "facing": 1,
+        "tool": "racket",
+        "x": 2.2,
+        "pose": {
+         "torso": 10,
+         "head": 15,
+         "arm1": [
+          150,
+          80
+         ],
+         "arm2": [
+          150,
+          80
+         ],
+         "leg1": [
+          165,
+          195
+         ],
+         "leg2": [
+          160,
+          195
+         ],
+         "tool": 50
+        }
+       }
+      ],
+      "steps": [
+       {
+        "caption": "Turn: both turn their shoulders sideways; the racket goes back early.",
+        "dur": 1,
+        "poses": {
+         "two_hander": {
+          "torso": 0,
+          "head": 25,
+          "arm1": [
+           205,
+           275
+          ],
+          "arm2": [
+           205,
+           275
+          ],
+          "leg1": [
+           195,
+           200
+          ],
+          "leg2": [
+           160,
+           190
+          ],
+          "tool": 270
+         },
+         "one_hander": {
+          "torso": -5,
+          "head": 25,
+          "arm1": [
+           210,
+           290
+          ],
+          "arm2": [
+           215,
+           300
+          ],
+          "leg1": [
+           195,
+           200
+          ],
+          "leg2": [
+           160,
+           190
+          ],
+          "tool": 260
+         }
+        }
+       },
+       {
+        "caption": "Drop: racket head falls below the ball. The one-hander turns further.",
+        "dur": 0.6,
+        "poses": {
+         "two_hander": {
+          "arm1": [
+           200,
+           230
+          ],
+          "arm2": [
+           200,
+           230
+          ],
+          "tool": 215
+         },
+         "one_hander": {
+          "arm1": [
+           215,
+           215
+          ],
+          "arm2": [
+           230,
+           260
+          ],
+          "tool": 205
+         }
+        }
+       },
+       {
+        "caption": "Contact: the two-hander hits beside the front hip; the one-hander further out front.",
+        "dur": 0.35,
+        "poses": {
+         "two_hander": {
+          "torso": 3,
+          "arm1": [
+           150,
+           105
+          ],
+          "arm2": [
+           150,
+           105
+          ],
+          "leg1": [
+           185,
+           190
+          ],
+          "leg2": [
+           165,
+           185
+          ],
+          "tool": 92
+         },
+         "one_hander": {
+          "torso": 0,
+          "arm1": [
+           120,
+           100
+          ],
+          "arm2": [
+           230,
+           255
+          ],
+          "leg1": [
+           185,
+           190
+          ],
+          "leg2": [
+           160,
+           185
+          ],
+          "tool": 95
+         }
+        }
+       },
+       {
+        "caption": "Finish: two hands over the shoulder; the one-hander spreads both arms wide.",
+        "dur": 0.8,
+        "poses": {
+         "two_hander": {
+          "torso": 0,
+          "arm1": [
+           40,
+           300
+          ],
+          "arm2": [
+           40,
+           300
+          ],
+          "leg1": [
+           195,
+           220
+          ],
+          "leg2": [
+           172,
+           182
+          ],
+          "tool": 230
+         },
+         "one_hander": {
+          "torso": -5,
+          "arm1": [
+           45,
+           40
+          ],
+          "arm2": [
+           240,
+           235
+          ],
+          "leg1": [
+           192,
+           215
+          ],
+          "leg2": [
+           170,
+           182
+          ],
+          "tool": 40
+         }
+        }
+       }
+      ]
+     },
+     "sources": [],
+     "followups": [
+      "Why do opponents hit high to one-handers?",
+      "What is a slice backhand?",
+      "Which backhand is better on the return?"
+     ]
+    }
+   }
+  ],
+  "rules": [
+   {
+    "id": "club_line_calls",
+    "title": "Your side, your call: who calls the serve",
+    "desc": "In club doubles each player watches different lines on the serve.",
+    "levels": [
+     0
+    ],
+    "lesson": {
+     "text": "With no umpire, each team calls the balls landing on **its own side** of the net. On the serve, The Code splits the lines between the two receivers:\n\n- The **receiver's partner** [[B2]] calls the **service line**, the line at the back of the box. They're standing level with it.\n- The **receiver** [[B]] calls the **sideline** and the **center service line**.\n- The **serving team** may not call its own first serve a fault; that's the receivers' call.\n\nTwo rules decide close ones. If you are **not sure** a ball was out, it was in. And if one partner calls a ball out and the other saw it good, the ball is **good**. Calls are made right away, loudly enough for the opponents to hear.",
+     "board": {
+      "title": "Who watches which line",
+      "a": "doubles_serve",
+      "b": "doubles_return",
+      "ball": {
+       "holder": "A"
+      },
+      "view": [
+       -3,
+       27
+      ],
+      "focus": [
+       "B2"
+      ],
+      "zones": [
+       {
+        "shape": "rect",
+        "x": 3.43,
+        "y": 18.29,
+        "w": 4.12,
+        "h": 0.6,
+        "label": "B2: service line",
+        "team": "b",
+        "until": 2
+       },
+       {
+        "shape": "rect",
+        "x": 1.37,
+        "y": 15.09,
+        "w": 0.6,
+        "h": 6.4,
+        "label": "B: sideline",
+        "team": "b",
+        "step": 3
+       },
+       {
+        "shape": "rect",
+        "x": 5.49,
+        "y": 15.09,
+        "w": 0.6,
+        "h": 6.4,
+        "label": "B: center line",
+        "team": "b",
+        "step": 3
+       }
+      ],
+      "steps": [
+       {
+        "caption": "A's serve lands right on the service line. B2 is level with it.",
+        "dur": 1.8,
+        "moves": [
+         {
+          "id": "B",
+          "path": [
+           [
+            2.4,
+            24
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "ball": {
+         "x": 3.2,
+         "y": 18.25,
+         "at": 0.1
+        }
+       },
+       {
+        "caption": "B2 isn't sure it was long, so it's good. B plays it.",
+        "dur": 1.8,
+        "moves": [
+         {
+          "id": "B",
+          "path": [
+           [
+            2.8,
+            22.4
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "ball": {
+         "to": "A",
+         "at": 0.3
+        }
+       },
+       {
+        "caption": "Next serve lands by the sideline: that one is B's call.",
+        "dur": 1.8,
+        "moves": [
+         {
+          "id": "B",
+          "path": [
+           [
+            1.6,
+            23.8
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "ball": {
+         "x": 1.45,
+         "y": 16,
+         "at": 0.15
+        }
+       }
+      ]
+     },
+     "sources": [
+      {
+       "name": "National Friend at Court 2026 (The Code)",
+       "url": "https://www.usta.com/content/dam/usta/2026-pdfs/2026-friend-at-court.pdf"
+      }
+     ],
+     "followups": [
+      "What if partners disagree on a call?",
+      "Can I ask the opponent about a call?",
+      "Who calls a ball on the baseline?"
+     ]
+    }
+   },
+   {
+    "id": "club_foot_fault",
+    "title": "Foot faults: where the server may stand",
+    "desc": "Behind the baseline, between the center mark and the sideline.",
+    "levels": [
+     0
+    ],
+    "lesson": {
+     "text": "The server must stand **behind the baseline**, between the imaginary extension of the **center mark** and of the **sideline**, and keep both feet there until the racket hits the ball.\n\nIt's a **foot fault** if, before contact, either foot touches:\n- the **baseline** or the court inside it,\n- the area past the **sideline** extension, or\n- the extension of the **center mark**.\n\nIn **singles** the server uses the singles sideline. Since 2026, in **doubles** the server may also stand behind the alley, out to the doubles sideline.\n\nIn club play without an official, the receiving team may call a foot fault only when it's **clear**, and only after warning the server and trying to find an official. So most club foot faults go uncalled.",
+     "board": {
+      "title": "Where the server's feet can be",
+      "a": "serve_deuce",
+      "b": "return_deuce",
+      "ball": {
+       "holder": "A"
+      },
+      "view": [
+       -4.5,
+       26
+      ],
+      "focus": [
+       "A"
+      ],
+      "zones": [
+       {
+        "shape": "rect",
+        "x": 8.23,
+        "y": -1.6,
+        "w": 5.48,
+        "h": 3,
+        "label": "Doubles server",
+        "team": "a",
+        "until": 1
+       },
+       {
+        "shape": "rect",
+        "x": 7.54,
+        "y": -1.6,
+        "w": 4.1,
+        "h": 3,
+        "label": "Singles server",
+        "team": "a",
+        "step": 2
+       }
+      ],
+      "notes": [
+       {
+        "x": 5.49,
+        "y": -3.6,
+        "text": "Center mark",
+        "until": 1
+       }
+      ],
+      "steps": [
+       {
+        "caption": "Doubles: anywhere behind the baseline from the center mark to the doubles sideline.",
+        "dur": 2,
+        "moves": [
+         {
+          "id": "A",
+          "path": [
+           [
+            9.6,
+            -0.5
+           ]
+          ],
+          "kind": "motion"
+         }
+        ]
+       },
+       {
+        "caption": "Singles: only out to the singles sideline.",
+        "dur": 2,
+        "moves": [
+         {
+          "id": "A",
+          "path": [
+           [
+            6.6,
+            -0.5
+           ]
+          ],
+          "kind": "motion"
+         }
+        ]
+       },
+       {
+        "caption": "The front foot touches the baseline before contact: foot fault.",
+        "dur": 1.8,
+        "moves": [
+         {
+          "id": "A",
+          "path": [
+           [
+            6.6,
+            -0.05
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "B",
+          "path": [
+           [
+            2.6,
+            24
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "ball": {
+         "to": "B",
+         "at": 0.3
+        }
+       }
+      ]
+     },
+     "sources": [
+      {
+       "name": "International Rules of Tennis 2026",
+       "url": "https://www.world.tennis/media/7221/2026-rules-of-tennis-english.pdf"
+      },
+      {
+       "name": "International 2026 amendments to the Rules of Tennis",
+       "url": "https://www.world.tennis/media/7224/2026-amendments-to-the-rules-of-tennis-and-beach-tennis.pdf"
+      },
+      {
+       "name": "National Friend at Court 2026 (The Code)",
+       "url": "https://www.usta.com/content/dam/usta/2026-pdfs/2026-friend-at-court.pdf"
+      }
+     ],
+     "followups": [
+      "Can the server jump over the line?",
+      "Who calls foot faults at club level?",
+      "Is a foot fault a whole point?"
+     ]
+    }
+   },
+   {
+    "id": "club_hit_by_ball",
+    "title": "Hit by the ball before it lands: your point",
+    "desc": "Even standing outside the court, a ball that touches you costs the point.",
+    "levels": [
+     0
+    ],
+    "lesson": {
+     "text": "A ball that touches a player **before it bounces** ends the point against that player, **wherever** they're standing. It doesn't matter that the ball was clearly going out.\n\nThis catches club players all the time:\n- A deep ball is flying long. The player behind the baseline **catches it** or lets it hit them before it lands. The point goes to the **hitter**.\n- At the net, a ball hits the player's body or clothes before bouncing. Again, the point goes to the hitter.\n\nThe fix is simple: **get out of the way** and let a ball that's going out land first. Then call it out.\n\nOn the board, [[B]] stands behind the baseline as [[A]]'s ball sails long. [[B]] catches it in the air, and the point goes to [[A]].",
+     "board": {
+      "title": "Caught it before it landed",
+      "a": "baseline",
+      "b": "baseline",
+      "ball": {
+       "holder": "A"
+      },
+      "view": [
+       -3,
+       29.3
+      ],
+      "focus": [
+       "B"
+      ],
+      "notes": [
+       {
+        "x": 8.2,
+        "y": 27.6,
+        "text": "Point to A",
+        "step": 2
+       }
+      ],
+      "steps": [
+       {
+        "caption": "A's ball is flying long, well past B's baseline.",
+        "dur": 1.8,
+        "moves": [
+         {
+          "id": "B",
+          "path": [
+           [
+            5.2,
+            25.6
+           ]
+          ],
+          "kind": "drop"
+         }
+        ],
+        "ball": {
+         "x": 5.4,
+         "y": 22.6,
+         "at": 0.1
+        }
+       },
+       {
+        "caption": "B catches it in the air, before it bounces. Point to A, not B.",
+        "dur": 1.6,
+        "moves": [
+         {
+          "id": "B",
+          "path": [
+           [
+            5.4,
+            25.8
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "ball": {
+         "to": "B",
+         "at": 0
+        }
+       }
+      ]
+     },
+     "sources": [
+      {
+       "name": "International Rules of Tennis 2026",
+       "url": "https://www.world.tennis/media/7221/2026-rules-of-tennis-english.pdf"
+      }
+     ],
+     "followups": [
+      "What if the ball hits my racket while out?",
+      "Does this apply at the net too?",
+      "Who calls it in a club match?"
+     ]
+    }
+   },
+   {
+    "id": "club_talking",
+    "title": "Talking during the point: when it's allowed",
+    "desc": "Partners can call 'mine' as the ball comes to them, not as it leaves.",
+    "levels": [
+     0
+    ],
+    "lesson": {
+     "text": "Doubles partners talk all point long, and The Code draws the line by **which way the ball is going**:\n\n- **Ball coming toward your team:** partners may talk freely: \"mine\", \"yours\", \"switch\".\n- **Ball heading to the opponents:** no talking. A shout as the opponent is about to hit can be a **hindrance**, and a deliberate one costs the point.\n\nMoving is different from talking. The net player may **move or fake** at any time, even during the server's toss. Waving the arms or stamping to distract the hitter is a hindrance.\n\nOn the board, [[A]] and [[A2]] call the ball as it comes to them, then stay quiet while [[A2]]'s volley travels to [[B2]].",
+     "board": {
+      "title": "Talk in, quiet out",
+      "a": "doubles_serve",
+      "b": "doubles_return",
+      "players": [
+       {
+        "id": "A",
+        "x": 7,
+        "y": 1
+       }
+      ],
+      "ball": {
+       "holder": "B"
+      },
+      "view": [
+       -3,
+       27
+      ],
+      "focus": [
+       "A2"
+      ],
+      "notes": [
+       {
+        "x": 2,
+        "y": 5,
+        "text": "\"Mine!\"",
+        "step": 1,
+        "until": 1
+       },
+       {
+        "x": 2,
+        "y": 5,
+        "text": "Quiet",
+        "step": 2
+       }
+      ],
+      "steps": [
+       {
+        "caption": "B's ball is coming to A's team. A2 calls \"Mine!\": allowed.",
+        "dur": 1.8,
+        "moves": [
+         {
+          "id": "A2",
+          "path": [
+           [
+            4.6,
+            9.4
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "ball": {
+         "to": "A2",
+         "at": 0.15
+        }
+       },
+       {
+        "caption": "A2 volleys to B2. Now the ball is going away: no calls, no shouts.",
+        "dur": 1.8,
+        "moves": [
+         {
+          "id": "B2",
+          "path": [
+           [
+            7,
+            17
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "ball": {
+         "to": "B2",
+         "at": 0.1
+        }
+       }
+      ]
+     },
+     "sources": [
+      {
+       "name": "National Friend at Court 2026 (The Code)",
+       "url": "https://www.usta.com/content/dam/usta/2026-pdfs/2026-friend-at-court.pdf"
+      }
+     ],
+     "followups": [
+      "Can the net player fake during the toss?",
+      "What counts as a hindrance?",
+      "Can I call 'out' while my partner hits?"
+     ]
+    }
+   },
+   {
+    "id": "college_no_lets",
+    "title": "No lets: a serve off the net cord is live",
+    "desc": "If the serve clips the net and lands in the box, the point is on.",
+    "levels": [
+     1
+    ],
+    "lesson": {
+     "text": "In college tennis a serve that **clips the net** and lands in the correct box is **in play**. There's no \"let\" and no second try: the receiver has to play it.\n\nThat changes the point in two ways:\n- The receiver can't relax when the serve hits the tape. A net-cord serve usually drops **short**, so [[B]] has to sprint forward.\n- The server watches for the short, awkward reply that follows.\n\nA serve that clips the net and lands **outside** the box is simply a fault, like any other miss.\n\nOn the board, [[A]]'s serve catches the tape and dribbles over. [[B]] races in, scoops it back, and [[A]] has to come forward for the reply.",
+     "board": {
+      "title": "Net-cord serve: still live",
+      "a": "serve_deuce",
+      "b": "return_deuce",
+      "ball": {
+       "holder": "A"
+      },
+      "view": [
+       -3,
+       27
+      ],
+      "focus": [
+       "B"
+      ],
+      "notes": [
+       {
+        "x": 8.6,
+        "y": 13.2,
+        "text": "Live!",
+        "step": 1,
+        "until": 1
+       }
+      ],
+      "steps": [
+       {
+        "caption": "A's serve clips the top of the net and dribbles over into the box.",
+        "dur": 1.6,
+        "moves": [
+         {
+          "id": "B",
+          "path": [
+           [
+            2.4,
+            24
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "ball": {
+         "x": 3.8,
+         "y": 12.2,
+         "at": 0.15
+        }
+       },
+       {
+        "caption": "No let: the serve is in play, so B sprints in to reach it.",
+        "dur": 2.2,
+        "moves": [
+         {
+          "id": "B",
+          "path": [
+           [
+            3,
+            19.6
+           ],
+           [
+            3.4,
+            16
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "ball": {
+         "x": 3.6,
+         "y": 14.4,
+         "at": 0.1
+        }
+       },
+       {
+        "caption": "B scoops it back crosscourt; A has to come forward for it.",
+        "dur": 2,
+        "moves": [
+         {
+          "id": "A",
+          "path": [
+           [
+            6.4,
+            1.8
+           ],
+           [
+            7.4,
+            4.8
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "ball": {
+         "to": "A",
+         "at": 0.2
+        }
+       }
+      ]
+     },
+     "sources": [
+      {
+       "name": "College Rulebook 2026-27",
+       "url": "https://drive.google.com/file/d/1uu98kRk5RkTxHpnPJrh1-06iwmAlGI9w/view"
+      }
+     ],
+     "followups": [
+      "Why did college drop the let?",
+      "What if the net cord serve lands long?",
+      "Does this apply to the doubles point?"
+     ]
+    }
+   },
+   {
+    "id": "college_partner_box",
+    "title": "Receiver's partner stays out of the box",
+    "desc": "The returner's partner may not stand inside the receiver's service box.",
+    "levels": [
+     1
+    ],
+    "lesson": {
+     "text": "In college doubles the **receiver's partner** may stand almost anywhere on their side, but **not inside the receiver's service box** before or during the serve. The box belongs to the serve.\n\nSo [[B2]] lines up just outside it: usually beside the center service line, level with the service line. From there [[B2]] can move the moment the serve is hit: forward to poach, or back to defend.\n\nCreeping into the box early to get a head start on a poach breaks the rule. The first time brings a warning; after that it can cost a point.\n\nOn the board, [[B2]] starts just outside [[B]]'s box, and only steps across the center line once the serve has landed.",
+     "board": {
+      "title": "Stay out until the serve",
+      "a": "doubles_serve",
+      "b": "doubles_return",
+      "players": [
+       {
+        "id": "B2",
+        "x": 6.4,
+        "y": 18.6
+       }
+      ],
+      "ball": {
+       "holder": "A"
+      },
+      "view": [
+       -3,
+       27
+      ],
+      "focus": [
+       "B2"
+      ],
+      "zones": [
+       {
+        "shape": "rect",
+        "x": 3.43,
+        "y": 15.09,
+        "w": 4.12,
+        "h": 6.4,
+        "label": "Receiver's box",
+        "team": "b",
+        "until": 1
+       }
+      ],
+      "steps": [
+       {
+        "caption": "B2 waits just outside B's box, beside the center line.",
+        "dur": 1.8,
+        "moves": [
+         {
+          "id": "B",
+          "path": [
+           [
+            2.4,
+            24
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "ball": {
+         "to": "B",
+         "at": 0.15
+        }
+       },
+       {
+        "caption": "The serve has landed. Now B2 may cross into the box to poach.",
+        "dur": 1.8,
+        "moves": [
+         {
+          "id": "B2",
+          "path": [
+           [
+            4.6,
+            15.4
+           ]
+          ],
+          "kind": "cut"
+         }
+        ],
+        "ball": {
+         "to": "A",
+         "at": 0.25
+        }
+       }
+      ]
+     },
+     "sources": [
+      {
+       "name": "College Rulebook 2026-27",
+       "url": "https://drive.google.com/file/d/1uu98kRk5RkTxHpnPJrh1-06iwmAlGI9w/view"
+      }
+     ],
+     "followups": [
+      "Where should the returner's partner stand?",
+      "Can the server's partner stand anywhere?",
+      "What is a poach?"
+     ]
+    }
+   },
+   {
+    "id": "college_officials_coaches",
+    "title": "Coaches on court between points, off during them",
+    "desc": "Where college coaches and the roving official can stand during play.",
+    "levels": [
+     1
+    ],
+    "lesson": {
+     "text": "College tennis lets coaches **coach between points**, and the rules are about **where** they stand.\n\n- **Between points:** a coach may walk anywhere on their team's end, even **inside the court lines**, to talk to the players, as long as play isn't delayed.\n- **During a point:** the coach has to be off to the side: at the **bench**, by the **net post**, or on their own side **between the net post and the service line**.\n- A coach who calls \"out\", \"let\" or \"foot fault\" costs their player the point.\n\nA **roving official** watches several courts at once from beside the net post, rather than one umpire per court.\n\nOn the board, coach [[C]] talks to [[A]] between points, then steps off to the side before the serve.",
+     "board": {
+      "title": "Coach on, coach off",
+      "a": "serve_deuce",
+      "b": "return_deuce",
+      "players": [
+       {
+        "id": "C",
+        "label": "C",
+        "team": "ref",
+        "x": 7.6,
+        "y": 1.6
+       },
+       {
+        "id": "R",
+        "label": "R",
+        "team": "ref",
+        "x": -1.4,
+        "y": 11.89
+       }
+      ],
+      "ball": {
+       "holder": "A"
+      },
+      "view": [
+       -3,
+       27
+      ],
+      "focus": [
+       "C"
+      ],
+      "zones": [
+       {
+        "shape": "rect",
+        "x": 12.2,
+        "y": 8.7,
+        "w": 2.2,
+        "h": 6.4,
+        "label": "Coach in play",
+        "team": "a",
+        "step": 2
+       }
+      ],
+      "steps": [
+       {
+        "caption": "Between points: the coach walks onto the court to talk to A.",
+        "dur": 1.8,
+        "moves": [
+         {
+          "id": "C",
+          "path": [
+           [
+            7.2,
+            0.6
+           ]
+          ],
+          "kind": "run"
+         }
+        ]
+       },
+       {
+        "caption": "Before the serve the coach steps off, between the net post and service line.",
+        "dur": 2.2,
+        "moves": [
+         {
+          "id": "C",
+          "path": [
+           [
+            11.4,
+            4
+           ],
+           [
+            12.2,
+            8.6
+           ]
+          ],
+          "kind": "run"
+         }
+        ]
+       },
+       {
+        "caption": "The point is played. The roving official watches from the net post.",
+        "dur": 2,
+        "moves": [
+         {
+          "id": "B",
+          "path": [
+           [
+            2.4,
+            24
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "ball": {
+         "to": "B",
+         "at": 0.1
+        }
+       }
+      ]
+     },
+     "sources": [
+      {
+       "name": "College Rulebook 2026-27",
+       "url": "https://drive.google.com/file/d/1uu98kRk5RkTxHpnPJrh1-06iwmAlGI9w/view"
+      }
+     ],
+     "followups": [
+      "Can coaches talk during a point?",
+      "Who calls the lines in college?",
+      "What does the roving official do?"
+     ]
+    }
+   },
+   {
+    "id": "college_line_calls",
+    "title": "Players call the lines; officials overrule 'out'",
+    "desc": "Doubt goes to the opponent, and a wrong 'out' can be overturned.",
+    "levels": [
+     1
+    ],
+    "lesson": {
+     "text": "In college tennis the **players call the lines**, even when an official is on court. A player calls the balls landing on their own side.\n\n- **Doubt goes to the opponent:** a ball you aren't sure was out is good.\n- **Partners disagree:** if one doubles partner calls it out and the other saw it in, the **point goes to the opponents**.\n- **\"Are you sure?\":** with no official at the court, a player may ask the opponent if they're sure of a call; a player who isn't sure loses the point.\n- **Overrules:** an official may overrule a wrong **\"out\"** call only, never a ball called in. The first overrule in a match brings a warning and the second costs a point. After that the penalties climb: a point, then a game, then the match.\n\nOn the board, [[B]] calls [[A]]'s ball out, but it landed on the line. The roving official [[R]] at the net post overrules, and the point goes to [[A]].",
+     "board": {
+      "title": "Called out, overruled",
+      "a": "baseline",
+      "b": "baseline",
+      "players": [
+       {
+        "id": "R",
+        "label": "R",
+        "team": "ref",
+        "x": -1.4,
+        "y": 11.89
+       }
+      ],
+      "ball": {
+       "holder": "A"
+      },
+      "view": [
+       -3,
+       27.5
+      ],
+      "focus": [
+       "R"
+      ],
+      "notes": [
+       {
+        "x": 11.8,
+        "y": 25.6,
+        "text": "\"Out!\"",
+        "step": 1,
+        "until": 1
+       },
+       {
+        "x": -1.8,
+        "y": 14.2,
+        "text": "Good!",
+        "step": 2
+       }
+      ],
+      "steps": [
+       {
+        "caption": "A's ball lands on B's sideline. B calls it out.",
+        "dur": 1.8,
+        "moves": [
+         {
+          "id": "B",
+          "path": [
+           [
+            8,
+            24.4
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "ball": {
+         "x": 9.6,
+         "y": 22,
+         "at": 0.1
+        }
+       },
+       {
+        "caption": "The roving official saw it touch the line: overruled, point to A.",
+        "dur": 1.8,
+        "moves": [
+         {
+          "id": "R",
+          "path": [
+           [
+            -1.2,
+            13.4
+           ]
+          ],
+          "kind": "run"
+         }
+        ]
+       }
+      ]
+     },
+     "sources": [
+      {
+       "name": "College Rulebook 2026-27",
+       "url": "https://drive.google.com/file/d/1uu98kRk5RkTxHpnPJrh1-06iwmAlGI9w/view"
+      }
+     ],
+     "followups": [
+      "Can a coach overrule their own player?",
+      "What if partners disagree?",
+      "Is a ball on the line in?"
+     ]
+    }
+   },
+   {
+    "id": "pro_officials",
+    "title": "Where the chair and line umpires sit",
+    "desc": "Each line umpire sits level with one line and watches only that line.",
+    "levels": [
+     2
+    ],
+    "lesson": {
+     "text": "Most pro events now call the lines electronically, but some, including the clay-court major, still use people. A full crew is set out so each **line umpire** looks straight down **one line**.\n\n- The **chair umpire** [[CH]] sits high on the extension of the net, about a meter from the net post, and runs the match.\n- **Baseline** and **service-line** umpires sit on the extension of their own line, at least 3.7 m outside the court, so they look straight along it.\n- **Sideline** and **center service line** umpires stand at the back of the court, looking down the length of their line.\n- Line umpires sit on the side opposite the chair, so the chair sees the court from the other side.\n\nThe baseline, sideline and center line umpires also watch the server's feet for **foot faults** on their line. The chair may overrule a line call only for a clear mistake, made at once.",
+     "board": {
+      "title": "One umpire, one line",
+      "a": "serve_deuce",
+      "b": "return_deuce",
+      "players": [
+       {
+        "id": "CH",
+        "label": "CH",
+        "team": "ref",
+        "x": -1.8,
+        "y": 11.89
+       },
+       {
+        "id": "BL",
+        "label": "BL",
+        "team": "ref",
+        "x": 14.6,
+        "y": 0
+       },
+       {
+        "id": "SL",
+        "label": "SL",
+        "team": "ref",
+        "x": 14.6,
+        "y": 18.29
+       },
+       {
+        "id": "SD",
+        "label": "SD",
+        "team": "ref",
+        "x": 1.37,
+        "y": 27.6
+       },
+       {
+        "id": "CL",
+        "label": "CL",
+        "team": "ref",
+        "x": 5.49,
+        "y": -4
+       }
+      ],
+      "ball": {
+       "holder": "A"
+      },
+      "view": [
+       -5,
+       29.3
+      ],
+      "focus": [
+       "BL"
+      ],
+      "steps": [
+       {
+        "caption": "A serves. BL watches the baseline, and A's feet, for a foot fault.",
+        "dur": 1.8,
+        "moves": [
+         {
+          "id": "B",
+          "path": [
+           [
+            2.4,
+            24
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "ball": {
+         "x": 3,
+         "y": 18,
+         "at": 0.15
+        }
+       },
+       {
+        "caption": "The serve lands near the service line: that's SL's call alone.",
+        "dur": 1.8,
+        "moves": [
+         {
+          "id": "B",
+          "path": [
+           [
+            2.8,
+            23.2
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "ball": {
+         "to": "B",
+         "at": 0.1
+        }
+       },
+       {
+        "caption": "B's return lands by A's sideline. The chair stays out unless it's a clear miss.",
+        "dur": 2,
+        "moves": [
+         {
+          "id": "A",
+          "path": [
+           [
+            8.6,
+            0.4
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "ball": {
+         "x": 9.5,
+         "y": 3,
+         "at": 0.1
+        }
+       }
+      ]
+     },
+     "sources": [
+      {
+       "name": "International Duties and Procedures for Officials",
+       "url": "https://www.itftennis.com/media/2509/2023-duties-procedures-for-officials.pdf"
+      },
+      {
+       "name": "Pro tour: electronic line calling at all events",
+       "url": "https://www.atptour.com/en/news/electronic-line-calling-release-april-2023"
+      }
+     ],
+     "followups": [
+      "Why do line umpires sit so low?",
+      "Can the chair overrule a call?",
+      "How does electronic line calling work?"
+     ]
+    }
+   },
+   {
+    "id": "pro_fixtures",
+    "title": "Ball hits the chair umpire: who wins the point?",
+    "desc": "It depends on one thing: did the ball land in first?",
+    "levels": [
+     2
+    ],
+    "lesson": {
+     "text": "The chair umpire, the line umpires and the ball kids at their usual spots count as **permanent fixtures**, like the net posts and the stands. When a ball hits one, the point is decided by **where the ball was first**:\n\n- **It landed in, then hit the fixture:** the ball was good, so the **hitter wins** the point. The opponent simply didn't get to it.\n- **It hit the fixture before landing:** the ball was out, so the **hitter loses** the point, even if it would have dropped in.\n\nOn the board, [[A]]'s deep ball lands in the corner and then strikes the line umpire behind the court: point to [[A]]. Later [[B]]'s lob clips the chair umpire's stand on the way down, before it bounces: point to [[A]] again.",
+     "board": {
+      "title": "Landed first, or not",
+      "a": "baseline",
+      "b": "baseline",
+      "players": [
+       {
+        "id": "CH",
+        "label": "CH",
+        "team": "ref",
+        "x": -1.8,
+        "y": 11.89
+       },
+       {
+        "id": "BL",
+        "label": "BL",
+        "team": "ref",
+        "x": 12.6,
+        "y": 26
+       }
+      ],
+      "ball": {
+       "holder": "A"
+      },
+      "view": [
+       -3,
+       29.3
+      ],
+      "focus": [
+       "BL",
+       "CH"
+      ],
+      "steps": [
+       {
+        "caption": "A's ball lands in B's corner, then hits the line umpire: A's point.",
+        "dur": 2,
+        "moves": [
+         {
+          "id": "B",
+          "path": [
+           [
+            8,
+            25
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "ball": {
+         "to": "BL",
+         "at": 0.1
+        }
+       },
+       {
+        "caption": "Next point: B lobs wide, and it hits the chair's stand before bouncing.",
+        "dur": 2.2,
+        "moves": [
+         {
+          "id": "A",
+          "path": [
+           [
+            3,
+            1.2
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "B",
+          "path": [
+           [
+            5.4,
+            24.6
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "ball": {
+         "to": "CH",
+         "at": 0.2
+        }
+       },
+       {
+        "caption": "It never landed in, so B loses the point.",
+        "dur": 1.4,
+        "moves": [
+         {
+          "id": "A",
+          "path": [
+           [
+            2.6,
+            2.6
+           ]
+          ],
+          "kind": "run"
+         }
+        ]
+       }
+      ]
+     },
+     "sources": [
+      {
+       "name": "International Rules of Tennis 2026",
+       "url": "https://www.world.tennis/media/7221/2026-rules-of-tennis-english.pdf"
+      }
+     ],
+     "followups": [
+      "What counts as a permanent fixture?",
+      "What if the ball hits a ball kid?",
+      "What if it hits the net post?"
+     ]
+    }
+   },
+   {
+    "id": "around_the_post",
+    "title": "Around the post: a winner that skips the net",
+    "desc": "Pulled wide, a player can go around the net post, below net height.",
+    "levels": [
+     2
+    ],
+    "lesson": {
+     "text": "A ball doesn't have to go **over** the net. When a player is pulled far outside the court, they can hit it **around the outside of the net post**, even **below the height of the net**, and it's good if it lands in.\n\nIt happens off sharp, wide angles: the ball bounces out past the sideline and the player chasing it ends up level with or beyond the post. From there, going over the net is harder than going around it.\n\nThe same rule says the ball is good if it hits the net or the post and still lands in. What's not allowed: touching the net or post with the racket or body while the ball is in play.\n\nOn the board, [[A]]'s sharp angle drags [[B]] way off the court. [[B]] whips it around the post, low, into the corner.",
+     "board": {
+      "title": "Around the net post",
+      "a": "baseline",
+      "b": "baseline",
+      "players": [
+       {
+        "id": "A",
+        "x": 3,
+        "y": 6
+       },
+       {
+        "id": "B",
+        "x": 5,
+        "y": 21
+       }
+      ],
+      "ball": {
+       "holder": "A"
+      },
+      "view": [
+       -3,
+       27
+      ],
+      "focus": [
+       "B"
+      ],
+      "notes": [
+       {
+        "x": 13,
+        "y": 11.9,
+        "text": "Net post",
+        "until": 2
+       }
+      ],
+      "steps": [
+       {
+        "caption": "A's sharp crosscourt angle bounces in, then carries out past the sideline.",
+        "dur": 2,
+        "moves": [
+         {
+          "id": "B",
+          "path": [
+           [
+            9,
+            16
+           ],
+           [
+            11.6,
+            13.2
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "ball": {
+         "x": 11.4,
+         "y": 14,
+         "at": 0.1
+        }
+       },
+       {
+        "caption": "B is level with the post and hits around it, below net height.",
+        "dur": 1.8,
+        "moves": [
+         {
+          "id": "A",
+          "path": [
+           [
+            4,
+            8.6
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "ball": {
+         "x": 9,
+         "y": 2,
+         "at": 0.1
+        }
+       },
+       {
+        "caption": "It lands in the corner. A good shot, even though it never crossed over the net.",
+        "dur": 1.6,
+        "moves": [
+         {
+          "id": "A",
+          "path": [
+           [
+            6.6,
+            6
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "B",
+          "path": [
+           [
+            9.6,
+            16
+           ]
+          ],
+          "kind": "run"
+         }
+        ]
+       }
+      ]
+     },
+     "sources": [
+      {
+       "name": "International Rules of Tennis 2026",
+       "url": "https://www.world.tennis/media/7221/2026-rules-of-tennis-english.pdf"
+      }
+     ],
+     "followups": [
+      "Can the ball go under the net?",
+      "What if the ball hits the post?",
+      "Can the racket cross the net?"
+     ]
+    }
+   },
+   {
+    "id": "reach_over",
+    "title": "Reaching over the net: when it's legal",
+    "desc": "A ball that spins back over the net can be played on the other side.",
+    "levels": [
+     2
+    ],
+    "lesson": {
+     "text": "Normally a player must let the ball **cross the net** before hitting it. There's one exception.\n\nIf the ball **lands on your side** and then spins or blows **back over the net**, you may **reach over** the net to play it, as long as you don't touch the net, the post or the opponent's court.\n\n- A short drop shot with heavy backspin can bounce on [[B]]'s side and kick back toward [[A]]'s side of the net.\n- [[B]] may reach over and tap it into [[A]]'s court.\n\nTwo related rules: a racket that **follows through over the net** after hitting the ball on your own side is fine. Touching the net with anything while the ball is in play loses the point.",
+     "board": {
+      "title": "Spun back over the net",
+      "a": "baseline",
+      "b": "baseline",
+      "players": [
+       {
+        "id": "A",
+        "x": 5,
+        "y": 6
+       },
+       {
+        "id": "B",
+        "x": 6,
+        "y": 21
+       }
+      ],
+      "ball": {
+       "holder": "A"
+      },
+      "view": [
+       -3,
+       27
+      ],
+      "focus": [
+       "B"
+      ],
+      "notes": [
+       {
+        "x": 11.6,
+        "y": 14.6,
+        "text": "Backspin",
+        "step": 1,
+        "until": 1
+       }
+      ],
+      "steps": [
+       {
+        "caption": "A hits a drop shot with heavy backspin. It bounces just over the net.",
+        "dur": 1.8,
+        "moves": [
+         {
+          "id": "B",
+          "path": [
+           [
+            5.8,
+            16
+           ]
+          ],
+          "kind": "rush"
+         }
+        ],
+        "ball": {
+         "x": 5.4,
+         "y": 12.6,
+         "at": 0.1
+        }
+       },
+       {
+        "caption": "The spin pulls it back over to A's side. B keeps sprinting in.",
+        "dur": 1.2,
+        "moves": [
+         {
+          "id": "B",
+          "path": [
+           [
+            5.6,
+            12.7
+           ]
+          ],
+          "kind": "rush"
+         }
+        ],
+        "ball": {
+         "x": 5.4,
+         "y": 11.4,
+         "at": 0
+        }
+       },
+       {
+        "caption": "B reaches over without touching the net and taps it away. Legal.",
+        "dur": 1.6,
+        "moves": [
+         {
+          "id": "A",
+          "path": [
+           [
+            3.8,
+            8
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "ball": {
+         "x": 8.2,
+         "y": 7,
+         "at": 0.15
+        }
+       }
+      ]
+     },
+     "sources": [
+      {
+       "name": "International Rules of Tennis 2026",
+       "url": "https://www.world.tennis/media/7221/2026-rules-of-tennis-english.pdf"
+      }
+     ],
+     "followups": [
+      "What if the racket touches the net?",
+      "Can the follow-through cross the net?",
+      "Why does backspin pull the ball back?"
+     ]
+    }
+   }
+  ]
+ }
+}

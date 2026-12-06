@@ -1,0 +1,5596 @@
+{
+ "sport": "soccer",
+ "levels": [
+  "Youth",
+  "High school",
+  "College",
+  "Pro"
+ ],
+ "tabs": [
+  {
+   "key": "shape",
+   "title": "Team shape"
+  },
+  {
+   "key": "plays",
+   "title": "Moves"
+  },
+  {
+   "key": "setpieces",
+   "title": "Set pieces"
+  }
+ ],
+ "topics": {
+  "shape": [
+   {
+    "id": "y_shape_7v7",
+    "title": "7v7: 1-3-2-1",
+    "desc": "Three at the back, two in midfield, one up top.",
+    "levels": [
+     0
+    ],
+    "lesson": {
+     "board": {
+      "title": "7v7: the 1-3-2-1 spreads out",
+      "pitch": "7v7",
+      "view": [
+       -2,
+       40
+      ],
+      "players": [
+       {
+        "id": "GK",
+        "x": 18,
+        "y": 2.5,
+        "team": "a",
+        "label": "GK"
+       },
+       {
+        "id": "LB",
+        "x": 12,
+        "y": 8,
+        "team": "a",
+        "label": "LB"
+       },
+       {
+        "id": "CB",
+        "x": 18,
+        "y": 7,
+        "team": "a",
+        "label": "CB"
+       },
+       {
+        "id": "RB",
+        "x": 24,
+        "y": 8,
+        "team": "a",
+        "label": "RB"
+       },
+       {
+        "id": "DM",
+        "x": 15,
+        "y": 12,
+        "team": "a",
+        "label": "DM"
+       },
+       {
+        "id": "AM",
+        "x": 21,
+        "y": 13,
+        "team": "a",
+        "label": "AM"
+       },
+       {
+        "id": "F",
+        "x": 18,
+        "y": 18,
+        "team": "a",
+        "label": "F"
+       },
+       {
+        "id": "bGK",
+        "x": 18,
+        "y": 52,
+        "team": "b",
+        "label": "GK"
+       },
+       {
+        "id": "bLB",
+        "x": 29,
+        "y": 33,
+        "team": "b",
+        "label": "LB"
+       },
+       {
+        "id": "bCB",
+        "x": 18,
+        "y": 38,
+        "team": "b",
+        "label": "CB"
+       },
+       {
+        "id": "bRB",
+        "x": 7,
+        "y": 33,
+        "team": "b",
+        "label": "RB"
+       },
+       {
+        "id": "bDM",
+        "x": 24,
+        "y": 29,
+        "team": "b",
+        "label": "DM"
+       },
+       {
+        "id": "bAM",
+        "x": 12,
+        "y": 27,
+        "team": "b",
+        "label": "AM"
+       },
+       {
+        "id": "bF",
+        "x": 18,
+        "y": 24,
+        "team": "b",
+        "label": "F"
+       }
+      ],
+      "ball": {
+       "holder": "GK"
+      },
+      "focus": [
+       "LB",
+       "RB",
+       "F"
+      ],
+      "zones": [
+       {
+        "shape": "rect",
+        "x": 18,
+        "y": 19.25,
+        "w": 36,
+        "h": 0.25,
+        "label": "Build-out line",
+        "team": "b"
+       }
+      ],
+      "steps": [
+       {
+        "caption": "Goal kick. Everyone is huddled near the keeper: one pass covers nobody.",
+        "dur": 1.6,
+        "moves": []
+       },
+       {
+        "caption": "The shape spreads: wing backs to the sidelines, the forward high.",
+        "dur": 2.4,
+        "moves": [
+         {
+          "id": "LB",
+          "path": [
+           [
+            4,
+            12
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "RB",
+          "path": [
+           [
+            32,
+            12
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "CB",
+          "path": [
+           [
+            18,
+            9
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "DM",
+          "path": [
+           [
+            13,
+            18
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "AM",
+          "path": [
+           [
+            23,
+            24
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "F",
+          "path": [
+           [
+            18,
+            33
+           ]
+          ],
+          "kind": "run"
+         }
+        ]
+       },
+       {
+        "caption": "Now there's a free pass to each side. The keeper picks the open wing back.",
+        "dur": 1.8,
+        "moves": [
+         {
+          "id": "LB",
+          "path": [
+           [
+            4,
+            15
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "ball": {
+         "to": "LB",
+         "at": 0.35
+        }
+       },
+       {
+        "caption": "Two midfielders, one higher than the other, give the next pass a lane.",
+        "dur": 2.2,
+        "moves": [
+         {
+          "id": "DM",
+          "path": [
+           [
+            11,
+            21
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "LB",
+          "path": [
+           [
+            5,
+            20
+           ]
+          ],
+          "kind": "dribble"
+         }
+        ],
+        "ball": {
+         "to": "DM",
+         "at": 0.7
+        }
+       }
+      ]
+     }
+    }
+   },
+   {
+    "id": "y_shape_9v9",
+    "title": "9v9: 1-3-2-3",
+    "desc": "Three at the back, two in midfield, three forwards.",
+    "levels": [
+     0
+    ],
+    "lesson": {
+     "board": {
+      "title": "9v9: two blocks of four",
+      "pitch": "9v9",
+      "view": [
+       -2,
+       60
+      ],
+      "players": [
+       {
+        "id": "GK",
+        "x": 23,
+        "y": 3,
+        "team": "a",
+        "label": "GK"
+       },
+       {
+        "id": "LB",
+        "x": 8,
+        "y": 16,
+        "team": "a",
+        "label": "LB"
+       },
+       {
+        "id": "CB",
+        "x": 23,
+        "y": 12,
+        "team": "a",
+        "label": "CB"
+       },
+       {
+        "id": "RB",
+        "x": 38,
+        "y": 16,
+        "team": "a",
+        "label": "RB"
+       },
+       {
+        "id": "DM",
+        "x": 19,
+        "y": 25,
+        "team": "a",
+        "label": "DM"
+       },
+       {
+        "id": "AM",
+        "x": 27,
+        "y": 31,
+        "team": "a",
+        "label": "AM"
+       },
+       {
+        "id": "LW",
+        "x": 6,
+        "y": 38,
+        "team": "a",
+        "label": "LW"
+       },
+       {
+        "id": "F",
+        "x": 23,
+        "y": 42,
+        "team": "a",
+        "label": "F"
+       },
+       {
+        "id": "RW",
+        "x": 40,
+        "y": 38,
+        "team": "a",
+        "label": "RW"
+       },
+       {
+        "id": "bGK",
+        "x": 23,
+        "y": 66,
+        "team": "b",
+        "label": "GK"
+       },
+       {
+        "id": "bLB",
+        "x": 36,
+        "y": 53,
+        "team": "b",
+        "label": "LB"
+       },
+       {
+        "id": "bCB",
+        "x": 23,
+        "y": 56,
+        "team": "b",
+        "label": "CB"
+       },
+       {
+        "id": "bRB",
+        "x": 10,
+        "y": 53,
+        "team": "b",
+        "label": "RB"
+       },
+       {
+        "id": "bDM",
+        "x": 28,
+        "y": 45,
+        "team": "b",
+        "label": "DM"
+       },
+       {
+        "id": "bAM",
+        "x": 20,
+        "y": 40,
+        "team": "b",
+        "label": "AM"
+       },
+       {
+        "id": "bLW",
+        "x": 38,
+        "y": 34,
+        "team": "b",
+        "label": "LW"
+       },
+       {
+        "id": "bF",
+        "x": 23,
+        "y": 30,
+        "team": "b",
+        "label": "F"
+       },
+       {
+        "id": "bRW",
+        "x": 8,
+        "y": 34,
+        "team": "b",
+        "label": "RW"
+       }
+      ],
+      "ball": {
+       "holder": "CB"
+      },
+      "focus": [
+       "DM",
+       "AM"
+      ],
+      "zones": [
+       {
+        "shape": "rect",
+        "x": 23,
+        "y": 18,
+        "w": 36,
+        "h": 22,
+        "label": "Back block",
+        "team": "a",
+        "until": 1
+       },
+       {
+        "shape": "rect",
+        "x": 23,
+        "y": 40,
+        "w": 42,
+        "h": 20,
+        "label": "Front block",
+        "team": "a",
+        "until": 1
+       }
+      ],
+      "steps": [
+       {
+        "caption": "Back three plus the deeper midfielder; the other midfielder plus the front three.",
+        "dur": 2,
+        "moves": []
+       },
+       {
+        "caption": "The center-back steps in with the ball. The wide players stay wide.",
+        "dur": 2.2,
+        "moves": [
+         {
+          "id": "CB",
+          "path": [
+           [
+            23,
+            18
+           ]
+          ],
+          "kind": "dribble"
+         },
+         {
+          "id": "LW",
+          "path": [
+           [
+            4,
+            46
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "RW",
+          "path": [
+           [
+            42,
+            46
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "bF",
+          "path": [
+           [
+            23,
+            24
+           ]
+          ],
+          "kind": "rush"
+         }
+        ]
+       },
+       {
+        "caption": "Pass to the wing: their defense has to stretch to the sideline.",
+        "dur": 2,
+        "moves": [
+         {
+          "id": "bRB",
+          "path": [
+           [
+            7,
+            49
+           ]
+          ],
+          "kind": "rush"
+         },
+         {
+          "id": "F",
+          "path": [
+           [
+            21,
+            50
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "ball": {
+         "to": "LW",
+         "at": 0.3
+        }
+       },
+       {
+        "caption": "The forward and the far winger attack the space that opened in the middle.",
+        "dur": 2.2,
+        "moves": [
+         {
+          "id": "F",
+          "path": [
+           [
+            19,
+            56
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "RW",
+          "path": [
+           [
+            32,
+            55
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "bCB",
+          "path": [
+           [
+            21,
+            59
+           ]
+          ],
+          "kind": "drop"
+         }
+        ],
+        "ball": {
+         "to": "F",
+         "at": 0.5
+        }
+       }
+      ]
+     }
+    }
+   },
+   {
+    "id": "hs_positions",
+    "title": "4-4-2",
+    "desc": "Two lines of four and two strikers.",
+    "levels": [
+     1
+    ],
+    "lesson": {
+     "board": {
+      "title": "4-4-2: who does what",
+      "a": "442",
+      "b": "442",
+      "view": [
+       -2,
+       72
+      ],
+      "players": [
+       {
+        "id": "bLS",
+        "x": 38,
+        "y": 46
+       },
+       {
+        "id": "bRS",
+        "x": 28,
+        "y": 50
+       },
+       {
+        "id": "bLCM",
+        "x": 42,
+        "y": 63
+       },
+       {
+        "id": "bRCM",
+        "x": 27,
+        "y": 62
+       },
+       {
+        "id": "bLM",
+        "x": 56,
+        "y": 60
+       },
+       {
+        "id": "bRM",
+        "x": 12,
+        "y": 60
+       }
+      ],
+      "ball": {
+       "holder": "bLM"
+      },
+      "focus": [
+       "LM",
+       "LCB",
+       "LS"
+      ],
+      "zones": [
+       {
+        "shape": "rect",
+        "x": 34,
+        "y": 26,
+        "w": 56,
+        "h": 10,
+        "label": "Back four",
+        "team": "a",
+        "until": 1
+       },
+       {
+        "shape": "rect",
+        "x": 34,
+        "y": 43,
+        "w": 56,
+        "h": 10,
+        "label": "Midfield four",
+        "team": "a",
+        "until": 1
+       }
+      ],
+      "steps": [
+       {
+        "caption": "Two lines of four and two strikers. Each player covers a strip of the field.",
+        "dur": 2,
+        "moves": []
+       },
+       {
+        "caption": "Ball to their left: our whole team slides toward it, staying in lines.",
+        "dur": 2.4,
+        "moves": [
+         {
+          "id": "RM",
+          "path": [
+           [
+            52,
+            44
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "RCM",
+          "path": [
+           [
+            40,
+            41
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "LCM",
+          "path": [
+           [
+            28,
+            41
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "LM",
+          "path": [
+           [
+            16,
+            43
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "RB",
+          "path": [
+           [
+            52,
+            27
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "RCB",
+          "path": [
+           [
+            40,
+            23
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "LCB",
+          "path": [
+           [
+            29,
+            23
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "LB",
+          "path": [
+           [
+            17,
+            26
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "RS",
+          "path": [
+           [
+            42,
+            58
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "LS",
+          "path": [
+           [
+            32,
+            56
+           ]
+          ],
+          "kind": "run"
+         }
+        ]
+       },
+       {
+        "caption": "The wide midfielder and full-back on the ball side double up on the winger.",
+        "dur": 2,
+        "moves": [
+         {
+          "id": "RM",
+          "path": [
+           [
+            55,
+            52
+           ]
+          ],
+          "kind": "rush"
+         },
+         {
+          "id": "RB",
+          "path": [
+           [
+            57,
+            40
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "ball": {
+         "to": "bLM",
+         "at": 0.1
+        }
+       }
+      ]
+     }
+    }
+   },
+   {
+    "id": "c_press_shape",
+    "title": "4-2-3-1 press",
+    "desc": "Before the press starts, every defender has a first target.",
+    "levels": [
+     2
+    ],
+    "lesson": {
+     "board": {
+      "title": "4-2-3-1 press: who goes first",
+      "a": "4231",
+      "b": "433",
+      "view": [
+       48,
+       107
+      ],
+      "players": [
+       {
+        "id": "ST",
+        "x": 34,
+        "y": 88
+       },
+       {
+        "id": "AM",
+        "x": 34,
+        "y": 78
+       },
+       {
+        "id": "LW",
+        "x": 16,
+        "y": 84
+       },
+       {
+        "id": "RW",
+        "x": 52,
+        "y": 84
+       },
+       {
+        "id": "LDM",
+        "x": 28,
+        "y": 70
+       },
+       {
+        "id": "RDM",
+        "x": 40,
+        "y": 70
+       },
+       {
+        "id": "LB",
+        "x": 12,
+        "y": 66
+       },
+       {
+        "id": "RB",
+        "x": 56,
+        "y": 66
+       },
+       {
+        "id": "LCB",
+        "x": 27,
+        "y": 58
+       },
+       {
+        "id": "RCB",
+        "x": 41,
+        "y": 58
+       },
+       {
+        "id": "GK",
+        "x": 34,
+        "y": 30
+       },
+       {
+        "id": "bGK",
+        "x": 34,
+        "y": 101
+       },
+       {
+        "id": "bLCB",
+        "x": 43,
+        "y": 96
+       },
+       {
+        "id": "bRCB",
+        "x": 25,
+        "y": 96
+       },
+       {
+        "id": "bLB",
+        "x": 61,
+        "y": 88
+       },
+       {
+        "id": "bRB",
+        "x": 7,
+        "y": 88
+       },
+       {
+        "id": "bDM",
+        "x": 34,
+        "y": 84
+       },
+       {
+        "id": "bLCM",
+        "x": 46,
+        "y": 76
+       },
+       {
+        "id": "bRCM",
+        "x": 22,
+        "y": 76
+       },
+       {
+        "id": "bLW",
+        "x": 58,
+        "y": 62
+       },
+       {
+        "id": "bRW",
+        "x": 10,
+        "y": 62
+       },
+       {
+        "id": "bST",
+        "x": 34,
+        "y": 62
+       }
+      ],
+      "ball": {
+       "holder": "bGK"
+      },
+      "focus": [
+       "ST",
+       "AM"
+      ],
+      "steps": [
+       {
+        "caption": "The keeper has it. The striker stands between the center-backs; the 10 marks the 6.",
+        "dur": 2,
+        "moves": []
+       },
+       {
+        "caption": "Pass to a center-back: the striker curves the run to cut off the way back.",
+        "dur": 2.2,
+        "moves": [
+         {
+          "id": "ST",
+          "path": [
+           [
+            30,
+            93
+           ]
+          ],
+          "kind": "rush"
+         },
+         {
+          "id": "LW",
+          "path": [
+           [
+            12,
+            88
+           ]
+          ],
+          "kind": "rush"
+         },
+         {
+          "id": "AM",
+          "path": [
+           [
+            33,
+            82
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "LDM",
+          "path": [
+           [
+            24,
+            76
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "ball": {
+         "to": "bRCB",
+         "at": 0.2
+        }
+       },
+       {
+        "caption": "Every option on that side is marked. The only free pass is long and hopeful.",
+        "dur": 2,
+        "moves": [
+         {
+          "id": "LB",
+          "path": [
+           [
+            9,
+            80
+           ]
+          ],
+          "kind": "rush"
+         },
+         {
+          "id": "RW",
+          "path": [
+           [
+            48,
+            88
+           ]
+          ],
+          "kind": "run"
+         }
+        ]
+       }
+      ]
+     }
+    }
+   },
+   {
+    "id": "c_midblock",
+    "title": "Mid-block",
+    "desc": "A compact block in the middle third, waiting for the moment to press.",
+    "levels": [
+     2
+    ],
+    "lesson": {
+     "board": {
+      "title": "Mid-block: two lines in the middle",
+      "a": "442",
+      "b": "433",
+      "view": [
+       10,
+       80
+      ],
+      "players": [
+       {
+        "id": "GK",
+        "x": 34,
+        "y": 8
+       },
+       {
+        "id": "LB",
+        "x": 14,
+        "y": 30
+       },
+       {
+        "id": "LCB",
+        "x": 27,
+        "y": 29
+       },
+       {
+        "id": "RCB",
+        "x": 41,
+        "y": 29
+       },
+       {
+        "id": "RB",
+        "x": 54,
+        "y": 30
+       },
+       {
+        "id": "LM",
+        "x": 15,
+        "y": 43
+       },
+       {
+        "id": "LCM",
+        "x": 28,
+        "y": 42
+       },
+       {
+        "id": "RCM",
+        "x": 40,
+        "y": 42
+       },
+       {
+        "id": "RM",
+        "x": 53,
+        "y": 43
+       },
+       {
+        "id": "LS",
+        "x": 29,
+        "y": 53
+       },
+       {
+        "id": "RS",
+        "x": 39,
+        "y": 53
+       },
+       {
+        "id": "bLCB",
+        "x": 44,
+        "y": 66
+       },
+       {
+        "id": "bRCB",
+        "x": 24,
+        "y": 66
+       },
+       {
+        "id": "bDM",
+        "x": 34,
+        "y": 60
+       },
+       {
+        "id": "bLB",
+        "x": 62,
+        "y": 56
+       },
+       {
+        "id": "bRB",
+        "x": 6,
+        "y": 56
+       },
+       {
+        "id": "bLCM",
+        "x": 46,
+        "y": 50
+       },
+       {
+        "id": "bRCM",
+        "x": 22,
+        "y": 50
+       },
+       {
+        "id": "bLW",
+        "x": 60,
+        "y": 40
+       },
+       {
+        "id": "bRW",
+        "x": 8,
+        "y": 40
+       },
+       {
+        "id": "bST",
+        "x": 34,
+        "y": 36
+       }
+      ],
+      "ball": {
+       "holder": "bRCB"
+      },
+      "focus": [
+       "LS",
+       "RS",
+       "LCM",
+       "RCM"
+      ],
+      "zones": [
+       {
+        "shape": "rect",
+        "x": 34,
+        "y": 41,
+        "w": 48,
+        "h": 28,
+        "label": "Mid-block",
+        "team": "a"
+       }
+      ],
+      "steps": [
+       {
+        "caption": "Ten players inside about 25 yards, sitting in the middle third.",
+        "dur": 2,
+        "moves": []
+       },
+       {
+        "caption": "The strikers block the passes into midfield, so the ball goes wide.",
+        "dur": 2.2,
+        "moves": [
+         {
+          "id": "LS",
+          "path": [
+           [
+            26,
+            57
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "RS",
+          "path": [
+           [
+            36,
+            56
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "ball": {
+         "to": "bRB",
+         "at": 0.5
+        }
+       },
+       {
+        "caption": "Trigger: the whole block slides and squeezes the full-back against the sideline.",
+        "dur": 2.4,
+        "moves": [
+         {
+          "id": "LM",
+          "path": [
+           [
+            9,
+            50
+           ]
+          ],
+          "kind": "rush"
+         },
+         {
+          "id": "LB",
+          "path": [
+           [
+            9,
+            40
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "LCM",
+          "path": [
+           [
+            19,
+            47
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "RCM",
+          "path": [
+           [
+            30,
+            45
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "RM",
+          "path": [
+           [
+            45,
+            44
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "LS",
+          "path": [
+           [
+            18,
+            58
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "LCB",
+          "path": [
+           [
+            22,
+            31
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "RCB",
+          "path": [
+           [
+            34,
+            30
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "RB",
+          "path": [
+           [
+            46,
+            31
+           ]
+          ],
+          "kind": "run"
+         }
+        ]
+       }
+      ]
+     }
+    }
+   },
+   {
+    "id": "low_block",
+    "title": "Low block",
+    "desc": "Two lines at the edge of the box, deep and narrow.",
+    "levels": [
+     2,
+     3
+    ],
+    "lesson": {
+     "board": {
+      "title": "Low block heads the cross away",
+      "a": "442",
+      "b": "433",
+      "view": [
+       -3,
+       52
+      ],
+      "players": [
+       {
+        "id": "GK",
+        "x": 34,
+        "y": 4
+       },
+       {
+        "id": "LB",
+        "x": 14,
+        "y": 14
+       },
+       {
+        "id": "LCB",
+        "x": 27,
+        "y": 12
+       },
+       {
+        "id": "RCB",
+        "x": 40,
+        "y": 12
+       },
+       {
+        "id": "RB",
+        "x": 53,
+        "y": 14
+       },
+       {
+        "id": "LM",
+        "x": 16,
+        "y": 24
+       },
+       {
+        "id": "LCM",
+        "x": 28,
+        "y": 23
+       },
+       {
+        "id": "RCM",
+        "x": 40,
+        "y": 23
+       },
+       {
+        "id": "RM",
+        "x": 52,
+        "y": 24
+       },
+       {
+        "id": "LS",
+        "x": 30,
+        "y": 38
+       },
+       {
+        "id": "RS",
+        "x": 38,
+        "y": 32
+       },
+       {
+        "id": "bRW",
+        "x": 8,
+        "y": 26
+       },
+       {
+        "id": "bLW",
+        "x": 58,
+        "y": 18
+       },
+       {
+        "id": "bST",
+        "x": 33,
+        "y": 16
+       },
+       {
+        "id": "bLCM",
+        "x": 44,
+        "y": 30
+       },
+       {
+        "id": "bRCM",
+        "x": 24,
+        "y": 32
+       },
+       {
+        "id": "bDM",
+        "x": 34,
+        "y": 40
+       },
+       {
+        "id": "bRB",
+        "x": 6,
+        "y": 38
+       },
+       {
+        "id": "bLB",
+        "x": 62,
+        "y": 36
+       }
+      ],
+      "ball": {
+       "holder": "bRCM"
+      },
+      "focus": [
+       "LCB",
+       "RCB"
+      ],
+      "zones": [
+       {
+        "shape": "rect",
+        "x": 34,
+        "y": 18,
+        "w": 46,
+        "h": 18,
+        "label": "Low block",
+        "team": "a",
+        "until": 2
+       }
+      ],
+      "steps": [
+       {
+        "caption": "Two banks of four, narrow and deep. The ball goes around them, out wide.",
+        "dur": 2.2,
+        "moves": [
+         {
+          "id": "bRW",
+          "path": [
+           [
+            6,
+            22
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "LM",
+          "path": [
+           [
+            12,
+            22
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "LB",
+          "path": [
+           [
+            11,
+            14
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "LCB",
+          "path": [
+           [
+            24,
+            12
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "LCM",
+          "path": [
+           [
+            24,
+            22
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "RCM",
+          "path": [
+           [
+            34,
+            22
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "RCB",
+          "path": [
+           [
+            36,
+            12
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "RM",
+          "path": [
+           [
+            46,
+            23
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "RB",
+          "path": [
+           [
+            50,
+            13
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "ball": {
+         "to": "bRW",
+         "at": 0.3
+        }
+       },
+       {
+        "caption": "No way through the middle, so the winger crosses into a crowd.",
+        "dur": 1.8,
+        "moves": [
+         {
+          "id": "bST",
+          "path": [
+           [
+            32,
+            10
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "LCB",
+          "path": [
+           [
+            30,
+            9
+           ]
+          ],
+          "kind": "drop"
+         },
+         {
+          "id": "bLW",
+          "path": [
+           [
+            48,
+            11
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "RB",
+          "path": [
+           [
+            46,
+            10
+           ]
+          ],
+          "kind": "drop"
+         }
+        ],
+        "ball": {
+         "to": "LCB",
+         "at": 0.4
+        }
+       },
+       {
+        "caption": "Headed clear to the striker who stayed high: now they can break.",
+        "dur": 1.8,
+        "moves": [
+         {
+          "id": "LS",
+          "path": [
+           [
+            28,
+            42
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "bDM",
+          "path": [
+           [
+            32,
+            44
+           ]
+          ],
+          "kind": "rush"
+         }
+        ],
+        "ball": {
+         "to": "LS",
+         "at": 0.3
+        }
+       }
+      ]
+     }
+    }
+   },
+   {
+    "id": "p_325",
+    "title": "4-3-3 into 3-2-5",
+    "desc": "With the ball, the back four becomes three and five go forward.",
+    "levels": [
+     3
+    ],
+    "lesson": {
+     "board": {
+      "title": "4-3-3 becomes 3-2-5",
+      "a": "433",
+      "b": "442",
+      "view": [
+       8,
+       98
+      ],
+      "players": [
+       {
+        "id": "bLB",
+        "x": 57,
+        "y": 80
+       },
+       {
+        "id": "bLCB",
+        "x": 42,
+        "y": 84
+       },
+       {
+        "id": "bRCB",
+        "x": 26,
+        "y": 84
+       },
+       {
+        "id": "bRB",
+        "x": 11,
+        "y": 80
+       },
+       {
+        "id": "bLM",
+        "x": 56,
+        "y": 64
+       },
+       {
+        "id": "bLCM",
+        "x": 41,
+        "y": 66
+       },
+       {
+        "id": "bRCM",
+        "x": 27,
+        "y": 66
+       },
+       {
+        "id": "bRM",
+        "x": 12,
+        "y": 64
+       },
+       {
+        "id": "bLS",
+        "x": 40,
+        "y": 50
+       },
+       {
+        "id": "bRS",
+        "x": 28,
+        "y": 50
+       },
+       {
+        "id": "bGK",
+        "x": 34,
+        "y": 101
+       }
+      ],
+      "ball": {
+       "holder": "RCB"
+      },
+      "focus": [
+       "RB",
+       "LB"
+      ],
+      "steps": [
+       {
+        "caption": "Without the ball it's a back four, three midfielders and three forwards.",
+        "dur": 1.8,
+        "moves": []
+       },
+       {
+        "caption": "With it, the left-back stays as a third center-back; the right-back steps inside.",
+        "dur": 2.4,
+        "moves": [
+         {
+          "id": "LB",
+          "path": [
+           [
+            14,
+            36
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "LCB",
+          "path": [
+           [
+            29,
+            32
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "RCB",
+          "path": [
+           [
+            46,
+            34
+           ]
+          ],
+          "kind": "dribble"
+         },
+         {
+          "id": "RB",
+          "path": [
+           [
+            42,
+            46
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "DM",
+          "path": [
+           [
+            30,
+            46
+           ]
+          ],
+          "kind": "run"
+         }
+        ]
+       },
+       {
+        "caption": "The two central midfielders push up into the gaps beside the striker.",
+        "dur": 3.4,
+        "moves": [
+         {
+          "id": "LCM",
+          "path": [
+           [
+            21,
+            74
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "RCM",
+          "path": [
+           [
+            47,
+            74
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "LW",
+          "path": [
+           [
+            5,
+            76
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "RW",
+          "path": [
+           [
+            63,
+            76
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "ST",
+          "path": [
+           [
+            34,
+            79
+           ]
+          ],
+          "kind": "run"
+         }
+        ]
+       },
+       {
+        "caption": "Five across the front against a back four: someone is always free.",
+        "dur": 2,
+        "moves": [
+         {
+          "id": "RW",
+          "path": [
+           [
+            63,
+            80
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "ball": {
+         "to": "RW",
+         "at": 0.35
+        }
+       }
+      ]
+     }
+    }
+   }
+  ],
+  "plays": [
+   {
+    "id": "y_give_go",
+    "title": "Give-and-go",
+    "desc": "Pass, run past the defender, get it back.",
+    "levels": [
+     0
+    ],
+    "lesson": {
+     "board": {
+      "title": "Give-and-go past a defender",
+      "pitch": "7v7",
+      "view": [
+       8,
+       57
+      ],
+      "players": [
+       {
+        "id": "GK",
+        "x": 18,
+        "y": 3,
+        "team": "a",
+        "label": "GK"
+       },
+       {
+        "id": "LB",
+        "x": 5,
+        "y": 24,
+        "team": "a",
+        "label": "LB"
+       },
+       {
+        "id": "CB",
+        "x": 18,
+        "y": 12,
+        "team": "a",
+        "label": "CB"
+       },
+       {
+        "id": "RB",
+        "x": 31,
+        "y": 24,
+        "team": "a",
+        "label": "RB"
+       },
+       {
+        "id": "DM",
+        "x": 14,
+        "y": 22,
+        "team": "a",
+        "label": "DM"
+       },
+       {
+        "id": "AM",
+        "x": 23,
+        "y": 28,
+        "team": "a",
+        "label": "AM"
+       },
+       {
+        "id": "F",
+        "x": 20,
+        "y": 38,
+        "team": "a",
+        "label": "F"
+       },
+       {
+        "id": "bGK",
+        "x": 18,
+        "y": 52,
+        "team": "b",
+        "label": "GK"
+       },
+       {
+        "id": "bLB",
+        "x": 29,
+        "y": 40,
+        "team": "b",
+        "label": "LB"
+       },
+       {
+        "id": "bCB",
+        "x": 19,
+        "y": 44,
+        "team": "b",
+        "label": "CB"
+       },
+       {
+        "id": "bRB",
+        "x": 7,
+        "y": 40,
+        "team": "b",
+        "label": "RB"
+       },
+       {
+        "id": "bDM",
+        "x": 15,
+        "y": 29,
+        "team": "b",
+        "label": "DM"
+       },
+       {
+        "id": "bAM",
+        "x": 27,
+        "y": 33,
+        "team": "b",
+        "label": "AM"
+       },
+       {
+        "id": "bF",
+        "x": 20,
+        "y": 18,
+        "team": "b",
+        "label": "F"
+       }
+      ],
+      "ball": {
+       "holder": "DM"
+      },
+      "focus": [
+       "DM",
+       "AM"
+      ],
+      "steps": [
+       {
+        "caption": "The midfielder dribbles at a defender, with a teammate close by.",
+        "dur": 1.8,
+        "moves": [
+         {
+          "id": "DM",
+          "path": [
+           [
+            14,
+            25
+           ]
+          ],
+          "kind": "dribble"
+         },
+         {
+          "id": "bDM",
+          "path": [
+           [
+            15,
+            28
+           ]
+          ],
+          "kind": "rush"
+         }
+        ]
+       },
+       {
+        "caption": "Pass to the teammate, then sprint past the defender.",
+        "dur": 2,
+        "moves": [
+         {
+          "id": "DM",
+          "path": [
+           [
+            11,
+            28
+           ],
+           [
+            12,
+            33
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "bDM",
+          "path": [
+           [
+            14,
+            30
+           ]
+          ],
+          "kind": "drop",
+          "delay": 0.5
+         }
+        ],
+        "ball": {
+         "to": "AM",
+         "at": 0.1
+        }
+       },
+       {
+        "caption": "First-time pass straight back into the runner's path.",
+        "dur": 1.6,
+        "moves": [
+         {
+          "id": "DM",
+          "path": [
+           [
+            13,
+            37
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "bCB",
+          "path": [
+           [
+            17,
+            41
+           ]
+          ],
+          "kind": "rush"
+         }
+        ],
+        "ball": {
+         "to": "DM",
+         "at": 0.35
+        }
+       },
+       {
+        "caption": "Through, with only the keeper to beat.",
+        "dur": 2,
+        "moves": [
+         {
+          "id": "DM",
+          "path": [
+           [
+            15,
+            42
+           ]
+          ],
+          "kind": "dribble"
+         },
+         {
+          "id": "bGK",
+          "path": [
+           [
+            18.5,
+            53.5
+           ]
+          ],
+          "kind": "drop"
+         }
+        ],
+        "ball": {
+         "x": 18.8,
+         "y": 55.4,
+         "at": 0.7
+        }
+       }
+      ]
+     }
+    }
+   },
+   {
+    "id": "c_switch",
+    "title": "Switch of play",
+    "desc": "Draw the defense to one side, then send the ball to the other.",
+    "levels": [
+     2
+    ],
+    "lesson": {
+     "board": {
+      "title": "Crowded left, switch right",
+      "a": "433",
+      "b": "433",
+      "view": [
+       20,
+       80
+      ],
+      "players": [
+       {
+        "id": "LB",
+        "x": 7,
+        "y": 48
+       },
+       {
+        "id": "LCM",
+        "x": 18,
+        "y": 52
+       },
+       {
+        "id": "LW",
+        "x": 10,
+        "y": 60
+       },
+       {
+        "id": "DM",
+        "x": 28,
+        "y": 42
+       },
+       {
+        "id": "RCM",
+        "x": 38,
+        "y": 52
+       },
+       {
+        "id": "RB",
+        "x": 60,
+        "y": 44
+       },
+       {
+        "id": "RW",
+        "x": 58,
+        "y": 62
+       },
+       {
+        "id": "ST",
+        "x": 30,
+        "y": 64
+       },
+       {
+        "id": "LCB",
+        "x": 22,
+        "y": 32
+       },
+       {
+        "id": "RCB",
+        "x": 40,
+        "y": 32
+       },
+       {
+        "id": "bRW",
+        "x": 9,
+        "y": 52
+       },
+       {
+        "id": "bRCM",
+        "x": 18,
+        "y": 57
+       },
+       {
+        "id": "bRB",
+        "x": 12,
+        "y": 64
+       },
+       {
+        "id": "bDM",
+        "x": 24,
+        "y": 60
+       },
+       {
+        "id": "bST",
+        "x": 22,
+        "y": 46
+       },
+       {
+        "id": "bLCM",
+        "x": 34,
+        "y": 62
+       },
+       {
+        "id": "bLW",
+        "x": 44,
+        "y": 44
+       },
+       {
+        "id": "bLB",
+        "x": 46,
+        "y": 72
+       },
+       {
+        "id": "bLCB",
+        "x": 38,
+        "y": 76
+       },
+       {
+        "id": "bRCB",
+        "x": 26,
+        "y": 76
+       }
+      ],
+      "ball": {
+       "holder": "LB"
+      },
+      "focus": [
+       "DM",
+       "RB"
+      ],
+      "zones": [
+       {
+        "shape": "ellipse",
+        "x": 60,
+        "y": 60,
+        "w": 14,
+        "h": 20,
+        "label": "Open side",
+        "team": "a",
+        "until": 3
+       }
+      ],
+      "steps": [
+       {
+        "caption": "The left side is crowded. Forcing it there will lose the ball.",
+        "dur": 1.8,
+        "moves": [
+         {
+          "id": "bRW",
+          "path": [
+           [
+            9,
+            50.5
+           ]
+          ],
+          "kind": "rush"
+         },
+         {
+          "id": "bST",
+          "path": [
+           [
+            12,
+            47
+           ]
+          ],
+          "kind": "rush"
+         },
+         {
+          "id": "DM",
+          "path": [
+           [
+            28,
+            40
+           ]
+          ],
+          "kind": "run"
+         }
+        ]
+       },
+       {
+        "caption": "Pass back into the middle, where the 6 has time to look up.",
+        "dur": 1.8,
+        "moves": [
+         {
+          "id": "bST",
+          "path": [
+           [
+            20,
+            42
+           ]
+          ],
+          "kind": "rush",
+          "delay": 0.3
+         },
+         {
+          "id": "RB",
+          "path": [
+           [
+            62,
+            50
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "ball": {
+         "to": "DM",
+         "at": 0.1
+        }
+       },
+       {
+        "caption": "Long pass to the far side: the right-back has the whole flank.",
+        "dur": 2.2,
+        "moves": [
+         {
+          "id": "RB",
+          "path": [
+           [
+            62,
+            56
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "bLB",
+          "path": [
+           [
+            52,
+            66
+           ]
+          ],
+          "kind": "drop"
+         },
+         {
+          "id": "bLW",
+          "path": [
+           [
+            50,
+            48
+           ]
+          ],
+          "kind": "drop"
+         }
+        ],
+        "ball": {
+         "to": "RB",
+         "at": 0.25
+        }
+       },
+       {
+        "caption": "Their defense is still sliding across. Attack the space.",
+        "dur": 2,
+        "moves": [
+         {
+          "id": "RB",
+          "path": [
+           [
+            61,
+            66
+           ]
+          ],
+          "kind": "dribble"
+         },
+         {
+          "id": "RW",
+          "path": [
+           [
+            54,
+            74
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "bLB",
+          "path": [
+           [
+            56,
+            70
+           ]
+          ],
+          "kind": "drop"
+         },
+         {
+          "id": "bLCB",
+          "path": [
+           [
+            44,
+            76
+           ]
+          ],
+          "kind": "drop"
+         }
+        ]
+       }
+      ]
+     }
+    }
+   },
+   {
+    "id": "overlap",
+    "title": "Overlapping full-back",
+    "desc": "The full-back runs past the winger and crosses.",
+    "levels": [
+     1,
+     2
+    ],
+    "lesson": {
+     "board": {
+      "title": "Overlap down the left",
+      "a": "433",
+      "b": "442",
+      "view": [
+       48,
+       107
+      ],
+      "players": [
+       {
+        "id": "GK",
+        "x": 34,
+        "y": 20
+       },
+       {
+        "id": "LB",
+        "x": 12,
+        "y": 64
+       },
+       {
+        "id": "LCB",
+        "x": 24,
+        "y": 55
+       },
+       {
+        "id": "RCB",
+        "x": 44,
+        "y": 55
+       },
+       {
+        "id": "RB",
+        "x": 56,
+        "y": 64
+       },
+       {
+        "id": "DM",
+        "x": 34,
+        "y": 62
+       },
+       {
+        "id": "LCM",
+        "x": 22,
+        "y": 72
+       },
+       {
+        "id": "RCM",
+        "x": 46,
+        "y": 74
+       },
+       {
+        "id": "LW",
+        "x": 8,
+        "y": 82
+       },
+       {
+        "id": "ST",
+        "x": 34,
+        "y": 86
+       },
+       {
+        "id": "RW",
+        "x": 60,
+        "y": 82
+       },
+       {
+        "id": "bGK",
+        "x": 34,
+        "y": 101
+       },
+       {
+        "id": "bRB",
+        "x": 12,
+        "y": 86
+       },
+       {
+        "id": "bRCB",
+        "x": 27,
+        "y": 89
+       },
+       {
+        "id": "bLCB",
+        "x": 41,
+        "y": 89
+       },
+       {
+        "id": "bLB",
+        "x": 56,
+        "y": 86
+       },
+       {
+        "id": "bRM",
+        "x": 14,
+        "y": 75
+       },
+       {
+        "id": "bRCM",
+        "x": 28,
+        "y": 77
+       },
+       {
+        "id": "bLCM",
+        "x": 40,
+        "y": 77
+       },
+       {
+        "id": "bLM",
+        "x": 54,
+        "y": 75
+       },
+       {
+        "id": "bRS",
+        "x": 30,
+        "y": 62
+       },
+       {
+        "id": "bLS",
+        "x": 40,
+        "y": 64
+       }
+      ],
+      "ball": {
+       "holder": "LCM"
+      },
+      "focus": [
+       "LB"
+      ],
+      "zones": [
+       {
+        "shape": "ellipse",
+        "x": 7,
+        "y": 90,
+        "w": 11,
+        "h": 12,
+        "label": "Space",
+        "team": "a",
+        "step": 2
+       }
+      ],
+      "steps": [
+       {
+        "caption": "The winger drifts inside and drags the full-back along.",
+        "dur": 2,
+        "moves": [
+         {
+          "id": "LW",
+          "path": [
+           [
+            14,
+            84
+           ],
+           [
+            19,
+            85
+           ]
+          ],
+          "kind": "route"
+         },
+         {
+          "id": "bRB",
+          "path": [
+           [
+            15,
+            87.5
+           ],
+           [
+            19.5,
+            88
+           ]
+          ],
+          "kind": "drop"
+         }
+        ]
+       },
+       {
+        "caption": "The full-back overlaps into the space the winger left.",
+        "dur": 3,
+        "moves": [
+         {
+          "id": "LB",
+          "path": [
+           [
+            8,
+            74
+           ],
+           [
+            6,
+            90
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "bRM",
+          "path": [
+           [
+            11,
+            82
+           ]
+          ],
+          "kind": "drop"
+         }
+        ],
+        "ball": {
+         "to": "LB",
+         "at": 0.55
+        }
+       },
+       {
+        "caption": "Cross: runners attack the near post, the spot and the back post.",
+        "dur": 2,
+        "moves": [
+         {
+          "id": "ST",
+          "path": [
+           [
+            33,
+            97
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "RW",
+          "path": [
+           [
+            48,
+            95
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "LW",
+          "path": [
+           [
+            24,
+            96
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "bRCB",
+          "path": [
+           [
+            30,
+            96
+           ]
+          ],
+          "kind": "drop"
+         },
+         {
+          "id": "bLCB",
+          "path": [
+           [
+            40,
+            96
+           ]
+          ],
+          "kind": "drop"
+         }
+        ],
+        "ball": {
+         "to": "ST",
+         "at": 0.3
+        }
+       }
+      ]
+     }
+    }
+   },
+   {
+    "id": "hs_cutback",
+    "title": "Cut-back",
+    "desc": "Reach the end line and pass back to a runner arriving late.",
+    "levels": [
+     1
+    ],
+    "lesson": {
+     "board": {
+      "title": "End line, then cut it back",
+      "a": "442",
+      "b": "442",
+      "view": [
+       60,
+       107
+      ],
+      "players": [
+       {
+        "id": "RM",
+        "x": 58,
+        "y": 84
+       },
+       {
+        "id": "RS",
+        "x": 38,
+        "y": 90
+       },
+       {
+        "id": "LS",
+        "x": 29,
+        "y": 88
+       },
+       {
+        "id": "RCM",
+        "x": 40,
+        "y": 78
+       },
+       {
+        "id": "LCM",
+        "x": 26,
+        "y": 74
+       },
+       {
+        "id": "LM",
+        "x": 10,
+        "y": 82
+       },
+       {
+        "id": "RB",
+        "x": 54,
+        "y": 70
+       },
+       {
+        "id": "bLB",
+        "x": 57,
+        "y": 89
+       },
+       {
+        "id": "bLCB",
+        "x": 42,
+        "y": 93
+       },
+       {
+        "id": "bRCB",
+        "x": 30,
+        "y": 94
+       },
+       {
+        "id": "bRB",
+        "x": 14,
+        "y": 90
+       },
+       {
+        "id": "bGK",
+        "x": 34,
+        "y": 102
+       },
+       {
+        "id": "bLM",
+        "x": 51,
+        "y": 80
+       },
+       {
+        "id": "bLCM",
+        "x": 41,
+        "y": 84
+       },
+       {
+        "id": "bRCM",
+        "x": 28,
+        "y": 82
+       },
+       {
+        "id": "bRM",
+        "x": 14,
+        "y": 80
+       }
+      ],
+      "remove": [
+       "LB",
+       "LCB",
+       "RCB",
+       "GK"
+      ],
+      "ball": {
+       "holder": "RM"
+      },
+      "focus": [
+       "RM",
+       "RCM"
+      ],
+      "steps": [
+       {
+        "caption": "The wide midfielder beats the full-back and heads for the end line.",
+        "dur": 2.2,
+        "moves": [
+         {
+          "id": "RM",
+          "path": [
+           [
+            60,
+            92
+           ],
+           [
+            57,
+            100
+           ]
+          ],
+          "kind": "dribble"
+         },
+         {
+          "id": "bLB",
+          "path": [
+           [
+            59,
+            96
+           ]
+          ],
+          "kind": "drop"
+         }
+        ]
+       },
+       {
+        "caption": "The strikers run at the goal and the defenders go with them.",
+        "dur": 1.8,
+        "moves": [
+         {
+          "id": "RS",
+          "path": [
+           [
+            40,
+            100
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "LS",
+          "path": [
+           [
+            29,
+            99
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "bLCB",
+          "path": [
+           [
+            40.5,
+            102
+           ]
+          ],
+          "kind": "drop"
+         },
+         {
+          "id": "bRCB",
+          "path": [
+           [
+            31.5,
+            101.5
+           ]
+          ],
+          "kind": "drop"
+         },
+         {
+          "id": "RCM",
+          "path": [
+           [
+            39,
+            88
+           ]
+          ],
+          "kind": "run"
+         }
+        ]
+       },
+       {
+        "caption": "Cut back, not across: to the midfielder arriving at the penalty spot.",
+        "dur": 1.6,
+        "moves": [
+         {
+          "id": "RCM",
+          "path": [
+           [
+            37,
+            93
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "bLCM",
+          "path": [
+           [
+            42,
+            89
+           ]
+          ],
+          "kind": "rush",
+          "delay": 0.4
+         }
+        ],
+        "ball": {
+         "to": "RCM",
+         "at": 0.3
+        }
+       },
+       {
+        "caption": "Facing the goal, with defenders on the wrong foot. Goal.",
+        "dur": 1.2,
+        "moves": [
+         {
+          "id": "bGK",
+          "path": [
+           [
+            35,
+            103
+           ]
+          ],
+          "kind": "drop"
+         }
+        ],
+        "ball": {
+         "x": 31.5,
+         "y": 105.6,
+         "at": 0.2
+        }
+       }
+      ]
+     }
+    }
+   },
+   {
+    "id": "hs_over_top",
+    "title": "Ball over the top",
+    "desc": "One long pass behind a high back line for the striker to chase.",
+    "levels": [
+     1
+    ],
+    "lesson": {
+     "board": {
+      "title": "Ball over the top",
+      "a": "442",
+      "b": "442",
+      "view": [
+       24,
+       107
+      ],
+      "players": [
+       {
+        "id": "RCB",
+        "x": 40,
+        "y": 30
+       },
+       {
+        "id": "LCB",
+        "x": 28,
+        "y": 28
+       },
+       {
+        "id": "LB",
+        "x": 14,
+        "y": 30
+       },
+       {
+        "id": "RB",
+        "x": 55,
+        "y": 32
+       },
+       {
+        "id": "GK",
+        "x": 34,
+        "y": 6
+       },
+       {
+        "id": "LS",
+        "x": 30,
+        "y": 58
+       },
+       {
+        "id": "RS",
+        "x": 40,
+        "y": 57
+       },
+       {
+        "id": "RCM",
+        "x": 42,
+        "y": 44
+       },
+       {
+        "id": "LCM",
+        "x": 28,
+        "y": 42
+       },
+       {
+        "id": "LM",
+        "x": 10,
+        "y": 48
+       },
+       {
+        "id": "RM",
+        "x": 58,
+        "y": 48
+       },
+       {
+        "id": "bRB",
+        "x": 10,
+        "y": 62
+       },
+       {
+        "id": "bRCB",
+        "x": 26,
+        "y": 61
+       },
+       {
+        "id": "bLCB",
+        "x": 40,
+        "y": 61
+       },
+       {
+        "id": "bLB",
+        "x": 57,
+        "y": 62
+       },
+       {
+        "id": "bGK",
+        "x": 34,
+        "y": 96
+       },
+       {
+        "id": "bRM",
+        "x": 14,
+        "y": 44
+       },
+       {
+        "id": "bRCM",
+        "x": 28,
+        "y": 47
+       },
+       {
+        "id": "bLCM",
+        "x": 44,
+        "y": 49
+       },
+       {
+        "id": "bLM",
+        "x": 54,
+        "y": 44
+       },
+       {
+        "id": "bLS",
+        "x": 36,
+        "y": 36
+       },
+       {
+        "id": "bRS",
+        "x": 26,
+        "y": 36
+       }
+      ],
+      "ball": {
+       "holder": "RCB"
+      },
+      "focus": [
+       "RS",
+       "bLCB"
+      ],
+      "zones": [
+       {
+        "shape": "rect",
+        "x": 34,
+        "y": 78,
+        "w": 60,
+        "h": 28,
+        "label": "Space behind",
+        "team": "a",
+        "until": 2
+       }
+      ],
+      "steps": [
+       {
+        "caption": "Their back line is high, with a lot of grass behind it. The striker is onside.",
+        "dur": 1.8,
+        "moves": [
+         {
+          "id": "RS",
+          "path": [
+           [
+            43,
+            59
+           ]
+          ],
+          "kind": "run"
+         }
+        ]
+       },
+       {
+        "caption": "The center-back hits it long, over the defenders, as the striker sprints.",
+        "dur": 2.6,
+        "moves": [
+         {
+          "id": "RS",
+          "path": [
+           [
+            45,
+            68
+           ],
+           [
+            46,
+            80
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "bLCB",
+          "path": [
+           [
+            43,
+            70
+           ]
+          ],
+          "kind": "drop",
+          "delay": 0.3
+         },
+         {
+          "id": "bLB",
+          "path": [
+           [
+            52,
+            70
+           ]
+          ],
+          "kind": "drop",
+          "delay": 0.4
+         }
+        ],
+        "ball": {
+         "to": "RS",
+         "at": 0.4
+        }
+       },
+       {
+        "caption": "Speed wins the race. One against the keeper.",
+        "dur": 2,
+        "moves": [
+         {
+          "id": "RS",
+          "path": [
+           [
+            40,
+            90
+           ]
+          ],
+          "kind": "dribble"
+         },
+         {
+          "id": "bGK",
+          "path": [
+           [
+            37,
+            95
+           ]
+          ],
+          "kind": "drop"
+         },
+         {
+          "id": "bLCB",
+          "path": [
+           [
+            44,
+            84
+           ]
+          ],
+          "kind": "drop"
+         }
+        ]
+       },
+       {
+        "caption": "Slotted past the keeper. Goal.",
+        "dur": 1.2,
+        "moves": [],
+        "ball": {
+         "x": 31,
+         "y": 105.6,
+         "at": 0.2
+        }
+       }
+      ]
+     }
+    }
+   },
+   {
+    "id": "third_man",
+    "title": "Third-man run",
+    "desc": "Pass, lay-off, then a through ball to a runner who started early.",
+    "levels": [
+     3
+    ],
+    "lesson": {
+     "board": {
+      "title": "Third-man run down the left",
+      "a": "433",
+      "b": "433",
+      "view": [
+       50,
+       107
+      ],
+      "players": [
+       {
+        "id": "LCM",
+        "x": 24,
+        "y": 68
+       },
+       {
+        "id": "ST",
+        "x": 33,
+        "y": 82
+       },
+       {
+        "id": "LW",
+        "x": 9,
+        "y": 76
+       },
+       {
+        "id": "RW",
+        "x": 58,
+        "y": 80
+       },
+       {
+        "id": "DM",
+        "x": 34,
+        "y": 60
+       },
+       {
+        "id": "RCM",
+        "x": 44,
+        "y": 70
+       },
+       {
+        "id": "bRB",
+        "x": 14,
+        "y": 83
+       },
+       {
+        "id": "bRCB",
+        "x": 28,
+        "y": 86
+       },
+       {
+        "id": "bLCB",
+        "x": 40,
+        "y": 86
+       },
+       {
+        "id": "bLB",
+        "x": 54,
+        "y": 84
+       },
+       {
+        "id": "bGK",
+        "x": 34,
+        "y": 101
+       },
+       {
+        "id": "bDM",
+        "x": 34,
+        "y": 74
+       },
+       {
+        "id": "bRCM",
+        "x": 22,
+        "y": 74
+       },
+       {
+        "id": "bLCM",
+        "x": 45,
+        "y": 74
+       }
+      ],
+      "ball": {
+       "holder": "LCM"
+      },
+      "focus": [
+       "LW"
+      ],
+      "zones": [
+       {
+        "shape": "ellipse",
+        "x": 21,
+        "y": 91,
+        "w": 12,
+        "h": 10,
+        "label": "Space behind",
+        "team": "a",
+        "step": 2
+       }
+      ],
+      "steps": [
+       {
+        "caption": "The striker comes short; the midfielder drives the pass into their feet.",
+        "dur": 2,
+        "moves": [
+         {
+          "id": "ST",
+          "path": [
+           [
+            31,
+            76
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "bRCB",
+          "path": [
+           [
+            29,
+            79.5
+           ]
+          ],
+          "kind": "drop"
+         },
+         {
+          "id": "LW",
+          "path": [
+           [
+            12,
+            80
+           ]
+          ],
+          "kind": "run",
+          "delay": 0.4
+         }
+        ],
+        "ball": {
+         "to": "ST",
+         "at": 0.45
+        }
+       },
+       {
+        "caption": "Every eye is on that duel. A first-time lay-off into the winger's path.",
+        "dur": 2,
+        "moves": [
+         {
+          "id": "LW",
+          "path": [
+           [
+            17,
+            86
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "bRB",
+          "path": [
+           [
+            14,
+            86
+           ]
+          ],
+          "kind": "drop",
+          "delay": 0.5
+         }
+        ],
+        "ball": {
+         "to": "LW",
+         "at": 0.45
+        }
+       },
+       {
+        "caption": "Through on goal: the full-back was watching the ball and is beaten.",
+        "dur": 2,
+        "moves": [
+         {
+          "id": "LW",
+          "path": [
+           [
+            22,
+            92
+           ],
+           [
+            25,
+            96
+           ]
+          ],
+          "kind": "dribble"
+         },
+         {
+          "id": "bRB",
+          "path": [
+           [
+            20,
+            92
+           ]
+          ],
+          "kind": "drop"
+         },
+         {
+          "id": "bGK",
+          "path": [
+           [
+            31,
+            100
+           ]
+          ],
+          "kind": "drop"
+         }
+        ]
+       }
+      ]
+     }
+    }
+   },
+   {
+    "id": "c_counter",
+    "title": "Counterattack",
+    "desc": "Win it, find the striker, go wide, finish.",
+    "levels": [
+     2
+    ],
+    "lesson": {
+     "board": {
+      "title": "Counter: three passes to goal",
+      "a": "433",
+      "b": "433",
+      "view": [
+       24,
+       107
+      ],
+      "players": [
+       {
+        "id": "DM",
+        "x": 34,
+        "y": 32
+       },
+       {
+        "id": "ST",
+        "x": 34,
+        "y": 50
+       },
+       {
+        "id": "LW",
+        "x": 12,
+        "y": 47
+       },
+       {
+        "id": "RW",
+        "x": 56,
+        "y": 47
+       },
+       {
+        "id": "LCB",
+        "x": 25,
+        "y": 20
+       },
+       {
+        "id": "RCB",
+        "x": 43,
+        "y": 20
+       },
+       {
+        "id": "bLCB",
+        "x": 40,
+        "y": 60
+       },
+       {
+        "id": "bRCB",
+        "x": 28,
+        "y": 60
+       },
+       {
+        "id": "bLB",
+        "x": 58,
+        "y": 38
+       },
+       {
+        "id": "bRB",
+        "x": 10,
+        "y": 38
+       },
+       {
+        "id": "bDM",
+        "x": 36,
+        "y": 42
+       },
+       {
+        "id": "bGK",
+        "x": 34,
+        "y": 100
+       },
+       {
+        "id": "bST",
+        "x": 30,
+        "y": 24
+       },
+       {
+        "id": "bLW",
+        "x": 56,
+        "y": 30
+       }
+      ],
+      "ball": {
+       "holder": "DM"
+      },
+      "focus": [
+       "DM",
+       "RW",
+       "ST"
+      ],
+      "steps": [
+       {
+        "caption": "Won it. The first look is forward: straight into the striker's feet.",
+        "dur": 2,
+        "moves": [
+         {
+          "id": "ST",
+          "path": [
+           [
+            34,
+            52
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "LW",
+          "path": [
+           [
+            13,
+            58
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "RW",
+          "path": [
+           [
+            56,
+            58
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "bLB",
+          "path": [
+           [
+            58,
+            44
+           ]
+          ],
+          "kind": "drop"
+         },
+         {
+          "id": "bRB",
+          "path": [
+           [
+            11,
+            44
+           ]
+          ],
+          "kind": "drop"
+         },
+         {
+          "id": "bDM",
+          "path": [
+           [
+            35,
+            47
+           ]
+          ],
+          "kind": "drop"
+         }
+        ],
+        "ball": {
+         "to": "ST",
+         "at": 0.15
+        }
+       },
+       {
+        "caption": "First-time pass wide into the space the full-back left.",
+        "dur": 2.2,
+        "moves": [
+         {
+          "id": "RW",
+          "path": [
+           [
+            57,
+            70
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "ST",
+          "path": [
+           [
+            35,
+            68
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "LW",
+          "path": [
+           [
+            15,
+            72
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "bLCB",
+          "path": [
+           [
+            42,
+            70
+           ]
+          ],
+          "kind": "drop"
+         },
+         {
+          "id": "bRCB",
+          "path": [
+           [
+            29,
+            72
+           ]
+          ],
+          "kind": "drop"
+         },
+         {
+          "id": "bLB",
+          "path": [
+           [
+            58,
+            54
+           ]
+          ],
+          "kind": "drop"
+         }
+        ],
+        "ball": {
+         "to": "RW",
+         "at": 0.2
+        }
+       },
+       {
+        "caption": "Three against two. The winger carries it until a center-back has to come.",
+        "dur": 2.6,
+        "moves": [
+         {
+          "id": "RW",
+          "path": [
+           [
+            54,
+            78
+           ],
+           [
+            50,
+            84
+           ]
+          ],
+          "kind": "dribble"
+         },
+         {
+          "id": "bLCB",
+          "path": [
+           [
+            46,
+            82
+           ]
+          ],
+          "kind": "rush"
+         },
+         {
+          "id": "ST",
+          "path": [
+           [
+            36,
+            80
+           ],
+           [
+            35,
+            88
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "bRCB",
+          "path": [
+           [
+            31,
+            84
+           ],
+           [
+            30,
+            89
+           ]
+          ],
+          "kind": "drop"
+         },
+         {
+          "id": "LW",
+          "path": [
+           [
+            18,
+            86
+           ]
+          ],
+          "kind": "run"
+         }
+        ]
+       },
+       {
+        "caption": "Square pass across the box: a tap-in for the striker.",
+        "dur": 1.6,
+        "moves": [
+         {
+          "id": "ST",
+          "path": [
+           [
+            35,
+            95
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "bGK",
+          "path": [
+           [
+            37,
+            101
+           ]
+          ],
+          "kind": "drop"
+         }
+        ],
+        "ball": {
+         "to": "ST",
+         "at": 0.2
+        }
+       }
+      ]
+     }
+    }
+   },
+   {
+    "id": "press_trap",
+    "title": "High press",
+    "desc": "Let them pass wide, then trap the full-back on the sideline.",
+    "levels": [
+     2,
+     3
+    ],
+    "lesson": {
+     "board": {
+      "title": "High press: trap the full-back",
+      "a": "433",
+      "b": "433",
+      "view": [
+       38,
+       107
+      ],
+      "players": [
+       {
+        "id": "ST",
+        "x": 34,
+        "y": 86
+       },
+       {
+        "id": "LW",
+        "x": 15,
+        "y": 82
+       },
+       {
+        "id": "RW",
+        "x": 53,
+        "y": 82
+       },
+       {
+        "id": "LCM",
+        "x": 25,
+        "y": 72
+       },
+       {
+        "id": "RCM",
+        "x": 43,
+        "y": 72
+       },
+       {
+        "id": "DM",
+        "x": 34,
+        "y": 62
+       },
+       {
+        "id": "LB",
+        "x": 11,
+        "y": 60
+       },
+       {
+        "id": "RB",
+        "x": 57,
+        "y": 60
+       },
+       {
+        "id": "LCB",
+        "x": 27,
+        "y": 50
+       },
+       {
+        "id": "RCB",
+        "x": 41,
+        "y": 50
+       },
+       {
+        "id": "GK",
+        "x": 34,
+        "y": 22
+       },
+       {
+        "id": "bRB",
+        "x": 7,
+        "y": 74
+       },
+       {
+        "id": "bLB",
+        "x": 61,
+        "y": 74
+       }
+      ],
+      "ball": {
+       "holder": "bGK"
+      },
+      "focus": [
+       "ST"
+      ],
+      "zones": [
+       {
+        "shape": "rect",
+        "x": 11,
+        "y": 73,
+        "w": 18,
+        "h": 16,
+        "label": "Trap",
+        "team": "a",
+        "step": 2
+       }
+      ],
+      "steps": [
+       {
+        "caption": "Trigger: the keeper plays it short to the center-back. Go.",
+        "dur": 2.2,
+        "moves": [
+         {
+          "id": "ST",
+          "path": [
+           [
+            31,
+            90
+           ],
+           [
+            28.5,
+            89.5
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "LW",
+          "path": [
+           [
+            12,
+            79
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "LCM",
+          "path": [
+           [
+            23,
+            68
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "ball": {
+         "to": "bRCB",
+         "at": 0.05
+        }
+       },
+       {
+        "caption": "The striker's curved run blocks the pass back. The only option is wide.",
+        "dur": 2.2,
+        "moves": [
+         {
+          "id": "ST",
+          "path": [
+           [
+            27,
+            87.6
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "LW",
+          "path": [
+           [
+            9.8,
+            77.2
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "LCM",
+          "path": [
+           [
+            20.5,
+            66.5
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "LB",
+          "path": [
+           [
+            9,
+            58
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "ball": {
+         "to": "bRB",
+         "at": 0.2
+        }
+       },
+       {
+        "caption": "Trapped on the touchline: the forced ball down the line gets cut out.",
+        "dur": 2,
+        "moves": [
+         {
+          "id": "LB",
+          "path": [
+           [
+            9,
+            55.5
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "bRW",
+          "path": [
+           [
+            8,
+            51
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "ball": {
+         "to": "LB",
+         "at": 0.15
+        }
+       }
+      ]
+     }
+    }
+   },
+   {
+    "id": "counter_press",
+    "title": "Counter-press",
+    "desc": "Win the ball back in the seconds after losing it.",
+    "levels": [
+     3
+    ],
+    "lesson": {
+     "board": {
+      "title": "Lost it: counter-press",
+      "a": "433",
+      "b": "433",
+      "view": [
+       46,
+       107
+      ],
+      "players": [
+       {
+        "id": "RCM",
+        "x": 44,
+        "y": 76
+       },
+       {
+        "id": "ST",
+        "x": 34,
+        "y": 86
+       },
+       {
+        "id": "RW",
+        "x": 58,
+        "y": 82
+       },
+       {
+        "id": "LCM",
+        "x": 24,
+        "y": 74
+       },
+       {
+        "id": "DM",
+        "x": 34,
+        "y": 64
+       },
+       {
+        "id": "RB",
+        "x": 52,
+        "y": 64
+       },
+       {
+        "id": "LB",
+        "x": 14,
+        "y": 64
+       },
+       {
+        "id": "LW",
+        "x": 8,
+        "y": 82
+       },
+       {
+        "id": "LCB",
+        "x": 26,
+        "y": 52
+       },
+       {
+        "id": "RCB",
+        "x": 42,
+        "y": 52
+       },
+       {
+        "id": "GK",
+        "x": 34,
+        "y": 30
+       },
+       {
+        "id": "bLCM",
+        "x": 47,
+        "y": 79
+       },
+       {
+        "id": "bDM",
+        "x": 34,
+        "y": 80
+       },
+       {
+        "id": "bRCM",
+        "x": 24,
+        "y": 82
+       },
+       {
+        "id": "bLB",
+        "x": 58,
+        "y": 88
+       },
+       {
+        "id": "bLCB",
+        "x": 42,
+        "y": 92
+       },
+       {
+        "id": "bRCB",
+        "x": 26,
+        "y": 92
+       },
+       {
+        "id": "bRB",
+        "x": 10,
+        "y": 88
+       },
+       {
+        "id": "bLW",
+        "x": 58,
+        "y": 70
+       },
+       {
+        "id": "bRW",
+        "x": 10,
+        "y": 68
+       },
+       {
+        "id": "bST",
+        "x": 36,
+        "y": 70
+       },
+       {
+        "id": "bGK",
+        "x": 34,
+        "y": 101
+       }
+      ],
+      "ball": {
+       "holder": "RCM"
+      },
+      "focus": [
+       "RCM",
+       "DM",
+       "RW"
+      ],
+      "zones": [
+       {
+        "shape": "ellipse",
+        "x": 46,
+        "y": 77,
+        "w": 18,
+        "h": 14,
+        "label": "Swarm",
+        "team": "a",
+        "step": 2,
+        "until": 2
+       }
+      ],
+      "steps": [
+       {
+        "caption": "The pass is cut out. Ball lost, high up the field.",
+        "dur": 1.6,
+        "moves": [
+         {
+          "id": "bLCM",
+          "path": [
+           [
+            47,
+            78
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "ball": {
+         "to": "bLCM",
+         "at": 0.3
+        }
+       },
+       {
+        "caption": "Counter-press: the three nearest swarm the ball; others block the passes out.",
+        "dur": 2,
+        "moves": [
+         {
+          "id": "RCM",
+          "path": [
+           [
+            46,
+            76.2
+           ]
+          ],
+          "kind": "rush"
+         },
+         {
+          "id": "DM",
+          "path": [
+           [
+            42,
+            73
+           ]
+          ],
+          "kind": "rush"
+         },
+         {
+          "id": "RW",
+          "path": [
+           [
+            52,
+            80
+           ]
+          ],
+          "kind": "rush"
+         },
+         {
+          "id": "RB",
+          "path": [
+           [
+            55,
+            68
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "LCM",
+          "path": [
+           [
+            32,
+            78
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "ST",
+          "path": [
+           [
+            38,
+            84
+           ]
+          ],
+          "kind": "run"
+         }
+        ]
+       },
+       {
+        "caption": "No pass on and no time: ball won back within seconds, near their goal.",
+        "dur": 1.6,
+        "moves": [
+         {
+          "id": "RCM",
+          "path": [
+           [
+            46,
+            77.5
+           ]
+          ],
+          "kind": "rush"
+         }
+        ],
+        "ball": {
+         "to": "RCM",
+         "at": 0.4
+        }
+       },
+       {
+        "caption": "Their defense is still out of shape. Straight through to the striker.",
+        "dur": 1.8,
+        "moves": [
+         {
+          "id": "ST",
+          "path": [
+           [
+            37,
+            93
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "bLCB",
+          "path": [
+           [
+            40,
+            95
+           ]
+          ],
+          "kind": "drop"
+         }
+        ],
+        "ball": {
+         "to": "ST",
+         "at": 0.35
+        }
+       }
+      ]
+     }
+    }
+   },
+   {
+    "id": "p_through_press",
+    "title": "Playing out from a goal kick",
+    "desc": "Center-backs split and a midfielder drops to beat the first presser.",
+    "levels": [
+     3
+    ],
+    "lesson": {
+     "board": {
+      "title": "Goal kick: split and play out",
+      "a": "433",
+      "b": "433",
+      "view": [
+       -3,
+       50
+      ],
+      "players": [
+       {
+        "id": "GK",
+        "x": 34,
+        "y": 4
+       },
+       {
+        "id": "LCB",
+        "x": 28,
+        "y": 9
+       },
+       {
+        "id": "RCB",
+        "x": 40,
+        "y": 9
+       },
+       {
+        "id": "DM",
+        "x": 34,
+        "y": 22
+       },
+       {
+        "id": "LB",
+        "x": 8,
+        "y": 24
+       },
+       {
+        "id": "RB",
+        "x": 60,
+        "y": 24
+       },
+       {
+        "id": "LCM",
+        "x": 22,
+        "y": 32
+       },
+       {
+        "id": "RCM",
+        "x": 46,
+        "y": 32
+       },
+       {
+        "id": "bST",
+        "x": 34,
+        "y": 28
+       },
+       {
+        "id": "bRW",
+        "x": 16,
+        "y": 28
+       },
+       {
+        "id": "bLW",
+        "x": 52,
+        "y": 28
+       },
+       {
+        "id": "bRCM",
+        "x": 26,
+        "y": 40
+       },
+       {
+        "id": "bLCM",
+        "x": 42,
+        "y": 40
+       }
+      ],
+      "ball": {
+       "holder": "GK"
+      },
+      "focus": [
+       "LCB",
+       "RCB",
+       "DM"
+      ],
+      "steps": [
+       {
+        "caption": "Goal kick. The center-backs split to the edges of the box; the 6 drops in.",
+        "dur": 2.2,
+        "moves": [
+         {
+          "id": "LCB",
+          "path": [
+           [
+            18,
+            11
+           ],
+           [
+            14,
+            13
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "RCB",
+          "path": [
+           [
+            50,
+            11
+           ],
+           [
+            54,
+            13
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "DM",
+          "path": [
+           [
+            34,
+            19
+           ]
+          ],
+          "kind": "drop"
+         },
+         {
+          "id": "bST",
+          "path": [
+           [
+            30,
+            22
+           ]
+          ],
+          "kind": "run"
+         }
+        ]
+       },
+       {
+        "caption": "One forward can't cover three. The keeper passes to the free center-back.",
+        "dur": 2,
+        "moves": [
+         {
+          "id": "bST",
+          "path": [
+           [
+            22,
+            14
+           ]
+          ],
+          "kind": "rush",
+          "delay": 0.3
+         },
+         {
+          "id": "bRW",
+          "path": [
+           [
+            14,
+            22
+           ]
+          ],
+          "kind": "rush",
+          "delay": 0.3
+         }
+        ],
+        "ball": {
+         "to": "LCB",
+         "at": 0.1
+        }
+       },
+       {
+        "caption": "The center-back is pressed, so plays forward to the midfielder checking in.",
+        "dur": 1.8,
+        "moves": [
+         {
+          "id": "LCM",
+          "path": [
+           [
+            17,
+            27
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "bRCM",
+          "path": [
+           [
+            22,
+            34
+           ]
+          ],
+          "kind": "rush"
+         }
+        ],
+        "ball": {
+         "to": "LCM",
+         "at": 0.35
+        }
+       },
+       {
+        "caption": "Out of pressure with the ball under control. Now attack.",
+        "dur": 2,
+        "moves": [
+         {
+          "id": "LCM",
+          "path": [
+           [
+            14,
+            34
+           ],
+           [
+            12,
+            40
+           ]
+          ],
+          "kind": "dribble"
+         },
+         {
+          "id": "LB",
+          "path": [
+           [
+            6,
+            36
+           ]
+          ],
+          "kind": "run"
+         }
+        ]
+       }
+      ]
+     }
+    }
+   }
+  ],
+  "setpieces": [
+   {
+    "id": "hs_corner_man",
+    "title": "Corner: man-marking",
+    "desc": "Each defender follows one attacker.",
+    "levels": [
+     1
+    ],
+    "lesson": {
+     "board": {
+      "title": "Man-marking a corner",
+      "a": "442",
+      "b": "442",
+      "view": [
+       76,
+       108
+      ],
+      "players": [
+       {
+        "id": "LM",
+        "x": 0.6,
+        "y": 104.6
+       },
+       {
+        "id": "LS",
+        "x": 30,
+        "y": 91
+       },
+       {
+        "id": "RS",
+        "x": 36,
+        "y": 91
+       },
+       {
+        "id": "LCB",
+        "x": 41,
+        "y": 94
+       },
+       {
+        "id": "RCB",
+        "x": 26,
+        "y": 93
+       },
+       {
+        "id": "RM",
+        "x": 47,
+        "y": 96
+       },
+       {
+        "id": "LCM",
+        "x": 20,
+        "y": 86
+       },
+       {
+        "id": "bLS",
+        "x": 30,
+        "y": 93.5
+       },
+       {
+        "id": "bRS",
+        "x": 36.4,
+        "y": 93.4
+       },
+       {
+        "id": "bLCM",
+        "x": 41,
+        "y": 96.6
+       },
+       {
+        "id": "bRCM",
+        "x": 25.5,
+        "y": 95.6
+       },
+       {
+        "id": "bLM",
+        "x": 46,
+        "y": 98.5
+       },
+       {
+        "id": "bRM",
+        "x": 20.5,
+        "y": 88.6
+       },
+       {
+        "id": "bLB",
+        "x": 33,
+        "y": 100.5
+       },
+       {
+        "id": "bRB",
+        "x": 14,
+        "y": 89
+       },
+       {
+        "id": "bGK",
+        "x": 34,
+        "y": 104
+       }
+      ],
+      "ball": {
+       "holder": "LM"
+      },
+      "focus": [
+       "RS",
+       "bRS"
+      ],
+      "steps": [
+       {
+        "caption": "Every attacker has a marker standing between them and the goal.",
+        "dur": 1.8,
+        "moves": []
+       },
+       {
+        "caption": "Runs start. Each marker goes with one runner.",
+        "dur": 1.8,
+        "moves": [
+         {
+          "id": "LS",
+          "path": [
+           [
+            29,
+            97
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "bLS",
+          "path": [
+           [
+            29.5,
+            99.4
+           ]
+          ],
+          "kind": "drop"
+         },
+         {
+          "id": "LCB",
+          "path": [
+           [
+            43,
+            99
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "bLCM",
+          "path": [
+           [
+            42.5,
+            101
+           ]
+          ],
+          "kind": "drop"
+         },
+         {
+          "id": "RS",
+          "path": [
+           [
+            37,
+            95
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "bRS",
+          "path": [
+           [
+            36.5,
+            97.5
+           ]
+          ],
+          "kind": "drop"
+         }
+        ]
+       },
+       {
+        "caption": "One runner checks toward the ball, then spins away. The marker turns the wrong way.",
+        "dur": 1.6,
+        "moves": [
+         {
+          "id": "RS",
+          "path": [
+           [
+            34.5,
+            96.8
+           ],
+           [
+            38,
+            99
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "bRS",
+          "path": [
+           [
+            33.5,
+            98.5
+           ]
+          ],
+          "kind": "drop"
+         }
+        ]
+       },
+       {
+        "caption": "Free at the back post. Header in.",
+        "dur": 1.6,
+        "moves": [
+         {
+          "id": "bGK",
+          "path": [
+           [
+            33,
+            103.5
+           ]
+          ],
+          "kind": "drop"
+         }
+        ],
+        "ball": {
+         "to": "RS",
+         "at": 0.3
+        }
+       }
+      ]
+     }
+    }
+   },
+   {
+    "id": "p_corner_zonal",
+    "title": "Corner: zonal marking",
+    "desc": "Defenders hold fixed spots and attack the ball.",
+    "levels": [
+     3
+    ],
+    "lesson": {
+     "board": {
+      "title": "Zonal corner: attack the ball",
+      "a": "433",
+      "b": "433",
+      "view": [
+       76,
+       108
+      ],
+      "players": [
+       {
+        "id": "RW",
+        "x": 67.4,
+        "y": 104.6
+       },
+       {
+        "id": "ST",
+        "x": 32,
+        "y": 91
+       },
+       {
+        "id": "LCB",
+        "x": 28,
+        "y": 93
+       },
+       {
+        "id": "RCB",
+        "x": 38,
+        "y": 92
+       },
+       {
+        "id": "LCM",
+        "x": 42,
+        "y": 90
+       },
+       {
+        "id": "LW",
+        "x": 24,
+        "y": 90
+       },
+       {
+        "id": "RCM",
+        "x": 34,
+        "y": 85
+       },
+       {
+        "id": "bLCB",
+        "x": 30,
+        "y": 99.5
+       },
+       {
+        "id": "bDM",
+        "x": 34.5,
+        "y": 99.5
+       },
+       {
+        "id": "bRCB",
+        "x": 39,
+        "y": 99.5
+       },
+       {
+        "id": "bLB",
+        "x": 43.5,
+        "y": 99
+       },
+       {
+        "id": "bRCM",
+        "x": 28.5,
+        "y": 95
+       },
+       {
+        "id": "bLCM",
+        "x": 38.5,
+        "y": 95
+       },
+       {
+        "id": "bRB",
+        "x": 33,
+        "y": 93.5
+       },
+       {
+        "id": "bLW",
+        "x": 23,
+        "y": 87
+       },
+       {
+        "id": "bRW",
+        "x": 45,
+        "y": 86
+       },
+       {
+        "id": "bGK",
+        "x": 34,
+        "y": 104
+       }
+      ],
+      "ball": {
+       "holder": "RW"
+      },
+      "focus": [
+       "bLCB",
+       "bDM",
+       "bRCB"
+      ],
+      "zones": [
+       {
+        "shape": "rect",
+        "x": 34,
+        "y": 99.5,
+        "w": 18.3,
+        "h": 3,
+        "label": "Zones",
+        "team": "b",
+        "until": 2
+       }
+      ],
+      "steps": [
+       {
+        "caption": "Four defenders on spots along the six-yard line; three mark the main runners.",
+        "dur": 1.8,
+        "moves": []
+       },
+       {
+        "caption": "Attackers sprint at the six-yard box. The zonal defenders watch the ball, not the runners.",
+        "dur": 1.8,
+        "moves": [
+         {
+          "id": "ST",
+          "path": [
+           [
+            33,
+            96.5
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "LCB",
+          "path": [
+           [
+            29,
+            97
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "RCB",
+          "path": [
+           [
+            37,
+            96
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "bRB",
+          "path": [
+           [
+            33.5,
+            95.5
+           ]
+          ],
+          "kind": "drop"
+         },
+         {
+          "id": "bRCM",
+          "path": [
+           [
+            29.5,
+            96.5
+           ]
+          ],
+          "kind": "drop"
+         }
+        ]
+       },
+       {
+        "caption": "The ball comes in. The zone defender steps forward and heads it away first.",
+        "dur": 1.6,
+        "moves": [
+         {
+          "id": "bDM",
+          "path": [
+           [
+            34,
+            97.8
+           ]
+          ],
+          "kind": "rush"
+         }
+        ],
+        "ball": {
+         "to": "bDM",
+         "at": 0.5
+        }
+       },
+       {
+        "caption": "Cleared to the edge, where two players wait to start a counter.",
+        "dur": 1.4,
+        "moves": [],
+        "ball": {
+         "to": "bLW",
+         "at": 0.3
+        }
+       }
+      ]
+     }
+    }
+   },
+   {
+    "id": "c_short_corner",
+    "title": "Short corner",
+    "desc": "Two against one by the flag to change the angle of the cross.",
+    "levels": [
+     2
+    ],
+    "lesson": {
+     "board": {
+      "title": "Short corner: two against one",
+      "a": "433",
+      "b": "433",
+      "view": [
+       74,
+       108
+      ],
+      "players": [
+       {
+        "id": "LW",
+        "x": 0.6,
+        "y": 104.6
+       },
+       {
+        "id": "LCM",
+        "x": 8,
+        "y": 98
+       },
+       {
+        "id": "ST",
+        "x": 31,
+        "y": 93
+       },
+       {
+        "id": "RCB",
+        "x": 36,
+        "y": 92
+       },
+       {
+        "id": "LCB",
+        "x": 40,
+        "y": 95
+       },
+       {
+        "id": "RW",
+        "x": 46,
+        "y": 94
+       },
+       {
+        "id": "RCM",
+        "x": 22,
+        "y": 86
+       },
+       {
+        "id": "bRW",
+        "x": 10,
+        "y": 94.5
+       },
+       {
+        "id": "bRCB",
+        "x": 30.5,
+        "y": 95.5
+       },
+       {
+        "id": "bLCB",
+        "x": 36,
+        "y": 94.4
+       },
+       {
+        "id": "bDM",
+        "x": 40.5,
+        "y": 97.6
+       },
+       {
+        "id": "bLB",
+        "x": 45.5,
+        "y": 96.8
+       },
+       {
+        "id": "bRCM",
+        "x": 24,
+        "y": 90
+       },
+       {
+        "id": "bLCM",
+        "x": 34,
+        "y": 101
+       },
+       {
+        "id": "bGK",
+        "x": 34,
+        "y": 104
+       }
+      ],
+      "ball": {
+       "holder": "LW"
+      },
+      "focus": [
+       "LW",
+       "LCM"
+      ],
+      "steps": [
+       {
+        "caption": "A teammate jogs out to the corner. Now it's two attackers against one defender.",
+        "dur": 1.8,
+        "moves": [
+         {
+          "id": "LCM",
+          "path": [
+           [
+            5,
+            101
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "bRW",
+          "path": [
+           [
+            7,
+            99
+           ]
+          ],
+          "kind": "rush"
+         }
+        ]
+       },
+       {
+        "caption": "Short pass. The defender has to choose who to close.",
+        "dur": 1.6,
+        "moves": [
+         {
+          "id": "bRW",
+          "path": [
+           [
+            5.5,
+            100
+           ]
+          ],
+          "kind": "rush"
+         }
+        ],
+        "ball": {
+         "to": "LCM",
+         "at": 0.2
+        }
+       },
+       {
+        "caption": "Pass straight back; the corner taker dribbles toward the box.",
+        "dur": 1.8,
+        "moves": [
+         {
+          "id": "LW",
+          "path": [
+           [
+            6,
+            103
+           ],
+           [
+            11,
+            101
+           ]
+          ],
+          "kind": "dribble"
+         }
+        ],
+        "ball": {
+         "to": "LW",
+         "at": 0.15
+        }
+       },
+       {
+        "caption": "A new angle: the cross comes from closer in, and the runners attack again.",
+        "dur": 1.8,
+        "moves": [
+         {
+          "id": "ST",
+          "path": [
+           [
+            32,
+            99
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "RCB",
+          "path": [
+           [
+            37,
+            100
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "bRCB",
+          "path": [
+           [
+            31,
+            101
+           ]
+          ],
+          "kind": "drop"
+         },
+         {
+          "id": "bLCB",
+          "path": [
+           [
+            37.5,
+            102
+           ]
+          ],
+          "kind": "drop"
+         }
+        ],
+        "ball": {
+         "to": "RCB",
+         "at": 0.5
+        }
+       }
+      ]
+     }
+    }
+   },
+   {
+    "id": "hs_wall",
+    "title": "Free kick: the wall",
+    "desc": "A wall 10 yards from the ball, and runners around it.",
+    "levels": [
+     1
+    ],
+    "lesson": {
+     "board": {
+      "title": "Free kick: the wall",
+      "a": "433",
+      "b": "433",
+      "view": [
+       70,
+       107
+      ],
+      "players": [
+       {
+        "id": "RCM",
+        "x": 33,
+        "y": 79
+       },
+       {
+        "id": "LCM",
+        "x": 30.5,
+        "y": 80.5
+       },
+       {
+        "id": "ST",
+        "x": 38.8,
+        "y": 87.8
+       },
+       {
+        "id": "LW",
+        "x": 18,
+        "y": 86
+       },
+       {
+        "id": "RW",
+        "x": 50,
+        "y": 85
+       },
+       {
+        "id": "bRCB",
+        "x": 29.2,
+        "y": 86
+       },
+       {
+        "id": "bLCB",
+        "x": 31,
+        "y": 86
+       },
+       {
+        "id": "bDM",
+        "x": 32.8,
+        "y": 86
+       },
+       {
+        "id": "bRCM",
+        "x": 34.6,
+        "y": 86
+       },
+       {
+        "id": "bLW",
+        "x": 47,
+        "y": 90
+       },
+       {
+        "id": "bRW",
+        "x": 21,
+        "y": 92
+       },
+       {
+        "id": "bLB",
+        "x": 44,
+        "y": 96
+       },
+       {
+        "id": "bRB",
+        "x": 26,
+        "y": 97
+       },
+       {
+        "id": "bGK",
+        "x": 35,
+        "y": 103.5
+       }
+      ],
+      "ball": {
+       "x": 32.5,
+       "y": 80
+      },
+      "focus": [
+       "RCM",
+       "bDM"
+      ],
+      "steps": [
+       {
+        "caption": "Foul 25 yards out. Defenders build a wall 10 yards from the ball.",
+        "dur": 2,
+        "moves": [
+         {
+          "id": "bRCB",
+          "path": [
+           [
+            29.2,
+            89.3
+           ]
+          ],
+          "kind": "drop"
+         },
+         {
+          "id": "bLCB",
+          "path": [
+           [
+            31,
+            89.3
+           ]
+          ],
+          "kind": "drop"
+         },
+         {
+          "id": "bDM",
+          "path": [
+           [
+            32.8,
+            89.3
+           ]
+          ],
+          "kind": "drop"
+         },
+         {
+          "id": "bRCM",
+          "path": [
+           [
+            34.6,
+            89.3
+           ]
+          ],
+          "kind": "drop"
+         }
+        ]
+       },
+       {
+        "caption": "An attacker stands at the end of the wall: at least a yard away from it.",
+        "dur": 1.6,
+        "moves": [
+         {
+          "id": "ST",
+          "path": [
+           [
+            37.4,
+            88
+           ]
+          ],
+          "kind": "run"
+         }
+        ]
+       },
+       {
+        "caption": "The attacker peels away as it's struck, opening a lane the keeper couldn't see.",
+        "dur": 2,
+        "moves": [
+         {
+          "id": "ST",
+          "path": [
+           [
+            41,
+            90
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "ball": {
+         "x": 36.8,
+         "y": 105.6,
+         "at": 0.45
+        }
+       }
+      ]
+     }
+    }
+   },
+   {
+    "id": "long_throw",
+    "title": "Long throw",
+    "desc": "A flat throw to the near post and a flick-on.",
+    "levels": [
+     1,
+     2
+    ],
+    "lesson": {
+     "board": {
+      "title": "Long throw: flick-on, back post",
+      "a": "433",
+      "b": "433",
+      "view": [
+       72,
+       108
+      ],
+      "players": [
+       {
+        "id": "LB",
+        "x": -1,
+        "y": 93
+       },
+       {
+        "id": "LCB",
+        "x": 28,
+        "y": 98
+       },
+       {
+        "id": "RCB",
+        "x": 33,
+        "y": 101
+       },
+       {
+        "id": "ST",
+        "x": 38,
+        "y": 97
+       },
+       {
+        "id": "RCM",
+        "x": 30,
+        "y": 93
+       },
+       {
+        "id": "LW",
+        "x": 22,
+        "y": 95
+       },
+       {
+        "id": "RW",
+        "x": 44,
+        "y": 93
+       },
+       {
+        "id": "bGK",
+        "x": 34,
+        "y": 104
+       },
+       {
+        "id": "bRCB",
+        "x": 29,
+        "y": 100.5
+       },
+       {
+        "id": "bLCB",
+        "x": 37,
+        "y": 100
+       },
+       {
+        "id": "bRB",
+        "x": 25,
+        "y": 98
+       },
+       {
+        "id": "bLB",
+        "x": 41,
+        "y": 97
+       },
+       {
+        "id": "bDM",
+        "x": 32,
+        "y": 95.5
+       },
+       {
+        "id": "bRCM",
+        "x": 22,
+        "y": 92
+       },
+       {
+        "id": "bLCM",
+        "x": 41,
+        "y": 93
+       }
+      ],
+      "ball": {
+       "holder": "LB"
+      },
+      "focus": [
+       "LB",
+       "LCB"
+      ],
+      "steps": [
+       {
+        "caption": "The box is packed. One attacker stands right in front of the keeper.",
+        "dur": 1.8,
+        "moves": [
+         {
+          "id": "RCB",
+          "path": [
+           [
+            33.5,
+            102
+           ]
+          ],
+          "kind": "screen"
+         },
+         {
+          "id": "ST",
+          "path": [
+           [
+            40,
+            98
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "bLB",
+          "path": [
+           [
+            42.5,
+            99
+           ]
+          ],
+          "kind": "drop"
+         }
+        ]
+       },
+       {
+        "caption": "Flat, fast throw to the near post. The target flicks it on.",
+        "dur": 1.8,
+        "moves": [
+         {
+          "id": "LCB",
+          "path": [
+           [
+            27,
+            99.5
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "bRCB",
+          "path": [
+           [
+            29,
+            101.5
+           ]
+          ],
+          "kind": "drop"
+         }
+        ],
+        "ball": {
+         "to": "LCB",
+         "at": 0.5
+        }
+       },
+       {
+        "caption": "It skims across the six-yard box to the back-post runner.",
+        "dur": 1.6,
+        "moves": [
+         {
+          "id": "ST",
+          "path": [
+           [
+            40,
+            101.5
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "bLCB",
+          "path": [
+           [
+            38,
+            102
+           ]
+          ],
+          "kind": "drop"
+         },
+         {
+          "id": "bGK",
+          "path": [
+           [
+            31,
+            103.5
+           ]
+          ],
+          "kind": "drop"
+         }
+        ],
+        "ball": {
+         "to": "ST",
+         "at": 0.35
+        }
+       },
+       {
+        "caption": "Bundled in from a yard out. Goal.",
+        "dur": 1.2,
+        "moves": [],
+        "ball": {
+         "x": 36.5,
+         "y": 105.6,
+         "at": 0.1
+        }
+       }
+      ]
+     }
+    }
+   }
+  ]
+ }
+}

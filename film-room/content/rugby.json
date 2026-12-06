@@ -1,0 +1,6492 @@
+{
+ "sport": "rugby",
+ "levels": [
+  "Youth",
+  "Fifteens",
+  "Sevens"
+ ],
+ "tabs": [
+  {
+   "key": "setpieces",
+   "title": "Set pieces"
+  },
+  {
+   "key": "attack",
+   "title": "Attack"
+  },
+  {
+   "key": "defence",
+   "title": "Defence"
+  }
+ ],
+ "topics": {
+  "setpieces": [
+   {
+    "id": "lineout",
+    "title": "Lineout",
+    "desc": "Two lines, a gap, and the backs 10 m away.",
+    "levels": [
+     1
+    ],
+    "lesson": {
+     "board": {
+      "title": "Lineout: who stands where",
+      "players": [
+       {
+        "id": "2",
+        "team": "a",
+        "label": "2",
+        "x": -1.5,
+        "y": 40
+       },
+       {
+        "id": "1",
+        "team": "a",
+        "label": "1",
+        "x": 6,
+        "y": 39.2
+       },
+       {
+        "id": "4",
+        "team": "a",
+        "label": "4",
+        "x": 7.8,
+        "y": 39.2
+       },
+       {
+        "id": "3",
+        "team": "a",
+        "label": "3",
+        "x": 9.6,
+        "y": 39.2
+       },
+       {
+        "id": "5",
+        "team": "a",
+        "label": "5",
+        "x": 11.4,
+        "y": 39.2
+       },
+       {
+        "id": "6",
+        "team": "a",
+        "label": "6",
+        "x": 13.2,
+        "y": 39.2
+       },
+       {
+        "id": "8",
+        "team": "a",
+        "label": "8",
+        "x": 15,
+        "y": 39.2
+       },
+       {
+        "id": "9",
+        "team": "a",
+        "label": "9",
+        "x": 11.4,
+        "y": 37.2
+       },
+       {
+        "id": "7",
+        "team": "a",
+        "label": "7",
+        "x": 20,
+        "y": 30
+       },
+       {
+        "id": "10",
+        "team": "a",
+        "label": "10",
+        "x": 26,
+        "y": 29.5
+       },
+       {
+        "id": "12",
+        "team": "a",
+        "label": "12",
+        "x": 33,
+        "y": 28.5
+       },
+       {
+        "id": "13",
+        "team": "a",
+        "label": "13",
+        "x": 40,
+        "y": 27.5
+       },
+       {
+        "id": "14",
+        "team": "a",
+        "label": "14",
+        "x": 56,
+        "y": 27
+       },
+       {
+        "id": "11",
+        "team": "a",
+        "label": "11",
+        "x": 14,
+        "y": 24
+       },
+       {
+        "id": "15",
+        "team": "a",
+        "label": "15",
+        "x": 33,
+        "y": 18
+       },
+       {
+        "id": "b2",
+        "team": "b",
+        "label": "2",
+        "x": 3,
+        "y": 42
+       },
+       {
+        "id": "b1",
+        "team": "b",
+        "label": "1",
+        "x": 6,
+        "y": 40.8
+       },
+       {
+        "id": "b4",
+        "team": "b",
+        "label": "4",
+        "x": 7.8,
+        "y": 40.8
+       },
+       {
+        "id": "b3",
+        "team": "b",
+        "label": "3",
+        "x": 9.6,
+        "y": 40.8
+       },
+       {
+        "id": "b5",
+        "team": "b",
+        "label": "5",
+        "x": 11.4,
+        "y": 40.8
+       },
+       {
+        "id": "b6",
+        "team": "b",
+        "label": "6",
+        "x": 13.2,
+        "y": 40.8
+       },
+       {
+        "id": "b8",
+        "team": "b",
+        "label": "8",
+        "x": 15,
+        "y": 40.8
+       },
+       {
+        "id": "b9",
+        "team": "b",
+        "label": "9",
+        "x": 11.4,
+        "y": 42.8
+       },
+       {
+        "id": "b7",
+        "team": "b",
+        "label": "7",
+        "x": 20,
+        "y": 50.5
+       },
+       {
+        "id": "b10",
+        "team": "b",
+        "label": "10",
+        "x": 26,
+        "y": 50.5
+       },
+       {
+        "id": "b12",
+        "team": "b",
+        "label": "12",
+        "x": 33,
+        "y": 51
+       },
+       {
+        "id": "b13",
+        "team": "b",
+        "label": "13",
+        "x": 40,
+        "y": 51.5
+       },
+       {
+        "id": "b11",
+        "team": "b",
+        "label": "11",
+        "x": 56,
+        "y": 52
+       },
+       {
+        "id": "b14",
+        "team": "b",
+        "label": "14",
+        "x": 14,
+        "y": 55
+       },
+       {
+        "id": "b15",
+        "team": "b",
+        "label": "15",
+        "x": 35,
+        "y": 70
+       }
+      ],
+      "view": [
+       16,
+       58
+      ],
+      "ball": {
+       "holder": "2"
+      },
+      "focus": [
+       "5",
+       "10"
+      ],
+      "zones": [
+       {
+        "shape": "rect",
+        "x": 44,
+        "y": 30,
+        "w": 52,
+        "h": 0.5,
+        "label": "10 m back",
+        "team": "a",
+        "until": 1
+       },
+       {
+        "shape": "rect",
+        "x": 44,
+        "y": 50,
+        "w": 52,
+        "h": 0.5,
+        "label": "10 m back",
+        "team": "b",
+        "until": 1
+       }
+      ],
+      "notes": [
+       {
+        "x": 10.5,
+        "y": 45.5,
+        "text": "mark of touch"
+       }
+      ],
+      "steps": [
+       {
+        "caption": "The hooker throws straight down the gap. Teammates lift the jumper to catch it.",
+        "dur": 2,
+        "moves": [
+         {
+          "id": "10",
+          "path": [
+           [
+            26,
+            31
+           ]
+          ],
+          "kind": "run",
+          "delay": 0.5
+         },
+         {
+          "id": "12",
+          "path": [
+           [
+            33,
+            30
+           ]
+          ],
+          "kind": "run",
+          "delay": 0.5
+         },
+         {
+          "id": "13",
+          "path": [
+           [
+            40,
+            29
+           ]
+          ],
+          "kind": "run",
+          "delay": 0.5
+         },
+         {
+          "id": "b10",
+          "path": [
+           [
+            26,
+            49
+           ]
+          ],
+          "kind": "run",
+          "delay": 0.5
+         },
+         {
+          "id": "b12",
+          "path": [
+           [
+            33,
+            49.5
+           ]
+          ],
+          "kind": "run",
+          "delay": 0.5
+         },
+         {
+          "id": "b13",
+          "path": [
+           [
+            40,
+            50
+           ]
+          ],
+          "kind": "run",
+          "delay": 0.5
+         }
+        ],
+        "ball": {
+         "to": "5",
+         "at": 0.5
+        }
+       },
+       {
+        "caption": "The jumper taps it down to the scrum-half. Both backlines now move up.",
+        "dur": 1.8,
+        "moves": [
+         {
+          "id": "9",
+          "path": [
+           [
+            12,
+            36.5
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "10",
+          "path": [
+           [
+            25.5,
+            34
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "12",
+          "path": [
+           [
+            32,
+            33
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "13",
+          "path": [
+           [
+            39,
+            32
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "14",
+          "path": [
+           [
+            55,
+            31
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "b10",
+          "path": [
+           [
+            25.5,
+            46
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "b12",
+          "path": [
+           [
+            32,
+            46.5
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "b13",
+          "path": [
+           [
+            39,
+            47
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "b11",
+          "path": [
+           [
+            55,
+            48
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "ball": {
+         "to": "9",
+         "at": 0.4
+        }
+       },
+       {
+        "caption": "Scrum-half to fly-half, who attacks the space before the defence closes it.",
+        "dur": 2,
+        "moves": [
+         {
+          "id": "10",
+          "path": [
+           [
+            25,
+            37.5
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "12",
+          "path": [
+           [
+            31.5,
+            36.5
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "13",
+          "path": [
+           [
+            38.5,
+            35.5
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "14",
+          "path": [
+           [
+            55,
+            34.5
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "b10",
+          "path": [
+           [
+            25.5,
+            43
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "b12",
+          "path": [
+           [
+            32,
+            43.5
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "b13",
+          "path": [
+           [
+            39,
+            44
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "b11",
+          "path": [
+           [
+            55,
+            45
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "ball": {
+         "to": "10",
+         "at": 0.35
+        }
+       }
+      ]
+     }
+    }
+   },
+   {
+    "id": "short_lineout",
+    "title": "Short lineout",
+    "desc": "Fewer jumpers in the line, more runners outside it.",
+    "levels": [
+     1
+    ],
+    "lesson": {
+     "board": {
+      "title": "Four-man lineout, runners from deep",
+      "players": [
+       {
+        "id": "2",
+        "team": "a",
+        "label": "2",
+        "x": 71.5,
+        "y": 60
+       },
+       {
+        "id": "1",
+        "team": "a",
+        "label": "1",
+        "x": 65,
+        "y": 59.2
+       },
+       {
+        "id": "5",
+        "team": "a",
+        "label": "5",
+        "x": 63.2,
+        "y": 59.2
+       },
+       {
+        "id": "3",
+        "team": "a",
+        "label": "3",
+        "x": 61.4,
+        "y": 59.2
+       },
+       {
+        "id": "8",
+        "team": "a",
+        "label": "8",
+        "x": 59.6,
+        "y": 59.2
+       },
+       {
+        "id": "9",
+        "team": "a",
+        "label": "9",
+        "x": 62,
+        "y": 57.2
+       },
+       {
+        "id": "4",
+        "team": "a",
+        "label": "4",
+        "x": 52,
+        "y": 49.5
+       },
+       {
+        "id": "6",
+        "team": "a",
+        "label": "6",
+        "x": 47,
+        "y": 49.5
+       },
+       {
+        "id": "7",
+        "team": "a",
+        "label": "7",
+        "x": 42,
+        "y": 49.5
+       },
+       {
+        "id": "10",
+        "team": "a",
+        "label": "10",
+        "x": 35,
+        "y": 49
+       },
+       {
+        "id": "12",
+        "team": "a",
+        "label": "12",
+        "x": 28,
+        "y": 48.5
+       },
+       {
+        "id": "13",
+        "team": "a",
+        "label": "13",
+        "x": 21,
+        "y": 48
+       },
+       {
+        "id": "11",
+        "team": "a",
+        "label": "11",
+        "x": 9,
+        "y": 47
+       },
+       {
+        "id": "15",
+        "team": "a",
+        "label": "15",
+        "x": 30,
+        "y": 40
+       },
+       {
+        "id": "b2",
+        "team": "b",
+        "label": "2",
+        "x": 67,
+        "y": 62
+       },
+       {
+        "id": "b1",
+        "team": "b",
+        "label": "1",
+        "x": 65,
+        "y": 60.8
+       },
+       {
+        "id": "b5",
+        "team": "b",
+        "label": "5",
+        "x": 63.2,
+        "y": 60.8
+       },
+       {
+        "id": "b3",
+        "team": "b",
+        "label": "3",
+        "x": 61.4,
+        "y": 60.8
+       },
+       {
+        "id": "b8",
+        "team": "b",
+        "label": "8",
+        "x": 59.6,
+        "y": 60.8
+       },
+       {
+        "id": "b9",
+        "team": "b",
+        "label": "9",
+        "x": 62,
+        "y": 62.8
+       },
+       {
+        "id": "b4",
+        "team": "b",
+        "label": "4",
+        "x": 52,
+        "y": 70.5
+       },
+       {
+        "id": "b6",
+        "team": "b",
+        "label": "6",
+        "x": 47,
+        "y": 70.5
+       },
+       {
+        "id": "b7",
+        "team": "b",
+        "label": "7",
+        "x": 42,
+        "y": 70.5
+       },
+       {
+        "id": "b10",
+        "team": "b",
+        "label": "10",
+        "x": 35,
+        "y": 71
+       },
+       {
+        "id": "b12",
+        "team": "b",
+        "label": "12",
+        "x": 28,
+        "y": 71
+       },
+       {
+        "id": "b13",
+        "team": "b",
+        "label": "13",
+        "x": 21,
+        "y": 71.5
+       }
+      ],
+      "view": [
+       40,
+       76
+      ],
+      "ball": {
+       "holder": "2"
+      },
+      "focus": [
+       "6"
+      ],
+      "zones": [
+       {
+        "shape": "rect",
+        "x": 29,
+        "y": 50,
+        "w": 58,
+        "h": 0.5,
+        "label": "10 m back",
+        "team": "a",
+        "until": 1
+       },
+       {
+        "shape": "rect",
+        "x": 29,
+        "y": 70,
+        "w": 58,
+        "h": 0.5,
+        "label": "10 m back",
+        "team": "b",
+        "until": 1
+       }
+      ],
+      "steps": [
+       {
+        "caption": "A quick, short throw to the front of a four-man lineout.",
+        "dur": 1.6,
+        "moves": [
+         {
+          "id": "4",
+          "path": [
+           [
+            53,
+            52
+           ]
+          ],
+          "kind": "run",
+          "delay": 0.4
+         },
+         {
+          "id": "6",
+          "path": [
+           [
+            48,
+            52
+           ]
+          ],
+          "kind": "run",
+          "delay": 0.4
+         },
+         {
+          "id": "7",
+          "path": [
+           [
+            43,
+            52
+           ]
+          ],
+          "kind": "run",
+          "delay": 0.4
+         },
+         {
+          "id": "b4",
+          "path": [
+           [
+            52,
+            68
+           ]
+          ],
+          "kind": "run",
+          "delay": 0.4
+         },
+         {
+          "id": "b6",
+          "path": [
+           [
+            47,
+            68
+           ]
+          ],
+          "kind": "run",
+          "delay": 0.4
+         },
+         {
+          "id": "b7",
+          "path": [
+           [
+            42,
+            68
+           ]
+          ],
+          "kind": "run",
+          "delay": 0.4
+         }
+        ],
+        "ball": {
+         "to": "5",
+         "at": 0.5
+        }
+       },
+       {
+        "caption": "Down to the scrum-half, while three forwards run onto the ball from 10 m back.",
+        "dur": 1.8,
+        "moves": [
+         {
+          "id": "9",
+          "path": [
+           [
+            60,
+            57
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "4",
+          "path": [
+           [
+            54,
+            56
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "6",
+          "path": [
+           [
+            50,
+            56.5
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "7",
+          "path": [
+           [
+            45.5,
+            56
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "b4",
+          "path": [
+           [
+            53,
+            65
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "b6",
+          "path": [
+           [
+            49,
+            65
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "b7",
+          "path": [
+           [
+            44,
+            65.5
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "ball": {
+         "to": "9",
+         "at": 0.35
+        }
+       },
+       {
+        "caption": "The forward takes the pass at full speed and carries into midfield.",
+        "dur": 1.8,
+        "moves": [
+         {
+          "id": "6",
+          "path": [
+           [
+            50,
+            61.5
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "4",
+          "path": [
+           [
+            54,
+            60
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "7",
+          "path": [
+           [
+            46,
+            60
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "b6",
+          "path": [
+           [
+            50,
+            64.5
+           ]
+          ],
+          "kind": "rush"
+         }
+        ],
+        "ball": {
+         "to": "6",
+         "at": 0.3
+        }
+       }
+      ]
+     }
+    }
+   },
+   {
+    "id": "scrum",
+    "title": "Scrum",
+    "desc": "Eight against eight, with the backs 5 m behind.",
+    "levels": [
+     1
+    ],
+    "lesson": {
+     "board": {
+      "title": "Scrum: the 5 m offside lines",
+      "players": [
+       {
+        "id": "8",
+        "team": "a",
+        "label": "8",
+        "x": 35,
+        "y": 46.6
+       },
+       {
+        "id": "9",
+        "team": "a",
+        "label": "9",
+        "x": 38.6,
+        "y": 49.8
+       },
+       {
+        "id": "b8",
+        "team": "b",
+        "label": "8",
+        "x": 35,
+        "y": 53.4
+       },
+       {
+        "id": "b9",
+        "team": "b",
+        "label": "9",
+        "x": 38.8,
+        "y": 52.1
+       },
+       {
+        "id": "10",
+        "team": "a",
+        "label": "10",
+        "x": 29,
+        "y": 40.5
+       },
+       {
+        "id": "12",
+        "team": "a",
+        "label": "12",
+        "x": 22,
+        "y": 39.5
+       },
+       {
+        "id": "13",
+        "team": "a",
+        "label": "13",
+        "x": 15,
+        "y": 38.5
+       },
+       {
+        "id": "11",
+        "team": "a",
+        "label": "11",
+        "x": 6,
+        "y": 38
+       },
+       {
+        "id": "14",
+        "team": "a",
+        "label": "14",
+        "x": 63,
+        "y": 39
+       },
+       {
+        "id": "15",
+        "team": "a",
+        "label": "15",
+        "x": 31,
+        "y": 30
+       },
+       {
+        "id": "b10",
+        "team": "b",
+        "label": "10",
+        "x": 29,
+        "y": 59.5
+       },
+       {
+        "id": "b12",
+        "team": "b",
+        "label": "12",
+        "x": 22,
+        "y": 60
+       },
+       {
+        "id": "b13",
+        "team": "b",
+        "label": "13",
+        "x": 15,
+        "y": 60.5
+       },
+       {
+        "id": "b14",
+        "team": "b",
+        "label": "14",
+        "x": 6,
+        "y": 61
+       },
+       {
+        "id": "b11",
+        "team": "b",
+        "label": "11",
+        "x": 63,
+        "y": 60
+       },
+       {
+        "id": "b15",
+        "team": "b",
+        "label": "15",
+        "x": 35,
+        "y": 78
+       }
+      ],
+      "view": [
+       27,
+       66
+      ],
+      "ball": {
+       "holder": "9"
+      },
+      "focus": [
+       "9",
+       "8"
+      ],
+      "zones": [
+       {
+        "shape": "rect",
+        "x": 35,
+        "y": 47.9,
+        "w": 4,
+        "h": 3.6,
+        "label": "8 forwards",
+        "team": "a"
+       },
+       {
+        "shape": "rect",
+        "x": 35,
+        "y": 52.1,
+        "w": 4,
+        "h": 3.6,
+        "label": "8 forwards",
+        "team": "b"
+       },
+       {
+        "shape": "rect",
+        "x": 35,
+        "y": 41,
+        "w": 70,
+        "h": 0.5,
+        "label": "5 m back",
+        "team": "a",
+        "until": 3
+       },
+       {
+        "shape": "rect",
+        "x": 35,
+        "y": 59,
+        "w": 70,
+        "h": 0.5,
+        "label": "5 m back",
+        "team": "b",
+        "until": 3
+       }
+      ],
+      "steps": [
+       {
+        "caption": "The scrum-half rolls the ball in. The hooker heels it back to the number eight.",
+        "dur": 2,
+        "moves": [
+         {
+          "id": "9",
+          "path": [
+           [
+            37.8,
+            46.4
+           ]
+          ],
+          "kind": "run",
+          "delay": 0.4
+         },
+         {
+          "id": "b9",
+          "path": [
+           [
+            38.6,
+            50.6
+           ]
+          ],
+          "kind": "run",
+          "delay": 0.4
+         }
+        ],
+        "ball": {
+         "x": 35,
+         "y": 48,
+         "at": 0.3
+        }
+       },
+       {
+        "caption": "The ball sits at the number eight's feet. Both backlines must stay put.",
+        "dur": 1.6,
+        "moves": [],
+        "ball": {
+         "to": "8",
+         "at": 0.3
+        }
+       },
+       {
+        "caption": "The scrum-half picks it up: the scrum is over and the backs can go.",
+        "dur": 1.6,
+        "moves": [
+         {
+          "id": "9",
+          "path": [
+           [
+            36.6,
+            44.6
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "10",
+          "path": [
+           [
+            29,
+            42
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "12",
+          "path": [
+           [
+            22,
+            41
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "ball": {
+         "to": "9",
+         "at": 0.4
+        }
+       },
+       {
+        "caption": "Out to the fly-half. Both backlines charge into the gap.",
+        "dur": 2,
+        "moves": [
+         {
+          "id": "10",
+          "path": [
+           [
+            29,
+            44
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "12",
+          "path": [
+           [
+            22,
+            43
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "13",
+          "path": [
+           [
+            15,
+            42.5
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "11",
+          "path": [
+           [
+            6,
+            42
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "b10",
+          "path": [
+           [
+            29,
+            55
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "b12",
+          "path": [
+           [
+            22,
+            55.5
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "b13",
+          "path": [
+           [
+            15,
+            56
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "b14",
+          "path": [
+           [
+            6,
+            57
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "ball": {
+         "to": "10",
+         "at": 0.3
+        }
+       }
+      ]
+     }
+    }
+   },
+   {
+    "id": "kickoff",
+    "title": "Kick-off",
+    "desc": "A high, short kick just past the 10 m line, and a chase.",
+    "levels": [
+     0,
+     1
+    ],
+    "lesson": {
+     "board": {
+      "title": "Kick-off contest",
+      "players": [
+       {
+        "id": "10",
+        "team": "a",
+        "label": "10",
+        "x": 35,
+        "y": 48.5
+       },
+       {
+        "id": "4",
+        "team": "a",
+        "label": "4",
+        "x": 42,
+        "y": 49
+       },
+       {
+        "id": "5",
+        "team": "a",
+        "label": "5",
+        "x": 46,
+        "y": 49
+       },
+       {
+        "id": "6",
+        "team": "a",
+        "label": "6",
+        "x": 50,
+        "y": 49
+       },
+       {
+        "id": "7",
+        "team": "a",
+        "label": "7",
+        "x": 54,
+        "y": 49
+       },
+       {
+        "id": "14",
+        "team": "a",
+        "label": "14",
+        "x": 60,
+        "y": 49
+       },
+       {
+        "id": "8",
+        "team": "a",
+        "label": "8",
+        "x": 30,
+        "y": 49
+       },
+       {
+        "id": "12",
+        "team": "a",
+        "label": "12",
+        "x": 24,
+        "y": 49
+       },
+       {
+        "id": "13",
+        "team": "a",
+        "label": "13",
+        "x": 18,
+        "y": 49
+       },
+       {
+        "id": "11",
+        "team": "a",
+        "label": "11",
+        "x": 10,
+        "y": 49
+       },
+       {
+        "id": "b4",
+        "team": "b",
+        "label": "4",
+        "x": 47,
+        "y": 63
+       },
+       {
+        "id": "b5",
+        "team": "b",
+        "label": "5",
+        "x": 51,
+        "y": 63.5
+       },
+       {
+        "id": "b6",
+        "team": "b",
+        "label": "6",
+        "x": 55,
+        "y": 63
+       },
+       {
+        "id": "b2",
+        "team": "b",
+        "label": "2",
+        "x": 43,
+        "y": 66
+       },
+       {
+        "id": "b1",
+        "team": "b",
+        "label": "1",
+        "x": 59,
+        "y": 66
+       },
+       {
+        "id": "b9",
+        "team": "b",
+        "label": "9",
+        "x": 49,
+        "y": 70
+       },
+       {
+        "id": "b10",
+        "team": "b",
+        "label": "10",
+        "x": 40,
+        "y": 78
+       },
+       {
+        "id": "b15",
+        "team": "b",
+        "label": "15",
+        "x": 35,
+        "y": 90
+       },
+       {
+        "id": "b12",
+        "team": "b",
+        "label": "12",
+        "x": 25,
+        "y": 64
+       },
+       {
+        "id": "b13",
+        "team": "b",
+        "label": "13",
+        "x": 15,
+        "y": 65
+       },
+       {
+        "id": "b11",
+        "team": "b",
+        "label": "11",
+        "x": 62,
+        "y": 72
+       }
+      ],
+      "view": [
+       44,
+       82
+      ],
+      "ball": {
+       "holder": "10"
+      },
+      "focus": [
+       "b5"
+      ],
+      "zones": [
+       {
+        "shape": "rect",
+        "x": 35,
+        "y": 60,
+        "w": 70,
+        "h": 0.5,
+        "label": "10 m line",
+        "team": "b",
+        "until": 1
+       }
+      ],
+      "steps": [
+       {
+        "caption": "A drop kick from halfway, high and short toward the receiving forwards.",
+        "dur": 2.4,
+        "moves": [
+         {
+          "id": "4",
+          "path": [
+           [
+            46,
+            58
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "5",
+          "path": [
+           [
+            49.5,
+            58
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "6",
+          "path": [
+           [
+            53,
+            57.5
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "7",
+          "path": [
+           [
+            57,
+            58
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "14",
+          "path": [
+           [
+            61,
+            58
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "8",
+          "path": [
+           [
+            33,
+            56
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "b5",
+          "path": [
+           [
+            51,
+            62.5
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "b4",
+          "path": [
+           [
+            48,
+            62.5
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "b6",
+          "path": [
+           [
+            54,
+            62.5
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "ball": {
+         "x": 51,
+         "y": 62.5,
+         "at": 0.55
+        }
+       },
+       {
+        "caption": "The receiver jumps for it with support beside; the chasers arrive as it lands.",
+        "dur": 1.8,
+        "moves": [
+         {
+          "id": "5",
+          "path": [
+           [
+            49.5,
+            60
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "6",
+          "path": [
+           [
+            53,
+            59.5
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "7",
+          "path": [
+           [
+            56.5,
+            60
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "b9",
+          "path": [
+           [
+            49,
+            67
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "ball": {
+         "to": "b5",
+         "at": 0.2
+        }
+       },
+       {
+        "caption": "Ball secured and passed back to the scrum-half, who will kick it clear.",
+        "dur": 2,
+        "moves": [
+         {
+          "id": "4",
+          "path": [
+           [
+            46,
+            60
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "b10",
+          "path": [
+           [
+            42,
+            76
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "ball": {
+         "to": "b9",
+         "at": 0.5
+        }
+       }
+      ]
+     }
+    }
+   }
+  ],
+  "attack": [
+   {
+    "id": "draw_pass",
+    "title": "Draw and pass",
+    "desc": "Two against one: draw the defender, then pass.",
+    "levels": [
+     0
+    ],
+    "lesson": {
+     "board": {
+      "title": "Draw and pass, 2 v 1",
+      "players": [
+       {
+        "id": "12",
+        "team": "a",
+        "label": "12",
+        "x": 24,
+        "y": 50
+       },
+       {
+        "id": "13",
+        "team": "a",
+        "label": "13",
+        "x": 32,
+        "y": 48.5
+       },
+       {
+        "id": "b13",
+        "team": "b",
+        "label": "13",
+        "x": 29,
+        "y": 60
+       }
+      ],
+      "view": [
+       44,
+       74
+      ],
+      "ball": {
+       "holder": "12"
+      },
+      "focus": [
+       "12",
+       "13"
+      ],
+      "steps": [
+       {
+        "caption": "The carrier runs straight at the defender's inside shoulder.",
+        "dur": 2,
+        "moves": [
+         {
+          "id": "12",
+          "path": [
+           [
+            25.5,
+            55.5
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "13",
+          "path": [
+           [
+            32,
+            54
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "b13",
+          "path": [
+           [
+            28,
+            58.8
+           ]
+          ],
+          "kind": "run"
+         }
+        ]
+       },
+       {
+        "caption": "The defender commits to the tackle. Now the pass goes, just before contact.",
+        "dur": 1.4,
+        "moves": [
+         {
+          "id": "12",
+          "path": [
+           [
+            26.3,
+            57
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "b13",
+          "path": [
+           [
+            27.6,
+            59.4
+           ]
+          ],
+          "kind": "rush"
+         },
+         {
+          "id": "13",
+          "path": [
+           [
+            32.5,
+            57
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "ball": {
+         "to": "13",
+         "at": 0.6
+        }
+       },
+       {
+        "caption": "The support runner, wide and just behind, goes through the space.",
+        "dur": 2,
+        "moves": [
+         {
+          "id": "13",
+          "path": [
+           [
+            33.5,
+            68
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "b13",
+          "path": [
+           [
+            29.5,
+            62
+           ]
+          ],
+          "kind": "run"
+         }
+        ]
+       }
+      ]
+     }
+    }
+   },
+   {
+    "id": "pods",
+    "title": "Forward pods",
+    "desc": "Three forwards run at the line; the pass goes to them or behind them.",
+    "levels": [
+     1
+    ],
+    "lesson": {
+     "board": {
+      "title": "Pod with the 10 behind",
+      "a": "backline_attack",
+      "b": "flat_defense",
+      "view": [
+       34,
+       66
+      ],
+      "players": [
+       {
+        "id": "4",
+        "team": "a",
+        "x": 30,
+        "y": 48
+       },
+       {
+        "id": "8",
+        "x": 34,
+        "y": 47.5
+       },
+       {
+        "id": "6",
+        "x": 38,
+        "y": 48
+       },
+       {
+        "id": "9",
+        "x": 40,
+        "y": 46
+       },
+       {
+        "id": "10",
+        "x": 31,
+        "y": 43
+       },
+       {
+        "id": "12",
+        "x": 24,
+        "y": 43
+       },
+       {
+        "id": "13",
+        "x": 17,
+        "y": 42
+       },
+       {
+        "id": "11",
+        "x": 7,
+        "y": 41
+       },
+       {
+        "id": "b10",
+        "x": 30,
+        "y": 55
+       },
+       {
+        "id": "b6",
+        "x": 34,
+        "y": 54
+       },
+       {
+        "id": "b7",
+        "x": 38,
+        "y": 54
+       },
+       {
+        "id": "b12",
+        "x": 23,
+        "y": 55
+       },
+       {
+        "id": "b13",
+        "x": 16,
+        "y": 56
+       },
+       {
+        "id": "b14",
+        "x": 7,
+        "y": 57
+       }
+      ],
+      "remove": [
+       "7",
+       "15"
+      ],
+      "ball": {
+       "holder": "9"
+      },
+      "focus": [
+       "8",
+       "10"
+      ],
+      "steps": [
+       {
+        "caption": "The pod of three runs at the line. The scrum-half hits the middle man.",
+        "dur": 2,
+        "moves": [
+         {
+          "id": "4",
+          "path": [
+           [
+            30,
+            51
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "8",
+          "path": [
+           [
+            34,
+            51
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "6",
+          "path": [
+           [
+            37.5,
+            51
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "10",
+          "path": [
+           [
+            30,
+            46
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "b10",
+          "path": [
+           [
+            30,
+            54
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "b6",
+          "path": [
+           [
+            34,
+            53.5
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "b7",
+          "path": [
+           [
+            38,
+            53.5
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "ball": {
+         "to": "8",
+         "at": 0.35
+        }
+       },
+       {
+        "caption": "The defenders lock onto the pod. The ball goes out the back to the fly-half.",
+        "dur": 1.8,
+        "moves": [
+         {
+          "id": "8",
+          "path": [
+           [
+            34,
+            52
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "4",
+          "path": [
+           [
+            30.5,
+            52.5
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "10",
+          "path": [
+           [
+            28,
+            48.5
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "12",
+          "path": [
+           [
+            23,
+            46
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "13",
+          "path": [
+           [
+            16.5,
+            45
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "11",
+          "path": [
+           [
+            6.5,
+            45
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "ball": {
+         "to": "10",
+         "at": 0.5
+        }
+       },
+       {
+        "caption": "The fly-half attacks the next defenders with the backs outside.",
+        "dur": 2,
+        "moves": [
+         {
+          "id": "10",
+          "path": [
+           [
+            26.5,
+            50
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "12",
+          "path": [
+           [
+            22,
+            49.5
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "13",
+          "path": [
+           [
+            16,
+            48
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "b12",
+          "path": [
+           [
+            22.5,
+            53
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "b13",
+          "path": [
+           [
+            19,
+            53.5
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "ball": {
+         "to": "12",
+         "at": 0.45
+        }
+       },
+       {
+        "caption": "The outside defender bites inside. The centre goes through the space.",
+        "dur": 2,
+        "moves": [
+         {
+          "id": "13",
+          "path": [
+           [
+            14,
+            52
+           ],
+           [
+            13,
+            59
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "b14",
+          "path": [
+           [
+            9,
+            56
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "ball": {
+         "to": "13",
+         "at": 0.15
+        }
+       }
+      ]
+     }
+    }
+   },
+   {
+    "id": "shape_242",
+    "title": "2-4-2 shape",
+    "desc": "Forwards spread in groups of two, four and two across the field.",
+    "levels": [
+     0
+    ],
+    "lesson": {
+     "board": {
+      "title": "2-4-2 shape",
+      "players": [
+       {
+        "id": "4",
+        "team": "a",
+        "label": "4",
+        "x": 7,
+        "y": 45
+       },
+       {
+        "id": "5",
+        "team": "a",
+        "label": "5",
+        "x": 11,
+        "y": 45.5
+       },
+       {
+        "id": "1",
+        "team": "a",
+        "label": "1",
+        "x": 27,
+        "y": 46
+       },
+       {
+        "id": "2",
+        "team": "a",
+        "label": "2",
+        "x": 30.5,
+        "y": 46.5
+       },
+       {
+        "id": "3",
+        "team": "a",
+        "label": "3",
+        "x": 39.5,
+        "y": 46.5
+       },
+       {
+        "id": "6",
+        "team": "a",
+        "label": "6",
+        "x": 43,
+        "y": 46
+       },
+       {
+        "id": "7",
+        "team": "a",
+        "label": "7",
+        "x": 59,
+        "y": 45.5
+       },
+       {
+        "id": "8",
+        "team": "a",
+        "label": "8",
+        "x": 63,
+        "y": 45
+       },
+       {
+        "id": "9",
+        "team": "a",
+        "label": "9",
+        "x": 35,
+        "y": 47.2
+       },
+       {
+        "id": "10",
+        "team": "a",
+        "label": "10",
+        "x": 22,
+        "y": 42
+       },
+       {
+        "id": "12",
+        "team": "a",
+        "label": "12",
+        "x": 50,
+        "y": 42
+       },
+       {
+        "id": "15",
+        "team": "a",
+        "label": "15",
+        "x": 35,
+        "y": 32
+       },
+       {
+        "id": "b1",
+        "team": "b",
+        "label": "1",
+        "x": 32,
+        "y": 54
+       },
+       {
+        "id": "b2",
+        "team": "b",
+        "label": "2",
+        "x": 37,
+        "y": 54
+       },
+       {
+        "id": "b3",
+        "team": "b",
+        "label": "3",
+        "x": 42,
+        "y": 54.5
+       },
+       {
+        "id": "b4",
+        "team": "b",
+        "label": "4",
+        "x": 26,
+        "y": 55
+       },
+       {
+        "id": "b5",
+        "team": "b",
+        "label": "5",
+        "x": 47,
+        "y": 55
+       },
+       {
+        "id": "b10",
+        "team": "b",
+        "label": "10",
+        "x": 20,
+        "y": 56
+       },
+       {
+        "id": "b12",
+        "team": "b",
+        "label": "12",
+        "x": 53,
+        "y": 56
+       },
+       {
+        "id": "b13",
+        "team": "b",
+        "label": "13",
+        "x": 12,
+        "y": 57
+       },
+       {
+        "id": "b11",
+        "team": "b",
+        "label": "11",
+        "x": 61,
+        "y": 57.5
+       },
+       {
+        "id": "b15",
+        "team": "b",
+        "label": "15",
+        "x": 35,
+        "y": 72
+       }
+      ],
+      "view": [
+       28,
+       76
+      ],
+      "ball": {
+       "holder": "9"
+      },
+      "focus": [
+       "3",
+       "7"
+      ],
+      "zones": [
+       {
+        "shape": "ellipse",
+        "x": 35,
+        "y": 49.6,
+        "w": 6,
+        "h": 2.6,
+        "label": "ruck",
+        "team": "a"
+       },
+       {
+        "shape": "rect",
+        "x": 7.5,
+        "y": 40,
+        "w": 15,
+        "h": 3,
+        "label": "wide channel",
+        "team": "a",
+        "until": 1
+       },
+       {
+        "shape": "rect",
+        "x": 62.5,
+        "y": 40,
+        "w": 15,
+        "h": 3,
+        "label": "wide channel",
+        "team": "a",
+        "until": 1
+       }
+      ],
+      "steps": [
+       {
+        "caption": "The scrum-half passes to one of the middle pairs.",
+        "dur": 1.6,
+        "moves": [
+         {
+          "id": "3",
+          "path": [
+           [
+            39.5,
+            49
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "6",
+          "path": [
+           [
+            43,
+            48.5
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "ball": {
+         "to": "3",
+         "at": 0.4
+        }
+       },
+       {
+        "caption": "They carry into contact together. The wide pairs hold their width.",
+        "dur": 1.8,
+        "moves": [
+         {
+          "id": "3",
+          "path": [
+           [
+            40,
+            52
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "6",
+          "path": [
+           [
+            42.5,
+            50.5
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "b3",
+          "path": [
+           [
+            41,
+            54.8
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "b5",
+          "path": [
+           [
+            45,
+            54.5
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "9",
+          "path": [
+           [
+            39,
+            48
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "12",
+          "path": [
+           [
+            50,
+            45
+           ]
+          ],
+          "kind": "run"
+         }
+        ]
+       },
+       {
+        "caption": "Quick ball: the scrum-half passes to the link player outside.",
+        "dur": 1.6,
+        "moves": [
+         {
+          "id": "12",
+          "path": [
+           [
+            51,
+            47
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "7",
+          "path": [
+           [
+            59,
+            48
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "8",
+          "path": [
+           [
+            63,
+            47.5
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "b12",
+          "path": [
+           [
+            53,
+            54
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "b11",
+          "path": [
+           [
+            60,
+            55.5
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "ball": {
+         "to": "12",
+         "at": 0.4
+        }
+       },
+       {
+        "caption": "On to the wide pair, running at a thinly spread defence.",
+        "dur": 1.8,
+        "moves": [
+         {
+          "id": "7",
+          "path": [
+           [
+            58.5,
+            51.5
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "8",
+          "path": [
+           [
+            63,
+            50.5
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "12",
+          "path": [
+           [
+            52,
+            49
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "b11",
+          "path": [
+           [
+            60.5,
+            54.6
+           ]
+          ],
+          "kind": "rush"
+         }
+        ],
+        "ball": {
+         "to": "7",
+         "at": 0.3
+        }
+       }
+      ]
+     }
+    }
+   },
+   {
+    "id": "maul_5m",
+    "title": "Lineout drive",
+    "desc": "Catch, bind and drive from five metres out.",
+    "levels": [
+     1
+    ],
+    "lesson": {
+     "board": {
+      "title": "The 5 m lineout maul",
+      "players": [
+       {
+        "id": "2",
+        "team": "a",
+        "label": "2",
+        "x": -1.5,
+        "y": 92
+       },
+       {
+        "id": "1",
+        "team": "a",
+        "label": "1",
+        "x": 6,
+        "y": 91.2
+       },
+       {
+        "id": "4",
+        "team": "a",
+        "label": "4",
+        "x": 7.8,
+        "y": 91.2
+       },
+       {
+        "id": "3",
+        "team": "a",
+        "label": "3",
+        "x": 9.6,
+        "y": 91.2
+       },
+       {
+        "id": "5",
+        "team": "a",
+        "label": "5",
+        "x": 11.4,
+        "y": 91.2
+       },
+       {
+        "id": "6",
+        "team": "a",
+        "label": "6",
+        "x": 13.2,
+        "y": 91.2
+       },
+       {
+        "id": "9",
+        "team": "a",
+        "label": "9",
+        "x": 9.6,
+        "y": 89.2
+       },
+       {
+        "id": "8",
+        "team": "a",
+        "label": "8",
+        "x": 20,
+        "y": 81.5
+       },
+       {
+        "id": "7",
+        "team": "a",
+        "label": "7",
+        "x": 24,
+        "y": 81.5
+       },
+       {
+        "id": "10",
+        "team": "a",
+        "label": "10",
+        "x": 30,
+        "y": 81
+       },
+       {
+        "id": "b2",
+        "team": "b",
+        "label": "2",
+        "x": 3,
+        "y": 94
+       },
+       {
+        "id": "b1",
+        "team": "b",
+        "label": "1",
+        "x": 6,
+        "y": 92.8
+       },
+       {
+        "id": "b4",
+        "team": "b",
+        "label": "4",
+        "x": 7.8,
+        "y": 92.8
+       },
+       {
+        "id": "b3",
+        "team": "b",
+        "label": "3",
+        "x": 9.6,
+        "y": 92.8
+       },
+       {
+        "id": "b5",
+        "team": "b",
+        "label": "5",
+        "x": 11.4,
+        "y": 92.8
+       },
+       {
+        "id": "b6",
+        "team": "b",
+        "label": "6",
+        "x": 13.2,
+        "y": 92.8
+       },
+       {
+        "id": "b9",
+        "team": "b",
+        "label": "9",
+        "x": 9.6,
+        "y": 95.2
+       },
+       {
+        "id": "b7",
+        "team": "b",
+        "label": "7",
+        "x": 20,
+        "y": 100
+       },
+       {
+        "id": "b8",
+        "team": "b",
+        "label": "8",
+        "x": 25,
+        "y": 100
+       },
+       {
+        "id": "b10",
+        "team": "b",
+        "label": "10",
+        "x": 31,
+        "y": 100.5
+       }
+      ],
+      "view": [
+       78,
+       108
+      ],
+      "ball": {
+       "holder": "2"
+      },
+      "focus": [
+       "4",
+       "8"
+      ],
+      "zones": [
+       {
+        "shape": "rect",
+        "x": 43,
+        "y": 82,
+        "w": 54,
+        "h": 0.5,
+        "label": "10 m back",
+        "team": "a",
+        "until": 1
+       }
+      ],
+      "steps": [
+       {
+        "caption": "A five-metre lineout. The throw goes to the front and the jumper is lifted.",
+        "dur": 1.8,
+        "moves": [],
+        "ball": {
+         "to": "4",
+         "at": 0.5
+        }
+       },
+       {
+        "caption": "The catcher lands, teammates bind on, and the ball goes back to the rear.",
+        "dur": 2,
+        "moves": [
+         {
+          "id": "4",
+          "path": [
+           [
+            8,
+            90.2
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "1",
+          "path": [
+           [
+            6.4,
+            89.2
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "3",
+          "path": [
+           [
+            9.6,
+            89.2
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "5",
+          "path": [
+           [
+            8,
+            88.2
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "6",
+          "path": [
+           [
+            11.2,
+            88.6
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "2",
+          "path": [
+           [
+            5,
+            88
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "8",
+          "path": [
+           [
+            8,
+            86.4
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "9",
+          "path": [
+           [
+            12,
+            86.5
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "b4",
+          "path": [
+           [
+            7.9,
+            92.6
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "ball": {
+         "to": "8",
+         "at": 0.8
+        }
+       },
+       {
+        "caption": "The maul drives. Defenders may only join from behind their own hindmost foot.",
+        "dur": 2.6,
+        "moves": [
+         {
+          "id": "4",
+          "path": [
+           [
+            8,
+            97.6
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "1",
+          "path": [
+           [
+            6.4,
+            96.6
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "3",
+          "path": [
+           [
+            9.6,
+            96.6
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "5",
+          "path": [
+           [
+            8,
+            95.6
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "6",
+          "path": [
+           [
+            11.2,
+            96
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "2",
+          "path": [
+           [
+            5,
+            95.4
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "8",
+          "path": [
+           [
+            8,
+            93.8
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "b4",
+          "path": [
+           [
+            7.9,
+            100.2
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "b1",
+          "path": [
+           [
+            6,
+            100.6
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "b3",
+          "path": [
+           [
+            9.7,
+            100.6
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "b5",
+          "path": [
+           [
+            11.5,
+            100.3
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "b6",
+          "path": [
+           [
+            13.3,
+            99.6
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "b7",
+          "path": [
+           [
+            15,
+            101.6
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "b8",
+          "path": [
+           [
+            3.5,
+            102
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "b9",
+          "path": [
+           [
+            12,
+            103.5
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "b2",
+          "path": [
+           [
+            2,
+            99
+           ]
+          ],
+          "kind": "run"
+         }
+        ]
+       },
+       {
+        "caption": "Over the line, the ball carrier peels off the back and grounds it. Try.",
+        "dur": 2,
+        "moves": [
+         {
+          "id": "4",
+          "path": [
+           [
+            8,
+            100.6
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "1",
+          "path": [
+           [
+            6.4,
+            99.8
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "3",
+          "path": [
+           [
+            9.6,
+            99.8
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "5",
+          "path": [
+           [
+            8,
+            98.8
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "6",
+          "path": [
+           [
+            11.2,
+            99.2
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "2",
+          "path": [
+           [
+            5.2,
+            98.2
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "8",
+          "path": [
+           [
+            3.8,
+            96.5
+           ],
+           [
+            3.6,
+            101.4
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "b4",
+          "path": [
+           [
+            7.9,
+            103.2
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "b1",
+          "path": [
+           [
+            6,
+            103.4
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "b3",
+          "path": [
+           [
+            9.7,
+            103.4
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "b5",
+          "path": [
+           [
+            11.5,
+            103.2
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "b6",
+          "path": [
+           [
+            13.3,
+            102.6
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "b8",
+          "path": [
+           [
+            2,
+            105
+           ]
+          ],
+          "kind": "run"
+         }
+        ]
+       }
+      ]
+     }
+    }
+   },
+   {
+    "id": "box_kick",
+    "title": "Box kick",
+    "desc": "A high kick from the base of the ruck, chased and contested.",
+    "levels": [
+     1
+    ],
+    "lesson": {
+     "board": {
+      "title": "Box kick from the 22",
+      "players": [
+       {
+        "id": "9",
+        "team": "a",
+        "label": "9",
+        "x": 57,
+        "y": 15.5
+       },
+       {
+        "id": "14",
+        "team": "a",
+        "label": "14",
+        "x": 66,
+        "y": 14
+       },
+       {
+        "id": "13",
+        "team": "a",
+        "label": "13",
+        "x": 50,
+        "y": 16
+       },
+       {
+        "id": "12",
+        "team": "a",
+        "label": "12",
+        "x": 44,
+        "y": 15
+       },
+       {
+        "id": "10",
+        "team": "a",
+        "label": "10",
+        "x": 40,
+        "y": 12
+       },
+       {
+        "id": "15",
+        "team": "a",
+        "label": "15",
+        "x": 30,
+        "y": 8
+       },
+       {
+        "id": "11",
+        "team": "a",
+        "label": "11",
+        "x": 12,
+        "y": 15
+       },
+       {
+        "id": "7",
+        "team": "a",
+        "label": "7",
+        "x": 58,
+        "y": 19.2
+       },
+       {
+        "id": "b7",
+        "team": "b",
+        "label": "7",
+        "x": 60,
+        "y": 22.5
+       },
+       {
+        "id": "b6",
+        "team": "b",
+        "label": "6",
+        "x": 54,
+        "y": 23
+       },
+       {
+        "id": "b10",
+        "team": "b",
+        "label": "10",
+        "x": 46,
+        "y": 24
+       },
+       {
+        "id": "b12",
+        "team": "b",
+        "label": "12",
+        "x": 38,
+        "y": 24.5
+       },
+       {
+        "id": "b13",
+        "team": "b",
+        "label": "13",
+        "x": 30,
+        "y": 25
+       },
+       {
+        "id": "b11",
+        "team": "b",
+        "label": "11",
+        "x": 64,
+        "y": 44
+       },
+       {
+        "id": "b15",
+        "team": "b",
+        "label": "15",
+        "x": 38,
+        "y": 50
+       },
+       {
+        "id": "b14",
+        "team": "b",
+        "label": "14",
+        "x": 10,
+        "y": 50
+       }
+      ],
+      "view": [
+       6,
+       46
+      ],
+      "ball": {
+       "holder": "9"
+      },
+      "focus": [
+       "14",
+       "b11"
+      ],
+      "zones": [
+       {
+        "shape": "ellipse",
+        "x": 58,
+        "y": 18.5,
+        "w": 6,
+        "h": 3.2,
+        "label": "ruck",
+        "team": "a"
+       }
+      ],
+      "steps": [
+       {
+        "caption": "From behind the ruck, the scrum-half kicks high, about 15 m downfield.",
+        "dur": 2.4,
+        "moves": [
+         {
+          "id": "14",
+          "path": [
+           [
+            65,
+            26
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "13",
+          "path": [
+           [
+            52,
+            25
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "b11",
+          "path": [
+           [
+            63,
+            36
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "b7",
+          "path": [
+           [
+            60,
+            25
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "b6",
+          "path": [
+           [
+            55,
+            26
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "ball": {
+         "x": 62,
+         "y": 33,
+         "at": 0.35
+        }
+       },
+       {
+        "caption": "The wing, onside behind the kicker, arrives as the ball comes down.",
+        "dur": 1.8,
+        "moves": [
+         {
+          "id": "14",
+          "path": [
+           [
+            63,
+            30.2
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "13",
+          "path": [
+           [
+            56,
+            30
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "b11",
+          "path": [
+           [
+            62.5,
+            33.4
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "ball": {
+         "to": "b11",
+         "at": 0.7
+        }
+       },
+       {
+        "caption": "The defender catches, but is tackled at once, 20 m upfield from the kick.",
+        "dur": 1.6,
+        "moves": [
+         {
+          "id": "14",
+          "path": [
+           [
+            62.5,
+            31.4
+           ]
+          ],
+          "kind": "rush"
+         },
+         {
+          "id": "13",
+          "path": [
+           [
+            59.5,
+            32
+           ]
+          ],
+          "kind": "rush"
+         },
+         {
+          "id": "b15",
+          "path": [
+           [
+            45,
+            44
+           ]
+          ],
+          "kind": "run"
+         }
+        ]
+       }
+      ]
+     }
+    }
+   },
+   {
+    "id": "chip_rush",
+    "title": "Chip kick",
+    "desc": "A short kick over a rushing line, regathered behind it.",
+    "levels": [
+     1
+    ],
+    "lesson": {
+     "board": {
+      "title": "Chip behind the rush",
+      "players": [
+       {
+        "id": "9",
+        "team": "a",
+        "label": "9",
+        "x": 36,
+        "y": 46.5
+       },
+       {
+        "id": "10",
+        "team": "a",
+        "label": "10",
+        "x": 29,
+        "y": 45.5
+       },
+       {
+        "id": "12",
+        "team": "a",
+        "label": "12",
+        "x": 22,
+        "y": 45
+       },
+       {
+        "id": "13",
+        "team": "a",
+        "label": "13",
+        "x": 15,
+        "y": 44.5
+       },
+       {
+        "id": "11",
+        "team": "a",
+        "label": "11",
+        "x": 6,
+        "y": 44
+       },
+       {
+        "id": "b9",
+        "team": "b",
+        "label": "9",
+        "x": 38,
+        "y": 53.5
+       },
+       {
+        "id": "b10",
+        "team": "b",
+        "label": "10",
+        "x": 29,
+        "y": 55
+       },
+       {
+        "id": "b12",
+        "team": "b",
+        "label": "12",
+        "x": 22,
+        "y": 55.5
+       },
+       {
+        "id": "b13",
+        "team": "b",
+        "label": "13",
+        "x": 15,
+        "y": 56
+       },
+       {
+        "id": "b14",
+        "team": "b",
+        "label": "14",
+        "x": 6,
+        "y": 56.5
+       },
+       {
+        "id": "b15",
+        "team": "b",
+        "label": "15",
+        "x": 25,
+        "y": 76
+       },
+       {
+        "id": "b11",
+        "team": "b",
+        "label": "11",
+        "x": 62,
+        "y": 62
+       }
+      ],
+      "view": [
+       40,
+       80
+      ],
+      "ball": {
+       "holder": "9"
+      },
+      "focus": [
+       "10",
+       "12"
+      ],
+      "zones": [
+       {
+        "shape": "ellipse",
+        "x": 37,
+        "y": 49.5,
+        "w": 6,
+        "h": 3,
+        "label": "ruck",
+        "team": "a"
+       }
+      ],
+      "steps": [
+       {
+        "caption": "The pass leaves the scrum-half and the whole defensive line rushes up.",
+        "dur": 2,
+        "moves": [
+         {
+          "id": "10",
+          "path": [
+           [
+            29,
+            47.5
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "12",
+          "path": [
+           [
+            22,
+            47
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "13",
+          "path": [
+           [
+            15,
+            46.5
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "11",
+          "path": [
+           [
+            6,
+            46
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "b10",
+          "path": [
+           [
+            29,
+            50.6
+           ]
+          ],
+          "kind": "rush"
+         },
+         {
+          "id": "b12",
+          "path": [
+           [
+            22,
+            51
+           ]
+          ],
+          "kind": "rush"
+         },
+         {
+          "id": "b13",
+          "path": [
+           [
+            15,
+            51.5
+           ]
+          ],
+          "kind": "rush"
+         },
+         {
+          "id": "b14",
+          "path": [
+           [
+            7,
+            52
+           ]
+          ],
+          "kind": "rush"
+         }
+        ],
+        "ball": {
+         "to": "10",
+         "at": 0.25
+        }
+       },
+       {
+        "caption": "With the defenders flat and close, the fly-half chips just over their heads.",
+        "dur": 1.6,
+        "moves": [
+         {
+          "id": "b10",
+          "path": [
+           [
+            29,
+            50
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "12",
+          "path": [
+           [
+            24,
+            48.5
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "b12",
+          "path": [
+           [
+            22.5,
+            50.5
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "b15",
+          "path": [
+           [
+            25,
+            70
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "ball": {
+         "x": 24,
+         "y": 60,
+         "at": 0.4
+        }
+       },
+       {
+        "caption": "The centre, onside behind the kicker, runs through and regathers it.",
+        "dur": 2.2,
+        "moves": [
+         {
+          "id": "12",
+          "path": [
+           [
+            26,
+            53
+           ],
+           [
+            24.5,
+            60
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "b12",
+          "path": [
+           [
+            21,
+            54
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "b10",
+          "path": [
+           [
+            28,
+            53
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "b15",
+          "path": [
+           [
+            24.5,
+            64.5
+           ]
+          ],
+          "kind": "rush"
+         }
+        ],
+        "ball": {
+         "to": "12",
+         "at": 0.8
+        }
+       }
+      ]
+     }
+    }
+   },
+   {
+    "id": "tap_go",
+    "title": "Tap and go",
+    "desc": "A quick tap penalty before the defence is back 10 m.",
+    "levels": [
+     0,
+     2
+    ],
+    "lesson": {
+     "board": {
+      "title": "Quick tap penalty",
+      "players": [
+       {
+        "id": "9",
+        "team": "a",
+        "label": "9",
+        "x": 40,
+        "y": 61.5
+       },
+       {
+        "id": "8",
+        "team": "a",
+        "label": "8",
+        "x": 44,
+        "y": 59
+       },
+       {
+        "id": "7",
+        "team": "a",
+        "label": "7",
+        "x": 36.5,
+        "y": 59
+       },
+       {
+        "id": "10",
+        "team": "a",
+        "label": "10",
+        "x": 31,
+        "y": 57.5
+       },
+       {
+        "id": "12",
+        "team": "a",
+        "label": "12",
+        "x": 25,
+        "y": 56.5
+       },
+       {
+        "id": "b4",
+        "team": "b",
+        "label": "4",
+        "x": 40,
+        "y": 65
+       },
+       {
+        "id": "b5",
+        "team": "b",
+        "label": "5",
+        "x": 44.5,
+        "y": 66
+       },
+       {
+        "id": "b6",
+        "team": "b",
+        "label": "6",
+        "x": 36,
+        "y": 66
+       },
+       {
+        "id": "b10",
+        "team": "b",
+        "label": "10",
+        "x": 30,
+        "y": 67
+       },
+       {
+        "id": "b12",
+        "team": "b",
+        "label": "12",
+        "x": 24,
+        "y": 68
+       },
+       {
+        "id": "b9",
+        "team": "b",
+        "label": "9",
+        "x": 47,
+        "y": 70
+       },
+       {
+        "id": "b15",
+        "team": "b",
+        "label": "15",
+        "x": 35,
+        "y": 85
+       },
+       {
+        "id": "R",
+        "team": "ref",
+        "label": "R",
+        "x": 48,
+        "y": 61.5
+       }
+      ],
+      "view": [
+       50,
+       86
+      ],
+      "ball": {
+       "holder": "9"
+      },
+      "focus": [
+       "9",
+       "8"
+      ],
+      "zones": [
+       {
+        "shape": "rect",
+        "x": 35,
+        "y": 71.5,
+        "w": 70,
+        "h": 0.5,
+        "label": "10 m back",
+        "team": "b",
+        "until": 2
+       }
+      ],
+      "steps": [
+       {
+        "caption": "Penalty. The defenders must go back 10 m toward their own try line.",
+        "dur": 1.6,
+        "moves": [
+         {
+          "id": "b4",
+          "path": [
+           [
+            40,
+            67.5
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "b5",
+          "path": [
+           [
+            45,
+            68.5
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "b6",
+          "path": [
+           [
+            35.5,
+            68.5
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "b10",
+          "path": [
+           [
+            30,
+            70
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "b12",
+          "path": [
+           [
+            24,
+            71
+           ]
+          ],
+          "kind": "run"
+         }
+        ]
+       },
+       {
+        "caption": "The scrum-half taps the ball at the mark and goes at once.",
+        "dur": 1.6,
+        "moves": [
+         {
+          "id": "9",
+          "path": [
+           [
+            40,
+            64.6
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "8",
+          "path": [
+           [
+            44,
+            63
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "7",
+          "path": [
+           [
+            37,
+            63
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "b4",
+          "path": [
+           [
+            40,
+            68.6
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "b5",
+          "path": [
+           [
+            46,
+            70
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "b6",
+          "path": [
+           [
+            35,
+            70
+           ]
+          ],
+          "kind": "run"
+         }
+        ]
+       },
+       {
+        "caption": "Defenders still retreating may not tackle yet. The runner goes through the gap.",
+        "dur": 1.8,
+        "moves": [
+         {
+          "id": "8",
+          "path": [
+           [
+            43.5,
+            67
+           ],
+           [
+            43,
+            72
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "9",
+          "path": [
+           [
+            40.5,
+            65.5
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "b4",
+          "path": [
+           [
+            39,
+            70.5
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "b5",
+          "path": [
+           [
+            47,
+            72.2
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "b9",
+          "path": [
+           [
+            45.5,
+            75.5
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "ball": {
+         "to": "8",
+         "at": 0.2
+        }
+       }
+      ]
+     }
+    }
+   },
+   {
+    "id": "edge_overlap",
+    "title": "Overlap on the edge",
+    "desc": "A fast ruck leaves four attackers against three out wide.",
+    "levels": [
+     2
+    ],
+    "lesson": {
+     "board": {
+      "title": "Four against three",
+      "players": [
+       {
+        "id": "1",
+        "team": "a",
+        "label": "1",
+        "x": 35,
+        "y": 49.6
+       },
+       {
+        "id": "9",
+        "team": "a",
+        "label": "9",
+        "x": 37,
+        "y": 46.5
+       },
+       {
+        "id": "10",
+        "team": "a",
+        "label": "10",
+        "x": 30,
+        "y": 45
+       },
+       {
+        "id": "2",
+        "team": "a",
+        "label": "2",
+        "x": 23,
+        "y": 44.5
+       },
+       {
+        "id": "13",
+        "team": "a",
+        "label": "13",
+        "x": 15,
+        "y": 43.5
+       },
+       {
+        "id": "11",
+        "team": "a",
+        "label": "11",
+        "x": 7,
+        "y": 43
+       },
+       {
+        "id": "3",
+        "team": "a",
+        "label": "3",
+        "x": 48,
+        "y": 46
+       },
+       {
+        "id": "b1",
+        "team": "b",
+        "label": "1",
+        "x": 34.5,
+        "y": 52.6
+       },
+       {
+        "id": "b2",
+        "team": "b",
+        "label": "2",
+        "x": 38,
+        "y": 53.2
+       },
+       {
+        "id": "b3",
+        "team": "b",
+        "label": "3",
+        "x": 49,
+        "y": 55
+       },
+       {
+        "id": "b10",
+        "team": "b",
+        "label": "10",
+        "x": 30,
+        "y": 55.5
+       },
+       {
+        "id": "b13",
+        "team": "b",
+        "label": "13",
+        "x": 21,
+        "y": 56
+       },
+       {
+        "id": "b14",
+        "team": "b",
+        "label": "14",
+        "x": 11,
+        "y": 57
+       },
+       {
+        "id": "b9",
+        "team": "b",
+        "label": "9",
+        "x": 25,
+        "y": 72
+       }
+      ],
+      "view": [
+       36,
+       76
+      ],
+      "ball": {
+       "holder": "9"
+      },
+      "focus": [
+       "11"
+      ],
+      "zones": [
+       {
+        "shape": "ellipse",
+        "x": 36,
+        "y": 51,
+        "w": 6,
+        "h": 3,
+        "label": "ruck",
+        "team": "a"
+       }
+      ],
+      "steps": [
+       {
+        "caption": "Quick ruck. Two defenders are tied up beside it, one is on the far side.",
+        "dur": 1.6,
+        "moves": [
+         {
+          "id": "10",
+          "path": [
+           [
+            30,
+            47
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "2",
+          "path": [
+           [
+            23,
+            46.5
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "13",
+          "path": [
+           [
+            15,
+            45.5
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "11",
+          "path": [
+           [
+            7,
+            45
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "ball": {
+         "to": "9",
+         "at": 0.3
+        }
+       },
+       {
+        "caption": "Out to the fly-half: four attackers against three defenders on the open side.",
+        "dur": 1.6,
+        "moves": [
+         {
+          "id": "10",
+          "path": [
+           [
+            29.5,
+            50
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "2",
+          "path": [
+           [
+            23,
+            49.5
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "13",
+          "path": [
+           [
+            15.5,
+            49
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "11",
+          "path": [
+           [
+            7,
+            48.5
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "b10",
+          "path": [
+           [
+            29,
+            54
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "b13",
+          "path": [
+           [
+            21,
+            54
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "b14",
+          "path": [
+           [
+            11,
+            55
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "ball": {
+         "to": "10",
+         "at": 0.3
+        }
+       },
+       {
+        "caption": "Each pass is run straight at a defender to hold them there.",
+        "dur": 1.6,
+        "moves": [
+         {
+          "id": "2",
+          "path": [
+           [
+            22.5,
+            51.5
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "13",
+          "path": [
+           [
+            15.5,
+            51
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "11",
+          "path": [
+           [
+            7,
+            51
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "b13",
+          "path": [
+           [
+            20,
+            54
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "b14",
+          "path": [
+           [
+            11.5,
+            54.5
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "ball": {
+         "to": "2",
+         "at": 0.3
+        }
+       },
+       {
+        "caption": "The centre holds the last defender, and the wing outside has space to run.",
+        "dur": 2,
+        "moves": [
+         {
+          "id": "13",
+          "path": [
+           [
+            15,
+            53
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "11",
+          "path": [
+           [
+            6,
+            56
+           ],
+           [
+            6,
+            62
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "b14",
+          "path": [
+           [
+            13,
+            56
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "b9",
+          "path": [
+           [
+            16,
+            70
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "ball": {
+         "to": "11",
+         "at": 0.5
+        }
+       }
+      ]
+     }
+    }
+   }
+  ],
+  "defence": [
+   {
+    "id": "drift",
+    "title": "Drift defence",
+    "desc": "Slide out and use the touchline as the last defender.",
+    "levels": [
+     1
+    ],
+    "lesson": {
+     "board": {
+      "title": "Drift: slide and squeeze",
+      "players": [
+       {
+        "id": "9",
+        "team": "a",
+        "label": "9",
+        "x": 40,
+        "y": 47
+       },
+       {
+        "id": "10",
+        "team": "a",
+        "label": "10",
+        "x": 32,
+        "y": 45.5
+       },
+       {
+        "id": "12",
+        "team": "a",
+        "label": "12",
+        "x": 25,
+        "y": 45
+       },
+       {
+        "id": "13",
+        "team": "a",
+        "label": "13",
+        "x": 18,
+        "y": 44.5
+       },
+       {
+        "id": "15",
+        "team": "a",
+        "label": "15",
+        "x": 11.5,
+        "y": 44
+       },
+       {
+        "id": "11",
+        "team": "a",
+        "label": "11",
+        "x": 5,
+        "y": 43.5
+       },
+       {
+        "id": "b7",
+        "team": "b",
+        "label": "7",
+        "x": 37,
+        "y": 53.5
+       },
+       {
+        "id": "b10",
+        "team": "b",
+        "label": "10",
+        "x": 33,
+        "y": 54
+       },
+       {
+        "id": "b12",
+        "team": "b",
+        "label": "12",
+        "x": 26,
+        "y": 54.5
+       },
+       {
+        "id": "b13",
+        "team": "b",
+        "label": "13",
+        "x": 19,
+        "y": 55
+       },
+       {
+        "id": "b14",
+        "team": "b",
+        "label": "14",
+        "x": 11,
+        "y": 55.5
+       },
+       {
+        "id": "b15",
+        "team": "b",
+        "label": "15",
+        "x": 30,
+        "y": 76
+       }
+      ],
+      "view": [
+       36,
+       80
+      ],
+      "ball": {
+       "holder": "9"
+      },
+      "focus": [
+       "b14"
+      ],
+      "zones": [
+       {
+        "shape": "ellipse",
+        "x": 40,
+        "y": 50,
+        "w": 6,
+        "h": 3,
+        "label": "ruck",
+        "team": "a"
+       }
+      ],
+      "steps": [
+       {
+        "caption": "Ball out to the fly-half. Each defender starts inside an attacker.",
+        "dur": 1.8,
+        "moves": [
+         {
+          "id": "10",
+          "path": [
+           [
+            32,
+            47.5
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "12",
+          "path": [
+           [
+            25,
+            47.5
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "13",
+          "path": [
+           [
+            18,
+            47
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "15",
+          "path": [
+           [
+            11.5,
+            47
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "11",
+          "path": [
+           [
+            5,
+            46.5
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "b10",
+          "path": [
+           [
+            32,
+            52.5
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "b12",
+          "path": [
+           [
+            25,
+            53
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "b13",
+          "path": [
+           [
+            18,
+            53.5
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "b14",
+          "path": [
+           [
+            10.5,
+            54
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "ball": {
+         "to": "10",
+         "at": 0.3
+        }
+       },
+       {
+        "caption": "The ball goes wide. Each defender slides out onto the next attacker.",
+        "dur": 1.8,
+        "moves": [
+         {
+          "id": "12",
+          "path": [
+           [
+            24.5,
+            49.5
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "13",
+          "path": [
+           [
+            17.5,
+            49.5
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "15",
+          "path": [
+           [
+            11,
+            49.5
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "11",
+          "path": [
+           [
+            4.5,
+            49
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "b10",
+          "path": [
+           [
+            26.5,
+            52
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "b12",
+          "path": [
+           [
+            19.5,
+            52.5
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "b13",
+          "path": [
+           [
+            13,
+            52.5
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "b14",
+          "path": [
+           [
+            7,
+            53
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "ball": {
+         "to": "12",
+         "at": 0.3
+        }
+       },
+       {
+        "caption": "Pass after pass, the space shrinks toward the touchline.",
+        "dur": 1.6,
+        "moves": [
+         {
+          "id": "13",
+          "path": [
+           [
+            16,
+            51
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "15",
+          "path": [
+           [
+            9.5,
+            51
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "11",
+          "path": [
+           [
+            3,
+            51
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "b12",
+          "path": [
+           [
+            16.5,
+            53.4
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "b13",
+          "path": [
+           [
+            10.5,
+            53.6
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "b14",
+          "path": [
+           [
+            5,
+            54
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "ball": {
+         "to": "15",
+         "at": 0.4
+        }
+       },
+       {
+        "caption": "The last attacker runs out of room: tackled into touch.",
+        "dur": 1.6,
+        "moves": [
+         {
+          "id": "11",
+          "path": [
+           [
+            1.5,
+            53.4
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "15",
+          "path": [
+           [
+            8.5,
+            52
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "b14",
+          "path": [
+           [
+            2,
+            56.2
+           ]
+          ],
+          "kind": "rush"
+         },
+         {
+          "id": "b13",
+          "path": [
+           [
+            8.5,
+            55
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "ball": {
+         "to": "11",
+         "at": 0.2
+        }
+       }
+      ]
+     }
+    }
+   },
+   {
+    "id": "rush",
+    "title": "Rush defence",
+    "desc": "The whole line steps up together as the pass leaves the scrum-half.",
+    "levels": [
+     1
+    ],
+    "lesson": {
+     "board": {
+      "title": "Rush: up as one, or a hole",
+      "players": [
+       {
+        "id": "9",
+        "team": "a",
+        "label": "9",
+        "x": 40,
+        "y": 47
+       },
+       {
+        "id": "10",
+        "team": "a",
+        "label": "10",
+        "x": 32,
+        "y": 45.5
+       },
+       {
+        "id": "12",
+        "team": "a",
+        "label": "12",
+        "x": 25,
+        "y": 45
+       },
+       {
+        "id": "13",
+        "team": "a",
+        "label": "13",
+        "x": 18,
+        "y": 44.5
+       },
+       {
+        "id": "15",
+        "team": "a",
+        "label": "15",
+        "x": 11.5,
+        "y": 44
+       },
+       {
+        "id": "11",
+        "team": "a",
+        "label": "11",
+        "x": 5,
+        "y": 43.5
+       },
+       {
+        "id": "b7",
+        "team": "b",
+        "label": "7",
+        "x": 37,
+        "y": 53.5
+       },
+       {
+        "id": "b10",
+        "team": "b",
+        "label": "10",
+        "x": 33,
+        "y": 54
+       },
+       {
+        "id": "b12",
+        "team": "b",
+        "label": "12",
+        "x": 26,
+        "y": 54.5
+       },
+       {
+        "id": "b13",
+        "team": "b",
+        "label": "13",
+        "x": 19,
+        "y": 55
+       },
+       {
+        "id": "b14",
+        "team": "b",
+        "label": "14",
+        "x": 11,
+        "y": 55.5
+       },
+       {
+        "id": "b15",
+        "team": "b",
+        "label": "15",
+        "x": 30,
+        "y": 76
+       }
+      ],
+      "view": [
+       38,
+       80
+      ],
+      "ball": {
+       "holder": "9"
+      },
+      "focus": [
+       "b13",
+       "13"
+      ],
+      "zones": [
+       {
+        "shape": "ellipse",
+        "x": 40,
+        "y": 50,
+        "w": 6,
+        "h": 3,
+        "label": "ruck",
+        "team": "a"
+       }
+      ],
+      "steps": [
+       {
+        "caption": "The pass leaves the scrum-half and the whole line sprints up.",
+        "dur": 1.4,
+        "moves": [
+         {
+          "id": "10",
+          "path": [
+           [
+            32,
+            46.5
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "12",
+          "path": [
+           [
+            25,
+            46
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "13",
+          "path": [
+           [
+            18,
+            46
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "b10",
+          "path": [
+           [
+            32,
+            49.6
+           ]
+          ],
+          "kind": "rush"
+         },
+         {
+          "id": "b12",
+          "path": [
+           [
+            25.5,
+            50
+           ]
+          ],
+          "kind": "rush"
+         },
+         {
+          "id": "b13",
+          "path": [
+           [
+            19,
+            53.5
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "b14",
+          "path": [
+           [
+            11,
+            51
+           ]
+          ],
+          "kind": "rush"
+         }
+        ],
+        "ball": {
+         "to": "10",
+         "at": 0.25
+        }
+       },
+       {
+        "caption": "The fly-half has to pass at once, and the centre is hit as the ball arrives.",
+        "dur": 1.4,
+        "moves": [
+         {
+          "id": "12",
+          "path": [
+           [
+            24.5,
+            47.4
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "13",
+          "path": [
+           [
+            18.5,
+            48
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "b10",
+          "path": [
+           [
+            30,
+            49
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "b12",
+          "path": [
+           [
+            25,
+            49.6
+           ]
+          ],
+          "kind": "rush"
+         },
+         {
+          "id": "b13",
+          "path": [
+           [
+            19.5,
+            52
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "ball": {
+         "to": "12",
+         "at": 0.3
+        }
+       },
+       {
+        "caption": "But one defender is a step slow. The ball goes to the runner at that gap.",
+        "dur": 1.8,
+        "moves": [
+         {
+          "id": "13",
+          "path": [
+           [
+            20.5,
+            51
+           ],
+           [
+            22,
+            58
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "b13",
+          "path": [
+           [
+            19,
+            53
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "b15",
+          "path": [
+           [
+            26,
+            68
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "ball": {
+         "to": "13",
+         "at": 0.2
+        }
+       }
+      ]
+     }
+    }
+   },
+   {
+    "id": "up_out",
+    "title": "Up and out",
+    "desc": "Start inside the attacker, then push them wide.",
+    "levels": [
+     0
+    ],
+    "lesson": {
+     "board": {
+      "title": "Up, then out",
+      "players": [
+       {
+        "id": "9",
+        "team": "a",
+        "label": "9",
+        "x": 40,
+        "y": 47
+       },
+       {
+        "id": "10",
+        "team": "a",
+        "label": "10",
+        "x": 32,
+        "y": 45.5
+       },
+       {
+        "id": "12",
+        "team": "a",
+        "label": "12",
+        "x": 25,
+        "y": 45
+       },
+       {
+        "id": "13",
+        "team": "a",
+        "label": "13",
+        "x": 18,
+        "y": 44.5
+       },
+       {
+        "id": "11",
+        "team": "a",
+        "label": "11",
+        "x": 9,
+        "y": 44
+       },
+       {
+        "id": "b10",
+        "team": "b",
+        "label": "10",
+        "x": 33,
+        "y": 55
+       },
+       {
+        "id": "b12",
+        "team": "b",
+        "label": "12",
+        "x": 26,
+        "y": 55.5
+       },
+       {
+        "id": "b13",
+        "team": "b",
+        "label": "13",
+        "x": 19,
+        "y": 56
+       },
+       {
+        "id": "b14",
+        "team": "b",
+        "label": "14",
+        "x": 10,
+        "y": 56.5
+       },
+       {
+        "id": "b7",
+        "team": "b",
+        "label": "7",
+        "x": 38,
+        "y": 54
+       },
+       {
+        "id": "b15",
+        "team": "b",
+        "label": "15",
+        "x": 28,
+        "y": 75
+       }
+      ],
+      "view": [
+       38,
+       78
+      ],
+      "ball": {
+       "holder": "9"
+      },
+      "focus": [
+       "b12",
+       "b13"
+      ],
+      "zones": [
+       {
+        "shape": "ellipse",
+        "x": 40,
+        "y": 50,
+        "w": 6,
+        "h": 3,
+        "label": "ruck",
+        "team": "a"
+       }
+      ],
+      "steps": [
+       {
+        "caption": "Line up: each defender just inside an attacker.",
+        "dur": 1.6,
+        "moves": [
+         {
+          "id": "10",
+          "path": [
+           [
+            32,
+            47
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "12",
+          "path": [
+           [
+            25,
+            46.5
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "13",
+          "path": [
+           [
+            18,
+            46
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "11",
+          "path": [
+           [
+            9,
+            45.5
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "ball": {
+         "to": "10",
+         "at": 0.4
+        }
+       },
+       {
+        "caption": "Up: the defenders move forward together and close the space.",
+        "dur": 1.6,
+        "moves": [
+         {
+          "id": "b10",
+          "path": [
+           [
+            32.5,
+            51
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "b12",
+          "path": [
+           [
+            25.5,
+            51.5
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "b13",
+          "path": [
+           [
+            18.5,
+            52
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "b14",
+          "path": [
+           [
+            9.5,
+            52.5
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "10",
+          "path": [
+           [
+            31.5,
+            48
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "12",
+          "path": [
+           [
+            24.5,
+            48
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "13",
+          "path": [
+           [
+            17.5,
+            48
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "11",
+          "path": [
+           [
+            8.5,
+            48
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "ball": {
+         "to": "12",
+         "at": 0.6
+        }
+       },
+       {
+        "caption": "Out: as the ball moves wide, each defender pushes out onto the next attacker.",
+        "dur": 1.6,
+        "moves": [
+         {
+          "id": "b10",
+          "path": [
+           [
+            27,
+            51
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "b12",
+          "path": [
+           [
+            20,
+            51.5
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "b13",
+          "path": [
+           [
+            13,
+            52
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "b14",
+          "path": [
+           [
+            6,
+            52.5
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "12",
+          "path": [
+           [
+            23.5,
+            49
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "13",
+          "path": [
+           [
+            16.5,
+            49.5
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "11",
+          "path": [
+           [
+            7,
+            49.5
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "ball": {
+         "to": "13",
+         "at": 0.5
+        }
+       },
+       {
+        "caption": "Squeezed toward touch, the attack has nowhere left to go.",
+        "dur": 1.4,
+        "moves": [
+         {
+          "id": "13",
+          "path": [
+           [
+            15,
+            50.5
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "11",
+          "path": [
+           [
+            4,
+            50.5
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "b13",
+          "path": [
+           [
+            12,
+            53
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "b14",
+          "path": [
+           [
+            3.5,
+            53.2
+           ]
+          ],
+          "kind": "rush"
+         }
+        ],
+        "ball": {
+         "to": "11",
+         "at": 0.3
+        }
+       }
+      ]
+     }
+    }
+   },
+   {
+    "id": "ruck_guards",
+    "title": "Ruck guards",
+    "desc": "The defenders either side of a ruck, on the offside line.",
+    "levels": [
+     0,
+     1
+    ],
+    "lesson": {
+     "board": {
+      "title": "Guards and posts",
+      "players": [
+       {
+        "id": "9",
+        "team": "a",
+        "label": "9",
+        "x": 35,
+        "y": 47.4
+       },
+       {
+        "id": "8",
+        "team": "a",
+        "label": "8",
+        "x": 41,
+        "y": 45.5
+       },
+       {
+        "id": "10",
+        "team": "a",
+        "label": "10",
+        "x": 28,
+        "y": 44.5
+       },
+       {
+        "id": "12",
+        "team": "a",
+        "label": "12",
+        "x": 21,
+        "y": 44
+       },
+       {
+        "id": "6",
+        "team": "a",
+        "label": "6",
+        "x": 46,
+        "y": 45
+       },
+       {
+        "id": "b1",
+        "team": "b",
+        "label": "1",
+        "x": 32.6,
+        "y": 53.6
+       },
+       {
+        "id": "b3",
+        "team": "b",
+        "label": "3",
+        "x": 37.4,
+        "y": 53.6
+       },
+       {
+        "id": "b4",
+        "team": "b",
+        "label": "4",
+        "x": 30.2,
+        "y": 54
+       },
+       {
+        "id": "b5",
+        "team": "b",
+        "label": "5",
+        "x": 39.8,
+        "y": 54
+       },
+       {
+        "id": "b10",
+        "team": "b",
+        "label": "10",
+        "x": 25,
+        "y": 54.5
+       },
+       {
+        "id": "b12",
+        "team": "b",
+        "label": "12",
+        "x": 18,
+        "y": 55
+       },
+       {
+        "id": "b6",
+        "team": "b",
+        "label": "6",
+        "x": 45,
+        "y": 54.5
+       },
+       {
+        "id": "b13",
+        "team": "b",
+        "label": "13",
+        "x": 11,
+        "y": 55.5
+       },
+       {
+        "id": "b7",
+        "team": "b",
+        "label": "7",
+        "x": 52,
+        "y": 55
+       }
+      ],
+      "view": [
+       36,
+       64
+      ],
+      "ball": {
+       "holder": "9"
+      },
+      "focus": [
+       "b1",
+       "b3"
+      ],
+      "zones": [
+       {
+        "shape": "ellipse",
+        "x": 35,
+        "y": 50.8,
+        "w": 6,
+        "h": 3,
+        "label": "ruck",
+        "team": "a"
+       },
+       {
+        "shape": "rect",
+        "x": 35,
+        "y": 52.5,
+        "w": 26,
+        "h": 0.5,
+        "label": "offside line",
+        "team": "b",
+        "until": 2
+       }
+      ],
+      "steps": [
+       {
+        "caption": "Ball at the back of the ruck. Guards and posts wait on the offside line.",
+        "dur": 1.6,
+        "moves": [
+         {
+          "id": "8",
+          "path": [
+           [
+            39.5,
+            47.5
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "6",
+          "path": [
+           [
+            44.5,
+            47.5
+           ]
+          ],
+          "kind": "run"
+         }
+        ]
+       },
+       {
+        "caption": "The scrum-half pops it to a forward running at the gap beside the ruck.",
+        "dur": 1.4,
+        "moves": [
+         {
+          "id": "8",
+          "path": [
+           [
+            38,
+            50
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "6",
+          "path": [
+           [
+            43,
+            49.5
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "ball": {
+         "to": "8",
+         "at": 0.3
+        }
+       },
+       {
+        "caption": "The guard, still in place, makes the tackle. No yards gained.",
+        "dur": 1.4,
+        "moves": [
+         {
+          "id": "8",
+          "path": [
+           [
+            37.6,
+            51.4
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "b3",
+          "path": [
+           [
+            37.6,
+            53.4
+           ]
+          ],
+          "kind": "rush"
+         },
+         {
+          "id": "b5",
+          "path": [
+           [
+            40.5,
+            53
+           ]
+          ],
+          "kind": "run"
+         }
+        ]
+       }
+      ]
+     }
+    }
+   },
+   {
+    "id": "backfield",
+    "title": "Back three pendulum",
+    "desc": "The wings and full back swing across to cover kicks.",
+    "levels": [
+     1
+    ],
+    "lesson": {
+     "board": {
+      "title": "Back three pendulum",
+      "players": [
+       {
+        "id": "9",
+        "team": "a",
+        "label": "9",
+        "x": 30,
+        "y": 45
+       },
+       {
+        "id": "10",
+        "team": "a",
+        "label": "10",
+        "x": 37,
+        "y": 44
+       },
+       {
+        "id": "12",
+        "team": "a",
+        "label": "12",
+        "x": 44,
+        "y": 43.5
+       },
+       {
+        "id": "13",
+        "team": "a",
+        "label": "13",
+        "x": 51,
+        "y": 43
+       },
+       {
+        "id": "14",
+        "team": "a",
+        "label": "14",
+        "x": 60,
+        "y": 42.5
+       },
+       {
+        "id": "11",
+        "team": "a",
+        "label": "11",
+        "x": 12,
+        "y": 43
+       },
+       {
+        "id": "b10",
+        "team": "b",
+        "label": "10",
+        "x": 36,
+        "y": 54
+       },
+       {
+        "id": "b12",
+        "team": "b",
+        "label": "12",
+        "x": 43,
+        "y": 54.5
+       },
+       {
+        "id": "b13",
+        "team": "b",
+        "label": "13",
+        "x": 50,
+        "y": 55
+       },
+       {
+        "id": "b7",
+        "team": "b",
+        "label": "7",
+        "x": 30,
+        "y": 53.5
+       },
+       {
+        "id": "b6",
+        "team": "b",
+        "label": "6",
+        "x": 22,
+        "y": 54
+       },
+       {
+        "id": "b11",
+        "team": "b",
+        "label": "11",
+        "x": 61,
+        "y": 63
+       },
+       {
+        "id": "b14",
+        "team": "b",
+        "label": "14",
+        "x": 9,
+        "y": 63
+       },
+       {
+        "id": "b15",
+        "team": "b",
+        "label": "15",
+        "x": 35,
+        "y": 78
+       }
+      ],
+      "view": [
+       38,
+       88
+      ],
+      "ball": {
+       "holder": "9"
+      },
+      "focus": [
+       "b14",
+       "b15"
+      ],
+      "zones": [
+       {
+        "shape": "ellipse",
+        "x": 30,
+        "y": 48,
+        "w": 6,
+        "h": 3,
+        "label": "ruck",
+        "team": "a"
+       }
+      ],
+      "steps": [
+       {
+        "caption": "The ball goes right. The near wing steps up; the far wing drops back.",
+        "dur": 2,
+        "moves": [
+         {
+          "id": "10",
+          "path": [
+           [
+            37,
+            46
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "12",
+          "path": [
+           [
+            44,
+            46
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "13",
+          "path": [
+           [
+            51,
+            45.5
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "14",
+          "path": [
+           [
+            60,
+            45
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "b11",
+          "path": [
+           [
+            61,
+            56.5
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "b14",
+          "path": [
+           [
+            13,
+            75
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "b15",
+          "path": [
+           [
+            40,
+            79
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "ball": {
+         "to": "10",
+         "at": 0.3
+        }
+       },
+       {
+        "caption": "The fly-half kicks across, toward the far corner.",
+        "dur": 2.4,
+        "moves": [
+         {
+          "id": "b14",
+          "path": [
+           [
+            14,
+            79
+           ],
+           [
+            15,
+            82
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "b15",
+          "path": [
+           [
+            33,
+            81
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "11",
+          "path": [
+           [
+            13,
+            56
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "ball": {
+         "x": 15,
+         "y": 83,
+         "at": 0.45
+        }
+       },
+       {
+        "caption": "The far wing is already there to catch it, with the full back in support.",
+        "dur": 1.6,
+        "moves": [
+         {
+          "id": "b15",
+          "path": [
+           [
+            24,
+            82
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "11",
+          "path": [
+           [
+            14,
+            64
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "ball": {
+         "to": "b14",
+         "at": 0.2
+        }
+       }
+      ]
+     }
+    }
+   },
+   {
+    "id": "sweeper",
+    "title": "Sevens: one sweeper",
+    "desc": "Six in the line and one sweeper behind.",
+    "levels": [
+     2
+    ],
+    "lesson": {
+     "board": {
+      "title": "Six up, one sweeper",
+      "players": [
+       {
+        "id": "9",
+        "team": "a",
+        "label": "9",
+        "x": 42,
+        "y": 46
+       },
+       {
+        "id": "10",
+        "team": "a",
+        "label": "10",
+        "x": 34,
+        "y": 44.5
+       },
+       {
+        "id": "13",
+        "team": "a",
+        "label": "13",
+        "x": 24,
+        "y": 44
+       },
+       {
+        "id": "11",
+        "team": "a",
+        "label": "11",
+        "x": 12,
+        "y": 43.5
+       },
+       {
+        "id": "1",
+        "team": "a",
+        "label": "1",
+        "x": 48,
+        "y": 45
+       },
+       {
+        "id": "2",
+        "team": "a",
+        "label": "2",
+        "x": 56,
+        "y": 44.5
+       },
+       {
+        "id": "3",
+        "team": "a",
+        "label": "3",
+        "x": 64,
+        "y": 44
+       },
+       {
+        "id": "b1",
+        "team": "b",
+        "label": "1",
+        "x": 43,
+        "y": 53.5
+       },
+       {
+        "id": "b2",
+        "team": "b",
+        "label": "2",
+        "x": 52,
+        "y": 54
+       },
+       {
+        "id": "b3",
+        "team": "b",
+        "label": "3",
+        "x": 61,
+        "y": 54.5
+       },
+       {
+        "id": "b10",
+        "team": "b",
+        "label": "10",
+        "x": 33,
+        "y": 54
+       },
+       {
+        "id": "b13",
+        "team": "b",
+        "label": "13",
+        "x": 23,
+        "y": 54.5
+       },
+       {
+        "id": "b14",
+        "team": "b",
+        "label": "14",
+        "x": 12,
+        "y": 55
+       },
+       {
+        "id": "b9",
+        "team": "b",
+        "label": "9",
+        "x": 36,
+        "y": 66
+       }
+      ],
+      "view": [
+       38,
+       72
+      ],
+      "ball": {
+       "holder": "9"
+      },
+      "focus": [
+       "b9"
+      ],
+      "zones": [
+       {
+        "shape": "ellipse",
+        "x": 42,
+        "y": 49.5,
+        "w": 6,
+        "h": 3,
+        "label": "ruck",
+        "team": "a"
+       }
+      ],
+      "steps": [
+       {
+        "caption": "Six defenders up, about 10 m apart. The sweeper waits behind.",
+        "dur": 1.6,
+        "moves": [
+         {
+          "id": "10",
+          "path": [
+           [
+            33.5,
+            46.5
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "13",
+          "path": [
+           [
+            24,
+            46
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "11",
+          "path": [
+           [
+            12,
+            45.5
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "b9",
+          "path": [
+           [
+            31,
+            66
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "ball": {
+         "to": "10",
+         "at": 0.3
+        }
+       },
+       {
+        "caption": "The ball goes left; the sweeper tracks it, staying behind the line.",
+        "dur": 1.6,
+        "moves": [
+         {
+          "id": "13",
+          "path": [
+           [
+            23.5,
+            49
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "11",
+          "path": [
+           [
+            11.5,
+            48.5
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "b10",
+          "path": [
+           [
+            30,
+            52
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "b13",
+          "path": [
+           [
+            22,
+            52.5
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "b14",
+          "path": [
+           [
+            11.5,
+            53
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "b9",
+          "path": [
+           [
+            24,
+            65
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "ball": {
+         "to": "13",
+         "at": 0.3
+        }
+       },
+       {
+        "caption": "The centre chips over the line. The sweeper is already there.",
+        "dur": 2,
+        "moves": [
+         {
+          "id": "13",
+          "path": [
+           [
+            22.5,
+            51
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "b9",
+          "path": [
+           [
+            22,
+            61
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "b13",
+          "path": [
+           [
+            21,
+            54
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "ball": {
+         "x": 22,
+         "y": 61,
+         "at": 0.5
+        }
+       }
+      ]
+     }
+    }
+   }
+  ]
+ }
+}

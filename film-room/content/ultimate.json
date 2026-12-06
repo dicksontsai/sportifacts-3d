@@ -1,0 +1,3083 @@
+{
+ "sport": "ultimate",
+ "levels": [
+  "Youth",
+  "College",
+  "Club"
+ ],
+ "tabs": [
+  {
+   "key": "offense",
+   "title": "Offense"
+  },
+  {
+   "key": "defense",
+   "title": "Defense"
+  },
+  {
+   "key": "set_plays",
+   "title": "Set plays"
+  }
+ ],
+ "topics": {
+  "offense": [
+   {
+    "id": "vert_under",
+    "title": "Vertical stack: cut from the back",
+    "desc": "The last player in the stack cuts in; the next one goes deep.",
+    "levels": [
+     2
+    ],
+    "lesson": {
+     "board": {
+      "title": "Vertical stack: cut from the back",
+      "a": "vertical_stack",
+      "b": "person",
+      "players": [
+       {
+        "id": "bH1",
+        "x": 18.6,
+        "y": 45.3
+       }
+      ],
+      "ball": {
+       "holder": "H1"
+      },
+      "focus": [
+       "C4",
+       "C3"
+      ],
+      "steps": [
+       {
+        "caption": "The stack lines up down the middle. C4, at the back, cuts in to the open side.",
+        "moves": [
+         {
+          "id": "C4",
+          "path": [
+           [
+            27,
+            70
+           ],
+           [
+            29,
+            56
+           ]
+          ],
+          "kind": "cut"
+         },
+         {
+          "id": "bC4",
+          "path": [
+           [
+            27.5,
+            72.5
+           ],
+           [
+            30.2,
+            59
+           ]
+          ],
+          "kind": "run"
+         }
+        ]
+       },
+       {
+        "caption": "H1 throws the forehand to C4.",
+        "moves": [],
+        "ball": {
+         "to": "C4",
+         "at": 0.1
+        },
+        "dur": 1.6
+       },
+       {
+        "caption": "C3, next from the back, goes deep as C4 turns upfield.",
+        "moves": [
+         {
+          "id": "C3",
+          "path": [
+           [
+            24,
+            73
+           ],
+           [
+            29,
+            86
+           ]
+          ],
+          "kind": "cut"
+         },
+         {
+          "id": "bC3",
+          "path": [
+           [
+            23.5,
+            75
+           ],
+           [
+            26.5,
+            84.5
+           ]
+          ],
+          "kind": "run"
+         }
+        ]
+       },
+       {
+        "caption": "C4 throws long to C3 in stride.",
+        "moves": [
+         {
+          "id": "C3",
+          "path": [
+           [
+            30,
+            92
+           ]
+          ],
+          "kind": "cut"
+         },
+         {
+          "id": "bC3",
+          "path": [
+           [
+            28,
+            90
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "ball": {
+         "to": "C3",
+         "at": 0.1
+        },
+        "dur": 2
+       }
+      ],
+      "view": [
+       35,
+       98
+      ]
+     }
+    }
+   },
+   {
+    "id": "ho_stack",
+    "title": "Horizontal stack: in and out",
+    "desc": "Four cutters across the field; two cut as a pair, one in and one deep.",
+    "levels": [
+     2
+    ],
+    "lesson": {
+     "board": {
+      "title": "Horizontal stack: in and out",
+      "a": "horizontal_stack",
+      "b": "person",
+      "players": [
+       {
+        "id": "bH1",
+        "x": 18.6,
+        "y": 43.3
+       }
+      ],
+      "ball": {
+       "holder": "H1"
+      },
+      "focus": [
+       "C2",
+       "C3"
+      ],
+      "steps": [
+       {
+        "caption": "C3 fakes deep and comes back in. C2 fakes in and goes deep.",
+        "moves": [
+         {
+          "id": "C3",
+          "path": [
+           [
+            25,
+            64
+           ],
+           [
+            27,
+            50
+           ]
+          ],
+          "kind": "cut"
+         },
+         {
+          "id": "bC3",
+          "path": [
+           [
+            25.3,
+            66
+           ],
+           [
+            27.6,
+            53.4
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "C2",
+          "path": [
+           [
+            15,
+            53
+           ],
+           [
+            17,
+            72
+           ]
+          ],
+          "kind": "cut"
+         },
+         {
+          "id": "bC2",
+          "path": [
+           [
+            15.5,
+            55
+           ],
+           [
+            16,
+            69.5
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "dur": 2.6
+       },
+       {
+        "caption": "H1 throws to C3 coming in.",
+        "moves": [],
+        "ball": {
+         "to": "C3",
+         "at": 0.1
+        },
+        "dur": 1.6
+       },
+       {
+        "caption": "C3 turns and throws long to C2.",
+        "moves": [
+         {
+          "id": "C2",
+          "path": [
+           [
+            19,
+            86
+           ]
+          ],
+          "kind": "cut"
+         },
+         {
+          "id": "bC2",
+          "path": [
+           [
+            17.5,
+            82.5
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "ball": {
+         "to": "C2",
+         "at": 0.15
+        },
+        "dur": 2.2
+       }
+      ],
+      "view": [
+       36,
+       92
+      ]
+     }
+    }
+   },
+   {
+    "id": "dump_swing",
+    "title": "Dump and swing",
+    "desc": "Pass back, then across, to move the disc to the open half of the field.",
+    "levels": [
+     2
+    ],
+    "lesson": {
+     "board": {
+      "title": "Dump and swing",
+      "a": "vertical_stack",
+      "b": "person",
+      "players": [
+       {
+        "id": "H1",
+        "x": 6,
+        "y": 46
+       },
+       {
+        "id": "bH1",
+        "x": 7.4,
+        "y": 47.2
+       },
+       {
+        "id": "H2",
+        "x": 16,
+        "y": 42
+       },
+       {
+        "id": "bH2",
+        "x": 16.6,
+        "y": 44
+       }
+      ],
+      "ball": {
+       "holder": "H1"
+      },
+      "focus": [
+       "H2",
+       "H3"
+      ],
+      "steps": [
+       {
+        "caption": "H1 is stuck near the sideline. H2 cuts behind the disc for the dump.",
+        "moves": [
+         {
+          "id": "H2",
+          "path": [
+           [
+            13,
+            45
+           ],
+           [
+            13.5,
+            39
+           ]
+          ],
+          "kind": "cut"
+         },
+         {
+          "id": "bH2",
+          "path": [
+           [
+            14.6,
+            42
+           ]
+          ],
+          "kind": "run"
+         }
+        ]
+       },
+       {
+        "caption": "H1 throws the dump to H2.",
+        "moves": [],
+        "ball": {
+         "to": "H2",
+         "at": 0.1
+        },
+        "dur": 1.4
+       },
+       {
+        "caption": "H3 leaves the front of the stack for the far side.",
+        "moves": [
+         {
+          "id": "H3",
+          "path": [
+           [
+            27,
+            50
+           ],
+           [
+            33,
+            43
+           ]
+          ],
+          "kind": "cut"
+         },
+         {
+          "id": "bH3",
+          "path": [
+           [
+            26,
+            52.5
+           ],
+           [
+            31,
+            46
+           ]
+          ],
+          "kind": "run"
+         }
+        ]
+       },
+       {
+        "caption": "H2 swings it to H3. The disc has crossed the field.",
+        "moves": [],
+        "ball": {
+         "to": "H3",
+         "at": 0.1
+        },
+        "dur": 1.6
+       }
+      ],
+      "view": [
+       33,
+       82
+      ]
+     }
+    }
+   },
+   {
+    "id": "give_and_go",
+    "title": "Give and go",
+    "desc": "Throw a short pass and run to get it straight back.",
+    "levels": [
+     2
+    ],
+    "lesson": {
+     "board": {
+      "title": "Give and go",
+      "a": "vertical_stack",
+      "b": "person",
+      "players": [
+       {
+        "id": "bH1",
+        "x": 18.6,
+        "y": 45.3
+       }
+      ],
+      "ball": {
+       "holder": "H1"
+      },
+      "focus": [
+       "H1"
+      ],
+      "steps": [
+       {
+        "caption": "H1 throws a short pass to H2.",
+        "moves": [],
+        "ball": {
+         "to": "H2",
+         "at": 0.3
+        },
+        "dur": 1.4
+       },
+       {
+        "caption": "H1 runs upfield before the defender can turn.",
+        "moves": [
+         {
+          "id": "H1",
+          "path": [
+           [
+            16,
+            46
+           ],
+           [
+            13,
+            53
+           ]
+          ],
+          "kind": "cut"
+         },
+         {
+          "id": "bH1",
+          "path": [
+           [
+            14.6,
+            50
+           ]
+          ],
+          "kind": "run"
+         }
+        ]
+       },
+       {
+        "caption": "H2 gives it straight back to H1, ten yards upfield.",
+        "moves": [],
+        "ball": {
+         "to": "H1",
+         "at": 0.1
+        },
+        "dur": 1.4
+       }
+      ],
+      "view": [
+       35,
+       82
+      ]
+     }
+    }
+   },
+   {
+    "id": "break_mark",
+    "title": "Break the mark",
+    "desc": "A throw around the mark, to the side the defense leaves open.",
+    "levels": [
+     2
+    ],
+    "lesson": {
+     "board": {
+      "title": "Break the mark",
+      "a": "vertical_stack",
+      "b": "person",
+      "players": [
+       {
+        "id": "bH1",
+        "x": 18.6,
+        "y": 45.3
+       },
+       {
+        "id": "bH3",
+        "x": 21.9,
+        "y": 54.6
+       },
+       {
+        "id": "bC1",
+        "x": 21.9,
+        "y": 59.6
+       },
+       {
+        "id": "bC2",
+        "x": 21.9,
+        "y": 64.6
+       },
+       {
+        "id": "bC3",
+        "x": 21.9,
+        "y": 69.6
+       },
+       {
+        "id": "bC4",
+        "x": 21.9,
+        "y": 74.6
+       }
+      ],
+      "ball": {
+       "holder": "H1"
+      },
+      "focus": [
+       "H1",
+       "C1"
+      ],
+      "steps": [
+       {
+        "caption": "The defenders guard the open side. C1 cuts the other way, to the break side.",
+        "moves": [
+         {
+          "id": "C1",
+          "path": [
+           [
+            12,
+            57
+           ]
+          ],
+          "kind": "cut"
+         },
+         {
+          "id": "bC1",
+          "path": [
+           [
+            15.5,
+            59.5
+           ]
+          ],
+          "kind": "run"
+         }
+        ]
+       },
+       {
+        "caption": "H1 steps around the mark and throws a backhand to C1.",
+        "moves": [
+         {
+          "id": "bH1",
+          "path": [
+           [
+            19.4,
+            46
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "ball": {
+         "to": "C1",
+         "at": 0.2
+        },
+        "dur": 1.6
+       },
+       {
+        "caption": "The defense is on the wrong side now. C2 runs up the break side.",
+        "moves": [
+         {
+          "id": "C2",
+          "path": [
+           [
+            13,
+            72
+           ]
+          ],
+          "kind": "cut"
+         },
+         {
+          "id": "bC2",
+          "path": [
+           [
+            16,
+            71.5
+           ]
+          ],
+          "kind": "run"
+         }
+        ]
+       },
+       {
+        "caption": "C1 throws to C2 for a big gain.",
+        "moves": [],
+        "ball": {
+         "to": "C2",
+         "at": 0.1
+        },
+        "dur": 1.6
+       }
+      ],
+      "view": [
+       35,
+       81
+      ]
+     }
+    }
+   },
+   {
+    "id": "side_stack_iso",
+    "title": "Side stack isolation",
+    "desc": "The stack stands on one sideline and leaves one cutter the open field.",
+    "levels": [
+     2
+    ],
+    "lesson": {
+     "board": {
+      "title": "Side stack isolation",
+      "a": "side_stack",
+      "b": "person",
+      "players": [
+       {
+        "id": "bH1",
+        "x": 18.6,
+        "y": 45.3
+       }
+      ],
+      "ball": {
+       "holder": "H1"
+      },
+      "focus": [
+       "C4"
+      ],
+      "steps": [
+       {
+        "caption": "C4 has the middle of the field alone, and fakes deep.",
+        "moves": [
+         {
+          "id": "C4",
+          "path": [
+           [
+            24.5,
+            69
+           ]
+          ],
+          "kind": "cut"
+         },
+         {
+          "id": "bC4",
+          "path": [
+           [
+            24.6,
+            71.5
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "dur": 1.6
+       },
+       {
+        "caption": "Then C4 comes back in, a step ahead of the defender.",
+        "moves": [
+         {
+          "id": "C4",
+          "path": [
+           [
+            26,
+            53
+           ]
+          ],
+          "kind": "cut"
+         },
+         {
+          "id": "bC4",
+          "path": [
+           [
+            26.2,
+            57
+           ]
+          ],
+          "kind": "run"
+         }
+        ]
+       },
+       {
+        "caption": "H1 hits C4 in the open lane.",
+        "moves": [],
+        "ball": {
+         "to": "C4",
+         "at": 0.1
+        },
+        "dur": 1.4
+       },
+       {
+        "caption": "C1 breaks from the stack to the end zone, and C4 throws long. Goal.",
+        "moves": [
+         {
+          "id": "C1",
+          "path": [
+           [
+            12,
+            76
+           ],
+           [
+            18,
+            93
+           ]
+          ],
+          "kind": "cut"
+         },
+         {
+          "id": "bC1",
+          "path": [
+           [
+            10,
+            75
+           ],
+           [
+            15,
+            90
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "ball": {
+         "to": "C1",
+         "at": 0.45
+        },
+        "dur": 3
+       }
+      ],
+      "view": [
+       35,
+       99
+      ]
+     }
+    }
+   },
+   {
+    "id": "handler_weave",
+    "title": "Handler weave",
+    "desc": "Three handlers pass and run in turn while the cutters clear deep.",
+    "levels": [
+     2
+    ],
+    "lesson": {
+     "board": {
+      "title": "Handler weave",
+      "a": "horizontal_stack",
+      "b": "person",
+      "players": [],
+      "ball": {
+       "holder": "H1"
+      },
+      "focus": [
+       "H1",
+       "H2",
+       "H3"
+      ],
+      "steps": [
+       {
+        "caption": "The cutters clear deep. H1 throws to H3 and runs upfield.",
+        "moves": [
+         {
+          "id": "H1",
+          "path": [
+           [
+            24,
+            51
+           ]
+          ],
+          "kind": "cut"
+         },
+         {
+          "id": "bH1",
+          "path": [
+           [
+            22,
+            49
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "C1",
+          "path": [
+           [
+            5,
+            74
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "bC1",
+          "path": [
+           [
+            5.6,
+            76
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "C2",
+          "path": [
+           [
+            15,
+            76
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "bC2",
+          "path": [
+           [
+            15.3,
+            78
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "C3",
+          "path": [
+           [
+            25,
+            76
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "bC3",
+          "path": [
+           [
+            24.7,
+            78
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "C4",
+          "path": [
+           [
+            35,
+            74
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "bC4",
+          "path": [
+           [
+            34.4,
+            76
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "ball": {
+         "to": "H3",
+         "at": 0.05
+        },
+        "dur": 2.6
+       },
+       {
+        "caption": "H3 gives it back to H1 on the move.",
+        "moves": [],
+        "ball": {
+         "to": "H1",
+         "at": 0.1
+        },
+        "dur": 1.4
+       },
+       {
+        "caption": "H2 runs across behind them and takes the next pass going upfield.",
+        "moves": [
+         {
+          "id": "H2",
+          "path": [
+           [
+            14,
+            50
+           ],
+           [
+            17,
+            59
+           ]
+          ],
+          "kind": "cut"
+         },
+         {
+          "id": "bH2",
+          "path": [
+           [
+            12,
+            49
+           ],
+           [
+            14.6,
+            56
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "ball": {
+         "to": "H2",
+         "at": 0.5
+        },
+        "dur": 2.4
+       }
+      ],
+      "view": [
+       36,
+       84
+      ]
+     }
+    }
+   },
+   {
+    "id": "upline",
+    "title": "Up-line cut",
+    "desc": "A handler runs past the thrower up the sideline and catches at speed.",
+    "levels": [
+     2
+    ],
+    "lesson": {
+     "board": {
+      "title": "Up-line cut",
+      "a": "vertical_stack",
+      "b": "person",
+      "players": [
+       {
+        "id": "bH1",
+        "x": 18.6,
+        "y": 45.3
+       },
+       {
+        "id": "H2",
+        "x": 29,
+        "y": 41
+       },
+       {
+        "id": "bH2",
+        "x": 27.4,
+        "y": 43
+       }
+      ],
+      "ball": {
+       "holder": "H1"
+      },
+      "focus": [
+       "H2"
+      ],
+      "steps": [
+       {
+        "caption": "H2 steps back, then cuts up the line past the thrower.",
+        "moves": [
+         {
+          "id": "H2",
+          "path": [
+           [
+            30.5,
+            39
+           ],
+           [
+            32,
+            53
+           ]
+          ],
+          "kind": "cut"
+         },
+         {
+          "id": "bH2",
+          "path": [
+           [
+            29.5,
+            41.5
+           ],
+           [
+            30.4,
+            49.5
+           ]
+          ],
+          "kind": "run"
+         }
+        ]
+       },
+       {
+        "caption": "H1 leads H2 with a short forehand.",
+        "moves": [],
+        "ball": {
+         "to": "H2",
+         "at": 0.05
+        },
+        "dur": 1.4
+       },
+       {
+        "caption": "H2 has caught it at full speed. C4 goes deep and H2 throws long.",
+        "moves": [
+         {
+          "id": "C4",
+          "path": [
+           [
+            26,
+            80
+           ],
+           [
+            28,
+            93
+           ]
+          ],
+          "kind": "cut"
+         },
+         {
+          "id": "bC4",
+          "path": [
+           [
+            24,
+            80
+           ],
+           [
+            25.5,
+            90
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "ball": {
+         "to": "C4",
+         "at": 0.4
+        },
+        "dur": 3
+       }
+      ],
+      "view": [
+       33,
+       99
+      ]
+     }
+    }
+   },
+   {
+    "id": "zone_swing",
+    "title": "Zone offense: swing and pop",
+    "desc": "Swing the disc faster than the cup can run, then throw through the gap.",
+    "levels": [
+     2
+    ],
+    "lesson": {
+     "board": {
+      "title": "Zone offense: swing and pop",
+      "b": "zone_cup",
+      "players": [
+       {
+        "id": "H1",
+        "label": "H1",
+        "team": "a",
+        "x": 20,
+        "y": 44
+       },
+       {
+        "id": "H2",
+        "label": "H2",
+        "team": "a",
+        "x": 8,
+        "y": 43
+       },
+       {
+        "id": "H3",
+        "label": "H3",
+        "team": "a",
+        "x": 32,
+        "y": 43
+       },
+       {
+        "id": "C1",
+        "label": "C1",
+        "team": "a",
+        "x": 15,
+        "y": 54
+       },
+       {
+        "id": "C2",
+        "label": "C2",
+        "team": "a",
+        "x": 25,
+        "y": 54
+       },
+       {
+        "id": "C3",
+        "label": "C3",
+        "team": "a",
+        "x": 6,
+        "y": 68
+       },
+       {
+        "id": "C4",
+        "label": "C4",
+        "team": "a",
+        "x": 34,
+        "y": 70
+       }
+      ],
+      "ball": {
+       "holder": "H1"
+      },
+      "focus": [
+       "C2"
+      ],
+      "steps": [
+       {
+        "caption": "Three defenders form a cup around the disc. H1 swings it to H3.",
+        "moves": [],
+        "ball": {
+         "to": "H3",
+         "at": 0.3
+        },
+        "dur": 1.6
+       },
+       {
+        "caption": "The cup runs across to the disc. It leaves a gap behind it.",
+        "moves": [
+         {
+          "id": "CUP3",
+          "path": [
+           [
+            33.6,
+            45.6
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "CUP2",
+          "path": [
+           [
+            30.4,
+            47
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "CUP1",
+          "path": [
+           [
+            27,
+            45.4
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "WR",
+          "path": [
+           [
+            34,
+            57
+           ]
+          ],
+          "kind": "run"
+         }
+        ]
+       },
+       {
+        "caption": "C2 pops into the gap, and H3 throws through the cup.",
+        "moves": [
+         {
+          "id": "C2",
+          "path": [
+           [
+            27.5,
+            52
+           ]
+          ],
+          "kind": "cut"
+         }
+        ],
+        "ball": {
+         "to": "C2",
+         "at": 0.4
+        },
+        "dur": 1.8
+       },
+       {
+        "caption": "C2 turns upfield. C4 is open along the sideline.",
+        "moves": [
+         {
+          "id": "C4",
+          "path": [
+           [
+            35.5,
+            78
+           ]
+          ],
+          "kind": "cut"
+         },
+         {
+          "id": "DEEP",
+          "path": [
+           [
+            28,
+            80
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "ball": {
+         "to": "C4",
+         "at": 0.3
+        },
+        "dur": 2
+       }
+      ],
+      "view": [
+       37,
+       86
+      ]
+     }
+    }
+   },
+   {
+    "id": "zone_over",
+    "title": "Zone offense: over the top",
+    "desc": "A high pass over the cup reaches the far side before the zone can shift.",
+    "levels": [
+     2
+    ],
+    "lesson": {
+     "board": {
+      "title": "Zone offense: over the top",
+      "players": [
+       {
+        "id": "H1",
+        "label": "H1",
+        "team": "a",
+        "x": 20,
+        "y": 44
+       },
+       {
+        "id": "H2",
+        "label": "H2",
+        "team": "a",
+        "x": 8,
+        "y": 43
+       },
+       {
+        "id": "H3",
+        "label": "H3",
+        "team": "a",
+        "x": 32,
+        "y": 43
+       },
+       {
+        "id": "C1",
+        "label": "C1",
+        "team": "a",
+        "x": 15,
+        "y": 54
+       },
+       {
+        "id": "C2",
+        "label": "C2",
+        "team": "a",
+        "x": 25,
+        "y": 54
+       },
+       {
+        "id": "C3",
+        "label": "C3",
+        "team": "a",
+        "x": 6,
+        "y": 68
+       },
+       {
+        "id": "C4",
+        "label": "C4",
+        "team": "a",
+        "x": 34,
+        "y": 62
+       },
+       {
+        "id": "CUP1",
+        "label": "CUP1",
+        "team": "b",
+        "x": 5.6,
+        "y": 45.4
+       },
+       {
+        "id": "CUP2",
+        "label": "CUP2",
+        "team": "b",
+        "x": 9,
+        "y": 46.6
+       },
+       {
+        "id": "CUP3",
+        "label": "CUP3",
+        "team": "b",
+        "x": 12.4,
+        "y": 45
+       },
+       {
+        "id": "WL",
+        "label": "WL",
+        "team": "b",
+        "x": 5,
+        "y": 56
+       },
+       {
+        "id": "MID",
+        "label": "MID",
+        "team": "b",
+        "x": 15,
+        "y": 57
+       },
+       {
+        "id": "WR",
+        "label": "WR",
+        "team": "b",
+        "x": 28,
+        "y": 58
+       },
+       {
+        "id": "DEEP",
+        "label": "DEEP",
+        "team": "b",
+        "x": 20,
+        "y": 76
+       }
+      ],
+      "ball": {
+       "holder": "H2"
+      },
+      "focus": [
+       "C4"
+      ],
+      "steps": [
+       {
+        "caption": "The disc is trapped on the left and the whole zone has shifted over.",
+        "moves": [
+         {
+          "id": "WR",
+          "path": [
+           [
+            25,
+            58
+           ]
+          ],
+          "kind": "run"
+         }
+        ]
+       },
+       {
+        "caption": "H2 throws a high overhead pass across the field to C4.",
+        "moves": [],
+        "ball": {
+         "to": "C4",
+         "at": 0.1
+        },
+        "dur": 2.4
+       },
+       {
+        "caption": "The far wing is late. C4 has open field ahead, and C3 runs deep.",
+        "moves": [
+         {
+          "id": "WR",
+          "path": [
+           [
+            32,
+            61
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "C3",
+          "path": [
+           [
+            10,
+            82
+           ]
+          ],
+          "kind": "cut"
+         },
+         {
+          "id": "DEEP",
+          "path": [
+           [
+            16,
+            84
+           ]
+          ],
+          "kind": "run"
+         }
+        ]
+       }
+      ],
+      "view": [
+       37,
+       90
+      ]
+     }
+    }
+   }
+  ],
+  "defense": [
+   {
+    "id": "force_forehand",
+    "title": "Force forehand",
+    "desc": "The mark takes away one side; every other defender guards the open side.",
+    "levels": [
+     2
+    ],
+    "lesson": {
+     "board": {
+      "title": "Force forehand",
+      "a": "vertical_stack",
+      "b": "person",
+      "players": [],
+      "ball": {
+       "holder": "H1"
+      },
+      "focus": [
+       "bH1"
+      ],
+      "zones": [
+       {
+        "shape": "rect",
+        "x": 31,
+        "y": 62,
+        "w": 16,
+        "h": 36,
+        "label": "OPEN SIDE",
+        "team": "a",
+        "step": 1
+       },
+       {
+        "shape": "rect",
+        "x": 9,
+        "y": 62,
+        "w": 16,
+        "h": 36,
+        "label": "BREAK SIDE",
+        "team": "b",
+        "step": 1
+       }
+      ],
+      "steps": [
+       {
+        "caption": "The mark stands on the thrower's backhand side. Only the forehand side is open.",
+        "moves": [
+         {
+          "id": "bH1",
+          "path": [
+           [
+            18.6,
+            45.3
+           ]
+          ],
+          "kind": "run"
+         }
+        ]
+       },
+       {
+        "caption": "So each defender moves to that side of the player they guard.",
+        "moves": [
+         {
+          "id": "bH3",
+          "path": [
+           [
+            21.9,
+            54.6
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "bC1",
+          "path": [
+           [
+            21.9,
+            59.6
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "bC2",
+          "path": [
+           [
+            21.9,
+            64.6
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "bC3",
+          "path": [
+           [
+            21.9,
+            69.6
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "bC4",
+          "path": [
+           [
+            21.9,
+            74.6
+           ]
+          ],
+          "kind": "run"
+         }
+        ]
+       },
+       {
+        "caption": "C4 cuts to the open side. The defender is already in the way.",
+        "moves": [
+         {
+          "id": "C4",
+          "path": [
+           [
+            28,
+            62
+           ]
+          ],
+          "kind": "cut"
+         },
+         {
+          "id": "bC4",
+          "path": [
+           [
+            26.6,
+            60.4
+           ]
+          ],
+          "kind": "run"
+         }
+        ]
+       }
+      ],
+      "view": [
+       35,
+       82
+      ]
+     }
+    }
+   },
+   {
+    "id": "sideline_trap",
+    "title": "Sideline trap",
+    "desc": "Near the sideline, the mark blocks the way back to the middle.",
+    "levels": [
+     2
+    ],
+    "lesson": {
+     "board": {
+      "title": "Sideline trap",
+      "players": [
+       {
+        "id": "H1",
+        "label": "H1",
+        "team": "a",
+        "x": 35,
+        "y": 50
+       },
+       {
+        "id": "H2",
+        "label": "H2",
+        "team": "a",
+        "x": 26,
+        "y": 46
+       },
+       {
+        "id": "H3",
+        "label": "H3",
+        "team": "a",
+        "x": 20,
+        "y": 58
+       },
+       {
+        "id": "C1",
+        "label": "C1",
+        "team": "a",
+        "x": 20,
+        "y": 63
+       },
+       {
+        "id": "C2",
+        "label": "C2",
+        "team": "a",
+        "x": 20,
+        "y": 68
+       },
+       {
+        "id": "C3",
+        "label": "C3",
+        "team": "a",
+        "x": 20,
+        "y": 73
+       },
+       {
+        "id": "C4",
+        "label": "C4",
+        "team": "a",
+        "x": 20,
+        "y": 78
+       },
+       {
+        "id": "bH1",
+        "label": "H1",
+        "team": "b",
+        "x": 35,
+        "y": 52
+       },
+       {
+        "id": "bH2",
+        "label": "H2",
+        "team": "b",
+        "x": 25,
+        "y": 48
+       },
+       {
+        "id": "bH3",
+        "label": "H3",
+        "team": "b",
+        "x": 21.9,
+        "y": 58.6
+       },
+       {
+        "id": "bC1",
+        "label": "C1",
+        "team": "b",
+        "x": 21.9,
+        "y": 63.6
+       },
+       {
+        "id": "bC2",
+        "label": "C2",
+        "team": "b",
+        "x": 21.9,
+        "y": 68.6
+       },
+       {
+        "id": "bC3",
+        "label": "C3",
+        "team": "b",
+        "x": 21.9,
+        "y": 73.6
+       },
+       {
+        "id": "bC4",
+        "label": "C4",
+        "team": "b",
+        "x": 21.9,
+        "y": 78.6
+       }
+      ],
+      "ball": {
+       "holder": "H1"
+      },
+      "focus": [
+       "bH1",
+       "bH2"
+      ],
+      "steps": [
+       {
+        "caption": "The disc is near the right sideline. The mark moves to the inside.",
+        "moves": [
+         {
+          "id": "bH1",
+          "path": [
+           [
+            33.5,
+            51.3
+           ]
+          ],
+          "kind": "run"
+         }
+        ]
+       },
+       {
+        "caption": "bH2 gets between the dump and the disc.",
+        "moves": [
+         {
+          "id": "bH2",
+          "path": [
+           [
+            28.4,
+            47.4
+           ]
+          ],
+          "kind": "run"
+         }
+        ]
+       },
+       {
+        "caption": "The only throw is up the line. C1 cuts there, and bC1 has the inside.",
+        "moves": [
+         {
+          "id": "C1",
+          "path": [
+           [
+            33.5,
+            66
+           ]
+          ],
+          "kind": "cut"
+         },
+         {
+          "id": "bC1",
+          "path": [
+           [
+            31.8,
+            64.2
+           ]
+          ],
+          "kind": "run"
+         }
+        ]
+       }
+      ],
+      "view": [
+       40,
+       85
+      ]
+     }
+    }
+   },
+   {
+    "id": "cup_zone",
+    "title": "Cup zone",
+    "desc": "Three chase the disc in a cup; four guard areas behind them.",
+    "levels": [
+     2
+    ],
+    "lesson": {
+     "board": {
+      "title": "Cup zone",
+      "b": "zone_cup",
+      "players": [
+       {
+        "id": "H1",
+        "label": "H1",
+        "team": "a",
+        "x": 20,
+        "y": 44
+       },
+       {
+        "id": "H2",
+        "label": "H2",
+        "team": "a",
+        "x": 8,
+        "y": 43
+       },
+       {
+        "id": "H3",
+        "label": "H3",
+        "team": "a",
+        "x": 32,
+        "y": 43
+       },
+       {
+        "id": "C1",
+        "label": "C1",
+        "team": "a",
+        "x": 15,
+        "y": 54
+       },
+       {
+        "id": "C2",
+        "label": "C2",
+        "team": "a",
+        "x": 25,
+        "y": 54
+       },
+       {
+        "id": "C3",
+        "label": "C3",
+        "team": "a",
+        "x": 6,
+        "y": 68
+       },
+       {
+        "id": "C4",
+        "label": "C4",
+        "team": "a",
+        "x": 34,
+        "y": 70
+       }
+      ],
+      "ball": {
+       "holder": "H1"
+      },
+      "focus": [
+       "CUP1",
+       "CUP2",
+       "CUP3"
+      ],
+      "steps": [
+       {
+        "caption": "The cup closes around the thrower and blocks the throws upfield.",
+        "moves": [
+         {
+          "id": "CUP1",
+          "path": [
+           [
+            17,
+            45.4
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "CUP3",
+          "path": [
+           [
+            23,
+            45.4
+           ]
+          ],
+          "kind": "run"
+         }
+        ]
+       },
+       {
+        "caption": "H1 swings to H2. The cup runs with the disc; the wings and DEEP stay home.",
+        "moves": [
+         {
+          "id": "CUP1",
+          "path": [
+           [
+            6,
+            45.2
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "CUP2",
+          "path": [
+           [
+            9.4,
+            46.6
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "CUP3",
+          "path": [
+           [
+            12.6,
+            45
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "WL",
+          "path": [
+           [
+            5.5,
+            57
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "ball": {
+         "to": "H2",
+         "at": 0.05
+        },
+        "dur": 2.6
+       },
+       {
+        "caption": "C1 pops into the middle. MID steps up to cover.",
+        "moves": [
+         {
+          "id": "C1",
+          "path": [
+           [
+            13,
+            52
+           ]
+          ],
+          "kind": "cut"
+         },
+         {
+          "id": "MID",
+          "path": [
+           [
+            14.4,
+            54.2
+           ]
+          ],
+          "kind": "run"
+         }
+        ]
+       }
+      ],
+      "view": [
+       37,
+       82
+      ]
+     }
+    }
+   },
+   {
+    "id": "poach",
+    "title": "Poach the lane",
+    "desc": "A defender leaves their player to stand in the throwing lane.",
+    "levels": [
+     2
+    ],
+    "lesson": {
+     "board": {
+      "title": "Poach the lane",
+      "a": "vertical_stack",
+      "b": "person",
+      "players": [
+       {
+        "id": "bH1",
+        "x": 18.6,
+        "y": 45.3
+       }
+      ],
+      "ball": {
+       "holder": "H1"
+      },
+      "focus": [
+       "bH3"
+      ],
+      "steps": [
+       {
+        "caption": "bH3 leaves the front of the stack and stands in the open lane.",
+        "moves": [
+         {
+          "id": "bH3",
+          "path": [
+           [
+            26.5,
+            52
+           ]
+          ],
+          "kind": "run"
+         }
+        ]
+       },
+       {
+        "caption": "C4 cuts in from the back into that lane.",
+        "moves": [
+         {
+          "id": "C4",
+          "path": [
+           [
+            27,
+            70
+           ],
+           [
+            29,
+            59
+           ]
+          ],
+          "kind": "cut"
+         },
+         {
+          "id": "bC4",
+          "path": [
+           [
+            27.5,
+            72.5
+           ],
+           [
+            30,
+            62
+           ]
+          ],
+          "kind": "run"
+         }
+        ]
+       },
+       {
+        "caption": "H1 throws anyway. bH3 steps in front and catches it.",
+        "moves": [
+         {
+          "id": "bH3",
+          "path": [
+           [
+            27.6,
+            55
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "ball": {
+         "to": "bH3",
+         "at": 0.3
+        },
+        "dur": 1.6
+       }
+      ],
+      "view": [
+       35,
+       82
+      ]
+     }
+    }
+   },
+   {
+    "id": "switch",
+    "title": "Switch on crossing cuts",
+    "desc": "Two defenders trade players when their cutters cross.",
+    "levels": [
+     2
+    ],
+    "lesson": {
+     "board": {
+      "title": "Switch on crossing cuts",
+      "a": "horizontal_stack",
+      "b": "person",
+      "players": [
+       {
+        "id": "bH1",
+        "x": 18.6,
+        "y": 43.3
+       }
+      ],
+      "ball": {
+       "holder": "H1"
+      },
+      "focus": [
+       "bC2",
+       "bC3"
+      ],
+      "steps": [
+       {
+        "caption": "C2 and C3 run at each other and cross.",
+        "moves": [
+         {
+          "id": "C2",
+          "path": [
+           [
+            18.5,
+            60
+           ]
+          ],
+          "kind": "cut"
+         },
+         {
+          "id": "bC2",
+          "path": [
+           [
+            18.6,
+            62.4
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "C3",
+          "path": [
+           [
+            21.5,
+            57
+           ]
+          ],
+          "kind": "cut"
+         },
+         {
+          "id": "bC3",
+          "path": [
+           [
+            22.6,
+            59
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "dur": 1.6
+       },
+       {
+        "caption": "C2 goes in, C3 goes deep. The defenders switch instead of chasing.",
+        "moves": [
+         {
+          "id": "C2",
+          "path": [
+           [
+            24,
+            51
+           ]
+          ],
+          "kind": "cut"
+         },
+         {
+          "id": "C3",
+          "path": [
+           [
+            17,
+            73
+           ]
+          ],
+          "kind": "cut"
+         },
+         {
+          "id": "bC3",
+          "path": [
+           [
+            24.2,
+            53.4
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "bC2",
+          "path": [
+           [
+            17.6,
+            70.6
+           ]
+          ],
+          "kind": "run"
+         }
+        ]
+       },
+       {
+        "caption": "Nobody is open. H1 has to throw the dump to H2.",
+        "moves": [],
+        "ball": {
+         "to": "H2",
+         "at": 0.3
+        },
+        "dur": 1.6
+       }
+      ],
+      "view": [
+       36,
+       79
+      ]
+     }
+    }
+   },
+   {
+    "id": "last_back",
+    "title": "Last back",
+    "desc": "The defender at the back of the stack helps on any deep throw.",
+    "levels": [
+     2
+    ],
+    "lesson": {
+     "board": {
+      "title": "Last back",
+      "a": "vertical_stack",
+      "b": "person",
+      "players": [
+       {
+        "id": "bH1",
+        "x": 18.6,
+        "y": 45.3
+       }
+      ],
+      "ball": {
+       "holder": "H1"
+      },
+      "focus": [
+       "bC4"
+      ],
+      "steps": [
+       {
+        "caption": "bC4 drops behind the stack, with every cutter and the disc in view.",
+        "moves": [
+         {
+          "id": "bC4",
+          "path": [
+           [
+            20,
+            79
+           ]
+          ],
+          "kind": "run"
+         }
+        ]
+       },
+       {
+        "caption": "C2 breaks deep from the middle of the stack.",
+        "moves": [
+         {
+          "id": "C2",
+          "path": [
+           [
+            24,
+            70
+           ],
+           [
+            27,
+            86
+           ]
+          ],
+          "kind": "cut"
+         },
+         {
+          "id": "bC2",
+          "path": [
+           [
+            24,
+            72.5
+           ],
+           [
+            24.6,
+            80
+           ]
+          ],
+          "kind": "run"
+         }
+        ]
+       },
+       {
+        "caption": "bC4 picks C2 up. bC2 turns back and takes C4: a switch.",
+        "moves": [
+         {
+          "id": "bC4",
+          "path": [
+           [
+            26.4,
+            88
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "bC2",
+          "path": [
+           [
+            21.4,
+            76
+           ]
+          ],
+          "kind": "run"
+         }
+        ]
+       }
+      ],
+      "view": [
+       35,
+       94
+      ]
+     }
+    }
+   }
+  ],
+  "set_plays": [
+   {
+    "id": "pull_play",
+    "title": "Pull play",
+    "desc": "Catch the pull, center it, and run the first cut before the defense is set.",
+    "levels": [
+     2
+    ],
+    "lesson": {
+     "board": {
+      "title": "Pull play",
+      "a": "goal_line",
+      "b": "goal_line",
+      "view": [
+       14,
+       96
+      ],
+      "players": [],
+      "ball": {
+       "x": 20,
+       "y": 84
+      },
+      "focus": [
+       "H1",
+       "C4"
+      ],
+      "steps": [
+       {
+        "caption": "The pull is in the air. H1 moves under it and the defense runs down the field.",
+        "moves": [
+         {
+          "id": "H1",
+          "path": [
+           [
+            22,
+            33
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "bC1",
+          "path": [
+           [
+            35,
+            62
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "bC2",
+          "path": [
+           [
+            30,
+            58
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "bH2",
+          "path": [
+           [
+            25,
+            52
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "bH1",
+          "path": [
+           [
+            21,
+            50
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "bH3",
+          "path": [
+           [
+            15,
+            52
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "bC3",
+          "path": [
+           [
+            10,
+            58
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "bC4",
+          "path": [
+           [
+            5,
+            62
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "ball": {
+         "to": "H1",
+         "at": 0
+        },
+        "dur": 3.4
+       },
+       {
+        "caption": "H1 centers it to H2. The cutters run to a stack.",
+        "moves": [
+         {
+          "id": "H2",
+          "path": [
+           [
+            19,
+            38
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "H3",
+          "path": [
+           [
+            20,
+            47
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "C1",
+          "path": [
+           [
+            20,
+            52
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "C2",
+          "path": [
+           [
+            20,
+            57
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "C3",
+          "path": [
+           [
+            20,
+            62
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "C4",
+          "path": [
+           [
+            20,
+            67
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "bH2",
+          "path": [
+           [
+            19,
+            41
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "bH1",
+          "path": [
+           [
+            23,
+            36
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "bH3",
+          "path": [
+           [
+            20.6,
+            49
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "bC1",
+          "path": [
+           [
+            26,
+            56
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "bC2",
+          "path": [
+           [
+            24,
+            60
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "bC3",
+          "path": [
+           [
+            15,
+            63
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "bC4",
+          "path": [
+           [
+            14,
+            68
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "ball": {
+         "to": "H2",
+         "at": 0.6
+        },
+        "dur": 3
+       },
+       {
+        "caption": "Before the defense is set, C4 cuts in from the back.",
+        "moves": [
+         {
+          "id": "C4",
+          "path": [
+           [
+            27,
+            62
+           ],
+           [
+            28,
+            51
+           ]
+          ],
+          "kind": "cut"
+         },
+         {
+          "id": "bC4",
+          "path": [
+           [
+            20,
+            66
+           ],
+           [
+            26,
+            56
+           ]
+          ],
+          "kind": "run"
+         }
+        ]
+       },
+       {
+        "caption": "H2 hits C4 for the first gain.",
+        "moves": [],
+        "ball": {
+         "to": "C4",
+         "at": 0.05
+        },
+        "dur": 1.4
+       }
+      ]
+     }
+    }
+   },
+   {
+    "id": "brick",
+    "title": "Brick",
+    "desc": "A pull that lands out of bounds is put in play at the brick mark.",
+    "levels": [
+     2
+    ],
+    "lesson": {
+     "board": {
+      "title": "Brick",
+      "a": "goal_line",
+      "b": "goal_line",
+      "view": [
+       14,
+       96
+      ],
+      "players": [],
+      "ball": {
+       "x": 8,
+       "y": 84
+      },
+      "focus": [
+       "H1"
+      ],
+      "steps": [
+       {
+        "caption": "The pull sails out of bounds over the left sideline.",
+        "moves": [
+         {
+          "id": "bC1",
+          "path": [
+           [
+            35,
+            66
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "bC2",
+          "path": [
+           [
+            30,
+            64
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "bH2",
+          "path": [
+           [
+            25,
+            62
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "bH1",
+          "path": [
+           [
+            20,
+            60
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "bH3",
+          "path": [
+           [
+            15,
+            62
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "bC3",
+          "path": [
+           [
+            10,
+            64
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "bC4",
+          "path": [
+           [
+            5,
+            66
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "ball": {
+         "x": -2.8,
+         "y": 46,
+         "at": 0
+        },
+        "dur": 3.2
+       },
+       {
+        "caption": "H1 calls brick. The disc goes to the brick mark, 20 yards upfield in the middle.",
+        "moves": [
+         {
+          "id": "H1",
+          "path": [
+           [
+            20,
+            39.2
+           ]
+          ],
+          "kind": "motion"
+         },
+         {
+          "id": "bH1",
+          "path": [
+           [
+            20,
+            43
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "ball": {
+         "to": "H1",
+         "at": 0.3
+        },
+        "dur": 3
+       },
+       {
+        "caption": "Both teams set up. Play starts when H1 touches the disc to the ground.",
+        "moves": [
+         {
+          "id": "H2",
+          "path": [
+           [
+            11,
+            37
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "H3",
+          "path": [
+           [
+            20,
+            50
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "C1",
+          "path": [
+           [
+            20,
+            55
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "C2",
+          "path": [
+           [
+            20,
+            60
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "C3",
+          "path": [
+           [
+            20,
+            65
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "C4",
+          "path": [
+           [
+            20,
+            70
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "bH2",
+          "path": [
+           [
+            12.5,
+            39
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "bH3",
+          "path": [
+           [
+            21.8,
+            51
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "bC1",
+          "path": [
+           [
+            21.8,
+            56
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "bC2",
+          "path": [
+           [
+            21.8,
+            61
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "bC3",
+          "path": [
+           [
+            21.8,
+            66
+           ]
+          ],
+          "kind": "run"
+         },
+         {
+          "id": "bC4",
+          "path": [
+           [
+            21.8,
+            71
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "dur": 3.2
+       }
+      ]
+     }
+    }
+   },
+   {
+    "id": "endzone_cone",
+    "title": "End zone: cut to the front cone",
+    "desc": "Close to the goal line, fake one way and cut to the open front corner.",
+    "levels": [
+     2
+    ],
+    "lesson": {
+     "board": {
+      "title": "End zone: cut to the front cone",
+      "a": "end_zone",
+      "b": "person",
+      "view": [
+       66,
+       112
+      ],
+      "players": [
+       {
+        "id": "bH1",
+        "x": 18.6,
+        "y": 81.3
+       }
+      ],
+      "ball": {
+       "holder": "H1"
+      },
+      "focus": [
+       "C1"
+      ],
+      "steps": [
+       {
+        "caption": "The stack waits in the end zone. C1, at the front, fakes to the break side.",
+        "moves": [
+         {
+          "id": "C1",
+          "path": [
+           [
+            15,
+            93.5
+           ]
+          ],
+          "kind": "cut"
+         },
+         {
+          "id": "bC1",
+          "path": [
+           [
+            16.4,
+            95
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "dur": 1.6
+       },
+       {
+        "caption": "C1 plants and cuts to the open-side front cone.",
+        "moves": [
+         {
+          "id": "C1",
+          "path": [
+           [
+            31,
+            92
+           ]
+          ],
+          "kind": "cut"
+         },
+         {
+          "id": "bC1",
+          "path": [
+           [
+            27,
+            93.6
+           ]
+          ],
+          "kind": "run"
+         }
+        ],
+        "dur": 1.8
+       },
+       {
+        "caption": "H1 leads C1 with the throw. Goal.",
+        "moves": [],
+        "ball": {
+         "to": "C1",
+         "at": 0.05
+        },
+        "dur": 1.4
+       }
+      ]
+     }
+    }
+   },
+   {
+    "id": "endzone_swing",
+    "title": "End zone: dump, swing, score",
+    "desc": "When the open side is covered, swing the disc and score on the other side.",
+    "levels": [
+     2
+    ],
+    "lesson": {
+     "board": {
+      "title": "End zone: dump, swing, score",
+      "a": "end_zone",
+      "b": "person",
+      "view": [
+       66,
+       112
+      ],
+      "players": [
+       {
+        "id": "bH1",
+        "x": 18.6,
+        "y": 81.3
+       },
+       {
+        "id": "bC1",
+        "x": 21.9,
+        "y": 93.4
+       },
+       {
+        "id": "bC2",
+        "x": 21.9,
+        "y": 97.4
+       },
+       {
+        "id": "bC3",
+        "x": 21.9,
+        "y": 101.4
+       },
+       {
+        "id": "bC4",
+        "x": 21.9,
+        "y": 105.4
+       }
+      ],
+      "ball": {
+       "holder": "H1"
+      },
+      "focus": [
+       "H3",
+       "C2"
+      ],
+      "steps": [
+       {
+        "caption": "Nothing is open on the open side. H1 dumps to H2.",
+        "moves": [],
+        "ball": {
+         "to": "H2",
+         "at": 0.3
+        },
+        "dur": 1.4
+       },
+       {
+        "caption": "H2 swings it across to H3.",
+        "moves": [],
+        "ball": {
+         "to": "H3",
+         "at": 0.3
+        },
+        "dur": 1.6
+       },
+       {
+        "caption": "The defense is on the wrong side now. C2 cuts to the back corner.",
+        "moves": [
+         {
+          "id": "C2",
+          "path": [
+           [
+            9,
+            101
+           ]
+          ],
+          "kind": "cut"
+         },
+         {
+          "id": "bC2",
+          "path": [
+           [
+            13,
+            100.4
+           ]
+          ],
+          "kind": "run"
+         }
+        ]
+       },
+       {
+        "caption": "H3 throws to C2. Goal.",
+        "moves": [],
+        "ball": {
+         "to": "C2",
+         "at": 0.05
+        },
+        "dur": 1.4
+       }
+      ]
+     }
+    }
+   }
+  ]
+ }
+}
