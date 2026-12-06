@@ -2,7 +2,7 @@
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Josefin+Sans:wght@600&family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700&family=Barlow+Condensed:wght@600;700&display=swap">
 <style>
 /*{{STYLE}}*/
 </style>
@@ -40,10 +40,21 @@
   <!-- 2. a sport's board: the play in the middle, what can be loaded into it at the side, its timeline underneath -->
   <section class="screen" id="scrBoard" hidden>
     <div class="lost paper" id="lostBar" role="status" hidden></div>
+    <!-- with the editor out: asking Claude is quicker than dragging. The page itself calls no AI; it hands over text. -->
+    <div class="lost paper tip" id="aiTip" hidden>
+      <p><b>Quicker than dragging:</b> ask Claude to change this play for you, then open what it writes.</p>
+      <button type="button" class="mk-btn" id="aiTipHow">Show me how</button>
+      <button type="button" class="mk-link" id="aiTipNo">Not now</button>
+    </div>
     <div class="lesson work">
       <div class="stage">
+        <!-- the play's name: read it, or with the editor out, type it -->
+        <div class="play-head" id="playHead">
+          <h2 id="playTitle"></h2>
+          <input type="text" id="mkTitle" maxlength="60" placeholder="Name your play" aria-label="The play's name" autocomplete="off" hidden>
+        </div>
         <div class="film mount">
-          <h2 class="vh" id="visualTitle"></h2>
+          <p class="vh" id="visualTitle"></p>
           <div class="editbar" id="editBar" hidden>
             <p class="eb-say" id="mkHint" aria-live="polite"></p>
             <div class="eb-acts"><button type="button" id="mkUndo" title="Take back the last change (Ctrl or Cmd+Z)" disabled>Undo</button><button type="button" id="mkRedo" title="Put back what Undo took away" disabled>Redo</button></div>
@@ -61,15 +72,23 @@
             <div class="controls" id="controls"></div>
             <div class="tl-tools" id="mkAdd"></div>
           </div>
-          <div class="tl-grid" id="tlGrid"></div>
+          <div class="tl-scroll" id="tlScroll"><div class="tl-grid" id="tlGrid"></div></div>
           <div class="mk-boxes" id="mkBoxes">
             <div class="mk-box" id="mkStepBox" hidden></div>
             <div class="mk-box" id="mkSel" hidden></div>
           </div>
           <span class="hint" id="mkSaved" aria-live="polite"></span>
         </div>
+        <!-- what the play is about: read it, or with the editor out, write it -->
+        <section class="about paper" id="about" aria-label="About this play" hidden>
+          <div class="prose" id="lessonBody"></div>
+          <div class="words-form" id="wordsForm" hidden>
+            <label class="mk-field"><span>One line about it</span><input type="text" id="mkDesc" maxlength="100" placeholder="Shown under the name in your playbook" autocomplete="off"></label>
+            <label class="mk-field"><span>Description</span><textarea id="mkText" rows="5" maxlength="4000" placeholder="Explain what happens and why. Write a player's tag in double square brackets, like [[QB]], and readers can tap it to find that player."></textarea></label>
+          </div>
+        </section>
       </div>
-      <aside class="lib paper" id="lib" aria-label="Preset plays, line-ups and your plays">
+      <aside class="lib paper" id="lib" aria-label="Preset plays, line-ups and your playbook">
         <div class="sel-dock" id="selDock"></div>
         <div class="tabs" id="libTabs" role="tablist" aria-label="What to load into the board"></div>
         <div class="lib-pane" id="paneLessons" role="tabpanel">
@@ -83,20 +102,6 @@
         <div class="lib-pane" id="paneMine" role="tabpanel" hidden>
           <div class="topic-list" id="mineList"></div>
         </div>
-        <div class="lib-pane" id="paneWords" role="tabpanel" hidden>
-          <article class="reader" id="readerScroll">
-            <div class="lens" id="lessonLens"></div>
-            <h2 id="lessonTitle"></h2>
-            <div class="prose" id="lessonBody"></div>
-            <button type="button" class="mk-link" id="wordsEdit" hidden>Edit the words</button>
-          </article>
-          <form class="words-form" id="wordsForm" autocomplete="off" hidden>
-            <label class="mk-field"><span>Name</span><input type="text" id="mkTitle" maxlength="60" placeholder="Name your play"></label>
-            <label class="mk-field"><span>One line about it</span><input type="text" id="mkDesc" maxlength="100" placeholder="Shown in your list"></label>
-            <label class="mk-field"><span>The words</span><textarea id="mkText" rows="9" maxlength="4000" placeholder="Explain what happens and why. Write a player's tag in double square brackets, like [[QB]], and readers can tap it to find that player."></textarea></label>
-            <button type="submit" class="mk-btn">Done</button>
-          </form>
-        </div>
       </aside>
     </div>
   </section>
@@ -104,7 +109,7 @@
   <footer class="foot" id="foot">
     <span>Built by Dickson Tsai with Claude</span>
     <details class="credits"><summary>Credits and limits</summary>
-      <p>The preset plays and their diagrams were made with Claude. A program checks every diagram for players off the field, overlaps and broken steps; a coach has not reviewed them yet, so treat a detail that looks wrong as a question worth asking. Diagrams show where players go and when, not how fast a real play runs to the tenth of a second. The typefaces are Fraunces, Josefin Sans, Barlow and Barlow Condensed (SIL Open Font License 1.1).</p>
+      <p>The preset plays and their diagrams were made with Claude. A program checks every diagram for players off the field, overlaps and broken steps; a coach has not reviewed them yet, so treat a detail that looks wrong as a question worth asking. Diagrams show where players go and when, not how fast a real play runs to the tenth of a second. The typefaces are Inter, Anton and Barlow Condensed (SIL Open Font License 1.1).</p>
     </details>
   </footer>
 </div>

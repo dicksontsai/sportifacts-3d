@@ -19,7 +19,7 @@ function md(text){
   }
   flushP(); flushL(); return html;
 }
-$("#readerScroll").addEventListener("click", e => {
+$("#lessonBody").addEventListener("click", e => {
   const tag = e.target.closest(".ptag"); if (tag && V) { V.tagFlash(tag.dataset.id); if (innerWidth < 900) $(".film").scrollIntoView({behavior: reduceMotion ? "auto" : "smooth", block:"start"}); }
 });
 /* boot */

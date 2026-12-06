@@ -25,6 +25,14 @@ function tlRender(){
   tl.classList.toggle("light", boardEl.classList.contains("light"));
   const canAdd = edit && n < MK_STEPS;
   g.classList.toggle("none", !n); g.classList.toggle("tail", canAdd);
+  /* A long play is not squeezed: once its shortest step would be too narrow to tap, the strip grows wider than the card and
+     scrolls sideways. (Held still while a step is being stretched, like the scale.) */
+  if (!(TL.drag && TL.drag.kind === "dur")) {
+    const box = $("#tlScroll"), cs = getComputedStyle(g), side = (parseFloat(cs.getPropertyValue("--lab")) || 0) + (parseFloat(cs.getPropertyValue("--tail")) || 0);
+    const room = box.clientWidth - side, least = n ? Math.min(...V.steps.map(st => st.dur)) : 1, need = n ? Math.min(80, (innerWidth < 700 ? 46 : 58) / least) * real : 0;
+    g.style.minWidth = n && room > 0 && need > room + 1 ? Math.round(need + side) + "px" : "";
+    TL.pps = n ? Math.max(room, need) / real : 0;
+  }
   const mk = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
   const rowOf = (cls, lab) => { const r = mk("div", "tl-row " + cls), lane = mk("div", "tl-lane"); r.append(lab, lane); g.appendChild(r); return lane; };
   /* the ruler: the seconds */
@@ -32,7 +40,7 @@ function tlRender(){
   if (n) {
     ruler.dataset.drag = "seek"; ruler.tabIndex = 0; ruler.setAttribute("role", "slider"); ruler.setAttribute("aria-label", "Timeline");
     ruler.setAttribute("aria-valuemin", "0"); ruler.setAttribute("aria-valuemax", total.toFixed(1));
-    const every = total > 14 ? 2 : 1;
+    const every = TL.pps && TL.pps < 16 ? 5 : TL.pps && TL.pps < 34 ? 2 : 1;
     for (let s = 0; s <= total + 1e-6; s += 0.5) { const whole = Math.abs(s - Math.round(s)) < 1e-6, t = mk("i", whole ? "tk" : "tk half"); t.style.left = tlPct(s / total); ruler.appendChild(t);
       if (whole && Math.round(s) % every === 0 && s <= total - 0.25) { const lb = mk("span", "sec", Math.round(s) + "s"); lb.style.left = tlPct(s / total); ruler.appendChild(lb); } }
   }
@@ -109,6 +117,13 @@ function tlTick(){
   if (TL.ruler) { TL.ruler.setAttribute("aria-valuenow", t.toFixed(1)); TL.ruler.setAttribute("aria-valuetext", `${t.toFixed(1)} seconds, step ${stepAt(t).i + 1} of ${V.steps.length}`); }
   const cur = t <= 0.0005 && !clock.running ? -1 : stepAt(t).i;
   TL.clips.forEach((c, i) => c.classList.toggle("now", i === cur));
+  /* on a strip wider than its card, the playhead is kept in view as the time moves (not while a finger is on the strip) */
+  { const box = $("#tlScroll");
+    if (box.scrollWidth > box.clientWidth + 1 && !TL.drag && TL.seen !== t) {
+      const x = TL.ph.getBoundingClientRect().left - box.getBoundingClientRect().left, lab = parseFloat(getComputedStyle(tlGrid).getPropertyValue("--lab")) || 0;
+      if (x < lab + 8 || x > box.clientWidth - 24) box.scrollLeft += x - (lab + (box.clientWidth - lab) * 0.3);
+    }
+    TL.seen = t; }
 }
 clock.on(tlTick);
 /* a player is picked from their track */
@@ -251,11 +266,21 @@ function openIo(mode, what){
     else ioTake(bookCode(sp.key, book.name, plays), fileName(book.name, "playbook") + "-playbook.json", "The playbook as text");
     const more = document.createElement("div"); more.className = "mk-row"; more.appendChild(mkBtn("The file format", "mk-link", () => openIo("format"))); ioBox.appendChild(more);
     h.focus({preventScroll:true});
+  } else if (mode === "ask") {
+    /* the play and its file format as one text to paste into a chat with Claude. The page talks to no AI itself. */
+    mkSaveNow();
+    const it = Maker.it; if (!it) { closeIo(); return; }
+    const h = ioShell("Change this play with Claude", "Copy the text below and paste it into a chat with Claude. On its first lines, say what you want changed. Claude writes the play back; copy that and bring it in with Open a file.");
+    const text = `I am using Film Room, a coaching clipboard that reads a play as one JSON object. Change my play as I describe, and answer with the whole changed play as ONE JSON object and nothing else.\n\nWhat I want changed: (write it here)\n\nMy play:\n${lessonCode(it)}\n\n${formatText(sp.key, "")}`;
+    ioTake(text, fileName(it.title, "play") + "-for-claude.txt", "The play and its file format, for Claude");
+    ioBox.querySelector("textarea").rows = 8;
+    const more = document.createElement("div"); more.className = "mk-row"; more.appendChild(mkBtn("Open a file", "mk-btn", () => openIo("open"))); ioBox.appendChild(more);
+    h.focus({preventScroll:true});
   } else if (mode === "format") {
     /* the file, described: for a person, or for an AI assistant asked to write plays. The shape is the same for every
        sport; the field's coordinates, the line-ups and the example are the chosen sport's. */
     const k = SPORT[what] ? what : state.sport && SPORT[state.sport] ? state.sport : SPORTS[0].key;
-    const h = ioShell("The play file", "A play is a small text file. Give this description to any AI assistant, ask it for a play or a whole playbook, and open what it writes with Open a file, under Playbook in that sport.");
+    const h = ioShell("The play file", "A play is one JSON object: its name, a line about it, and the board with its steps. Give this description to any AI assistant, ask it for a play or a whole playbook, and open what it writes (a .json file or pasted text) with Open a file, under Playbook in that sport.");
     const pick = document.createElement("label"); pick.className = "mk-row io-pick"; pick.append("Written for ", mkSelect(SPORTS.map(s => [s.key, s.name]), k, v => openIo("format", v)));
     ioBox.appendChild(pick);
     ioTake(formatText(k, formatExample(k)), "film-room-" + k + "-file-format.txt", "The file format");
@@ -338,5 +363,7 @@ $("#saveBtn").addEventListener("click", () => {
   if (!Maker.kept || !Maker.it.title) nameBox(); else { saveNow(); }
 });
 $("#newBtn").addEventListener("click", () => { if (state.screen === "board" && canMake(state.sport)) newPlay(); });
+$("#aiTipHow").addEventListener("click", () => openIo("ask", "again"));
+$("#aiTipNo").addEventListener("click", () => { lsSet(TIP_KEY, 1); $("#aiTip").hidden = true; });
 $("#fmtBtn").addEventListener("click", () => { if (!ioBox.hidden && ioBox.dataset.mode === "format") closeIo(); else openIo("format"); });
 document.addEventListener("keydown", e => { if (e.key === "Escape" && !ioBox.hidden) { const m = ioBox.dataset.mode; closeIo(); const b = m === "format" && $("#fmtBtn").offsetParent ? $("#fmtBtn") : m === "open" || m === "book" || m === "format" ? $("#mineList .mk-btn") : m === "name" ? $("#saveBtn") : $("#exportBtn"); if (b && b.offsetParent) b.focus(); } });

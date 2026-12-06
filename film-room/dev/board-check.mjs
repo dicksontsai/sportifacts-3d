@@ -88,8 +88,8 @@ export function checkFieldBoard(sport, spec, eng, text = '') {
   // ----- steps
   const steps = Array.isArray(spec.steps) ? spec.steps : [];
   if (!b.steps.length) say('error', 'no_steps', 'the board has no steps');
-  if (steps.length > 6) say('warn', 'steps_cut', `${steps.length} steps, only the first 6 are shown`);
-  steps.slice(0, 6).forEach((s, i) => {
+  if (steps.length > 20) say('warn', 'steps_cut', `${steps.length} steps, only the first 20 are shown`);
+  steps.slice(0, 20).forEach((s, i) => {
     const n = i + 1;
     if (!s) return;
     if (!s.caption || !String(s.caption).trim()) say('error', 'no_caption', `step ${n} has no caption`);

@@ -5,7 +5,9 @@
    handed to someone else as a file or a code. Paused, the board shows the end of the step that is open, so a drag always says
    "this is where they end up"; the timeline under the board (86-timeline.js) opens a step, stretches it and scrubs through. */
 const Maker = {on:false, it:null, kept:false, step:0, sel:null, hist:[], redo:[], drag:null, dirty:false, saveT:0, team:"a", layer:null, hs:[], hitR:1, drawn:false, playing:false};
-const MK_STEPS = 6;
+const MK_STEPS = MAX_STEPS;
+/* the viewer has put away the tip about asking Claude */
+const TIP_KEY = "filmroom.tip.claude";
 const MK_KINDS = {route:"Run or route", run:"Carry or sprint (heavy line)", block:"Block or screen", drop:"Drop back or shift (dashed)", dribble:"Dribble (zigzag)"};
 const MK_FIELDS = {
   soccer:{key:"pitch", label:"Pitch", opts:[["", "Full size"], ["9v9", "9 a side"], ["7v7", "7 a side"]]},
@@ -39,8 +41,7 @@ function openMaker(entry, kept){
 function mkMode(on){
   Maker.on = !!(on && Maker.it);
   $("#tl").classList.toggle("editing", Maker.on);
-  /* (with the editor out the ribbon is full, so the way to the file format moves under Playbook) */
-  $("#fmtBtn").hidden = !!state.edit;
+  $("#aiTip").hidden = !Maker.on || !!lsGet(TIP_KEY, 0);
   $("#saveBtn").hidden = $("#exportBtn").hidden = !state.edit; $("#newBtn").hidden = !state.edit || !canMake(state.sport);
   $("#saveBtn").disabled = $("#exportBtn").disabled = !Maker.on;
   $("#saveBtn").classList.toggle("need", Maker.on && !Maker.kept && Maker.dirty);
@@ -623,7 +624,7 @@ function mkList(sp, list){
   if (cur) { const rm = mkBtn("Remove playbook", "mk-link", () => {
     if (!rm.dataset.sure) { rm.dataset.sure = "1"; rm.textContent = made.length ? `Remove? Its plays move to ${books[0].name}` : "Remove?"; setTimeout(() => { delete rm.dataset.sure; rm.textContent = "Remove playbook"; }, 4000); return; }
     mkSaveNow(); removeBook(sp.key, cur); if (Maker.it && Maker.kept && Maker.it.book === cur) Maker.it.book = ""; state.book[sp.key] = ""; renderLib(); }); foot.append(rm); }
-  { const f = mkBtn("The file format", "mk-link", () => openIo("format")); if (!state.edit) f.classList.add("fmt-here"); foot.append(f); }
+  { const f = mkBtn("The file format", "mk-link", () => openIo("format")); f.classList.add("fmt-here"); foot.append(f); }
   list.append(foot);
   return made.length;
 }

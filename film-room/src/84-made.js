@@ -26,7 +26,7 @@ function explicitBoard(spec, sport, lines){
      shorten it again on the next reading. These lines pick out the same moves buildBoard keeps, in the same order. */
   const F0 = b.field, ids = new Set(b.players.map(p => p.id)), yMax = b.full ? F0.full.yMax : F0.yLim[1];
   const held = pt => [r2(clamp(num(pt[0], 0), F0.x[0] + 0.6 * F0.r, F0.x[1] - 0.6 * F0.r)), r2(clamp(num(pt[1], 0), F0.yLim[0], yMax))];
-  const written = (Array.isArray(spec.steps) ? spec.steps.slice(0, 6) : []).filter(Boolean).map(st => (Array.isArray(st.moves) ? st.moves.slice(0, 30) : [])
+  const written = (Array.isArray(spec.steps) ? spec.steps.slice(0, MAX_STEPS) : []).filter(Boolean).map(st => (Array.isArray(st.moves) ? st.moves.slice(0, 30) : [])
     .filter(m => m && ids.has(String(m.id)) && Array.isArray(m.path)).map(m => m.path.slice(0, 6).filter(pt => Array.isArray(pt) && pt.length >= 2).map(held)).filter(path => path.length));
   out.steps = b.steps.map((st, i) => {
     const mine = written[i] && written[i].length === st.moves.length ? written[i] : null;
@@ -138,7 +138,7 @@ The board is the field seen from straight above:
 - "a", "b": the name of a line-up for team a and for team b (listed below). Or leave them out and list every player yourself.
 - "players": [{"id","label","team","x","y","name","job"}]. With a line-up, list only the players you move ({"id","x","y"}) or add. "id" is short and unique. "label" is up to 4 characters, drawn on the dot. "team" is "a", "b" or "ref" (an official). "name" (up to 28 characters) and "job" (up to 90) are optional and are shown when the dot is tapped. "remove": [ids] takes line-up players off.
 - "ball": {"holder": id} or {"x","y"}.
-- "steps": 1 to 6, played in order. Each is {"caption": up to 140 characters, "dur": seconds, 0.8 to 6, "moves":[{"id","path":[[x,y]],"kind","delay","end"}], "ball":{"to": id,"at": 0 to 0.9}}.
+- "steps": 1 to ${MAX_STEPS}, played in order. Each is {"caption": up to 140 characters, "dur": seconds, 0.8 to 6, "moves":[{"id","path":[[x,y]],"kind","delay","end"}], "ball":{"to": id,"at": 0 to 0.9}}.
   A move takes one player from where they stand through 1 to 6 points; they stay where they arrive for the next step. "kind" is one of ${KINDS.join(", ")}. "delay" and "end" (0 to 1, optional) say when in the step the move starts and finishes. A step's "ball" passes the ball to a player, or to a spot with {"x","y","at"}; "at" is when in the step it leaves.
 - "zones": [{"shape":"rect" or "ellipse","x","y","w","h","label": up to 22 characters,"team":"a" or "b","step","until"}]. Shaded areas; x and y are the centre.
 - "notes": [{"x","y","text": up to 24 characters,"step","until"}]. Labels on the field. "step" and "until" are optional and count steps from 1.

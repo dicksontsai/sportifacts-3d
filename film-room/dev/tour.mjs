@@ -78,7 +78,8 @@ for (const phone of [false, true]) {
     note(sport, await page.evaluate(() => {
       const out = [], F = window.__filmroom;
       if (!F.state.cur) out.push('no play is loaded when the sport opens');
-      if (document.querySelectorAll('#crumbs .here').length < 2) out.push('the header does not name the sport and the play');
+      if (document.querySelectorAll('#crumbs .here').length < 1) out.push('the header does not name the sport');
+      { const h = document.querySelector('#playTitle'); if (!h || !h.offsetParent || !h.textContent.trim()) out.push('no play name over the board'); }
       if (!document.querySelector('#topicList .topic.on')) out.push('the play on the board is not marked in the list');
       if (document.querySelector('#levelSeg, [id*="level" i]')) out.push('a level picker is on the page');
       return out;
@@ -118,7 +119,11 @@ for (const phone of [false, true]) {
           const out = [], v = window.__filmroom.visual(), M = window.__filmroomMaker.Maker;
           if (document.querySelector('#paneLessons').hidden) out.push('loading a preset left the list of plays');
           { const on = document.querySelector('#topicList .topic.on b'); if (!on || on.textContent !== title) out.push('the preset on the board is not marked in the list'); }
-          if (![...document.querySelectorAll('#crumbs .here')].some(e => e.textContent === title) && !phone) out.push('the header does not name the play');
+          { const h = document.querySelector('#playTitle'), f = document.querySelector('.film'), a = document.querySelector('#about'), tl = document.querySelector('#tl');
+            if (!h.offsetParent || h.textContent !== title) out.push('the play is not named over its board');
+            else if (f.offsetParent && h.getBoundingClientRect().bottom > f.getBoundingClientRect().top + 1) out.push('the play name is not above the board');
+            if (!a.offsetParent || !a.querySelector('.lead')) out.push('no line about the play under the timeline');
+            else if (tl.offsetParent && a.getBoundingClientRect().top < tl.getBoundingClientRect().bottom - 1) out.push('the line about the play is not under the timeline'); }
           if (wordsOnly) {
             // a lesson told in words: no empty board, and the words start near the top
             if (v) out.push('a words-only row opened a diagram');

@@ -3,6 +3,8 @@ const $$ = s => [...document.querySelectorAll(s)];
 const NS = "http://www.w3.org/2000/svg";
 const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const clamp = (v,a,b) => Math.max(a, Math.min(b, v));
+/* the most steps a play holds: enough for any real play, and still a strip that can be scrolled and read */
+const MAX_STEPS = 20;
 const num = (v,d) => { const n = Number(v); return Number.isFinite(n) ? n : d; };
 /* short text for the board (captions, labels, notes): player tags written as [[ID]] become plain ids, and text that is too long
    is cut at a word, not mid-word */

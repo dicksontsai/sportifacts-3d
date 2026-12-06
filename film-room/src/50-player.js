@@ -392,7 +392,7 @@ function frame(t){
   if (thumbing) return;
   const cap = $("#caption");
   if (!n) cap.parentElement.hidden = true;
-  else { cap.parentElement.hidden = false; const html = `<i>${t > 0 || clock.running ? `STEP ${i+1}/${n}` : "PRESS PLAY"}</i>${esc(V.steps[i].caption)}`; if (cap.dataset.h !== html) { cap.dataset.h = html; cap.innerHTML = html; } }
+  else { cap.parentElement.hidden = false; const html = `<i>${t > 0 || clock.running ? `Step ${i+1}/${n}` : "Press play"}</i>${esc(V.steps[i].caption)}`; if (cap.dataset.h !== html) { cap.dataset.h = html; cap.innerHTML = html; } }
 }
 function tick(now){
   if (!clock.running || !V) return;

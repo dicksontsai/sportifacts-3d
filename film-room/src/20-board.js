@@ -80,7 +80,7 @@ function buildBoard(spec, sportKey){
     if (spec.ball.holder != null && map.has(String(spec.ball.holder))) b.ball = {holder:String(spec.ball.holder)};
     else if (spec.ball.x != null && spec.ball.y != null) { const w = O ? tXY(spec.ball.x, spec.ball.y) : [spec.ball.x, spec.ball.y]; b.ball = {x:cx(num(w[0],0)), y:cy(num(w[1],0))}; }
   } else if (spec.ball === undefined && F.ball && map.has(F.ball)) b.ball = {holder:F.ball};
-  const stepNum = v => v == null ? null : clamp(Math.round(num(v,1)),1,9);
+  const stepNum = v => v == null ? null : clamp(Math.round(num(v,1)),1,MAX_STEPS);
   if (Array.isArray(spec.zones)) spec.zones.slice(0,14).forEach(z => {
     if (!z) return;
     if (z.shape === "line" && F.holes) { const pts = ptsOf(z.pts, 8); if (pts.length > 1) b.zones.push({shape:"line", pts, x:pts[0][0], y:pts[0][1], label:str(z.label,22), team: z.team === "a" ? "a" : "b", step:stepNum(z.step), until:stepNum(z.until)}); return; } const w = Math.abs(num(z.w,0)), h = Math.abs(num(z.h, z.shape === "relief" ? z.w : 0)); if (!w || !h) return;
@@ -101,7 +101,7 @@ function buildBoard(spec, sportKey){
     const w = O ? tXY(n.x, n.y) : [n.x, n.y];
     b.notes.push({x:cx(num(w[0],0)), y:cy(num(w[1],0)), text:str(n.text,24), step:stepNum(n.step), until:stepNum(n.until)});
   });
-  if (Array.isArray(spec.steps)) spec.steps.slice(0,6).forEach(s => {
+  if (Array.isArray(spec.steps)) spec.steps.slice(0,MAX_STEPS).forEach(s => {
     if (!s) return;
     const st = {caption:str(s.caption,140), dur:clamp(num(s.dur,2.2),0.8,6), moves:[], ball:null};
     if (Array.isArray(s.moves)) s.moves.slice(0,30).forEach(m => {

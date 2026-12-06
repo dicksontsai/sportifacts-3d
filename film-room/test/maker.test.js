@@ -168,4 +168,10 @@ for (const sp of makeable) {
   assert.ok(E.readLessonCode(text.slice(text.indexOf('An example'))), `${sp.key}: the example in the format opens`);
 }
 
+// 9. a play holds up to 20 steps: a longer file is cut there, and the format says so
+{ const long = E.madeClean({ sport: 'basketball', title: 'Long', board: { a: 'five_out', b: 'man', ball: { holder: '1' }, steps: Array.from({ length: 26 }, (_, i) => ({ caption: `Step ${i + 1}`, moves: [{ id: '1', path: [[i % 2 ? 6 : -6, 20]] }] })) } });
+  assert.equal(long.board.steps.length, 20, 'twenty steps are kept');
+  assert.equal(E.readLessonCode(E.lessonCode(long)).board.steps.length, 20, 'and they survive an export');
+  assert.ok(/"steps": 1 to 20,/.test(E.formatText('basketball', '')), 'the format gives the limit'); }
+
 console.log(`film room maker: ${boards} starter boards survive being written out in full; ${makeable.length} sports start with players on the field`);

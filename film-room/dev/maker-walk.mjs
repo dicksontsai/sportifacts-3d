@@ -105,13 +105,22 @@ for (const phone of [false, true]) {
   // a play is only watched until Edit is pressed: no tools, no tracks, nothing to save, and a drag moves nobody
   const quiet = () => mk(() => { const M = window.__filmroomMaker.Maker, vis = s => { const e = document.querySelector(s); return !!e && !!e.offsetParent; };
     return !M.on && !vis('#saveBtn') && !vis('#exportBtn') && !vis('#editBar') && !document.querySelector('#mkAdd button') && !document.querySelector('#tlGrid .tl-row.trk') && !document.querySelector('#tlGrid .tl-add') && !document.querySelector('#tlGrid .tl-grip')
-      && [...document.querySelectorAll('#libTabs [data-tab]')].map(t => t.dataset.tab).join() === 'lessons,mine,words'; });
+      && [...document.querySelectorAll('#libTabs [data-tab]')].map(t => t.dataset.tab).join() === 'lessons,mine'; });
   check(await quiet(), 'watching', 'the editor is out before Edit was pressed');
   { await tapOn('#tlGrid .tl-start'); const b0 = JSON.stringify(await board()), id0 = JSON.parse(b0).players[0].id, q = await spot(id0);
     if (q) { await drag(q, [q[0] + 40, q[1] + 30]); check(JSON.stringify(await board()) === b0, 'watching', 'a drag changed the play before Edit was pressed'); } }
   await mk(() => window.scrollTo(0, 0));
   await tapOn('#editBtn');
-  check(await mk(() => { const M = window.__filmroomMaker.Maker, bar = document.querySelector('#editBar'); return M.on && bar.offsetParent && /drag/i.test(bar.textContent) && document.querySelectorAll('#mkAdd button').length >= 3 && document.querySelectorAll('#libTabs [data-tab]').length === 4 && document.querySelector('#editBtn').textContent === 'Done'; }), 'edit', 'Edit did not bring out the tools, the tabs and the line that says what a drag does');
+  // the tip about asking Claude: there with the editor, it opens the text to paste, and it stays away once put away
+  check(await mk(() => { const t = document.querySelector('#aiTip'); return !!t.offsetParent && /Claude/.test(t.textContent); }), 'tip', 'no tip about asking Claude when the editor opens');
+  await tapOn('#aiTipHow');
+  check(await mk(() => { const b = document.querySelector('#ioBox'), t = b.querySelector('textarea'); return !b.hidden && t && /What I want changed/.test(t.value) && /"kind":"filmroom-play"/.test(t.value) && /Coordinates/.test(t.value); }), 'tip', 'Show me how does not give the play and its file format to paste');
+  await shot('01b-ask-claude'); await look('asking Claude');
+  await btn('Close');
+  await tapOn('#aiTipNo');
+  check(await mk(() => !document.querySelector('#aiTip').offsetParent && !!localStorage.getItem('filmroom.tip.claude')), 'tip', 'Not now did not put the tip away');
+  await mk(() => window.scrollTo(0, 0));
+  check(await mk(() => { const M = window.__filmroomMaker.Maker, bar = document.querySelector('#editBar'); return M.on && bar.offsetParent && /drag/i.test(bar.textContent) && document.querySelectorAll('#mkAdd button').length >= 3 && document.querySelectorAll('#libTabs [data-tab]').length === 3 && document.querySelector('#editBtn').textContent === 'Done'; }), 'edit', 'Edit did not bring out the tools, the tabs and the line that says what a drag does');
   await shot('01b-editing'); await look('editing, first play');
   await tapOn('#editBtn');
   check(await quiet(), 'watching', 'Done did not put the editor away');
@@ -232,17 +241,17 @@ for (const phone of [false, true]) {
   check(await mk(() => window.__filmroomMaker.Maker.step === 0), 'timeline', 'Start did not go back to the picture before anything moves');
   await shot('06-timeline'); await look('timeline');
 
-  // 7. the words
-  await lib('words');
-  await tapOn('#wordsEdit');
+  // 7. the name over the board and the words under the timeline, written where they are read
+  check(await mk(() => { const n = document.querySelector('#mkTitle'), f = document.querySelector('#wordsForm'); return n.offsetParent && f.offsetParent && !document.querySelector('#playTitle').offsetParent; }), 'words', 'with the editor out the name and the words cannot be typed in place');
   await type('#mkTitle', 'My winger cut');
   await type('#mkDesc', 'The striker drops, the winger cuts in.');
   await type('#mkText', 'The **striker** [[ST]] drops off and [[LW]] cuts inside.');
   await shot('07-words-form'); await look('words, writing');
-  await tapOn('#wordsForm button[type=submit]');
-  check(await mk(() => document.querySelector('#lessonTitle').textContent === 'My winger cut' && document.querySelectorAll('#lessonBody .ptag').length === 2), 'words', 'the words do not show the title and two player tags');
-  check(await mk(() => [...document.querySelectorAll('#crumbs .here')].some(e => e.textContent === 'My winger cut')), 'words', 'the header does not take the play\'s name');
+  await page.evaluate(() => scrollTo(0, 0)); await tapOn('#editBtn');
+  check(await mk(() => { const h = document.querySelector('#playTitle'), a = document.querySelector('#about'), tl = document.querySelector('#tl'); return h.offsetParent && h.textContent === 'My winger cut' && !document.querySelector('#mkTitle').offsetParent && a.querySelector('.lead').textContent === 'The striker drops, the winger cuts in.' && a.querySelectorAll('.ptag').length === 2 && h.getBoundingClientRect().bottom <= document.querySelector('.film').getBoundingClientRect().top + 1 && a.getBoundingClientRect().top >= tl.getBoundingClientRect().bottom - 1; }), 'words', 'watching, the name is not over the board with the line and two player tags under the timeline');
+  check(await mk(() => !document.querySelector('#libTabs [data-tab="words"]')), 'words', 'there is still a Words tab');
   await shot('08-words'); await look('words');
+  await page.evaluate(() => scrollTo(0, 0)); await tapOn('#editBtn');
 
   // 8. play it: the handles step aside, and the first touch afterwards goes back to editing
   await mk(() => window.scrollTo(0, 0));
@@ -309,7 +318,7 @@ for (const phone of [false, true]) {
   await shot('11c-format'); await look('the file format');
   await btn('Close');
   await mk(() => { localStorage.removeItem('filmroom.made'); localStorage.removeItem('filmroom.books'); });
-  await lib('words'); await lib('mine');
+  await lib('lessons'); await lib('mine');
   check(await mk(() => !document.querySelector('.topic-wrap.made')), 'playbook', 'the playbook did not empty');
   await btn('Open a file'); await type('#ioBox textarea', 'Sure, here you go:\n```json\n' + bookText + '\n```'); await btn('Open it'); await page.waitForTimeout(300);
   check(await mk(() => document.querySelector('#bookPick').selectedOptions[0].textContent === 'Saturday' && [...document.querySelectorAll('#mineList .topic b')].map(x => x.textContent).join('|') === 'Second play|My winger cut' && window.__filmroomMaker.madeAll().length === 2), 'playbook', 'the playbook did not open again from its text, in order, under its name');

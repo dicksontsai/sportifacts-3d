@@ -9,7 +9,7 @@ function show(screen){
   if (from === "board" && screen !== "board") { dropThumbJobs(); giveBack(true); setPlaying(false); state.edit = false; closePlay(); closeIo(); }
   state.screen = screen;
   Object.entries(SCREENS).forEach(([k, n]) => $("#scr"+n).hidden = k !== screen);
-  $("#backBtn").hidden = screen === "home"; $("#acts").hidden = screen !== "board"; $("#fmtBtn").hidden = screen === "board" && state.edit;
+  $("#backBtn").hidden = screen === "home"; $("#acts").hidden = screen !== "board";
   $("#foot").hidden = screen === "board";
   $("#app").classList.toggle("on-board", screen === "board");
   if (screen === "home") renderHome();
@@ -18,7 +18,7 @@ function show(screen){
 function back(){ show("home"); }
 $("#backBtn").addEventListener("click", back);
 $("#homeBtn").addEventListener("click", () => show("home"));
-/* the trail: the product (the way home), the sport, the play on the board */
+/* the trail: the product (the way home) and the sport. The play names itself over its board. */
 function playTitle(){ return Maker.it ? (Maker.it.title || "Untitled play") : state.cur ? state.cur.title : ""; }
 function renderCrumbs(){
   const c = $("#crumbs"); c.innerHTML = "";
@@ -26,9 +26,7 @@ function renderCrumbs(){
   if (state.screen !== "board" || !state.sport) return;
   const add = (text, cls) => { const d = document.createElement("i"); d.className = "dia " + cls; d.setAttribute("aria-hidden", "true"); const sp = document.createElement("span"); sp.className = "here " + cls; sp.textContent = text; c.append(d, sp); };
   add(SPORT[state.sport].name, "at-sport");
-  const t = playTitle(); if (t) add(t, "at-play");
-  /* with the editor out, the play's name in the header is how it is renamed */
-  if (t && Maker.on) { const sp = c.querySelector(".here.at-play"), b = document.createElement("button"); b.type = "button"; b.className = "here at-play rename"; b.textContent = t; b.title = `${t}: press to rename`; b.addEventListener("click", () => nameBox()); sp.replaceWith(b); }
+  renderAbout();
 }
 
 /* A still of a real diagram for a card or a row. The big board's own drawing code makes it, and the result is copied out,
@@ -141,7 +139,7 @@ function pickSport(k){
 }
 
 /* ----- the side list ----- */
-const LIB = [["lessons", "Plays"], ["lineups", "Line-ups"], ["mine", "Playbook"], ["words", "Words"]];
+const LIB = [["lessons", "Plays"], ["lineups", "Line-ups"], ["mine", "Playbook"]];
 /* the line-ups are the editor's; the playbook is always there, since it is also where a file is opened */
 const libShown = k => k === "lineups" ? state.edit : true;
 function setLib(tab){
@@ -149,15 +147,14 @@ function setLib(tab){
   state.lib = tab;
   const tb = $("#libTabs"); tb.innerHTML = "";
   LIB.filter(([k]) => libShown(k)).forEach(([k, name]) => { const b = document.createElement("button"); b.type = "button"; b.setAttribute("role", "tab"); b.setAttribute("aria-selected", String(k === tab)); b.dataset.tab = k; b.textContent = name; b.addEventListener("click", () => setLib(k)); tb.appendChild(b); });
-  $("#paneLessons").hidden = tab !== "lessons"; $("#paneLineups").hidden = tab !== "lineups"; $("#paneMine").hidden = tab !== "mine"; $("#paneWords").hidden = tab !== "words";
+  $("#paneLessons").hidden = tab !== "lessons"; $("#paneLineups").hidden = tab !== "lineups"; $("#paneMine").hidden = tab !== "mine";
   renderLib();
 }
 function renderLib(){
   if (state.screen !== "board" || !state.sport) return;
   if (state.lib === "lessons") renderLessons();
   else if (state.lib === "lineups") renderLineups();
-  else if (state.lib === "mine") renderMine();
-  else renderWords();
+  else renderMine();
 }
 function topicRow(title, desc, onOpen){
   const b = document.createElement("button"); b.type = "button"; b.className = "topic";
@@ -199,28 +196,17 @@ function renderMine(){
   if (!canMake(sp.key)) { const p = document.createElement("p"); p.className = "note"; p.textContent = `${sp.name} plays only play here: this board cannot be rearranged yet, so there are no plays of your own to keep.`; list.appendChild(p); return; }
   mkList(sp, list);
 }
-/* the words of the play on the board: read them, or (for a play that can be changed) write them */
-function renderWords(){
-  const it = Maker.it, cur = state.cur || {};
-  const lens = $("#lessonLens"); lens.innerHTML = "";
-  [it && Maker.kept ? "Your play" : "", cur.tag || ""].filter(Boolean).forEach(t => { const s = document.createElement("span"); s.textContent = t; lens.appendChild(s); });
-  $("#lessonTitle").textContent = playTitle();
+/* the play's name over the board and what it is about under the timeline: read them, or (with the editor out) write them */
+function renderAbout(){
+  const it = Maker.it, cur = state.cur || {}, on = Maker.on, t = state.screen === "board" ? playTitle() : "";
+  $("#playTitle").textContent = t; $("#playTitle").hidden = on || !t; $("#mkTitle").hidden = !on;
   const text = it ? it.text : cur.text || "", lead = (it ? it.desc : cur.desc) || "", body = $("#lessonBody");
   body.innerHTML = text.trim() ? md(text) : "";
   if (lead) { const p = document.createElement("p"); p.className = "lead"; p.textContent = lead; body.prepend(p); }
-  /* the steps of the play, in order: the same captions the board shows, and a press goes to that step */
-  { const steps = (it ? it.board.steps : state.board && state.board.spec && state.board.spec.steps) || [], said = steps.filter(s => s && s.caption);
-    if (said.length) { const ol = document.createElement("ol"); ol.className = "steps";
-      steps.forEach((s, i) => { const li = document.createElement("li"), b = document.createElement("button"); b.type = "button"; b.textContent = s.caption || `Step ${i + 1}`;
-        b.addEventListener("click", () => { const c = $(`#tlGrid .tl-clip[data-step="${i + 1}"]`); if (c) c.click(); }); li.appendChild(b); ol.appendChild(li); });
-      body.appendChild(ol); } }
-  if (!body.textContent.trim()) { const p = document.createElement("p"); p.className = "note"; p.textContent = Maker.on ? "No words yet." : "No words for this one."; body.appendChild(p); }
   { const sn = sourcesNode(it ? it.sources : cur.sources); if (sn) body.appendChild(sn); }
-  $("#wordsEdit").hidden = !Maker.on; $("#wordsEdit").textContent = text.trim() ? "Edit the words" : "Write the words";
-  $("#readerScroll").hidden = false; $("#wordsForm").hidden = true;
+  body.hidden = on; $("#wordsForm").hidden = !on;
+  $("#about").hidden = !t || (!on && !body.textContent.trim());
 }
-$("#wordsEdit").addEventListener("click", () => { if (!Maker.on) return; $("#readerScroll").hidden = true; $("#wordsForm").hidden = false; $("#mkTitle").focus(); });
-$("#wordsForm").addEventListener("submit", e => { e.preventDefault(); renderWords(); $("#wordsEdit").focus(); });
 
 /* ----- the play on the board ----- */
 function buildAny(spec, level){
