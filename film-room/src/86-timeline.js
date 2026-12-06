@@ -201,7 +201,7 @@ tlGrid.addEventListener("pointerup", ev => { if (TL.drag && ev.pointerId === TL.
 tlGrid.addEventListener("pointercancel", ev => { if (TL.drag && ev.pointerId === TL.drag.pid) tlDragEnd(); });
 addEventListener("resize", () => { if (state.screen === "board" && V && !TL.drag) tlRender(); });
 
-/* ================= Save, export, open a file ================= */
+/* ================= Save, export, open a play ================= */
 /* A play of the viewer's own is kept in this browser. To take it anywhere else it is written out as a small file, or as the same
    text to copy; either can be opened here again, on any device. Saving a file needs the page's host to offer it, so the text is
    always there as well. */
@@ -209,7 +209,10 @@ let saver = null;
 (async () => { try { const d = window.claude && typeof window.claude.use === "function" ? await window.claude.use("downloads") : null; saver = d && typeof d.save === "function" ? d : null; } catch (e) { saver = null; } })();
 const ioBox = $("#ioBox");
 function closeIo(){ if (ioBox.hidden) return; ioBox.hidden = true; ioBox.innerHTML = ""; $("#exportBtn").setAttribute("aria-expanded", "false"); }
+/* what had the focus when the box came up: Escape hands the focus back to it */
+let ioFrom = null;
 function ioShell(title, sub){
+  if (ioBox.hidden) ioFrom = document.activeElement;
   ioBox.innerHTML = ""; ioBox.hidden = false;
   const head = document.createElement("div"); head.className = "io-head";
   const h = document.createElement("h2"); h.textContent = title; h.tabIndex = -1;
@@ -257,7 +260,7 @@ function openIo(mode, what){
     if (what !== "book" && what !== "play") what = it ? "play" : "book";
     if (what === "play" && !it) what = "book"; if (what === "book" && !plays.length) what = "play";
     const h = ioShell("Export", what === "play"
-      ? "The whole play goes with it: the line-ups, every step and its timing, the labels and the words. Bring it back, on any device, with Open a file under Playbook."
+      ? "The whole play goes with it: the line-ups, every step and its timing, the labels and the words. Bring it back, on any device, with Open a play at the top of the page."
       : `Every play in “${book.name}” goes into one file. Opening it, here or on any device, adds the playbook and its plays.`);
     if (it && plays.length) { const pickRow = document.createElement("div"); pickRow.className = "mk-chips"; pickRow.setAttribute("role", "group"); pickRow.setAttribute("aria-label", "What to export");
       [["play", "This play"], ["book", `The playbook (${plays.length} ${plays.length === 1 ? "play" : "plays"})`]].forEach(([k, t]) => { const c = mkBtn(t, "mk-chip", () => openIo("export", k)); c.setAttribute("aria-pressed", String(k === what)); pickRow.appendChild(c); });
@@ -270,24 +273,24 @@ function openIo(mode, what){
     /* the play and its file format as one text to paste into a chat with Claude. The page talks to no AI itself. */
     mkSaveNow();
     const it = Maker.it; if (!it) { closeIo(); return; }
-    const h = ioShell("Change this play with Claude", "Copy the text below and paste it into a chat with Claude. On its first lines, say what you want changed. Claude writes the play back; copy that and bring it in with Open a file.");
+    const h = ioShell("Change this play with Claude", "Copy the text below and paste it into a chat with Claude. On its first lines, say what you want changed. Claude writes the play back; copy that and bring it in with Open a play.");
     const text = `I am using Film Room, a coaching clipboard that reads a play as one JSON object. Change my play as I describe, and answer with the whole changed play as ONE JSON object and nothing else.\n\nWhat I want changed: (write it here)\n\nMy play:\n${lessonCode(it)}\n\n${formatText(sp.key, "")}`;
     ioTake(text, fileName(it.title, "play") + "-for-claude.txt", "The play and its file format, for Claude");
     ioBox.querySelector("textarea").rows = 8;
-    const more = document.createElement("div"); more.className = "mk-row"; more.appendChild(mkBtn("Open a file", "mk-btn", () => openIo("open"))); ioBox.appendChild(more);
+    const more = document.createElement("div"); more.className = "mk-row"; more.appendChild(mkBtn("Open a play", "mk-btn", () => openIo("open"))); ioBox.appendChild(more);
     h.focus({preventScroll:true});
   } else if (mode === "format") {
     /* the file, described: for a person, or for an AI assistant asked to write plays. The shape is the same for every
        sport; the field's coordinates, the line-ups and the example are the chosen sport's. */
     const k = SPORT[what] ? what : state.sport && SPORT[state.sport] ? state.sport : SPORTS[0].key;
-    const h = ioShell("The play file", "A play is one JSON object: its name, a line about it, and the board with its steps. Give this description to any AI assistant, ask it for a play or a whole playbook, and open what it writes (a .json file or pasted text) with Open a file, under Playbook in that sport.");
+    const h = ioShell("The play file", "A play is one JSON object: its name, a line about it, and the board with its steps. Give this description to any AI assistant, ask it for a play or a whole playbook, and open what it writes (a .json file or pasted text) with Open a play, at the top of the page.");
     const pick = document.createElement("label"); pick.className = "mk-row io-pick"; pick.append("Written for ", mkSelect(SPORTS.map(s => [s.key, s.name]), k, v => openIo("format", v)));
     ioBox.appendChild(pick);
     ioTake(formatText(k, formatExample(k)), "film-room-" + k + "-file-format.txt", "The file format");
     ioBox.querySelector("textarea").rows = 12;
     h.focus({preventScroll:true});
   } else {
-    const h = ioShell("Open a file", "Choose a play or a playbook file, or paste its text. It can come from Export here, or be written by hand or by an AI assistant from the file format.");
+    const h = ioShell("Open a play", "Choose a play or a playbook file, or paste its text. It can come from Export here, or be written by hand or by an AI assistant from the file format.");
     const row = document.createElement("div"); row.className = "mk-row";
     const file = document.createElement("input"); file.type = "file"; file.accept = ".json,.txt,application/json,text/plain"; file.setAttribute("aria-label", "A play or playbook file");
     const box = document.createElement("textarea"); box.rows = 3; box.placeholder = "Or paste a play's or a playbook's text here"; box.setAttribute("aria-label", "A play or a playbook as text");
@@ -366,4 +369,4 @@ $("#newBtn").addEventListener("click", () => { if (state.screen === "board" && c
 $("#aiTipHow").addEventListener("click", () => openIo("ask", "again"));
 $("#aiTipNo").addEventListener("click", () => { lsSet(TIP_KEY, 1); $("#aiTip").hidden = true; });
 $("#fmtBtn").addEventListener("click", () => { if (!ioBox.hidden && ioBox.dataset.mode === "format") closeIo(); else openIo("format"); });
-document.addEventListener("keydown", e => { if (e.key === "Escape" && !ioBox.hidden) { const m = ioBox.dataset.mode; closeIo(); const b = m === "format" && $("#fmtBtn").offsetParent ? $("#fmtBtn") : m === "open" || m === "book" || m === "format" ? $("#mineList .mk-btn") : m === "name" ? $("#saveBtn") : $("#exportBtn"); if (b && b.offsetParent) b.focus(); } });
+document.addEventListener("keydown", e => { if (e.key === "Escape" && !ioBox.hidden) { const m = ioBox.dataset.mode; closeIo(); if (ioFrom && ioFrom.isConnected && ioFrom.offsetParent && ioFrom !== document.body) { ioFrom.focus(); return; } const b = m === "format" && $("#fmtBtn").offsetParent ? $("#fmtBtn") : m === "open" || m === "book" || m === "format" ? $("#mineList .mk-btn") : m === "name" ? $("#saveBtn") : $("#exportBtn"); if (b && b.offsetParent) b.focus(); } });

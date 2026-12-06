@@ -591,9 +591,9 @@ function mkList(sp, list){
   const pickSel = pick.querySelector("select"); pickSel.id = "bookPick"; pickSel.setAttribute("aria-label", "Playbook");
   const head = document.createElement("div"); head.className = "mk-listtop book-head"; head.append(pick);
   const top = document.createElement("div"); top.className = "mk-listtop";
-  top.append(mkBtn("New play", "mk-go", newPlay), mkBtn("Open a file", "mk-btn", () => openIo("open")));
+  top.append(mkBtn("New play", "mk-go", newPlay), mkBtn("Open a play", "mk-btn", () => openIo("open")));
   list.append(head, top);
-  if (!made.length) { const p = document.createElement("p"); p.className = "note"; p.textContent = "Nothing in this playbook yet. Start a new play, change a preset and press Save, or open a file. Plays are kept in this browser."; list.appendChild(p); }
+  if (!made.length) { const p = document.createElement("p"); p.className = "note"; p.textContent = "Nothing in this playbook yet. Start a new play, change a preset and press Save, or open a play from a file. Plays are kept in this browser."; list.appendChild(p); }
   made.forEach((m, i) => {
     const row = topicRow(m.title || "Untitled play", m.desc || "", () => openMade(m));
     if (Maker.it && Maker.kept && Maker.it.id === m.id) row.b.classList.add("on");

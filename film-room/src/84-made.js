@@ -126,7 +126,7 @@ function formatText(sportKey, example){
   const sp = SPORT[sportKey], Fd = FIELDS[sportKey];
   return `Film Room play file: ${sp.name}
 
-Write ONE JSON object and nothing else. It opens in Film Room under Playbook, Open a file (a .json or .txt file, or pasted text).
+Write ONE JSON object and nothing else. It opens in Film Room with Open a play, at the top of the page (a .json or .txt file, or pasted text).
 
 A play:
 {"kind":"filmroom-play","sport":"${sportKey}","title":"up to 60 characters","desc":"one line, up to 100 characters","text":"optional longer words, plain text","board":{...}}
