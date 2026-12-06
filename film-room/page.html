@@ -30,8 +30,22 @@
   <!-- 1. the hub: pick a sport -->
   <section class="screen" id="scrHome">
     <div class="intro">
-      <h1>Visualize every play</h1>
-      <p>Watch a preset play run step by step, or bring your own: hand our play format to your AI assistant, describe the play you want and open what it writes. Then adjust it on the board and keep it in a playbook you can share.</p>
+      <div class="intro-say">
+        <h1>Visualize every play</h1>
+        <p>Watch plays run step by step, have your AI assistant write your own, and keep them in playbooks you can share.</p>
+      </div>
+      <!-- a play in action, small (not on a phone): the board itself sits in the stage while the hub is up -->
+      <div class="hero card" id="hero" role="group" aria-roledescription="carousel" aria-label="Plays in action">
+        <div class="hero-head"><span id="heroSport"></span><b id="heroTitle"></b></div>
+        <div class="hero-stage" id="heroStage" title="Open the full play"></div>
+        <p class="hero-cap" id="heroCap"></p>
+        <div class="hero-acts">
+          <button type="button" class="mk-btn sm" id="heroPrev" aria-label="Previous play">←</button>
+          <button type="button" class="mk-btn sm" id="heroPause">Pause</button>
+          <button type="button" class="mk-btn sm" id="heroNext" aria-label="Next play, from another sport">→</button>
+          <button type="button" class="mk-go" id="heroOpen">Open the full play</button>
+        </div>
+      </div>
     </div>
     <div class="hub">
       <h2 class="hub-lab">Pick a sport</h2>

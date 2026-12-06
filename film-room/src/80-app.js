@@ -13,6 +13,7 @@ function leaveBoard(){ dropThumbJobs(); giveBack(true); setPlaying(false); state
 function show(screen, o){
   const from = state.screen; o = o || {};
   closeIo();
+  if (from === "home" && screen !== "home") heroStop();
   if (from === "board" && screen === "books" && !o.leave) {
     /* the play stays as it is, behind the playbooks page */
     dropThumbJobs(); giveBack(true); setPlaying(false); mkSaveNow(); mkDragEnd(); hidePop();
@@ -118,14 +119,14 @@ function pumpThumbs(){
     j.put(thumbCache.get(j.key));
   }
   if (thumbJobs.length) { thumbTimer = setTimeout(pumpThumbs, 16); return; }
-  if (lent) giveBack(); else showEmptyVisual();
+  if (lent) giveBack(); else { showEmptyVisual(); heroStart(); }
 }
 function dropThumbJobs(){ thumbJobs.length = 0; if (thumbTimer) { clearTimeout(thumbTimer); thumbTimer = 0; } }
 const allTopics = k => { const seen = new Map(); Object.values((CONTENT[k] && CONTENT[k].topics) || {}).forEach(list => (list || []).forEach(t => { if (t && t.id && !seen.has(t.id)) seen.set(t.id, t); })); return [...seen.values()]; };
 
 /* 1. the hub */
 function renderHome(){
-  dropThumbJobs();
+  heroStop(); dropThumbJobs();
   const g = $("#sportGrid"); g.innerHTML = "";
   const chips = $("#sportChips"); chips.innerHTML = "";
   SPORTS.forEach(sp => {
@@ -144,6 +145,8 @@ function renderHome(){
     const b = document.createElement("button"); b.type = "button"; b.className = "sport-chip"; b.dataset.sport = sp.key; b.textContent = sp.name;
     b.addEventListener("click", () => pickSport(sp.key)); chips.appendChild(b);
   });
+  /* (the play in action starts once the stills are drawn: they are drawn on the same board) */
+  if (!thumbJobs.length) heroStart();
 }
 /* each sport names its own levels of play and lesson lists in content/<sport>.json. A level is no longer something the viewer
    picks: a lesson that only holds at some levels says so on its row, and is drawn with that level's lines. */
@@ -160,12 +163,12 @@ function setSport(k){
   state.level = topLevel(sp);
   state.goal = state.tabs[k] || firstGoal(sp);
 }
-/* a sport opens on its board, with the play that stands for it on the hub already loaded */
-function pickSport(k){
+/* a sport opens on its board, with the play that stands for it on the hub already loaded (or the play that was asked for) */
+function pickSport(k, tp){
   setSport(k); show("board");
   const sp = SPORT[k], all = allTopics(k);
-  const first = all.find(t => t.id === HUB_PLAY[k]) || (CONTENT[k].topics[state.goal] || [])[0] || all[0];
-  { const C = CONTENT[k].topics, home = Object.keys(C).find(g => (C[g] || []).includes(first)); if (home && !state.tabs[k]) state.goal = home; }
+  const first = tp || all.find(t => t.id === HUB_PLAY[k]) || (CONTENT[k].topics[state.goal] || [])[0] || all[0];
+  { const C = CONTENT[k].topics, home = Object.keys(C).find(g => (C[g] || []).includes(first)); if (home && (tp || !state.tabs[k])) state.goal = home; }
   setLib("lessons");
   if (first) loadLesson(first, true);
 }

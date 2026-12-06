@@ -24,7 +24,7 @@ $("#lessonBody").addEventListener("click", e => {
 });
 /* boot */
 show("home");
-window.__filmroom = {state, pickSport, loadLesson, setLib, buildAny, CONTENT,
+window.__filmroom = {state, Hero, clock, pickSport, loadLesson, setLib, buildAny, CONTENT,
   /* for the dev tools: jump the diagram to a time, and say how long it runs */
   seek:t => { if (!V) return; clock.pause(); clock.seek(t); },
   visual:() => V ? {kind:V.kind, total:V.total, starts:V.starts.slice(), durs:V.steps.map(s => s.dur), captions:V.steps.map(s => s.caption)} : null,
