@@ -354,13 +354,13 @@ function openIo(mode, what){
         const taken = new Set(booksFor(k).map(b => b.name)); let name = r.name || "Opened plays";
         for (let n = 2; taken.has(name) && n < 99; n++) name = `${r.name || "Opened plays"} (${n})`.slice(0, 40);
         const id = saveBook(k, null, name), into = id == null ? curBook(k) : id;
-        let kept = 0; plays.forEach(m => { m.book = into; if (saveMade(m)) kept++; });
+        let kept = 0; plays.forEach(m => { m.book = into; m.via = "open"; if (saveMade(m)) kept++; });
         if (!kept) { tell({ok:false, why:"This browser has no room to keep those plays."}); return; }
         state.book[k] = into;
         said = `Added ${kept} ${kept === 1 ? "play" : "plays"} ${id == null ? `to “${bookTitle(k, into)}”` : `as the playbook “${name}”`}.`;
         closeIo(); closePlay(); openMaker(madeAll().find(m => m.id === plays[0].id) || plays[0], true);
       } else {
-        const m = plays[0]; m.book = curBook(k);
+        const m = plays[0]; m.book = curBook(k); m.via = "open";
         closeIo(); closePlay(); openMaker(m, true); Maker.dirty = true; mkSaveNow();
         said = Maker.dirty ? "This browser would not save it" : `Added to “${bookTitle(k, m.book)}”.`;
       }

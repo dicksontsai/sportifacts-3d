@@ -9,7 +9,7 @@ const state = {screen:"home", sport:null, goal:null, lib:"lessons", level:null, 
 const SCREENS = {home:"Home", board:"Board", books:"Books"};
 const LIB_HIDE = "filmroom.lib.hidden";
 /* the board is put away for good: its play is closed (and kept first, if it is one of the viewer's own) */
-function leaveBoard(){ dropThumbJobs(); giveBack(true); setPlaying(false); state.edit = false; if (state.held) { state.held = null; thumbing = false; Maker.hold = false; } closePlay(); }
+function leaveBoard(){ dropThumbJobs(); giveBack(true); setPlaying(false); state.edit = false; Maker.editId = null; if (state.held) { state.held = null; thumbing = false; Maker.hold = false; } closePlay(); }
 function show(screen, o){
   const from = state.screen; o = o || {};
   closeIo();
