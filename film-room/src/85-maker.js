@@ -45,7 +45,7 @@ function mkMode(on){
   Maker.on = !!(on && Maker.it);
   $("#tl").classList.toggle("editing", Maker.on);
   $("#aiTip").hidden = !Maker.on || !!lsGet(TIP_KEY, 0); mkTip();
-  $("#saveBtn").hidden = $("#exportBtn").hidden = !state.edit; $("#newBtn").hidden = !state.edit || !canMake(state.sport);
+  $("#saveBtn").hidden = $("#exportBtn").hidden = !state.edit;
   $("#saveBtn").disabled = $("#exportBtn").disabled = !Maker.on;
   $("#saveBtn").classList.toggle("need", Maker.on && !Maker.kept && Maker.dirty);
   { const b = $("#editBtn"); b.textContent = state.edit ? "Done" : "Edit"; b.setAttribute("aria-pressed", String(!!state.edit)); b.disabled = !state.edit && !Maker.it;
@@ -595,9 +595,9 @@ function mkList(sp, list){
   const pickSel = pick.querySelector("select"); pickSel.id = "bookPick"; pickSel.setAttribute("aria-label", "Playbook");
   const head = document.createElement("div"); head.className = "mk-listtop book-head"; head.append(pick);
   const top = document.createElement("div"); top.className = "mk-listtop";
-  top.append(mkBtn("New play", "mk-go", newPlay), mkBtn("Open a file", "mk-btn", () => openIo("open")));
+  top.append(mkBtn("New play", "mk-go", newPlay), mkBtn("Open a play", "mk-btn", () => openIo("open")));
   list.append(head, top);
-  if (!made.length) { const p = document.createElement("p"); p.className = "note"; p.textContent = "Nothing in this playbook yet. Start a new play, change a preset and press Save, or open a file. Plays are kept in this browser."; list.appendChild(p); }
+  if (!made.length) { const p = document.createElement("p"); p.className = "note"; p.textContent = "Nothing in this playbook yet. Start a new play, change a preset and press Save, or open a play from a file. Plays are kept in this browser."; list.appendChild(p); }
   made.forEach((m, i) => {
     const row = topicRow(m.title || "Untitled play", m.desc || "", () => openMade(m));
     if (Maker.it && Maker.kept && Maker.it.id === m.id) row.b.classList.add("on");
@@ -628,7 +628,6 @@ function mkList(sp, list){
   if (cur) { const rm = mkBtn("Remove playbook", "mk-btn sm", () => {
     if (!rm.dataset.sure) { rm.dataset.sure = "1"; rm.textContent = made.length ? `Remove? Its plays move to ${books[0].name}` : "Remove?"; setTimeout(() => { delete rm.dataset.sure; rm.textContent = "Remove playbook"; }, 4000); return; }
     mkSaveNow(); removeBook(sp.key, cur); if (Maker.it && Maker.kept && Maker.it.book === cur) Maker.it.book = ""; state.book[sp.key] = ""; renderLib(); }); foot.append(rm); }
-  { const f = mkBtn("File format", "mk-btn sm", () => openIo("format")); f.classList.add("fmt-here"); foot.append(f); }
   list.append(foot);
   return made.length;
 }

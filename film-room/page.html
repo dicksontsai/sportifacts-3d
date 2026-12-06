@@ -13,16 +13,20 @@
     <button class="brand" id="homeBtn" type="button"><b id="brandWord">Sportifacts Film Room</b></button>
     <div class="crumbs" id="crumbs"></div>
     <div class="grow"></div>
-    <button type="button" class="ribbon-link" id="fmtBtn" aria-controls="ioBox">File format</button>
+    <!-- on every screen: start a play (drawn, or written by an AI assistant from the file format), bring one in from a file or pasted text, and the viewer's own playbooks across the sports -->
+    <nav class="ribbon-nav" id="ribbonNav" aria-label="Your plays">
+      <button type="button" class="ribbon-link" id="createBtn" aria-controls="ioBox">Create a play</button>
+      <button type="button" class="ribbon-link" id="openBtn" aria-controls="ioBox">Open a play</button>
+      <button type="button" class="ribbon-link" id="booksBtn" aria-controls="ioBox">My playbooks</button>
+    </nav>
     <nav class="acts" id="acts" aria-label="This play" hidden>
       <span class="saved-note" id="saveNote" role="status" aria-live="polite"></span>
-      <button type="button" id="newBtn" hidden>New play</button>
       <button type="button" id="saveBtn" hidden>Save</button>
       <button type="button" id="exportBtn" aria-expanded="false" aria-controls="ioBox" hidden>Export</button>
       <button type="button" id="editBtn" aria-pressed="false">Edit</button>
     </nav>
   </header>
-  <!-- one box over the page for export, opening a file, a name, and the file format -->
+  <!-- one box over the page: create a play, open one, the playbooks, export, a name -->
   <div class="io paper" id="ioBox" role="dialog" aria-label="Film Room" hidden></div>
 
   <!-- 1. the hub: pick a sport -->
