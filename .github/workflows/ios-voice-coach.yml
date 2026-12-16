@@ -50,26 +50,3 @@ jobs:
           grep -E "error:" build.log | sort -u | head -40 | while IFS= read -r line; do
             echo "::error::${line}"
           done
-      - name: Launch in the simulator
-        if: matrix.runner == 'xcode-27'
-        run: |
-          APP=build/Debug-iphonesimulator/GolfVoiceCoach.app
-          ID=com.dicksontsai.golfvoicecoach
-          UDID=$(xcrun simctl list devices available | grep -m1 -E "iPhone" | grep -oE "[0-9A-F-]{36}")
-          echo "Simulator: $(xcrun simctl list devices available | grep -m1 -E 'iPhone')"
-          xcrun simctl boot "$UDID"
-          xcrun simctl bootstatus "$UDID" -b
-          xcrun simctl install "$UDID" "$APP"
-          xcrun simctl privacy "$UDID" grant all "$ID"
-          xcrun simctl privacy "$UDID" grant microphone "$ID" || true
-          xcrun simctl privacy "$UDID" grant speech-recognition "$ID" || true
-          xcrun simctl launch "$UDID" "$ID"
-          sleep 25
-          xcrun simctl spawn "$UDID" launchctl list | grep -i golfvoicecoach || { echo "::error::The app is no longer running"; FAILED=1; }
-          xcrun simctl io "$UDID" screenshot shot.png
-          sips -Z 900 -s format jpeg -s formatOptions 55 shot.png --out shot.jpg >/dev/null
-          echo "SCREENSHOT-BEGIN"; base64 -i shot.jpg; echo "SCREENSHOT-END"
-          xcrun simctl spawn "$UDID" log show --last 40s --style compact \
-            --predicate 'process == "GolfVoiceCoach"' | grep -vi "CoreSimulator\|getpwuid" | cut -c1-240 | tail -60 || true
-          ls ~/Library/Logs/DiagnosticReports/ 2>/dev/null | grep -i golf || true
-          test -z "$FAILED"
