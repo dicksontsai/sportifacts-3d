@@ -24,7 +24,8 @@ started. So hold still for a moment before each swing.
 
 ## Running it on your phone
 
-You need a Mac with Xcode 16 or newer, and a phone on iOS 17 or newer.
+You need a Mac with Xcode 26 or newer (it is built and checked with 26.6 and
+27.1), and a phone on iOS 17 or newer.
 
 1. Open `GolfVoiceCoach.xcodeproj`.
 2. Click the project at the top of the left sidebar, pick the
