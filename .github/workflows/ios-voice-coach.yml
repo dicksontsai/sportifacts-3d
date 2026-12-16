@@ -50,7 +50,7 @@ jobs:
             echo "::error::${line}"
           done
       - name: Launch in the simulator
-        if: matrix.runner == 'macos-26'
+        if: matrix.runner == 'xcode-27'
         run: |
           APP=build/Debug-iphonesimulator/GolfVoiceCoach.app
           ID=com.dicksontsai.golfvoicecoach

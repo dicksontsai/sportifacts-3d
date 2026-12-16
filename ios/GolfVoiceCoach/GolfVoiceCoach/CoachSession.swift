@@ -84,9 +84,10 @@ final class CoachSession: ObservableObject {
         camera.start(position: cameraPosition) { [weak self] ready in
             guard let self else { return }
             self.cameraGeneration += 1
+            var ready = ready
             #if targetEnvironment(simulator)
             // The simulator has no camera. Everything else still runs there.
-            let ready = true
+            ready = true
             #endif
             guard ready else {
                 self.phase = .blocked("The camera would not start.")
