@@ -54,12 +54,14 @@ struct ContentView: View {
                     .font(.headline)
                     .monospacedDigit()
             }
-            Label(coach.seesWholeBody ? "Whole body in view" : "Step back until your whole body is in view",
-                  systemImage: coach.seesWholeBody ? "figure.stand" : "exclamationmark.triangle")
-                .font(.subheadline)
-                .foregroundStyle(coach.seesWholeBody ? Color.green : Color.orange)
-            Label(microphoneText, systemImage: coach.usesHeadsetMicrophone ? "headphones" : "iphone")
-                .font(.subheadline)
+            if coach.phase != .starting {
+                Label(coach.seesWholeBody ? "Whole body in view" : "Step back until your whole body is in view",
+                      systemImage: coach.seesWholeBody ? "figure.stand" : "exclamationmark.triangle")
+                    .font(.subheadline)
+                    .foregroundStyle(coach.seesWholeBody ? Color.green : Color.orange)
+                Label(microphoneText, systemImage: coach.usesHeadsetMicrophone ? "headphones" : "iphone")
+                    .font(.subheadline)
+            }
             if let problem = coach.listeningProblem {
                 Label(problem, systemImage: "mic.slash")
                     .font(.subheadline)

@@ -24,6 +24,7 @@ jobs:
   app-build:
     name: Build the app (${{ matrix.runner }})
     runs-on: ${{ matrix.runner }}
+    timeout-minutes: 25
     strategy:
       fail-fast: false
       matrix:
@@ -60,6 +61,8 @@ jobs:
           xcrun simctl bootstatus "$UDID" -b
           xcrun simctl install "$UDID" "$APP"
           xcrun simctl privacy "$UDID" grant all "$ID"
+          xcrun simctl privacy "$UDID" grant microphone "$ID" || true
+          xcrun simctl privacy "$UDID" grant speech-recognition "$ID" || true
           xcrun simctl launch "$UDID" "$ID"
           sleep 25
           xcrun simctl spawn "$UDID" launchctl list | grep -i golfvoicecoach || { echo "::error::The app is no longer running"; FAILED=1; }
@@ -67,6 +70,6 @@ jobs:
           sips -Z 900 -s format jpeg -s formatOptions 55 shot.png --out shot.jpg >/dev/null
           echo "SCREENSHOT-BEGIN"; base64 -i shot.jpg; echo "SCREENSHOT-END"
           xcrun simctl spawn "$UDID" log show --last 40s --style compact \
-            --predicate 'process == "GolfVoiceCoach" AND (messageType == error OR messageType == fault)' | tail -40 || true
+            --predicate 'process == "GolfVoiceCoach"' | grep -vi "CoreSimulator\|getpwuid" | cut -c1-240 | tail -60 || true
           ls ~/Library/Logs/DiagnosticReports/ 2>/dev/null | grep -i golf || true
           test -z "$FAILED"

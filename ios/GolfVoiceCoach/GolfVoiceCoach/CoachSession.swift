@@ -53,7 +53,11 @@ final class CoachSession: ObservableObject {
         begun = true
         takes = store.load()
 
+        #if targetEnvironment(simulator)
+        let cameraAllowed = true
+        #else
         let cameraAllowed = await AVCaptureDevice.requestAccess(for: .video)
+        #endif
         let microphoneAllowed = await AVAudioApplication.requestRecordPermission()
         let speechAllowed = await requestSpeechPermission()
         guard cameraAllowed, microphoneAllowed, speechAllowed else {
