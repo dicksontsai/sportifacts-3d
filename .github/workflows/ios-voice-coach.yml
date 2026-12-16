@@ -1,0 +1,45 @@
+name: iOS voice coach
+
+on:
+  push:
+    paths:
+      - "ios/**"
+      - ".github/workflows/ios-voice-coach.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  timing-tests:
+    name: Swing timing tests
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: ios/GolfVoiceCoach
+    steps:
+      - uses: actions/checkout@v4
+      - run: swift --version
+      - run: swift test
+
+  app-build:
+    name: Build the app
+    runs-on: macos-26
+    defaults:
+      run:
+        working-directory: ios/GolfVoiceCoach
+    steps:
+      - uses: actions/checkout@v4
+      - run: xcodebuild -version
+      - name: Build for the simulator
+        run: |
+          set -o pipefail
+          xcodebuild -project GolfVoiceCoach.xcodeproj -target GolfVoiceCoach \
+            -sdk iphonesimulator -configuration Debug CODE_SIGNING_ALLOWED=NO build \
+            | tee build.log | grep -E "error:|warning:|BUILD|\*\*" || true
+          grep -q "BUILD SUCCEEDED" build.log
+      - name: Show errors as annotations
+        if: failure()
+        run: |
+          grep -E "error:" build.log | sort -u | head -40 | while IFS= read -r line; do
+            echo "::error::${line}"
+          done
