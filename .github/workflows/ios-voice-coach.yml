@@ -22,8 +22,12 @@ jobs:
       - run: swift test
 
   app-build:
-    name: Build the app
-    runs-on: macos-26
+    name: Build the app (${{ matrix.runner }})
+    runs-on: ${{ matrix.runner }}
+    strategy:
+      fail-fast: false
+      matrix:
+        runner: [macos-26, xcode-27]
     defaults:
       run:
         working-directory: ios/GolfVoiceCoach
@@ -35,11 +39,34 @@ jobs:
           set -o pipefail
           xcodebuild -project GolfVoiceCoach.xcodeproj -target GolfVoiceCoach \
             -sdk iphonesimulator -configuration Debug CODE_SIGNING_ALLOWED=NO build \
-            | tee build.log | grep -E "error:|warning:|BUILD|\*\*" || true
+            | tee build.log | grep -E "error:|warning:|\*\*" || true
           grep -q "BUILD SUCCEEDED" build.log
+          echo "Swift files compiled: $(grep -oE "[A-Za-z]+\.swift" build.log | sort -u | tr '\n' ' ')"
+          plutil -p build/Debug-iphonesimulator/GolfVoiceCoach.app/Info.plist
       - name: Show errors as annotations
         if: failure()
         run: |
           grep -E "error:" build.log | sort -u | head -40 | while IFS= read -r line; do
             echo "::error::${line}"
           done
+      - name: Launch in the simulator
+        if: matrix.runner == 'macos-26'
+        run: |
+          APP=build/Debug-iphonesimulator/GolfVoiceCoach.app
+          ID=com.dicksontsai.golfvoicecoach
+          UDID=$(xcrun simctl list devices available | grep -m1 -E "iPhone" | grep -oE "[0-9A-F-]{36}")
+          echo "Simulator: $(xcrun simctl list devices available | grep -m1 -E 'iPhone')"
+          xcrun simctl boot "$UDID"
+          xcrun simctl bootstatus "$UDID" -b
+          xcrun simctl install "$UDID" "$APP"
+          xcrun simctl privacy "$UDID" grant all "$ID"
+          xcrun simctl launch "$UDID" "$ID"
+          sleep 25
+          xcrun simctl spawn "$UDID" launchctl list | grep -i golfvoicecoach || { echo "::error::The app is no longer running"; FAILED=1; }
+          xcrun simctl io "$UDID" screenshot shot.png
+          sips -Z 900 -s format jpeg -s formatOptions 55 shot.png --out shot.jpg >/dev/null
+          echo "SCREENSHOT-BEGIN"; base64 -i shot.jpg; echo "SCREENSHOT-END"
+          xcrun simctl spawn "$UDID" log show --last 40s --style compact \
+            --predicate 'process == "GolfVoiceCoach" AND (messageType == error OR messageType == fault)' | tail -40 || true
+          ls ~/Library/Logs/DiagnosticReports/ 2>/dev/null | grep -i golf || true
+          test -z "$FAILED"
