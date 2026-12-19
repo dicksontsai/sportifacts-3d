@@ -1,34 +1,42 @@
 name: iOS voice coach
 
+# Temporary shape: the same app is built twice, once where it sits in this
+# repository and once lifted out as if it were a repository of its own, to
+# compare the two.
 on:
   push:
     paths:
       - "ios/**"
+      - "sims/golf/**"
+      - "lib/figure.js"
+      - "lib/timeline.js"
+      - "lib/stage.js"
       - ".github/workflows/ios-voice-coach.yml"
 
 permissions:
   contents: read
 
+env:
+  # The golf model version a stand-alone app repository would pin.
+  MODEL_COMMIT: 6444c8a0b46af1de378b787656c40724814f2271
+
 jobs:
-  timing-tests:
-    name: Swing timing tests
+  inside-tests:
+    name: In this repo, timing tests
     runs-on: ubuntu-latest
     defaults:
       run:
         working-directory: ios/GolfVoiceCoach
     steps:
       - uses: actions/checkout@v4
-      - run: swift --version
-      - run: swift test
+      - name: Reference swings match the golf model beside them
+        run: node Tools/export-reference.mjs ../.. Tests/CoachCoreTests/Fixtures/model-swings.json --check
+      - run: swift test 2>&1 | grep -E "MODEL|Executed|error|failed" ; test ${PIPESTATUS[0]} -eq 0
 
-  app-build:
-    name: Build the app (${{ matrix.runner }})
-    runs-on: ${{ matrix.runner }}
-    timeout-minutes: 25
-    strategy:
-      fail-fast: false
-      matrix:
-        runner: [macos-26, xcode-27]
+  inside-app:
+    name: In this repo, build the app
+    runs-on: xcode-27
+    timeout-minutes: 20
     defaults:
       run:
         working-directory: ios/GolfVoiceCoach
@@ -42,11 +50,63 @@ jobs:
             -sdk iphonesimulator -configuration Debug CODE_SIGNING_ALLOWED=NO build \
             | tee build.log | grep -E "error:|warning:|\*\*" || true
           grep -q "BUILD SUCCEEDED" build.log
-          echo "Swift files compiled: $(grep -oE "[A-Za-z]+\.swift" build.log | sort -u | tr '\n' ' ')"
-          plutil -p build/Debug-iphonesimulator/GolfVoiceCoach.app/Info.plist
-      - name: Show errors as annotations
-        if: failure()
+
+  alone-tests:
+    name: As its own repo, timing tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: source
+      - name: Lift the app out, with nothing else from this repository
         run: |
-          grep -E "error:" build.log | sort -u | head -40 | while IFS= read -r line; do
-            echo "::error::${line}"
-          done
+          mkdir "$RUNNER_TEMP/app"
+          git -C source archive HEAD:ios/GolfVoiceCoach | tar -x -C "$RUNNER_TEMP/app"
+          rm -rf source
+          ls "$RUNNER_TEMP/app"
+      - name: Fetch the pinned golf model, as an outside repository would
+        run: |
+          git clone --quiet https://github.com/dicksontsai/sportifacts-3d.git "$RUNNER_TEMP/model"
+          git -C "$RUNNER_TEMP/model" checkout --quiet "$MODEL_COMMIT"
+      - name: Reference swings match the pinned golf model
+        working-directory: ${{ runner.temp }}/app
+        run: node Tools/export-reference.mjs ../model Tests/CoachCoreTests/Fixtures/model-swings.json --check
+      - name: Timing tests
+        working-directory: ${{ runner.temp }}/app
+        run: swift test 2>&1 | grep -E "MODEL|Executed|error|failed" ; test ${PIPESTATUS[0]} -eq 0
+
+  alone-app:
+    name: As its own repo, build the app
+    runs-on: xcode-27
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: source
+      - name: Lift the app out, with nothing else from this repository
+        run: |
+          mkdir "$RUNNER_TEMP/app"
+          git -C source archive HEAD:ios/GolfVoiceCoach | tar -x -C "$RUNNER_TEMP/app"
+          rm -rf source
+      - name: Build for the simulator
+        working-directory: ${{ runner.temp }}/app
+        run: |
+          set -o pipefail
+          xcodebuild -project GolfVoiceCoach.xcodeproj -target GolfVoiceCoach \
+            -sdk iphonesimulator -configuration Debug CODE_SIGNING_ALLOWED=NO build \
+            | tee build.log | grep -E "error:|warning:|\*\*" || true
+          grep -q "BUILD SUCCEEDED" build.log
+
+  engine-in-app:
+    name: Experiment, run the whole golf model in the phone's script engine
+    runs-on: xcode-27
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Bundle the model into one file
+        run: |
+          npx --yes esbuild ios/GolfVoiceCoach/Tools/experiments/engine-entry.mjs --bundle --format=iife --minify \
+            --alias:model=. --outfile=golf-engine.js
+          ls -la golf-engine.js
+      - name: Run it with no browser
+        run: swift ios/GolfVoiceCoach/Tools/experiments/run-engine.swift golf-engine.js

@@ -8,6 +8,7 @@ let package = Package(
     name: "CoachCore",
     targets: [
         .target(name: "CoachCore", path: "GolfVoiceCoach/Core"),
-        .testTarget(name: "CoachCoreTests", dependencies: ["CoachCore"], path: "Tests/CoachCoreTests"),
+        .testTarget(name: "CoachCoreTests", dependencies: ["CoachCore"], path: "Tests/CoachCoreTests",
+                    resources: [.copy("Fixtures")]),
     ]
 )
